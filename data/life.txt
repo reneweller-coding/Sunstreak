@@ -286,3 +286,10 @@ grape_harvest | place:OKANAGAN, NIAGARA_WINE | field | autumn | 0.18
 anglers | place:MUSKOKA, GASPE, BAY_ISLANDS | water | warm | 0.15
 boat_launch | place:MOSQUITO_COAST, MUSKOKA | water | warm | 0.14
 hay_making | place:CHARLEVOIX, GASPE | field | summer | 0.08
+
+# --- Detail 4
+cricket | country:SAMOA, country:TUVALU | village | any | 0.07
+baseball | country:PALAU | village | any | 0.06
+basketball | country:MARSHALL ISLANDS, country:MICRONESIA | village | any | 0.05
+petanque | country:FRENCH POLYNESIA, country:VANUATU | village | any | 0.06
+street_food | country:EL SALVADOR, country:HONDURAS, country:PARAGUAY, country:HAITI | town | any | 0.05

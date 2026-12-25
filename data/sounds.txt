@@ -319,3 +319,12 @@ sheep_bells     | place:CANTERBURY_PLAINS | field | day | 0.10 | 0.40 | 200
 # --- Detail 3
 church_bells   | country:ESTONIA, country:LATVIA, country:LITHUANIA, country:EAST TIMOR | town,village,shape:CHURCH | day,dusk | 0.20 | 0.60 | 500
 frogs          | country:ESTONIA, country:LATVIA, country:LITHUANIA | village,lake | dusk,night | 0.35 | 0.40 | 180
+
+# --- Detail 4
+rooster        | country:SAMOA, country:TONGA, country:TUVALU, country:KIRIBATI, country:NAURU, country:MARSHALL ISLANDS, country:MICRONESIA, country:PALAU, country:FRENCH POLYNESIA, country:FIJI, country:VANUATU, country:SOLOMON ISLANDS, country:HAITI, country:DOMINICAN REPUBLIC, country:PARAGUAY, country:BELIZE, country:GUATEMALA, country:HONDURAS, country:EL SALVADOR, country:NICARAGUA | village | dawn,day | 0.35 | 0.50 | 250
+church_bells   | country:SAMOA, country:TONGA, country:TUVALU, country:KIRIBATI, country:FRENCH POLYNESIA, country:FIJI, country:VANUATU, country:SOLOMON ISLANDS, country:MARSHALL ISLANDS, country:GUATEMALA, country:HONDURAS, country:EL SALVADOR, country:NICARAGUA, country:CHILE, country:PARAGUAY, country:HAITI, country:DOMINICAN REPUBLIC | town,village | dawn,dusk | 0.20 | 0.60 | 500
+tropical_birds | country:FIJI, country:VANUATU, country:SOLOMON ISLANDS, country:MICRONESIA, country:PALAU, country:SAMOA, country:BELIZE, country:GUATEMALA, country:HONDURAS, country:EL SALVADOR, country:NICARAGUA | village,field | dawn,day | 0.30 | 0.45 | 200
+seagulls       | country:MARSHALL ISLANDS, country:KIRIBATI, country:TUVALU, country:NAURU, country:CHILE, country:TONGA, country:FRENCH POLYNESIA | coast | dawn,day,dusk | 0.30 | 0.45 | 300
+market         | country:GUATEMALA, country:HONDURAS, country:EL SALVADOR, country:NICARAGUA, country:HAITI, country:PARAGUAY, country:FIJI | town | day | 0.25 | 0.45 | 200
+scooters       | country:DOMINICAN REPUBLIC, country:HAITI | town | day,dusk | 0.40 | 0.45 | 150
+frogs          | country:PALAU, country:MICRONESIA, country:FIJI, country:SAMOA, country:BELIZE, country:CUBA, country:DOMINICAN REPUBLIC | village,field | dusk,night | 0.30 | 0.40 | 180

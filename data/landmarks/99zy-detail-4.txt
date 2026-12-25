@@ -1,0 +1,582 @@
+# Detail 4: the streets of the Americas and Oceania. Lamps (+x over the road, light painted with key colour C), pavement
+# furniture (at the kerb, front +x, at most 0.9 m deep) and village houses (front +x). Used by data/streetscape.txt and
+# data/architecture.txt; only a few strew themselves.
+
+# ---- Lamps ----
+
+shape DT_LAMP_CONCRETE
+# The round tapered concrete post of most of South and Central America, a short steel arm and a flat luminaire.
+cyl 0 0 0 0.2 0.12 8.2 8 b4b0a8
+tube 0 7.9 0 0.9 8.5 0 0.045 4 7a8086
+tube 0.9 8.5 0 1.7 8.55 0 0.045 4 7a8086
+tbox 1.95 8.42 0 0.34 0.14 1.95 8.62 0 0.26 0.1 6a7076
+box 1.97 8.39 0 0.26 0.03 0.1 C glow
+box 0 7.2 0 0.06 0.05 0.5 6a6e72
+
+shape DT_LAMP_BR
+# Brazil's double-T concrete post: two flanges and a web, crossarms with insulators, a transformer drum, the lamp on an arm.
+box -0.09 4.5 0 0.03 4.5 0.14 b8b2a6
+box 0.09 4.5 0 0.03 4.5 0.14 b8b2a6
+box 0 4.5 0 0.07 4.5 0.035 a8a296
+box 0 8.8 0 0.06 0.06 0.9 8a867c
+repeat 3 0 0 0.6
+box 0 8.95 -0.6 0.05 0.09 0.05 e8e4da
+cyl -0.42 6.6 0 0.28 0.28 0.8 8 7c848a
+box -0.2 6.55 0 0.1 0.04 0.22 6a6e72
+tube 0.1 7.3 0 0.9 7.9 0 0.04 4 7a8086
+tube 0.9 7.9 0 1.6 7.9 0 0.04 4 7a8086
+tbox 1.85 7.77 0 0.32 0.13 1.85 7.97 0 0.24 0.09 6a7076
+box 1.87 7.74 0 0.24 0.03 0.09 C glow
+
+shape DT_LAMP_STOBIE
+# South Australia's Stobie pole: two rusty steel joists with concrete between them, the lamp on a long outreach.
+box 0 4.6 -0.17 0.11 4.6 0.025 6a4a38
+box 0 4.6 0.17 0.11 4.6 0.025 6a4a38
+box 0 4.6 0 0.07 4.6 0.15 b0aca0
+repeat 4 0 1.9 0
+box 0.075 1.2 0 0.005 0.04 0.04 5a3a2a
+box 0 9.0 0 0.05 0.05 1.0 7a6a58
+repeat 3 0 0 0.75
+box 0 9.14 -0.75 0.04 0.08 0.04 e8e4da
+tube 0.1 8.2 0 1.2 8.9 0 0.045 4 8a9096
+tube 1.2 8.9 0 2.3 8.9 0 0.045 4 8a9096
+tbox 2.55 8.77 0 0.34 0.14 2.55 8.97 0 0.26 0.1 8a9096
+box 2.57 8.74 0 0.26 0.03 0.1 C glow
+
+shape DT_LAMP_FAROL_MX
+# The wrought iron lantern on a post of Mexico's old town centres: a six sided glass lantern under a curled cap.
+cyl 0 0 0 0.22 0.14 0.5 8 262220
+cyl 0 0.5 0 0.08 0.06 3.3 8 2c2826
+tube -0.45 3.5 0 0.45 3.5 0 0.025 3 2c2826
+ring 6 0
+cyl 0 3.8 0 0.14 0.26 0.55 6 C glow
+cyl 0 4.35 0 0.34 0.08 0.25 6 262220
+blob 0 4.68 0 0.06 0.09 0.06 262220
+cyl 0 3.72 0 0.16 0.16 0.08 6 262220
+
+# ---- Pavement furniture ----
+
+shape DT_KIOSKO_AR
+# Argentina's newspaper stand: a dark green steel cabin, its flaps open as a roof, papers and magazines in rows.
+box -0.15 1.15 0 0.3 1.15 1.0 2a4a3a
+box 0.15 2.38 0 0.6 0.04 1.15 34584a
+quad 0.75 2.34 -1.15 0.75 2.34 1.15 0.95 2.05 1.15 0.95 2.05 -1.15 2a4a3a
+box 0.17 0.55 0 0.12 0.04 0.95 8a867c
+repeat 5 0 0 0.36
+box 0.16 1.5 -0.72 0.01 0.18 0.13 e8e4d8
+repeat 5 0 0 0.36
+box 0.17 1.58 -0.72 0.008 0.05 0.11 c84838
+repeat 5 0 0 0.36
+box 0.16 1.02 -0.72 0.01 0.18 0.13 d8c870
+box 0.27 0.66 0 0.14 0.07 0.85 4878a8
+box 0.2 1.95 0 0.01 0.1 0.8 f0ead8
+
+shape DT_BUZON_AR
+# The pillar box of Buenos Aires: a red cast iron cylinder with a domed cap on a black foot.
+cyl 0 0 0 0.3 0.3 0.25 12 1c1c1e
+cyl 0 0.25 0 0.25 0.25 1.05 12 b82a26
+cyl 0 1.3 0 0.3 0.3 0.09 12 b82a26
+dome 0 1.39 0 0.27 0.14 b82a26
+blob 0 1.57 0 0.05 0.06 0.05 b82a26
+box 0.245 1.12 0 0.015 0.025 0.11 1c1c1e
+box 0.25 0.75 0 0.008 0.12 0.09 e8d8a0
+
+shape DT_BASKET_POLE
+    home ARGENTINA, URUGUAY, PARAGUAY | 0.006 3 5 | country
+# The rubbish basket on a post before a house (Argentina, Uruguay, Paraguay, Chile): up where no dog reaches it.
+tube 0 0 0 0 1.15 0 0.03 4 3a3e44
+box 0 1.15 0 0.22 0.015 0.36 2a2e32
+repeat 5 0 0 0.175
+tube 0.22 1.15 -0.35 0.25 1.55 -0.35 0.012 3 2a2e32
+repeat 5 0 0 0.175
+tube -0.22 1.15 -0.35 -0.25 1.55 -0.35 0.012 3 2a2e32
+box 0.25 1.55 0 0.012 0.012 0.37 2a2e32
+box -0.25 1.55 0 0.012 0.012 0.37 2a2e32
+blob 0 1.33 -0.1 0.17 0.19 0.17 2c3038 plain
+blob 0.02 1.3 0.17 0.15 0.15 0.15 d8dcd8 plain
+
+shape DT_MOTE_CART
+    home CHILE | 0.002 3 6 | country summer
+# Chile's summer cart of mote con huesillo: a tall glass urn of amber juice with dried peaches, glasses, a striped awning.
+box 0 0.62 0 0.34 0.32 0.75 e8e2d0
+box 0.342 0.62 0 0.005 0.2 0.65 2a6aa0
+mirrorx
+tyre 0.36 0.3 -0.45 0.28 0.07 10
+tube 0 0 0.62 0 0.32 0.62 0.03 4 5a5e62
+cyl 0 0.94 -0.35 0.2 0.2 0.55 10 c88a2a glass
+cyl 0 1.49 -0.35 0.21 0.08 0.08 10 b8bcc0 shiny
+repeat 3 0 0 0.2
+cyl 0.18 0.94 0.1 0.045 0.055 0.14 6 d89830
+tube -0.3 0.9 -0.72 -0.3 2.15 -0.72 0.022 4 8a8e92
+tube -0.3 0.9 0.72 -0.3 2.15 0.72 0.022 4 8a8e92
+repeat 3 0 0 0.56
+quad -0.42 2.3 -0.84 -0.42 2.3 -0.56 0.45 2.1 -0.56 0.45 2.1 -0.84 c83830
+repeat 2 0 0 0.56
+quad -0.42 2.3 -0.56 -0.42 2.3 -0.28 0.45 2.1 -0.28 0.45 2.1 -0.56 f0ece0
+quad -0.42 2.3 0.56 -0.42 2.3 0.84 0.45 2.1 0.84 0.45 2.1 0.56 f0ece0
+text 0.35 0.62 0 0.16 ffffff MOTE
+
+shape DT_EMOLIENTE_CART
+# Peru's morning cart of emoliente: a steel counter on wheels with rows of bottles and steaming pots under a small roof.
+box 0 0.68 0 0.32 0.34 0.8 b4bac0 shiny
+box 0.322 0.55 0 0.005 0.14 0.72 2a8a4a
+mirrorx
+tyre 0.34 0.28 -0.5 0.26 0.06 10
+tube 0 0 0.68 0 0.34 0.68 0.03 4 5a5e62
+cyl -0.08 1.02 -0.48 0.17 0.17 0.34 10 c0c6cc shiny
+cyl -0.08 1.02 -0.08 0.14 0.14 0.28 10 c0c6cc shiny
+repeat 3 0 0 0.18
+cyl 0.18 1.02 0.18 0.04 0.02 0.26 5 8a5a20 glass
+repeat 3 0 0 0.14
+cyl -0.02 1.02 0.24 0.04 0.02 0.3 5 c8a830 glass
+tube -0.28 1.0 -0.76 -0.28 2.05 -0.76 0.022 4 8a8e92
+tube -0.28 1.0 0.76 -0.28 2.05 0.76 0.022 4 8a8e92
+box 0 2.1 0 0.42 0.05 0.86 2a8a4a
+box 0.425 2.1 0 0.006 0.02 0.7 f0ece0
+
+shape DT_JUICE_CART
+# The orange juice cart of the Andes: oranges heaped behind glass, a hand press, peels below, a wide umbrella.
+box 0 0.6 0 0.33 0.28 0.7 e8a030
+mirrorx
+tyre 0.35 0.3 -0.42 0.28 0.06 10
+tube 0 0 0.58 0 0.32 0.58 0.03 4 4a4e52
+box 0.3 1.02 -0.22 0.012 0.14 0.45 c8dce4 glass
+repeat 4 0 0 0.22
+blob 0.14 0.96 -0.56 0.09 0.09 0.09 e88a18 plain
+repeat 3 0 0 0.22
+blob 0.14 1.1 -0.47 0.09 0.09 0.09 f09820 plain
+repeat 2 0 0 0.3
+blob 0 0.98 -0.4 0.09 0.09 0.09 d8a820 plain
+box -0.05 1.05 0.42 0.1 0.17 0.1 a8aeb4 shiny
+tube -0.05 1.2 0.42 0.2 1.5 0.42 0.02 4 6a7076
+tube -0.25 0.88 0.05 -0.25 2.2 0.05 0.022 4 8a8e92
+cyl -0.1 2.15 0.05 0.85 0.04 0.28 8 3a8ab8
+
+shape DT_TINTO_CART
+# Colombia's coffee seller's trolley: a rack of bright thermos flasks, a tower of little cups, a parasol.
+box 0 0.55 0 0.24 0.04 0.42 6a7076
+box 0 0.9 0 0.26 0.025 0.45 8a9096
+repeat 2 0 0 0.7
+tube -0.18 0.12 -0.35 -0.18 0.9 -0.35 0.018 4 5a5e62
+repeat 2 0 0 0.7
+tube 0.18 0.12 -0.35 0.18 0.9 -0.35 0.018 4 5a5e62
+mirrorx
+box 0.2 0.08 -0.35 0.04 0.08 0.08 1e1e20
+mirrorx
+box 0.2 0.08 0.35 0.04 0.08 0.08 1e1e20
+cyl -0.05 0.92 -0.28 0.09 0.09 0.4 8 c83028
+cyl -0.05 1.32 -0.28 0.06 0.05 0.07 8 1e1e20
+cyl -0.05 0.92 -0.05 0.09 0.09 0.4 8 2858a8
+cyl -0.05 1.32 -0.05 0.06 0.05 0.07 8 1e1e20
+cyl -0.05 0.92 0.18 0.09 0.09 0.4 8 b8bec4 shiny
+cyl -0.05 1.32 0.18 0.06 0.05 0.07 8 1e1e20
+cyl 0.14 0.92 0.34 0.035 0.045 0.3 6 f4f0e8
+box 0 0.6 0 0.18 0.1 0.34 e8c030
+tube -0.22 0.9 -0.4 -0.22 2.1 -0.4 0.018 4 8a8e92
+cyl -0.1 2.02 -0.3 0.7 0.03 0.24 8 d84828
+box 0.185 0.6 0 0.004 0.03 0.3 2a1a10
+
+shape DT_RASPADO_CART
+# The shaved ice cart (raspado, cepillado, frio frio, fresco, minuta): a block of ice under sacking, syrup bottles of
+# every colour in a rack, a hand bell, a little flat roof.
+box 0 0.62 0 0.32 0.26 0.66 3898c0
+box 0.322 0.62 0 0.005 0.08 0.6 f0ece0
+mirrorx
+tyre 0.34 0.33 -0.3 0.31 0.05 12
+tube 0 0 0.55 0 0.36 0.55 0.03 4 4a4e52
+box 0 1.01 -0.32 0.18 0.13 0.22 d8ecf4 shiny
+box 0 1.16 -0.32 0.2 0.03 0.24 a89060
+cyl 0.14 0.9 0.04 0.042 0.042 0.24 6 c82828 glass
+cyl 0.14 1.14 0.04 0.018 0.018 0.08 6 c82828
+cyl 0.14 0.9 0.18 0.042 0.042 0.24 6 e89018 glass
+cyl 0.14 1.14 0.18 0.018 0.018 0.08 6 e89018
+cyl 0.14 0.9 0.32 0.042 0.042 0.24 6 28a848 glass
+cyl 0.14 1.14 0.32 0.018 0.018 0.08 6 28a848
+cyl 0.14 0.9 0.46 0.042 0.042 0.24 6 8838b0 glass
+cyl 0.14 1.14 0.46 0.018 0.018 0.08 6 8838b0
+tube -0.26 0.88 -0.62 -0.26 1.95 -0.62 0.02 4 8a8e92
+tube -0.26 0.88 0.62 -0.26 1.95 0.62 0.02 4 8a8e92
+box 0 2.0 0 0.4 0.04 0.72 e84838
+box 0.405 2.0 0 0.008 0.05 0.72 f0ece0
+
+shape DT_YUYO_STALL
+    home PARAGUAY | 0.003 3 6 | country
+# Paraguay's herb stall for terere: a low table with bundles of fresh and dried herbs, a mortar, a cooler of ice water.
+box 0 0.62 0 0.35 0.03 0.85 8a6a44
+repeat 2 0 0 1.5
+box 0.25 0.3 -0.75 0.035 0.3 0.035 5a4030
+repeat 2 0 0 1.5
+box -0.25 0.3 -0.75 0.035 0.3 0.035 5a4030
+repeat 5 0 0 0.26
+blob 0.1 0.76 -0.66 0.15 0.11 0.11 5a8a3a plain
+repeat 4 0 0 0.26
+blob -0.14 0.76 -0.55 0.13 0.1 0.11 7a9a40 plain
+repeat 3 0 0 0.26
+blob 0.08 0.86 -0.5 0.1 0.08 0.1 7aa048 plain
+cyl 0.05 0.65 0.6 0.09 0.11 0.2 8 6a4a2c
+tube 0.05 0.75 0.6 0.14 1.02 0.66 0.025 5 8a6a44
+box -0.02 0.2 1.1 0.2 0.2 0.18 c83830
+box -0.02 0.43 1.1 0.22 0.035 0.2 f0f0ec
+tube -0.3 0.6 -0.8 -0.3 2.05 -0.8 0.022 4 8a8e92
+cyl -0.15 1.95 -0.7 0.85 0.04 0.3 8 2a7a4a
+
+shape DT_GUARAPO_CART
+# Cuba's guarapo stand: a cane press with its big flywheel, a bundle of peeled cane beside it.
+box -0.05 0.5 0 0.32 0.5 0.55 58a890
+box -0.05 1.03 0 0.36 0.03 0.6 b4bac0 shiny
+box -0.05 1.26 -0.2 0.18 0.2 0.2 4a6a60
+hoop 0.22 1.36 -0.2 0.3 0.035 10 b83028
+tube 0.24 1.08 -0.2 0.24 1.64 -0.2 0.02 3 b83028
+tube 0.24 1.36 -0.48 0.24 1.36 0.08 0.02 3 b83028
+repeat 3 0 0 0.16
+cyl -0.02 1.06 0.14 0.045 0.055 0.14 6 c8d870 glass
+repeat 5 0.04 0 0.07
+tube -0.3 0.05 0.68 -0.28 1.75 0.72 0.025 4 c8b860
+box -0.29 0.8 0.82 0.12 0.02 0.18 6a4a2c
+box 0.28 0.65 0 0.008 0.08 0.45 f8f4e8
+
+shape DT_JA_HANDCART
+    home JAMAICA | 0.003 2 4 | country
+# Jamaica's push cart: a painted plank box on two car tyres with long handles, heaped with green coconuts and fruit.
+box 0 0.62 0 0.34 0.05 0.75 9a6a3e
+box 0.34 0.78 0 0.025 0.13 0.75 2a8a48
+box -0.34 0.78 0 0.025 0.13 0.75 2a8a48
+box 0 0.78 -0.75 0.34 0.13 0.025 e8c020
+box 0 0.78 0.75 0.34 0.13 0.025 e8c020
+mirrorx
+tyre 0.4 0.3 0 0.3 0.1 12
+mirrorx
+tube 0.26 0.62 0.75 0.26 0.86 1.3 0.025 4 6a4a2c
+tube 0 0 -0.66 0 0.6 -0.66 0.03 4 6a4a2c
+repeat 4 0 0 0.3
+blob 0.1 0.84 -0.55 0.14 0.15 0.14 7a9a38 plain
+repeat 3 0 0 0.3
+blob -0.14 0.84 -0.4 0.13 0.14 0.13 8aa440 plain
+repeat 3 0 0 0.24
+blob 0.02 1.04 -0.4 0.11 0.11 0.11 e8b028 plain
+
+shape DT_DOUBLES_CART
+# Trinidad's doubles stand: a painted wooden box on a freight tricycle, buckets of chickpea curry, a big umbrella.
+box 0 0.82 -0.2 0.32 0.26 0.48 e8b820
+box 0 1.1 -0.2 0.34 0.025 0.5 8a5a30
+mirrorx
+tyre 0.36 0.32 -0.3 0.3 0.05 10
+tyre 0 0.3 0.75 0.28 0.05 10
+tube 0 0.62 0.15 0 0.55 0.75 0.025 4 3a3e42
+tube 0 0.55 0.5 0 1.0 0.55 0.022 4 3a3e42
+box 0 1.02 0.55 0.05 0.03 0.12 1e1e20
+cyl -0.06 1.12 -0.42 0.14 0.15 0.26 8 f0f0ec
+cyl -0.06 1.12 -0.1 0.14 0.15 0.26 8 c83830
+box 0.16 1.17 0.14 0.1 0.04 0.1 f4ecd0
+tube -0.28 0.9 0.15 -0.28 2.2 0.15 0.022 4 8a8e92
+cyl -0.1 2.12 0.05 0.95 0.04 0.32 8 d83830
+box 0.325 0.85 -0.2 0.005 0.05 0.36 c83830
+
+shape DT_BB_BUS_STOP
+    home BARBADOS | 0.006 1 3 | country
+# The round red and white bus stop sign of Barbados, which says whether the bus goes to the city or out of it.
+tube 0 0 0 0 2.4 0 0.045 6 8a9096
+tube 0 2.7 -0.02 0 2.7 0.02 0.36 14 c82a2a
+tube -0.025 2.7 0 0.03 2.7 0 0.3 14 f4f2ec
+box 0.032 2.7 0 0.004 0.09 0.3 c82a2a
+text 0.042 2.7 0 0.09 ffffff TO CITY
+cyl 0 0 0 0.17 0.15 0.12 6 a8a49a
+
+shape DT_STANDPIPE
+    home JAMAICA, GRENADA, SAINT VINCENT, SAINT LUCIA, DOMINICA, ANTIGUA AND BARBUDA, SAINT KITTS AND NEVIS, BARBADOS, GUYANA | 0.004 3 6 | country
+# The public standpipe of the Caribbean: a pipe with a brass tap against a concrete post, a basin slab, buckets waiting.
+box -0.1 0.55 0 0.12 0.55 0.14 c4beb0
+box -0.1 1.13 0 0.15 0.04 0.17 2a78a0
+box 0.16 0.06 0 0.3 0.06 0.4 a8a296
+tube 0.02 0.9 0 0.18 0.9 0 0.025 5 8a9096
+tube 0.18 0.9 0 0.18 0.8 0 0.025 5 c8a040
+box 0.14 0.96 0 0.015 0.04 0.05 c8a040
+cyl 0.22 0.12 0.02 0.12 0.15 0.28 8 3868b0
+cyl 0.1 0.0 0.6 0.13 0.16 0.34 8 e8e4da
+cyl 0.0 0.0 -0.56 0.12 0.15 0.3 8 d0a030
+
+shape DT_SPICE_TABLE
+# Grenada's spice seller: a cloth covered table with nutmeg, mace, cinnamon bark and cocoa sticks in little baskets.
+box 0 0.72 0 0.34 0.03 0.8 e8c830
+box 0.34 0.56 0 0.008 0.16 0.8 2a8a48
+repeat 2 0 0 1.4
+box 0 0.36 -0.7 0.3 0.36 0.03 6a4a30
+repeat 4 0 0 0.34
+cyl 0.1 0.75 -0.52 0.11 0.14 0.09 8 a8844c
+repeat 4 0 0 0.34
+blob 0.1 0.86 -0.52 0.1 0.05 0.1 8a5a34 plain
+repeat 2 0 0 0.5
+cyl -0.18 0.75 -0.34 0.09 0.12 0.09 8 a8844c
+repeat 2 0 0 0.5
+blob -0.18 0.86 -0.34 0.08 0.045 0.08 c84a28 plain
+repeat 5 0 0 0.04
+tube 0.22 0.76 0.55 -0.02 0.8 0.55 0.015 4 7a3a20
+box 0.352 0.56 0 0.004 0.04 0.7 ffffff
+
+shape DT_COALPOT
+# A coal pot on the pavement of the Windward Islands: breadfruit and corn roasting over charcoal, a stool beside it.
+cyl 0 0 0 0.14 0.24 0.22 10 4a4640
+cyl 0 0.22 0 0.3 0.3 0.1 10 3a3834
+blob 0 0.34 0 0.2 0.04 0.2 d8581c glow
+blob -0.06 0.46 -0.1 0.13 0.12 0.13 5a5a26 plain
+blob 0.08 0.45 0.1 0.11 0.1 0.11 3a3018 plain
+repeat 3 0 0 0.09
+tube -0.2 0.36 0.06 0.24 0.4 0.06 0.035 5 d8a828
+box 0 0.28 0.68 0.16 0.03 0.16 8a6a44
+repeat 2 0 0 0.24
+box 0 0.13 0.56 0.14 0.13 0.02 5a4030
+box -0.05 0.2 -0.62 0.2 0.2 0.22 8a6a44
+repeat 3 0 0 0.14
+blob -0.05 0.48 -0.76 0.09 0.09 0.09 6a9a30 plain
+
+shape DT_RAIN_VAT
+    home BELIZE, BAHAMAS, KIRIBATI, TUVALU, MARSHALL ISLANDS, NAURU | 0.006 9 15 | country
+# A rainwater tank beside the house (Belize, the Bahamas, the atolls): a ribbed tank on a block stand, its downpipe.
+box 0 0.25 0 0.45 0.25 0.6 b8b2a4
+cyl 0 0.5 0 0.45 0.45 1.4 12 38584a
+repeat 4 0 0.36 0
+cyl 0 0.62 0 0.465 0.465 0.05 12 2c463a
+cyl 0 1.9 0 0.46 0.12 0.18 12 38584a
+tube -0.3 2.6 0.3 -0.1 2.05 0.1 0.045 5 c8ccc8
+tube -0.3 2.6 0.3 -0.3 2.6 1.2 0.05 5 c8ccc8
+tube 0.42 0.7 0 0.56 0.7 0 0.025 4 c8a040
+
+shape DT_WHEELIE_BIN
+# The wheeled household bins of Australia and New Zealand put out at the kerb: dark green bodies with red and yellow lids.
+box 0 0.55 -0.34 0.3 0.45 0.26 2a4236
+box 0 1.02 -0.34 0.34 0.04 0.29 b83028
+box 0 0.55 0.34 0.3 0.45 0.26 2a4236
+box 0 1.02 0.34 0.34 0.04 0.29 e8c020
+box -0.36 1.0 -0.34 0.03 0.02 0.22 1e2a24
+box -0.36 1.0 0.34 0.03 0.02 0.22 1e2a24
+tyre -0.28 0.1 -0.52 0.1 0.05 8
+tyre -0.28 0.1 -0.16 0.1 0.05 8
+tyre -0.28 0.1 0.16 0.1 0.05 8
+tyre -0.28 0.1 0.52 0.1 0.05 8
+
+shape DT_BUBBLER
+# The Australian bubbler: a steel drinking fountain on a post, a bowl for the dog at its foot.
+cyl 0 0 0 0.09 0.07 0.95 10 8a9298 shiny
+cyl 0 0.95 0 0.09 0.22 0.14 12 b8c0c6 shiny
+cyl 0 1.085 0 0.19 0.19 0.01 12 5a6468
+tube 0.12 1.08 0 0.04 1.2 0 0.018 5 b8c0c6 shiny
+box -0.1 0.72 0 0.03 0.05 0.05 2a5a88
+cyl 0.02 0 0.3 0.1 0.14 0.08 10 b8c0c6 shiny
+box 0 0.01 0 0.3 0.01 0.4 8a867e
+
+shape DT_NZ_LETTERBOXES
+    home NEW ZEALAND | 0.006 3 6 | country
+# A row of New Zealand letterboxes at the street: each house its own little box on a post, no two alike.
+tube 0 0 -0.6 0 0.95 -0.6 0.04 4 7a5a3c
+box 0 1.08 -0.6 0.2 0.13 0.16 b83830
+gable 0 1.21 -0.6 0.22 0.18 0.1 0 7a2a24 b83830
+box 0.201 1.12 -0.6 0.004 0.015 0.1 1e1e1e
+tube 0 0 0 0 0.9 0 0.04 4 7a5a3c
+tube -0.18 1.04 0 0.18 1.04 0 0.14 10 e8e4da
+box 0.182 1.05 0 0.004 0.015 0.08 1e1e1e
+tube 0 0 0.6 0 1.0 0.6 0.04 4 7a5a3c
+box 0 1.13 0.6 0.2 0.13 0.19 3a6a58
+box 0 1.27 0.6 0.23 0.015 0.21 2a4a3e
+box 0.201 1.17 0.6 0.004 0.015 0.11 1e1e1e
+
+shape DT_US_STREET_SIGN
+# The American street corner: a galvanised post with two green name blades crossing on top and a red octagon below.
+tube 0 0 0 0 3.3 0 0.04 6 9aa0a6
+box 0 3.42 0 0.012 0.11 0.55 1a6a40
+box 0 3.64 0 0.55 0.11 0.012 1a6a40
+text 0.02 3.42 0 0.13 ffffff MAIN ST
+tube 0.02 2.5 0 0.05 2.5 0 0.38 8 b8282a
+text 0.062 2.5 0 0.2 ffffff STOP
+
+shape DT_HYDRANT_FLAG
+    home CANADA | 0.004 0.5 3 | town
+# A Canadian hydrant with its tall spring marker, so the plough finds it under the snow.
+cyl 0 0 0 0.19 0.19 0.08 10 c8b028
+cyl 0 0.08 0 0.14 0.14 0.55 10 d8c030
+cyl 0 0.63 0 0.17 0.17 0.07 10 b83028
+dome 0 0.7 0 0.14 0.12 b83028
+tube -0.2 0.42 0 0.2 0.42 0 0.07 8 d8c030
+tube 0 0.42 0 0 0.42 0.22 0.07 8 d8c030
+tube -0.14 0.6 0 -0.14 2.0 0 0.012 4 3a3e42
+box -0.14 2.05 0 0.02 0.07 0.02 e85020
+box -0.14 1.85 0 0.015 0.05 0.015 f0f0ec
+
+shape DT_RUBBISH_STAND
+    home SAMOA, TONGA, MICRONESIA, PALAU | 0.012 2 4 | country
+# The raised rubbish stand of Samoa and its neighbours: a rack on legs at the roadside, out of reach of dogs and pigs.
+repeat 2 0 0 1.0
+tube 0.3 0 -0.5 0.3 1.0 -0.5 0.045 5 8a8478
+repeat 2 0 0 1.0
+tube -0.3 0 -0.5 -0.3 1.0 -0.5 0.045 5 8a8478
+box 0 1.0 0 0.38 0.025 0.62 6a5a44
+repeat 2 0 0 1.24
+box 0 1.3 -0.62 0.38 0.02 0.02 6a5a44
+box 0.38 1.3 0 0.02 0.02 0.62 6a5a44
+box -0.38 1.3 0 0.02 0.02 0.62 6a5a44
+repeat 2 0 0 1.24
+tube 0.37 1.0 -0.61 0.37 1.3 -0.61 0.02 4 6a5a44
+repeat 2 0 0 1.24
+tube -0.37 1.0 -0.61 -0.37 1.3 -0.61 0.02 4 6a5a44
+blob -0.05 1.2 -0.25 0.22 0.2 0.24 2c3038 plain
+blob 0.06 1.15 0.25 0.18 0.14 0.2 6a7a48 plain
+
+shape DT_KIAKIA
+    home KIRIBATI | 0.02 7 14 | country
+# A kiakia of Kiribati: a small raised platform of coconut wood with a low thatched gable roof, open on all sides.
+repeat 2 0 0 2.6
+box 1.0 0.3 -1.3 0.07 0.3 0.07 6a5038
+repeat 2 0 0 2.6
+box -1.0 0.3 -1.3 0.07 0.3 0.07 6a5038
+box 0 0.66 0 1.15 0.06 1.5 a8885c
+box 0 0.73 0 1.05 0.012 1.4 c8b078
+repeat 2 0 0 2.6
+tube 1.0 0.7 -1.3 1.0 1.85 -1.3 0.05 5 6a5038
+repeat 2 0 0 2.6
+tube -1.0 0.7 -1.3 -1.0 1.85 -1.3 0.05 5 6a5038
+gable 0 1.85 0 1.15 1.5 0.75 0.3 9a8450 8a7444
+box 0.3 0.85 0.5 0.22 0.1 0.3 3a78a0
+
+shape DT_TARO_BUNDLES
+    home FIJI, VANUATU, SOLOMON ISLANDS, PAPUA NEW GUINEA, TONGA, SAMOA | 0.004 2 5 | country
+# A roadside table of the Pacific with root crops in woven coconut baskets and a bundle of dried kava root (Fiji).
+box 0 0.55 0 0.38 0.035 0.85 8a6a44
+repeat 2 0 0 1.5
+box 0 0.26 -0.75 0.32 0.26 0.04 6a4a30
+repeat 3 0 0 0.5
+cyl 0.02 0.59 -0.55 0.15 0.22 0.2 8 7a8a40
+repeat 3 0 0 0.5
+blob 0.04 0.83 -0.55 0.17 0.11 0.17 4a3428 plain
+repeat 3 0 0 0.5
+blob -0.06 0.92 -0.47 0.1 0.09 0.12 46342a plain
+repeat 6 0 0 0.05
+tube -0.3 0.05 0.95 -0.12 0.95 0.9 0.02 4 8a7658
+box -0.21 0.55 1.06 0.08 0.03 0.18 c8b078
+
+# ---- Village houses ----
+
+shape DT_NORTE_HOUSE
+# The low flat roofed house of northern Mexico: painted block (key A), a parapet, barred windows, the water tank on top.
+box 0 1.55 0 3 1.55 4.6 A
+box 0 3.22 0 3.08 0.12 4.68 A:0.82
+box 0 0.35 0 3.03 0.35 4.63 A:0.65
+box 3.02 1.1 -1.4 0.03 1.1 0.55 5a3a28
+casements 3 1.0 4.4 0 -1 4.4 1.4 2 1 1.0 1.0 e8e4d8 lit 0.35 bar
+casements 3 1.0 -2.4 0 -1 2.0 1.4 1 1 0.9 1.0 e8e4d8 lit 0.3 bar
+casements -3 1.0 -4.6 1 0 6 1.4 2 1 0.8 0.9 e8e4d8 lit 0.2
+casements 3 1.0 4.6 -1 0 6 1.4 2 1 0.8 0.9 e8e4d8 lit 0.2
+box -1.4 3.55 -2.4 0.6 0.22 0.6 b0aca0
+cyl -1.4 3.77 -2.4 0.6 0.6 1.0 10 2a2a2e
+dome -1.4 4.77 -2.4 0.6 0.25 2a2a2e
+box 3.03 2.35 -1.4 0.07 0.05 0.9 A:0.7
+
+shape DT_SIERRA_HOUSE
+# The plank house of the northern sierra: upright boards (key A), a steep tin roof (key B), a stone chimney, a porch.
+box -0.4 1.5 0 2.6 1.5 4.2 A
+gable -0.4 3.0 0 2.6 4.2 1.6 0.35 B A
+repeat 9 0 0 1.0
+box 2.215 1.5 -4.0 0.012 1.5 0.04 A:0.72
+box 2.23 1.0 0 0.03 1.0 0.5 4a3424
+casements 2.23 0.95 3.6 0 -1 2.6 1.3 1 1 0.9 0.9 e0dcc8 lit 0.35
+casements 2.23 0.95 -1.0 0 -1 2.6 1.3 1 1 0.9 0.9 e0dcc8 lit 0.3
+quad 3.6 2.4 4.4 3.6 2.4 -4.4 2.2 2.9 -4.4 2.2 2.9 4.4 B:0.85
+repeat 4 0 0 2.6
+tube 3.45 0 -3.9 3.45 2.45 -3.9 0.09 5 6a4a30
+box -0.4 0.2 0 2.66 0.2 4.26 8a847a
+box -1.2 2.6 4.45 0.45 2.6 0.3 9a948a
+
+shape DT_CUSCO_HOUSE
+# A two storey adobe house of the Cusco valleys and the Titicaca shore: earth walls (key A) on fieldstone, a red tile
+# roof (key B) with the pair of little clay bulls on its ridge, a wooden balcony.
+box 0 2.4 0 2.5 2.4 4.0 A
+box 0 0.45 0 2.55 0.45 4.05 827a70
+gable 0 4.8 0 2.5 4.0 1.35 0.3 B A
+box 2.52 1.05 -1.0 0.03 1.05 0.55 2a5a88
+casements 2.5 0.95 3.6 0 -1 2.6 1.3 1 1 0.8 0.9 2a5a88 lit 0.3
+repeat 2 0 0 5.0
+tube 2.98 0 -2.5 2.98 2.55 -2.5 0.07 5 6a4a30
+box 2.75 2.55 0 0.3 0.06 2.6 6a4a30
+railing 3.02 2.6 -2.55 0 1 5.1 0.85 6a4a30 8
+casements 2.5 2.75 3.4 0 -1 6.8 1.5 3 1 0.8 1.2 2a5a88 lit 0.35
+casements -2.5 2.9 -3.6 1 0 4 1.2 1 1 0.6 0.7 6a4a30 lit 0.2
+box 0 6.28 -0.28 0.09 0.12 0.17 a84a28
+box 0 6.46 -0.14 0.07 0.08 0.08 a84a28
+box 0 6.28 0.28 0.09 0.12 0.17 a84a28
+box 0 6.46 0.14 0.07 0.08 0.08 a84a28
+
+shape DT_RAMADA_HOUSE
+# A house of the Argentine north and Cuyo: adobe (key A) with a flat roof of cane and mud, a shade roof of branches on
+# posts before it, a clay oven beside.
+box -1.0 1.45 0 2.2 1.45 3.8 A
+box -1.0 2.98 0 2.36 0.1 3.96 8a7450
+box 1.22 1.0 -0.6 0.03 1.0 0.5 5a4028
+casements 1.2 1.0 3.4 0 -1 2.6 1.1 1 1 0.8 0.8 6a4a30 lit 0.3
+casements 1.2 1.0 -1.8 0 -1 1.6 1.1 1 1 0.7 0.8 6a4a30 lit 0.25
+repeat 3 0 0 3.2
+tube 3.4 0 -3.2 3.45 2.45 -3.2 0.09 5 6a5038
+box 2.35 2.5 0 1.15 0.07 3.5 8a7446
+repeat 7 0 0 1.05
+tube 1.2 2.62 -3.2 3.48 2.6 -3.05 0.06 4 6a5a3a
+dome 1.6 0.7 5.2 0.85 0.8 b89870
+box 1.6 0.35 5.2 0.85 0.35 0.85 a88058
+box 2.4 0.95 5.2 0.05 0.22 0.22 2a1c12
+
+shape DT_PAMPA_HOUSE
+# The farmhouse of the Argentine plains: a long low brick or plastered house (key A) under corrugated iron (key B) with
+# a deep gallery on thin iron posts, tall shuttered doors.
+box -0.9 1.65 0 2.3 1.65 5.4 A
+hip -0.9 3.3 0 2.3 5.4 1.0 0.2 B
+quad 3.7 2.6 5.6 3.7 2.6 -5.6 1.4 3.25 -5.6 1.4 3.25 5.6 B:0.88
+repeat 5 0 0 2.7
+tube 3.55 0 -5.4 3.55 2.65 -5.4 0.05 5 2a4a3a
+box 2.5 0.09 0 1.15 0.09 5.5 9a5a40
+box 1.42 1.25 -3.2 0.03 1.25 0.5 2a6a50
+box 1.42 1.25 0 0.03 1.25 0.5 2a6a50
+box 1.42 1.25 3.2 0.03 1.25 0.5 2a6a50
+casements 1.4 0.9 2.4 0 -1 1.6 1.7 1 1 0.7 1.3 e8e4d8 lit 0.35 shutters 2a6a50
+casements 1.4 0.9 -0.8 0 -1 1.6 1.7 1 1 0.7 1.3 e8e4d8 lit 0.3 shutters 2a6a50
+casements -3.2 1.0 -5.0 1 0 4.6 1.4 2 1 0.6 0.9 e8e4d8 lit 0.2
+box -2.0 4.2 2.8 0.25 0.6 0.25 A:0.85
+
+shape DT_TX_RANCH
+# A West Texas ranch house: rough limestone (key A), a standing seam tin roof (key B) that runs out over a deep porch.
+box -0.6 1.5 0 2.6 1.5 5.2 A
+gable -0.6 3.0 0 2.6 5.2 1.2 0.2 B A
+quad 4.0 2.45 5.4 4.0 2.45 -5.4 2.0 2.98 -5.4 2.0 2.98 5.4 B:0.9
+repeat 5 0 0 2.6
+box 3.85 1.22 -5.2 0.08 1.25 0.08 7a5a3c
+box 3.0 0.14 0 1.05 0.14 5.3 8a6a48
+box 2.02 1.2 0 0.03 1.2 0.55 6a3a2a
+casements 2 0.9 4.6 0 -1 3.4 1.4 2 1 0.9 1.1 e8e4d8 lit 0.35 head 8a7a60
+casements 2 0.9 -1.2 0 -1 3.4 1.4 2 1 0.9 1.1 e8e4d8 lit 0.3 head 8a7a60
+box -0.6 2.2 5.45 0.5 2.2 0.25 A:0.85
+repeat 4 0 0 2.4
+box -3.22 1.7 -3.6 0.02 0.12 0.5 A:0.8
+
+shape DT_STONE_COTTAGE
+# A settler's cottage of dressed stone (Barossa bluestone, Otago schist; key A), corrugated iron (key B), a straight
+# verandah, a chimney at each end.
+box -0.6 1.6 0 2.4 1.6 4.2 A
+gable -0.6 3.2 0 2.4 4.2 1.7 0.15 B A
+quad 3.4 2.5 4.3 3.4 2.5 -4.3 1.8 2.95 -4.3 1.8 2.95 4.3 B:0.85
+repeat 4 0 0 2.75
+tube 3.28 0 -4.12 3.28 2.5 -4.12 0.045 5 ece8dc
+box 2.6 0.08 0 0.8 0.08 4.3 8a847a
+box 1.82 1.15 0 0.03 1.15 0.5 4a3428
+casements 1.8 0.85 3.5 0 -1 2.4 1.5 1 1 0.95 1.25 f0ece0 lit 0.35 sill d8d0c0
+casements 1.8 0.85 -1.1 0 -1 2.4 1.5 1 1 0.95 1.25 f0ece0 lit 0.3 sill d8d0c0
+box -0.6 4.6 3.95 0.35 0.8 0.25 A:0.85
+box -0.6 4.6 -3.95 0.35 0.8 0.25 A:0.85
+
+shape DT_PALM_APSE
+# A house of the Huasteca and the Gulf lowlands: walls of upright poles and clay (key A), rounded ends, a tall thatch.
+box 0 1.1 0 2.2 1.1 2.8 A
+cyl 0 0 -2.8 2.2 2.2 2.2 10 A
+cyl 0 0 2.8 2.2 2.2 2.2 10 A
+gable 0 2.2 0 2.24 2.8 2.3 0.1 a89258 98824c
+cyl 0 2.2 -2.8 2.26 0.05 2.3 10 a89258
+cyl 0 2.2 2.8 2.26 0.05 2.3 10 a89258
+box 2.22 0.95 0 0.03 0.95 0.5 5a4028
+box 2.22 1.25 1.7 0.02 0.35 0.35 3a2c20
+box 2.22 1.25 -1.7 0.02 0.35 0.35 3a2c20
+repeat 8 0 0 0.6
+box 2.212 1.1 -2.1 0.006 1.1 0.02 A:0.7
