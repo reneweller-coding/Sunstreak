@@ -17,7 +17,7 @@ between continents and to the islands you drive along the sea floor in a glass t
 train under the Channel.
 
 **Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. Everything you see and hear is made by
-the program itself: the low-poly world, the sky, the stroke font, the engines and thirty-one radio stations that
+the program itself: the low-poly world, the sky, the stroke font, the engines and fifty radio stations that
 compose their music as you listen. No textures, no samples, no recordings: the game is one file of 53 MB.
 
 ![Tokyo at night: stage one of a world tour](docs/screenshots/tokyo-night.jpg)
@@ -123,8 +123,8 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 - **Life on the road.** Hitchhikers and courier jobs, local heroes who challenge you in their own language, patrol
   cars that give chase, fast trains to race along their viaducts, airliners landing across the road, festivals from
   Holi to the Christmas markets, monsoon floods and snow walls.
-- **Thirty-one radio stations,** every track composed from its own seed (koto, bollywood, samba, tango, gamelan,
-  schlager ...), engines of four, eight and twelve cylinders with the Doppler of the traffic, 75 awards, a
+- **Fifty radio stations,** every track composed from its own seed (koto, bollywood, samba, tango, gamelan,
+  flamenco, bhangra, zydeco, soukous ...), engines of four, eight and twelve cylinders with the Doppler of the traffic, 75 awards, a
   championship, rallies and journeys, a Track Lab whose codes friends can share, ghosts of your best drives.
 - **Drifts and slipstreams.** Taken near the limit, a bend turns the car's nose in, its tail out, smokes the outer
   tyre and leaves black marks on the asphalt; a drift scores and, with its feel on, fills the boost.
@@ -542,7 +542,7 @@ sea in the Florida Keys and the Maldives.
 
 ## Radio
 
-Thirty-one generated stations, every track composed from its own seed and named. Genres: Sunset FM (synthwave),
+Fifty generated stations, every track composed from its own seed and named. Genres: Sunset FM (synthwave),
 Turbo House, Amiga Techno (acid bass, tracker arpeggios), Trance Gate, Jungle Pressure (drum and bass), 8-Bit Racer
 (chiptune), Fusion Drive (funk fusion), Big Beat, Route 66 Radio (twang, harmonica, train beat) and Lo-Fi Cruise.
 Regions: City Pop FM, Koto Wave (koto, ney, taiko), Bollywood Express (sitar, tabla, tanpura), Desert Caravan (oud,
@@ -553,9 +553,20 @@ Neon (Korea), Fado Noite (Portugal: guitars, hardly any drums), Schlager Express
 Polka Parade (Poland, Czechia, Slovakia) and Afrobeat Lagos (Nigeria, Ghana, Benin, Togo: horns, organ, a long
 groove). Driving into a new region or country, the station sings its jingle and says where it plays from (LIVE FROM
 BAVARIA, GERMANY).
+
+Nineteen more belong to single regions, each with its own metre, scale and instruments: Patio Doce (Andalusia:
+flamenco in twelve, palmas, cajon), Dhol Dhamaka (the Punjab: bhangra with dhol and tumbi), Bayou Squeezebox
+(Louisiana: zydeco and cajun, accordion and rubboard), Ridge Pickers (Appalachia: bluegrass), Alm and Brass (Bavaria,
+Austria: brass and zither in three), Tarantella Sole (southern Italy: mandolins in six eighths), Son y Clave (Cuba:
+son and salsa), Dub Harbour (Jamaica: reggae and dub), Cumbia Costera (Colombia, the coast of Peru), Forro do Sertao
+(north-eastern Brazil), Rai Corniche (Algeria), Anatolian Saz (Turkey: saz and davul), Santur Garden (Iran: santur
+and tombak), Jade Zither (southern China: guzheng and erhu), Addis Groove (Ethiopian jazz), Seben Soukous (the Congos:
+rumba and soukous), Sabar Dakar (Senegal: mbalax), Slack Key Shore (Hawaii) and Taverna Nine (Greece: bouzouki in nine
+and seven). Which places play them in AUTO stands in `data/radio.txt`, by place, region and country.
 A track picks its tempo, key, scale or mode (from major and minor to Hijaz, Bhairav, hirajoshi and pelog), chord
 progression, two melodies, a lead instrument and an arrangement of 32 to 64 bars with fills and risers. In AUTO the
-station follows the place: the countryside plays its region, cities and motorways their genre. M (gamepad: View)
+station follows the place: the countryside plays its region, cities and motorways their genre, and a place
+`data/radio.txt` names plays that station, town or not (motorways excepted). M (gamepad: View)
 switches the station, N skips to the next track; Settings > Radio and the pause menu do the same.
 
 The generated stations follow the race: with little time left, or on the last kilometre of a race, a driving layer

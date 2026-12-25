@@ -1,6 +1,6 @@
 /**
  * @file Music.h
- * @brief The generative soundtrack: thirty-one radio stations, each a style, each track composed from a seed.
+ * @brief The generative soundtrack: fifty radio stations, each a style, each track composed from a seed.
  *
  * Eight genre stations (synthwave, house, acid techno, trance, drum and bass, chiptune, funk fusion, big beat), sixteen
  * that carry a region's colours (city pop, koto, Bollywood, desert maqam, afrobeat, samba, tango, the Andes, Caribbean
@@ -8,6 +8,8 @@
  * its tempo, key, scale or mode, chord progression, two melodies with their rhythms, one of the style's lead
  * instruments and an arrangement of 32 to 64 bars with fills, crashes and risers; the arrangement loops until the next
  * track. A request crossfades to a new track.
+ *
+ * The nineteen behind those are the musical manners of single regions; MusicRegions.h plays them.
  *
  * Runs on the audio thread; nothing here allocates after the constructor.
  *
@@ -20,13 +22,17 @@
 
 #include <array>
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <vector>
 
 namespace sunstreak
 {
 
-constexpr int StationCount = 31;   ///< generated stations
+constexpr int ClassicStations = 31;   ///< the stations of this file's kit
+constexpr int StationCount = 50;      ///< generated stations: those and the regional ones of MusicRegions.h
+
+class RegionBand;
 
 /** @name Stations with a region (the biomes' AUTO choice) */
 ///@{
@@ -94,6 +100,8 @@ class MusicSynth
 public:
     /** @brief Allocates the delay lines, strings and reverb. */
     MusicSynth();
+    /** @brief Frees the band. */
+    ~MusicSynth();
 
     /**
      * @brief Crossfades to a new track: the current one fades out, then the new one starts.
@@ -127,6 +135,12 @@ public:
     bool audible() const { return m_gain > 0.05f; }
 
     bool m_beatNow = false;   ///< set for the one sample on which a beat began
+
+    /**
+     * @brief The band of the regional stations, for the tests.
+     * @return it
+     */
+    const RegionBand &regionBand() const { return *m_band; }
 
     /**
      * @brief Renders one stereo sample.
@@ -164,6 +178,13 @@ private:
 
     /** @brief Triggers what happens on the current sixteenth. */
     void onStep();
+
+    /**
+     * @brief Renders one sample of a regional station's band, with the echo and the reverb of this synth.
+     * @param[out] l  left
+     * @param[out] r  right
+     */
+    void tickBand( float &l, float &r );
 
     /**
      * @brief Triggers the bass on a step.
@@ -348,6 +369,9 @@ private:
     dsp::Svf   m_tHatF;       ///< the tension hats' filter
     dsp::Noise m_tN;          ///< their own noise, so the groove stays as it was
 
+    float                       m_dcIn[2] = {};    ///< the band's DC blocker: the last inputs
+    float                       m_dcOut[2] = {};   ///< and outputs
+    std::unique_ptr<RegionBand> m_band;    ///< plays the stations from ClassicStations on
     std::vector<float> m_delayL;           ///< the ping-pong echo, left
     std::vector<float> m_delayR;           ///< and right
     size_t             m_di = 0;           ///< echo write index

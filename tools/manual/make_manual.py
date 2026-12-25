@@ -350,7 +350,7 @@ def main():
 <h1>SUNSTREAK</h1><p class="sub">The manual &middot; version {ver}</p>
 <img class="hero" src="{picture('cover', 1600)}" alt="">
 <p class="facts">{stat['places']} places &middot; {stat['countries']} countries and territories &middot; {stat['legends'].lower()} legendary roads
-&middot; thirty-one radio stations</p></div>
+&middot; fifty radio stations</p></div>
 <div class="toc"><h2>Contents</h2><ol>{''.join(toc)}</ol></div>"""
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sunstreak Manual</title><style>{CSS}</style></head>
 <body>{cover}{''.join(body)}</body></html>"""

@@ -1,9 +1,11 @@
 /**
  * @file Music.cpp
- * @brief The twenty-six radio stations: styles, scales, rhythms, instruments, arrangements, echo and reverb.
+ * @brief The first thirty-one radio stations: styles, scales, rhythms, instruments, arrangements, echo and reverb.
  * @author Rene Weller
  */
 #include "Music.h"
+
+#include "MusicRegions.h"
 
 #include <algorithm>
 #include <cmath>
@@ -581,10 +583,10 @@ Style style( const char *name, float lo, float hi, DrumsE d, PercE p, BassE b, C
  * @brief Builds the stations.
  * @return all of them
  */
-std::array<Style, StationCount> buildStyles()
+std::array<Style, ClassicStations> buildStyles()
 {
     using ScaleT = ScaleE;
-    std::array<Style, StationCount> st;
+    std::array<Style, ClassicStations> st;
     Style                          *s = nullptr;
 
     s = &( st[0] = style( "SUNSET FM", 100, 112, DrumsE::SYNTHWAVE, PercE::NONE, BassE::OCTAVE, ChordE::SAW,
@@ -788,7 +790,7 @@ std::array<Style, StationCount> buildStyles()
  * @brief The stations.
  * @return their styles
  */
-const std::array<Style, StationCount> &styles()
+const std::array<Style, ClassicStations> &styles()
 {
     static const auto s = buildStyles();
     return s;
@@ -875,7 +877,8 @@ float osc( float &ph, float f )
 
 const char *stationName( int station )
 {
-    return styles()[static_cast<size_t>( std::clamp( station, 0, StationCount - 1 ) )].m_name;
+    const int s = std::clamp( station, 0, StationCount - 1 );
+    return s < ClassicStations ? styles()[static_cast<size_t>( s )].m_name : regionStationName( s - ClassicStations );
 }
 
 std::string trackTitle( uint64_t seed )
@@ -910,7 +913,10 @@ MusicSynth::MusicSynth()
                       &m_chordVoice[3], &m_tanpura } )
         v->m_string.assign( StringLength, 0.0f );
     for ( float &d : m_strumDelay ) d = -1.0f;
+    m_band = std::make_unique<RegionBand>();
 }
+
+MusicSynth::~MusicSynth() = default;
 
 void MusicSynth::request( uint64_t seed, int station )
 {
@@ -977,6 +983,15 @@ void MusicSynth::compose( Rng &r, int8_t *out, int rhythm, int low, int high )
 void MusicSynth::start( uint64_t seed, int station )
 {
     m_station = std::clamp( station, 0, StationCount - 1 );
+    if ( m_station >= ClassicStations )
+    {
+        m_band->start( seed, m_station - ClassicStations );
+        m_bpm = m_band->bpm();
+        m_clock = 0.0;
+        m_on = true;
+        m_pending = false;
+        return;
+    }
     const Style &st = styles()[static_cast<size_t>( m_station )];
     Rng          r( seed * 2654435761ull + 17 );
     m_bpm = std::round( st.m_bpmMin + ( st.m_bpmMax - st.m_bpmMin ) * r.uniform() );
@@ -1980,6 +1995,11 @@ void MusicSynth::tick( float &l, float &r )
         m_gain += ( ( m_on ? 1.0f : 0.0f ) - m_gain ) * 0.00004f;
     }
     if ( m_gain < 1e-4f && !m_on ) return;
+    if ( m_station >= ClassicStations )
+    {
+        tickBand( l, r );
+        return;
+    }
     const Style &st = styles()[static_cast<size_t>( m_station )];
 
     // Sixteenths with swing on the odd ones.
@@ -2062,6 +2082,67 @@ void MusicSynth::tick( float &l, float &r )
     const float g = m_gain * 0.5f * st.m_trim;
     l = ( mid + counter * 0.7f + perc * 1.15f + dl * 0.6f + rl ) * g;
     r = ( mid + counter * 1.3f + perc * 0.85f + dr * 0.6f + rr ) * g;
+}
+
+void MusicSynth::tickBand( float &l, float &r )
+{
+    const BandSample b = m_band->tick();
+    m_beatNow = b.m_beat;
+    // The tension's hats and alarm, on the sixteenths of the band's tempo.
+    m_tension += ( m_tensionTarget - m_tension ) * 0.00002f;
+    const double sixteenth = static_cast<double>( SampleRate ) * 15.0 / static_cast<double>( m_bpm );
+    if ( ( m_clock += 1.0 ) >= sixteenth )
+    {
+        m_clock -= sixteenth;
+        ++m_step;
+        if ( m_tension > 0.05f )
+        {
+            m_tHatT = 0.0f;
+            m_tHatF.set( 7500.0f, 0.9f );
+            if ( m_step % 2 == 0 )
+            {
+                m_tBlipT = 0.0f;
+                m_tBlipF = mtof( static_cast<float>( m_step % 4 == 0 ? 81 : 88 ) );
+            }
+        }
+    }
+    float tense = 0.0f;
+    if ( m_tension > 0.01f )
+    {
+        if ( m_tHatT < 0.2f )
+        {
+            tense += m_tHatF.high( m_tN.next() ) * std::exp( -m_tHatT * 60.0f ) * 0.45f;
+            m_tHatT += 1.0f / SampleRate;
+        }
+        if ( m_tBlipT < 0.3f )
+        {
+            tense += pulse( m_tBlipPh, m_tBlipF, 0.25f ) * std::exp( -m_tBlipT * 14.0f ) * 0.4f;
+            m_tBlipT += 1.0f / SampleRate;
+        }
+        tense *= m_tension * 0.6f;
+    }
+    const size_t n = m_delayL.size();
+    const size_t len = std::min( n - 1, static_cast<size_t>( std::max( 1, m_band->echoSamples() ) ) );
+    const size_t rd = ( m_di + n - len ) % n;
+    const float  dl = m_delayL[rd], dr = m_delayR[rd];
+    m_delayL[m_di] = b.m_echo + dr * 0.38f;
+    m_delayR[m_di] = dl * 0.38f;
+    m_di = ( m_di + 1 ) % n;
+    float rl = 0.0f, rr = 0.0f;
+    reverb( b.m_reverb, rl, rr );
+    const float in[2] = { b.m_left + tense + dl * 0.6f + rl, b.m_right + tense + dr * 0.6f + rr };
+    float       out[2];
+    for ( int i = 0; i < 2; ++i )
+    {
+        // No DC (a high-pass far below the bass), and the drums' peaks rounded off before full scale.
+        m_dcOut[i] = in[i] - m_dcIn[i] + 0.9975f * m_dcOut[i];
+        m_dcIn[i] = in[i];
+        const float x = m_dcOut[i] * m_gain * 0.5f;
+        const float a = std::abs( x );
+        out[i] = a <= 0.6f ? x : std::copysign( 0.6f + 0.35f * std::tanh( ( a - 0.6f ) / 0.35f ), x );
+    }
+    l = out[0];
+    r = out[1];
 }
 
 }   // namespace sunstreak

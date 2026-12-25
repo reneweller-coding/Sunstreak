@@ -2,7 +2,7 @@
 
 Sunstreak is an arcade racer in the spirit of the old 16-bit road games: a low camera, a road that bends, climbs and throws you over crests, traffic to slice through, and a clock that only the checkpoints refill. The road is never the same twice. It is generated as you drive, five metres at a time, from a seed, and it carries you round the world: [stat places] places in [stat countries] countries and territories, every member of the United Nations among them, the big countries state by state and province by province, through the seasons and their festivals, across the seas in glass tunnels on the sea floor and over the passes in numbered hairpins.
 
-Everything you see and hear is made by the program itself: the low-poly world, the sky, the stroke font, the engines with four, eight or twelve cylinders, and thirty-one radio stations that compose their tracks as you listen.
+Everything you see and hear is made by the program itself: the low-poly world, the sky, the stroke font, the engines with four, eight or twelve cylinders, and fifty radio stations that compose their tracks as you listen.
 
 This manual tells you how to drive, what the screen shows, what the modes are, and what you will meet on the road. The pictures are taken by the game itself.
 
@@ -347,7 +347,7 @@ The air is as clean or as dirty as the place's pollution index says: over Delhi,
 
 # The radio
 
-Thirty-one generated stations, every track composed from its own seed and named: its tempo, key and scale (from major and minor to Hijaz, Bhairav, hirajoshi and pelog), its chord progression, two melodies, a lead instrument and an arrangement of 32 to 64 bars with fills and risers.
+Fifty generated stations, every track composed from its own seed and named: its tempo, key and scale (from major and minor to Hijaz, Bhairav, hirajoshi and pelog), its chord progression, two melodies, a lead instrument and an arrangement of 32 to 64 bars with fills and risers. Nineteen of them belong to single regions (flamenco in Andalusia, bhangra in the Punjab, zydeco in Louisiana, reggae in Jamaica, soukous on the Congo and more) and play there in AUTO.
 
 - **Genres**: Sunset FM (synthwave), Turbo House, Amiga Techno, Trance Gate, Jungle Pressure (drum and bass), 8-Bit Racer (chiptune), Fusion Drive, Big Beat, Route 66 Radio and Lo-Fi Cruise.
 - **Regions**: City Pop FM, Koto Wave, Bollywood Express, Desert Caravan, Afro Highway, Samba Avenida, Tango Turbo, Andes Wind, Caribbean Steel, Mariachi Motor, Celtic Coast, Balkan Brass, Gamelan Drive, Outback Drone, Steppe Rider, Nordic Night, K-Pop Neon, Fado Noite, Schlager Express, Polka Parade and Afrobeat Lagos.

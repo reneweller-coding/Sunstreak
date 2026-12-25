@@ -11,6 +11,7 @@
 
 #include "MathUtil.h"
 #include "Music.h"
+#include "RadioPlaces.h"
 #include "WorldBuilder.h"
 
 #include <algorithm>
@@ -46,6 +47,7 @@ void addWorldBiomes( std::vector<BiomeDef> &b )
     }
     b[static_cast<size_t>( BiomeT::BRITTANY )].m_station = StationCeltic;
     b[static_cast<size_t>( BiomeT::RIO )].m_station = StationSamba;
+    applyRadio( b );   // regions and single places with a music of their own (data/radio.txt)
 }
 
 Environment environmentAtHour( const Environment &place, float hour )
