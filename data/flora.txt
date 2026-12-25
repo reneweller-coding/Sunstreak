@@ -853,3 +853,6 @@ p | BROADLEAF | place:CHARLEVOIX, MUSKOKA | birch | 0.3
 p | SPRUCE | place:HAIDA_GWAII | douglas fir | 1
 p | PALM | place:BAY_ISLANDS, COCKPIT_COUNTRY, MOSQUITO_COAST | coconut palm | 1
 p | PINE | place:MOSQUITO_COAST | aleppo pine | 1
+# --- Own L15
+p | CACTUS | place:ELQUI | organ pipe | 1
+p | PALM | place:VEADEIROS, JALAPAO, CANO_CRISTALES | buriti | 1

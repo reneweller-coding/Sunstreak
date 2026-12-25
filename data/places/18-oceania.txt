@@ -176,3 +176,7 @@ place EASTER_ISLAND | EASTER ISLAND | CHILE | MORNING
     c 6A8A50 7A9A58
     p HORSE 0.02 10 80
     p COTTAGE 0.01 8 60
+    landmark OW_AHU_OF_FIFTEEN 55 100
+    once 2
+    landmark OW_QUARRY_SLOPE_HEADS 70 130
+    once 2

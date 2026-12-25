@@ -71,6 +71,10 @@ place RONDONIA | MADEIRA RIVER | BRAZIL | HAZE | RONDONIA
     p BOAT 0.005 20 100
     floating
     p COTTAGE 0.01 8 60
+    landmark OW_THREE_WATER_TANKS 70 130
+    once 1
+    landmark OW_BRAZIL_NUT_GIANT 40 120
+    once 6
 
 place MATO_GROSSO | CHAPADA DOS GUIMARAES | BRAZIL | GOLDEN | MATO GROSSO
     land 9AA050 8E9448 A89A60
@@ -80,10 +84,12 @@ place MATO_GROSSO | CHAPADA DOS GUIMARAES | BRAZIL | GOLDEN | MATO GROSSO
     bends 0.4 0.35 0.35
     p BUTTE 0.006 150 400
     c A8603A
-    p ACACIA 0.04 6 150
     p SILO 0.005 30 150
-    p WATERFALL 0.002 60 200
     p COTTAGE 0.01 8 60
+    landmark OW_STONE_CITY_CLIFFS 110 200
+    once 3
+    landmark OW_BRIDAL_VEIL_HORSESHOE 80 140
+    once 2
 
 place VEADEIROS | CHAPADA DOS VEADEIROS | BRAZIL | GOLDEN | GOIAS
 park savanna
@@ -97,13 +103,14 @@ roam anteater 1 2 14 45 walk 2
     bends 0.45 0.4 0.4
     p SHRUB 0.2 2 80
     c 7A8A50
-    p WAX_PALM 0.03 6 100
+    p PALM 0.03 6 100
     p ROCK 0.08 3 80
-    p WATERFALL 0.003 40 160
     p CRYSTAL 0.002 20 80
     scatter WL_ANTEATER 0.014 10 30 1.1 1.3
     scatter WL_TERMITE_CITY 0.012 11 35 1.1 1.3
     scatter WL_TAPIRS 0.01 13 40 1.1 1.3
+    landmark OW_MOON_VALLEY_ROCKS 50 90
+    once 3
 
 place BRASILIA | BRASILIA | BRAZIL | NOON | FEDERAL DISTRICT
     town
@@ -137,15 +144,19 @@ roam anteater 1 2 14 45 walk 1
     hills 10 3 3
     drive 2 0.1 0.88 13
     bends 0.35 0.3 0.3
-    p DUNE 0.03 20 200
+    p DUNE 0.02 70 260 0.4 0.7
     c F0B060
-    p WAX_PALM 0.03 6 100
+    p PALM 0.03 6 100
     p GRASS_TUFT 0.2 1 40
     p BUTTE 0.003 200 400
     c C8703A
     scatter WL_ANTEATER 0.014 10 30 1.1 1.3
     scatter WL_TERMITE_CITY 0.012 11 35 1.1 1.3
     scatter WL_MACAW_CLAY 0.01 13 40 1.1 1.3
+    landmark OW_HOLY_SPIRIT_RANGE 170 260
+    once 2
+    landmark OW_QUILOMBO_ADOBE_HOUSE 45 90
+    once 3
 
 place OURO_PRETO | OURO PRETO | BRAZIL | MIST | MINAS GERAIS
     town
@@ -175,6 +186,8 @@ place ESPIRITO_SANTO | PEDRA AZUL | BRAZIL | MORNING | ESPIRITO SANTO
     p BANANA 0.1 4 80
     p COTTAGE 0.01 10 60
     c F2F0EA C86A3A
+    landmark OW_PEDRA_AZUL_PEAK 150 240
+    once 2
 
 place SALVADOR | SALVADOR | BRAZIL | TROPICAL | BAHIA
     town
@@ -205,6 +218,8 @@ place SAO_FRANCISCO_RIVER | SAO FRANCISCO RIVER | BRAZIL | NOON | SERGIPE
     p BOAT 0.01 20 120
     c F2F0EA C83A2A
     floating
+    landmark OW_PENEDO_CHURCH_HILL 60 110
+    once 2
 
 place MARAGOGI | MARAGOGI | BRAZIL | TROPICAL | ALAGOAS
     sea 1 0 -2
@@ -218,6 +233,8 @@ place MARAGOGI | MARAGOGI | BRAZIL | TROPICAL | ALAGOAS
     p PARASOL 0.04 3 20
     pastel
     p COTTAGE 0.01 8 60
+    landmark OW_SUGAR_CHAPEL_RUIN 45 90
+    once 2
 
 place OLINDA | OLINDA | BRAZIL | TROPICAL | PERNAMBUCO
     town
@@ -245,9 +262,11 @@ place CABO_BRANCO | CABO BRANCO | BRAZIL | TROPICAL | PARAIBA
     p PALM 0.2 2 40
     p FLAT_HOUSE 0.02 8 60
     pastel
-    landmark STRIPED_LIGHTHOUSE 40 70
-    c F2F0EA F2F0EA
-
+    landmark OW_THREE_FIN_LIGHTHOUSE 45 75
+    once 1
+    landmark OW_RED_SEA_CLIFF 60 110
+    once 4
+   
 place NATAL_DUNES | GENIPABU DUNES | BRAZIL | NOON | RIO GRANDE DO NORTE
     sea 1 0 -3
     water 2AA8C8
@@ -257,11 +276,13 @@ place NATAL_DUNES | GENIPABU DUNES | BRAZIL | NOON | RIO GRANDE DO NORTE
     sand
     drive 2 0.2 0.88 13
     bends 0.45 0.4 0.4
-    p DUNE 0.06 10 200
+    p DUNE 0.04 40 220 0.4 0.8
     c F4E0A8
     p PALM 0.08 3 60
     p CAMEL 0.004 20 120
     p COTTAGE 0.01 8 60
+    landmark OW_WISE_MEN_FORT_GATE 70 130
+    once 1
 
 place JERICOACOARA | JERICOACOARA | BRAZIL | GOLDEN | CEARA
     sea 1 0 -3
@@ -271,12 +292,14 @@ place JERICOACOARA | JERICOACOARA | BRAZIL | GOLDEN | CEARA
     sand
     drive 2 0.2 0.88 13
     bends 0.4 0.35 0.3
-    p DUNE 0.05 10 200
+    p DUNE 0.03 50 220 0.4 0.8
     c F4E0A8
     p PALM 0.1 3 60
-    p ARCH 0.003 30 80
-    c 6A5A4A
     p HUT 0.01 8 60
+    landmark OW_PIERCED_ROCK_ARCH 40 75
+    once 2
+    landmark OW_SERROTE_LIGHT 90 160
+    once 1
 
 place CAPIVARA | SERRA DA CAPIVARA | BRAZIL | DESERT | PIAUI
 park canyon
@@ -294,7 +317,10 @@ roam mara 2 5 10 30 run 1
     c C87A4A
     p SHRUB 0.2 2 80
     c 7A8050
-    p CACTUS 0.03 4 80
     scatter WL_ANTEATER 0.014 10 30 1.1 1.3
     scatter WL_NEST_TREE 0.012 11 35 1.1 1.3
     scatter WL_TERMITE_CITY 0.01 13 40 1.1 1.3
+    landmark OW_PAINTED_SHELTER_CLIFF 40 75
+    once 3
+    landmark OW_PIERCED_ROCK_WINDOW 60 140
+    once 3

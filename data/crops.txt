@@ -95,8 +95,8 @@ ripe maize | country:KENYA, country:TANZANIA, country:UGANDA, country:RWANDA, co
 young maize | country:KENYA, country:TANZANIA, country:UGANDA, country:RWANDA, country:BURUNDI, country:MALAWI, country:ZAMBIA, country:ZIMBABWE, country:ESWATINI, country:MOZAMBIQUE, country:ETHIOPIA, country:SOUTH AFRICA, country:LESOTHO, country:NAMIBIA | 11-12 | maize_young | 0.30
 
 # --- The tropics: oil palms, bananas, agave
-oil palms | country:MALAYSIA, country:INDONESIA, country:THAILAND, country:PAPUA NEW GUINEA, country:NIGERIA, country:GHANA, country:IVORY COAST, country:COLOMBIA, country:ECUADOR, country:COSTA RICA, country:CAMEROON, country:DR CONGO, country:CONGO, country:GABON, country:HONDURAS, country:GUATEMALA, country:SIERRA LEONE, country:LIBERIA, country:BENIN, -place:NORTHERN_GHANA, -place:SENOUFO, -place:FERLO | all | oil_palms | 0.35 | humid | wet
-bananas | country:ECUADOR, country:COSTA RICA, country:COLOMBIA, country:PHILIPPINES, country:UGANDA, country:RWANDA, country:BURUNDI, country:TANZANIA, country:BRAZIL, country:DOMINICAN REPUBLIC, country:JAMAICA, country:HONDURAS, country:GUATEMALA, country:PANAMA, country:CAMEROON, country:MAURITIUS, country:FIJI, country:SAINT LUCIA, country:SAINT VINCENT, country:DOMINICA, country:HAITI, country:CUBA, country:NICARAGUA, country:MADAGASCAR, country:SRI LANKA, country:VIETNAM, country:LAOS, country:THAILAND, country:INDONESIA | all | bananas | 0.30 | humid | wet
+oil palms | country:MALAYSIA, country:INDONESIA, country:THAILAND, country:PAPUA NEW GUINEA, country:NIGERIA, country:GHANA, country:IVORY COAST, country:COLOMBIA, country:ECUADOR, country:COSTA RICA, country:CAMEROON, country:DR CONGO, country:CONGO, country:GABON, country:HONDURAS, country:GUATEMALA, country:SIERRA LEONE, country:LIBERIA, country:BENIN, -place:NORTHERN_GHANA, -place:SENOUFO, -place:FERLO, -place:LAS_LAJAS, -place:VOLCANO_AVENUE, -place:CLOUD_FOREST | all | oil_palms | 0.35 | humid | wet
+bananas | country:ECUADOR, country:COSTA RICA, country:COLOMBIA, country:PHILIPPINES, country:UGANDA, country:RWANDA, country:BURUNDI, country:TANZANIA, country:BRAZIL, country:DOMINICAN REPUBLIC, country:JAMAICA, country:HONDURAS, country:GUATEMALA, country:PANAMA, country:CAMEROON, country:MAURITIUS, country:FIJI, country:SAINT LUCIA, country:SAINT VINCENT, country:DOMINICA, country:HAITI, country:CUBA, country:NICARAGUA, country:MADAGASCAR, country:SRI LANKA, country:VIETNAM, country:LAOS, country:THAILAND, country:INDONESIA, -place:LAS_LAJAS, -place:VOLCANO_AVENUE | all | bananas | 0.30 | humid | wet
 bananas | region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/KARNATAKA, region:INDIA/MAHARASHTRA | all | bananas | 0.25 | wet
 blue agave | region:MEXICO/JALISCO, place:AGAVE_FIELDS | all | agave | 0.70
 blue agave | country:MEXICO | all | agave | 0.10 | dry
@@ -111,9 +111,9 @@ maize | region:INDIA/BIHAR, region:INDIA/KARNATAKA, region:INDIA/ANDHRA PRADESH,
 ploughed land | country:INDIA, country:PAKISTAN, country:BANGLADESH, country:NEPAL, country:SRI LANKA, country:THAILAND, country:VIETNAM, country:LAOS, country:CAMBODIA, country:MYANMAR, country:INDONESIA, country:PHILIPPINES, country:MALAYSIA, country:JAPAN, country:SOUTH KOREA, country:CHINA | all | ploughed | 0.20
 
 # --- The southern hemisphere
-winter wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 6-10 | wheat_green | 0.35
-wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 11-12 | wheat | 0.35
-barley | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 11-12 | barley | 0.20
+winter wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, -place:ELQUI | 6-10 | wheat_green | 0.35
+wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, -place:ELQUI | 11-12 | wheat | 0.35
+barley | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, -place:ELQUI | 11-12 | barley | 0.20
 stubble with round bales | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 12-3 | stubble_round | 0.30
 stubble | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 1-4 | stubble | 0.25
 ploughed land | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, country:BRAZIL, country:PARAGUAY, country:NEW ZEALAND | 4-5 | ploughed | 0.40
@@ -251,7 +251,7 @@ date palms | country:EGYPT, IRAQ, OMAN, SAUDI ARABIA, LIBYA, ALGERIA, TUNISIA, M
 date palms | country:MOROCCO | all | dates | 0.12
 coconut grove | country:PHILIPPINES, SRI LANKA, MALDIVES, FIJI, SAMOA, TONGA, KIRIBATI, TUVALU, MICRONESIA, PALAU, MARSHALL ISLANDS, NAURU, COMOROS, VANUATU | all | coconuts | 0.30
 coconut grove | region:INDIA/KERALA, GOA | all | coconuts | 0.25
-cocoa | country:IVORY COAST, GHANA, SAO TOME AND PRINCIPE, TRINIDAD AND TOBAGO, GRENADA, CAMEROON, DOMINICAN REPUBLIC, EQUATORIAL GUINEA, SOLOMON ISLANDS, -place:NORTHERN_GHANA, -place:SENOUFO | all | cocoa | 0.30
+cocoa | country:IVORY COAST, GHANA, SAO TOME AND PRINCIPE, TRINIDAD AND TOBAGO, GRENADA, CAMEROON, DOMINICAN REPUBLIC, EQUATORIAL GUINEA, SOLOMON ISLANDS, -place:NORTHERN_GHANA, -place:SENOUFO, -place:PUNTA_CANA | all | cocoa | 0.30
 coffee | country:BRAZIL, COLOMBIA, GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, ETHIOPIA, KENYA, RWANDA, BURUNDI, PAPUA NEW GUINEA | all | coffee_bushes | 0.14
 coffee | country:VIETNAM, LAOS, UGANDA, MEXICO, JAMAICA | all | coffee_bushes | 0.05
 tea | country:KENYA, SRI LANKA, RWANDA, MALAWI | all | tea | 0.22
@@ -281,7 +281,7 @@ chillies | region:INDIA/ANDHRA PRADESH, TELANGANA, KARNATAKA | 9-2 | chillies | 
 chillies | country:MEXICO, BHUTAN | 7-10 | chillies | 0.08
 quinoa | country:PERU, BOLIVIA | 2-5 | quinoa | 0.30
 quinoa | country:ECUADOR | 3-6 | quinoa | 0.12
-pineapples | country:COSTA RICA, PHILIPPINES, THAILAND, GHANA, BENIN | all | pineapples | 0.10
+pineapples | country:COSTA RICA, PHILIPPINES, THAILAND, GHANA, BENIN, -place:CLOUD_FOREST | all | pineapples | 0.10
 pineapples | region:USA/HAWAII | all | pineapples | 0.35
 sisal | country:TANZANIA, KENYA, MADAGASCAR | all | sisal | 0.10
 
@@ -306,7 +306,7 @@ melons | country:SAUDI ARABIA, OMAN, BAHRAIN, IRAQ, AFGHANISTAN | 4-9 | melons |
 cotton | country:AFGHANISTAN | 8-10 | cotton | 0.20
 apricot orchard | country:AFGHANISTAN | 6-7 | peaches | 0.10
 maize | country:CUBA, COSTA RICA | 5-10 | maize | 0.20
-cassava | country:CUBA, COSTA RICA | all | cassava | 0.10
+cassava | country:CUBA, COSTA RICA, -place:CLOUD_FOREST | all | cassava | 0.10
 hop gardens | place:BAVARIA | 5-9 | hops | 0.9
 hop gardens | place:BOHEMIA | 5-9 | hops | 0.6
 hop gardens | place:FLANDERS | 5-9 | hops | 0.5
