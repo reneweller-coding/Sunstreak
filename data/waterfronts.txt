@@ -349,3 +349,7 @@ place:BAREILLY  | riverside | tree=neem boats=NOUKA_BOAT
 place:MORADABAD | riverside | wall=A8684C coping=D8C8A8 boats=NOUKA_BOAT
 place:PRAYAGRAJ | riverside | wall=B89878 coping=D8C4A0 tree=none boats=NOUKA_BOAT,NOUKA_BOAT,NOUKA_BOAT
 place:NASHIK    | riverside | wall=5A544C coping=9A9286 tree=none
+# --- Fill M12
+place:NEWCASTLE      | riverside | wall=A89C84 coping=C4B89C rail=iron paint=1E2A2E tree=none boats=CANAL_SLOOP
+place:SOUTHAMPTON    | harbour   | wall=8E8C86 coping=B0ACA0 rail=painted paint=E8E8E4 boats=CANAL_SLOOP,FISHING_GOZZO
+place:BRISTOL        | harbour   | wall=8A7C74 coping=A89890 rail=none tree=plane boats=CANAL_BARGE,CANAL_SLOOP
