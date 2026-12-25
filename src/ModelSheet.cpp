@@ -480,6 +480,35 @@ ModelSheet buildModelSheet( const std::string &name )
             }
         return layout( items, 6, 2.5f, 2.6f );
     }
+    if ( name == "bikes" )
+    {   // The seven motorcycles: alone as the player's, put together from their pieces; ridden near, from the side and
+        // from behind; and from afar.
+        const std::pair<TwoE, FleetE> bikes[] = {
+            { TwoE::CHOPPER, FleetE::NORTH_AMERICA }, { TwoE::ENDURO, FleetE::EUROPE }, { TwoE::NAKED, FleetE::EUROPE },
+            { TwoE::SPORT, FleetE::EAST_ASIA },       { TwoE::ADVENTURE, FleetE::EUROPE },
+            { TwoE::SUPERMOTO, FleetE::EUROPE },      { TwoE::LIGHT, FleetE::LATIN } };
+        for ( int row = 0; row < 4; ++row )
+            for ( const auto &[kind, fleet] : bikes )
+            {
+                const Ride ride = makeRide( kind, fleet, row == 2 ? 3 : 1 );
+                items.push_back( { [ride, row]( MeshBuilder &mb )
+                                   {
+                                       if ( row > 0 )
+                                       {
+                                           buildRide( mb, ride, row == 3 ? CarDetailE::FAR : CarDetailE::NEAR, true );
+                                           return;
+                                       }
+                                       RideParts parts;
+                                       buildRideParts( parts, ride, CarDetailE::PLAYER );
+                                       mb.append( parts.m_frame, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                                       mb.append( parts.m_front, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                                       for ( int i = 0; i < 2; ++i )
+                                           mb.append( parts.m_wheel[i], parts.m_axle[i], 0.0f, 1.0f );
+                                   },
+                                   row == 2 ? PI + 0.35f : row == 1 ? PI * 0.5f : 0.75f } );
+            }
+        return layout( items, 7, 2.5f, 3.0f );
+    }
     // Data shapes beside the road, shrunk to their places: roadside1..N (vehicles of the new words), boats1..N, trains.
     if ( name.rfind( "roadside", 0 ) == 0 || name.rfind( "boats", 0 ) == 0 || name == "trains" )
     {

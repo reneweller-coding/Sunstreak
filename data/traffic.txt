@@ -42,73 +42,74 @@ paint coral     C86450
 paint lemon     D8C048
 
 # ---- the twelve regions ----
-mix fleet:EUROPE | hatch:40 estate:16 suv:18 saloon:12 mpv:6 coupe:3 van:6 | white:22 silver:18 grey:22 black:18 red:8 blue:10 green:2 | two 3 tourer:55 scooter:45
-mix fleet:BRITISH | hatch:46 suv:20 estate:12 saloon:10 mpv:5 coupe:2 van:6 | white:22 silver:14 grey:20 black:18 red:10 blue:14 green:4 | two 1 tourer:60 scooter:40
-mix fleet:NORTH_AMERICA | pickup:28 suv:36 fullsize:18 saloon:10 hatch:4 mpv:4 van:4 | white:26 silver:18 grey:18 charcoal:8 black:14 red:8 blue:8 | trucks 16 | local 30 | two 1 tourer:100
-mix fleet:LATIN | hatch:38 saloon:26 suv:12 pickup:8 oldsaloon:8 van:5 flatbed:3 | white:32 silver:20 grey:16 black:8 red:12 blue:8 beige:2 fadedblue:2 fadedred:2 | two 8 moto:85 scooter:15
-mix fleet:SOUTH_ASIA | hatch:52 saloon:16 suv:14 oldsaloon:8 keivan:6 flatbed:8 | white:52 silver:20 grey:10 red:8 blue:6 beige:4 | trucks 18 | two 25 moto:70 scooter:30
-mix fleet:SOUTHEAST_ASIA | hatch:24 mpv:24 saloon:18 suv:14 pickup:12 keivan:6 flatbed:4 | white:34 silver:24 grey:16 black:16 red:6 blue:4 | two 25 scooter:70 moto:30
-mix fleet:EAST_ASIA | saloon:30 suv:28 hatch:20 mpv:12 keivan:6 van:6 | white:38 black:22 silver:18 grey:16 blue:4 red:2 | two 8 scooter:60 tourer:40
-mix fleet:OCEANIA | pickup:22 suv:30 hatch:24 estate:10 saloon:12 van:4 | white:36 silver:16 grey:18 black:12 red:8 blue:10 | trucks 16 | two 1 tourer:90 scooter:10
-mix fleet:AFRICA | hatch:26 saloon:24 suv:18 pickup:12 oldsaloon:14 flatbed:6 | white:36 silver:22 grey:12 red:6 blue:8 beige:6 fadedblue:5 fadedred:5 | two 12 moto:95 scooter:5
-mix fleet:ARABIA | suv:46 saloon:30 pickup:14 fullsize:8 flatbed:2 | white:56 silver:22 pearl:8 grey:6 black:6 beige:2 | trucks 12 | local 25 | two 2 moto:75 scooter:25
-mix fleet:EASTERN | oldsaloon:26 hatch:22 saloon:26 suv:18 van:8 | white:28 silver:20 grey:14 black:12 green:6 fadedblue:8 fadedred:6 beige:6 | two 1 tourer:50 moto:50
-mix fleet:ISLANDS | hatch:32 pickup:22 suv:20 saloon:12 keivan:8 mpv:6 | white:40 silver:22 grey:12 red:10 blue:12 green:4 | two 4 moto:60 scooter:40
+mix fleet:EUROPE | hatch:40 estate:16 suv:18 saloon:12 mpv:6 coupe:3 van:6 | white:22 silver:18 grey:22 black:18 red:8 blue:10 green:2 | two 3 scooter:42 tourer:24 adventure:14 naked:10 sport:6 chopper:4
+mix fleet:BRITISH | hatch:46 suv:20 estate:12 saloon:10 mpv:5 coupe:2 van:6 | white:22 silver:14 grey:20 black:18 red:10 blue:14 green:4 | two 1 scooter:38 tourer:22 naked:16 sport:14 adventure:10
+mix fleet:NORTH_AMERICA | pickup:28 suv:36 fullsize:18 saloon:10 hatch:4 mpv:4 van:4 | white:26 silver:18 grey:18 charcoal:8 black:14 red:8 blue:8 | trucks 16 | local 30 | two 1 chopper:45 tourer:27 sport:12 naked:8 adventure:8
+mix fleet:LATIN | hatch:38 saloon:26 suv:12 pickup:8 oldsaloon:8 van:5 flatbed:3 | white:32 silver:20 grey:16 black:8 red:12 blue:8 beige:2 fadedblue:2 fadedred:2 | two 8 moto:70 scooter:13 light:12 enduro:5
+mix fleet:SOUTH_ASIA | hatch:52 saloon:16 suv:14 oldsaloon:8 keivan:6 flatbed:8 | white:52 silver:20 grey:10 red:8 blue:6 beige:4 | trucks 18 | two 25 moto:64 scooter:30 light:6
+mix fleet:SOUTHEAST_ASIA | hatch:24 mpv:24 saloon:18 suv:14 pickup:12 keivan:6 flatbed:4 | white:34 silver:24 grey:16 black:16 red:6 blue:4 | two 25 scooter:66 moto:22 light:8 naked:4
+mix fleet:EAST_ASIA | saloon:30 suv:28 hatch:20 mpv:12 keivan:6 van:6 | white:38 black:22 silver:18 grey:16 blue:4 red:2 | two 8 scooter:56 tourer:18 naked:14 sport:12
+mix fleet:OCEANIA | pickup:22 suv:30 hatch:24 estate:10 saloon:12 van:4 | white:36 silver:16 grey:18 black:12 red:8 blue:10 | trucks 16 | two 1 tourer:34 adventure:28 chopper:18 sport:8 naked:6 scooter:6
+mix fleet:AFRICA | hatch:26 saloon:24 suv:18 pickup:12 oldsaloon:14 flatbed:6 | white:36 silver:22 grey:12 red:6 blue:8 beige:6 fadedblue:5 fadedred:5 | two 12 moto:85 light:6 scooter:5 enduro:4
+mix fleet:ARABIA | suv:46 saloon:30 pickup:14 fullsize:8 flatbed:2 | white:56 silver:22 pearl:8 grey:6 black:6 beige:2 | trucks 12 | local 25 | two 2 moto:70 scooter:22 enduro:4 light:4
+mix fleet:EASTERN | oldsaloon:26 hatch:22 saloon:26 suv:18 van:8 | white:28 silver:20 grey:14 black:12 green:6 fadedblue:8 fadedred:6 beige:6 | two 1 moto:50 tourer:20 adventure:20 naked:10
+mix fleet:ISLANDS | hatch:32 pickup:22 suv:20 saloon:12 keivan:8 mpv:6 | white:40 silver:22 grey:12 red:10 blue:12 green:4 | two 4 moto:56 scooter:36 light:8
 
 # ---- countries with streets of their own ----
 mix country:USA | pickup:32 suv:36 fullsize:20 saloon:8 coupe:2 van:2 | white:26 silver:18 grey:18 charcoal:8 black:14 red:8 blue:8 | trucks 16 | local 28 | two 1
 mix country:CANADA | pickup:30 suv:38 fullsize:10 saloon:10 hatch:8 van:4 | white:26 silver:16 grey:22 black:16 red:10 blue:10 | trucks 16 | local 28 | two 1
-mix country:MEXICO | hatch:28 saloon:30 pickup:20 suv:14 oldsaloon:4 flatbed:4 | white:34 silver:22 grey:18 black:8 red:12 blue:6 | two 6 moto:80 scooter:20
-mix country:BRAZIL | hatch:56 saloon:14 suv:14 pickup:12 van:4 | white:38 silver:22 grey:18 black:14 red:8 | two 10 moto:90 scooter:10
-mix country:ARGENTINA | hatch:40 saloon:24 pickup:20 suv:12 oldsaloon:4 | white:30 silver:24 grey:26 black:10 red:6 blue:4 | two 10 moto:85 scooter:15
-mix country:CHILE | saloon:30 hatch:24 pickup:22 suv:18 flatbed:6 | white:36 silver:24 grey:18 black:8 red:10 blue:4 | two 2 moto:70 scooter:30
-mix country:PERU | saloon:30 hatch:24 pickup:22 suv:18 flatbed:6 | white:36 silver:24 grey:18 black:8 red:10 blue:4 | two 8 moto:90 scooter:10
-mix country:COLOMBIA | hatch:42 saloon:26 suv:20 pickup:8 flatbed:4 | white:28 silver:24 grey:28 black:8 red:8 blue:4 | two 18 moto:80 scooter:20
+mix country:MEXICO | hatch:28 saloon:30 pickup:20 suv:14 oldsaloon:4 flatbed:4 | white:34 silver:22 grey:18 black:8 red:12 blue:6 | two 6 moto:68 scooter:20 light:12
+mix country:BRAZIL | hatch:56 saloon:14 suv:14 pickup:12 van:4 | white:38 silver:22 grey:18 black:14 red:8 | two 10 moto:74 light:12 scooter:10 enduro:4
+mix country:ARGENTINA | hatch:40 saloon:24 pickup:20 suv:12 oldsaloon:4 | white:30 silver:24 grey:26 black:10 red:6 blue:4 | two 10 moto:68 scooter:14 light:12 enduro:6
+mix country:CHILE | saloon:30 hatch:24 pickup:22 suv:18 flatbed:6 | white:36 silver:24 grey:18 black:8 red:10 blue:4 | two 2 moto:50 scooter:26 adventure:14 enduro:10
+mix country:PERU | saloon:30 hatch:24 pickup:22 suv:18 flatbed:6 | white:36 silver:24 grey:18 black:8 red:10 blue:4 | two 8 moto:76 scooter:10 light:8 enduro:6
+mix country:COLOMBIA | hatch:42 saloon:26 suv:20 pickup:8 flatbed:4 | white:28 silver:24 grey:28 black:8 red:8 blue:4 | two 18 moto:62 scooter:20 light:14 enduro:4
 mix country:CUBA | oldsaloon:74 saloon:8 hatch:6 flatbed:12 | turquoise:18 pink:14 coral:12 lime:10 lemon:10 sky-white:14 red-white:12 cream:6 white:4 | trucks 12 | local 30 | two 8 moto:80 scooter:20
-mix country:ITALY | hatch:70 suv:12 estate:8 saloon:4 van:6 | white:30 grey:24 silver:14 black:14 red:10 blue:8 | local 28 | two 12 scooter:75 tourer:25
-mix country:FRANCE | hatch:54 suv:18 estate:12 mpv:8 van:8 | white:26 grey:28 silver:14 black:18 red:6 blue:8 | two 5 scooter:60 tourer:40
-mix country:SPAIN | hatch:50 suv:18 saloon:12 estate:8 mpv:6 van:6 | white:40 grey:22 silver:14 black:12 red:8 blue:4 | two 8 scooter:60 tourer:40
-mix country:GERMANY | estate:32 hatch:28 suv:18 saloon:14 coupe:2 van:6 | black:26 grey:28 white:22 silver:16 blue:6 red:2 | two 2 tourer:70 scooter:30
+mix country:ITALY | hatch:70 suv:12 estate:8 saloon:4 van:6 | white:30 grey:24 silver:14 black:14 red:10 blue:8 | local 28 | two 12 scooter:68 adventure:9 naked:9 tourer:8 sport:6
+mix country:FRANCE | hatch:54 suv:18 estate:12 mpv:8 van:8 | white:26 grey:28 silver:14 black:18 red:6 blue:8 | two 5 scooter:50 naked:15 tourer:14 adventure:14 sport:7
+mix country:SPAIN | hatch:50 suv:18 saloon:12 estate:8 mpv:6 van:6 | white:40 grey:22 silver:14 black:12 red:8 blue:4 | two 8 scooter:52 naked:16 adventure:12 tourer:10 sport:10
+mix country:GERMANY | estate:32 hatch:28 suv:18 saloon:14 coupe:2 van:6 | black:26 grey:28 white:22 silver:16 blue:6 red:2 | two 2 tourer:26 scooter:22 adventure:22 naked:18 sport:12
 mix country:ENGLAND, SCOTLAND, WALES | hatch:50 suv:22 estate:10 saloon:8 mpv:4 van:6 | white:20 black:22 grey:22 blue:14 silver:12 red:10 | two 1
-mix country:NORWAY, SWEDEN | estate:52 suv:28 hatch:12 van:8 | silver:20 grey:22 black:20 white:16 red:12 blue:10 | local 24 | two 1 tourer:90 scooter:10
-mix country:FINLAND, DENMARK, ICELAND | estate:44 hatch:28 suv:20 van:8 | silver:20 grey:24 black:20 white:16 red:8 blue:12 | local 24 | two 1 tourer:80 scooter:20
+mix country:NORWAY, SWEDEN | estate:52 suv:28 hatch:12 van:8 | silver:20 grey:22 black:20 white:16 red:12 blue:10 | local 24 | two 1 tourer:40 adventure:30 naked:12 chopper:8 scooter:10
+mix country:FINLAND, DENMARK | estate:44 hatch:28 suv:20 van:8 | silver:20 grey:24 black:20 white:16 red:8 blue:12 | local 24 | two 1 tourer:32 adventure:30 scooter:18 chopper:10 naked:10
+mix country:ICELAND | estate:44 hatch:28 suv:20 van:8 | silver:20 grey:24 black:20 white:16 red:8 blue:12 | local 24 | two 1 adventure:60 enduro:25 tourer:15
 mix country:RUSSIA | saloon:30 oldsaloon:22 suv:26 hatch:16 van:6 | white:28 silver:22 black:18 grey:18 green:4 fadedred:5 fadedblue:5 | trucks 20 | two 1
 mix country:TURKEY | saloon:46 hatch:28 suv:12 oldsaloon:8 van:6 | white:52 silver:16 grey:18 black:8 red:6 | two 4 moto:60 scooter:40
 mix country:IRAN | oldsaloon:38 saloon:34 hatch:20 flatbed:8 | white:58 silver:20 grey:12 black:6 blue:4 | local 20 | two 8 moto:95 scooter:5
 mix country:SAUDI ARABIA, UAE, QATAR, KUWAIT, OMAN, BAHRAIN | suv:52 saloon:28 pickup:12 fullsize:8 | white:60 silver:22 pearl:10 grey:4 black:4 | trucks 12 | local 20 | two 1 moto:60 tourer:20 scooter:20
 mix country:EGYPT | oldsaloon:34 saloon:30 hatch:20 flatbed:8 keivan:8 | white:30 silver:20 grey:14 beige:10 fadedblue:10 fadedred:10 black:6 | two 5 moto:85 scooter:15
-mix country:MOROCCO | hatch:36 saloon:26 oldsaloon:14 flatbed:14 van:10 | white:38 silver:22 grey:14 beige:10 fadedblue:8 red:8 | two 10 moto:45 scooter:55
-mix country:SOUTH AFRICA | pickup:28 hatch:34 suv:22 saloon:12 van:4 | white:48 silver:22 grey:14 black:6 red:6 blue:4 | two 1 moto:50 tourer:50
-mix country:INDIA | hatch:66 suv:14 saloon:12 keivan:4 flatbed:4 | white:58 silver:18 grey:10 red:8 blue:4 brown:2 | trucks 18 | local 34 | two 30 moto:65 scooter:35
+mix country:MOROCCO | hatch:36 saloon:26 oldsaloon:14 flatbed:14 van:10 | white:38 silver:22 grey:14 beige:10 fadedblue:8 red:8 | two 10 scooter:50 moto:45 enduro:5
+mix country:SOUTH AFRICA | pickup:28 hatch:34 suv:22 saloon:12 van:4 | white:48 silver:22 grey:14 black:6 red:6 blue:4 | two 1 moto:50 adventure:30 tourer:20
+mix country:INDIA | hatch:66 suv:14 saloon:12 keivan:4 flatbed:4 | white:58 silver:18 grey:10 red:8 blue:4 brown:2 | trucks 18 | local 34 | two 30 moto:60 scooter:34 light:6
 mix country:CHINA | saloon:32 suv:36 mpv:14 hatch:12 keivan:6 | white:42 black:24 silver:14 grey:16 red:4 | trucks 18 | local 30 | two 12 electric:85 moto:15
-mix country:JAPAN | keicar:38 keivan:14 hatch:20 mpv:18 saloon:6 suv:4 | white:40 pearl:10 silver:22 black:10 grey:6 sky-white:4 white-black:4 sage-white:4 | trucks 12 | local 16 | two 3 scooter:65 tourer:35
-mix country:SOUTH KOREA | saloon:38 suv:32 mpv:12 hatch:12 keicar:6 | white:40 black:22 grey:22 silver:12 blue:4 | local 24 | two 3 scooter:75 tourer:25
-mix country:INDONESIA | mpv:46 hatch:26 suv:14 pickup:6 keivan:8 | white:30 black:28 silver:24 grey:14 red:4 | two 40 scooter:85 moto:15
-mix country:THAILAND | pickup:44 saloon:22 suv:14 hatch:14 mpv:6 | white:34 black:20 silver:20 grey:18 red:6 blue:2 | local 30 | two 28 scooter:65 moto:35
+mix country:JAPAN | keicar:38 keivan:14 hatch:20 mpv:18 saloon:6 suv:4 | white:40 pearl:10 silver:22 black:10 grey:6 sky-white:4 white-black:4 sage-white:4 | trucks 12 | local 16 | two 3 scooter:60 naked:16 sport:12 tourer:12
+mix country:SOUTH KOREA | saloon:38 suv:32 mpv:12 hatch:12 keicar:6 | white:40 black:22 grey:22 silver:12 blue:4 | local 24 | two 3 scooter:74 tourer:12 naked:8 sport:6
+mix country:INDONESIA | mpv:46 hatch:26 suv:14 pickup:6 keivan:8 | white:30 black:28 silver:24 grey:14 red:4 | two 40 scooter:82 moto:13 light:5
+mix country:THAILAND | pickup:44 saloon:22 suv:14 hatch:14 mpv:6 | white:34 black:20 silver:20 grey:18 red:6 blue:2 | local 30 | two 28 scooter:60 moto:28 light:8 naked:4
 mix country:VIETNAM | saloon:28 hatch:24 suv:22 mpv:18 flatbed:8 | white:42 black:24 silver:16 grey:12 red:6 | two 45 scooter:80 moto:12 electric:8
 mix country:AUSTRALIA, NEW ZEALAND | pickup:28 suv:32 hatch:20 estate:10 saloon:10 | white:40 silver:14 grey:18 black:10 red:8 blue:10 | trucks 16 | local 30 | two 1
 
 # ---- Europe ----
 mix country:BELGIUM, LUXEMBOURG | hatch:42 estate:22 suv:22 saloon:8 mpv:4 van:6 | grey:30 black:22 white:22 silver:12 blue:8 red:6 | two 3
-mix country:NETHERLANDS | hatch:56 estate:16 suv:16 mpv:6 van:8 | grey:28 black:24 white:18 silver:14 blue:10 red:6 | two 3 scooter:75 tourer:25
-mix country:AUSTRIA, LIECHTENSTEIN | estate:28 hatch:30 suv:28 saloon:6 van:8 | grey:28 black:22 white:22 silver:16 blue:8 red:4 | two 3 tourer:65 scooter:35
-mix country:SWITZERLAND | estate:28 hatch:28 suv:32 coupe:4 van:8 | grey:28 black:24 white:22 silver:14 blue:8 red:4 | two 3 tourer:55 scooter:45
+mix country:NETHERLANDS | hatch:56 estate:16 suv:16 mpv:6 van:8 | grey:28 black:24 white:18 silver:14 blue:10 red:6 | two 3 scooter:66 tourer:12 naked:12 adventure:10
+mix country:AUSTRIA, LIECHTENSTEIN | estate:28 hatch:30 suv:28 saloon:6 van:8 | grey:28 black:22 white:22 silver:16 blue:8 red:4 | two 3 tourer:24 scooter:24 adventure:24 naked:16 sport:12
+mix country:SWITZERLAND | estate:28 hatch:28 suv:32 coupe:4 van:8 | grey:28 black:24 white:22 silver:14 blue:8 red:4 | two 3 scooter:34 adventure:20 tourer:18 naked:16 sport:12
 mix country:PORTUGAL | hatch:58 saloon:10 estate:10 suv:14 van:8 | white:32 grey:28 silver:18 black:12 blue:6 red:4 | two 4
 mix country:IRELAND | hatch:44 saloon:18 suv:24 estate:8 van:6 | silver:18 grey:26 black:18 white:14 blue:16 red:8 | two 1
 mix country:NORTHERN IRELAND | hatch:52 suv:22 estate:10 saloon:8 van:8 | white:18 black:22 grey:24 blue:16 silver:12 red:8
-mix country:MALTA | hatch:66 suv:16 saloon:8 van:8 flatbed:2 | white:34 silver:24 grey:16 blue:10 red:10 black:6 | two 5 scooter:70 tourer:30
+mix country:MALTA | hatch:66 suv:16 saloon:8 van:8 flatbed:2 | white:34 silver:24 grey:16 blue:10 red:10 black:6 | two 5 scooter:62 naked:14 tourer:12 sport:12
 mix country:ANDORRA | hatch:36 suv:40 estate:12 saloon:6 van:6 | grey:28 black:24 white:24 silver:12 blue:8 red:4 | two 5
-mix country:MONACO | hatch:24 suv:34 coupe:20 saloon:18 van:4 | black:36 grey:22 white:22 silver:12 blue:6 red:2 | trucks 4 | two 14 scooter:80 tourer:20
-mix country:SAN MARINO, VATICAN | hatch:62 suv:18 estate:8 saloon:8 van:4 | white:28 grey:28 silver:16 black:18 blue:6 red:4 | two 10 scooter:70 tourer:30
-mix country:GREECE | hatch:58 saloon:14 suv:18 pickup:6 van:4 | white:30 silver:26 grey:22 black:10 red:8 blue:4 | two 12 scooter:45 moto:35 tourer:20
+mix country:MONACO | hatch:24 suv:34 coupe:20 saloon:18 van:4 | black:36 grey:22 white:22 silver:12 blue:6 red:2 | trucks 4 | two 14 scooter:76 naked:10 sport:8 tourer:6
+mix country:SAN MARINO, VATICAN | hatch:62 suv:18 estate:8 saloon:8 van:4 | white:28 grey:28 silver:16 black:18 blue:6 red:4 | two 10 scooter:60 naked:16 tourer:12 sport:12
+mix country:GREECE | hatch:58 saloon:14 suv:18 pickup:6 van:4 | white:30 silver:26 grey:22 black:10 red:8 blue:4 | two 12 scooter:42 moto:32 adventure:10 tourer:8 enduro:8
 mix country:CYPRUS | hatch:44 saloon:20 suv:18 pickup:14 van:4 | white:36 silver:28 grey:18 black:8 red:6 blue:4 | two 5
 mix country:GREENLAND | suv:46 hatch:20 pickup:20 van:14 | red:20 blue:20 white:20 grey:20 black:20 | two 0
 mix country:POLAND, CZECHIA, SLOVAKIA | hatch:40 estate:26 saloon:12 suv:18 van:8 | silver:24 grey:24 black:18 white:18 blue:10 red:6 | trucks 18 | two 2
 mix country:HUNGARY | hatch:42 estate:20 saloon:16 suv:16 van:8 | silver:28 grey:22 white:18 black:14 blue:10 red:8 | trucks 18 | two 2
 mix country:SLOVENIA | hatch:44 estate:18 suv:24 saloon:8 van:8 | grey:28 white:24 silver:18 black:18 red:6 blue:6 | two 3
-mix country:CROATIA | hatch:52 estate:12 suv:16 saloon:14 van:6 | silver:22 grey:26 white:24 black:14 red:8 blue:6 | two 5 scooter:70 tourer:30
+mix country:CROATIA | hatch:52 estate:12 suv:16 saloon:14 van:6 | silver:22 grey:26 white:24 black:14 red:8 blue:6 | two 5 scooter:60 tourer:16 adventure:14 naked:10
 mix country:SERBIA, BOSNIA, MONTENEGRO, KOSOVO, NORTH MACEDONIA | hatch:42 saloon:22 estate:14 suv:12 oldsaloon:4 van:6 | silver:22 grey:26 black:22 white:18 red:6 blue:6 | two 2
-mix country:ALBANIA | saloon:34 hatch:28 suv:22 estate:8 van:8 | black:28 silver:26 grey:22 white:16 blue:4 red:4 | two 4 moto:60 scooter:40
+mix country:ALBANIA | saloon:34 hatch:28 suv:22 estate:8 van:8 | black:28 silver:26 grey:22 white:16 blue:4 red:4 | two 4 moto:50 scooter:35 enduro:8 adventure:7
 # ---- the east of Europe and Central Asia ----
 mix country:ESTONIA, LATVIA, LITHUANIA | estate:24 suv:28 saloon:20 hatch:18 van:10 | black:24 grey:26 silver:20 white:14 blue:10 red:6 | trucks 18 | two 1
 mix country:UKRAINE, BELARUS | saloon:30 oldsaloon:18 hatch:20 suv:22 van:10 | white:24 silver:24 black:18 grey:18 blue:8 green:4 fadedred:4 | trucks 18 | two 1
@@ -118,8 +119,8 @@ mix country:BULGARIA | saloon:28 hatch:30 estate:14 suv:18 oldsaloon:4 van:6 | s
 mix country:ARMENIA, GEORGIA, AZERBAIJAN | saloon:40 suv:28 hatch:16 oldsaloon:10 van:6 | white:32 black:24 silver:22 grey:14 blue:4 fadedred:4 | two 1
 mix country:KAZAKHSTAN, KYRGYZSTAN | saloon:40 suv:34 hatch:8 van:10 oldsaloon:8 | white:44 silver:20 black:18 grey:14 blue:4 | trucks 16 | two 1
 mix country:UZBEKISTAN, TURKMENISTAN | saloon:70 hatch:8 keivan:14 suv:8 | white:86 silver:8 black:4 grey:2 | two 1
-mix country:TAJIKISTAN | saloon:56 estate:14 suv:18 van:8 oldsaloon:4 | white:40 silver:26 black:14 grey:14 green:6 | two 2 moto:100
-mix country:MONGOLIA | hatch:40 suv:36 pickup:10 flatbed:8 van:6 | white:38 silver:26 grey:16 black:12 blue:4 red:4 | trucks 20 | two 1 moto:100
+mix country:TAJIKISTAN | saloon:56 estate:14 suv:18 van:8 oldsaloon:4 | white:40 silver:26 black:14 grey:14 green:6 | two 2 moto:70 adventure:20 enduro:10
+mix country:MONGOLIA | hatch:40 suv:36 pickup:10 flatbed:8 van:6 | white:38 silver:26 grey:16 black:12 blue:4 red:4 | trucks 20 | two 1 moto:80 adventure:10 enduro:10
 # ---- the Arab world, Israel, Iran's neighbours ----
 mix country:ALGERIA | hatch:50 saloon:24 pickup:10 van:8 flatbed:8 | white:46 silver:24 grey:18 black:6 red:6 | two 2
 mix country:TUNISIA | hatch:48 saloon:22 pickup:14 van:8 flatbed:8 | white:48 silver:24 grey:18 black:4 red:4 blue:2 | two 8 scooter:65 moto:35
@@ -131,7 +132,7 @@ mix country:SYRIA, PALESTINE | saloon:40 hatch:24 oldsaloon:14 pickup:10 van:8 f
 mix country:JORDAN | saloon:46 hatch:18 suv:22 pickup:12 van:2 | white:38 silver:24 grey:18 black:14 beige:6 | two 1
 mix country:IRAQ | saloon:46 suv:28 pickup:16 fullsize:4 flatbed:6 | white:60 silver:18 grey:12 black:8 beige:2 | trucks 16 | two 4 moto:100
 mix country:YEMEN | pickup:38 oldsaloon:22 suv:20 saloon:12 flatbed:8 | white:52 silver:14 beige:14 grey:10 fadedred:6 fadedblue:4 | two 12 moto:100
-mix country:ISRAEL | hatch:40 saloon:22 suv:32 van:6 | white:46 silver:18 grey:18 black:12 blue:4 red:2 | two 4 scooter:80 tourer:20
+mix country:ISRAEL | hatch:40 saloon:22 suv:32 van:6 | white:46 silver:18 grey:18 black:12 blue:4 red:2 | two 4 scooter:70 tourer:12 naked:10 sport:8
 # ---- sub-Saharan Africa ----
 mix country:BENIN, TOGO | saloon:30 hatch:22 suv:14 oldsaloon:18 pickup:8 flatbed:8 | white:26 silver:26 grey:18 black:6 red:8 blue:8 beige:8 | trucks 16 | two 35 moto:97 scooter:3
 mix country:BURKINA FASO | saloon:30 pickup:18 suv:16 oldsaloon:18 flatbed:10 hatch:8 | white:40 silver:20 grey:14 beige:10 red:6 fadedblue:10 | two 35 moto:70 scooter:30
@@ -159,7 +160,7 @@ mix country:SOUTH SUDAN | suv:44 pickup:28 saloon:14 flatbed:14 | white:66 silve
 mix country:MALAWI, ZAMBIA | saloon:24 hatch:26 suv:18 pickup:16 estate:8 van:8 | white:34 silver:28 grey:14 blue:12 red:6 black:6 | two 5
 mix country:ZIMBABWE | saloon:24 hatch:22 suv:18 pickup:24 estate:12 | white:40 silver:24 grey:14 blue:10 red:6 beige:6 | two 2
 mix country:MOZAMBIQUE | saloon:22 hatch:20 suv:20 pickup:24 van:10 flatbed:4 | white:44 silver:24 grey:14 blue:8 red:6 black:4 | two 8
-mix country:BOTSWANA, NAMIBIA | pickup:32 hatch:26 suv:22 saloon:16 van:4 | white:54 silver:20 grey:12 blue:6 red:6 black:2 | two 1
+mix country:BOTSWANA, NAMIBIA | pickup:32 hatch:26 suv:22 saloon:16 van:4 | white:54 silver:20 grey:12 blue:6 red:6 black:2 | two 1 adventure:50 enduro:25 moto:25
 mix country:LESOTHO, ESWATINI | pickup:30 hatch:30 saloon:14 suv:14 van:12 | white:50 silver:20 grey:14 red:8 blue:8 | two 2
 mix country:MADAGASCAR | oldsaloon:34 hatch:28 suv:18 van:12 pickup:8 | white:28 beige:16 silver:16 grey:12 fadedblue:14 fadedred:8 green:6 | two 12 moto:60 scooter:40
 mix country:COMOROS, CAPE VERDE, SAO TOME AND PRINCIPE | hatch:38 pickup:28 suv:20 saloon:8 van:6 | white:42 silver:24 grey:14 red:10 blue:10 | two 10
@@ -182,7 +183,7 @@ mix country:MALAYSIA | hatch:40 saloon:30 mpv:14 suv:12 pickup:4 | white:34 silv
 mix country:SINGAPORE | saloon:36 suv:34 mpv:18 hatch:12 | white:32 black:30 grey:20 silver:12 blue:4 red:2 | two 9 scooter:60 moto:25 tourer:15
 mix country:BRUNEI | hatch:24 saloon:26 suv:28 mpv:12 pickup:10 | white:36 silver:26 grey:18 black:14 red:6 | two 2
 mix country:EAST TIMOR | suv:28 pickup:28 hatch:18 mpv:16 flatbed:10 | white:40 silver:22 black:16 grey:12 red:10 | two 25 scooter:55 moto:45
-mix country:TAIWAN | saloon:34 suv:34 hatch:14 mpv:8 keivan:10 | white:40 silver:22 black:16 grey:18 blue:4 | two 35 scooter:92 electric:8
+mix country:TAIWAN | saloon:34 suv:34 hatch:14 mpv:8 keivan:10 | white:40 silver:22 black:16 grey:18 blue:4 | two 35 scooter:88 electric:8 naked:4
 mix country:NORTH KOREA | oldsaloon:40 saloon:20 van:20 flatbed:20 | black:30 grey:26 white:20 green:14 fadedblue:10 | trucks 40 | local 30 | two 2 moto:100
 # ---- Central and South America ----
 mix country:GUATEMALA | hatch:24 saloon:30 pickup:30 suv:12 flatbed:4 | white:32 silver:20 grey:18 black:12 red:12 blue:6 | two 16
@@ -210,8 +211,8 @@ mix country:SOLOMON ISLANDS, VANUATU, KIRIBATI, TUVALU, NAURU | pickup:40 hatch:
 mix country:MICRONESIA, MARSHALL ISLANDS, PALAU | suv:30 pickup:30 saloon:24 hatch:10 van:6 | white:40 silver:24 grey:14 red:8 blue:10 black:4 | two 3
 mix country:FRENCH POLYNESIA | hatch:40 pickup:34 suv:22 van:4 | white:40 silver:22 grey:18 black:8 red:8 blue:4 | two 8 scooter:80 tourer:20
 # ---- America's far states ----
-mix country:ALASKA | pickup:46 suv:40 fullsize:4 hatch:4 van:6 | white:28 silver:18 grey:20 charcoal:10 black:12 red:6 blue:6 | trucks 16 | local 28 | two 1
-mix country:HAWAII | pickup:28 suv:34 saloon:22 hatch:12 coupe:4 | white:32 silver:20 grey:18 black:14 red:8 blue:8 | local 28 | two 3 scooter:60 tourer:40
+mix country:ALASKA | pickup:46 suv:40 fullsize:4 hatch:4 van:6 | white:28 silver:18 grey:20 charcoal:10 black:12 red:6 blue:6 | trucks 16 | local 28 | two 1 adventure:40 tourer:35 chopper:25
+mix country:HAWAII | pickup:28 suv:34 saloon:22 hatch:12 coupe:4 | white:32 silver:20 grey:18 black:14 red:8 blue:8 | local 28 | two 3 scooter:55 chopper:25 sport:10 tourer:10
 
 # ---- regions and places of the large countries: only what differs from their country (research/clean-traffic.md) ----
 # India: VAHAN registrations (two-wheelers' share) and NFHS-5 (households with a car)
@@ -236,11 +237,15 @@ mix region:CHINA/XINJIANG, INNER MONGOLIA, GANSU, HEILONGJIANG, JILIN | saloon:3
 mix region:CHINA/SHANXI | - | - | trucks 30
 mix region:CHINA/HONG KONG, MACAU | saloon:34 suv:24 mpv:30 van:12 | - | two 4 scooter:80 tourer:20
 # USA: FHWA and state registrations (pickups lead in the plains and mountains, SUVs and cars on the coasts)
-mix region:USA/WYOMING, MONTANA, NORTH DAKOTA, SOUTH DAKOTA, IDAHO, NEBRASKA | pickup:46 suv:34 fullsize:10 saloon:8 van:2 | - | trucks 20 | two 2
+# The hills of South Dakota draw them by the thousand (before the line of its neighbours: the first wins)
+mix region:USA/SOUTH DAKOTA | - | - | two 7 chopper:70 tourer:24 sport:6
+mix region:USA/WYOMING, MONTANA, NORTH DAKOTA, SOUTH DAKOTA, IDAHO, NEBRASKA | pickup:46 suv:34 fullsize:10 saloon:8 van:2 | - | trucks 20 | two 2 chopper:60 tourer:30 adventure:10
+# the long roads of the deserts
+mix region:USA/ARIZONA, NEVADA, NEW MEXICO, UTAH | - | - | two 2 chopper:60 tourer:25 adventure:10 sport:5
 mix region:USA/OKLAHOMA, KANSAS, ARKANSAS, MISSISSIPPI, ALABAMA, IOWA, WEST VIRGINIA, KENTUCKY | pickup:42 suv:36 fullsize:12 saloon:8 van:2 | -
 mix region:USA/TEXAS | pickup:42 suv:38 fullsize:10 saloon:8 coupe:2 | white:36 silver:16 grey:18 charcoal:6 black:12 red:6 blue:6 | trucks 18
 mix region:USA/NEW YORK, NEW JERSEY, MASSACHUSETTS, CONNECTICUT, RHODE ISLAND, MARYLAND, DISTRICT OF COLUMBIA | pickup:12 suv:52 fullsize:8 saloon:20 hatch:6 mpv:2 | - | trucks 12
-mix region:USA/CALIFORNIA | pickup:18 suv:42 fullsize:4 saloon:24 hatch:10 coupe:2 | - | two 2
+mix region:USA/CALIFORNIA | pickup:18 suv:42 fullsize:4 saloon:24 hatch:10 coupe:2 | - | two 2 chopper:30 sport:24 naked:24 tourer:14 adventure:8
 mix region:USA/WASHINGTON, OREGON, COLORADO, VERMONT, NEW HAMPSHIRE, MAINE | pickup:26 suv:44 estate:10 hatch:12 saloon:8 | -
 mix region:USA/FLORIDA | pickup:22 suv:42 fullsize:12 saloon:18 coupe:4 mpv:2 | white:36 silver:18 grey:16 black:14 red:8 blue:8 | two 2
 mix region:USA/ARIZONA, NEVADA, NEW MEXICO | - | white:36 silver:20 grey:14 charcoal:6 black:8 red:8 blue:4 beige:4 | trucks 20
@@ -265,14 +270,14 @@ mix region:INDONESIA/JAKARTA | mpv:44 hatch:22 suv:24 saloon:8 keivan:2 | - | tw
 mix region:INDONESIA/EAST KALIMANTAN, HIGHLAND PAPUA, WEST PAPUA | mpv:28 suv:26 pickup:28 hatch:14 flatbed:4 | - | two 30 scooter:60 moto:40
 mix region:INDONESIA/EAST NUSA TENGGARA, NGADA, MALUKU | mpv:34 pickup:20 suv:14 hatch:12 keivan:12 flatbed:8 | - | two 34 scooter:55 moto:45
 # Italy: ACI's fleet (scooters by the steep coasts and in the southern cities, few in the Alps)
-mix region:ITALY/LIGURIA | - | - | two 28 scooter:80 tourer:20
-mix region:ITALY/CAMPANIA, SICILY, TUSCANY | - | - | two 18 scooter:80 tourer:20
-mix region:ITALY/TRENTINO, AOSTA VALLEY | estate:24 hatch:40 suv:28 van:8 | - | two 7 tourer:75 scooter:25
+mix region:ITALY/LIGURIA | - | - | two 28 scooter:76 naked:10 adventure:8 tourer:6
+mix region:ITALY/CAMPANIA, SICILY, TUSCANY | - | - | two 18 scooter:76 naked:10 adventure:8 tourer:6
+mix region:ITALY/TRENTINO, AOSTA VALLEY | estate:24 hatch:40 suv:28 van:8 | - | two 7 adventure:28 tourer:24 naked:18 sport:14 supermoto:8 scooter:8
 mix region:ITALY/BASILICATA, MOLISE, UMBRIA, ABRUZZO | - | - | two 6
 # Spain: DGT's fleet by province
-mix region:SPAIN/CATALONIA | - | - | two 18 scooter:70 tourer:30
-mix region:SPAIN/ANDALUSIA, VALENCIA, BALEARIC ISLANDS | - | - | two 14 scooter:65 tourer:35
-mix region:SPAIN/CASTILE AND LEON, CASTILE-LA MANCHA, ARAGON, LA RIOJA, GALICIA | - | - | two 3 tourer:65 scooter:35
+mix region:SPAIN/CATALONIA | - | - | two 18 scooter:66 naked:14 adventure:10 tourer:10
+mix region:SPAIN/ANDALUSIA, VALENCIA, BALEARIC ISLANDS | - | - | two 14 scooter:62 naked:14 adventure:12 tourer:12
+mix region:SPAIN/CASTILE AND LEON, CASTILE-LA MANCHA, ARAGON, LA RIOJA, GALICIA | - | - | two 3 adventure:28 naked:22 tourer:20 scooter:18 sport:6 supermoto:6
 # Nigeria: Lagos and Abuja bar motorcycle taxis, Kano too; the towns of the middle belt and north ride them
 mix region:NIGERIA/LAGOS, FEDERAL CAPITAL TERRITORY | - | - | two 2
 mix region:NIGERIA/KANO, ENUGU, RIVERS, ANAMBRA | - | - | two 6
@@ -292,7 +297,7 @@ mix region:IRAN/GILAN, KURDISTAN | - | - | two 4
 mix region:IRAN/HORMOZGAN, KHUZESTAN, SISTAN AND BALUCHESTAN, YAZD, ISFAHAN | - | - | two 12
 # Argentina, Colombia, Peru: motorcycles ride the warm lowlands, pickups the south
 mix region:ARGENTINA/CHACO, FORMOSA, CORRIENTES, SANTIAGO DEL ESTERO, TUCUMAN, CATAMARCA, LA RIOJA | - | - | two 22
-mix region:ARGENTINA/CHUBUT, SANTA CRUZ, TIERRA DEL FUEGO, NEUQUEN, RIO NEGRO, LA PAMPA | pickup:36 hatch:30 saloon:18 suv:16 | - | two 2
+mix region:ARGENTINA/CHUBUT, SANTA CRUZ, TIERRA DEL FUEGO, NEUQUEN, RIO NEGRO, LA PAMPA | pickup:36 hatch:30 saloon:18 suv:16 | - | two 2 adventure:55 enduro:30 moto:15
 mix region:ARGENTINA/BUENOS AIRES CITY | hatch:46 saloon:26 suv:20 pickup:8 | - | two 8
 mix region:COLOMBIA/ATLANTICO, MAGDALENA, NORTE DE SANTANDER, CASANARE, META, LA GUAJIRA | - | - | two 32 moto:90 scooter:10
 mix region:COLOMBIA/BOGOTA, BOYACA, NARINO | - | - | two 11
@@ -313,11 +318,11 @@ mix region:MOROCCO/MARRAKESH-SAFI | - | - | two 30 moto:25 scooter:75
 mix region:MOROCCO/SOUSS-MASSA, TAROUDANT | - | - | two 18
 mix region:MOROCCO/CHEFCHAOUEN, IFRANE | - | - | two 3
 # Germany, France, England: small differences (KBA, SDES, DVLA fleets)
-mix region:GERMANY/BRANDENBURG, MECKLENBURG-VORPOMMERN, SAXONY, SAXONY-ANHALT, THURINGIA | estate:30 hatch:34 suv:18 saloon:10 van:8 | - | two 3 tourer:50 scooter:50
+mix region:GERMANY/BRANDENBURG, MECKLENBURG-VORPOMMERN, SAXONY, SAXONY-ANHALT, THURINGIA | estate:30 hatch:34 suv:18 saloon:10 van:8 | - | two 3 scooter:35 tourer:25 naked:18 adventure:16 sport:6
 mix region:GERMANY/NORTH RHINE-WESTPHALIA, HAMBURG, BREMEN | - | - | trucks 18
-mix region:FRANCE/PROVENCE | - | - | two 12 scooter:75 tourer:25
+mix region:FRANCE/PROVENCE | - | - | two 12 scooter:66 naked:14 tourer:10 adventure:10
 mix region:FRANCE/CORSICA | hatch:56 suv:16 pickup:8 estate:8 van:12 | - | two 8
-mix region:ENGLAND/LONDON | hatch:46 suv:26 saloon:16 mpv:6 van:6 | - | two 3 scooter:75 tourer:25
+mix region:ENGLAND/LONDON | hatch:46 suv:26 saloon:16 mpv:6 van:6 | - | two 3 scooter:70 naked:20 tourer:10
 mix region:ENGLAND/SOUTH WEST, EAST OF ENGLAND | hatch:46 suv:22 estate:18 saloon:6 van:8 | -
 # Canada and Australia: registrations by province and state
 mix region:CANADA/ALBERTA, SASKATCHEWAN, MANITOBA, YUKON, NORTHWEST TERRITORIES, NUNAVUT | pickup:46 suv:38 fullsize:6 saloon:6 van:4 | -
@@ -327,7 +332,7 @@ mix region:AUSTRALIA/AUSTRALIAN CAPITAL TERRITORY, VICTORIA | pickup:18 suv:40 h
 # Japan: kei cars lead in the countryside prefectures, not in the Tokyo and Osaka plains (JMVIA)
 mix region:JAPAN/SHIKOKU, CHUGOKU, KYUSHU, TOHOKU | keicar:44 keivan:20 hatch:16 mpv:14 saloon:4 suv:2 | - | two 4
 mix region:JAPAN/KANTO, KANSAI | keicar:26 keivan:8 hatch:26 mpv:24 saloon:10 suv:6 | -
-mix region:JAPAN/HOKKAIDO | keicar:28 keivan:10 hatch:22 mpv:20 saloon:6 suv:14 | - | two 1 tourer:80 scooter:20
+mix region:JAPAN/HOKKAIDO | keicar:28 keivan:10 hatch:22 mpv:20 saloon:6 suv:14 | - | two 2 tourer:45 naked:20 adventure:20 scooter:15
 # Kazakhstan, Bangladesh
 mix region:KAZAKHSTAN/ATYRAU, MANGYSTAU, KYZYLORDA, TURKISTAN | saloon:44 suv:30 oldsaloon:14 van:12 | -
 mix region:BANGLADESH/RAJSHAHI, RANGPUR, KHULNA | - | - | two 32
@@ -355,7 +360,7 @@ mix region:VENEZUELA/ZULIA, BARINAS, FALCON | - | - | two 22
 mix region:VENEZUELA/MERIDA | - | - | two 7
 mix region:BOLIVIA/SANTA CRUZ, TARIJA | - | - | two 18
 mix region:BOLIVIA/LA PAZ, ORURO, POTOSI | - | - | two 3
-mix region:CHILE/AYSEN, MAGALLANES | pickup:42 suv:24 saloon:16 hatch:14 flatbed:4 | - | two 1
+mix region:CHILE/AYSEN, MAGALLANES | pickup:42 suv:24 saloon:16 hatch:14 flatbed:4 | - | two 2 adventure:60 enduro:40
 # The other countries, where it shows
 mix region:NEW ZEALAND/NORTHLAND, SOUTHLAND, STRATFORD | pickup:38 suv:28 hatch:18 estate:10 saloon:6 | -
 mix region:ECUADOR/GUAYAS, MANABI, ORELLANA | - | - | two 20
@@ -363,3 +368,23 @@ mix region:CAMEROON/RHUMSIKI, FAR NORTH, NGAOUNDERE, LITTORAL | - | - | two 30
 mix region:UGANDA/MOROTO | pickup:36 suv:40 saloon:8 estate:8 flatbed:8 | - | two 16
 mix region:GREECE/NAXOS, RETHYMNO, IONIAN ISLANDS | - | - | two 14 scooter:75 moto:25
 mix region:BURKINA FASO/CENTRE, HAUTS-BASSINS | - | - | two 42 moto:60 scooter:40
+
+# ---- passes, coast roads and other roads motorcyclists come for (two-wheelers only; snow and frost thin them out) ----
+mix place:STELVIO,FURKA_PASS,GROSSGLOCKNER,DOLOMITES | - | - | two 18 adventure:28 tourer:22 naked:20 sport:20 supermoto:10
+mix place:COL_DE_TURINI | - | - | two 12 adventure:30 sport:25 naked:25 supermoto:20
+mix place:TRANSFAGARASAN | - | - | two 10 adventure:35 tourer:25 naked:20 sport:12 enduro:8
+mix place:BLACK_FOREST | - | - | two 9 adventure:24 naked:24 tourer:24 sport:18 supermoto:10
+mix place:AMALFI | - | - | two 22 scooter:60 adventure:14 naked:14 tourer:12
+mix place:TAIL_OF_THE_DRAGON | - | - | two 18 sport:35 chopper:25 naked:20 tourer:20
+mix place:BIG_SUR | - | - | two 7 chopper:35 tourer:25 sport:18 naked:12 adventure:10
+mix place:ROUTE_66,MONUMENT_VALLEY | - | - | two 4 chopper:70 tourer:22 adventure:8
+mix place:DEATH_VALLEY | - | - | two 3 chopper:55 adventure:25 tourer:20
+mix place:GREAT_OCEAN_ROAD | - | - | two 7 tourer:35 adventure:20 sport:20 chopper:15 naked:10
+mix place:ATLANTIC_ROAD,NORTH_CAPE | - | - | two 6 adventure:55 tourer:45
+mix place:WILD_ATLANTIC,ISLE_OF_SKYE | - | - | two 3 adventure:45 tourer:35 naked:20
+mix place:RING_ROAD,ATACAMA,SKELETON_COAST | - | - | two 3 adventure:65 enduro:35
+mix place:SANI_PASS | - | - | two 4 adventure:50 enduro:50
+mix place:GARDEN_ROUTE | - | - | two 3 adventure:60 tourer:40
+mix place:PAMIR_HIGHWAY | - | - | two 4 moto:40 adventure:40 enduro:20
+mix place:KARAKORAM | - | - | two 12 moto:75 adventure:18 enduro:7
+mix place:LADAKH,MANALI | - | - | two 10 moto:70 adventure:30
