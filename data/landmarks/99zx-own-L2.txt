@@ -1084,8 +1084,8 @@ shape OW_IRON_LEPENSKI
     # A fish-faced boulder after the stone figures of Lepenski Vir: heavy brow, ringed eyes, a wide drooping mouth.
     box 0 0.25 0 0.8 0.25 0.9 8A847A
     blob 0 1.15 0 0.62 0.82 0.7 C0A882 0.15
-    blob 0.56 1.36 0.27 0.12 0.1 0.13 6A5A42 0.05
-    blob 0.56 1.36 -0.27 0.12 0.1 0.13 6A5A42 0.05
+    blob 0.56 1.36 0.27 0.12 0.1 0.13 5E5A54 0.05
+    blob 0.56 1.36 -0.27 0.12 0.1 0.13 5E5A54 0.05
     blob 0.6 1.2 0 0.13 0.24 0.1 AE9670 0.1
     tube 0.5 1.6 0.42 0.62 1.52 0.05 0.045 4 8A7654
     tube 0.5 1.6 -0.42 0.62 1.52 -0.05 0.045 4 8A7654

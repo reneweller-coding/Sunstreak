@@ -1990,22 +1990,36 @@ void Models::buildWorldProps()
                     Mat{ 0.25f, 0.3f } );
     }
     for ( int v = 0; v < 2; ++v )
-    {   // Volcano: a wide cone, a snow cap, a crater.
+    {   // Volcano: flanks that steepen towards the crater, furrowed by gullies, snow reaching down between the ridges.
         MeshBuilder &m =
             keyed( PropKindE::VOLCANO_CONE, 0.0f, FacingE::FREE, rgb( 104, 96, 92 ), rgb( 240, 244, 250 ) );
-        const float r = 140.0f + 30.0f * v, h = 90.0f + 15.0f * v;
-        m.cylinder( Vector3{ 0, -8.0f, 0 }, r, r * 0.28f, h * 0.62f, 16, keyA( 0.95f ) );
-        m.cylinder( Vector3{ 0, h * 0.62f - 8.0f, 0 }, r * 0.28f, r * 0.08f, h * 0.38f, 16, keyB( 1.0f ) );
-        m.cylinder( Vector3{ 0, h - 8.05f, 0 }, r * 0.08f, r * 0.05f, 0.2f, 12, keyA( 0.5f ) );
-        for ( int i = 0; i < 8; ++i )
-        {   // Snow running down the gullies.
-            const float   a = Tau * i / 8.0f + 0.2f * v;
-            const Vector3 top = { std::cos( a ) * r * 0.27f, h * 0.62f - 8.0f, std::sin( a ) * r * 0.27f };
-            const Vector3 low = { std::cos( a ) * r * 0.42f, h * 0.48f - 8.0f, std::sin( a ) * r * 0.42f };
-            const Vector3 s = { -std::sin( a ) * r * 0.03f, 0, std::cos( a ) * r * 0.03f };
-            m.tri( Vector3Add( top, s ), Vector3Subtract( top, s ),
-                   Vector3Add( low, Vector3{ std::cos( a ) * 1.0f, 0.6f, std::sin( a ) * 1.0f } ), keyB( 0.95f ) );
-        }
+        constexpr int          Around = 30, Rings = 8;
+        static constexpr float Out[Rings] = { 1.0f, 0.74f, 0.55f, 0.4f, 0.285f, 0.195f, 0.125f, 0.09f };
+        static constexpr float Up[Rings] = { 0.0f, 0.13f, 0.27f, 0.43f, 0.61f, 0.79f, 0.95f, 1.0f };
+        const float            r = 140.0f + 30.0f * v, h = 98.0f + 15.0f * v;
+        const auto             ridge = [v]( int k )
+        {
+            const float a = Tau * static_cast<float>( ( k + Around ) % Around ) / static_cast<float>( Around );
+            return 0.55f * ( k % 2 ? 1.0f : -1.0f ) + 0.3f * std::sin( 3.0f * a + v ) + 0.25f * std::sin( 7.0f * a + 2.0f * v );
+        };
+        const auto at = [&]( int ring, int k )
+        {
+            const float a = Tau * static_cast<float>( k ) / static_cast<float>( Around ) + 0.05f * static_cast<float>( ring );
+            const float out = r * Out[ring] * ( 1.0f + ( ring > 0 && ring < Rings - 1 ? 0.085f : 0.04f ) * ridge( k ) );
+            const float up = h * Up[ring] + ( ring >= Rings - 2 ? 0.03f * h * std::sin( 2.0f * a + 1.3f * v ) : 0.0f );
+            return Vector3{ std::cos( a ) * out, up - 8.0f, std::sin( a ) * out };
+        };
+        for ( int ring = 0; ring + 1 < Rings; ++ring )
+            for ( int k = 0; k < Around; ++k )
+            {
+                // The snow's edge is ragged: it hangs deeper in every second gully.
+                const bool  snow = ring >= 4 || ( ring == 3 && ( k * 7 + 3 * v ) % 5 < 2 );
+                const float tone = 0.92f + 0.1f * std::sin( 2.3f * static_cast<float>( k ) + 1.1f * static_cast<float>( ring ) );
+                m.quad( at( ring, k ), at( ring, k + 1 ), at( ring + 1, k + 1 ), at( ring + 1, k ), snow ? keyB( tone + 0.04f ) : keyA( tone ) );
+            }
+        // Down into the crater.
+        for ( int k = 0; k < Around; ++k )
+            m.tri( at( Rings - 1, k ), at( Rings - 1, k + 1 ), Vector3{ 0, h * 0.9f - 8.0f, 0 }, keyA( 0.55f ) );
     }
     for ( int v = 0; v < 2; ++v )
     {   // Granite dome (Half Dome) and sugarloaf.
@@ -2031,11 +2045,31 @@ void Models::buildWorldProps()
     for ( int v = 0; v < 2; ++v )
     {   // Round hill (the Chocolate Hills, a hillock in the field).
         MeshBuilder &m = keyed( PropKindE::HILLOCK, 0.0f, FacingE::FREE, rgb( 150, 116, 64 ) );
-        const float  r = 16.0f + 4.0f * v, h = 22.0f + 6.0f * v;
-        m.cylinder( Vector3{ 0, -2.0f, 0 }, r, r * 0.45f, h * 0.7f, 12, keyA( 0.95f ) );
-        m.blob( Vector3{ 0, h * 0.68f - 2.0f, 0 }, Vector3{ r * 0.47f, h * 0.3f, r * 0.47f }, keyA( 1.0f ), 1071 + v,
-                0.1f );
-        m.cylinder( Vector3{ 0, -2.0f, 0 }, r * 1.15f, r, 2.5f, 12, keyA( 0.85f ) );
+        const float  r = 17.0f + 4.0f * v, h = 21.0f + 6.0f * v;
+        constexpr int Around = 16, Rings = 6;
+        // A smooth dome that runs out into the field.
+        const auto at = [&]( int ring, int k, float *slope )
+        {
+            const float t = static_cast<float>( ring ) / static_cast<float>( Rings ), a = Tau * static_cast<float>( k ) / static_cast<float>( Around );
+            const float out = r * 1.25f * ( 1.0f - t ) * ( 1.0f + 0.05f * std::sin( 2.0f * a + 1.7f * v ) );
+            const float lift = std::cos( 0.5f * PI * ( 1.0f - t ) );   // 0 at the rim, 1 on top
+            *slope = 0.5f * PI * std::sin( 0.5f * PI * ( 1.0f - t ) ) * h / ( r * 1.25f );
+            return Vector3{ std::cos( a ) * out, h * ( 0.62f * lift + 0.38f * lift * lift ) - 1.5f, std::sin( a ) * out };
+        };
+        const auto normal = [&]( int k, float slope )
+        {
+            const float a = Tau * static_cast<float>( k ) / static_cast<float>( Around );
+            return Vector3Normalize( Vector3{ std::cos( a ) * slope, 1.0f, std::sin( a ) * slope } );
+        };
+        for ( int ring = 0; ring < Rings; ++ring )
+            for ( int k = 0; k < Around; ++k )
+            {
+                float         s0 = 0.0f, s1 = 0.0f;
+                const Vector3 a = at( ring, k, &s0 ), b = at( ring, k + 1, &s0 ), c = at( ring + 1, k + 1, &s1 ), d = at( ring + 1, k, &s1 );
+                const Color   col = keyA( 0.86f + 0.028f * static_cast<float>( ring ) + 0.03f * static_cast<float>( ( k * 5 + ring * 3 ) % 3 ) );
+                m.triN( a, b, c, normal( k, s0 ), normal( k + 1, s0 ), normal( k + 1, s1 ), col );
+                if ( ring + 1 < Rings ) m.triN( a, c, d, normal( k, s0 ), normal( k + 1, s1 ), normal( k, s1 ), col );
+            }
     }
     for ( int v = 0; v < 3; ++v )
     {   // Badlands: eroded ridges in bands.

@@ -226,7 +226,7 @@ roam pony 2 5 14 45 walk 1
     ranges 4A4A50 7A7A80 6
     drive 2 0.2 0.93 3
     bends 0.5 0.45 0.5
-    p VOLCANO_CONE 0.008 150 400 0.7 1.0
+    p VOLCANO_CONE 0.003 260 520 0.7 1.0
     c 5A5450 6E6862
     p GEYSER 0.006 200 400 2.5 3.0
     p SHRUB 0.05 3 60
