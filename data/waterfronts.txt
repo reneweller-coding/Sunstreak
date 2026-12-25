@@ -279,3 +279,13 @@ place:NASSAU | harbour | rail=painted paint=F0A0A8 tree=palm boats=CANAL_SLOOP,P
 # Capitals T
 place:MANAGUA    | malecon | rail=painted paint=F0F0E8 tree=palm boats=PANGA_BOAT
 place:GEORGETOWN | canal   | wall=8A6A58 coping=E8E4D8 canal=20 tree=palm boats=GIANT_WATER_LILIES
+
+# --- Fill M14
+place:MALAGA | promenade | wall=D8CCB0 coping=EEE6D4 rail=painted paint=E8E8E4 tree=palm boats=FISHING_GOZZO
+place:ANTWERP | riverside | wall=6E6A62 coping=8E8A80 rail=iron paint=26282C tree=none boats=CANAL_BARGE
+place:ODESA | promenade | wall=D8C898 coping=EAE0C0 rail=balustrade tree=plane
+place:DNIPRO | promenade | wall=A8A090 coping=C8C0AC rail=iron paint=2A4A3A tree=linden
+
+# --- Fill M44
+place:DONETSK | riverside | wall=A89C88 coping=C4BAA4 rail=iron paint=26302C tree=linden
+place:GAZA | promenade | wall=D4C098 coping=E8D8B4 rail=painted paint=2A72B8 tree=palm boats=FL_GAZ_HASAKA,FL_GAZ_HASAKA,FISHING_GOZZO beach

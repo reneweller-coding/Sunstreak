@@ -375,3 +375,15 @@ tropical_birds | place:NAIROBI, place:LILONGWE, place:GITEGA | town | dawn | 0.1
 # --- Detail 10
 market   | place:MARRAKECH, place:KAMPALA, place:LAGOS, place:CAIRO, place:FEZ | town | day,dusk | 0.20 | 0.45 | 200
 seagulls | place:ESSAOUIRA, place:CASABLANCA, place:MAPUTO, place:CAPE_TOWN | town,coast | dawn,day | 0.12 | 0.35 | 300
+
+# --- Fill M14
+church_bells   | place:PADUA, place:ANTWERP | town | dawn,day,dusk | 0.25 | 0.70 | 550
+tram_bell      | place:PADUA, place:ANTWERP, place:KATOWICE, place:KHARKIV, place:DNIPRO, place:ODESA | town | dawn,day,dusk,night | 0.40 | 0.55 | 250
+seagulls       | place:MALAGA, place:ANTWERP, place:ODESA | town | dawn,day,dusk | 0.20 | 0.45 | 300
+ship_horn      | place:ANTWERP, place:ODESA | town | any | 0.10 | 0.45 | 900
+market         | place:PADUA | town | day | 0.25 | 0.45 | 200
+
+# --- Fill M44
+tram_bell      | place:DONETSK | town | dawn,day,dusk,night | 0.35 | 0.55 | 250
+seagulls       | place:GAZA | town | dawn,day,dusk | 0.20 | 0.45 | 300
+market         | place:GAZA | town | day,dusk | 0.30 | 0.45 | 200

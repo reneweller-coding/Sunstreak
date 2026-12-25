@@ -1154,3 +1154,19 @@ tree      | place:SAN_FRANCISCO | PLANE*3 PALM
 tree      | place:NOVOSIBIRSK, place:VOLGOGRAD | POPLAR*2 LINDEN
 # --- Detail 8
 tree      | place:MEXICO_CITY | JACARANDA*4 PALM
+
+# --- Fill M14
+wires | place:PADUA, place:ANTWERP, place:KATOWICE, place:KHARKIV, place:DNIPRO, place:ODESA | tram
+tree | place:MALAGA | ORANGE*2 PALM*2 JACARANDA
+tree | place:ANTWERP | PLANE LINDEN*2
+tree | place:KATOWICE | LINDEN*2 MAPLE
+tree | place:KHARKIV | LINDEN*3 POPLAR MAPLE
+tree | place:DNIPRO | POPLAR*2 LINDEN PLANE
+tree | place:ODESA | PLANE*3 LINDEN
+furniture | place:PADUA | VESPA_SCOOTER CAFE_TABLE_SET*3 ITALIAN_POST_BOX BOLLARDS_STONE*2 WATER_FOUNTAIN_POST PLANTER_FLOWERS
+
+# --- Fill M44
+wires | place:DONETSK | tram
+wires | place:GAZA | loose
+tree | place:DONETSK | POPLAR LINDEN*2 MAPLE
+tree | place:GAZA | PALM*3 ORANGE FLAMETREE

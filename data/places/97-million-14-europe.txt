@@ -1,95 +1,178 @@
-# Cities of a million, skeletons of the tenth round.
+# Cities of a million, tenth round: Padua, Malaga, Antwerp, Katowice, Kharkiv, Dnipro, Odesa (facts: work/colour/research/fill-M14.md).
 
 place PADUA | PADUA | ITALY | GOLDEN | VENETO
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    cobbles
+    pollution 55
+    land 7A9450 708A48 8E9668
+    ranges 6A84A0 C0D0E0 3
+    drive 2 1.0 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    lamps 28
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c D89858 A8583A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 4 40
+    c 5A8A38
+    p POPLAR 0.015 12 80
+    p CYPRESS 0.006 12 60
+    scatter MARKET_UMBRELLAS 0.006 3 10
+    scatter MARKET_STALL 0.008 3 12
+    scatter EDICOLA_KIOSK 0.003 2 8
+    landmark FL_PAD_SANTO 45 70
+    landmark FL_PAD_RAGIONE 30 50
+    landmark FL_PAD_PRATO 24 36
 
 place MALAGA | MALAGA | SPAIN | NIGHT | ANDALUSIA
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -3
+    water 1E6E96
+    land A89A64 9A8E5A B0A070
+    ranges 7A6A7A B8A8B8 6
+    hills 10 4 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E8D8B0 A8583A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.07 3 40
+    p BROADLEAF 0.02 5 60
+    c 4E8A38
+    scatter ESPETO_BOAT_GRILL 0.004 6 30
+    scatter ORANGE_TREE_ROW 0.004 8 40
+    scatter PLAZA_FOUNTAIN 0.0015 6 14
+    landmark FL_MLG_CATHEDRAL 40 60
+    landmark FL_MLG_ALCAZABA 55 90
+    landmark FL_MLG_FAROLA 26 44
 
 place ANTWERP | ANTWERP | BELGIUM | OVERCAST | FLANDERS
     town
-    land 7E9258 748850 88946A
+    cobbles
+    clouds 0.6
+    sea 0 1 -5
+    fresh
+    water 56625A
+    land 668A4C 5E8246 7E8A6A
+    hills 0 0 0
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.3 0.3 0.15
+    lamps 28
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 9A4A34 5A4A44
+    p BROADLEAF 0.035 4 40
+    c 547E3C
+    p BOAT 0.008 40 180
+    c 2A2E34 A83A2A
+    floating
+    scatter CITY_KIOSK 0.003 2 8
+    scatter EU_WHITE_BIKES 0.006 2 6
+    scatter MARKET_UMBRELLAS 0.003 3 10
+    landmark FL_ANT_CATHEDRAL 45 75
+    landmark FL_ANT_STATION 40 60
+    landmark FL_ANT_MAS 30 50
 
 place KATOWICE | KATOWICE | POLAND | GOLDEN | SILESIA
     town
-    land 7E9258 748850 88946A
+    pollution 62
+    land 6E8A4A 648044 7A8660
+    ranges 7A8A9A C8D0DC 2
+    hills 3 2 1
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 40
+    c 9A4A34 5A4A44
+    p PANEL_BLOCK 0.025 24 120
+    p GLASS_TOWER 0.004 60 200
+    c 8AA0B0
+    p BROADLEAF 0.06 3 40
+    c 5A8A3A
+    p BIRCH 0.03 8 80
+    scatter MINE_HEADFRAME 0.0015 40 120
+    scatter CITY_KIOSK 0.003 2 8
+    scatter PLANTER_FLOWERS 0.008 1.5 5
+    landmark FL_KAT_SPODEK 45 70
+    landmark FL_KAT_HOIST 28 44
+    landmark FL_KAT_CORNCOB 30 60
 
 place KHARKIV | KHARKIV | UKRAINE | HAZE | KHARKIV
-    local Харків
+    local ХАРКІВ
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 58
+    land 6E9048 648642 7A8A58
+    hills 5 2 1
+    drive 4 1.1 0.97 0
+    bends 0.3 0.3 0.15
+    lamps 32
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c E0C890 5A6A5A
+    p PANEL_BLOCK 0.03 30 150
+    p BROADLEAF 0.11 3 40
+    c 4E8A3E
+    p POPLAR 0.015 10 80
+    scatter BFN_ROSE_BED 0.003 7 16
+    scatter PLAZA_FOUNTAIN 0.0015 6 14
+    scatter CITY_KIOSK 0.003 2 8
+    landmark FL_KHA_DERZHPROM 45 70
+    landmark FL_KHA_ANNUNCIATION 34 55
+    landmark FL_KHA_MIRROR 18 28
 
 place DNIPRO | DNIPRO | UKRAINE | NOON | DNIPRO
-    local Дніпро
+    local ДНІПРО
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 1 0 -5
+    fresh
+    water 3A6488
+    land 7A9448 708A42 8A9060
+    ranges 6A8494 B8C8D8 1.5
+    hills 8 3 2
+    drive 4 1.1 0.97 0
+    bends 0.25 0.25 0.1
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 40
+    c E0B880 6A5A54
+    p PANEL_BLOCK 0.04 30 160
+    p GLASS_TOWER 0.005 60 220
+    c 7A98B0
+    p BROADLEAF 0.07 3 40
+    c 568C3A
+    p POPLAR 0.02 8 60
+    scatter PLAZA_FOUNTAIN 0.0015 6 14
+    scatter MARKET_STALL 0.004 3 10
+    landmark FL_DNI_ROCKET 24 38
+    landmark FL_DNI_CATHEDRAL 30 48
+    landmark FL_DNI_MENORAH 45 80
 
 place ODESA | ODESA | UKRAINE | DUSK | ODESA
-    local Одеса
+    local ОДЕСА
     town
-    land 7E9258 748850 88946A
+    cobbles
+    sea 1 0 -8
+    water 244E78
+    land 8A9450 808A4A A09A6A
+    hills 0 0 0
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.3 0.3 0.15
+    lamps 28
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c E8C878 5A8A70
+    p BROADLEAF 0.09 3 40
+    c 6A9A44
+    p FLOWER_BUSH 0.02 4 20
+    c F4F2E8 5A8A3A
+    p SHIP 0.001 150 500
+    floating
+    scatter MARKET_STALL 0.003 3 10
+    scatter PLANTER_FLOWERS 0.008 1.5 5
+    scatter PLAZA_FOUNTAIN 0.001 6 14
+    landmark FL_ODE_OPERA 40 60
+    landmark FL_ODE_STAIRS 36 60
+    landmark FL_ODE_COLONNADE 24 36

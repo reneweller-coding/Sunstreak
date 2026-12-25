@@ -1,29 +1,59 @@
-# Cities of a million, skeletons of the tenth round.
+# Cities of a million, tenth round: Donetsk and Gaza, shown as they are known from peaceful years (facts: work/colour/research/fill-M44.md).
 
 place DONETSK | DONETSK | UKRAINE | MORNING | DONETSK
-    local Донецьк
+    local ДОНЕЦЬК
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 62
+    sea 0 1 -4
+    fresh
+    water 46687A
+    land 86904C 7C8646 969262
+    hills 9 4 3
+    drive 4 1.1 0.97 0
+    bends 0.3 0.3 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 40
+    c E8C868 6A5A50
+    p PANEL_BLOCK 0.035 30 150
+    p BROADLEAF 0.09 3 40
+    c 4A8638
+    p POPLAR 0.02 8 80
+    scatter BFN_ROSE_BED 0.01 6 16
+    scatter SPOIL_TERRIL 0.0035 70 180
+    scatter MINE_HEADFRAME 0.0012 45 130
+    scatter BLAST_FURNACE 0.0006 90 180
+    landmark FL_DON_ARENA 60 90
+    landmark FL_DON_OPERA 28 44
+    landmark FL_DON_CATHEDRAL 30 48
 
 place GAZA | GAZA | PALESTINE | NOON
     local غزة
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 1 0 -3
+    water 2288AC
+    land D4C090 C8B486 C4B47C
+    verge E0D0A8
+    hills 3 1 1
+    drive 2 0.9 0.97 0
+    bends 0.3 0.3 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.2 4 45
+    c E0CCA0 B8A078
+    p DATE_PALM 0.03 3 40
+    p PALM 0.035 3 30
+    p BROADLEAF 0.02 5 60
+    c 4A7E30
+    p MOSQUE 0.0015 45 150
+    c E8DCC0 7A9488
+    p SAILBOAT 0.002 40 140
+    c F4F0E4 2A72B8
+    floating
+    scatter FL_GAZ_HASAKA 0.004 8 20
+    scatter ORANGE_TREE_ROW 0.006 14 60
+    scatter MARKET_STALL 0.006 3 10
+    scatter CLAY_POT_STALL 0.001 3 10
+    landmark FL_GAZ_OMARI 30 48
+    landmark FL_GAZ_PASHA 24 36
+    landmark FL_GAZ_SHAWA 34 52
