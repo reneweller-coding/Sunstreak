@@ -17,6 +17,7 @@
 #include "Drives.h"
 #include "Where.h"
 #include "Music.h"
+#include "RadioPlaces.h"
 #include "Peaks.h"
 #include "Rng.h"
 #include "WorldBuilder.h"
@@ -741,7 +742,13 @@ const std::pair<const char *, int> StationNames[] = {
     { "GAMELAN", StationGamelan },   { "OUTBACK", StationOutback },  { "STEPPE", StationSteppe },
     { "NORDIC", StationNordic },     { "ROUTE66", StationRoute66 },  { "LOFI", StationLofi },
     { "KPOP", StationKpop },         { "FADO", StationFado },        { "SCHLAGER", StationSchlager },
-    { "POLKA", StationPolka },       { "AFROBEAT", StationAfrobeat }
+    { "POLKA", StationPolka },       { "AFROBEAT", StationAfrobeat }, { "FLAMENCO", 31 },
+    { "BHANGRA", 32 },               { "ZYDECO", 33 },               { "BLUEGRASS", 34 },
+    { "ALPINE", 35 },                { "TARANTELLA", 36 },           { "SON", 37 },
+    { "REGGAE", 38 },                { "CUMBIA", 39 },               { "FORRO", 40 },
+    { "RAI", 41 },                   { "ANATOLIA", 42 },             { "PERSIA", 43 },
+    { "GUZHENG", 44 },               { "ETHIOPIA", 45 },             { "SOUKOUS", 46 },
+    { "MBALAX", 47 },                { "SLACKKEY", 48 },             { "REBETIKO", 49 }
 };
 
 /**
@@ -2041,6 +2048,13 @@ int propKindByName( const std::string &name )
 void resetDataErrors()
 {
     g_errors = 0;
+}
+
+int stationByName( std::string_view name )
+{
+    for ( const auto &[known, station] : StationNames )
+        if ( name == known ) return station;
+    return -1;
 }
 
 int dataErrors()

@@ -1,0 +1,200 @@
+# Which places play which station in AUTO, where it is another than their country's (countries.txt) or their genre:
+#
+#   WHERE | STATION
+#
+# WHERE as data/README.txt says (place, region, country). The most particular line wins, of equals the later one. A line
+# holds in towns as in the country; motorways keep their genre. STATION is one of the names of countries.txt's radio
+# column: FLAMENCO, BHANGRA, ZYDECO, BLUEGRASS, ALPINE, TARANTELLA, SON, REGGAE, CUMBIA, FORRO, RAI, ANATOLIA, PERSIA,
+# GUZHENG, ETHIOPIA, SOUKOUS, MBALAX, SLACKKEY, REBETIKO, or one of the older ones.
+
+# Flamenco: Andalusia and Extremadura.
+region:SPAIN/ANDALUSIA | FLAMENCO
+region:SPAIN/EXTREMADURA | FLAMENCO
+region:SPAIN/MURCIA | FLAMENCO
+
+# Pipes and fiddles where they are at home, beside the countries of countries.txt.
+region:SPAIN/GALICIA | CELTIC
+region:SPAIN/ASTURIAS | CELTIC
+region:FRANCE/BRITTANY | CELTIC
+region:CANADA/NOVA SCOTIA | CELTIC
+region:CANADA/PRINCE EDWARD ISLAND | CELTIC
+region:CANADA/NEWFOUNDLAND AND LABRADOR | CELTIC
+
+# Bhangra: the Punjab on both sides.
+region:INDIA/PUNJAB | BHANGRA
+region:INDIA/CHANDIGARH | BHANGRA
+region:INDIA/HARYANA | BHANGRA
+region:PAKISTAN/PUNJAB | BHANGRA
+place:AMRITSAR | BHANGRA
+
+# Zydeco and cajun.
+region:USA/LOUISIANA | ZYDECO
+place:BAYOU | ZYDECO
+place:NEW_ORLEANS | ZYDECO
+place:FRENCH_QUARTER | ZYDECO
+
+# Bluegrass: Appalachia.
+region:USA/KENTUCKY | BLUEGRASS
+region:USA/TENNESSEE | BLUEGRASS
+region:USA/WEST VIRGINIA | BLUEGRASS
+region:USA/VIRGINIA | BLUEGRASS
+region:USA/NORTH CAROLINA | BLUEGRASS
+place:BLUEGRASS | BLUEGRASS
+place:BLUE_RIDGE | BLUEGRASS
+place:NASHVILLE | BLUEGRASS
+place:LOUISVILLE | BLUEGRASS
+
+# Zither and brass of the Alps.
+region:GERMANY/BAVARIA | ALPINE
+country:AUSTRIA | ALPINE
+country:LIECHTENSTEIN | ALPINE
+region:SWITZERLAND/BERN | ALPINE
+region:SWITZERLAND/GRAUBUNDEN | ALPINE
+region:ITALY/TRENTINO | ALPINE
+region:ITALY/AOSTA VALLEY | ALPINE
+place:MUNICH | ALPINE
+place:BERCHTESGADEN | ALPINE
+place:BAVARIA | ALPINE
+place:ROMANTIC_ROAD | ALPINE
+place:TYROL | ALPINE
+place:GROSSGLOCKNER | ALPINE
+place:SALZKAMMERGUT | ALPINE
+place:SWISS_ALPS | ALPINE
+place:EMMENTAL | ALPINE
+
+# Vienna keeps to its own.
+place:VIENNA | SCHLAGER
+
+# Tarantella and mandolins: the south of Italy.
+region:ITALY/CAMPANIA | TARANTELLA
+region:ITALY/APULIA | TARANTELLA
+region:ITALY/CALABRIA | TARANTELLA
+region:ITALY/BASILICATA | TARANTELLA
+region:ITALY/SICILY | TARANTELLA
+region:ITALY/MOLISE | TARANTELLA
+region:ITALY/ABRUZZO | TARANTELLA
+place:NAPLES | TARANTELLA
+
+# Son and salsa: Cuba, its neighbours and Cali.
+country:CUBA | SON
+country:DOMINICAN REPUBLIC | SON
+country:PANAMA | SON
+country:VENEZUELA | SON
+region:USA/PUERTO RICO | SON
+region:COLOMBIA/VALLE DEL CAUCA | SON
+place:HAVANA | SON
+place:SAN_JUAN | SON
+place:SANTO_DOMINGO | SON
+place:CALI | SON
+
+# Reggae and dub.
+country:JAMAICA | REGGAE
+place:KINGSTON | REGGAE
+place:COCKPIT_COUNTRY | REGGAE
+place:JOHN_CROW | REGGAE
+
+# Cumbia: Colombia and the coast of Peru.
+country:COLOMBIA | CUMBIA
+region:PERU/PIURA | CUMBIA
+region:PERU/LA LIBERTAD | CUMBIA
+region:PERU/LIMA | CUMBIA
+region:PERU/ICA | CUMBIA
+place:CARTAGENA | CUMBIA
+place:BARRANQUILLA | CUMBIA
+
+# Forro: the north-east of Brazil.
+region:BRAZIL/CEARA | FORRO
+region:BRAZIL/PERNAMBUCO | FORRO
+region:BRAZIL/PARAIBA | FORRO
+region:BRAZIL/RIO GRANDE DO NORTE | FORRO
+region:BRAZIL/ALAGOAS | FORRO
+region:BRAZIL/SERGIPE | FORRO
+region:BRAZIL/PIAUI | FORRO
+region:BRAZIL/MARANHAO | FORRO
+region:BRAZIL/BAHIA | FORRO
+place:FORTALEZA | FORRO
+
+# Rai: Algeria.
+country:ALGERIA | RAI
+place:ORAN | RAI
+place:ORANIE | RAI
+
+# but the deep Sahara keeps the oud.
+region:ALGERIA/TAMANRASSET | DESERT
+region:ALGERIA/ILLIZI | DESERT
+
+# Saz and davul: Anatolia.
+country:TURKEY | ANATOLIA
+place:ISTANBUL | ANATOLIA
+place:ANKARA | ANATOLIA
+place:CAPPADOCIA | ANATOLIA
+place:KONYA | ANATOLIA
+place:ANATOLIAN_STEPPE | ANATOLIA
+
+# Santur and tombak: Iran.
+country:IRAN | PERSIA
+place:TEHRAN | PERSIA
+place:ISFAHAN | PERSIA
+place:SHIRAZ | PERSIA
+
+# Guzheng and erhu: the south and west of China.
+region:CHINA/SICHUAN | GUZHENG
+region:CHINA/CHONGQING | GUZHENG
+region:CHINA/YUNNAN | GUZHENG
+region:CHINA/GUIZHOU | GUZHENG
+region:CHINA/GUANGXI | GUZHENG
+region:CHINA/GUANGDONG | GUZHENG
+region:CHINA/HUNAN | GUZHENG
+region:CHINA/HUBEI | GUZHENG
+region:CHINA/GANSU | GUZHENG
+region:CHINA/SHAANXI | GUZHENG
+region:CHINA/ZHEJIANG | GUZHENG
+region:CHINA/JIANGSU | GUZHENG
+region:CHINA/FUJIAN | GUZHENG
+region:CHINA/JIANGXI | GUZHENG
+region:CHINA/ANHUI | GUZHENG
+place:GUILIN | GUZHENG
+place:CHENGDU | GUZHENG
+place:KUNMING | GUZHENG
+
+# The north and far west of China ride on.
+region:CHINA/XINJIANG | STEPPE
+region:CHINA/INNER MONGOLIA | STEPPE
+region:CHINA/QINGHAI | STEPPE
+region:RUSSIA/SOUTHERN RUSSIA | STEPPE
+
+# Ethiopian jazz.
+country:ETHIOPIA | ETHIOPIA
+country:ERITREA | ETHIOPIA
+place:ADDIS_ABABA | ETHIOPIA
+place:ASMARA | ETHIOPIA
+
+# Congolese rumba and soukous.
+country:CONGO | SOUKOUS
+country:DR CONGO | SOUKOUS
+place:KINSHASA | SOUKOUS
+place:BRAZZAVILLE | SOUKOUS
+
+# Mbalax: Senegal and the Gambia.
+country:SENEGAL | MBALAX
+country:GAMBIA | MBALAX
+place:DAKAR | MBALAX
+
+# Slack key.
+region:USA/HAWAII | SLACKKEY
+place:NORTH_SHORE | SLACKKEY
+place:HANA | SLACKKEY
+
+# Bouzouki in nine and seven.
+country:GREECE | REBETIKO
+country:CYPRUS | REBETIKO
+place:ATHENS | REBETIKO
+
+# Norteno goes in two, with an accordion.
+region:MEXICO/NUEVO LEON | POLKA
+region:MEXICO/CHIHUAHUA | POLKA
+region:MEXICO/COAHUILA | POLKA
+region:MEXICO/TAMAULIPAS | POLKA
+
+# The taarab coast.
+region:TANZANIA/ZANZIBAR | DESERT

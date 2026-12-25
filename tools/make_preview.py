@@ -51,7 +51,7 @@ y = 318
 for line in ('2,010 places in 202 countries, each driving its own way,',
              'real heights from the Dead Sea to the Himalaya,',
              '28 legendary roads, seasons, festivals and weather,',
-             '31 radio stations composed as you drive.'):
+             '50 radio stations composed as you drive.'):
     d.text((58, y), line, font=font('segoeui.ttf', 22), fill=(205, 212, 226))
     y += 31
 d.text((58, y + 14), 'Windows  \u00b7  Linux  \u00b7  Steam Deck  \u00b7  AGPL-3.0',
