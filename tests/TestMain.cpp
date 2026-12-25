@@ -1939,6 +1939,109 @@ int main( int argc, char **argv )
                        roadCustoms( "JAPAN" ).m_post == PostSchemeDefault,
                    "road customs by country" );
         }
+        {   // Road works: every shape has triangles and is tall enough to be seen, every country has a style of its own,
+            // the cones and boards stand where they always did, and what works there keeps off the open lanes.
+            bool shapes = true;
+            auto tall = [&]( const MeshBuilder &mb, float least )
+            {
+                float top = 0.0f;
+                for ( size_t i = 1; i < mb.positions().size(); i += 3 ) top = std::max( top, mb.positions()[i] );
+                shapes = shapes && !mb.positions().empty() && top >= least && mb.positions().size() / 9 <= 1500;
+            };
+            for ( int k = 0; k < WorksLines; ++k )
+                for ( int v = 0; v < worksVariants( static_cast<WorksLineE>( k ) ); ++v )
+                {
+                    MeshBuilder mb;
+                    buildWorksLine( mb, static_cast<WorksLineE>( k ), v );
+                    tall( mb, 0.7f );
+                }
+            for ( int k = 0; k < WorksSigns; ++k )
+                for ( int dir = 0; dir < 2; ++dir )
+                {
+                    MeshBuilder mb;
+                    buildWorksSign( mb, static_cast<WorksSignE>( k ), dir );
+                    tall( mb, 1.0f );
+                }
+            for ( int k = 0; k < WorksMachines; ++k )
+            {
+                MeshBuilder mb;
+                buildWorksMachine( mb, static_cast<WorksMachineE>( k ) );
+                tall( mb, 1.5f );
+                for ( size_t i = 0; i < mb.positions().size(); i += 3 )
+                    shapes = shapes && std::abs( mb.positions()[i] ) <= WorksMachineHalfW + 0.01f &&
+                             std::abs( mb.positions()[i + 2] ) <= WorksMachineHalfL + 0.01f;
+            }
+            check( shapes, "every road work shape has its triangles, its height and its space" );
+            int without = 0;
+            for ( int i = 0; i < countryTableSize(); ++i )
+                if ( !roadCustoms( countryAt( i ).m_name ).m_works )
+                {
+                    std::printf( "      no road works style: %s\n", countryAt( i ).m_name );
+                    ++without;
+                }
+            check( without == 0 && roadCustoms( "USA" ).m_worksLine == WorksLineE::DRUM &&
+                       roadCustoms( "GERMANY" ).m_worksLine == WorksLineE::BAKE &&
+                       roadCustoms( "JAPAN" ).m_worksSign == WorksSignE::DUMMY &&
+                       roadCustoms( "KENYA" ).m_worksSign == WorksSignE::FLAGMAN,
+                   "every country has its road works" );
+            TrackParams p;
+            p.m_obstacles = 9;
+            Track road( 5, p );
+            road.generateTo( 60000.0 );
+            Models models;
+            models.layoutTraffic();
+            int  zones = 0, sites = 0;
+            bool asBefore = true, clear = true;
+            for ( long z = static_cast<long>( 1000.0f / SegmentLength ); z < road.endIndex() - 400 && zones < 12; ++z )
+            {
+                if ( !( road.segment( z ).m_flags & SEG_ROADWORKS ) || road.segment( z - 1 ).m_flags & SEG_ROADWORKS )
+                    continue;
+                ++zones;
+                PlayerCar me;
+                me.reset( carSpec( 0 ), static_cast<double>( z ) * SegmentLength - 200.0, 0.0f, road );
+                Traffic traffic;
+                traffic.reset( 11, me.m_s );
+                traffic.m_density = 0.0f;
+                TrafficEvents ev;
+                traffic.update( 1.0f / 60.0f, road, me, models, ev );
+                // The places as they were before there were styles: five in a taper, a board, one every other segment.
+                std::vector<std::pair<double, int>> want, got;
+                const long last = std::min( static_cast<long>( ( me.m_s + 900.0 ) / SegmentLength ), road.endIndex() - 2 );
+                auto       put = [&]( double s, int kind )
+                {
+                    if ( s >= me.m_s - 60.0 ) want.emplace_back( s, kind );
+                };
+                for ( long i = road.firstIndex() + 1; i <= last; ++i )
+                {
+                    const Segment &g = road.segment( i );
+                    if ( !( g.m_flags & SEG_ROADWORKS ) || !g.m_blockedLanes ) continue;
+                    const double s = static_cast<double>( i ) * SegmentLength;
+                    if ( !( road.segment( i - 1 ).m_flags & SEG_ROADWORKS ) )
+                    {
+                        for ( int k = 0; k < 5; ++k ) put( s - 24.0 + 6.0 * k, 0 );
+                        put( s - 30.0, g.m_blockedLanes & 1u ? 2 : 1 );
+                    }
+                    if ( i % 2 == 0 ) put( s, 0 );
+                }
+                for ( const Obstacle &o : traffic.m_obstacles ) got.emplace_back( o.m_s, o.m_kind );
+                asBefore = asBefore && want == got;
+                sites += static_cast<int>( traffic.m_sites.size() );
+                for ( const Worksite &w : traffic.m_sites )
+                {
+                    const Segment &g = road.segment( static_cast<long>( w.m_s / SegmentLength ) );
+                    clear = clear && std::abs( w.m_x ) - WorksMachineHalfW > g.m_halfWidth - g.laneWidth() + 0.2f &&
+                            w.m_x * w.m_open < 0.0f;
+                }
+                for ( const WorkPerson &w : traffic.m_workers )
+                {
+                    const Segment &g = road.segment( static_cast<long>( w.m_s / SegmentLength ) );
+                    clear = clear && std::abs( w.m_x ) > g.m_halfWidth - g.laneWidth() + 0.5f;
+                }
+            }
+            std::printf( "      road works: %d looked at (as before: %d), %d machines\n", zones, asBefore ? 1 : 0, sites );
+            check( zones >= 5 && asBefore, "the cones and boards of a road work stand where they always did" );
+            check( clear && sites > 0, "road works have machines and people, never on an open lane" );
+        }
         {   // Number plates (data/plates.txt): the lines read, every sign can be drawn, the codes fit the place, no
             // forbidden letters, the same car the same plate, budgets.
             for ( const std::string &word : plateForeignWords() )

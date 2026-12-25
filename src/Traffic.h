@@ -214,12 +214,34 @@ struct TrafficCar
     bool hazard() const { return m_state != WreckE::DRIVES && !m_down && !m_animal; }
 };
 
-/** @brief A cone or an arrow board. */
+/** @brief A machine in the closed lane of a road work. */
+struct Worksite
+{
+    double        m_s = 0;                             ///< distance along the road
+    float         m_x = 0;                             ///< lateral offset
+    float         m_open = 1.0f;                       ///< to which side the road is open (+1 the positive x)
+    WorksMachineE m_machine = WorksMachineE::ROLLER;   ///< which machine
+    bool          m_hit = false;                       ///< the player has driven into it
+};
+
+/** @brief Somebody at a road work: a worker, or the flagman. Beside the road or behind the machine. */
+struct WorkPerson
+{
+    double m_s = 0;          ///< distance along the road
+    float  m_x = 0;          ///< lateral offset
+    float  m_yaw = 0;        ///< facing against the road (rad, positive right)
+    bool   m_flag = false;   ///< holds a flag
+    Look   m_look;           ///< their look
+};
+
+/** @brief A cone or an arrow board (in the shapes of the country: Works.h). */
 struct Obstacle
 {
     double  m_s = 0;             ///< distance along the road
     float   m_x = 0;             ///< lateral offset
     int     m_kind = 0;          ///< 0 cone, 1 board arrow left, 2 board arrow right
+    uint8_t m_style = 0;         ///< a cone's WorksLineE, a board's WorksSignE
+    uint8_t m_variant = 0;       ///< which of the line style's variants
     bool    m_knocked = false;   ///< flying
     Vec3d   m_pos;               ///< world position while flying
     Vector3 m_vel{};             ///< world velocity while flying
@@ -429,6 +451,8 @@ public:
     std::vector<Debris>     m_debris;           ///< pieces that flew off
     std::vector<TrafficCar> m_cars;             ///< the vehicles
     std::vector<Obstacle>   m_obstacles;        ///< cones and boards
+    std::vector<Worksite>   m_sites;            ///< the machines of road works
+    std::vector<WorkPerson> m_workers;          ///< the people of road works
     float                   m_density = 1.0f;   ///< the track's traffic factor (0: none)
     bool                    m_ownOnly = false;  ///< testing: every vehicle is one of the place's own, where it has any
     bool                    m_onlyReady = false;   ///< the menu's drive: take only vehicles that are built already (Models::ready())
@@ -510,6 +534,23 @@ private:
      * @param[in] upTo   scan until this distance
      */
     void scanRoadworks( const Track &track, double upTo );
+
+    /**
+     * @brief Puts a machine and two workers into a road work.
+     * @param[in] track  the road
+     * @param[in] index  the segment
+     */
+    void addWorksite( const Track &track, long index );
+
+    /**
+     * @brief Somebody of the place at a road work.
+     * @param[in] track  the road
+     * @param[in] s      where
+     * @param[in] x      lateral offset
+     * @param[in] yaw    facing
+     * @param[in] flag   with a flag
+     */
+    void addWorker( const Track &track, double s, float x, float yaw, bool flag );
 
     /**
      * @brief Whether a lane is free around a distance.
@@ -629,6 +670,8 @@ private:
     double m_animalS = 0.0;        ///< where the next animals may cross
     double m_swimS = 0.0;          ///< where the next creatures swim by
     long   m_scanned = 0;          ///< segments checked for roadworks
+    long   m_siteAt = -1;          ///< the segment where the present road work gets its machine (-1: it gets none)
+    uint64_t m_worksSeed = 0;      ///< which road works have a machine and workers
     double m_sirenS = 0.0;         ///< where the next ambulance or fire engine comes along
     double m_sirenAhead = 900.0;   ///< how far ahead it appears when the player is faster
     float  m_clock = 0.0f;         ///< seconds driven (the weaving)

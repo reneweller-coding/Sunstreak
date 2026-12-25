@@ -740,9 +740,12 @@ public:
     /** @brief Frees the trains' meshes. */
     void unloadTrains();
     std::vector<Mesh>                m_sky;      ///< the spectacles' SKY_ shapes (SkyModelE order)
-    Mesh                             m_cone{};   ///< traffic cone
+    std::array<std::array<Mesh, WorksVariants>, WorksLines> m_worksLine{};   ///< road works: along the lane line
+    std::array<std::array<Mesh, 2>, WorksSigns>             m_worksSign{};   ///< what announces them, arrow left / right
+    std::array<Mesh, WorksMachines>                         m_worksMachine{};   ///< their machines
+    Mesh                                                    m_worksArm{};       ///< the dummy flagman's waving arm
+    Mesh                                                    m_worksFlag{};      ///< the flagman's flag
     std::array<Mesh, 7>              m_debris{};   ///< pieces off a crash: a mirror, a hubcap, a strip of bumper, the loads
-    std::array<Mesh, 2>              m_arrowBoard{};   ///< roadworks board, arrow left / right
     Mesh                             m_shadow{};       ///< unit blob shadow
     MeshBuilder                      m_camera;         ///< a speed camera on its post, facing -z
 

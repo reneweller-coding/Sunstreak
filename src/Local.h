@@ -8,6 +8,7 @@
 
 #include "Climate.h"
 #include "Track.h"
+#include "Works.h"
 
 #include <cstdint>
 
@@ -46,6 +47,9 @@ struct RoadCustoms
     float      m_soundShare = 0.0f;              ///< 0..1 of their length has one, either side for itself
     OverpassE  m_overpass = OverpassE::BEAM;     ///< the bridges over its motorways
     float      m_overpassEvery = 1800.0f;        ///< and how far apart they are (m)
+    bool       m_works = false;                  ///< some "works" line is for it
+    WorksLineE m_worksLine = WorksLineE::CONE;   ///< what stands along a road work's lane line
+    WorksSignE m_worksSign = WorksSignE::LAMP;   ///< and what announces it
 };
 
 // Delineator posts: a reflector scheme (the colours a post shows to the traffic of its own side and to the traffic

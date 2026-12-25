@@ -1189,21 +1189,57 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             }
             if ( c.m_lift < 0.5f && !c.m_swim ) shadows.push_back( { p, c.m_width, c.m_length } );
         }
-        // Cones and arrow boards, one draw per kind (roadworks are never in a tunnel).
-        std::vector<Matrix> obstacles[3];
+        // Road works, one draw per shape (never in a tunnel); the dummy flagmen wave.
+        std::map<const Mesh *, std::vector<Matrix>> works;
         for ( const Obstacle &o : in.m_traffic->m_obstacles )
         {
+            Matrix m;
             if ( o.m_knocked )
             {
                 const Vector3 rel = relativeTo( o.m_pos, origin );
-                obstacles[std::clamp( o.m_kind, 0, 2 )].push_back(
-                    MatrixMultiply( MatrixRotate( o.m_axis, o.m_angle ), MatrixTranslate( rel.x, rel.y, rel.z ) ) );
+                m = MatrixMultiply( MatrixRotate( o.m_axis, o.m_angle ), MatrixTranslate( rel.x, rel.y, rel.z ) );
             }
             else
+                m = poseMatrix( roadPose( track, o.m_s, o.m_x, 0.0f ), origin );
+            if ( !o.m_kind )
             {
-                obstacles[std::clamp( o.m_kind, 0, 2 )].push_back(
-                    poseMatrix( roadPose( track, o.m_s, o.m_x, 0.0f ), origin ) );
+                works[&models.m_worksLine[o.m_style][o.m_variant]].push_back( m );
+                continue;
             }
+            const int dir = o.m_kind == 2 ? 1 : 0;
+            works[&models.m_worksSign[o.m_style][dir]].push_back( m );
+            if ( o.m_style == static_cast<uint8_t>( WorksSignE::DUMMY ) )
+            {
+                const float side = dir ? -1.0f : 1.0f;
+                const float swing = side * ( 1.9f + 0.55f * std::sin( in.m_time * 4.0f ) );
+                works[&models.m_worksArm].push_back( MatrixMultiply(
+                    MatrixMultiply( MatrixRotateZ( swing ), MatrixTranslate( side * 0.3f, 1.45f, 0.0f ) ), m ) );
+            }
+        }
+        for ( const Worksite &w : in.m_traffic->m_sites )
+        {
+            const Pose p = roadPose( track, w.m_s, w.m_x, 0.0f );
+            works[&models.m_worksMachine[static_cast<size_t>( w.m_machine )]].push_back( poseMatrix( p, origin ) );
+            shadows.push_back( { p, 2.0f * WorksMachineHalfW, 2.0f * WorksMachineHalfL } );
+        }
+        for ( const WorkPerson &w : in.m_traffic->m_workers )
+        {
+            const double dist = w.m_s - playerS;
+            if ( dist > ViewDistance || dist < -static_cast<double>( in.m_behind ) ) continue;
+            const Pose p = roadPose( track, w.m_s, w.m_x, w.m_yaw );
+            shadows.push_back( { p, 0.55f, 0.5f } );
+            if ( w.m_flag )
+            {
+                // The flag in their hand, waved up and down.
+                const Pose  hand = roadPose( track, w.m_s, w.m_x, 0.0f );
+                const float open = w.m_x > 0.0f ? 1.0f : -1.0f;   // the road's side, in the meshes' x
+                Matrix      cloth = MatrixRotateZ( -open * ( 0.65f + 0.35f * std::sin( in.m_time * 3.5f ) ) );
+                if ( open < 0.0f ) cloth = MatrixMultiply( MatrixRotateY( PI ), cloth );
+                works[&models.m_worksFlag].push_back( MatrixMultiply(
+                    MatrixMultiply( cloth, MatrixTranslate( open * 0.36f, 1.05f, 0.0f ) ), poseMatrix( hand, origin ) ) );
+            }
+            if ( const Mesh *figure = figureMesh( w.m_look, dist, 0 ) )
+                DrawMesh( *figure, m_material, poseMatrix( p, origin ) );
         }
         setF( s, "objectShade", 1.0f );
         // The riders off their two-wheelers (whatever the setting PEDESTRIANS says: they are traffic).
@@ -1251,9 +1287,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             DrawMesh( models.m_debris[d.m_kind % models.m_debris.size()], m_material,
                       MatrixMultiply( MatrixRotateX( tumble ), poseMatrix( p, origin ) ) );
         }
-        drawMany( models.m_cone, obstacles[0] );
-        drawMany( models.m_arrowBoard[0], obstacles[1] );
-        drawMany( models.m_arrowBoard[1], obstacles[2] );
+        for ( const auto &[mesh, matrices] : works ) drawMany( *mesh, matrices );
     }
     if ( in.m_pedestrians )
     {
