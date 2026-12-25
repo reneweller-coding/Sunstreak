@@ -4710,6 +4710,25 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const float slope =
                         std::abs( groundY( j, h2, lateral + 1.0f ) - groundY( j, h2, lateral - 1.0f ) ) * 0.5f;
                     pos.y = groundY( j, h2, lateral ) - std::min( 0.6f, 0.4f * slope + 0.03f );
+                    // A mountain, a mesa or a rock tower on a slope: its foot reaches the ground all round, so it stands on
+                    // the lowest ground under its rim (else its valley side would hang in the air).
+                    if ( ext.y > 10.0f && !isTree( kind ) && species < 0 )
+                    {
+                        const std::pair<Vector3, Vector3> &foot = baseOf( full );
+                        const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
+                        const float   rx = foot.second.x * scale, rz = foot.second.z * scale;
+                        if ( std::max( rx, rz ) > 4.0f )
+                        {
+                            float low = pos.y;
+                            for ( int k = 0; k < 8; ++k )
+                            {
+                                const float a = 0.7853982f * static_cast<float>( k );
+                                const float x = foot.first.x * scale + rx * std::cos( a ), z = foot.first.z * scale + rz * std::sin( a );
+                                low = std::min( low, groundAt( j, h2, lateral, Vector3Add( Vector3Scale( L, x ), Vector3Scale( F, z ) ) ) );
+                            }
+                            pos.y = std::max( low - 0.2f, pos.y - 0.6f * ext.y );
+                        }
+                    }
                 }
 
                 // In a terraced field what stands there stands on the step, not inside it.

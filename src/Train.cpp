@@ -121,9 +121,10 @@ bool stageTrain( const Track &track, int stage, TrainStretch &out )
             line = static_cast<int>( i );
     if ( line < 0 ) return false;
     // A viaduct takes a row of a town's houses away: only where the trains run high through the towns.
-    if ( !lines[static_cast<size_t>( line )].m_towns && townPlace( place ) && placeStyles( place ).m_any ) return false;
+    const bool town = townPlace( place ) && placeStyles( place ).m_any;
+    if ( !lines[static_cast<size_t>( line )].m_towns && town ) return false;
     const uint64_t h = hash64( track.seed() * 6151 + static_cast<uint64_t>( stage ) * 23 + 7 );
-    if ( h % 2 != 0 ) return false;   // one stage in two
+    if ( h % ( town ? 6 : 2 ) != 0 ) return false;   // one stage in two, in a town one in six: its houses are what it is
     out.m_line = line;
     out.m_from = track.stageStart( stage ) + 3000.0 + static_cast<double>( ( h >> 8 ) % 2000 );
     out.m_to = out.m_from + 4000.0;

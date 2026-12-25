@@ -159,6 +159,7 @@ riders | country:GERMANY, country:BELGIUM, country:SWEDEN, country:FINLAND, coun
 riders | country:CHINA, country:VIETNAM, country:TAIWAN | field | any | 0.8 | option=bicycle
 riders | country:JAPAN, country:SOUTH KOREA, country:CUBA | field | any | 0.5 | option=bicycle
 riders | country:BANGLADESH | field | any | 0.7 | option=rickshaw
+riders | place:NILGIRIS, place:KUMAON, place:COORG, place:KONKAN | field | any | 0.12 | option=bicycle
 riders | country:INDIA, country:INDONESIA | field | any | 0.4 | option=rickshaw
 riders | country:PAKISTAN, country:NEPAL, country:CAMBODIA, country:MYANMAR, country:LAOS, country:MOROCCO | field | any | 0.3 | option=cart
 riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.3 | option=bicycle
