@@ -23,6 +23,11 @@ places of the game have got as much of their own as the newest.
   start. They lean into the bends, lift the front
   wheel, and are thrown by a crash that a car would shrug off; the rider gets up and rides on. A hitchhiker sits on the
   pillion. The same kinds ride in the traffic, each where it belongs.
+- **28 motorcycle clubs, all invented:** choppers in a staggered double file, their riders with beards, bandanas and the
+  club's patch on the back of the waistcoat, each club in its part of the world. Keep with them on a motorcycle for twelve
+  seconds and you ride along: the clock stands for a while, every kilometre together scores, and the patch is yours to
+  wear. Pass them cleanly in a car and you have their respect; knock one down and the others let you know. Motorcyclists
+  coming the other way greet you. Two new awards.
 - **Where the motorcyclists stop:** twelve bars, diners, kiosks and cafés with a row of machines before the door, from a
   roadhouse in the desert of Arizona to a pub in the outback and a kiosk at a pass in the Black Forest, stand at 85
   places.

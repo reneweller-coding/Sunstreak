@@ -89,7 +89,7 @@ SETTINGS = [
 ]
 
 UNLOCKS = {'WREN 125': 'from the start', 'SHRIKE': 'from the start', 'RAVEN': 'after 60 km',
-           'MAGPIE': 'after 40 km', 'VULTURE': 'from the start', 'CONDOR': 'after 30 countries', 'SANDPIPER': 'after 15 countries',
+           'MAGPIE': 'after 40 km', 'VULTURE': 'from the start', 'CONDOR': 'with a club\'s patch or after 30 countries', 'SANDPIPER': 'after 15 countries',
            'WAGTAIL': 'after 2 km of drifts', 'ALBATROSS': 'after 60 countries', 'NEEDLETAIL': 'after 200 km or a title',
            'ARROW GT': 'from the start', 'SPARROW': 'after 30 km', 'VORTEX': 'after 100 km or a title',
            'KESTREL': 'after 40 countries'}

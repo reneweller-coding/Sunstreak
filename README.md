@@ -120,7 +120,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   cars that give chase, fast trains to race along their viaducts, airliners landing across the road, festivals from
   Holi to the Christmas markets, monsoon floods and snow walls.
 - **Thirty-one radio stations,** every track composed from its own seed (koto, bollywood, samba, tango, gamelan,
-  schlager ...), engines of four, eight and twelve cylinders with the Doppler of the traffic, 73 awards, a
+  schlager ...), engines of four, eight and twelve cylinders with the Doppler of the traffic, 75 awards, a
   championship, rallies and journeys, a Track Lab whose codes friends can share, ghosts of your best drives.
 - **Drifts and slipstreams.** Taken near the limit, a bend turns the car's nose in, its tail out, smokes the outer
   tyre and leaves black marks on the asphalt; a drift scores and, with its feel on, fills the boost.
@@ -277,20 +277,31 @@ VIBRATION; on the Deck through Steam Input).
 - **Records**: the top ten (with your initials), total kilometres, titles, places and countries seen. The best drive
   on each code is kept as a ghost car that races along the next time.
 
-Unlocks: the SPARROW (light, revvy four-cylinder) after 30 km, the VORTEX (V12, the fastest car) after 100 km or a title, the
-KESTREL (a turbocharged rally hatchback that keeps its grip on gravel and sand) after 40 countries. Of the motorcycles
-the WREN 125, the SHRIKE (a naked twin) and the VULTURE (a V-twin chopper with a long fork) are there from the start; the
-MAGPIE (a stripped V-twin bobber) comes after 40 km, the RAVEN (a V-twin cruiser) after 60 km, the CONDOR (a big V-twin
-with fairing and cases, made for crossing continents) after 30 countries, the SANDPIPER (an enduro, at home off the road) after 15 countries, the WAGTAIL (a supermoto) after 2 km of drifts, the ALBATROSS
-(a touring enduro) after 60 countries and the NEEDLETAIL (a supersport machine, the fastest of all) after 200 km or a title.
-On a motorcycle the decal's colour is that of the leathers, a crash throws the rider, who is back in the saddle two seconds
-later, and rivals hold back for a slower machine. The GARAGE dresses
-the car: fourteen paints, seven rim finishes and seven decals (twin stripes, a side stripe, a roundel, two tones,
-chequers, a globe) in any paint's colour. Career points from every run, every race and every new place and country pay
-for them; SUN YELLOW, DEEP BLUE and CHAMPION GOLD keep their old conditions, GLOBETROTTER needs a drive round the world,
-the globe 50 countries. The car carries the number plate of its HOME COUNTRY (at first the computer's region, NONE for
-no plate) in that country's style, the blue EU band with its letters included, and says what you type into it under
-NUMBER PLATE (up to eight letters, digits, spaces and dashes).
+Unlocks: the SPARROW (light, revvy four-cylinder) after 30 km, the VORTEX (V12, the fastest car) after 100 km or a
+title, the KESTREL (a turbocharged rally hatchback that keeps its grip on gravel and sand) after 40 countries. Of the
+motorcycles the WREN 125, the SHRIKE (a naked twin) and the VULTURE (a V-twin chopper with a long fork) are there from
+the start; the MAGPIE (a stripped V-twin bobber) comes after 40 km, the RAVEN (a V-twin cruiser) after 60 km, the
+CONDOR (a big V-twin with fairing and cases, made for crossing continents) with the first patch of a motorcycle club or
+after 30 countries, the SANDPIPER (an enduro, at home off the road) after 15 countries, the WAGTAIL (a supermoto) after
+2 km of drifts, the ALBATROSS (a touring enduro) after 60 countries and the NEEDLETAIL (a supersport machine, the
+fastest of all) after 200 km or a title. On a motorcycle the decal's colour is that of the leathers, on the V-twins
+that of the shirt under the waistcoat, a crash throws the rider, who is back in the saddle two seconds later, and
+rivals hold back for a slower machine.
+
+**Motorcycle clubs:** 28 clubs, all of them invented, ride the roads of their part of the world, four to twelve
+machines in a staggered double file: the MESA BUZZARDS in the deserts of the American West, the IRON BADGERS between
+Hamburg and Vienna, the TAR PHANTOMS in the outback. On a motorcycle stay close behind or among them for twelve seconds
+and you ride with them: the clock stands for up to a minute and a half, every kilometre together scores, and their
+patch is yours to wear on the waistcoat (GARAGE, PATCH). In a car, pass the whole pack without touching anyone for
+their respect. Knock one down and the others draw level, honk and shake a fist. Motorcyclists who come the other way
+greet you, and you greet back.
+
+The GARAGE dresses the car: fourteen paints, seven rim finishes and seven decals (twin stripes, a side stripe, a
+roundel, two tones, chequers, a globe) in any paint's colour. Career points from every run, every race and every new
+place and country pay for them; SUN YELLOW, DEEP BLUE and CHAMPION GOLD keep their old conditions, GLOBETROTTER needs a
+drive round the world, the globe 50 countries. The car carries the number plate of its HOME COUNTRY (at first the
+computer's region, NONE for no plate) in that country's style, the blue EU band with its letters included, and says
+what you type into it under NUMBER PLATE (up to eight letters, digits, spaces and dashes).
 
 Gravel, dirt and sand tracks (the Gibb River Road, the Yungas, the Sani Pass, the Road of Bones, the Sahara) have no
 markings, crunch under the tyres, throw up dust and hold less than asphalt.
