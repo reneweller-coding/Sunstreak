@@ -518,6 +518,8 @@ roam iguana 1 3 7 18 walk 2
     scatter WL_MACAW_CLAY 0.014 10 30 1.1 1.3
     scatter WL_CAIMANS 0.012 11 35 1.1 1.3
     scatter WL_FALLEN_GIANT 0.01 13 40 1.1 1.3
+    landmark OW_HAMMOCK_HEADLAND_HUT 50 90
+    once 3
 
 place ELQUI | ELQUI VALLEY | CHILE | NIGHT | COQUIMBO
     land 6A6A50 5E5E48 5A5A50
@@ -528,6 +530,10 @@ place ELQUI | ELQUI VALLEY | CHILE | NIGHT | COQUIMBO
     p CACTUS 0.03 6 80
     landmark OBSERVATORY 200 300 1.2
     p ADOBE 0.01 8 60
+    landmark OW_PISCO_COPPER_STILL 30 60
+    once 3
+    landmark OW_GERMAN_CLOCK_TOWER 45 90
+    once 1
 
 place SANTIAGO_CL | SANTIAGO | CHILE | MORNING | SANTIAGO
     peak ridge 14 40 11 70607A F4F6FA 0.55

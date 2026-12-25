@@ -883,3 +883,6 @@ p | BROADLEAF | place:SAN_LUIS_POTOSI | jacaranda | 0.4
 p | BROADLEAF | place:CUERNAVACA | jacaranda | 0.45
 p | BROADLEAF | place:CUERNAVACA | flame tree | 0.35
 p | BROADLEAF | place:CUERNAVACA | ceiba | 0.2
+# --- Own L15
+p | CACTUS | place:ELQUI | organ pipe | 1
+p | PALM | place:VEADEIROS, JALAPAO, CANO_CRISTALES | buriti | 1

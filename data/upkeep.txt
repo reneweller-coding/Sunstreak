@@ -187,3 +187,7 @@ walls dust 0.3 | place:CHIHUAHUA, place:SALTILLO
 walls soot 0.2 | place:LEON
 walls damp 0.3 | place:CANCUN, place:CUERNAVACA
 fresh 78 | place:MERIDA, place:SAN_LUIS_POTOSI
+# --- Own L15
+# The red earth roads of the frontier and the sand tracks of the dunes
+cars 60 0.4 | place:RONDONIA, JALAPAO
+cars 45 0.3 | place:JERICOACOARA, NATAL_DUNES, LENCOIS, CAPIVARA

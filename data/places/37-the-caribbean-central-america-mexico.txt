@@ -181,6 +181,8 @@ place PUNTA_CANA | PUNTA CANA | DOMINICAN REPUBLIC | TROPICAL
     scatter CASITA 0.05 7 60
     c E8A040 2A6A9A
     pastel
+    landmark OW_HIGUEY_TALL_ARCHES 70 130
+    once 1
 
 place CITADELLE | CITADELLE LAFERRIERE | HAITI | MIST
     land 4E8A3A 468034 4A7A44
@@ -282,15 +284,18 @@ place RUTA_DE_LAS_FLORES | RUTA DE LAS FLORES | EL SALVADOR | MORNING
     scatter CASITA 0.05 7 60
     c E8A040 2A6A9A
     pastel
+    landmark OW_ATACO_MURAL_HOUSE 25 45
+    once 4
+    landmark OW_WHITE_CLOCK_ARCADE 45 80
+    once 2
 
 place COPAN | COPAN | HONDURAS | HAZE
     land 5E9440 568A3A 5A8448
     hills 20 6 6
     drive 2 0.2 0.93 17
     bends 0.45 0.4 0.4
-    p STEP_PYRAMID 0.006 40 200 0.6 0.9
+    p STEP_PYRAMID 0.004 90 220 0.4 0.6
     c A8A090
-    p MENHIR 0.01 8 60 0.6 0.8
     p JUNGLE_TREE 0.25 6 150
     p ADOBE 0.015 8 60
     c F0ECE0 B0583A
@@ -298,6 +303,8 @@ place COPAN | COPAN | HONDURAS | HAZE
     scatter CASITA 0.05 7 60
     c E8A040 2A6A9A
     pastel
+    landmark OW_GLYPH_STAIRWAY 55 100
+    once 3
 
 place BLUE_HOLE | BARRIER REEF | BELIZE | TROPICAL
     sea 1 1 -1.5
@@ -331,14 +338,14 @@ place RIVIERA_MAYA | TULUM | MEXICO | TROPICAL | QUINTANA ROO
     hills 6 2 -6
     drive 2 0.5 0.97 17
     bends 0.3 0.3 0.1
-    p STEP_PYRAMID 0.006 8 11 0.3 0.4
-    c C8C0A8
-    p RUIN 0.02 4 11
+    p RUIN 0.006 12 40
     p PALM 0.25 2 40
     p JUNGLE_TREE 0.15 10 150
     p PARASOL 0.02 3 11
     pastel
     p HUT 0.01 8 60
+    landmark OW_CLIFF_CASTLE_TULUM 60 110
+    once 2
 
 place OAXACA | HIERVE EL AGUA | MEXICO | NOON | OAXACA
     land A89A60 9C8E58 A8946A

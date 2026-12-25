@@ -22,18 +22,24 @@ place CLOUD_FOREST | CLOUD FOREST | COSTA RICA | MIST
     c 4A5A44 5A6A50
     p BANANA 0.05 3 40
     p COTTAGE 0.01 8 60
+    landmark OW_CANOPY_HANGING_BRIDGE 40 70
+    once 3
+    landmark OW_MOUNTAIN_CHEESE_DAIRY 35 60
+    once 2
 
 place MAYAN_JUNGLE | MAYAN JUNGLE | GUATEMALA | HAZE
     land 3E7A34 387030 2E6432
     hills 14 4 4 0.1
     drive 2 0.2 0.95 4
     bends 0.45 0.4 0.3
-    p STEP_PYRAMID 0.008 40 200
+    p STEP_PYRAMID 0.005 100 260 0.6 0.9
     c B0AC9C
     p JUNGLE_TREE 0.404 4 120
     p PALM 0.116 3 60
     p FERN 0.2 1 20
     p HUT 0.01 8 60
+    landmark OW_ROOF_COMB_TEMPLE 60 120
+    once 3
 
 place VINALES | VINALES | CUBA | GOLDEN
     land 6AA048 609440 B06A40
@@ -50,6 +56,8 @@ place VINALES | VINALES | CUBA | GOLDEN
     scatter CASITA 0.05 7 60
     c E8A040 2A6A9A
     pastel
+    landmark OW_PREHISTORY_ROCK_WALL 80 140
+    once 2
 
 place JAMAICA | JAMAICAN COAST | JAMAICA | TROPICAL
     sea 1 0 -3
