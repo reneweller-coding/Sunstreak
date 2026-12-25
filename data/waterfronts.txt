@@ -349,3 +349,9 @@ place:BAREILLY  | riverside | tree=neem boats=NOUKA_BOAT
 place:MORADABAD | riverside | wall=A8684C coping=D8C8A8 boats=NOUKA_BOAT
 place:PRAYAGRAJ | riverside | wall=B89878 coping=D8C4A0 tree=none boats=NOUKA_BOAT,NOUKA_BOAT,NOUKA_BOAT
 place:NASHIK    | riverside | wall=5A544C coping=9A9286 tree=none
+# --- Fill M26
+place:RAIPUR          | riverside | wall=B8A890 coping=D8CCB4 tree=neem boats=LAKE_ROWBOAT
+place:TIRUCHIRAPPALLI | riverside | wall=A89478 coping=C8B89C tree=palm boats=none
+place:PATNA           | riverside | wall=B49C7C coping=D4C0A0 tree=neem boats=NOUKA_BOAT,NOUKA_BOAT
+place:VISAKHAPATNAM   | promenade | rail=painted paint=2A78B8 tree=palm beach
+place:VIJAYAWADA      | riverside | wall=9A9084 coping=C8C0B0 tree=palm boats=NOUKA_BOAT

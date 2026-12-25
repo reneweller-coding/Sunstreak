@@ -544,3 +544,9 @@ SLABS    | place:ALIGARH | B89080 8E6A5C | size=0.6
 TILES    | place:PRAYAGRAJ | C8B48C A08C68 | size=0.5
 SLABS    | place:NAGPUR | B0947C 866C58 | size=0.5
 SETTS    | place:NASHIK, place:AURANGABAD | 6A6660 4A4642 | size=0.4
+# --- Fill M26
+SLABS    | place:RAIPUR, place:WARANGAL | A89C8A 847866 | size=0.6
+TILES    | place:COIMBATORE, place:SALEM | B8705A 945444 | size=0.4
+BRICK    | place:TIRUPPUR, place:PATNA | A86048 844434 | size=0.25
+SLABS    | place:TIRUCHIRAPPALLI | C0AC8C 9A866A | size=0.6
+TILES    | place:VISAKHAPATNAM, place:VIJAYAWADA | C8B8A0 A4947C | size=0.45

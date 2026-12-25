@@ -682,3 +682,6 @@ look | place:PARAMARIBO | lang=nl signs=PAINTED*2,GILT,ENAMEL colours=F8F6F0/1E4
 
 # --- Fill M04: the signs of San Juan are Spanish
 speak | place:SAN_JUAN | lang=es
+# --- Fill M26
+speak | place:COIMBATORE, place:TIRUPPUR, place:TIRUCHIRAPPALLI, place:SALEM | lang=ta+en
+speak | place:WARANGAL | lang=te+en
