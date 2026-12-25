@@ -175,3 +175,16 @@ washing | place:PANGALANES | water | any | 0.14 | fresh
 anglers | place:PANGALANES, place:NOSY_BE | water | any | 0.10
 boat_launch | place:NOSY_BE, place:VANILLA_COAST | water | any | 0.06
 riders | place:MULANJE, place:WEST_NILE | field | any | 0.5 | option=bicycle
+
+# --- Detail 2
+tea_house | country:SENEGAL, country:GAMBIA, country:MALI, country:NIGER, country:MAURITANIA, country:CHAD, country:GUINEA, country:GUINEA-BISSAU | town | any | 0.14
+tea_house | country:SUDAN, country:SOUTH SUDAN, country:DJIBOUTI, country:SOMALIA, country:ETHIOPIA | town | any | 0.06
+street_food | country:GHANA, country:NIGERIA, country:IVORY COAST, country:TOGO, country:BENIN, country:CAMEROON, country:MADAGASCAR, country:MAURITIUS | town | any | 0.10
+street_food | country:LIBERIA, country:SIERRA LEONE, country:GABON, country:CONGO, country:DR CONGO, country:ANGOLA, country:MOZAMBIQUE, country:KENYA, country:TANZANIA, country:UGANDA, country:MALAWI, country:ZAMBIA | town | any | 0.06
+cafe | country:ERITREA, country:CAPE VERDE | town | any | 0.16
+cafe | country:SAO TOME AND PRINCIPE, country:SEYCHELLES, country:ISRAEL | town | any | 0.10
+bench | country:COMOROS, country:CAPE VERDE | town | any | 0.10
+bus_stop | country:SOUTH AFRICA, country:NAMIBIA, country:BOTSWANA, country:RWANDA, country:MAURITIUS, country:SEYCHELLES | town | any | 0.06
+petanque | country:MADAGASCAR | village | any | 0.06
+boat_launch | country:CAPE VERDE, country:SAO TOME AND PRINCIPE, country:COMOROS, country:SEYCHELLES, country:MAURITANIA | water | any | 0.10 | sea
+anglers | country:CAPE VERDE, country:MAURITIUS, country:SEYCHELLES | water | any | 0.08 | sea

@@ -264,3 +264,18 @@ seagulls | place:PARAMARIBO, place:PORT_AU_PRINCE | town | dawn,day | 0.10 | 0.3
 
 # --- Regions A
 frogs | place:NAIVASHA, place:KAGERA | village,field,lake | dusk,night | 0.4 | 0.45 | 180
+
+# --- Detail 2
+scooters       | country:BENIN, country:TOGO, country:BURKINA FASO, country:CAMEROON, country:RWANDA, country:UGANDA, country:LIBERIA, country:SIERRA LEONE | town | dawn,day,dusk,night | 0.55 | 0.45 | 180
+tuktuks        | country:ETHIOPIA, country:TANZANIA, country:EGYPT, country:SUDAN, country:MOZAMBIQUE | town | dawn,day,dusk | 0.30 | 0.45 | 180
+church_bells   | country:ANGOLA, country:RWANDA, country:BURUNDI, country:DR CONGO, country:CONGO, country:GABON, country:EQUATORIAL GUINEA, country:SAO TOME AND PRINCIPE, country:CAPE VERDE, country:SEYCHELLES, country:LESOTHO, country:MADAGASCAR | town,shape:CHURCH | dawn,day,dusk | 0.20 | 0.65 | 500
+orthodox_bells | country:ERITREA | town,village | dawn,day | 0.20 | 0.60 | 450
+mbira          | country:ZIMBABWE | town | day,dusk | 0.12 | 0.45 | 160
+kora           | country:SENEGAL, country:GAMBIA, country:MALI | town | dusk,night | 0.10 | 0.45 | 160
+seagulls       | country:CAPE VERDE, country:MAURITANIA, country:SEYCHELLES, country:MAURITIUS, country:COMOROS, country:SAO TOME AND PRINCIPE | coast | dawn,day,dusk | 0.35 | 0.50 | 350
+frogs          | country:GABON, country:EQUATORIAL GUINEA, country:CONGO, country:DR CONGO, country:LIBERIA, country:SIERRA LEONE, country:GUINEA-BISSAU, country:SAO TOME AND PRINCIPE, country:MAURITIUS, country:SEYCHELLES, country:COMOROS, country:RWANDA, country:BURUNDI | village,lake | dusk,night | 0.55 | 0.45 | 180
+sheep_bells    | country:MAURITANIA, country:DJIBOUTI, country:ERITREA, country:YEMEN, country:JORDAN, country:IRAN, country:ALGERIA, country:LIBYA, country:LESOTHO | village,field | dawn,day,dusk | 0.20 | 0.45 | 220
+oud            | country:IRAQ, country:SYRIA, country:LEBANON | town | dusk,night | 0.15 | 0.45 | 160
+market         | country:BAHRAIN, country:KUWAIT, country:OMAN, country:QATAR | town | dusk,night | 0.15 | 0.45 | 200
+ice_cream      | country:ISRAEL | town | day | 0.06 | 0.45 | 220
+playground     | country:PALESTINE | town | day,dusk | 0.10 | 0.45 | 220

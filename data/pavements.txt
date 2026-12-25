@@ -368,3 +368,33 @@ SETTS    | place:TEGUCIGALPA | A49080 7E6C5E | size=0.35
 TERRAZZO | place:SAN_JOSE | B8B0A4 8A8880 | size=0.8
 CHECKER  | place:CARACAS | BCB4A8 948C84 | size=0.6
 BRICK    | place:GEORGETOWN, place:PARAMARIBO | A86850 8A5442 | size=0.25
+
+# --- Detail 2
+BRICK    | country:GHANA, country:IVORY COAST, country:NIGERIA | B8B0A4 8A8680 | size=0.25
+BRICK    | country:KENYA | A89890 8C6A60 | size=0.25
+BRICK    | country:TANZANIA, country:GABON, country:CAMEROON | B0A898 8A8274 | size=0.3
+EARTH    | country:SENEGAL, country:GAMBIA, country:MAURITANIA, country:NIGER, country:CHAD, country:SOMALIA, country:DJIBOUTI, country:SUDAN | D0B084 B89668 | size=1.0
+EARTH    | country:MALI, country:BURKINA FASO, country:GUINEA, country:GUINEA-BISSAU, country:SIERRA LEONE, country:LIBERIA, country:TOGO, country:BENIN | B0643C 8E4A2A | size=1.0
+EARTH    | country:UGANDA, country:BURUNDI, country:DR CONGO, country:CONGO, country:SOUTH SUDAN, country:ZAMBIA, country:ZIMBABWE, country:MALAWI | A85C38 8A462A | size=1.0
+BRICK    | country:RWANDA | ACA8A0 86827C | kerb=E8E8E4,2A2A2C | size=0.3
+SETTS    | country:ETHIOPIA | 8A827A 62584E | size=0.7
+TILES    | country:ERITREA | C0A898 8E7668 | size=0.35
+BRICK    | country:SOUTH AFRICA | A8604A 8C4C3A | size=0.22
+BRICK    | country:NAMIBIA | BCA088 9C8270 | size=0.25
+EARTH    | country:BOTSWANA | C8A478 AC8A60 | size=1.0
+CONCRETE | country:LESOTHO, country:ESWATINI, country:MAURITIUS | B4B0A8 96928A | size=1.3
+CONCRETE | country:ANGOLA, country:EQUATORIAL GUINEA, country:SAO TOME AND PRINCIPE, country:COMOROS | B8AC9A 968A78 | size=1.5
+WAVES    | country:MOZAMBIQUE | C8C0B0 6A625A | size=0.9
+SETTS    | country:CAPE VERDE | 6E6864 4C4844 | size=0.6
+BRICK    | country:SAUDI ARABIA, country:QATAR | C8B096 9A6A50 | kerb=E8E4DC,2A2A2C | size=0.25
+HEX      | country:UAE, country:KUWAIT, country:BAHRAIN | C4B4A0 A08C78 | kerb=E8E4DC,2A2A2C | size=0.3
+TILES    | country:OMAN | D0C0A0 A8906C | size=0.4
+SETTS    | country:YEMEN | 8A7A6A 5E5046 | size=0.8
+TILES    | country:JORDAN | BCA88C 92745C | kerb=E8E4DC,3A3A3C | size=0.35
+TILES    | country:LEBANON, country:SYRIA, country:IRAQ, country:PALESTINE | B4ACA0 8A7E72 | size=0.3
+SLABS    | country:ISRAEL | D8C8A4 B8A682 | kerb=2C5A9C,E8E8E4 | size=0.5
+HEX      | country:IRAN | B0A69A 8A6E60 | size=0.3
+TILES    | country:EGYPT | B8A488 8A6A58 | kerb=E4E0D8,26262A | size=0.3
+TILES    | country:TUNISIA | C8BCA8 8E8A84 | kerb=E4E0D8,B8382E | size=0.35
+TILES    | country:ALGERIA | BCB0A0 7E8A8E | size=0.35
+CONCRETE | country:LIBYA | C4B498 A49478 | size=1.2
