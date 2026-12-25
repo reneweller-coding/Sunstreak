@@ -327,7 +327,11 @@ roam ostrich 2 4 15 60 run 1
     bends 0.6 0.5 0.6
     road A88A68 A88A68
     posts 0
-    p ACACIA 0.06 8 150
+    p ACACIA 0.08 8 150
+    p GRASS_TUFT 0.34 1 50
+    c 9AA650 86984A
+    p SHRUB 0.05 6 90 0.9 1.5
+    c 5E7440
     p ZEBRA 0.02 25 150
     p ELEPHANT 0.0033 25 150
     p COW 0.0067 25 80

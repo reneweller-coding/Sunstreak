@@ -1,5 +1,32 @@
 # Sunstreak release notes
 
+## Next version (not released)
+
+Nearly every city of more than a million people is on the tour now, large countries are divided into the regions they really
+have, and the oldest places of the game have got as much of their own as the newest.
+
+- **361 new cities, 805 towns in all:** nearly all cities of more than a million people, among them the holy cities of Mecca,
+  Medina, Karbala, Najaf and Qom, about ninety cities in China, and many more in India, Brazil, Russia,
+  Nigeria, Mexico and the United States. Each has houses, landmarks and a thing at its kerbs that no other town has, and a
+  skyline with its own towers.
+- **211 new regions:** Bangladesh has its tea hills, wetlands and river islands, Kazakhstan its steppes, canyons and salt lakes;
+  China, India, Russia, Iran, Iraq, Vietnam, Indonesia, Turkey, Canada, Australia and many more have new ones too. The tour
+  has 2,006 places. A journey right across it takes more stages than before, so its old best times do not compare.
+- **Hardly a place without something of its own:** in 1.4.0 304 landscapes showed nothing that did not stand elsewhere in their
+  country as well. Yosemite, Bavaria, Banff, the Fuji country and hundreds more have their own farmhouses, rocks, wells,
+  boats, stalls, plants and animals now.
+- **Railways:** the short piece of track in the middle of nowhere is gone. Lines run for kilometres from tunnel to tunnel with
+  their signals and halts, and carry the trains of the region: 96 kinds, from the freight trains of the prairie to steam in
+  the Harz. The first train passes soon after you reach the line. Where no railway runs there is none.
+- **Rocks that look grown:** crags, cliffs, granite domes, limestone towers and dunes are no longer heaps of boxes and balls.
+- **Traffic, dirt and air by region:** within the large countries the vehicles, the state of the road, the litter and the haze
+  differ by region and town, not only by country. They are plausible steps between the regions, not measured values.
+- **Concrete roads** where roads are made of concrete, with their joints and their paler grey.
+- **Snow where snow lies:** the snow line follows the climate of the place. The Tibetan plateau is green in July, and Cusco and
+  La Paz have no snow by the road in their dry winter.
+- **Streets by day:** the light of the street lamps no longer whitens the road in daylight; it falls on it from dusk on.
+- **Place signs** in their own script for all new places that have one: 731 names.
+
 ## 1.4.0
 
 Every town now has a face of its own, the country between the towns looks like the country it is, and 118 countries have
