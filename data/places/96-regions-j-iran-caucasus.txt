@@ -53,6 +53,8 @@ place URAMAN | URAMAN | IRAN | GOLDEN | KURDISTAN
     once 3
     landmark RI_URAMAN_DRYING 9 20
     once 4
+    scatter WK_URAMAN_ROWS 0.1 8 18 1 1.15
+    scatter RI_URAMAN_STEPS 0.024 18 40 0.6 0.8
 
 place QESHM | QESHM | IRAN | HAZE | HORMOZGAN
     local قشم

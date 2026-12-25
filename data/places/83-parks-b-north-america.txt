@@ -36,6 +36,12 @@ parkname NATIONAL PARK
     once 2
     fog 0.0002
     scatter KENAI_GLACIER 0.008 80 170 1 1.3
+    p LUPIN 0.2 2 30
+    c C8408A
+    scatter WK_SNAG_SPRUCES 0.036 11 45 0.85 1.2
+    scatter WK_CACHE 0.006 10 22 0.85 1.2
+    scatter WK_ERRATIC 0.036 8 35 0.85 1.2
+    scatter WK_GRAVEL_BRAID 0.018 14 30 0.85 1.2
 
 place JASPER | JASPER | CANADA | ALPINE | ALBERTA
 park mountain
@@ -72,6 +78,13 @@ parkname NATIONAL PARK
     fog 0.0002
     scatter JAS_EDITH_CAVELL 0.005 150 260 1 1.3
     scatter JAS_GLACIER 0.003 100 180 1 1.2
+    p GRASS_TUFT 0.2 2 35
+    c B0A45A
+    scatter WK_GRAVEL_BRAID 0.027 13 30 0.85 1.2
+    scatter WK_SPLIT_RAIL 0.036 6 9 1 1
+    scatter WK_GAME_SIGN 0.0075 3 4 1 1
+    scatter WK_ERRATIC 0.03 9 35 0.85 1.2
+    scatter WL_ELK 0.024 9 18 1.1 1.3
 
 place GROS_MORNE | GROS MORNE | CANADA | OVERCAST | NEWFOUNDLAND AND LABRADOR
 park mountain
@@ -226,6 +239,9 @@ parkname NATIONAL PARK
     once 2
     scatter HAI_MOGOTES 0.01 70 220 0.8 1.3
     scatter HAI_LITTLE_MOGOTE 0.012 18 70 1.2 2.4
+    scatter WK_ROYAL_PALMS 0.054 9 40 0.85 1.2
+    scatter WK_KARST_BLOCK 0.048 7 28 0.85 1.2
+    scatter WK_PIER_POSTS 0.024 11 28 1 1.2
 
 place COCKSCOMB | COCKSCOMB BASIN | BELIZE | TROPICAL
 park jungle

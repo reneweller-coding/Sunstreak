@@ -77,6 +77,9 @@ place KYZYLKUM | KYZYLKUM | UZBEKISTAN | GOLDEN | NAVOIY
     landmark RG_KARAKUL_FLOCK 14 60
     once 4
     landmark CARAVANSERAI 80 140
+    scatter WK_RED_DUNE 0.06 10 45 0.85 1.2
+    scatter WK_TAKYR 0.03 9 35 0.85 1.2
+    scatter RG_SAXAUL 0.09 4 30 1 1.5
 
 # Karakalpakstan at Moynaq: the dry bed of the Aral Sea, grey sand crusted with salt, low scrub, flat clay houses.
 place KARAKALPAKSTAN | KARAKALPAKSTAN | UZBEKISTAN | HAZE | MOYNAQ
@@ -236,6 +239,10 @@ place MONGOLIAN_ALTAI | MONGOLIAN ALTAI | MONGOLIA | ALPINE | BAYAN-OLGII
     once 4
     landmark DEER_STONES 20 60
     once 2
+    scatter WK_GRAVEL_BRAID 0.024 13 32 0.85 1.2
+    scatter WK_SCREE 0.042 7 30 0.85 1.2
+    scatter RG_KYRGYZ_YURT 0.012 14 45 1 1
+    scatter BACTRIAN_CAMEL 0.009 9 30 1 1.1
 
 # Khovsgol: the clear northern lake in larch forest, log cabins with painted windows, patterned fences, horses and yaks.
 place KHOVSGOL | KHOVSGOL | MONGOLIA | MORNING | KHATGAL
