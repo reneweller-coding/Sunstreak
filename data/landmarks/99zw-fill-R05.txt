@@ -966,7 +966,7 @@ shape FL_KH_DAOFU_HOUSE
     mirror
     tube 2.9 6.5 4.5 2.9 8.3 4.5 0.04 3 6A4A2A
     mirror
-    tri 2.9 8.3 4.5 2.9 7.3 4.5 2.9 7.8 5.4 C8302A
+    box 2.9 7.45 4.64 0.02 0.75 0.1 F4F0E6
 
 shape FL_KH_STONE_HOUSE
     # A Gyalrong stone house: rough grey-brown walls narrowing upward, black-and-white window frames, white crescent horns at the roof corners.

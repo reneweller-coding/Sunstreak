@@ -767,6 +767,45 @@ avenue | country:SOUTH AFRICA, PARAGUAY | jacaranda | 15 | 0.12
 avenue | country:ARGENTINA, URUGUAY | poplar | 10 | 0.12
 avenue | country:SPAIN, PORTUGAL | stone pine | 15 | 0.08
 avenue | country:CHINA | ginkgo | 15 | 0.08
+avenue | region:CHINA/XINJIANG, GANSU, NINGXIA, INNER MONGOLIA, SHANXI, SHAANXI | poplar | 10 | 0.2
+avenue | region:CHINA/HEBEI, HENAN, SHANDONG, LIAONING, JILIN, HEILONGJIANG | poplar | 10 | 0.2
+avenue | region:CHINA/JIANGSU, ANHUI, HUBEI | plane | 10 | 0.12
+avenue | region:CHINA/ZHEJIANG, JIANGXI, HUNAN, SICHUAN, CHONGQING, GUIZHOU | camphor | 10 | 0.1
+avenue | region:CHINA/FUJIAN, GUANGDONG, GUANGXI, YUNNAN | blue gum | 10 | 0.1
+avenue | region:CHINA/HAINAN | coconut palm | 10 | 0.2
+avenue | region:CHINA/TIBET, QINGHAI | poplar | 10 | 0.05
+avenue | place:KHAM | poplar | 10 | 0.05
+avenue | country:KYRGYZSTAN | poplar | 10 | 0.3
+avenue | country:TAJIKISTAN, IRAN | plane | 10 | 0.1
+avenue | country:UZBEKISTAN | mulberry | 10 | 0.15
+avenue | country:AFGHANISTAN | poplar | 10 | 0.1
+avenue | region:TURKEY/CENTRAL ANATOLIA, EASTERN ANATOLIA | poplar | 10 | 0.12
+avenue | country:MOLDOVA, ROMANIA | walnut | 10 | 0.2
+avenue | country:BULGARIA | walnut | 10 | 0.1
+avenue | country:UKRAINE | poplar | 10 | 0.15
+avenue | country:HUNGARY | robinia | 10 | 0.15
+avenue | country:CZECHIA, SLOVAKIA | lime | 10 | 0.15
+avenue | country:NETHERLANDS | poplar | 10 | 0.2
+avenue | country:BELGIUM, DENMARK | lime | 10 | 0.12
+avenue | region:FRANCE/HAUTS-DE-FRANCE, GRAND EST, CENTRE-VAL DE LOIRE | poplar | 10 | 0.12
+avenue | region:GERMANY/SCHLESWIG-HOLSTEIN, LOWER SAXONY | oak | 10 | 0.12
+avenue | region:GERMANY/SAXONY, SAXONY-ANHALT, THURINGIA | cherry | 10 | 0.12
+avenue | country:SOUTH KOREA | metasequoia | 10 | 0.1
+avenue | country:TAIWAN | camphor | 10 | 0.12
+avenue | country:MOROCCO, ALGERIA, TUNISIA, ISRAEL, ETHIOPIA | blue gum | 10 | 0.12
+avenue | country:EGYPT | date palm | 10 | 0.12
+avenue | country:ZIMBABWE | jacaranda | 15 | 0.12
+avenue | country:MAURITIUS | flame tree | 15 | 0.15
+avenue | country:SRI LANKA, EL SALVADOR | rain tree | 15 | 0.12
+avenue | region:INDIA/UTTAR PRADESH, BIHAR, MADHYA PRADESH | neem | 15 | 0.15
+avenue | region:INDIA/KARNATAKA, TELANGANA, ANDHRA PRADESH, MAHARASHTRA | banyan | 15 | 0.12
+avenue | region:INDIA/PUNJAB, HARYANA | blue gum | 10 | 0.15
+avenue | region:INDIA/TAMIL NADU | palmyra | 10 | 0.15
+avenue | region:USA/GEORGIA, SOUTH CAROLINA, LOUISIANA | live oak | 15 | 0.12
+avenue | region:USA/FLORIDA | royal palm | 15 | 0.08
+avenue | region:ARGENTINA/MENDOZA | plane | 10 | 0.2
+avenue | country:CHILE | poplar | 10 | 0.1
+avenue | region:NEW ZEALAND/OTAGO, CANTERBURY | poplar | 10 | 0.12
 avenue | country:CUBA, DOMINICAN REPUBLIC | royal palm | 15 | 0.15
 avenue | country:AUSTRALIA | blue gum | 10 | 0.08
 avenue | country:MADAGASCAR | travellers palm | 15 | 0.08

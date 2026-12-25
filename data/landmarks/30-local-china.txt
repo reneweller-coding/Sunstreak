@@ -133,7 +133,7 @@ shape CORMORANT_RAFT
     animal cormorant -0.2 0.4 0.8 180 perch scale 1.3
 
 shape TIBETAN_HOUSE
-    home region:CHINA/TIBET, region:CHINA/QINGHAI, region:CHINA/SICHUAN, region:INDIA/LADAKH | 0.008 6 60 | country
+    home region:CHINA/TIBET, region:CHINA/QINGHAI, region:CHINA/SICHUAN, region:INDIA/LADAKH, -place:SICHUAN_BASIN, -place:BAMBOO_SEA | 0.008 6 60 | country
     # A Tibetan house: thick whitewashed walls tapering up, black-framed windows, a flat roof with prayer flags at its corners.
     tbox 0 0 0 4 5 0 5 0 3.6 4.6 F2EEE2
     repeat 3 0 0 3
@@ -226,10 +226,12 @@ shape ELECTRIC_TRICYCLE
     wheel 0.6 0.3 -0.8 0.28 1E1E1E
 
 shape RURAL_TILED_HOUSE
-    home CHINA | 0.01 6 60 | country
-    # A new village house: three storeys faced in white tiles, blue mirror glass windows, a balcony and a little flat-roof pavilion.
+    home CHINA, -place:KHAM, -place:TIBET, -place:LONGJI, -place:YUANYANG, -place:XIANGXI, -place:WUYI, -place:GANNAN, -place:TURPAN, -place:KASHGAR, -place:ILI_VALLEY, -place:ANHUI_VILLAGES, -place:QINGHAI, -place:XINJIANG, -place:INNER_MONGOLIA | 0.006 6 60 | country
+    # A new village house: three storeys faced in white tiles, wide windows, a balcony and a little flat-roof pavilion.
     box 0 4.5 0 4 4.5 5 F2F2F2
-    windows 4.02 0.4 -4.5 0 1 9 8.4 0.6 3
+    casements 4.03 3.7 -4.6 0 1 9.2 5.2 4 2 1.4 1.5 C8CCD0
+    casements 4.03 0.8 -4.6 0 1 3.4 1.8 1 1 1.9 1.5 C8CCD0
+    casements 4.03 0.8 1.2 0 1 3.4 1.8 1 1 1.9 1.5 C8CCD0
     box 4.5 3 0 0.5 0.06 3.5 E8E8E8
     box 4.98 3.4 0 0.03 0.4 3.5 C8C8C8
     box 0 9.05 0 4.02 0.05 5.02 D8D8D8
