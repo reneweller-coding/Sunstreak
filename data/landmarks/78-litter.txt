@@ -78,13 +78,13 @@ shape LITTER_BAGS_IN_BUSHES
 
 shape LITTER_SMOULDERING_HEAP
     litter 0.006 3 12 | fleet:SOUTH_ASIA, SOUTHEAST_ASIA, AFRICA, LATIN
-    # Rubbish burning by the road: a blackened heap with embers glowing in it and a grey drift of smoke.
+    # Rubbish burnt by the road: a blackened heap with embers glowing in it and pale ash (smoke would read as a floating stone).
     blob 0 0.2 0 1.0 0.3 1.1 2A2622 0.7
     blob 0.3 0.35 0.2 0.15 0.08 0.15 FF7A1E glow
     blob -0.3 0.3 -0.3 0.12 0.06 0.12 FF5A1E glow
     blob 0.1 0.4 -0.1 0.1 0.05 0.1 FFA03A glow
     blob 0 0.3 0.9 0.5 0.12 0.4 8A8A86 0.4
-    blob 0.1 0.9 0.2 0.9 0.3 0.8 9A9A96 0.5
+    blob -0.55 0.12 -0.6 0.45 0.1 0.4 9A9A96 0.4
 
 shape LITTER_STYROFOAM
     litter 0.025 0.2 5 | fleet:SOUTHEAST_ASIA, EAST_ASIA, SOUTH_ASIA
