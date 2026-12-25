@@ -9,7 +9,10 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <sstream>
+#include <string_view>
+#include <thread>
 
 namespace sunstreak
 {
@@ -137,37 +140,81 @@ std::string reloadData( const std::string &programDir )
     return overrideDir();
 }
 
+namespace
+{
+
+/**
+ * @brief Reads the shapes of one file. (Half a million lines go through here at the start: no copies on the way.)
+ * @param[in] text      the file
+ * @param[in] creature  it is one of data/creatures
+ * @return its shapes, in order
+ */
+std::vector<DataShape> readShapes( std::string_view text, bool creature )
+{
+    std::vector<DataShape> out;   // (lines before a file's first shape belong to none)
+    constexpr const char  *Blank = " \t\r\n";
+    auto                   trimmed = []( std::string_view s )
+    {
+        const size_t a = s.find_first_not_of( Blank );
+        return a == std::string_view::npos ? std::string_view() : s.substr( a, s.find_last_not_of( Blank ) - a + 1 );
+    };
+    for ( size_t at = 0; at < text.size(); )
+    {
+        const size_t     end = std::min( text.find( '\n', at ), text.size() );
+        std::string_view line = text.substr( at, end - at );
+        at = end + 1;
+        line = trimmed( line.substr( 0, line.find( '#' ) ) );
+        if ( line.empty() ) continue;
+        if ( line.starts_with( "shape " ) )
+        {
+            if ( !out.empty() ) out.back().m_lines.shrink_to_fit();
+            out.push_back( DataShape{ std::string( trimmed( line.substr( 6 ) ) ), {}, creature } );
+        }
+        else if ( out.empty() )
+            continue;
+        else if ( line.starts_with( "home " ) )
+            out.back().m_homes.emplace_back( line.substr( 5 ) );
+        else if ( line.starts_with( "litter " ) )
+            out.back().m_litter = trimmed( line.substr( 7 ) );
+        else if ( line.starts_with( "drives " ) )
+            out.back().m_drives.emplace_back( trimmed( line.substr( 7 ) ) );
+        else
+            out.back().m_lines.push_back( line );
+    }
+    if ( !out.empty() ) out.back().m_lines.shrink_to_fit();
+    return out;
+}
+
+}   // namespace
+
 const std::vector<DataShape> &dataShapes()
 {
     static DataCache<std::vector<DataShape>> cache;
     return cache.get(
         []
         {
-            std::vector<DataShape> out;
-            for ( const char *folder : { "landmarks/", "creatures/" } )
-                for ( const std::string &file : dataNames( folder ) )
+            // Every file on its own, on a few threads; put together in the files' order.
+            const std::vector<std::string>      files = dataNames( "landmarks/" ), more = dataNames( "creatures/" );
+            const size_t                        count = files.size() + more.size();
+            std::vector<std::vector<DataShape>> parts( count );
+            std::atomic<size_t>                 next{ 0 };
+            auto                                work = [&]
+            {
+                for ( size_t i = next++; i < count; i = next++ )
                 {
-                    bool open = false;   // lines before a file's first shape belong to none
-                    for ( const std::string &line : dataLines( dataText( file ) ) )
-                    {
-                        if ( line.rfind( "shape ", 0 ) == 0 )
-                        {
-                            out.push_back(
-                                DataShape{ trim( line.substr( 6 ) ), {}, std::string( folder ) == "creatures/" } );
-                            open = true;
-                        }
-                        else if ( open && line.rfind( "home ", 0 ) == 0 )
-                            out.back().m_homes.push_back( line.substr( 5 ) );
-                        else if ( open && line.rfind( "litter ", 0 ) == 0 )
-                            out.back().m_litter = trim( line.substr( 7 ) );
-                        else if ( open && line.rfind( "drives ", 0 ) == 0 )
-                            out.back().m_drives.push_back( trim( line.substr( 7 ) ) );
-                        else if ( open )
-                            out.back().m_lines.push_back( line );
-                    }
+                    const bool creature = i >= files.size();
+                    parts[i] = readShapes( dataText( creature ? more[i - files.size()] : files[i] ), creature );
                 }
-            out.shrink_to_fit();
-            for ( DataShape &d : out ) d.m_lines.shrink_to_fit();
+            };
+            std::vector<std::thread> helpers;
+            for ( unsigned k = 1; k < std::min( 4u, std::thread::hardware_concurrency() ); ++k ) helpers.emplace_back( work );
+            work();
+            for ( std::thread &t : helpers ) t.join();
+            size_t all = 0;
+            for ( const auto &p : parts ) all += p.size();
+            std::vector<DataShape> out;
+            out.reserve( all );
+            for ( auto &p : parts ) std::move( p.begin(), p.end(), std::back_inserter( out ) );
             return out;
         } );
 }

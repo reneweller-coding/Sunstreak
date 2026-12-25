@@ -14,6 +14,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <unordered_map>
+#include <vector>
 
 namespace sunstreak
 {
@@ -28,7 +30,7 @@ int g_trainErrors = 0;   ///< wrong lines in the last read
  * @param[in]  place  the place
  * @param[out] out    their indices in trainLines()
  */
-void groundLines( const BiomeDef &place, std::vector<int> &out )
+void findGroundLines( const BiomeDef &place, std::vector<int> &out )
 {
     out.clear();
     if ( !place.m_country ) return;
@@ -46,6 +48,26 @@ void groundLines( const BiomeDef &place, std::vector<int> &out )
     }
     if ( town )
         std::erase_if( out, [&]( int i ) { return !lines[static_cast<size_t>( i )].m_towns; } );
+}
+
+/**
+ * @brief findGroundLines(), remembered: the fields ask for every strip of land beside the road.
+ * @param[in]  place  the place
+ * @param[out] out    their indices in trainLines()
+ */
+void groundLines( const BiomeDef &place, std::vector<int> &out )
+{
+    thread_local int                                       generation = -1;
+    thread_local std::unordered_map<int, std::vector<int>> known;   // by the place's number
+    if ( place.m_is.m_key < 0 ) return findGroundLines( place, out );
+    if ( generation != dataGeneration() )
+    {
+        known.clear();
+        generation = dataGeneration();
+    }
+    const auto [at, fresh] = known.try_emplace( place.m_is.m_key );
+    if ( fresh ) findGroundLines( place, at->second );
+    out = at->second;
 }
 
 }   // namespace

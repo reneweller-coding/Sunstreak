@@ -861,10 +861,18 @@ int landmarkVariant( const std::string &name )
 {
     const int compiled = indexOf( LandmarkNames, std::size( LandmarkNames ), name );
     if ( compiled >= 0 ) return compiled;
-    const auto &shapes = dataShapes();
-    for ( size_t i = 0; i < shapes.size(); ++i )
-        if ( shapes[i].m_name == name ) return static_cast<int>( std::size( LandmarkNames ) + i );
-    return -1;
+    static DataCache<std::unordered_map<std::string, int>> cache;   // (the places name thousands of them)
+    const auto &index = cache.get(
+        []
+        {
+            std::unordered_map<std::string, int> out;
+            const auto                          &shapes = dataShapes();
+            out.reserve( shapes.size() );
+            for ( size_t i = 0; i < shapes.size(); ++i ) out.emplace( shapes[i].m_name, static_cast<int>( i ) );
+            return out;
+        } );
+    const auto it = index.find( name );
+    return it == index.end() ? -1 : static_cast<int>( std::size( LandmarkNames ) ) + it->second;
 }
 
 /**
