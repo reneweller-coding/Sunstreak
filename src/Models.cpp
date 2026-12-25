@@ -505,13 +505,42 @@ MeshBuilder farModel( const MeshBuilder &m, const std::vector<PartModel> *parts,
 void ShapeCache::reset( size_t size )
 {
     for ( size_t i = 0; i < m_size; ++i ) delete m_slots[i].load();
+    freeRetired( m_retired.size() );
     m_size = size;
     m_slots = std::make_unique<std::atomic<const ShapeMeshes *>[]>( size );
 }
 
+void ShapeCache::nextStage()
+{
+    const uint32_t now = m_stage.load( std::memory_order_relaxed ) + 1;
+    m_stage.store( now, std::memory_order_relaxed );
+    for ( size_t i = 0; i < m_size; ++i )
+    {
+        const ShapeMeshes *s = m_slots[i].load( std::memory_order_acquire );
+        if ( !s || s->m_used.load( std::memory_order_relaxed ) + 2 >= now ) continue;
+        // The worker may have it in its hands: out of the slot now, freed later.
+        if ( const ShapeMeshes *out = m_slots[i].exchange( nullptr, std::memory_order_acq_rel ) ) m_retired.push_back( out );
+    }
+}
+
+void ShapeCache::freeRetired( size_t most )
+{
+    for ( ; most > 0 && !m_retired.empty(); --most )
+    {
+        delete m_retired.back();
+        m_retired.pop_back();
+    }
+    if ( m_retired.empty() ) m_retired.shrink_to_fit();
+}
+
 const ShapeMeshes &ShapeCache::get( size_t i ) const
 {
-    if ( const ShapeMeshes *had = m_slots[i].load( std::memory_order_acquire ) ) return *had;
+    const uint32_t stage = m_stage.load( std::memory_order_relaxed );
+    if ( const ShapeMeshes *had = m_slots[i].load( std::memory_order_acquire ) )
+    {
+        if ( had->m_used.load( std::memory_order_relaxed ) != stage ) had->m_used.store( stage, std::memory_order_relaxed );
+        return *had;
+    }
     // Built outside any lock, so that neither thread waits for the other; if both built it, the second is thrown away.
     const DataShape       &shape = dataShapes()[i];
     auto                   made = std::make_unique<ShapeMeshes>();
@@ -523,6 +552,7 @@ const ShapeMeshes &ShapeCache::get( size_t i ) const
     made->m_far = farModel( made->m_near, nullptr, &shape );
     made->m_near.shrink();
     made->m_far.shrink();
+    made->m_used.store( stage, std::memory_order_relaxed );
     const ShapeMeshes *first = nullptr;
     if ( m_slots[i].compare_exchange_strong( first, made.get(), std::memory_order_acq_rel, std::memory_order_acquire ) )
         return *made.release();

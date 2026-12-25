@@ -25,7 +25,7 @@ christmas   | --play --autopilot --biome ROMANTIC_ROAD --date 12-12 --time dusk 
 hitchhiker  | --play --autopilot --travel --find hitchhiker --biome TUSCANY --time day --weather clear --season summer --seed 7 --quit-after 9
 hero        | --play --autopilot --travel --find hero --biome ISLE_OF_SKYE --time day --weather clear --season summer --seed 3 --quit-after 19
 train       | --play --autopilot --travel --find train --biome PIEDMONT --time day --weather clear --season summer --seed 3 --quit-after 14
-plane       | --play --autopilot --travel --find runway --camera 4 --biome ENGLISH_HARBOUR --time day --weather clear --seed 3 --quit-after 14
+plane       | --play --autopilot --travel --find runway --camera 4 --biome ENGLISH_HARBOUR --time day --weather clear --seed 3 --quit-after 17
 garage      | --screen garage --quit-after 4
 passport    | --screen passport --quit-after 5
 stamps      | --screen stamps --quit-after 4

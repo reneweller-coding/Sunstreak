@@ -209,6 +209,24 @@ public:
     /** @brief Drops every chunk and lets the worker forget its track (call before a new track). */
     void clear();
 
+    /** @brief How many chunks the worker has baked: with passed(), to know that it has let go of what it was reading. */
+    uint64_t rounds()
+    {
+        const std::lock_guard<std::mutex> lock( m_mutex );
+        return m_rounds;
+    }
+
+    /**
+     * @brief Whether the chunk that was being baked at some moment is done.
+     * @param[in] round  rounds() at that moment
+     * @return true if nothing the worker held then is still in use
+     */
+    bool passed( uint64_t round )
+    {
+        const std::lock_guard<std::mutex> lock( m_mutex );
+        return !m_busy || m_rounds > round;
+    }
+
     /**
      * @brief Builds chunks ahead and drops those behind. The first call after clear() bakes everything wanted at once
      *        (up to maxBuilds); later calls hand the baking to the worker and copy what it finished to the GPU, at most
@@ -328,6 +346,7 @@ private:
     bool                       m_busy = false;     ///< the worker is baking
     bool                       m_quit = false;     ///< the worker should end
     uint64_t                   m_generation = 0;   ///< bumped by clear(): older results are dropped
+    uint64_t                   m_rounds = 0;       ///< how many chunks the worker has baked
     long                       m_requested = -1;   ///< the last chunk asked for
     std::map<long, BakedChunk> m_ready;            ///< baked chunks that arrived before their predecessors
 };

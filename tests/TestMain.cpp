@@ -4118,6 +4118,29 @@ int main( int argc, char **argv )
         }
         check( shared, "two threads asking for a shape get the same one" );
         check( same, "a shape built on first use is the one its lines give" );
+        // Who is asked for every stage stays where it is; who is not goes after two, and comes back the same.
+        std::vector<uint64_t> still;   // shapes without moving parts
+        for ( uint64_t i = 0; i < dataShapes().size() && still.size() < 2; ++i )
+        {
+            const auto &lines = dataShapes()[i].m_lines;
+            if ( std::none_of( lines.begin(), lines.end(), []( std::string_view l ) { return l.rfind( "part ", 0 ) == 0; } ) )
+                still.push_back( first + i );
+        }
+        const MeshBuilder *kept = &models.prop( PropKindE::LANDMARK, still[0] );
+        const auto         gone = models.prop( PropKindE::LANDMARK, still[1] ).positions();
+        bool               stays = true;
+        size_t             built[4] = { models.shapesBuilt( bytes ) };
+        for ( int stage = 1; stage < 4; ++stage )
+        {
+            models.nextStage();
+            stays = stays && &models.prop( PropKindE::LANDMARK, still[0] ) == kept;
+            built[stage] = models.shapesBuilt( bytes );
+        }
+        const bool taken = models.shapesRetired();
+        while ( models.shapesRetired() ) models.dropOld( 6, true );
+        check( stays && taken && built[0] > 100 && built[2] == built[0] && built[3] == 1,
+               "a data shape nobody has asked for in two stages is thrown away, one in use is not" );
+        check( models.prop( PropKindE::LANDMARK, still[1] ).positions() == gone, "a shape thrown away is built again the same" );
     }
     {   // National parks ("park KIND"): who is there and who is not, the gate, the lay-bys, the roaming animals.
         Models models;

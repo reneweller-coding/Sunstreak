@@ -930,6 +930,7 @@ void World::work()
 
         lock.lock();
         m_busy = false;
+        ++m_rounds;
         if ( generation == m_generation ) m_done.push_back( std::move( baked ) );
         m_idle.notify_all();
     }

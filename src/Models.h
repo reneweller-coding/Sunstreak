@@ -186,12 +186,13 @@ struct ShapeMeshes
     MeshBuilder m_near;               ///< up close
     MeshBuilder m_far;                ///< from afar
     float       m_footprint = 0.0f;   ///< its larger side on the ground (m)
+    mutable std::atomic<uint32_t> m_used{ 0 };   ///< the stage it was last asked for in
 };
 
 /**
  * @brief The meshes of the data shapes, each built when first asked for: thousands of them, of which a drive sees only
- *        those of the places it passes. Threads may share it (the world's worker and the main thread): a shape is
- *        published once and then stays where it is until reset().
+ *        those of the places it passes. Threads may share it (the world's worker and the main thread). What nobody asked
+ *        for during the last stages is taken out by nextStage(), and freed once nobody can still be reading it.
  */
 class ShapeCache
 {
@@ -208,6 +209,18 @@ public:
      * @param[in] size  how many shapes there are
      */
     void reset( size_t size );
+
+    /** @brief A new stage begins: what nobody asked for during the last two is taken out (main thread). */
+    void nextStage();
+
+    /** @brief Whether shapes were taken out and not yet freed. */
+    bool retired() const { return !m_retired.empty(); }
+
+    /**
+     * @brief Frees shapes that were taken out. A chunk that was being baked when they were must be done.
+     * @param[in] most  how many at most
+     */
+    void freeRetired( size_t most );
 
     /**
      * @brief A shape's meshes, built now if this is the first time.
@@ -226,6 +239,8 @@ public:
 private:
     std::unique_ptr<std::atomic<const ShapeMeshes *>[]> m_slots;      ///< per shape, null until built
     size_t                                              m_size = 0;   ///< how many slots
+    std::vector<const ShapeMeshes *>                    m_retired;    ///< taken out, to be freed (main thread only)
+    std::atomic<uint32_t>                               m_stage{ 1 };   ///< counts the stages
 };
 
 /** @brief A vehicle to park along a town's streets. */
@@ -449,6 +464,23 @@ public:
      * @param[in] most  how many vehicles or trains at most (a frame takes a few)
      */
     void pumpLate( size_t most );
+
+    /**
+     * @brief A new stage begins, or a new drive: the vehicles, trains and data shapes that neither the places at hand nor
+     *        those of the last stage use are thrown away, a few a frame by dropOld(), so that a long tour takes no more
+     *        memory than a short one. Whatever is wanted again is built again.
+     */
+    void nextStage();
+
+    /**
+     * @brief Throws away what nextStage() found unused.
+     * @param[in] most    how many vehicles or trains at most (a frame takes a few)
+     * @param[in] shapes  the data shapes taken out may be freed too: no chunk that began before is still being baked
+     */
+    void dropOld( size_t most, bool shapes );
+
+    /** @brief Whether data shapes wait to be freed. */
+    bool shapesRetired() const { return m_shapeCache.retired(); }
 
     /** @brief Stops the building: what is queued is dropped and what is being built finished (before reloadData()). */
     void finishLate();

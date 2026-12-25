@@ -1246,6 +1246,7 @@ void Game::prepareVehicles()
         }
     }
     m_models.pumpLate( 6 );
+    m_models.dropOld( 6, m_models.shapesRetired() && m_world.passed( m_dropRound ) );
 }
 
 void Game::reloadGameData()
@@ -1288,6 +1289,8 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
 {
     m_seed = seed;
     m_world.clear();
+    m_models.nextStage();
+    m_dropRound = m_world.rounds();
     m_world.m_seasons = seasonClock();
     m_track = std::make_unique<Track>( seed, params,
                                        m_setup.m_startBiome >= 0 ? m_setup.m_startBiome : m_options.m_startBiome );
@@ -2878,6 +2881,8 @@ void Game::timeAttackRules( float h )
     if ( stage > m_stage )   // only forwards: backing over a border in reverse is no new stage
     {
         m_stage = stage;
+        m_models.nextStage();   // what the places behind used goes
+        m_dropRound = m_world.rounds();
         // A legendary road driven from end to end: its time against the best.
         if ( m_legendStage == stage - 1 && !m_demo )
         {

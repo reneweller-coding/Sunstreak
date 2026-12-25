@@ -1011,6 +1011,7 @@ private:
     double m_nextCheckpoint = 0.0;    ///< distance of the next checkpoint
     int    m_checkpoints = 0;         ///< checkpoints passed
     int    m_stage = 0;               ///< current stage
+    uint64_t m_dropRound = 0;         ///< World::rounds() when the last stage's data shapes were taken out
     int    m_overtakes = 0;           ///< cars passed
     int    m_nearMisses = 0;          ///< close passes
     int    m_combo = 1;               ///< score multiplier

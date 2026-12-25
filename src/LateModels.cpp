@@ -49,6 +49,7 @@ struct LateItem
 {
     bool                       m_queued = false;   ///< it has been asked for (main thread only)
     bool                       m_ready = false;    ///< it is on the card (main thread only)
+    uint32_t                   m_used = 0;         ///< the stage it was last asked for in (main thread only)
     std::unique_ptr<LateBuilt> m_built;            ///< built and not yet uploaded (under the mutex)
 };
 
@@ -105,6 +106,8 @@ struct LateBuild
     std::vector<LateItem>                 m_items;     ///< all of them
     std::vector<char>                     m_wanted;    ///< per place: its vehicles are asked for
     std::vector<char>                     m_needed;    ///< per place: its vehicles are all on the card
+    uint32_t                              m_stage = 1;   ///< counts the stages (nextStage())
+    size_t                                m_sweep = SIZE_MAX;   ///< the next item dropOld() looks at
     std::array<MeshBuilder, static_cast<size_t>( BodyE::COUNT ) * 2>   m_templates;   ///< everyday bodies, near and far
     std::array<std::once_flag, static_cast<size_t>( BodyE::COUNT )>    m_once;        ///< each built once
 
@@ -139,6 +142,7 @@ struct LateBuild
      */
     void want( size_t i )
     {
+        m_items[i].m_used = m_stage;
         if ( m_items[i].m_queued ) return;
         m_items[i].m_queued = true;
         {
@@ -459,8 +463,8 @@ void Models::needTrain( int line )
     size_t first = 0;
     while ( trainLines()[first].m_name != trainLines()[static_cast<size_t>( line )].m_name ) ++first;
     const size_t i = m_late->m_vehicles + first;
-    if ( m_late->m_items[i].m_ready ) return;
     m_late->want( i );
+    if ( m_late->m_items[i].m_ready ) return;
     m_late->wait( { i } );
     uploadLate( i );
 }
@@ -519,6 +523,49 @@ void Models::pumpLate( size_t most )
         }
         if ( m_late->m_items[i].m_ready ) continue;   // needed before its turn
         uploadLate( i );
+        --most;
+    }
+}
+
+void Models::nextStage()
+{
+    m_shapeCache.nextStage();
+    if ( !m_late ) return;
+    ++m_late->m_stage;
+    m_late->m_sweep = 0;
+    // The places at hand ask again, and so say what they still use.
+    std::fill( m_late->m_wanted.begin(), m_late->m_wanted.end(), 0 );
+    std::fill( m_late->m_needed.begin(), m_late->m_needed.end(), 0 );
+}
+
+void Models::dropOld( size_t most, bool shapes )
+{
+    if ( shapes ) m_shapeCache.freeRetired( most * 8 );
+    if ( !m_late ) return;
+    LateBuild &late = *m_late;
+    auto       drop = []( Mesh &mesh )
+    {
+        if ( mesh.vaoId || mesh.vboId ) UnloadMesh( mesh );
+        mesh = Mesh{};
+    };
+    for ( ; late.m_sweep < late.m_items.size() && most > 0; ++late.m_sweep )
+    {
+        LateItem &item = late.m_items[late.m_sweep];
+        if ( !item.m_ready || item.m_used + 1 >= late.m_stage ) continue;
+        if ( late.m_sweep < late.m_vehicles )
+        {   // Its sizes and lamps stay: they come out the same when it is built again.
+            VehicleModel &vm = m_traffic[m_rideFirst + late.m_sweep];
+            for ( Mesh *mesh : { &vm.m_mesh, &vm.m_far, &vm.m_bare, &vm.m_bareFar } ) drop( *mesh );
+        }
+        else
+        {
+            const size_t        train = late.m_sweep - late.m_vehicles;
+            std::array<Mesh, 2> parts = m_trains[train];
+            for ( Mesh &mesh : parts ) drop( mesh );
+            for ( size_t t = 0; t < m_trains.size(); ++t )
+                if ( trainLines()[t].m_name == trainLines()[train].m_name ) m_trains[t] = parts;
+        }
+        item.m_ready = item.m_queued = false;
         --most;
     }
 }
