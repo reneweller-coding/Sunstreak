@@ -46,6 +46,9 @@ place LAKE_OHRID | LAKE OHRID | NORTH MACEDONIA | GOLDEN
     floating
     p CASTLE 0.002 80 200
     c 9A8A78 8A4A3A
+    landmark OW_OHRID_KANEO 50 100
+    landmark OW_OHRID_PILE_VILLAGE 40 80
+    floating
 
 place KOSOVO | RUGOVA GORGE | KOSOVO | MORNING
     land 5E9446 568A40 5E8450
@@ -62,6 +65,8 @@ place KOSOVO | RUGOVA GORGE | KOSOVO | MORNING
     p COTTAGE 0.008 10 60
     c E8E0D0 8A4A3A
     p SHEEP 0.02 8 60
+    landmark OW_KOSOVO_WATERMILL 18 40
+    once 2
 
 place MOSTAR | MOSTAR | BOSNIA | GOLDEN
     town
@@ -107,6 +112,7 @@ place LAKE_BLED | LAKE BLED | SLOVENIA | MORNING
     p BOAT 0.02 40 120
     c 8A5A3A F0F0F0
     floating
+    landmark OW_BLED_CASTLE 90 170
 
 place IRON_GATES | IRON GATES | SERBIA | HAZE
     local ЂЕРДАП
@@ -128,6 +134,10 @@ place IRON_GATES | IRON GATES | SERBIA | HAZE
     floating
     p COTTAGE 0.006 10 60
     c E8E0D0 B0583A
+    landmark OW_IRON_GOLUBAC 70 140
+    landmark OW_IRON_DECEBALUS 100 180
+    floating
+    landmark OW_IRON_TABLET 30 60
 
 place ORHEI | ORHEIUL VECHI | MOLDOVA | MORNING
     land 7EA44E 749848 8A9A5E

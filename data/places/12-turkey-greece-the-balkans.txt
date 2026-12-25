@@ -141,6 +141,10 @@ place KOTOR | BAY OF KOTOR | MONTENEGRO | MORNING
     c 3A6AB8
     pastel
     floating
+    landmark OW_KOTOR_LADY_ROCKS 70 130
+    floating
+    landmark OW_KOTOR_ST_GEORGE 110 200
+    floating
 
 place DALMATIA | DALMATIAN COAST | CROATIA | NOON
     sea 1 0 -10
