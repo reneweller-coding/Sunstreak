@@ -12,6 +12,7 @@
 #include "Life.h"
 #include "Pavement.h"
 #include "Peaks.h"
+#include "Riders.h"
 
 #include "Shaders.h"
 
@@ -171,6 +172,48 @@ Matrix leanMatrix( const TrafficCar &c, const Pose &p, const Vec3d &origin )
     const Matrix roll = MatrixMultiply( MatrixRotateZ( c.m_roll ),
                                         MatrixTranslate( 0.0f, 0.2f * std::abs( std::sin( c.m_roll ) ), 0.0f ) );
     return MatrixMultiply( roll, poseMatrix( p, origin ) );
+}
+
+/**
+ * @brief Draws the player's motorcycle piece by piece: the frame with its rider as it leans, the front turned by the
+ *        handlebar, the wheels rolling. While the rider is off it, and seen from the saddle, nobody sits on it.
+ * @param[in] b        its meshes
+ * @param[in] pc       how it is ridden
+ * @param[in] body     the machine's matrix
+ * @param[in] saddle   seen from the saddle
+ * @param[in] pillion  a passenger rides along
+ * @param[in] mat      the material
+ */
+void drawBike( const BikeMeshes &b, const PlayerCar &pc, const Matrix &body, bool saddle, bool pillion,
+               const Material &mat )
+{
+    // Just back in the saddle it blinks.
+    if ( std::fmod( pc.m_grace, 0.24f ) > 0.14f ) return;
+    const auto draw = [&]( const Mesh &m, const Matrix &at )
+    {
+        if ( m.vertexCount ) DrawMesh( m, mat, at );
+    };
+    // The handlebar: far at walking pace, hardly at all at speed, and it shakes on loose ground.
+    const float wobble = pc.m_wobble * 0.09f * std::sin( static_cast<float>( std::fmod( pc.m_s, 1000.0 ) ) * 2.4f );
+    const float steer = -pc.m_steer * ( 0.04f + 0.4f * ( 1.0f - smoothstepf( 1.0f, 18.0f, pc.m_speed ) ) ) + wobble;
+    const Vector3 axis{ 0.0f, std::cos( b.m_rake ), -std::sin( b.m_rake ) };
+    const Matrix  turned = MatrixMultiply(
+        MatrixMultiply( MatrixTranslate( -b.m_steerAt.x, -b.m_steerAt.y, -b.m_steerAt.z ), MatrixRotate( axis, steer ) ),
+        MatrixTranslate( b.m_steerAt.x, b.m_steerAt.y, b.m_steerAt.z ) );
+    draw( b.m_frame, body );
+    draw( b.m_front, MatrixMultiply( turned, body ) );
+    for ( int i = 0; i < 2; ++i )
+    {
+        const float r = std::max( 0.1f, b.m_axle[i].y );
+        const float roll = static_cast<float>( std::fmod( pc.m_s, static_cast<double>( Tau * r ) ) ) / r;
+        Matrix      m = MatrixMultiply( MatrixRotateX( roll ),
+                                        MatrixTranslate( b.m_axle[i].x, b.m_axle[i].y, b.m_axle[i].z ) );
+        if ( i == 0 ) m = MatrixMultiply( m, turned );
+        draw( b.m_wheel[i], MatrixMultiply( m, body ) );
+    }
+    if ( saddle || pc.fallen() ) return;
+    draw( b.m_rider, body );
+    if ( pillion ) draw( b.m_pillion, body );
 }
 
 /**
@@ -603,7 +646,10 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
         if ( c.m_alpha >= 1.0f && std::abs( c.m_s - playerS ) < ShadowExtent )
             DrawMesh( in.m_models->m_playerCarsFar[c.m_car][c.m_paint], m_depthMaterial,
                       poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin ) );
-    if ( in.m_player )
+    if ( in.m_player && in.m_models->m_bike.m_on )
+        drawBike( in.m_models->m_bike, *in.m_player, poseMatrix( in.m_player->pose( track ), origin ), false,
+                  in.m_pillion, m_depthMaterial );
+    else if ( in.m_player )
         DrawMesh( in.m_models->m_liveryFar.vaoId ? in.m_models->m_liveryFar
                                                  : in.m_models->m_playerCarsFar[in.m_car][in.m_paint],
                   m_depthMaterial, poseMatrix( in.m_player->pose( track ), origin ) );
@@ -1448,7 +1494,12 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setF( s, "grime", in.m_grime );
         setV3( s, "grimeColor", linearRgb( in.m_grimeColor ) );
         setF( s, "grimeBase", relativeTo( playerPose.m_pos, origin ).y );
-        if ( models.m_liveryBody.vaoId && models.m_liveryWheel.vaoId )
+        if ( models.m_bike.m_on )
+        {
+            drawBike( models.m_bike, *in.m_player, poseMatrix( playerPose, origin ), in.m_saddle, in.m_pillion,
+                      m_material );
+        }
+        else if ( models.m_liveryBody.vaoId && models.m_liveryWheel.vaoId )
         {
             // The body pitches and rolls on its springs; the wheels stay on the road, turn as the car rolls, and the
             // front ones steer.
@@ -1475,7 +1526,16 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                       poseMatrix( playerPose, origin ) );
         }
         setF( s, "grime", 0.0f );
-        if ( models.m_playerPlate.vertexCount )
+        if ( models.m_playerPlate.vertexCount && models.m_bike.m_on )
+        {
+            // A narrow plate under the tail lamp.
+            const Vector3 tail = twoShape( in.m_player->m_spec.m_two ).m_tail;
+            DrawMesh( models.m_playerPlate, m_material,
+                      MatrixMultiply( MatrixMultiply( MatrixScale( 0.42f, 0.85f, 1.0f ),
+                                                      MatrixTranslate( 0.0f, tail.y - 0.13f, tail.z - 0.03f ) ),
+                                      poseMatrix( playerPose, origin ) ) );
+        }
+        else if ( models.m_playerPlate.vertexCount )
         {
             // The home country's plate on the tail.
             Pose        plate = playerPose;
@@ -1516,8 +1576,9 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         if ( c.m_alpha >= 1.0f ) continue;
         setF( s, "objectAlpha", c.m_alpha );
         setF( s, "objectShade", 1.0f );
-        DrawMesh( models.m_playerCars[c.m_car][c.m_paint], m_material,
-                  poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin ) );
+        const Matrix at = poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin );
+        DrawMesh( c.m_mesh ? *c.m_mesh : models.m_playerCars[c.m_car][c.m_paint], m_material,
+                  c.m_lean == 0.0f ? at : MatrixMultiply( MatrixRotateZ( c.m_lean ), at ) );
     }
     // The glass of undersea tunnels: tinted panes, shiny, seen through.
     setF( s, "objectAlpha", 0.24f );

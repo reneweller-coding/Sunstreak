@@ -253,7 +253,21 @@ const TwoShape &twoShape( TwoE kind )
         { 2.18f, 0.86f, 310.0f, 1.0f, { 0.0f, 0.86f, -1.09f }, { 0.15f, 0.78f, -1.0f }, { 0.24f, 0.93f, 0.66f },
           { 0.0f, 0.89f, 0.84f } },
         { 1.7f, 0.7f, 130.0f, 0.6f, { 0.0f, 0.66f, -0.84f }, { 0.13f, 0.62f, -0.79f }, { 0.15f, 0.93f, 0.55f },
-          { 0.0f, 1.06f, 0.58f } } };
+          { 0.0f, 1.06f, 0.58f } },
+        { 2.45f, 0.92f, 390.0f, 0.95f, { 0.0f, 0.72f, -1.2f }, { 0.17f, 0.66f, -1.1f }, { 0.22f, 0.92f, 0.72f },
+          { 0.0f, 0.94f, 0.9f } },
+        { 2.16f, 0.82f, 210.0f, 0.95f, { 0.0f, 0.92f, -1.05f }, { 0.13f, 0.86f, -0.98f }, { 0.2f, 1.02f, 0.62f },
+          { 0.0f, 1.04f, 0.72f } },
+        { 2.1f, 0.8f, 270.0f, 1.05f, { 0.0f, 0.88f, -1.02f }, { 0.14f, 0.8f, -0.95f }, { 0.2f, 0.94f, 0.6f },
+          { 0.0f, 0.96f, 0.72f } },
+        { 2.06f, 0.74f, 275.0f, 1.15f, { 0.0f, 0.96f, -1.0f }, { 0.13f, 0.86f, -0.94f }, { 0.2f, 0.92f, 0.62f },
+          { 0.0f, 0.86f, 0.84f } },
+        { 2.24f, 0.96f, 340.0f, 1.0f, { 0.0f, 0.92f, -1.1f }, { 0.16f, 0.82f, -1.02f }, { 0.24f, 1.06f, 0.66f },
+          { 0.0f, 1.08f, 0.8f } },
+        { 2.1f, 0.82f, 205.0f, 1.05f, { 0.0f, 0.92f, -1.02f }, { 0.13f, 0.86f, -0.95f }, { 0.2f, 1.0f, 0.6f },
+          { 0.0f, 1.02f, 0.7f } },
+        { 1.98f, 0.76f, 205.0f, 0.85f, { 0.0f, 0.84f, -0.98f }, { 0.13f, 0.76f, -0.9f }, { 0.18f, 0.9f, 0.56f },
+          { 0.0f, 0.9f, 0.7f } } };
     return shapes[static_cast<size_t>( kind )];
 }
 
@@ -311,7 +325,14 @@ Ride makeRide( TwoE kind, FleetE fleet, int variant )
         { { 200, 40, 40, 255 }, { 236, 236, 232, 255 }, { 46, 110, 184, 255 }, { 48, 50, 56, 255 } },
         { { 176, 34, 34, 255 }, { 32, 34, 40, 255 }, { 36, 74, 150, 255 }, { 40, 40, 44, 255 } },
         { { 34, 36, 42, 255 }, { 170, 34, 36, 255 }, { 40, 78, 142, 255 }, { 150, 154, 162, 255 } },
-        { { 232, 232, 228, 255 }, { 64, 160, 156, 255 }, { 128, 132, 140, 255 }, { 186, 56, 60, 255 } } };
+        { { 232, 232, 228, 255 }, { 64, 160, 156, 255 }, { 128, 132, 140, 255 }, { 186, 56, 60, 255 } },
+        { { 24, 24, 28, 255 }, { 120, 24, 30, 255 }, { 40, 62, 104, 255 }, { 196, 150, 60, 255 } },
+        { { 236, 236, 232, 255 }, { 226, 92, 28, 255 }, { 46, 96, 176, 255 }, { 60, 140, 66, 255 } },
+        { { 44, 46, 52, 255 }, { 186, 40, 42, 255 }, { 214, 214, 210, 255 }, { 52, 86, 150, 255 } },
+        { { 190, 30, 34, 255 }, { 36, 74, 160, 255 }, { 232, 232, 228, 255 }, { 58, 160, 66, 255 } },
+        { { 214, 212, 204, 255 }, { 150, 154, 160, 255 }, { 196, 60, 40, 255 }, { 96, 104, 84, 255 } },
+        { { 232, 104, 28, 255 }, { 236, 236, 232, 255 }, { 34, 36, 42, 255 }, { 232, 196, 40, 255 } },
+        { { 46, 110, 190, 255 }, { 206, 46, 44, 255 }, { 236, 236, 232, 255 }, { 40, 42, 48, 255 } } };
     static const Color helmets[RideVariants] = {
         { 232, 232, 228, 255 }, { 190, 44, 44, 255 }, { 32, 34, 40, 255 }, { 46, 90, 160, 255 } };
     Ride ride;
@@ -374,6 +395,16 @@ void buildRide( MeshBuilder &mb, const Ride &ride, CarDetailE detail, bool ridde
         lamps( mb, twoShape( ride.m_kind ), far );
         break;
     case TwoE::TOURER: tourer( mb, ride.m_paint, far ); break;   // its lamps are on it
+    case TwoE::CHOPPER:
+    case TwoE::ENDURO:
+    case TwoE::NAKED:
+    case TwoE::SPORT:
+    case TwoE::ADVENTURE:
+    case TwoE::SUPERMOTO:
+    case TwoE::LIGHT:
+        moto( mb, ride.m_paint, far );   // until each has a shape of its own
+        lamps( mb, twoShape( ride.m_kind ), far );
+        break;
     case TwoE::ELECTRIC:
         electric( mb, ride.m_paint, far );
         lamps( mb, twoShape( ride.m_kind ), far );
@@ -387,6 +418,30 @@ void buildRide( MeshBuilder &mb, const Ride &ride, CarDetailE detail, bool ridde
     seatRider( mb, ride.m_look[0], ride.m_helmet[0], { 0.0f, 0.0f, 0.0f }, lean, spread, detail );
     if ( ride.m_pillion )
         seatRider( mb, ride.m_look[1], ride.m_helmet[1], { 0.0f, 0.04f, -0.32f }, SeatLean, spread * 1.15f, detail );
+}
+
+void buildRideParts( RideParts &out, const Ride &ride, CarDetailE detail )
+{
+    // For the time being all of a piece: the machine in the frame, the people apart.
+    out = RideParts();
+    buildRide( out.m_frame, ride, detail == CarDetailE::PLAYER ? CarDetailE::NEAR : detail, false );
+    seatRider( out.m_rider, ride.m_look[0], ride.m_helmet[0], { 0.0f, 0.0f, 0.0f }, 0.4f, 1.8f, CarDetailE::NEAR );
+    seatRider( out.m_pillion, ride.m_look[1], ride.m_helmet[1], { 0.0f, 0.04f, -0.32f }, SeatLean, 2.0f, CarDetailE::NEAR );
+    out.m_axle[0] = { 0.0f, 0.31f, 0.74f };
+    out.m_axle[1] = { 0.0f, 0.31f, -0.70f };
+    out.m_steerAt = { 0.0f, 0.9f, 0.5f };
+    out.m_rake = 0.4f;
+    out.m_eyes = { 0.0f, 1.45f, 0.12f };
+}
+
+Ride playerRide( TwoE kind, Color paint, Color leathers )
+{
+    Ride ride = makeRide( kind, FleetE::EUROPE, 3 );
+    ride.m_paint = paint;
+    ride.m_look[0].m_topColor = leathers;
+    ride.m_look[0].m_bottomColor = leathers;
+    ride.m_helmet[0] = ColorBrightness( paint, 0.1f );
+    return ride;
 }
 
 }   // namespace sunstreak

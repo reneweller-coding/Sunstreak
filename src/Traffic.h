@@ -67,6 +67,7 @@ struct Rider
     float       m_lieAngle = 1.57f;                ///< how they come to lie (rad)
     float       m_timer = 0.0f;                    ///< seconds left (lying, shaking) or spent (rising)
     float       m_stride = 0.0f;                   ///< how far the limbs swing (rad)
+    bool        m_player = false;                  ///< off the player's motorcycle: up at once, and stays there
 
     /**
      * @brief Whether they are on their feet again.
@@ -316,6 +317,18 @@ public:
      * @param[in] models  vehicle sizes
      */
     void crashNow( int kind, const PlayerCar &player, const Track &track, const Models &models );
+
+    /**
+     * @brief Throws the player's rider, or the passenger, off the motorcycle: they fly, slide and stand up again, unhurt.
+     * @param[in] look    what they wear
+     * @param[in] helmet  their helmet's colour
+     * @param[in] s,x     where
+     * @param[in] vs,vx   how fast along the road and across it
+     */
+    void throwRider( const Look &look, Color helmet, double s, float x, float vs, float vx );
+
+    /** @brief The player's rider is back in the saddle: the figures are gone. */
+    void removePlayerRiders() { std::erase_if( m_riders, []( const Rider &r ) { return r.m_player; } ); }
 
     bool  m_wintry = false;   ///< snow or near freezing: hardly anyone rides a two-wheeler
     bool  m_harvest = false;  ///< harvest time where the car is: loaded trailers on the country roads

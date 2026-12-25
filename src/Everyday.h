@@ -50,6 +50,13 @@ enum class TwoE : uint8_t
     MOTO,       ///< a small upright motorcycle
     TOURER,     ///< a bigger touring or sports motorcycle
     ELECTRIC,   ///< an electric scooter without exhaust
+    CHOPPER,    ///< a long, low cruiser with a raked fork and a big V-twin
+    ENDURO,     ///< a light, tall trail motorcycle on knobbly tyres
+    NAKED,      ///< a street motorcycle without a fairing
+    SPORT,      ///< a supersport, fully faired
+    ADVENTURE,  ///< a big touring enduro with a beak, a screen and cases
+    SUPERMOTO,  ///< an enduro on wide road wheels
+    LIGHT,      ///< a 125 for learners
     COUNT       ///< number of kinds
 };
 

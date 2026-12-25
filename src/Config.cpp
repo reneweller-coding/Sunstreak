@@ -352,6 +352,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             for ( std::string one; std::getline( list, one, ';' ); )
                 if ( !one.empty() ) o.m_placeTour.push_back( one );
         }
+        else if ( a == "--car" )
+            o.m_car = std::clamp( std::atoi( next().c_str() ), 0, 10 );
         else if ( a == "--camera" )
             o.m_camera = std::clamp( std::atoi( next().c_str() ), 0, 4 );
         else if ( a == "--code" )

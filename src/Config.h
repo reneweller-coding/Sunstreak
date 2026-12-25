@@ -89,6 +89,7 @@ struct LaunchOptions
     bool        m_showWindow = false;   ///< a test run (m_quitAfter) shows its window, which it otherwise hides
     std::string m_unknown;             ///< the first switch the game does not know (it then ends at once)
     std::string m_screenshot;          ///< save the last frame there before quitting
+    int         m_car = -1;            ///< the vehicle to drive (-1: as the settings say)
     std::string m_bench;               ///< measure the frames (no vsync, no limit) and write the times there at the end
     float       m_startDistance = 0;   ///< teleport this far along the track at the start (testing)
     int         m_oncoming = -1;       ///< ONCOMING TRAFFIC for this run, 0..3 (testing; -1: as the settings say)

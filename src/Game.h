@@ -224,6 +224,10 @@ struct ReplayFrame
     float              m_throttle = 0;       ///< pedal
     bool               m_airborne = false;   ///< over a crest
     bool               m_boost = false;      ///< boosting
+    float              m_lean = 0;           ///< a motorcycle's lean
+    float              m_wheelie = 0;        ///< and how far its front or rear is up
+    float              m_fall = 0;           ///< PlayerCar::m_fallTimer
+    float              m_grace = 0;          ///< PlayerCar::m_grace
     std::vector<Other> m_traffic;            ///< the traffic around
     std::vector<Slide> m_slides;             ///< of those, the ones that do not drive
     std::vector<Other> m_rivals;             ///< the rivals
@@ -351,6 +355,9 @@ private:
      * @param[in] in  the controls
      */
     void step( float h, const CarInput &in );
+
+    /** @brief Off the motorcycle: the figures fly; back in the saddle: they are gone and the machine takes a lane. */
+    void riderEvents();
 
     /**
      * @brief The rules of a time attack in one step.
@@ -1097,6 +1104,7 @@ private:
     CameraView m_cam;                   ///< the view
     float      m_camX = 0.0f;           ///< smoothed lateral offset
     double     m_camY = 0.0;            ///< smoothed height
+    float      m_camLean = 0.0f;        ///< a motorcycle's lean as the camera takes it (none while it lies)
     bool       m_lookingBack = false;   ///< the look-back key is held: the camera faces backwards
     bool       m_cockpit = false;   ///< the camera sits in the driver's seat: the interior is drawn over the picture
     float      m_seat =

@@ -61,6 +61,7 @@
 #include "World.h"
 #include "Waterfront.h"
 
+#include <array>
 #include <thread>
 #include <tuple>
 #include <map>
@@ -95,6 +96,286 @@ void check( bool ok, const char *what )
     if ( took > 1.5f ) std::printf( "      [%.1f s]\n", took );
     std::printf( "%s  %s\n", ok ? "ok  " : "FAIL", what );
     if ( !ok ) ++g_failures;
+}
+
+/**
+ * @brief A minute of a car's drive under a fixed input, with a crash and a collision: where it ends, and the sum of where
+ *        it was on the way.
+ * @param[in] car  which car
+ * @return distance, offset, speed and the sum of all three over the steps
+ */
+std::array<double, 4> fixedDrive( int car )
+{
+    using namespace sunstreak;
+    TrackParams p;
+    p.m_biome = static_cast<int>( BiomeE::NEON );   // (no place of the world tour, whose way changes with its places)
+    Track     t( 4242, p );
+    PlayerCar c;
+    c.reset( carSpec( car ), StartLine, 0.0f, t );
+    double sum = 0.0;
+    for ( int i = 0; i < 120 * 60; ++i )
+    {
+        t.generateTo( c.m_s + 500.0 );
+        CarInput in;
+        in.m_throttle = i % 1700 < 1500 ? 1.0f : 0.0f;
+        in.m_brake = i % 1700 >= 1550 ? 0.8f : 0.0f;
+        in.m_boost = i % 900 < 200;
+        in.m_steer = clampf( -c.m_x * 0.3f + c.m_drift / std::max( 1.0f, steerLimit( c.m_speed, c.m_spec.m_topSpeed ) ) +
+                                 0.4f * std::sin( static_cast<float>( i ) * 0.01f ),
+                             -1.0f, 1.0f );
+        c.m_rain = i > 3000 && i < 4000 ? 0.8f : 0.0f;
+        if ( i == 2500 ) c.crash( 0.3f, 0.5f );
+        if ( i == 5000 ) c.impact( -14.0f, 3.0f, 0.8f );
+        c.update( in, t, 1.0f / 120.0f, false );
+        sum += c.m_s * 1e-3 + static_cast<double>( c.m_x ) + static_cast<double>( c.m_speed );
+    }
+    return { c.m_s, static_cast<double>( c.m_x ), static_cast<double>( c.m_speed ), sum };
+}
+
+/**
+ * @brief Whether a car's state is made of numbers.
+ * @param[in] c  the car
+ * @return true if it is
+ */
+bool allFinite( const sunstreak::PlayerCar &c )
+{
+    return std::isfinite( c.m_s ) && std::isfinite( c.m_x ) && std::isfinite( c.m_y ) && std::isfinite( c.m_speed ) &&
+           std::isfinite( c.m_lean ) && std::isfinite( c.m_wheelie ) && std::isfinite( c.m_spin ) &&
+           std::isfinite( c.m_yawVisual );
+}
+
+/** @brief How a drive along a winding road went. */
+struct DriveRun
+{
+    float m_fastest = 0.0f;   ///< m/s
+    float m_widest = 0.0f;    ///< the farthest from the middle of the road (m)
+    float m_leaned = 0.0f;    ///< the most leaned (rad)
+    int   m_wrong = 0;        ///< steps leaned out of a bend that pulls hard
+    int   m_bends = 0;        ///< steps in such a bend
+    bool  m_finite = true;    ///< numbers all the way
+};
+
+/**
+ * @brief Forty seconds flat out along a winding road.
+ * @param[in] spec  what is driven
+ * @return how it went
+ */
+DriveRun windingDrive( const sunstreak::CarSpec &spec )
+{
+    using namespace sunstreak;
+    Track     t( 4242 );
+    PlayerCar c;
+    c.reset( spec, StartLine, 0.0f, t );
+    DriveRun run;
+    float    held = 0.0f;
+    for ( int i = 0; i < 120 * 40; ++i )
+    {
+        t.generateTo( c.m_s + 500.0 );
+        CarInput in;
+        in.m_throttle = 1.0f;
+        in.m_steer = clampf( -c.m_x * 0.3f + c.m_drift / std::max( 1.0f, steerLimit( c.m_speed, spec.m_topSpeed ) ), -1.0f,
+                             1.0f );
+        c.update( in, t, 1.0f / 120.0f, false );
+        const float pull = t.frameAt( c.m_s ).m_curve * c.m_speed * c.m_speed;
+        held = std::abs( pull ) > 6.0f && ( held == 0.0f || ( held > 0.0f ) == ( pull > 0.0f ) )
+                   ? held + std::copysign( 1.0f / 120.0f, pull )
+                   : 0.0f;
+        if ( std::abs( held ) > 0.6f )
+        {
+            ++run.m_bends;
+            if ( c.m_lean * held <= 0.0f ) ++run.m_wrong;
+        }
+        run.m_fastest = std::max( run.m_fastest, c.m_speed );
+        run.m_widest = std::max( run.m_widest, std::abs( c.m_x ) );
+        run.m_leaned = std::max( run.m_leaned, std::abs( c.m_lean ) );
+        run.m_finite = run.m_finite && allFinite( c );
+    }
+    return run;
+}
+
+/** @brief The motorcycles: how they are ridden, fall and are drawn, and that the cars drive as they did. */
+void motorcycleTests()
+{
+    using namespace sunstreak;
+    const float dt = 1.0f / 120.0f;
+    {
+        // Stored from the code before the motorcycles; another compiler rounds a little otherwise.
+        const double ref[2][4] = { { 3060.8645385008945, 0.73962140083312988, 56.774204254150391, 373201.85040035285 },
+                                   { 3043.9057841530644, 0.71175652742385864, 55.583553314208984, 371179.40688978718 } };
+        bool         same = true;
+        for ( int k = 0; k < 2; ++k )
+        {
+            const auto r = fixedDrive( k * 3 );
+            for ( size_t v = 0; v < 4; ++v )
+#ifdef _MSC_VER
+                same = same && r[v] == ref[k][v];
+#else
+                same = same && std::abs( r[v] - ref[k][v] ) < 1e-2 * std::max( 1.0, std::abs( ref[k][v] ) );
+#endif
+        }
+        check( same, "the cars drive as they did before the motorcycles" );
+    }
+    {
+        bool fast = true, holds = true, leans = true, finite = true;
+        for ( int i = CarCount; i < DriveCount; ++i )
+        {
+            const CarSpec &spec = carSpec( i );
+            CarSpec        asCar = spec;
+            asCar.m_bike = false;
+            const DriveRun bike = windingDrive( spec ), car = windingDrive( asCar );
+            std::printf( "      %-12s %3.0f km/h, %.1f m from the middle (as a car %.1f), lean %.0f deg, out of %d/%d\n",
+                         spec.m_name, bike.m_fastest * 3.6f, bike.m_widest, car.m_widest, bike.m_leaned * RAD2DEG,
+                         bike.m_wrong, bike.m_bends );
+            fast = fast && bike.m_fastest > 0.9f * spec.m_topSpeed;
+            holds = holds && bike.m_widest < car.m_widest + 0.8f;
+            leans = leans && bike.m_bends > 100 && bike.m_wrong < bike.m_bends / 50 &&
+                    bike.m_leaned <= bikeLeanMax( spec.m_two ) + 1e-3f && car.m_leaned == 0.0f;
+            finite = finite && bike.m_finite;
+        }
+        check( fast, "every motorcycle reaches 90 % of its top speed" );
+        check( holds, "and holds a fast bend as a car of the same grip does" );
+        check( leans, "it leans into the bend, no further than its kind" );
+        check( finite, "and nothing is not a number" );
+    }
+    {
+        // A straight road: the lean goes back to nothing.
+        TrackParams p;
+        p.m_curvy = 0;
+        p.m_sharp = 0;
+        Track     t( 77, p );
+        PlayerCar c;
+        c.reset( carSpec( DriveCount - 1 ), StartLine, 0.0f, t );
+        c.m_speed = 40.0f;
+        CarInput in;
+        in.m_throttle = 0.3f;
+        for ( int i = 0; i < 90; ++i )
+        {
+            t.generateTo( c.m_s + 500.0 );
+            in.m_steer = 0.6f;
+            c.update( in, t, dt, false );
+        }
+        const float over = c.m_lean;
+        float       straight = 0.0f, after = 1.0f;
+        for ( int i = 0; i < 120 * 10; ++i )
+        {
+            t.generateTo( c.m_s + 500.0 );
+            in.m_steer = clampf( -c.m_x * 0.1f + c.m_drift / steerLimit( c.m_speed, c.m_spec.m_topSpeed ), -0.3f, 0.3f );
+            c.update( in, t, dt, false );
+            straight = std::abs( t.frameAt( c.m_s ).m_curve ) < 1e-4f && std::abs( c.m_x ) < 1.0f ? straight + dt : 0.0f;
+            if ( straight > 1.5f ) after = std::min( after, std::abs( c.m_lean ) );
+        }
+        check( over > 0.1f && after < 0.05f, "lean follows the steering and returns to upright on the straight" );
+    }
+    {
+        // Head-on: off, and three seconds later upright on the road again.
+        Track     t( 4242 );
+        PlayerCar c;
+        c.reset( carSpec( CarCount + 1 ), 2000.0, 1.5f, t );
+        c.m_speed = 45.0f;
+        t.generateTo( 3000.0 );
+        const bool hit = c.impact( -30.0f, 2.0f, 1.0f, true );
+        const bool off = c.fallen() && c.m_eventFall;
+        CarInput   in;
+        in.m_throttle = 1.0f;
+        in.m_steer = 1.0f;
+        bool  finite = true, back = false;
+        float lies = 0.0f, resumed = 0.0f;
+        for ( int i = 0; i < 360; ++i )
+        {
+            c.update( in, t, dt, false );
+            if ( c.fallen() ) lies = std::max( lies, std::abs( c.m_lean ) );
+            if ( c.m_eventRemount )
+            {
+                back = !c.fallen() && c.m_lean == 0.0f && std::abs( c.m_x ) < t.segment( static_cast<long>( c.m_s / SegmentLength ) ).m_halfWidth + 3.0f;
+                resumed = c.m_speed;
+                c.m_x = 1.5f;
+                in.m_steer = 0.0f;
+                c.crash( 0.2f, 0.0f );   // (still blinking: nothing happens)
+                back = back && !c.fallen();
+            }
+            finite = finite && allFinite( c );
+        }
+        std::printf( "      lay at %.0f deg, on again at %.0f km/h, then %.0f km/h\n", lies * RAD2DEG, resumed * 3.6f,
+                     c.m_speed * 3.6f );
+        check( hit && off && lies > 1.0f, "a head-on crash throws the rider" );
+        check( back && resumed > 5.0f && c.m_speed > resumed && finite, "and soon the machine is ridden on" );
+        Traffic traffic;
+        traffic.throwRider( Look{}, WHITE, 100.0, 1.0f, 20.0f, 2.0f );
+        const bool thrown = traffic.m_riders.size() == 1 && traffic.m_riders[0].m_player;
+        traffic.removePlayerRiders();
+        check( thrown && traffic.m_riders.empty(), "the player's rider is thrown and fetched back" );
+        CarSpec quick = carSpec( 0 ), slow = carSpec( CarCount + 6 );
+        for ( int i = CarCount; i < DriveCount; ++i )
+            if ( carSpec( i ).m_topSpeed < slow.m_topSpeed ) slow = carSpec( i );
+        check( stageTimeFactor( quick ) == 1.0f && stageTimeFactor( slow ) > 1.0f && stageTimeFactor( slow ) <= 1.25f,
+               "a slower motorcycle gets more time for a stage, a car the same as ever" );
+    }
+    {
+        // A ghost ridden on a motorcycle.
+        const std::string dir = ( std::filesystem::temp_directory_path() / "sunstreak_bike_ghost" ).string();
+        Ghost             g;
+        g.startRecording();
+        PlayerCar c;
+        c.m_spec = carSpec( DriveCount - 1 );
+        for ( int i = 0; i < 40; ++i )
+        {
+            c.m_s = 100.0 + i;
+            g.record( 0.2f * static_cast<float>( i ), c );
+        }
+        const bool saved = g.saveIfBest( dir, "TEST-BIKE", 1.0, DriveCount - 1, 2 );
+        Ghost      back;
+        double     s = 0.0;
+        float      x = 0.0f, yaw = 0.0f;
+        const bool loaded = back.load( dir, "TEST-BIKE" ) && back.at( 1.0f, s, x, yaw );
+        check( saved && loaded && back.m_car == DriveCount - 1 && carSpec( back.m_car ).m_bike,
+               "a motorcycle's ghost saves and loads" );
+        std::error_code ec;
+        std::filesystem::remove_all( dir, ec );
+    }
+    {
+        // Loudness: the motorcycles' engines among the cars'.
+        auto level = []( const CarSpec &spec, float rpm, float &peak )
+        {
+            EngineState s;
+            s.m_active = true;
+            s.m_rpm = rpm;
+            s.m_throttle = 0.8f;
+            s.m_cylinders = spec.m_cylinders;
+            s.m_idle = spec.m_idle;
+            s.m_redline = spec.m_redline;
+            s.m_bright = spec.m_bright;
+            s.m_bike = spec.m_bike;
+            double sum = 0.0;
+            const std::vector<float> out = Audio::renderEngineAlone( s, 1.5f );
+            for ( float v : out )
+            {
+                sum += static_cast<double>( v ) * v;
+                peak = std::max( peak, std::abs( v ) );
+            }
+            return static_cast<float>( std::sqrt( sum / static_cast<double>( out.size() ) ) );
+        };
+        bool fits = true;
+        for ( float rpm : { 0.12f, 0.55f, 0.95f } )
+        {
+            float quietest = 10.0f, loudest = 0.0f, peak = 0.0f;
+            for ( int i = 0; i < CarCount; ++i )
+            {
+                const float rms = level( carSpec( i ), rpm, peak );
+                quietest = std::min( quietest, rms );
+                loudest = std::max( loudest, rms );
+            }
+            std::printf( "      revs %.2f: cars RMS %.3f..%.3f peak %.2f; motorcycles", rpm, quietest, loudest, peak );
+            for ( int i = CarCount; i < DriveCount; ++i )
+            {
+                float       own = 0.0f;
+                const float rms = level( carSpec( i ), rpm, own );
+                std::printf( " %.3f/%.2f", rms, own );
+                fits = fits && rms > 0.5f * quietest && rms < 1.25f * loudest && own <= std::max( peak * 1.25f, 0.9f );
+            }
+            std::printf( "\n" );
+        }
+        check( fits, "a motorcycle's engine is about as loud as a car's" );
+    }
 }
 
 }   // namespace
@@ -506,6 +787,31 @@ int main( int argc, char **argv )
         int        sum = 0;
         for ( const ResultLine &l : result ) sum += l.m_points;
         check( result.size() == static_cast<size_t>( RivalCount + 1 ) && sum == 39, "points 10+8+6+5+4+3+2+1" );
+    }
+    {   // Against a 125 the field holds back, against a car it does not.
+        auto fastest = []( int model )
+        {
+            Race race;
+            race.newChampionship( 77 );
+            Track     t( race.roundSeed( 0 ), race.roundParams( 0 ) );
+            PlayerCar car;
+            car.reset( carSpec( model ), 0.0, 0.0f, t );
+            race.grid( t, car, 1.0f );
+            RaceEvents ev;
+            float      top = 0.0f;
+            for ( int i = 0; i < 120 * 40; ++i )
+            {
+                car.m_s = race.m_rivals.front().m_s - 40.0;   // it keeps up, a little behind
+                t.generateTo( car.m_s + 3000.0 );
+                race.update( 1.0f / 120.0f, static_cast<float>( i ) / 120.0f, t, car, ev, true );
+                for ( const Rival &r : race.m_rivals ) top = std::max( top, r.m_speed );
+            }
+            return top;
+        };
+        const float car = fastest( 0 ), light = fastest( CarCount );
+        std::printf( "      rivals reach %.0f m/s against a car, %.0f m/s against the 125\n", car, light );
+        check( carSpec( CarCount ).m_bike && light < car * 0.9f && light > carSpec( CarCount ).m_topSpeed * 0.9f,
+               "a race on a slower motorcycle can be won" );
     }
     {   // Every biome is complete; the first bag of stages visits all of them.
         bool ok = true;
@@ -7303,6 +7609,7 @@ int main( int argc, char **argv )
         check( plain.positions()[4] == 5.0f && plain.materials()[0] == 0.25f && plain.materials()[1] == 0.5f,
                "scaled, moved, its material kept" );
     }
+    motorcycleTests();
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }

@@ -54,6 +54,8 @@ struct CarDraw
     int    m_car = 0;        ///< model
     int    m_paint = 0;      ///< paint
     float  m_alpha = 1.0f;   ///< below 1: a see-through ghost without a shadow
+    float  m_lean = 0.0f;    ///< a motorcycle's, rad, positive to the right
+    const Mesh *m_mesh = nullptr;   ///< drawn instead of the car's mesh (a ghost's motorcycle)
 };
 
 /** @brief A piece of a tyre's mark on the road. */
@@ -142,6 +144,8 @@ struct SceneInput
     float                   m_aberration = 0.0f;     ///< 0..1 colour fringes (boost)
     float                   m_windStreaks = 0.0f;    ///< 0..1 air streaks at speed
     bool                    m_drawPlayer = true;     ///< false in the bumper view
+    bool                    m_saddle = false;        ///< seen from a motorcycle's saddle: its rider is not drawn
+    bool                    m_pillion = false;       ///< a passenger rides along on the motorcycle
     float                   m_behind = 60.0f;    ///< metres of scenery drawn behind the player (more when looking back)
     std::vector<CarDraw>    m_cars;              ///< rivals and the ghost
     std::vector<PoliceDraw> m_police;            ///< the police

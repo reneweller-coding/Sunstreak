@@ -152,6 +152,7 @@ private:
     float cornerSpeed( const Track &track, const Rival &r ) const;
 
     float m_pace = 1.0f;   ///< difficulty factor
+    float m_field = 1.0f;  ///< the field holds back for a slower motorcycle
     Rng   m_rng;           ///< lane choices and launches
 };
 

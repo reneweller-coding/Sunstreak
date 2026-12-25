@@ -5,6 +5,8 @@
  */
 #include "Crash.h"
 
+#include "Riders.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -211,7 +213,8 @@ CrashBody playerBody( const PlayerCar &player )
     b.m_vx = player.m_vx - player.m_drift;
     b.m_halfLength = player.m_spec.m_length * 0.5f;
     b.m_halfWidth = player.m_spec.m_width * 0.5f * 0.92f;
-    b.m_mass = PlayerMass;
+    // A motorcycle with its rider is the lighter one in a collision.
+    b.m_mass = player.m_spec.m_bike ? twoShape( player.m_spec.m_two ).m_mass : PlayerMass;
     return b;
 }
 
@@ -235,8 +238,8 @@ bool crashPlayer( PlayerCar &player, CrashBody &other, float dt, PlayerHit &hit 
     player.m_s = me.m_s;
     player.m_x += clampf( me.m_x - player.m_x, -0.2f, 0.2f );
     // The yaw rate of the car from the impulse (the contact point's lever about its middle).
-    const float inertia = PlayerMass * ( me.m_halfLength * me.m_halfLength + me.m_halfWidth * me.m_halfWidth ) / 3.0f;
-    const float yawRate = PlayerMass * ( c.m_ps * i.m_dvxA - c.m_px * i.m_dvsA ) / inertia;
+    const float inertia = me.m_mass * ( me.m_halfLength * me.m_halfLength + me.m_halfWidth * me.m_halfWidth ) / 3.0f;
+    const float yawRate = me.m_mass * ( c.m_ps * i.m_dvxA - c.m_px * i.m_dvsA ) / inertia;
     hit.m_crash = player.impact( i.m_dvsA, i.m_dvxA, yawRate, mayCrash );
     // Never harder than a crash used to be.
     if ( !player.m_reverse && ( headOn || behind ) )

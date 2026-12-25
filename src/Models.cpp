@@ -62,12 +62,19 @@ constexpr Mat   Paint{ 0.0f, 0.55f };    ///< car paint
 constexpr Mat   Glass{ 0.0f, 0.95f };    ///< windows
 constexpr Mat   Chrome{ 0.0f, 0.75f };   ///< rims, rails
 
-/** @brief The cars' specifications. */
-const CarSpec CarSpecs[CarCount] = {
-    { "ARROW GT", 80.5f, 1.0f, 1.0f, 4.5f, 1.88f, 8, 900.0f, 7800.0f, 1.0f, 0.86f },
-    { "SPARROW", 72.0f, 1.16f, 1.12f, 3.9f, 1.72f, 4, 1000.0f, 8600.0f, 1.35f, 0.92f },
-    { "VORTEX", 88.0f, 0.92f, 0.93f, 4.8f, 2.0f, 12, 1100.0f, 9200.0f, 1.15f, 0.82f },
-    { "KESTREL", 76.0f, 1.12f, 1.05f, 4.1f, 1.82f, 4, 950.0f, 8200.0f, 1.25f, 1.2f },
+/** @brief The cars' specifications, then the motorcycles'. */
+const CarSpec CarSpecs[DriveCount] = {
+    { "ARROW GT", 80.5f, 1.0f, 1.0f, 4.5f, 1.88f, 8, 900.0f, 7800.0f, 1.0f, 0.86f, false, TwoE::SCOOTER, "V8" },
+    { "SPARROW", 72.0f, 1.16f, 1.12f, 3.9f, 1.72f, 4, 1000.0f, 8600.0f, 1.35f, 0.92f, false, TwoE::SCOOTER, "INLINE 4" },
+    { "VORTEX", 88.0f, 0.92f, 0.93f, 4.8f, 2.0f, 12, 1100.0f, 9200.0f, 1.15f, 0.82f, false, TwoE::SCOOTER, "V12" },
+    { "KESTREL", 76.0f, 1.12f, 1.05f, 4.1f, 1.82f, 4, 950.0f, 8200.0f, 1.25f, 1.2f, false, TwoE::SCOOTER, "TURBO 4  RALLY" },
+    { "WREN 125", 60.0f, 0.88f, 1.1f, 1.98f, 0.76f, 1, 1500.0f, 10500.0f, 1.3f, 0.9f, true, TwoE::LIGHT, "SINGLE  125" },
+    { "SHRIKE", 77.0f, 1.24f, 1.08f, 2.1f, 0.8f, 3, 1200.0f, 10000.0f, 1.2f, 0.84f, true, TwoE::NAKED, "TWIN  NAKED" },
+    { "RAVEN", 66.0f, 1.02f, 0.88f, 2.45f, 0.92f, 2, 800.0f, 5400.0f, 0.75f, 0.76f, true, TwoE::CHOPPER, "V-TWIN  CHOPPER" },
+    { "SANDPIPER", 65.0f, 1.14f, 0.98f, 2.16f, 0.82f, 1, 1400.0f, 9500.0f, 1.1f, 1.32f, true, TwoE::ENDURO, "SINGLE  ENDURO" },
+    { "WAGTAIL", 68.0f, 1.26f, 1.14f, 2.1f, 0.82f, 1, 1400.0f, 9800.0f, 1.2f, 0.98f, true, TwoE::SUPERMOTO, "SINGLE  SUPERMOTO" },
+    { "ALBATROSS", 74.0f, 1.12f, 1.0f, 2.24f, 0.96f, 3, 1000.0f, 8200.0f, 0.95f, 1.16f, true, TwoE::ADVENTURE, "TWIN  TOURING ENDURO" },
+    { "NEEDLETAIL", 91.0f, 1.32f, 1.12f, 2.06f, 0.74f, 4, 1300.0f, 13500.0f, 1.45f, 0.72f, true, TwoE::SPORT, "INLINE 4  SUPERSPORT" },
 };
 
 /** @brief The paints' names in the garage. */
@@ -239,7 +246,7 @@ PlateKindE plateKindOf( const std::string &name )
 
 const CarSpec &carSpec( int index )
 {
-    return CarSpecs[std::clamp( index, 0, CarCount - 1 )];
+    return CarSpecs[std::clamp( index, 0, DriveCount - 1 )];
 }
 
 const char *paintName( int index )
@@ -264,8 +271,43 @@ const char *decalName( int index )
 
 void Models::buildLivery( const Livery &livery )
 {
-    if ( m_livery.vaoId && livery == m_liveryOf ) return;
-    if ( m_livery.vaoId ) UnloadMesh( m_livery );
+    if ( ( m_livery.vaoId || m_bike.m_on ) && livery == m_liveryOf ) return;
+    for ( Mesh *m : { &m_livery, &m_liveryFar, &m_liveryBody, &m_liveryWheel, &m_bike.m_frame, &m_bike.m_front,
+                      &m_bike.m_wheel[0], &m_bike.m_wheel[1], &m_bike.m_rider, &m_bike.m_pillion } )
+    {
+        if ( m->vaoId ) UnloadMesh( *m );
+        *m = Mesh{};
+    }
+    m_bike.m_on = false;
+    const CarSpec &spec = carSpec( livery.m_car );
+    if ( spec.m_bike )
+    {
+        // A motorcycle in its moving pieces: the decal colour is the rider's leathers, the rims colour its wheels.
+        RideParts parts;
+        buildRideParts( parts,
+                        playerRide( spec.m_two, PaintColors[std::clamp( livery.m_paint, 0, PaintCount - 1 )],
+                                    PaintColors[std::clamp( livery.m_decalColor, 0, PaintCount - 1 )] ),
+                        CarDetailE::PLAYER );
+        const Color rims = RimColors[std::clamp( livery.m_rims, 0, RimCount - 1 )];
+        for ( MeshBuilder &wheel : parts.m_wheel )
+            wheel.repaint( 0, [rims]( Color c )
+                           { return c.r > 34 || c.g > 34 || c.b > 36 ? Color{ rims.r, rims.g, rims.b, c.a } : c; } );
+        m_bike.m_frame = parts.m_frame.upload();
+        m_bike.m_front = parts.m_front.upload();
+        m_bike.m_rider = parts.m_rider.upload();
+        m_bike.m_pillion = parts.m_pillion.upload();
+        for ( int i = 0; i < 2; ++i )
+        {
+            m_bike.m_wheel[i] = parts.m_wheel[i].upload();
+            m_bike.m_axle[i] = parts.m_axle[i];
+        }
+        m_bike.m_steerAt = parts.m_steerAt;
+        m_bike.m_rake = parts.m_rake;
+        m_bike.m_eyes = parts.m_eyes;
+        m_bike.m_on = true;
+        m_liveryOf = livery;
+        return;
+    }
     Dress dress;
     dress.m_rims = RimColors[std::clamp( livery.m_rims, 0, RimCount - 1 )];
     dress.m_decal = std::clamp( livery.m_decal, 0, DecalCount - 1 );
@@ -275,13 +317,10 @@ void Models::buildLivery( const Livery &livery )
     const Color    paint = PaintColors[std::clamp( livery.m_paint, 0, PaintCount - 1 )];
     buildCar( mb, shape, paint, CarDetailE::PLAYER, dress );
     m_livery = mb.upload();
-    if ( m_liveryFar.vaoId ) UnloadMesh( m_liveryFar );
     buildCar( far, shape, paint, CarDetailE::FAR, dress );
     m_liveryFar = far.upload();
     m_liveryOf = livery;
     // The same without its wheels, and one wheel to turn and steer apart.
-    if ( m_liveryBody.vaoId ) UnloadMesh( m_liveryBody );
-    if ( m_liveryWheel.vaoId ) UnloadMesh( m_liveryWheel );
     MeshBuilder body, wheel;
     buildCar( body, shape, paint, CarDetailE::PLAYER, dress, false );
     buildWheel( wheel, shape.m_wheelR, dress.m_rims, 3, 0.27f, shape.m_spokes );
@@ -290,6 +329,22 @@ void Models::buildLivery( const Livery &livery )
     const float x = shape.m_body[shape.m_body.size() / 2].m_hw - 0.155f;
     m_liveryWheelAt[0] = Vector3{ x, shape.m_wheelR, shape.m_wheelFront };
     m_liveryWheelAt[1] = Vector3{ x, shape.m_wheelR, shape.m_wheelRear };
+}
+
+const Mesh &Models::ghostBike( int car, int paint )
+{
+    const int of = car * PaintCount + std::clamp( paint, 0, PaintCount - 1 );
+    if ( of != m_ghostBikeOf )
+    {
+        if ( m_ghostBike.vaoId ) UnloadMesh( m_ghostBike );
+        Ride ride = playerRide( carSpec( car ).m_two, paintColor( paint ), Color{ 40, 42, 48, 255 } );
+        ride.m_pillion = false;
+        MeshBuilder mb;
+        buildRide( mb, ride, CarDetailE::NEAR, true );
+        m_ghostBike = mb.upload();
+        m_ghostBikeOf = of;
+    }
+    return m_ghostBike;
 }
 
 void Models::buildPlayerPlate( const std::string &country, const std::string &text )
@@ -2647,10 +2702,13 @@ void Models::buildCreatures()
     for ( Mesh &m : m_hitchhikers )
         if ( m.vaoId ) UnloadMesh( m );
     m_hitchhikers.clear();
+    m_hitchhikerRides.clear();
     for ( const DataShape &d : dataShapes() )
     {
         if ( d.m_name.rfind( "HITCHHIKER", 0 ) != 0 ) continue;
         m_hitchhikers.push_back( built( d ).upload() );
+        // (The cyclist's broken bicycle does not go on a motorcycle.)
+        m_hitchhikerRides.push_back( d.m_name != "HITCHHIKER_CYCLIST" );
     }
     {
         // A puddle the rain leaves: a dark, ragged mirror on the road.
@@ -2749,6 +2807,14 @@ void Models::unload()
     m_liveryBody = Mesh{};
     if ( m_liveryWheel.vaoId ) UnloadMesh( m_liveryWheel );
     m_liveryWheel = Mesh{};
+    for ( Mesh *m : { &m_bike.m_frame, &m_bike.m_front, &m_bike.m_wheel[0], &m_bike.m_wheel[1], &m_bike.m_rider,
+                      &m_bike.m_pillion, &m_ghostBike } )
+    {
+        if ( m->vaoId ) UnloadMesh( *m );
+        *m = Mesh{};
+    }
+    m_bike.m_on = false;
+    m_ghostBikeOf = -1;
     unloadParts();
     for ( auto &v : m_traffic )
     {
