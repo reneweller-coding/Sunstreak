@@ -40,9 +40,9 @@ young maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, 
 maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 7-9 | maize | 0.25
 ripe maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 10 | maize_dry | 0.20
 maize stubble | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 11 | stubble | 0.20
-sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN | 7-8 | sunflowers | 0.30
+sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN, -place:SERRA_DA_ESTRELA, -place:MADEIRA, -place:AZORES, -place:MINHO | 7-8 | sunflowers | 0.30
 sunflowers | country:UKRAINE | 7-8 | sunflowers | 0.25
-ripe sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN | 9 | sunflowers_dry | 0.30
+ripe sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN, -place:SERRA_DA_ESTRELA, -place:MADEIRA, -place:AZORES, -place:MINHO | 9 | sunflowers_dry | 0.30
 ripe sunflowers | country:UKRAINE | 9 | sunflowers_dry | 0.25
 sunflowers | country:ARGENTINA, country:URUGUAY | 1-2 | sunflowers | 0.30
 ripe sunflowers | country:ARGENTINA, country:URUGUAY | 3 | sunflowers_dry | 0.30
