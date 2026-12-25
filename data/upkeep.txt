@@ -294,3 +294,11 @@ walls dust 0.35 | place:JODHPUR, place:HUBBALLI, place:KOTA
 walls damp 0.3 | place:KOCHI, place:KOZHIKODE, place:GUWAHATI
 fresh 88 | place:MYSURU
 fresh 78 | place:DEHRADUN, place:JODHPUR
+# --- Fill M42
+walls damp 0.35 | place:HAIKOU
+walls peel 0.2 | place:HAIKOU
+walls damp 0.2 | place:MIANYANG, place:NANCHONG, place:DAZHOU, place:XIANGYANG
+walls dust 0.3 | place:YINCHUAN, place:XINING
+walls soot 0.15 | place:QIQIHAR
+fresh 88 | place:DAQING, place:YICHANG
+fresh 80 | place:XINING, place:YINCHUAN, place:MIANYANG

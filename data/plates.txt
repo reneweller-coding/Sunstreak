@@ -1651,3 +1651,14 @@ code place:GUWAHATI | AS01:850 AS25:150
 code place:HUBBALLI | KA25:850 KA63:150
 code place:MYSURU | KA09:700 KA55:300
 code place:DEHRADUN | UK07:950 UK14:50
+# --- Fill M42
+code place:HAIKOU | 琼A:950 琼B:50
+code place:XIANGYANG | 鄂F:950 鄂A:50
+code place:YICHANG | 鄂E:950 鄂A:50
+code place:XINING | 青A:950 青B:50
+code place:YINCHUAN | 宁A:950 宁E:50
+code place:DAQING | 黑E:950 黑A:50
+code place:QIQIHAR | 黑B:950 黑A:50
+code place:MIANYANG | 川B:950 川A:50
+code place:NANCHONG | 川R:950 川A:50
+code place:DAZHOU | 川S:950 川A:50

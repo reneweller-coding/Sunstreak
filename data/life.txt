@@ -474,3 +474,9 @@ bathing | place:KOTA | water | any | 0.10
 football | place:KOZHIKODE, place:SILIGURI | town | any | 0.04
 cricket | place:HUBBALLI, place:KOTA | town | any | 0.04
 kites | place:JODHPUR | town | any | 0.08
+# --- Fill M42
+anglers | place:HAIKOU, place:XIANGYANG, place:DAQING, place:MIANYANG, place:NANCHONG | water | any | 0.09
+boat_launch | place:HAIKOU, place:NANCHONG | water | any | 0.08
+tai_chi | place:XIANGYANG, place:MIANYANG | town | any | 0.05
+kites | place:XINING, place:DAQING | town | any | 0.04
+bench | place:HAIKOU, place:YICHANG | town | any | 0.08
