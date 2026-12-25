@@ -2116,7 +2116,9 @@ void Game::drawGarage()
                        Accent );
     }
     drawText( two ? std::string( spec.m_name ) : engine, px + 16.0f * u, py + 146.0f * u, 12.0f * u, Ink );
-    if ( two ) drawText( spec.m_engine, px + 16.0f * u, py + 164.0f * u, 12.0f * u, Dim );
+    if ( two )
+        drawText( spec.m_engine, px + 16.0f * u, py + 164.0f * u,
+                  12.0f * u * std::min( 1.0f, 184.0f * u / std::max( 1.0f, textWidth( spec.m_engine, 12.0f * u ) ) ), Dim );
 }
 
 void Game::drawWorldMap( float x, float y, float w, float h )
