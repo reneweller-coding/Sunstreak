@@ -264,3 +264,5 @@ seagulls | place:PARAMARIBO, place:PORT_AU_PRINCE | town | dawn,day | 0.10 | 0.3
 
 # --- Regions A
 frogs | place:NAIVASHA, place:KAGERA | village,field,lake | dusk,night | 0.4 | 0.45 | 180
+# --- Regions L
+frogs | place:TERAI, place:SINDH, place:CHITTAGONG_HILLS | village,field | dusk,night | 0.4 | 0.45 | 180

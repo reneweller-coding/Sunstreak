@@ -288,3 +288,10 @@ HERD_ZEBU | place:MAASAI_STEPPE, place:SUKUMALAND | all | any | 0.3 | edge
 # --- Regions B
 HERD_ZEBU | place:ANDROY, place:KARAMOJA | all | any | 0.4 | edge
 HERD_ANKOLE | place:BUGANDA | all | any | 0.15 | edge
+# --- Regions K
+HERD_YAK | place:SONG_KUL, place:WAKHAN | all | any | 0.15 | edge
+HERD_HORSES | place:SONG_KUL, place:KAZAKH_ALTAI | all | any | 0.2 | edge
+
+# --- Regions L
+HERD_BUFFALO | place:SINDH, place:PAKISTANI_PUNJAB, place:TERAI | all | any | 0.1 | edge
+HERD_CAMELS | place:THARPARKAR | all | any | 0.2 | edge

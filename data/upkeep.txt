@@ -85,3 +85,8 @@ walls dust 0.5 | place:MAASAI_STEPPE, place:TURKANA, place:SUKUMALAND, place:MBE
 
 # --- Regions B
 walls dust 0.5 | place:ANDROY, place:KARAMOJA, place:WEST_NILE, place:BUGANDA
+# --- Regions K
+walls dust 0.5 | place:KYZYLKUM, place:KARAKALPAKSTAN, place:MONGOLIAN_ALTAI, place:WAKHAN
+
+# --- Regions L
+walls dust 0.5 | place:THARPARKAR, place:BALOCHISTAN, place:MUSTANG, place:SINDH

@@ -1,0 +1,654 @@
+# Regions of countries that had too few, package L (data/places/96-regions-l-pakistan-nepal.txt): houses, landmarks,
+# things at the roadside and vehicles of Swat, Sindh, the Punjab canals, Tharparkar, Ziarat, Annapurna, the Terai,
+# Mustang, Jaffna and the Chittagong Hills.
+
+# ---- Houses -------------------------------------------------------------------------------------------------------
+
+shape RG_SWAT_HOUSE
+    # A Swati house: stone with timber courses, a veranda of carved wooden posts, a flat earth roof, maize drying.
+    box 0 0.25 0 3.3 0.25 4.6 8A8276
+    box -0.5 1.75 0 2.6 1.25 4.4 A
+    repeat 3 0 0.8 0
+    box -0.5 0.9 0 2.63 0.07 4.43 6A4428
+    box -0.2 3.1 0 3.4 0.12 4.7 7A6448
+    repeat 6 0 0 1.66
+    cyl 2.9 0.5 -4.15 0.14 0.1 2.45 6 7A4A28
+    repeat 6 0 0 1.66
+    box 2.9 2.85 -4.15 0.16 0.1 0.45 8A5630
+    box 2.12 1.45 0 0.02 0.95 0.55 4A2A18
+    casements 2.11 1.2 -3.8 0 1 2.8 1.2 2 1 0.8 1.0 8A5630 lit 0.4
+    casements 2.11 1.2 1.0 0 1 2.8 1.2 2 1 0.8 1.0 8A5630 lit 0.4
+    box -0.4 3.3 -2.2 1.6 0.08 1.4 E0B030
+    box -1.8 3.7 2.6 1.0 0.5 1.2 A
+
+shape RG_SWAT_MOSQUE
+    # A carved wooden mosque of Swat: a deep porch of thick pillars with broad scroll capitals before a timber and
+    # stone hall, a flat roof and a small wooden lantern.
+    box 0 0.3 0 4.6 0.3 6 8A8276
+    box -1.4 2.2 0 2.8 1.6 5.6 9A8A72
+    repeat 3 0 1.0 0
+    box -1.4 1.0 0 2.83 0.1 5.63 6A4428
+    box 0 4.0 0 4.55 0.25 6 6A4428
+    box 0 4.35 0 4.6 0.1 6 8A7658
+    repeat 5 0 0 2.5
+    cyl 3.6 0.6 -5 0.3 0.24 2.8 8 7A4A28
+    repeat 5 0 0 2.5
+    box 3.6 3.55 -5 0.35 0.18 0.95 8A5630
+    box 1.42 1.8 0 0.03 1.2 0.75 4A2A18
+    casements 1.41 1.4 -4.6 0 1 3.0 1.6 2 1 0.9 1.4 8A5630 lit 0.4
+    casements 1.41 1.4 1.6 0 1 3.0 1.6 2 1 0.9 1.4 8A5630 lit 0.4
+    box -1.4 5.0 0 1.1 0.55 1.1 7A4A28
+    hip -1.4 5.55 0 1.3 1.3 0.8 0.3 5A6A58
+    spire -1.4 6.3 0 0.08 0.9 4 D8B040
+
+shape RG_SINDH_HOUSE
+    # A Sindhi village house: smooth mud walls, a flat roof with its slanting wind catcher, a low yard wall.
+    box 0.4 0.15 0 3.0 0.15 4.5 A:0.85
+    box -0.5 1.55 0 2.3 1.25 4.0 A
+    box -0.5 2.9 0 2.45 0.1 4.15 A:0.78
+    box -1.6 3.6 -2.4 0.5 0.6 0.55 A
+    quad -1.1 4.2 -2.95 -1.1 4.2 -1.85 -2.1 4.9 -1.85 -2.1 4.9 -2.95 A:0.9
+    box 1.82 1.2 0.2 0.02 0.9 0.45 2A7A6A
+    casements 1.81 1.3 -3.2 0 1 2.4 0.8 2 1 0.55 0.65 2A7A6A
+    casements 1.81 1.3 1.2 0 1 2.4 0.8 2 1 0.55 0.65 2A7A6A
+    box 3.25 0.75 -2.9 0.12 0.55 1.6 A
+    box 3.25 0.75 2.9 0.12 0.55 1.6 A
+
+shape RG_PUNJAB_HOUSE
+    # A Punjabi village house of bare brick: a painted gate, a roof parapet with a lattice, a water tank up top.
+    box 0 0.15 0 2.9 0.15 4.5 8A8278
+    box -0.2 1.8 0 2.6 1.5 4.3 A
+    repeat 6 0 0.45 0
+    box -0.2 0.55 0 2.61 0.015 4.31 A:0.75
+    box -0.2 3.4 0 2.75 0.1 4.45 D8D0C0
+    repeat 12 0 0 0.72
+    box 2.45 3.8 -4 0.06 0.3 0.18 A:0.9
+    box 2.45 4.15 0 0.1 0.06 4.4 D8D0C0
+    box 2.42 1.35 1.6 0.02 1.15 0.95 B
+    box 2.45 1.35 1.6 0.005 1.15 0.02 E8E4D8
+    casements 2.41 1.2 -3.6 0 1 3.4 1.1 2 1 0.8 1.0 E8E4D8 lit 0.4 bar
+    cyl -1.6 3.5 -2.6 0.6 0.6 0.9 10 2A2A2E
+
+shape RG_CHAUNRA
+    # A chaunra of Thar: a round mud hut under a steep cone of thatch with a topknot, a painted band by the door.
+    cyl 0 0 0 2.95 2.95 0.14 14 A:0.75
+    cyl 0 0 0 2.3 2.2 1.9 14 A
+    cyl 0 1.3 0 2.23 2.23 0.14 14 E8E4D8
+    spire 0 1.75 0 2.9 3.1 14 B
+    spire 0 4.0 0 0.7 1.3 8 B:0.8
+    box 2.24 0.75 0 0.04 0.75 0.4 3A2A1A
+    box 2.27 1.6 0 0.02 0.08 0.55 E8E4D8
+    repeat 2 0 0 1.6
+    box 2.1 1.1 -0.8 0.03 0.18 0.18 3A2A1A
+
+shape RG_ZIARAT_HOUSE
+    # A house of the juniper valleys: stone footing, thick mud walls, a flat roof on juniper beams, a small porch.
+    box 0 0.35 0 2.9 0.35 4.3 8A7E6C
+    box 0 1.7 0 2.8 1.0 4.2 A
+    box 0 2.82 0 2.9 0.13 4.35 A:0.75
+    repeat 8 0 0 1.15
+    box 2.82 2.55 -4 0.08 0.07 0.07 5A4030
+    box 2.82 1.55 0 0.02 0.85 0.45 3A5A7A
+    casements 2.81 1.3 -3.2 0 1 2.2 0.9 2 1 0.6 0.8 3A5A7A lit 0.4
+    casements 2.81 1.3 1.0 0 1 2.2 0.9 2 1 0.6 0.8 3A5A7A lit 0.4
+
+shape RG_GURUNG_HOUSE
+    # A Gurung house: two storeys of dressed stone, limewashed below and ochre at the foot, carved wooden windows,
+    # a grey slate roof, a flagged terrace.
+    box 0.3 0.12 0 3.1 0.12 4.6 8A8A8A
+    box -0.3 2.35 0 2.3 2.1 4.2 A
+    box -0.3 0.55 0 2.33 0.35 4.23 B06838
+    box -0.3 2.55 0 2.33 0.07 4.23 5A3A22
+    gable -0.3 4.45 0 2.3 4.2 1.5 0.45 6A7078 A
+    box 2.02 1.15 0 0.02 0.9 0.5 4A2A18
+    casements 2.01 1.1 -3.8 0 1 2.8 1.0 2 1 0.8 0.8 4A2A18 lit 0.4 bar
+    casements 2.01 1.1 1.0 0 1 2.8 1.0 2 1 0.8 0.8 4A2A18 lit 0.4 bar
+    casements 2.01 2.95 -3.8 0 1 7.6 1.0 4 1 1.1 0.9 4A2A18 lit 0.45 bar
+    repeat 5 0 0 0.5
+    cyl 2.8 0.24 2.6 0.14 0.12 0.25 6 E0A828
+
+shape RG_MITHILA_HOUSE
+    # A Maithil house of Janakpur: mud walls under deep thatch, the front painted with a band of flowers, fish and
+    # peacock colours.
+    box 0.4 0.2 0 2.9 0.2 4.4 A:0.8
+    box -0.2 1.4 0 2.1 1.05 3.9 A
+    hip -0.2 2.45 0 2.1 3.9 1.8 0.7 B
+    box 1.92 0.65 0 0.02 0.22 3.88 B8382A
+    repeat 8 0 0 0.98
+    quad 1.93 1.0 -3.45 1.93 1.35 -3.1 1.93 1.7 -3.45 1.93 1.35 -3.8 2A6AA8
+    repeat 7 0 0 0.98
+    quad 1.93 1.15 -2.96 1.93 1.35 -2.76 1.93 1.55 -2.96 1.93 1.35 -3.16 E8B020
+    box 1.93 2.05 0 0.02 0.1 3.88 2E8A50
+    box 1.95 1.15 0.5 0.02 0.95 0.45 5A3A22
+    repeat 4 0 0 2.3
+    cyl 3.0 0.4 -3.45 0.09 0.09 1.75 6 7A5A38
+
+shape RG_MUSTANG_HOUSE
+    # A house of Kagbeni and Marpha: whitewashed stone, dark tapered window frames, a flat roof rimmed with stacked
+    # firewood, a prayer flag on a pole.
+    box 0 0.25 0 2.9 0.25 4.4 8A8274
+    box 0 2.3 0 2.8 1.8 4.3 A
+    box 0 4.18 0 2.86 0.08 4.36 7A2A22
+    repeat 14 0 0 0.6
+    box 2.62 4.45 -3.9 0.18 0.2 0.28 7A5A38
+    repeat 14 0 0 0.6
+    box -2.62 4.45 -3.9 0.18 0.2 0.28 6A4A30
+    box 2.82 1.3 0 0.02 0.9 0.5 7A2A22
+    casements 2.81 1.2 -3.6 0 1 2.4 0.8 2 1 0.55 0.65 2A1E18
+    casements 2.81 1.2 1.2 0 1 2.4 0.8 2 1 0.55 0.65 2A1E18
+    casements 2.81 2.7 -3.8 0 1 7.6 1.0 4 1 0.9 0.85 2A1E18 lit 0.45 bar
+    tube -2.2 4.3 3.8 -2.2 7.2 3.8 0.05 4 6A5238
+    quad -2.2 7.1 3.8 -2.2 5.0 3.8 -2.2 5.0 4.35 -2.2 7.1 4.35 E8E4D8
+
+shape RG_JAFFNA_HOUSE
+    # A Jaffna house: a low plastered house under half-round red tiles, a deep front veranda on round pillars.
+    box 0.4 0.2 0 3.1 0.2 4.6 A:0.8
+    box -0.7 1.75 0 1.9 1.35 4.2 A
+    gable -0.7 3.1 0 1.9 4.2 1.4 0.3 B A
+    quad 1.2 3.15 -4.5 3.5 2.45 -4.5 3.5 2.45 4.5 1.2 3.15 4.5 B:0.88
+    repeat 5 0 0 2.05
+    cyl 3.2 0.4 -4.1 0.16 0.14 2.15 8 E8E4D8
+    box 1.22 1.45 0 0.02 1.05 0.5 2A6A5A
+    casements 1.21 1.2 -3.6 0 1 2.6 1.2 2 1 0.7 1.0 2A6A5A lit 0.4 bar
+    casements 1.21 1.2 1.0 0 1 2.6 1.2 2 1 0.7 1.0 2A6A5A lit 0.4 bar
+
+shape RG_MACHANG
+    # A machang of the hills: a house of woven bamboo on braced bamboo posts, a steep grass roof, a ladder and a deck.
+    box 0 0.03 0 2.9 0.03 3.8 9A6040
+    repeat 4 0 0 2.2
+    cyl 2.2 0 -3.3 0.09 0.09 1.7 5 8A6A40
+    repeat 4 0 0 2.2
+    cyl -2.2 0 -3.3 0.09 0.09 1.7 5 8A6A40
+    tube 2.2 0.2 -3.3 2.2 1.5 -1.1 0.04 3 7A5A34
+    tube 2.2 0.2 3.3 2.2 1.5 1.1 0.04 3 7A5A34
+    box 0 1.75 0 2.6 0.08 3.7 8A6A40
+    box -0.4 2.8 0 1.9 1.0 3.2 A
+    repeat 3 0 0.6 0
+    box -0.4 2.2 0 1.92 0.03 3.22 A:0.75
+    gable -0.4 3.8 0 1.9 3.2 1.8 0.6 B A
+    box 1.52 2.55 0.4 0.02 0.75 0.4 3A2A18
+    casements 1.51 2.5 -2.6 0 1 1.6 0.7 1 1 0.9 0.6 8A6A40
+    tube 2.9 0 1.2 2.55 1.75 1.2 0.05 4 7A5A34
+    tube 2.9 0 1.9 2.55 1.75 1.9 0.05 4 7A5A34
+    repeat 4 -0.08 0.42 0
+    box 2.83 0.3 1.55 0.05 0.04 0.4 8A6A40
+
+# ---- Landmarks ----------------------------------------------------------------------------------------------------
+
+shape RG_BUTKARA
+    # The great stupa of Butkara: a round drum of grey-green schist on a terrace, ringed by small stupas and columns.
+    box 0 -1.3 0 10 1.6 10 8A8A74
+    cyl 0 0.3 0 6.2 6.2 1.8 20 7E8674
+    cyl 0 2.1 0 6.4 6.4 0.25 20 9AA088
+    cyl 0 2.35 0 5.0 4.9 1.6 20 747C6C
+    dome 0 3.95 0 4.4 2.6 848C76
+    ring 12 8.4
+    box 0 0.8 0 0.55 0.5 0.55 7A8270
+    ring 12 8.4
+    dome 0 1.3 0 0.5 0.65 8A927C
+    ring 8 9.4 22
+    cyl 0 0.3 0 0.2 0.16 2.6 6 9A9A86
+    box 0.5 6.9 0 0.6 0.3 0.6 8A8A74
+
+shape RG_MOENJODARO
+    # Mohenjo-daro: the brick mound with the drum of its later stupa on top, the walls of the old streets below.
+    box 0 -1.4 0 14 1.6 20 B48A62
+    cyl -3 0.2 0 11 8 4.0 16 A8704A
+    cyl -3 4.2 0 6.5 5.6 1.6 14 9A6440
+    cyl -3 5.8 0 3.8 3.6 3.6 14 A86E48
+    cyl -3 9.4 0 3.6 3.0 0.5 14 946040
+    repeat 5 0 0 7
+    box 9 1.0 -14 2.4 0.85 0.4 A46844
+    repeat 5 0 0 7
+    box 11 0.85 -11 0.4 0.7 2.6 9C6240
+    repeat 4 0 0 7
+    box 7 0.75 -12 0.4 0.6 2.0 B07650
+    cyl 8 0.2 10 1.1 1.1 1.4 10 8A5438
+
+shape RG_CANAL_BRIDGE
+    # A canal of the colonies: brown water between earth banks, an arched brick bridge and the gates of the headworks.
+    box 0 0.06 0 3.2 0.06 30 7A8A60 water
+    mirrorx
+    box 3.9 0.35 0 0.7 0.35 30 9A8460
+    box 0 2.2 0 4.6 0.22 2.4 A85A3A
+    arch -3.4 0.1 2.45 6.8 1.9 0.25 8 A85A3A
+    mirrorx
+    box 3.9 1.1 0 0.7 1.1 2.4 A04E34
+    mirror
+    box 0 2.75 2.25 4.6 0.35 0.15 D8CCB0
+    repeat 4 1.6 0 0
+    box -2.4 1.0 9 0.25 1.0 0.35 9A4A32
+    box 0 2.15 9 2.8 0.12 0.5 C8C0AC
+    repeat 3 1.6 0 0
+    box -1.6 0.8 9 0.5 0.7 0.06 3A5A50
+    repeat 3 1.6 0 0
+    cyl -1.6 2.5 9 0.3 0.3 0.06 8 2A2A2E
+
+shape RG_KAROONJHAR
+    # The Karoonjhar hills: bare rounded domes of pink granite rising from the sand.
+    blob 0 2 -22 14 15 18 A86A58 0.3 plain
+    blob -5 3 0 18 22 17 B07260 0.28 plain
+    blob 3 1 21 13 13 16 9C6050 0.35 plain
+    blob 8 0 -6 8 7 10 B87C68 0.4 plain
+    blob -8 1 38 9 9 12 A46656 0.4 plain
+
+shape RG_ZIARAT_RESIDENCY
+    # The Ziarat Residency: a two-storey house of stone and juniper wood with verandas on both floors all along the
+    # front, under a red roof with chimneys, on a lawn.
+    box 0.5 -0.9 0 6 1.3 13 6E8A44
+    box -1.5 3.6 0 3.4 3.2 10 E8E0CC
+    hip -1.5 6.8 0 3.9 10.5 2.6 0.5 8A3A2E
+    box 2.8 3.6 0 1.0 0.12 10.3 4A5A3A
+    box 2.8 6.75 0 1.1 0.12 10.3 4A5A3A
+    repeat 9 0 0 2.5
+    box 3.65 3.6 -10 0.09 3.2 0.09 5A3E28
+    railing 3.75 3.72 -10 0 1 20 0.9 5A3E28
+    casements 1.92 1.2 -9.4 0 1 18.8 1.8 6 1 1.2 1.6 4A5A3A lit 0.45 bar
+    casements 1.92 4.2 -9.4 0 1 18.8 1.8 6 1 1.2 1.6 4A5A3A lit 0.45 bar
+    repeat 3 0 0 7
+    box -2 9.2 -7 0.4 0.9 0.4 9A8A74
+
+shape RG_MACHAPUCHARE
+    # Machapuchare, the Fishtail: a great dark pyramid whose snow summit splits into two horns.
+    cyl 0 -6 0 95 40 62 9 4A5A52
+    cyl 0 56 0 40 15 36 9 6A7078
+    cyl 0 78 0 26 10 26 9 E8EEF6
+    tbox 0 92 -3 9 10 -2 132 -12 1 1.5 F4F8FC
+    tbox 0 92 5 8 9 2 124 14 1 1.5 DCE6F2
+    tbox -6 70 -30 14 16 -4 100 -34 1 2 E4ECF4
+
+shape RG_JANAKI_MANDIR
+    # The Janaki temple of Janakpur: a white palace-like temple of three storeys with arched galleries, many little
+    # domed kiosks along the roofs and a great dome in the middle.
+    box 0 -1.3 0 7 1.6 17 C8B8A0
+    box -1.5 3.3 0 3.8 3.0 14 F4F0E8
+    box -1.5 6.4 0 4.0 0.15 14.2 E8B0B0
+    box -1.8 8.2 0 2.8 1.7 9 F4F0E8
+    box -1.8 10 0 3.0 0.15 9.2 E8B0B0
+    repeat 11 0 0 2.45
+    box 2.32 2.2 -12.25 0.03 1.5 0.7 8AA8C0
+    repeat 11 0 0 2.45
+    dome 2.32 3.7 -12.25 0.68 0.55 D87878
+    repeat 7 0 0 2.4
+    box 1.02 7.9 -7.2 0.03 1.0 0.6 8AA8C0
+    repeat 9 0 0 3.4
+    cyl 1.8 6.55 -13.6 0.6 0.6 1.1 8 F4F0E8
+    repeat 9 0 0 3.4
+    dome 1.8 7.65 -13.6 0.75 0.85 E89898
+    mirror
+    cyl -1.8 0 14.6 1.7 1.6 11 10 F4F0E8
+    dome -1.8 11 14.6 1.7 1.9 E0A8A0
+    spire -1.8 12.8 14.6 0.12 1.6 4 D8B040
+    cyl -1.8 10.1 0 2.8 2.8 1.8 12 F4F0E8
+    dome -1.8 11.9 0 2.8 3.4 F0E8DC
+    spire -1.8 15.1 0 0.2 2.2 4 D8B040
+
+shape RG_MUSTANG_CLIFF
+    # The wind-cut cliffs of Mustang: fluted ochre and grey walls with rows of old cave openings.
+    tbox -4 -2 0 7 26 -6 24 0 3 24 B89878
+    repeat 7 0 0 7.5
+    cyl 2 -2 -22 3.6 0.8 20 6 A88868
+    repeat 6 0 0 7.5
+    cyl 3.5 -2 -18 2.6 0.4 13 6 C4A686
+    box -3.6 15 0 6.4 1.0 24 9A7A6A
+    repeat 8 0 0 4.6
+    box 0.7 12 -16 1.4 0.6 0.55 3A2E26
+    repeat 6 0 0 5.2
+    box 0.9 8 -13 1.6 0.55 0.5 4A3A2E
+
+shape RG_NALLUR
+    # The Nallur temple of Jaffna: a tall golden gopuram rising in tapering tiers above a wall striped red and white.
+    box 0 -1.3 0 6 1.6 16 A85C3A
+    repeat 26 0 0 1.2
+    box 4 2.0 -15 0.35 1.7 0.3 F0ECE0
+    repeat 25 0 0 1.2
+    box 4 2.0 -14.4 0.35 1.7 0.3 B8302A
+    box -1 3.0 -6 3.6 2.7 7 E8D8B8
+    box -1 5.85 -6 3.8 0.2 7.2 B8302A
+    box 2.0 4.2 7 2.6 3.9 4.4 E8E0D0
+    box 4.62 2.7 7 0.03 2.4 1.2 5A3A22
+    tbox 2 8.1 7 2.4 4.0 2 11 7 2.0 3.4 D8A838
+    tbox 2 11 7 2.2 3.6 2 14 7 1.6 2.8 E0B444
+    tbox 2 14 7 1.8 3.0 2 17 7 1.2 2.2 D8A838
+    tbox 2 17 7 1.4 2.4 2 19.6 7 0.8 1.7 E0B444
+    repeat 4 0 3 0
+    box 2 11 7 2.3 0.14 3.7 C85A38
+    cyl 2 19.6 5.6 0.5 0.15 1.1 6 D8B040
+    cyl 2 19.6 7 0.5 0.15 1.3 6 D8B040
+    cyl 2 19.6 8.4 0.5 0.15 1.1 6 D8B040
+
+shape RG_BANDARBAN_TEMPLE
+    # The golden temple of Bandarban: a gilded Burmese-style pagoda on a green hilltop, stairs climbing to it.
+    cyl 0 -2 0 20 9 14 14 3E7A34
+    box 0 12.4 0 6.5 0.4 6.5 E8E0D0
+    cyl 0 12.8 0 3.8 3.0 2.0 12 D8A830
+    cyl 0 14.8 0 3.0 2.2 1.8 12 E8BC40
+    dome 0 16.6 0 2.2 2.6 F0C848
+    spire 0 19 0 1.0 5.0 8 E8B838
+    mirror
+    mirrorx
+    spire 4.8 12.8 4.8 0.8 3.6 6 E0AC34
+    tube 18 -0.5 0 7 12.4 0 1.1 4 C8BCA8
+
+# ---- Things at the roadside ---------------------------------------------------------------------------------------
+
+shape RG_TROUT_STAND
+    home place:SWAT | 0.013 1 6 | country stand
+    # River trout: a stone tank of running water, a griddle and a man at it under a tin roof.
+    box 0 0.4 -1 0.7 0.4 1.1 8A8276
+    box 0 0.82 -1 0.55 0.02 0.95 4A9AA8 water
+    box 0 0.45 1.2 0.4 0.45 0.6 3A3A3E
+    repeat 2 0 0 3.6
+    tube -0.8 0 -2 -0.8 2.3 -2 0.05 4 6A5238
+    box -0.3 2.35 -0.2 1.1 0.05 2.3 8A8E94
+    person -0.7 0 1.2 0 stand man top tunic C8B890 bottom trousers C8B890 hat flatcap 8A6A48
+
+shape RG_APPLE_CRATES
+    home place:SWAT, place:BALOCHISTAN, place:MUSTANG | 0.014 1 6 | country stand
+    # Apples in wooden crates stacked by the road.
+    repeat 4 0 0 0.75
+    box 0 0.2 -1.1 0.35 0.2 0.33 B08A54
+    repeat 4 0 0 0.75
+    dome 0 0.4 -1.1 0.3 0.16 C8342A
+    repeat 3 0 0 0.75
+    box 0 0.75 -0.75 0.35 0.18 0.33 A87E4A
+    repeat 3 0 0 0.75
+    dome 0 0.93 -0.75 0.3 0.16 D8B030
+    person 0 0 2.0 0 sit man top tunic 6A7A5A bottom trousers 6A7A5A hat flatcap 8A6A48 seat 0.35
+
+shape RG_MAIZE_ROOF
+    home place:SWAT | 0.018 4 40 | country autumn
+    # Maize cobs spread golden on a low roof, a woman turning them.
+    box 0 0.9 0 1.8 0.9 2.4 9A8A72
+    box 0 1.82 0 2.0 0.06 2.6 7A6448
+    box 0 1.94 0 1.7 0.06 2.2 E0AC28
+    person 0.2 2.0 0.6 0 bend woman full longdress 6A2A4A hat scarf 2A2A30
+
+shape RG_JUNIPER
+    # An old juniper of Ziarat: a thick twisted trunk, a ragged dark crown, one dead limb.
+    tube 0 -0.2 0 0.3 1.6 0.1 0.45 6 7A604A
+    tube 0.3 1.6 0.1 -0.2 3.4 -0.1 0.28 5 7A604A
+    tube 0.3 1.6 0.1 1.5 3.0 0.6 0.14 4 9A8E7E
+    blob -0.2 3.4 -0.1 1.8 1.5 1.8 33502E 0.7
+    blob 0.5 4.6 0.2 1.1 1.2 1.1 3A5A34 0.7
+    blob -1.1 2.4 0.6 1.0 0.8 1.0 2E4A2A 0.7
+
+shape RG_AJRAK_LINE
+    home place:SINDH | 0.018 3 20 | country
+    # Block-printed ajrak cloths, deep indigo and madder, drying in long lengths.
+    repeat 3 0 0 3
+    tube 0 0 -3 0 2.4 -3 0.05 4 7A5A38
+    tube 0 2.35 -3 0 2.35 3 0.02 3 5A4A38
+    repeat 2 0 0 2.8
+    box 0 1.45 -2.1 0.02 0.9 0.65 7A1E2A
+    repeat 2 0 0 2.8
+    box 0 1.45 -0.7 0.02 0.9 0.65 1A2250
+    repeat 4 0 0 1.4
+    box 0.03 1.45 -2.1 0.005 0.6 0.4 E8E0CC
+    repeat 4 0 0 1.4
+    box 0.04 1.45 -2.1 0.005 0.35 0.22 2A1E30
+    person 0.8 0 1.6 0 stand man top tunic 2A4A8A bottom trousers E8E4D8 hat kufi 8A1E2A
+
+shape RG_SINDH_DATES
+    home place:SINDH | 0.014 1 6 | country stand
+    # Fresh dates heaped on a cot, amber and brown, palm baskets beside.
+    box 0 0.5 0 0.55 0.06 1.3 A88A5A
+    mirrorx
+    mirror
+    box 0.45 0.22 1.2 0.05 0.22 0.05 6A4A30
+    blob 0 0.68 -0.6 0.45 0.22 0.5 B8721E 0.4 plain
+    blob 0 0.68 0.55 0.45 0.22 0.5 6A3418 0.4 plain
+    repeat 3 0 0 0.6
+    cyl 0.9 0 -0.8 0.22 0.3 0.4 8 C0A660
+    person -0.9 0 0.4 0 sit man top tunic C8D8E8 bottom trousers C8D8E8 hat kufi 7A1E2A seat 0.4
+
+shape RG_BUFFALO_WALLOW
+    home place:SINDH, place:PAKISTANI_PUNJAB | 0.014 8 50 | country
+    # Buffaloes lying in a muddy pond, a boy on the bank.
+    cyl 0 0.02 0 4.5 4.5 0.05 12 7A7A50 water
+    animal buffalo -1 -0.45 -1.5 40 lie
+    animal buffalo 1 -0.5 1.6 -30 lie scale 0.9
+    animal buffalo -0.4 -0.4 1.0 110 stand scale 0.85
+    person 4.8 0 0 180 stand man top tunic 6A8AA8 bottom trousers E8E4D8 carry stick
+
+shape RG_GUR_FURNACE
+    home place:PAKISTANI_PUNJAB | 0.011 7 40 | country autumn winter
+    # Jaggery boiling in the field: a broad iron pan on an earth furnace, a smoking chimney, cane stacked beside.
+    box 0 0.35 0 1.3 0.35 1.6 9A5A3A
+    cyl 0 0.7 0 1.0 1.2 0.25 12 2A2624
+    cyl 0 0.92 0 1.1 1.1 0.03 12 B8721E
+    cyl -0.6 0 -2.2 0.3 0.22 3.2 8 8A4A34
+    repeat 5 0 0.18 0
+    box 2.4 0.12 0.8 0.5 0.08 1.6 8AA040
+    person 1.6 0 -0.6 180 stand man top tunic E8E4D8 bottom wrap 5A6A8A hat turban E8E4D8 carry stick
+
+shape RG_QINGQI
+    home place:PAKISTANI_PUNJAB, place:SINDH
+    drives 24 pace 0.7
+    # The motorcycle rickshaw of the plains: a motorbike's front, a bench under a bright canopy behind, riding back to back.
+    car 0 0 0.75 0 motorbike C8302A
+    box 0 0.62 -0.6 0.68 0.08 0.62 2A6AB0
+    box 0 0.95 -0.6 0.62 0.25 0.08 C8302A
+    tyre 0.66 0.3 -0.75 0.3 0.12
+    tyre -0.66 0.3 -0.75 0.3 0.12
+    mirrorx
+    tube 0.66 0.65 -0.05 0.66 1.95 -0.05 0.025 4 C8CCD0
+    mirrorx
+    tube 0.66 0.65 -1.15 0.66 1.95 -1.15 0.025 4 C8CCD0
+    box 0 1.99 -0.55 0.74 0.05 0.75 E8B020
+    person 0 0 0.7 90 ride man top tunic 8A9A8A bottom trousers 8A9A8A seat 0.8
+    person 0.25 0 -0.35 90 sit man top tunic E8E4D8 bottom trousers E8E4D8 seat 0.75
+    person -0.2 0 -0.95 -90 sit woman top tunic C83A8A bottom trousers E8E4D8 hat scarf 2A8AC8 seat 0.75
+    headlamps 0 0.9 1.45 0.08
+    taillamps 0 0.75 -1.3 0.5
+
+shape RG_THAR_WELL
+    home place:THARPARKAR | 0.011 6 50 | country
+    # A deep desert well: a raised stone ring, a pulley frame, a camel walking out the rope, women with stacked pots.
+    cyl 0 0 0 1.5 1.5 0.5 14 9A8266
+    cyl 0 0.5 0 0.75 0.75 0.45 12 B49A78
+    mirror
+    tube 0 0.5 1.1 0 2.4 0.15 0.08 5 6A4A30
+    cyl 0 2.4 0 0.2 0.2 0.12 8 3A2E22
+    tube 0 2.5 0 -4.6 1.6 0 0.02 3 C8B890
+    animal camel -6 0 0 -90 walk coat B08A58
+    person 1.9 0 1.0 180 stand woman full longdress C8202A hat scarf E8A020 carry jar
+    person 2.2 0 -0.9 180 bend woman full longdress 2A8A4A hat scarf D83A6A
+    repeat 3 0 0 0.5
+    blob 1.7 0.22 -2.2 0.22 0.22 0.22 8A3A24 0.1 plain
+
+shape RG_THORN_FENCE
+    home place:THARPARKAR | 0.035 3 25 | country
+    # A round yard fence of cut thorn brush.
+    repeat 9 0 0 0.8
+    blob 0 0.45 -3.2 0.45 0.55 0.6 8A7450 0.9 plain
+    repeat 8 0 0 0.8
+    tube 0 0.6 -2.8 0.35 1.2 -2.6 0.02 3 6A5438
+
+shape RG_THAR_PEACOCKS
+    home place:THARPARKAR | 0.014 3 30 | country
+    # Peacocks by the huts, one with its train spread.
+    animal peacock 0 0 -0.8 20 stand
+    animal peacock -0.8 0 0.9 -40 graze
+
+shape RG_BALOCH_FLOCK
+    home place:BALOCHISTAN | 0.014 6 60 | country free
+    # A shepherd with fat-tailed sheep and black goats on the stony slope.
+    animal awassi -1 0 -2 40 graze
+    animal awassi 0.6 0 0.2 -60 walk
+    animal goat -1.6 0 1.4 20 stand coat 1E1A18
+    animal goat 1.2 0 2.6 100 graze coat 2A2420
+    person 1.6 0 -1.4 -10 stand man top coat 6A5A44 bottom trousers C8B890 hat turban E8E4D8 carry stick
+
+shape RG_CHAUTARI
+    home place:ANNAPURNA | 0.011 2 14 | country
+    # A chautari: a stone resting platform round a great tree, a porter's basket set down on it.
+    box 0 0.3 0 1.8 0.3 2.2 8A8A86
+    box 0 0.75 0 1.3 0.15 1.7 9A9A94
+    cyl 0 0.9 0 0.4 0.3 2.6 7 6A5440
+    blob 0 4.6 0 2.8 1.9 2.8 3E7A30 0.6
+    cyl 1.2 0.9 1.1 0.22 0.4 0.7 8 B89858
+    person 1.4 0.3 -0.8 0 sit man top shirt 8A3A2A bottom trousers 3A3A44 hat cap 3A4A5A seat 0.6
+
+shape RG_MULE_TRAIN
+    home place:ANNAPURNA, place:MUSTANG | 0.011 4 30 | country free
+    # Pack mules in a line with sacks on their backs and red plumes, the muleteer behind.
+    animal mule 0 0 -3 0 walk coat 4A3A2E
+    animal mule 0 0 0 0 walk coat 6A4A32
+    animal mule 0 0 3 0 walk coat 2E2620
+    repeat 3 0 0 3
+    box 0 1.35 -3 0.42 0.2 0.35 C8BCA0
+    repeat 3 0 0 3
+    blob 0 1.85 -2.25 0.08 0.14 0.08 C8202A 0.2 plain
+    person 0.3 0 -5 0 walk man top jacket 2A4A6A bottom trousers 2A2A30 carry stick
+
+shape RG_MILLET_RACK
+    home place:ANNAPURNA | 0.018 4 30 | country autumn
+    # Sheaves of millet and maize hung on a timber rack.
+    mirror
+    box 0 1.2 2.2 0.08 1.2 0.08 6A4A30
+    repeat 2 0 0.75 0
+    box 0 1.45 0 0.05 0.05 2.3 7A5A38
+    repeat 10 0 0 0.45
+    box 0.04 1.95 -2 0.1 0.22 0.16 D8A028
+    repeat 10 0 0 0.45
+    box 0.04 1.2 -2 0.1 0.22 0.16 9A5A30
+
+shape RG_MITHILA_WALL
+    home place:TERAI | 0.025 3 25 | country
+    # A courtyard wall of mud, painted: red and yellow flowers, blue fish, a peacock's fan.
+    box 0 0.65 0 0.15 0.65 3.2 C8A478
+    box 0 1.34 0 0.2 0.06 3.25 A8845A
+    repeat 4 0 0 1.6
+    quad 0.16 0.3 -2.4 0.16 0.65 -2.05 0.16 1.0 -2.4 0.16 0.65 -2.75 B8382A
+    repeat 4 0 0 1.6
+    quad 0.17 0.5 -2.4 0.17 0.65 -2.25 0.17 0.8 -2.4 0.17 0.65 -2.55 E8B820
+    repeat 3 0 0 1.6
+    tri 0.16 0.65 -1.9 0.16 0.9 -1.35 0.16 0.45 -1.35 2A6AA8
+    repeat 3 0 0 1.6
+    tri 0.16 0.68 -1.35 0.16 0.9 -1.2 0.16 0.45 -1.2 2E8A50
+
+shape RG_LOTUS_PONDSIDE
+    home place:TERAI | 0.011 6 40 | country
+    # A village pond with steps, lotus leaves on it, a woman in a bright sari washing pots.
+    cyl 0 0.03 0 5 5 0.05 14 5A8A68 water
+    ring 9 2.8
+    cyl 0 0.08 0 0.45 0.45 0.03 8 3A8A44
+    ring 5 1.8 30
+    blob 0 0.28 0 0.16 0.18 0.16 E86A90 0.2 plain
+    box 5.2 0.14 0 0.7 0.14 1.6 A85A3A
+    person 5.0 0.28 0.3 180 crouch woman full sari C8202A
+
+shape RG_MUSTANG_CHORTENS
+    home place:MUSTANG | 0.011 3 25 | country
+    # Three chortens side by side washed white, ochre red and slate grey.
+    box 0 0.35 -2.4 0.9 0.35 0.9 E8E4D8
+    box 0 0.95 -2.4 0.65 0.25 0.65 A83A2A
+    dome 0 1.2 -2.4 0.6 0.8 E8E4D8
+    spire 0 1.95 -2.4 0.2 1.0 6 A83A2A
+    box 0 0.35 0 1.0 0.35 1.0 A84A30
+    box 0 0.95 0 0.72 0.25 0.72 E8E4D8
+    dome 0 1.2 0 0.68 0.9 B85438
+    spire 0 2.05 0 0.22 1.2 6 D8B040
+    box 0 0.35 2.4 0.9 0.35 0.9 7A7E86
+    box 0 0.95 2.4 0.65 0.25 0.65 E8E4D8
+    dome 0 1.2 2.4 0.6 0.8 8A8E96
+    spire 0 1.95 2.4 0.2 1.0 6 A83A2A
+
+shape RG_MUSTANG_WALL
+    home place:MUSTANG | 0.029 3 30 | country
+    # A dry stone wall against the afternoon wind, apple boughs looking over it.
+    box 0 0.65 0 0.35 0.65 3.4 8E8474
+    repeat 9 0 0 0.75
+    blob 0 1.4 -3 0.34 0.2 0.38 9A9080 0.6 plain
+    blob -1.4 1.9 -1.6 1.0 0.9 1.1 5A8434 0.7
+    blob -1.3 1.7 1.8 0.9 0.8 1.0 648E38 0.7
+    cyl -1.4 0 -1.6 0.12 0.1 1.4 5 6A5038
+    cyl -1.3 0 1.8 0.12 0.1 1.2 5 6A5038
+
+shape RG_PALMYRA
+    # A palmyra palm: a tall straight dark trunk and a round head of stiff fan leaves, dead fans hanging under it.
+    cyl 0 0 0 0.32 0.22 9.5 7 5A5048
+    blob 0 9.0 0 0.8 0.7 0.8 7A6A40 0.7 plain
+    blob 0 10.4 0 1.7 1.4 1.7 4E7A34 0.9
+    fronds 0 10.3 0 11 2.4 0.5 5A8A36
+    fronds 0 10.9 0 7 1.8 0.1 6A943C
+
+shape RG_CADJAN_FENCE
+    home place:JAFFNA | 0.035 2 20 | country
+    # A fence of plaited palm leaves between sticks.
+    repeat 7 0 0 1
+    box 0 0.75 -3 0.04 0.75 0.46 A89058
+    repeat 7 0 0 1
+    box 0.05 0.75 -3 0.01 0.72 0.03 7A6438
+    repeat 8 0 0 1
+    cyl 0.06 0 -3.5 0.05 0.04 1.75 4 6A5438
+    repeat 2 0 0.6 0
+    box 0.08 0.5 0 0.02 0.03 3.5 7A6438
+
+shape RG_WELL_SWEEP
+    home place:JAFFNA | 0.013 6 40 | country
+    # A garden well with its long sweep on a forked post, onion beds on red earth round it.
+    cyl 0 0 0 0.9 0.9 0.8 12 D8CCB0
+    cyl 0 0.8 0 0.72 0.72 0.02 12 2A4A50
+    box 0 1.6 -2 0.12 1.6 0.12 5A4A38
+    part nod 0 3.2 -2 1 0 0 14 6
+    tube 0 3.9 -4.6 0 2.6 0.2 0.08 5 6A5438
+    tube 0 2.6 0.2 0 1.2 0.2 0.02 3 C8B890
+    cyl 0 0.9 0.2 0.18 0.24 0.3 6 3A3A3E
+    end
+    repeat 4 0 0 1.1
+    box -3 0.1 -1.6 1.6 0.1 0.35 7A3A22
+    repeat 4 0 0 1.1
+    box -3 0.28 -1.6 1.5 0.12 0.16 5A9A3A
+    person 1.4 0 0.3 180 stand man top shirt E8E4D8 bottom wrap 3A6A8A
+
+shape RG_ONION_DRYING
+    home place:JAFFNA | 0.014 2 14 | country
+    # Red onions and chillies spread to dry on mats on the red ground.
+    box 0 0.03 -1.2 1.0 0.03 1.1 C0A660
+    box 0 0.03 1.3 1.0 0.03 1.1 C0A660
+    repeat 3 0 0 0.6
+    blob 0 0.14 -1.8 0.75 0.12 0.28 8A2A50 0.5 plain
+    repeat 3 0 0 0.6
+    blob 0 0.12 0.7 0.75 0.1 0.28 C8241A 0.5 plain
+    person 1.4 0 0 180 crouch woman full sari 2A7A8A
+
+shape RG_PINEAPPLE_SELLER
+    home place:CHITTAGONG_HILLS | 0.018 1 6 | country stand
+    # Hill pineapples and jackfruit by the road, a woman in a black wrap with red bands beside them.
+    box 0 0.35 0 0.5 0.04 1.4 8A6A40
+    repeat 5 0 0 0.55
+    cyl 0 0.4 -1.1 0.15 0.11 0.34 7 C89020
+    repeat 5 0 0 0.55
+    spire 0 0.72 -1.1 0.11 0.28 6 4A7A30
+    blob 0.7 0.3 1.0 0.3 0.3 0.45 8A9A3A 0.3 plain
+    blob 0.6 0.28 -1.6 0.28 0.28 0.4 7E8E34 0.3 plain
+    person -0.8 0 0.3 0 sit woman top shirt C83A4A bottom wrap 1E1A22 seat 0.3
+
+shape RG_JHUM_PLOT
+    home place:CHITTAGONG_HILLS | 0.011 12 70 | country
+    # A jhum plot: hill rice among charred stumps, a tiny bamboo watch hut on stilts, a woman with a back basket.
+    box 0 0.05 0 5 0.05 6 9A6A40
+    repeat 7 0 0 1.6
+    box 0 0.35 -4.8 4.8 0.28 0.3 A8B048
+    repeat 4 1.8 0 2.4
+    cyl -3 0 -3.9 0.2 0.14 0.9 5 2A221C
+    mirrorx
+    mirror
+    cyl 1 0 1 0.07 0.07 2.2 4 8A6A40
+    box 0 2.25 0 1.2 0.06 1.2 8A6A40
+    gable 0 3.2 0 1.1 1.2 0.8 0.3 A8924E B09460
+    mirrorx
+    mirror
+    cyl 1 2.3 1 0.05 0.05 0.9 4 8A6A40
+    person 3.6 0 1.6 0 bend woman top shirt 2A6A5A bottom wrap 1E1A22 carry basket
+
+shape RG_CHANDER_GARI
+    home place:CHITTAGONG_HILLS
+    drives 30 pace 0.7
+    # The open jeep that serves as the hills' bus, passengers on its benches.
+    carbody jeepopen 2E5A3A
+    person 0.45 0 -0.9 90 sit man top shirt C8B890 bottom trousers 2A2A30 seat 0.85
+    person -0.45 0 -0.9 90 sit woman top shirt C83A4A bottom wrap 1E1A22 seat 0.85
+    person 0.45 0 -1.5 90 sit woman top shirt 2A8A6A bottom wrap 3A1A2A seat 0.85
