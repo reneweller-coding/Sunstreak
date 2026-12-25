@@ -183,6 +183,24 @@ bool furnished( const Track &track, int stage, double s )
     return stageToll( track, stage, at ) && std::abs( at - s ) < 200.0;
 }
 
+// A level crossing keeps so far from a bump, a ford or a bridge (m); the road must be known so far ahead of one of them
+// before it is settled, so that a crossing to come has been found (it is found 120 m behind the road's end) and the
+// chunk that bakes it, the traffic and the car all get the same answer.
+constexpr double GateApart = 150.0;
+constexpr double GateKnown = 280.0;
+
+/**
+ * @brief Whether a level crossing is too near.
+ * @param[in] track  the road
+ * @param[in] from   from this distance along it
+ * @param[in] to     to this one
+ * @return true if so
+ */
+bool crossingNear( const Track &track, double from, double to )
+{
+    return track.levelNear( 0.5 * ( from + to ), 0.5 * ( to - from ) + GateApart ) != nullptr;
+}
+
 /** @brief A stage's ford and bridge, worked out once. */
 struct StageHabit
 {
@@ -254,8 +272,10 @@ bool stageFord( const Track &track, int stage, Ford &ford )
         {
             const double from = SegmentLength * std::floor( ( base + 150.0 * k ) / SegmentLength ), to = from + wet;
             if ( to + 100.0 >= start + length ) break;
-            if ( static_cast<long>( ( to + 80.0 ) / SegmentLength ) >= track.endIndex() - 1 ) return false;   // ask again
-            if ( !openRoad( track, from - 60.0, to + 60.0, 0.006f, 0.05f ) || furnished( track, stage, from ) ) continue;
+            if ( static_cast<long>( ( to + GateKnown ) / SegmentLength ) >= track.endIndex() - 1 ) return false;   // ask again
+            if ( !openRoad( track, from - 60.0, to + 60.0, 0.006f, 0.05f ) || furnished( track, stage, from ) ||
+                 crossingNear( track, from, to ) )
+                continue;
             bool village = false;
             if ( placeHasHouses( def ) && !def.m_town )
                 for ( long j = static_cast<long>( from / SegmentLength ) - 4;
@@ -296,8 +316,10 @@ bool stageDrawbridge( const Track &track, int stage, Drawbridge &bridge )
         {
             const double mid = SegmentLength * std::floor( ( base + 150.0 * k ) / SegmentLength ) + 2.5;
             if ( mid + 200.0 >= start + length ) break;
-            if ( static_cast<long>( ( mid + 100.0 ) / SegmentLength ) >= track.endIndex() - 1 ) return false;
-            if ( !openRoad( track, mid - 180.0, mid + 80.0, 0.004f, 0.035f ) || furnished( track, stage, mid ) ) continue;
+            if ( static_cast<long>( ( mid + GateKnown ) / SegmentLength ) >= track.endIndex() - 1 ) return false;
+            if ( !openRoad( track, mid - 180.0, mid + 80.0, 0.004f, 0.035f ) || furnished( track, stage, mid ) ||
+                 crossingNear( track, mid, mid ) )
+                continue;
             bool village = false;
             if ( placeHasHouses( def ) && !def.m_town )
                 for ( long j = static_cast<long>( mid / SegmentLength ) - 6;
@@ -323,7 +345,7 @@ bool bumpAt( const Track &track, long j, Bump &bump )
     const bool     exit = !entry && inVillage( seed, j + 2 ) && !inVillage( seed, j + 3 );
     if ( !entry && !exit ) return false;
     const double s = ( static_cast<double>( j ) + 0.5 ) * SegmentLength;
-    if ( static_cast<long>( j + 10 ) >= track.endIndex() || j < track.firstIndex() ) return false;
+    if ( j + static_cast<long>( GateKnown / SegmentLength ) >= track.endIndex() || j < track.firstIndex() ) return false;
     const int       stage = track.stageAt( s );
     const BiomeE    biome = track.stageBiome( stage );
     const BiomeDef &def = biomeDef( biome );
@@ -332,7 +354,8 @@ bool bumpAt( const Track &track, long j, Bump &bump )
         return false;
     const double into = s - track.stageStart( stage );
     if ( into < 600.0 || into > track.stageLength( stage ) - 150.0 ) return false;
-    if ( !openRoad( track, s - 120.0, s + 40.0, 0.004f, 0.08f ) || furnished( track, stage, s ) ) return false;
+    if ( !openRoad( track, s - 120.0, s + 40.0, 0.004f, 0.08f ) || furnished( track, stage, s ) || crossingNear( track, s, s ) )
+        return false;
     Ford       ford;
     Drawbridge bridge;
     if ( stageFord( track, stage, ford ) && s > ford.m_from - 200.0 && s < ford.m_to + 200.0 ) return false;

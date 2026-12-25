@@ -18,6 +18,7 @@
 #include "Car.h"
 #include "Crash.h"
 #include "Drives.h"
+#include "LevelCrossing.h"
 #include "Models.h"
 #include "People.h"
 #include "Rng.h"
@@ -447,6 +448,7 @@ public:
     /** @brief The player's rider is back in the saddle: the figures are gone. */
     void removePlayerRiders() { std::erase_if( m_riders, []( const Rider &r ) { return r.m_player; } ); }
 
+    GateHold m_gate;   ///< a closed level crossing, set by the game before update()
     bool  m_wintry = false;   ///< snow or near freezing: hardly anyone rides a two-wheeler
     bool  m_harvest = false;  ///< harvest time where the car is: loaded trailers on the country roads
     float m_slideGrip = 1.0f;   ///< what slides goes farther below 1: 0.75 on a wet road, 0.5 on snow and ice

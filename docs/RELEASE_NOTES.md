@@ -37,6 +37,9 @@
   slush on salted winter roads), and roadside washes make it shine again: buckets, rollers or a jet lance. Every
   country driven through leaves its oval sticker at the back (STICKERS in the settings), and people taken along and
   washes bring souvenirs, one for every country, onto a shelf in the passport.
+- **Level crossings:** barriers, lamps, bells and signs as each railway country has them. Mostly they stand open; now and
+  then the bell rings, the barriers fall and a train passes. Wait and the clock waits with you, or slip through just in
+  time. Only in the endless run and the free tour.
 - **By the side of country roads:** kilometre stones, bus shelters from Finnish logs to coral stone, wayside crosses,
   shrines and fountains, and warning signs for the animals of the land: 73 new things in all.
 - **Working vehicles:** 46 of them in the traffic by country: post vans, refuse lorries (with the crew on the step in

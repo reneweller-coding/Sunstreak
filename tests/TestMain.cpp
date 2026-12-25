@@ -28,6 +28,8 @@
 #include "Everyday.h"
 #include "Game.h"
 #include "Hero.h"
+#include "LevelCrossing.h"
+#include "LevelCrossingBake.h"
 #include "Life.h"
 #include "Pavement.h"
 #include "Motorway.h"
@@ -2637,6 +2639,171 @@ int main( int argc, char **argv )
             std::printf( "      %d ground lines in 4 places and 8 seeds, %d wrong; %d lines without their shapes\n", lines,
                          wrong, shapes );
             check( lines >= 6 && wrong == 0 && shapes == 0 && trainErrors() == 0, "railways that go somewhere" );
+        }
+        {   // Level crossings (data/crossings.txt): where they lie, how long they close, the traffic and the clock.
+            check( gateErrors() == 0 && gateStyles().size() >= 90, "data/crossings.txt reads without errors" );
+            int         found = 0, wrong = 0, stages = 0;
+            double      at = 0.0;
+            uint64_t    atSeed = 0;
+            TrackParams p;
+            for ( const char *id : { "PAMPAS", "TOKYO", "BLACK_FOREST", "RAJASTHAN" } )
+            {
+                p.m_biome = biomeId( id );
+                for ( uint64_t seed = 1; seed <= 4; ++seed )
+                {
+                    Track a( seed, p ), b( seed, p );
+                    a.generateTo( 90000.0 );
+                    for ( double s = 0.0; s < 90000.0; s += 500.0 ) b.generateTo( s );
+                    b.generateTo( 90000.0 );
+                    stages += 6;
+                    for ( double s = 0.0; s < 90000.0; )
+                    {
+                        const LevelCrossing *c = a.levelNear( s, 500.0 );
+                        if ( !c )
+                        {
+                            s += 500.0;
+                            continue;
+                        }
+                        ++found;
+                        const LevelCrossing *d = b.levelNear( c->m_s, 1.0 );
+                        bool good = d && d->m_s == c->m_s && d->m_line == c->m_line && d->m_slope == c->m_slope &&
+                                    std::abs( c->m_slope ) <= 0.5f && c->m_reach >= 200.0f && c->m_reach <= 300.0f;
+                        const long j = static_cast<long>( c->m_s / SegmentLength );
+                        for ( long i = j - 30; i <= j + 14; ++i )
+                            good = good && std::abs( a.segment( i ).m_curve ) <= 0.0012f &&
+                                   std::abs( a.segment( i ).m_grade ) <= 0.035f &&
+                                   !( a.segment( i ).m_flags &
+                                      ( SEG_TUNNEL | SEG_BRIDGE | SEG_FORK | SEG_ROADWORKS | SEG_JUMP | SEG_CHECKPOINT ) );
+                        RailStretch line;
+                        if ( stageRail( a, c->m_stage, line ) )
+                            good = good && ( c->m_s < line.m_from - 399.0 || c->m_s > line.m_to + 399.0 );
+                        // Nothing of the road's own stands on the rails, and the land under them is level.
+                        good = good && gateTakes( *c, c->m_s + 40.0 * c->m_slope, 40.0f, 1.0f ) &&
+                               !gateTakes( *c, c->m_s + 120.0, 30.0f, 1.0f ) &&
+                               gateLevel( *c, c->m_s, 20.0f, 40.0f ) >= 0.99f;
+                        wrong += good ? 0 : 1;
+                        if ( std::string( id ) == "PAMPAS" && atSeed == 0 ) at = c->m_s, atSeed = seed;
+                        s = c->m_s + 1000.0;
+                    }
+                }
+            }
+            std::printf( "      %d level crossings in %d stages, %d wrong\n", found, stages, wrong );
+            check( found >= 4 && found <= stages / 2 && wrong == 0 && atSeed != 0, "level crossings lie where they may" );
+            if ( atSeed != 0 )
+            {
+                p.m_biome = biomeId( "PAMPAS" );
+                Track road( atSeed, p );
+                road.generateTo( at + 3000.0 );
+                {
+                    // Every style, two tracks: within the triangles.
+                    LevelCrossing c = *road.levelNear( at, 1.0 );
+                    c.m_double = true;
+                    c.m_reach = 280.0f;
+                    size_t most = 0;
+                    for ( size_t k = 0; k < gateStyles().size(); ++k )
+                    {
+                        MeshBuilder           props, near;
+                        std::vector<Collider> posts;
+                        c.m_style = static_cast<int>( k );
+                        bakeLevelCrossing( { &road, &c, road.pointAt( at, 0.0f, 0.0f ), &props, &near, &posts,
+                                             Color{ 90, 140, 60, 255 } } );
+                        most = std::max( most, ( props.vertexCount() + near.vertexCount() ) / 3 );
+                    }
+                    std::printf( "      a level crossing: at most %zu triangles\n", most );
+                    check( most > 500 && most < 3500, "a level crossing stays within its triangles" );
+                }
+                // A car at 150 km/h: the barrier is down before the train, and open again soon after it has arrived.
+                GateRun run;
+                run.m_forced = static_cast<int>( GateHowE::CLOSE );
+                GateEvents  ev;
+                const float dt = 1.0f / 60.0f, pace = 150.0f / 3.6f;
+                run.update( dt, road, at - 399.0, 2.0f, pace, 2.2f, 0.9f, true, ev );
+                run.update( dt, road, at - 398.0, 2.0f, pace, 2.2f, 0.9f, true, ev );
+                float openAt = -1.0f, downAt = -1.0f;
+                bool  warned = false, under = true;
+                for ( float waited = 0.0f; waited < 30.0f; waited += dt )
+                {
+                    run.update( dt, road, at - 398.0, 2.0f, 0.0f, 2.2f, 0.9f, true, ev );
+                    warned = warned || run.lamps();
+                    if ( downAt < 0.0f && run.down() >= 0.99f ) downAt = waited;
+                    if ( openAt < 0.0f && downAt >= 0.0f && run.down() < 0.5f ) openAt = waited;
+                    if ( run.hold().m_train ) under = under && run.down() >= 0.99f;
+                }
+                const float arrives = 399.0f / pace;
+                std::printf( "      closed: down after %.1f s, open after %.1f s, a car at 150 is there after %.1f s\n",
+                             downAt, openAt, arrives );
+                check( warned && under && downAt > 3.0f && downAt < GateTrainAt && openAt > 0.0f &&
+                           openAt - arrives <= 7.0f,
+                       "a crossing closes for seven seconds at most" );
+                // Standing in front of it costs nothing.
+                run.reset();
+                const double wait = at - static_cast<double>( gateGap( *road.levelNear( at, 1.0 ) ) ) - 8.0;
+                run.update( dt, road, at - 390.0, 2.0f, 30.0f, 2.2f, 0.9f, true, ev );
+                run.update( dt, road, at - 389.0, 2.0f, 30.0f, 2.2f, 0.9f, true, ev );
+                float credit = 0.0f, stood = 0.0f;
+                for ( int k = 0; k < 60 * 30; ++k )
+                {
+                    run.update( dt, road, wait, 2.0f, 0.0f, 2.2f, 0.9f, true, ev );
+                    if ( run.closed() ) stood += dt;
+                    credit += ev.m_credit;
+                }
+                check( stood > 8.0f && std::abs( credit - stood ) < 0.2f, "the time waited at a crossing is given back" );
+                // In a race nothing comes.
+                run.reset();
+                run.update( dt, road, at - 390.0, 2.0f, 30.0f, 2.2f, 0.9f, false, ev );
+                run.update( dt, road, at - 300.0, 2.0f, 30.0f, 2.2f, 0.9f, false, ev );
+                check( run.crossing() && !run.lamps() && run.down() == 0.0f, "no train in a race" );
+                // The traffic of both directions stands in line and nobody is on the rails under the train.
+                Models models;
+                const size_t shapes = dataShapes().size();   // (no meshes: an everyday car and lorry at the end)
+                models.m_traffic.resize( shapes + 2 );
+                models.m_traffic[shapes + 1].m_truck = true;
+                models.m_policeModel.assign( shapes, -1 );
+                for ( size_t i = 0; i < shapes; ++i ) models.m_traffic[i].m_animal = PropKindE::LANDMARK;
+                int onRails = 0, inLine = 0;
+                for ( uint64_t seed = 3; seed <= 6; ++seed )
+                {
+                    PlayerCar me;
+                    me.reset( carSpec( 0 ), at - 398.0, 2.0f, road );
+                    Traffic traffic;
+                    traffic.reset( seed, at - 1500.0 );
+                    traffic.m_oncoming = 3;
+                    traffic.m_density = 1.8f;
+                    // The road fills as the car comes up.
+                    for ( double s = at - 1300.0; s < at - 398.0; s += 40.0 * dt )
+                    {
+                        me.m_s = s;
+                        me.m_speed = 40.0f;
+                        TrafficEvents te;
+                        traffic.update( dt, road, me, models, te );
+                    }
+                    me.m_speed = 0.0f;
+                    me.m_x = 40.0f;
+                    run.reset();
+                    run.update( dt, road, at - 390.0, 40.0f, 30.0f, 2.2f, 0.9f, true, ev );
+                    int most = 0;
+                    for ( int k = 0; k < 60 * 30; ++k )
+                    {
+                        run.update( dt, road, at - 389.0, 40.0f, 0.0f, 2.2f, 0.9f, true, ev );
+                        const int cleared = traffic.m_gate.m_cleared;
+                        traffic.m_gate = run.hold();
+                        traffic.m_gate.m_cleared = cleared;
+                        TrafficEvents te;
+                        traffic.update( dt, road, me, models, te );
+                        int waiting = 0;
+                        for ( const TrafficCar &c : traffic.m_cars )
+                        {
+                            if ( traffic.m_gate.m_train && !c.m_swim && std::abs( c.m_s - at ) < 3.0 ) ++onRails;
+                            if ( traffic.m_gate.m_on && c.m_speed < 0.5f && std::abs( c.m_s - at ) < 90.0 ) ++waiting;
+                        }
+                        most = std::max( most, waiting );
+                    }
+                    inLine += most;
+                    onRails += traffic.m_gate.m_cleared;
+                }
+                std::printf( "      4 closings: %d stood in line, %d on the rails under a train\n", inLine, onRails );
+                check( onRails == 0 && inLine >= 3, "traffic waits at a crossing" );
+            }
         }
         {   // The local hero: two stages in three; a fast car beats them to the checkpoint, a dawdling one loses.
             TrackParams world;

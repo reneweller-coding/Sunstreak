@@ -401,7 +401,8 @@ runs on the ground beside the road: out of one tunnel and into another, kilometr
 sleepers, signals and halts, and overhead wires where the country has them. The trains are those of the region: long
 freight trains in Kansas and Kazakhstan, the Indian Pacific across the Nullarbor, country railcars in Japan, the black
 steam engine of the Harz, the little trains of Darjeeling; one passes about once a minute. A place no railway reaches
-has none. On two stages in three a local hero turns up beside you before a checkpoint, in a car of your class, and
+has none. Where there are railways a track may also cross the road itself (data/crossings.txt): lamps and barriers
+as the country has them, a train that passes while the traffic waits in line, and no time lost by waiting. On two stages in three a local hero turns up beside you before a checkpoint, in a car of your class, and
 challenges you to the next one in their language (WETTEN, DASS NICHT? / SHOUBU DA! / EAT MY DUST!). Beat them there
 for +5000 and five seconds and a grumble (MIST! / KUSO!); let them win and they taunt you (LAHME ENTE! / OSOI! /
 SUNDAY DRIVER!). What everyone says, and the heroes' first names, are in data/phrases.txt. Every few kilometres an

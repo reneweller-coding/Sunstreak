@@ -344,7 +344,7 @@ bool stageWash( const Track &track, int stage, double &s, float &side )
     {
         s = base + 130.0 * k;
         bool clear = track.crossingAt( s ).m_type == CrossingE::NONE && !track.inForkZone( s, 150.0 ) &&
-                     !( someone && std::abs( s - hitch ) < 300.0 );
+                     !track.levelNear( s, 70.0 ) && !( someone && std::abs( s - hitch ) < 300.0 );
         for ( double d = -60.0; d <= 60.0 && clear; d += SegmentLength )
         {
             const Segment &seg = track.segment( static_cast<long>( ( s + d ) / SegmentLength ) );

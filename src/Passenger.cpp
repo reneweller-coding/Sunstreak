@@ -26,7 +26,8 @@ bool stageHitchhiker( const Track &track, int stage, double &s, float &side )
     for ( int k = 0; k < 8; ++k )
     {
         s = base + 120.0 * k;
-        bool clear = track.crossingAt( s ).m_type == CrossingE::NONE && !track.inForkZone( s, 150.0 );
+        bool clear = track.crossingAt( s ).m_type == CrossingE::NONE && !track.inForkZone( s, 150.0 ) &&
+                     !track.levelNear( s, 60.0 );
         // (Nobody waits at a motorway.)
         for ( double d = -60.0; d <= 60.0 && clear; d += SegmentLength )
         {

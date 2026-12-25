@@ -1333,6 +1333,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         if ( m_spawnS < StartLine + 150.0 ) continue;
         const Crossing xc = track.crossingAt( m_spawnS );
         if ( xc.m_type != CrossingE::NONE && m_spawnS > xc.m_board - 150.0 && m_spawnS < xc.m_land + 60.0 ) continue;
+        if ( m_gate.m_on && std::abs( m_spawnS - m_gate.m_s ) < 40.0 ) continue;
         TrafficCar c;
         c.m_s = m_spawnS;
         // Its own half of a road of two directions (and there fewer of them: they share half the lanes).
@@ -1523,7 +1524,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             }
         }
     }
-    packSpawn( dt, track, player, models );
+    if ( !m_gate.m_on ) packSpawn( dt, track, player, models );
     scanRoadworks( track, player.m_s + 900.0 );
 
     // Now and then an ambulance or a fire engine on a run: from behind when the player is slower than it, else ahead.
@@ -1599,6 +1600,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     for ( const Rider &r : m_riders ) hazards.push_back( { r.m_s, r.m_x, 0.9f, 0.45f } );
 
     // Drive.
+    std::vector<float> gateRoom;   // how far each may still go to a closed level crossing
+    gateQueue( m_gate, m_cars, gateRoom );
     packsStep( dt, track, player, ev );
     for ( TrafficCar &c : m_cars )
     {
@@ -2018,6 +2021,17 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             want = std::min( want, o.m_speed + free * 0.3f );
             if ( want < c.m_speed - 2.0f ) braking = std::max( braking, 6.0f );
         }
+        // A closed level crossing: up to the line, or to the one waiting before it.
+        if ( const size_t i = static_cast<size_t>( &c - m_cars.data() ); i < gateRoom.size() && gateRoom[i] < 1e8f )
+        {
+            const float stop = std::sqrt( 2.0f * 4.0f * std::max( 0.0f, gateRoom[i] - 1.0f ) );
+            if ( stop < want )
+            {
+                want = stop;
+                braking = std::max( braking, 9.0f );
+                c.m_overtake = 0;
+            }
+        }
         c.m_braking = want < c.m_speed - 1.5f;
         c.m_speed = approach( c.m_speed, std::max( 0.0f, want ), want < c.m_speed ? braking : 0.5f, dt );
         // Before it changes lanes a car indicates for a moment and only then moves over (where the lines are a
@@ -2078,6 +2092,11 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         if ( c.m_hitTimer > 0.0f ) c.m_hitTimer -= dt;
     }
 
+    // Nothing is left on the rails under a train (there should be nothing: a test counts).
+    if ( m_gate.m_on && m_gate.m_train )
+        m_gate.m_cleared += static_cast<int>( std::erase_if(
+            m_cars, [&]( const TrafficCar &c )
+            { return !c.m_swim && std::abs( c.m_s - m_gate.m_s ) < static_cast<double>( 1.0f + 0.4f * c.m_length ); } ) );
     collide( dt, track, models, ev );
     ridersStep( dt, track, player );
     meetPacks( dt, player, ev );

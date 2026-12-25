@@ -14,6 +14,7 @@
 #pragma once
 
 #include "Biome.h"
+#include "LevelCrossing.h"
 #include "MathUtil.h"
 #include "Rng.h"
 
@@ -351,6 +352,14 @@ public:
     const Segment &segment( long index ) const;
 
     /**
+     * @brief The level crossing near a distance (LevelCrossing.h), among those the road has been generated past.
+     * @param[in] s      the distance
+     * @param[in] reach  how far to either side
+     * @return the first such, or nullptr
+     */
+    const LevelCrossing *levelNear( double s, double reach ) const;
+
+    /**
      * @brief The serpentine a segment belongs to.
      * @param[in] index  the segment
      * @return it, or nullptr
@@ -595,6 +604,7 @@ private:
     mutable std::vector<uint16_t> m_stageBiomes;   ///< biome per stage, extended on demand (world tour: a detour first)
     int                           m_routeStart = 0;   ///< the world tour's first place (index in worldRoute())
     std::deque<Segment>           m_segments;         ///< the segments held
+    std::vector<LevelCrossing>    m_levels;           ///< the level crossings found as the road grew
     std::vector<std::pair<int, float>> m_headings;    ///< stageHeading() of the stages asked for
     long                          m_first = 0;        ///< absolute index of m_segments.front()
     std::deque<float>             m_pendingCurve;     ///< planned curvature per future segment

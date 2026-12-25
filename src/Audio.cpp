@@ -697,9 +697,10 @@ struct Synth
             break;
         }
         case SfxE::BELL:
-            // A small bell struck once: its partials out of tune with each other, ringing away.
-            dur = 0.9f;
-            y = ( tone( 1180.0f, 5.0f ) + 0.6f * tone( 2930.0f, 8.0f ) + 0.35f * tone( 4410.0f, 12.0f ) ) * 0.16f;
+            // One stroke: a bright partial and one that does not quite agree with it.
+            dur = 0.5f;
+            y = ( std::sin( Pi2 * 1180.0f * t ) + 0.6f * std::sin( Pi2 * 2710.0f * t ) ) * std::exp( -t * 8.0f ) *
+                std::min( 1.0f, t * 400.0f ) * 0.14f;
             break;
         case SfxE::JINGLE:
         {

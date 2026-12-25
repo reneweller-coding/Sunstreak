@@ -60,6 +60,13 @@ void setFind( LaunchOptions &o, std::string what )
         o.m_findBefore = colon == std::string::npos ? 0.0f : static_cast<float>( std::atof( what.c_str() + colon + 1 ) );
         what = what.substr( 0, colon );
     }
+    if ( what.rfind( "crossing", 0 ) == 0 )
+    {
+        // crossing[:METRES]: that far before the first level crossing
+        const size_t colon = what.find( ':' );
+        o.m_findBefore = colon == std::string::npos ? 330.0f : static_cast<float>( std::atof( what.c_str() + colon + 1 ) );
+        what = "crossing";
+    }
     if ( what.rfind( "mark:", 0 ) == 0 )
     {
         // mark:NAME or mark:NAME:METRES: that far before the landmark of this name
@@ -91,6 +98,7 @@ void setFind( LaunchOptions &o, std::string what )
                : what == "runway"     ? 18
                : what == "village"    ? 19
                : what == "mark"       ? 20
+               : what == "crossing"   ? 29
                : what == "railway"    ? 21
                : what == "railway-end" ? 22
                                       : 0;

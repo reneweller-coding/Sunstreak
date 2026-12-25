@@ -40,12 +40,14 @@ the unit tests want no errors.
 
 A few files have words of their own beside these: festivals.txt "north N" (every place at least that far north).
 
+crossings.txt (what stands at a level crossing: barriers, signs, deck) takes the most particular line, of equals the
+later one.
+
 The radio (radio.txt)
 ---------------------
 
   WHERE | STATION          the station a place plays in AUTO, where it is another than its country's (countries.txt) or
                            its genre; the most particular line wins, motorways keep theirs
-
 
 A mountain on the horizon (a step of a place block in data/places)
 ------------------------------------------------------------------
