@@ -24,6 +24,7 @@ place SAHEL | SAHEL | MALI | HAZE | TIMBUKTU
     v 0
     p COW 0.02 10 80
     v 1
+    landmark OW_ASKIA_TOMB 55 100
 
 place GOLD_COAST | GOLD COAST | GHANA | TROPICAL
     fields 0.3 78A048 98B058 88A050
@@ -44,6 +45,9 @@ place GOLD_COAST | GOLD COAST | GHANA | TROPICAL
     p BANANA 0.06 3 40
     p BROADLEAF 0.05 4 60
     c 3E7A34
+    landmark OW_CAPE_FORT 60 120
+    landmark OW_POSUBAN 18 34
+    once 2
 
 place CONGO_BASIN | CONGO BASIN | DR CONGO | HAZE | TSHOPO
     rain 0.2

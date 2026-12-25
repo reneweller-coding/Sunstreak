@@ -140,6 +140,9 @@ place PALMYRA | PALMYRA | SYRIA | DESERT
     c D8B888
     v 1
     p ADOBE 0.01 8 60
+    landmark OW_PALMYRA_TOWER_TOMBS 60 120
+    once 2
+    landmark OW_FAKHR_CASTLE 180 240
 
 place CYPRUS | TROODOS | CYPRUS | NOON
     local ΤΡΟΟΔΟΣ
