@@ -353,3 +353,14 @@ valley flowers | place:CAJAMARCA | all | flowers_yellow | 0.2
 sand tufts | place:PIURA | all | tuft_dry | 0.12
 hill flowers | place:LOJA | all | flowers_orange | 0.12
 savanna grass | place:RUPUNUNI | all | grass_gold | 0.45
+# --- Fill R18
+yoruba wild ginger | place:YORUBALAND | all | ginger | 0.2
+igbo ferns | place:IGBOLAND | all | fern | 0.3
+mambilla pasture flowers | place:MAMBILLA | all | flowers_white | 0.2
+mambilla daisies | place:MAMBILLA | all | flowers_yellow | 0.15
+benue tall grass | place:BENUE | all | pampas | 0.08
+borno dry tufts | place:BORNO | all | tuft_dry | 0.2
+volta lantana | place:VOLTA | all | flowers_orange | 0.2
+man broad leaves | place:MAN_MOUNTAINS | all | broadleaf | 0.3
+lagoon creepers | place:LAGOON_COAST | all | flowers_purple | 0.1
+baoule elephant grass | place:BAOULE | all | grass_gold | 0.3

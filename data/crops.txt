@@ -1554,3 +1554,29 @@ lime orchards | place:PIURA | all | lemons | 0.35
 coffee | place:LOJA | all | coffee_bushes | 0.3
 sugar cane | place:LOJA | all | sugar_cane | 0.15
 maize | place:LOJA | 1-5 | maize | 0.3
+# --- Fill R18
+cocoa groves | place:YORUBALAND | all | cocoa | 0.9
+green maize | place:YORUBALAND | 5-8 | maize | 0.25
+oil palm groves | place:IGBOLAND | all | oil_palms | 0.6
+igbo cassava | place:IGBOLAND | all | cassava | 0.5
+tea gardens | place:MAMBILLA | all | tea | 1.0
+pasture | place:MAMBILLA | all | meadow | 1.0
+plateau potatoes | place:MAMBILLA | 4-8 | potatoes | 0.25
+benue yam mounds | place:BENUE | 4-11 | yams | 0.8
+benniseed | place:BENUE | 7-9 | soya | 0.4
+ripe benniseed | place:BENUE | 10-11 | soya_ripe | 0.4
+benue oranges | place:BENUE | all | oranges | 0.4
+benue rice | place:BENUE | 6-10 | rice | 0.25
+borno millet | place:BORNO | 7-9 | millet | 1.0
+borno sorghum | place:BORNO | 9-11 | sorghum | 0.4
+volta maize | place:VOLTA | 4-8 | maize | 0.4
+volta cassava | place:VOLTA | all | cassava | 0.4
+volta rice | place:VOLTA | 7-10 | rice | 0.25
+man coffee | place:MAN_MOUNTAINS | all | coffee_bushes | 0.8
+upland rice | place:MAN_MOUNTAINS | 6-9 | rice | 0.5
+ripe upland rice | place:MAN_MOUNTAINS | 10-11 | rice_gold | 0.6
+lagoon pineapples | place:LAGOON_COAST | all | pineapples | 1.0
+lagoon coconuts | place:LAGOON_COAST | all | coconuts | 0.6
+baoule cotton | place:BAOULE | 10-12 | cotton | 1.0
+baoule cotton plants | place:BAOULE | 7-9 | soya | 0.5
+baoule yams | place:BAOULE | 5-11 | yams | 0.4

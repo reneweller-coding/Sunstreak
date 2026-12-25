@@ -319,3 +319,11 @@ walls dust 0.3 | place:PIURA
 walls damp 0.3 | place:PARIA
 fresh 85 | place:SANTANDER
 cars 60 0.35 | place:ALTO_PARANA, place:RUPUNUNI, place:CONCEPCION_PARAGUAY
+
+# --- Fill R18
+walls dust 0.3 | place:BORNO
+walls damp 0.3 | place:LAGOON_COAST, place:IGBOLAND, place:MAN_MOUNTAINS
+walls dust 0.2 | place:YORUBALAND, place:BENUE, place:BAOULE
+fresh 85 | place:VOLTA, place:MAMBILLA, place:IGBOLAND
+cars 55 0.3 | place:BORNO, place:MAN_MOUNTAINS, place:MAMBILLA, place:IGBOLAND, place:BENUE
+cars 35 0.2 | place:VOLTA, place:LAGOON_COAST, place:BAOULE, place:YORUBALAND
