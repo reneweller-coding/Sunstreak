@@ -556,3 +556,11 @@ HEX      | place:COCHABAMBA | B09A88 8A7464 | size=0.35
 SETTS    | place:CORDOBA | 9A8E82 6E645A | size=0.4
 TILES    | place:MENDOZA_CITY | B8705A 8E5040 | size=0.2
 TILES    | place:SAN_MIGUEL_DE_TUCUMAN | C8BCA8 8E8272 | size=0.2
+# --- Fill M15
+SETTS    | place:NIZHNY_NOVGOROD | A89C90 80746A | size=0.3
+TILES    | place:SAMARA | BCB0A0 948A7C | size=0.35
+HEX      | place:UFA | B0A89C 8A8278 | size=0.4
+SLABS    | place:PERM | 9A9A9A 767676 | size=0.6
+BRICK    | place:SARATOV | A87460 86584A | size=0.3
+SLABS    | place:CHELYABINSK | ACA4A0 867E7C | size=0.9
+TILES    | place:KRASNODAR | C8A488 A07E66 | size=0.3

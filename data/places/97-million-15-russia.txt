@@ -3,97 +3,200 @@
 place NIZHNY_NOVGOROD | NIZHNY NOVGOROD | RUSSIA | WINTER | VOLGA
     local Нижний Новгород
     town
+    sea 0 1 -6
+    fresh
+    water 5A6E7A
+    hills 10 9 6
     land 7E9258 748850 88946A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.35 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
+    p PANEL_BLOCK 0.04 30 160
+    p BIRCH 0.04 4 60
+    p BROADLEAF 0.03 6 60
     c 5E9440
+    once 5
+    landmark FL_NIZ_KREMLIN_WALLS 40 62
+    once 3
+    landmark FL_NIZ_CHKALOV_STAIRS 30 45
+    once 4
+    landmark FL_NIZ_STROGANOV_CHURCH 22 34
+    once 3
+    landmark FL_NIZ_FAIR_HOUSE 30 45
+    scatter NESTING_DOLL_STALL 0.012 3 8 1 1
+    scatter CITY_KIOSK 0.008 3 6 1 1
+    scatter HYDROFOIL_BOAT 0.002 40 90
 
 place SAMARA | SAMARA | RUSSIA | MORNING | VOLGA
     local Самара
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -6
+    fresh
+    water 5A7C90
+    ranges 4E6A46 6E8468 4
+    land 8A9656 7C8A50 94985E
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.35 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
+    p PANEL_BLOCK 0.04 30 160
+    p POPLAR 0.04 4 60
+    p BROADLEAF 0.04 5 60
     c 5E9440
+    once 4
+    landmark FL_SAM_DRAMA_THEATRE 26 40
+    once 3
+    landmark FL_SAM_ELEPHANT_DACHA 20 32
+    once 3
+    landmark FL_SAM_OLD_BREWERY 32 48
+    scatter RIVER_CRUISER 0.002 30 80
+    scatter SHASHLIK_MANGAL 0.008 4 9 1 1
+    scatter CITY_KIOSK 0.008 3 6 1 1
 
 place UFA | UFA | RUSSIA | GOLDEN | VOLGA
     local Уфа
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -8
+    fresh
+    water 4E6458
+    hills 10 10 8
+    land 6E9250 648646 789A58
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.35 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.04 30 160
+    p BROADLEAF 0.06 4 60
+    c 5A8C3A
+    p BIRCH 0.03 8 80
+    once 5
+    landmark FL_UFA_LALA_TULPAN 40 60
+    once 3
+    landmark FL_UFA_FIRST_MOSQUE 24 36
+    once 3
+    landmark FL_UFA_TRADING_ROWS 24 36
+    scatter HONEY_STAND 0.006 4 10 1 1
+    scatter TATAR_HOUSE 0.012 14 60
+    c 4A8A6A 7A4438
+    scatter CITY_KIOSK 0.006 3 6 1 1
 
 place PERM | PERM | RUSSIA | WINTER | VOLGA
     local Пермь
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -8
+    fresh
+    water 465866
+    hills 8 8 6
+    land 5E7C48 547040 688450
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.35 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.04 30 160
+    p SPRUCE 0.06 8 90
+    p BIRCH 0.05 4 60
+    once 4
+    landmark FL_PERM_CATHEDRAL 34 50
+    once 3
+    landmark FL_PERM_OPERA_HOUSE 26 40
+    once 3
+    landmark FL_PERM_ROTUNDA 20 32
+    once 3
+    landmark FL_PERM_MESHKOV_HOUSE 18 28
+    scatter RIVER_CRUISER 0.0015 30 80
+    scatter CITY_KIOSK 0.008 3 6 1 1
+    scatter SMALL_SOVIET_BUS 0.004 3.5 5 1 1
 
 place SARATOV | SARATOV | RUSSIA | NOON | VOLGA
     local Саратов
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -6
+    fresh
+    water 547890
+    hills 8 6 5
+    land 9A9A5C 8E8E52 A29C66
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.35 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.04 30 160
+    p BROADLEAF 0.05 4 50
+    c 5E8A3C
+    p POPLAR 0.02 5 60
+    once 4
+    landmark FL_SRT_CONSERVATORY 26 40
+    once 3
+    landmark FL_SRT_COVERED_MARKET 24 36
+    once 3
+    landmark FL_SRT_SOOTHE_CHURCH 24 36
+    scatter MELON_PILE 0.006 4 9 1 1
+    scatter BOXY_SOVIET_SEDAN 0.006 3.5 5 1 1
+    scatter CITY_KIOSK 0.008 3 6 1 1
 
 place CHELYABINSK | CHELYABINSK | RUSSIA | WINTER | URALS
     local Челябинск
     town
-    land 7E9258 748850 88946A
+    land 74885A 6A7E50 7E8E62
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.35 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.06 30 160
+    p BIRCH 0.05 4 60
+    p SPRUCE 0.03 8 80
+    p POPLAR 0.02 6 60
+    once 4
+    landmark FL_CHL_NEVSKY_CHURCH 26 40
+    once 3
+    landmark FL_CHL_OPERA_THEATRE 28 42
+    once 3
+    landmark FL_CHL_TRACTOR_GATE 26 40
+    once 2
+    landmark FL_CHL_CAMEL_COLUMN 8 14
+    scatter GARAGE_ROW 0.006 14 40
+    scatter CITY_KIOSK 0.008 3 6 1 1
+    scatter HEATING_PIPE_ARCH 0.002 8 20
 
 place KRASNODAR | KRASNODAR | RUSSIA | MORNING | SOUTHERN RUSSIA
     local Краснодар
     town
-    land 7E9258 748850 88946A
+    land 86A04C 7A9444 94A856
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.35 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.02 30 160
+    p BROADLEAF 0.08 3 40
+    c 4E8A30
+    p POPLAR 0.04 6 60
+    once 4
+    landmark FL_KRD_NEVSKY_CATHEDRAL 26 40
+    once 4
+    landmark FL_KRD_TRIUMPHAL_GATE 10 16
+    once 3
+    landmark FL_KRD_SHUKHOV_TOWER 16 28
+    scatter MELON_PILE 0.008 4 9 1 1
+    scatter SHASHLIK_MANGAL 0.005 4 9 1 1
+    scatter CITY_KIOSK 0.006 3 6 1 1

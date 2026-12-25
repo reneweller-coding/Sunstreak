@@ -349,3 +349,9 @@ place:BAREILLY  | riverside | tree=neem boats=NOUKA_BOAT
 place:MORADABAD | riverside | wall=A8684C coping=D8C8A8 boats=NOUKA_BOAT
 place:PRAYAGRAJ | riverside | wall=B89878 coping=D8C4A0 tree=none boats=NOUKA_BOAT,NOUKA_BOAT,NOUKA_BOAT
 place:NASHIK    | riverside | wall=5A544C coping=9A9286 tree=none
+# --- Fill M15
+place:NIZHNY_NOVGOROD | riverside | rail=balustrade tree=linden boats=HYDROFOIL_BOAT,CANAL_SLOOP
+place:SAMARA         | promenade | rail=painted paint=E8E4DA tree=linden beach
+place:UFA            | riverside | rail=iron tree=linden boats=CANAL_SLOOP
+place:PERM           | riverside | rail=iron tree=linden boats=HYDROFOIL_BOAT
+place:SARATOV        | riverside | rail=parapet tree=linden boats=CANAL_SLOOP,HYDROFOIL_BOAT
