@@ -9,21 +9,9 @@ shape SV_POST_DE
     drives 0.4 country pace 0.85
     # A tall yellow parcel van with a black rubbing strip.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 F8CC10
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 F8CC10 F8CC10
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
-mirrorx
-box 0.966 1.15 -0.7 0.006 0.11 1.55 26262A
+    carbody van F8CC10
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 26262A
 
 shape SV_POST_GB
     home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND
@@ -31,19 +19,7 @@ shape SV_POST_GB
     drives 0.4 country pace 0.85
     # A red post van, all one red.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 C81414
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 C81414 C81414
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
+    carbody van C81414
 
 shape SV_POST_IE
     home IRELAND
@@ -51,21 +27,9 @@ shape SV_POST_IE
     drives 0.4 country pace 0.85
     # A green post van with a pale stripe.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 14783C
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 14783C 14783C
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
-mirrorx
-box 0.966 1.15 -0.7 0.006 0.11 1.55 E8E8E0
+    carbody van 14783C
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 E8E8E0
 
 shape SV_POST_CN
     home CHINA, TAIWAN
@@ -73,21 +37,9 @@ shape SV_POST_CN
     drives 0.4 country pace 0.85
     # A dark green post van with a yellow stripe.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 0E5A34
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 0E5A34 0E5A34
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
-mirrorx
-box 0.966 1.15 -0.7 0.006 0.11 1.55 E8C828
+    carbody van 0E5A34
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 E8C828
 
 shape SV_POST_IN
     home INDIA
@@ -95,21 +47,9 @@ shape SV_POST_IN
     drives 0.4 country pace 0.85
     # A red mail van with a yellow stripe.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 B81818
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 B81818 B81818
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
-mirrorx
-box 0.966 1.15 -0.7 0.006 0.11 1.55 E8C030
+    carbody van B81818
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 E8C030
 
 shape SV_POST_BR
     home BRAZIL
@@ -117,23 +57,11 @@ shape SV_POST_BR
     drives 0.4 country pace 0.85
     # A yellow post van with deep blue along its sides.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 F8C808
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 F8C808 F8C808
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
-mirrorx
-box 0.966 1.15 -0.7 0.006 0.11 1.55 1848A8
-mirrorx
-box 0.966 0.89 -0.7 0.006 0.07 1.55 1848A8
+    carbody van F8C808
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 1848A8
+    mirrorx
+    box 0.93 0.7 -0.3 0.006 0.05 1.3 1848A8
 
 shape SV_POST_RU
     home RUSSIA, KAZAKHSTAN, BELARUS
@@ -141,23 +69,11 @@ shape SV_POST_RU
     drives 0.4 country pace 0.85
     # A white post van with a blue roof and a broad blue band.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 E8E8E4
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 E8E8E4 2458B0
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
-mirrorx
-box 0.966 1.15 -0.7 0.006 0.11 1.55 2458B0
-mirrorx
-box 0.966 0.89 -0.7 0.006 0.07 1.55 2458B0
+    carbody van E8E8E4 2458B0
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 2458B0
+    mirrorx
+    box 0.93 0.7 -0.3 0.006 0.05 1.3 2458B0
 
 shape SV_POST_TR
     home TURKEY, GREECE
@@ -165,21 +81,9 @@ shape SV_POST_TR
     drives 0.4 country pace 0.85
     # A yellow post van with a dark blue stripe.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 F8CC10
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 F8CC10 F8CC10
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
-mirrorx
-box 0.966 1.15 -0.7 0.006 0.11 1.55 1A2A6A
+    carbody van F8CC10
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 1A2A6A
 
 shape SV_POST_ORANGE
     home NETHERLANDS, FINLAND, INDONESIA
@@ -187,21 +91,9 @@ shape SV_POST_ORANGE
     drives 0.4 country pace 0.85
     # An orange post van with a white stripe.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 F07010
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 F07010 F07010
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
-mirrorx
-box 0.966 1.15 -0.7 0.006 0.11 1.55 F0F0EC
+    carbody van F07010
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 F0F0EC
 
 shape SV_POST_RED
     home PORTUGAL, POLAND, NORWAY, DENMARK, AUSTRALIA, NEW ZEALAND, THAILAND, MALAYSIA
@@ -209,19 +101,7 @@ shape SV_POST_RED
     drives 0.4 country pace 0.85
     # A red delivery van with a white roof.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 D02020
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 D02020 E8E8E4
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
+    carbody van D02020 E8E8E4
 
 shape SV_POST_WHITE_RED
     home CANADA, SOUTH KOREA
@@ -229,21 +109,9 @@ shape SV_POST_WHITE_RED
     drives 0.4 country pace 0.85
     # A white post van with a red roof and a red band.
     vehicle
-cabfront 0 1.3 1.8 0.93 0.75 0.65 EEEEEA
-headlamps 0 0.69 2.462 0.67
-box 0 0.45 2.37 0.94 0.13 0.1 2A2A2E
-mirrorx
-box 1.01 1.5 2.15 0.035 0.18 0.06 1E1E1E
-busbody 0 1.425 -0.63 0.95 0.875 1.8 EEEEEA C81C1C
-box 0 0.5 -0.2 0.68 0.1 2.15 2A2A2E
-box 0 1.425 -2.455 0.012 0.755 0.006 6A6A6A
-taillamps 0 0.77 -2.465 0.79
-mirrorx
-tyre 0.82 0.34 1.7 0.34 0.24
-mirrorx
-tyre 0.82 0.34 -1.75 0.34 0.24
-mirrorx
-box 0.966 1.15 -0.7 0.006 0.11 1.55 C81C1C
+    carbody van EEEEEA C81C1C
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 C81C1C
 
 shape SV_POST_JP
     home JAPAN
@@ -1076,7 +944,7 @@ mirrorx
 tyre 0.68 0.28 -1.1 0.28 0.16
 taillamps 0 0.58 -1.64 0.45
 
-shape SV_APE_IT
+shape SV_THREE_WHEELER_IT
     home ITALY, SAN MARINO
     drives 0.6 city pace 0.5
     drives 0.5 country pace 0.5
