@@ -343,3 +343,18 @@ oleander | place:SAOURA | 4-9 | flowers_pink | 0.08
 spring flowers | place:ORANIE | 3-6 | flowers_yellow | 0.3
 desert gourds | place:ACACUS | all | desert_yellow | 0.05
 cyclamen and asphodel | place:GREEN_MOUNTAIN | all | flowers_pink | 0.15
+
+# --- Fill R28
+bracken | place:POLISSIA | 5-10 | fern | 0.3
+heather | place:POLISSIA | 8-9 | heather | 0.3
+dry steppe grass | place:BLACK_SEA_STEPPE | 6-10 | grass_gold | 0.6
+steppe sage | place:BLACK_SEA_STEPPE | 5-7 | flowers_purple | 0.2
+fireweed | place:HIGH_COAST, place:NORTH_KARELIA | 6-8 | flowers_pink | 0.25
+mire grass | place:KAINUU | 6-9 | cotton_grass | 0.4
+forest mushrooms | place:KAINUU, place:POLISSIA | 8-9 | mushrooms | 0.1
+harebells | place:NORTH_KARELIA | 6-8 | flowers_blue | 0.2
+field poppies | place:LUBLIN | 6-7 | flowers_red | 0.3
+chamomile | place:LUBLIN, place:GREATER_POLAND | 5-8 | flowers_white | 0.2
+cornflowers | place:GREATER_POLAND | 6-8 | flowers_blue | 0.25
+dry thistle grass | place:BARAGAN | 6-10 | tuft_dry | 0.4
+thistle flowers | place:BARAGAN | 6-8 | flowers_purple | 0.15

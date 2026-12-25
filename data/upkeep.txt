@@ -308,3 +308,7 @@ fresh 75 | place:JAMSHEDPUR
 cars 45 0.3 | place:MBUJI_MAYI, place:KANANGA
 cars 25 0.2 | place:BUKAVU, place:LUBUMBASHI
 fresh 75 | place:GQEBERHA, place:BENGUELA, place:BUJUMBURA
+
+# --- Fill R28
+walls dust 0.2 | place:BLACK_SEA_STEPPE, place:BARAGAN
+fresh 85 | place:HIGH_COAST, place:NORTH_KARELIA, place:GREATER_POLAND

@@ -1536,3 +1536,27 @@ apple orchard | place:GREEN_MOUNTAIN | 6-10 | apples | 0.60
 grapes | place:GREEN_MOUNTAIN | 5-9 | vines | 0.40
 barley | place:GREEN_MOUNTAIN | 4-5 | barley | 0.40
 ripe barley | place:GREEN_MOUNTAIN | 6-7 | wheat | 0.40
+
+# --- Fill R28
+hay meadows | place:POLISSIA | 4-10 | meadow | 0.80
+rye | place:POLISSIA | 6-7 | rye | 0.30
+potatoes | place:POLISSIA | 6-9 | potatoes | 0.30
+sunflowers | place:BLACK_SEA_STEPPE | 6-8 | sunflowers | 1.00
+ripe wheat | place:BLACK_SEA_STEPPE | 6-7 | wheat | 0.60
+melons | place:BLACK_SEA_STEPPE | 6-9 | melons | 0.25
+hay meadows | place:HIGH_COAST | 4-10 | meadow | 0.90
+oats | place:KAINUU | 6-8 | oats | 0.25
+hay meadows | place:KAINUU | 5-9 | meadow | 0.90
+ripe rye | place:NORTH_KARELIA | 6-8 | rye | 0.80
+hay meadows | place:NORTH_KARELIA | 5-9 | meadow | 0.40
+hops | place:LUBLIN | 5-9 | hops | 0.35
+tobacco | place:LUBLIN | 6-9 | tobacco | 0.30
+ripe wheat | place:LUBLIN | 6-8 | wheat | 0.40
+strawberries | place:LUBLIN | 5-7 | strawberries | 0.20
+poppies | place:LUBLIN | 6-7 | poppies | 0.10
+cabbages | place:GREATER_POLAND | 6-10 | cabbages | 0.60
+ripe rye | place:GREATER_POLAND | 6-7 | rye | 0.60
+sugar beet | place:GREATER_POLAND | 6-10 | sugar_beet | 0.30
+black earth | place:BARAGAN | all | ploughed | 0.60
+ripe wheat | place:BARAGAN | 6-7 | wheat | 0.50
+maize | place:BARAGAN | 7-9 | maize | 0.40
