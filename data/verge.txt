@@ -580,3 +580,10 @@ Perigord meadow flowers | place:PERIGORD | 5-8 | flowers_yellow | 0.2
 Galician hydrangeas | place:RIAS_BAIXAS | 6-9 | flowers_blue | 0.3
 bracken of the inlets | place:RIAS_BAIXAS | all | fern | 0.12
 dry thistles of the sierra | place:MAESTRAZGO | all | tuft_dry | 0.35
+# --- Open country (package 112)
+dry forest scrub | place:YUCATAN | all | scrub_green | 0.18
+dry forest grass | place:YUCATAN | all | grass_dry | 0.2
+field edge grass | place:SINALOA | all | grass_dry | 0.3
+jungle ferns | place:NAYARIT | all | fern | 0.25
+thorn scrub | place:TAMAULIPAS | all | scrub_grey | 0.18
+ripe grass | place:TAMAULIPAS | all | grass_gold | 0.35
