@@ -14,6 +14,7 @@
 #include "StreetBake.h"
 #include "Car.h"
 #include "Climate.h"
+#include "Clubs.h"
 #include "Config.h"
 #include "Crash.h"
 #include "Critters.h"
@@ -44,6 +45,7 @@
 #include "Relief.h"
 #include "Regions.h"
 #include "Riders.h"
+#include "Rockers.h"
 #include "Rocks.h"
 #include "ScriptNames.h"
 #include "EndWall.h"
@@ -2556,6 +2558,43 @@ int main( int argc, char **argv )
                          combos.size(), nearMost, farMost );
             check( adults, "only grown-ups ride" );
             check( stands && nearMost <= 9000 && farMost <= 2500, "every two-wheeler stands on two wheels, in triangles" );
+        }
+        {   // The motorcycle clubs: the file reads, every club rides somewhere, no two share a name, a member builds.
+            std::set<std::string> names;
+            std::vector<bool>     rides( clubs().size(), false );
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+                for ( int c : clubsAt( place ) ) rides[static_cast<size_t>( c )] = true;
+            }
+            bool everywhere = true, short_ = true;
+            for ( size_t c = 0; c < clubs().size(); ++c )
+            {
+                names.insert( clubs()[c].m_name );
+                short_ = short_ && clubs()[c].m_name.size() <= 14 && clubs()[c].m_from.size() <= 14;
+                if ( !rides[c] ) std::printf( "      %s rides nowhere\n", clubs()[c].m_name.c_str() );
+                everywhere = everywhere && rides[c];
+            }
+            check( clubErrors() == 0 && clubs().size() >= 26, "data/clubs.txt reads without errors" );
+            check( everywhere, "every club has a place where it rides" );
+            check( names.size() == clubs().size() && short_, "no two clubs share a name, and every name fits its patch" );
+            size_t nearMost = 0, farMost = 0, patchMost = 0;
+            for ( int c = 0; c < static_cast<int>( clubs().size() ); ++c )
+                for ( int v = 0; v < ClubVariants; ++v )
+                {
+                    const Ride ride = makeClubRide( c, FleetE::NORTH_AMERICA, v );
+                    MeshBuilder near, far, plain, member;
+                    buildRide( near, ride, CarDetailE::NEAR, true );
+                    buildRide( far, ride, CarDetailE::FAR, true );
+                    nearMost = std::max( nearMost, near.triangleCount() );
+                    farMost = std::max( farMost, far.triangleCount() );
+                    buildFigure( ride.m_look[0], plain );
+                    buildClubMember( ride.m_look[0], c, member, FigureDetailE::NEAR );
+                    patchMost = std::max( patchMost, member.triangleCount() - std::min( member.triangleCount(), plain.triangleCount() ) );
+                }
+            std::printf( "      club riders: near %zu far %zu triangles, waistcoat and patch up to %zu\n", nearMost, farMost,
+                         patchMost );
+            check( nearMost <= 10000 && farMost <= 2500, "a club member on the machine keeps to its triangles" );
         }
         {   // The motorcycles: their shapes keep to their sizes, the pieces put together are the same machine, only the
             // wheels spin, and the rider holds the grips.
