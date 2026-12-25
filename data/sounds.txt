@@ -383,3 +383,12 @@ ship_horn      | place:KHULNA | town | any | 0.08 | 0.35 | 700
 ship_horn | place:STOCKTON, place:PORTLAND | town | any | 0.10 | 0.45 | 900
 mission_bell | place:TUCSON, place:EL_PASO | town | day,dusk | 0.15 | 0.45 | 500
 church_bells | place:SACRAMENTO | town | day | 0.10 | 0.40 | 500
+
+# --- Fill M03
+rooster | place:TAMPA | town | dawn,day,dusk | 0.35 | 0.40 | 200
+ship_horn | place:TAMPA, place:JACKSONVILLE | town | any | 0.08 | 0.45 | 900
+seagulls | place:PALM_BAY, place:CAPE_CORAL | town | dawn,day,dusk | 0.20 | 0.40 | 250
+frogs | place:PALM_BAY | town | dusk,night | 0.30 | 0.40 | 200
+wind_chimes | place:CAPE_CORAL | town | day,dusk | 0.15 | 0.40 | 130
+church_bells | place:RALEIGH, place:CHARLOTTE | town | day | 0.08 | 0.40 | 500
+parrots | place:ORLANDO | town | dawn,day | 0.10 | 0.35 | 200

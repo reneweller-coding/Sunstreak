@@ -115,3 +115,8 @@ fresh 80 | place:SARGODHA, place:SIALKOT
 # --- Fill M02
 walls damp 0.3 | place:PORTLAND
 walls dust 0.35 | place:TUCSON, place:EL_PASO
+
+# --- Fill M03
+fresh 90 | place:CAPE_CORAL, place:PALM_BAY
+walls damp 0.25 | place:TAMPA, place:JACKSONVILLE
+walls damp 0.15 | place:ORLANDO

@@ -288,3 +288,10 @@ place:SACRAMENTO | riverside | rail=iron tree=plane
 place:STOCKTON | harbour | boats=FL_STK_HOUSEBOAT,CANAL_SLOOP
 place:PORTLAND | riverside | rail=iron tree=maple
 place:EDMONTON | riverside | rail=iron tree=linden
+
+# --- Fill M03
+place:TAMPA | promenade | rail=balustrade width=8 tree=palm
+place:ORLANDO | promenade | rail=iron tree=palm boats=FL_ORL_SWAN_BOAT
+place:JACKSONVILLE | riverside | rail=iron tree=palm
+place:PALM_BAY | lagoon | tree=palm
+place:CAPE_CORAL | canal | rail=seawall tree=palm canal=26

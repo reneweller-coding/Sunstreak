@@ -1180,3 +1180,14 @@ tree | place:EL_PASO, place:TUCSON | PALM
 tree | place:EDMONTON | POPLAR*2 LINDEN
 lamp | place:TUCSON, place:EL_PASO | PLAIN
 wires | place:PORTLAND | loose tram
+
+# --- Fill M03
+tree | place:ATLANTA | MAPLE*2 CHERRY
+tree | place:TAMPA, place:PALM_BAY, place:CAPE_CORAL | PALM
+tree | place:ORLANDO, place:JACKSONVILLE | PLANE*2 PALM
+tree | place:CHARLOTTE | PLANE*3 LINDEN
+tree | place:RALEIGH | LINDEN*2 MAPLE
+lamp | place:TAMPA | LAMP_GLOBES | reach=0
+lamp | place:ORLANDO | LAMP_CANDELABRA | reach=0
+wires | place:ATLANTA, place:PALM_BAY | loose
+wires | place:CAPE_CORAL | none
