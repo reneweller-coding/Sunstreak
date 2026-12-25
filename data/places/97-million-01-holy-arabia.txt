@@ -3,139 +3,292 @@
 place MECCA | MECCA | SAUDI ARABIA | DESERT | MECCA
     local مكة المكرمة
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    peak horn 24 9 7 4E3E36 4E3E36 1
+    ranges 4A3A32 8A7468 16
+    land 7E6656 6E5A4C 8C7462
+    verge 937C66
+    hills 46 30 12
+    tunnels 0.07
+    bridges 0.06 BEAM
+    drive 4 1.4 0.97 0
+    bends 0.4 0.35 0.3
+    lamps 32
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c DCC8A4 6A4426
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.01 110 230
+    c D4C4A4 3A7A5A
+    p ROCK 0.08 40 200 1.5 4.0
+    c 5A483E
+    p BOULDER 0.03 60 220 2.0 4.0
+    c 4E3E36
+    p DATE_PALM 0.025 3 12
+    landmark FL_MC_CLOCK 52 80
+    once 11
+    landmark FL_MC_ROCKS 70 130
+    once 16
+    landmark FL_MC_MINARETS 36 60
+    once 3
+    landmark FL_MC_BUSES 6 9
+    once 4
+    scatter SABIL_WATER_JARS 0.004 3 8
+    scatter STAND_DATES 0.002 3 7
+    scatter DT_DALLAH 0.004 2 4
+    scatter AIRCON_BUS_SHELTER 0.003 2 4
 
 place MEDINA | MEDINA | SAUDI ARABIA | DESERT | MEDINA
     local المدينة المنورة
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    peak ridge -22 30 5 8A5440 8A5440 1
+    ranges 5A463C 9A8274 9
+    land B09874 A28A68 BCA682
+    verge B8A07C
+    drive 4 1.4 0.98 0
+    bends 0.25 0.25 0.1
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 40
+    c EADCC0 8A6A44
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p DATE_PALM 0.16 3 60
+    p PALM 0.04 2 8
+    p LAVA_ROCK 0.04 30 200 1.0 2.5
+    c 2E2A28
+    landmark FL_MD_MOSQUE 60 100
+    once 4
+    landmark FL_MD_UMBRELLAS 20 34
+    once 3
+    landmark FL_MD_QUBA 30 55
+    once 2
+    scatter STAND_DATES 0.004 3 7
+    scatter RG_DATE_SACKS 0.003 3 8
+    scatter SABIL_WATER_JARS 0.003 3 8
+    scatter DATE_HARVEST 0.002 20 70
 
 place NAJAF | NAJAF | IRAQ | DESERT | NAJAF
     local النجف
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land C8AC7C BA9E70 D2B88A
+    verge CCB084
+    drive 3 1.15 0.97 0
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.22 4 40
+    c C8A468 7A522E
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p DATE_PALM 0.03 4 50
+    p DUNE 0.006 150 300 0.6 1.2
+    c D4B880
+    landmark FL_NJ_SHRINE 40 70
+    once 4
+    landmark FL_NJ_KUFA 34 60
+    once 2
+    landmark FL_NJ_SOUK 7 11
+    once 3
+    scatter TANNUR_BAKER 0.005 2 6
+    scatter DT_TEA_URN 0.006 2 4
+    scatter SABIL_WATER_JARS 0.004 3 8
 
 place KARBALA | KARBALA | IRAQ | DESERT | KARBALA
     local كربلاء
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land B8A474 AA9668 C4B082
+    verge B4A478
+    drive 3 1.15 0.97 0
+    bends 0.3 0.3 0.1
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 36
+    c DCC8A0 2A8AA0
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p DATE_PALM 0.14 4 120
+    p PALM 0.05 2 9
+    landmark FL_KB_SHRINES 36 64
+    once 4
+    landmark FL_KB_GATE 12 16
+    once 2
+    landmark FL_KB_REST 9 16
+    once 3
+    scatter STAND_DATES 0.002 3 7
+    scatter DT_TEA_URN 0.006 2 4
+    scatter POMEGRANATE_STALL 0.004 2 6
+    scatter SABIL_WATER_JARS 0.004 3 8
 
-place DAMMAM | DAMMAM | SAUDI ARABIA | DESERT | EASTERN PROVINCE
+place DAMMAM | DAMMAM | SAUDI ARABIA | NOON | EASTERN PROVINCE
     local الدمام
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 0 1 -3
+    water 1E8AA4
+    land D8C8A0 CCBC94 E0D2AE
+    verge DCCCA8
+    drive 4 1.4 0.99 0
+    bends 0.2 0.2 0.05
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 36
+    c EEE6D4 2A6A9A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.02 30 160
+    c 8AA0B0
+    p PALM 0.1 2 26
+    p DATE_PALM 0.03 4 40
+    landmark FL_DM_WATER_TOWER 60 110
+    once 3
+    floating
+    landmark FL_DM_PAVILION 10 18
+    once 2
+    landmark FL_DM_FISH 10 18
+    once 2
+    scatter OF_DHOW 0.004 30 100
+    floating
+    scatter SHAWARMA_STAND 0.004 2 6
+    scatter DT_GULF_COOLER 0.003 2 4
 
 place HOFUF | HOFUF | SAUDI ARABIA | DESERT | EASTERN PROVINCE
     local الهفوف
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land C8A470 BA9664 D2B07E
+    verge 9A9A5A
+    hills 9 8 3
+    drive 3 1.1 0.98 0
+    bends 0.3 0.3 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 36
+    c E8D8B4 6A4426
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p DATE_PALM 0.34 3 140
+    p REEDS 0.02 3 10
+    p BUTTE 0.004 150 300 0.3 0.6
+    c B87848
+    landmark FL_HF_QASR 40 70
+    once 2
+    landmark FL_HF_QARAH 60 120
+    once 3
+    landmark FL_HF_GATE 10 18
+    once 2
+    scatter STAND_DATES 0.004 3 7
+    scatter RG_DATE_SACKS 0.003 3 8
+    scatter DATE_HARVEST 0.003 15 70
 
-place KHAMIS_MUSHAIT | KHAMIS MUSHAIT | SAUDI ARABIA | DESERT | ASIR
+place KHAMIS_MUSHAIT | KHAMIS MUSHAIT | SAUDI ARABIA | MORNING | ASIR
     local خميس مشيط
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    ranges 5A5A48 9A9A88 12
+    land 98885C 8C7C52 A49268
+    verge 8A8A56
+    hills 30 18 10
+    drive 3 1.1 0.96 0
+    bends 0.45 0.4 0.3
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 36
+    c DCC49C 8A3A2A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p CEDAR 0.05 6 120
+    p SHRUB 0.1 3 60
+    c 6A7A40
+    p ROCK 0.05 6 90
+    c 7A6A58
+    landmark FL_KM_DALLAH 14 24
+    once 2
+    landmark FL_KM_HOSN 18 40
+    once 4
+    landmark FL_KM_MOSQUE 26 46
+    once 2
+    scatter DT_DALLAH 0.004 2 4
+    scatter STAND_DATES 0.002 3 7
+    scatter CAMEL_WARNING_SIGN 0.001 2 4
 
-place BASRA | BASRA | IRAQ | DESERT | BASRA
+place BASRA | BASRA | IRAQ | HAZE | BASRA
     local البصرة
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sea 0 1 -2.5
+    fresh
+    water 6A7858
+    land B4A078 A6926C C0AC86
+    verge 8A9058
+    drive 3 1.15 0.97 0
+    bends 0.3 0.3 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 34
+    c C49A64 5A3418
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p DATE_PALM 0.2 3 90
+    p REEDS 0.05 2 8
+    landmark FL_BS_CLOCK 14 24
+    once 2
+    landmark FL_BS_POET 8 12
+    once 2
+    landmark FL_BS_STADIUM 80 140
+    once 2
+    scatter OF_DHOW 0.004 25 90
+    floating
+    scatter ABRA_BOAT 0.004 14 60
+    floating
+    scatter DT_BAGHDAD_MASGOUF 0.002 2 6
+    scatter DT_TEA_URN 0.005 2 4
 
 place MOSUL | MOSUL | IRAQ | GOLDEN | NINEVEH
     local الموصل
     town
-    land 7E9258 748850 88946A
+    sea 1 0 -3
+    fresh
+    water 4A7A6A
+    land 90985C 848C54 9AA066
+    verge 8A9A54
+    hills 10 9 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 36
+    c DCD0B4 8A9094
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 4 70
+    c 5A8A3A
+    p POPLAR 0.02 6 60
+    p CYPRESS 0.012 5 40
+    landmark FL_MS_HADBA 30 54
+    once 3
+    landmark FL_MS_CLOCK 16 28
+    once 2
+    landmark FL_MS_BASHTAPIA 26 44
+    once 2
+    scatter DT_TEA_URN 0.005 2 4
+    scatter TANNUR_BAKER 0.004 2 6
+    scatter SHAWARMA_STAND 0.004 2 6
+    scatter ABRA_BOAT 0.002 14 60
+    floating
 
 place ERBIL | ERBIL | IRAQ | HAZE | ERBIL
     local هەولێر
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    ranges 7A7A68 B0AC9C 8
+    land A49A68 968C5E B0A674
+    verge 9A9A60
+    drive 4 1.35 0.98 0
+    bends 0.35 0.3 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 36
+    c C89858 2A6A4A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.008 80 220
+    c 7A9AB0
+    p PINE 0.02 4 50
+    p BROADLEAF 0.04 4 50
+    c 5A8A3A
+    landmark FL_EB_CITADEL 50 90
+    once 4
+    landmark FL_EB_MINARET 18 30
+    once 2
+    landmark FL_EB_QAYSARI_CLOCK 12 20
+    once 2
+    scatter RI_KURD_POMEGRANATES 0.004 2 6
+    scatter DT_TEA_URN 0.005 2 4
+    scatter SHAWARMA_STAND 0.003 2 6
+    scatter SHISHA_CAFE 0.003 3 8

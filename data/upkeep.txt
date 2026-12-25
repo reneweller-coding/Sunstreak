@@ -106,3 +106,9 @@ walls damp 0.35 | place:SARAWAK, place:SEPIK
 walls dust 0.3 | place:MADURA, place:ILOCOS
 cars 60 0.35 | place:SEPIK, place:FLORES, place:SARAWAK
 fresh 80 | place:BATANES, place:SIARGAO
+
+# --- Fill M01
+fresh 80 | place:MECCA, place:MEDINA, place:ERBIL
+fresh 72 | place:DAMMAM, place:KHAMIS_MUSHAIT, place:MOSUL
+cars 30 0.25 | place:MECCA, place:MEDINA, place:DAMMAM
+walls dust 0.3 | place:NAJAF, place:KARBALA

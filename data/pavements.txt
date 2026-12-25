@@ -464,3 +464,15 @@ SLABS    | place:ATHENS         | D8D2C4 ACA698 | size=0.6
 WAVES    | place:LISBON | E8E4D8 3A3A3E | size=0.9
 TILES    | place:BARCELONA | B8B4AC A8A49C | size=0.6
 SETTS    | place:MADRID, place:SANTIAGO | C0B8A8 A89E8C | size=0.5
+
+# --- Fill M01
+SLABS    | place:MECCA | DCD6C8 A8A090 | size=0.8
+TERRAZZO | place:MEDINA | E4DCCC B8AC98 | size=1.0
+BRICK    | place:NAJAF | C8A878 9A7A50 | size=0.3
+CHECKER  | place:KARBALA | D8CCB0 B4A484 | size=0.6
+HEX      | place:DAMMAM | D4C4A4 A89878 | size=0.4
+SETTS    | place:HOFUF | C8A878 9A7C54 | size=0.3
+CONCRETE | place:KHAMIS_MUSHAIT | B4A890 8C806C | size=1.4
+TILES    | place:BASRA | C0A880 8A6A50 | size=0.35
+SLABS    | place:MOSUL | D4CCB8 8A9094 | size=0.55
+BRICK    | place:ERBIL | C89C68 9A6A44 | size=0.3

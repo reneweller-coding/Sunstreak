@@ -1458,3 +1458,10 @@ code place:SENDAI | 仙台:850 宮城:90 福島:20 品川:10
 code place:HIROSHIMA | 広島:850 福山:90 山口:30 岡山:20 品川:10
 code place:SURABAYA | L:760 W:150 N:30 S:30 AG:30
 code place:GEORGE_TOWN | P:850 W:50 K:50 A:50
+
+# --- Fill M01
+code place:MOSUL | 12:900 22:100
+code place:BASRA | 14:900 11:100
+code place:KARBALA | 19:850 11:100 28:50
+code place:ERBIL | 22:900 21:100
+code place:NAJAF | 28:850 19:100 11:50

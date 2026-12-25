@@ -1154,3 +1154,15 @@ tree      | place:SAN_FRANCISCO | PLANE*3 PALM
 tree      | place:NOVOSIBIRSK, place:VOLGOGRAD | POPLAR*2 LINDEN
 # --- Detail 8
 tree      | place:MEXICO_CITY | JACARANDA*4 PALM
+
+# --- Fill M01
+lamp       | place:MEDINA, place:KARBALA, place:NAJAF | LAMP_GLOBES | reach=0
+wires      | place:MECCA, place:MEDINA, place:DAMMAM, place:KHAMIS_MUSHAIT, place:HOFUF | none
+wires      | place:MOSUL, place:ERBIL | tidy
+wires      | place:NAJAF, place:KARBALA, place:BASRA | tangle
+tree       | place:MECCA | PALM
+tree       | place:MOSUL, place:ERBIL | CYPRESS PALM
+tree       | place:KHAMIS_MUSHAIT | none
+furniture  | place:MECCA, place:MEDINA | DT_GULF_COOLER*3 WATER_JARS BOLLARDS_STONE*2 BINS_SORTED BENCH_STONE
+furniture  | place:NAJAF, place:KARBALA | WATER_JARS*3 DT_TEA_URN*2 BENCH_WOOD*2 BIN_IRON
+furniture  | place:ERBIL, place:MOSUL | BENCH_WOOD*2 PLANTER_FLOWERS*2 DT_TEA_URN BIN_IRON
