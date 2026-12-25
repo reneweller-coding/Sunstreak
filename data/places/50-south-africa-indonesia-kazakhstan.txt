@@ -131,6 +131,9 @@ place JAKARTA | JAKARTA | INDONESIA | HAZE | JAKARTA
     pastel
     p PALM 0.08 2 20
     landmark MONAS 70 120
+    landmark OW_JAKARTA_ISTIQLAL 60 100
+    landmark OW_JAKARTA_CATHEDRAL 28 44
+    landmark OW_JAKARTA_CITY_HALL 26 40
     scatter STILT_HOUSE 0.03 8 80
     c 7A5A3A 6A5030
 

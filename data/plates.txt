@@ -1517,3 +1517,9 @@ code place:NANYANG | 豫R:940 豫A:30 豫F:30
 code place:XINXIANG | 豫G:940 豫A:30 豫F:30
 code place:KAIFENG | 豫B:940 豫A:30 豫F:30
 code place:ANYANG | 豫E:940 豫A:30 豫F:30
+
+# --- Own C7
+# Khyber Pakhtunkhwa: two letters and three or four figures, the province on the plate (facts after the English Wikipedia).
+plate region:PAKISTAN/KHYBER PAKHTUNKHWA | AA-999:4 AA-9999:3 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC KPK ink 141414; emboss
+plate region:PAKISTAN/KHYBER PAKHTUNKHWA | AA-999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi truck bus
+plate region:PAKISTAN/KHYBER PAKHTUNKHWA | AA/9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
