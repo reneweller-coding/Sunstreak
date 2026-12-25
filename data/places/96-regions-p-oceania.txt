@@ -1,99 +1,250 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-p.txt).
 
 place GIPPSLAND | GIPPSLAND | AUSTRALIA | MORNING | VICTORIA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    land 4E8A30 42782A 5C9A38
+    verge 8A4A30
+    hills 30 12 10
+    ranges 4A6A62 90AAB0 10
+    drive 2 0.25 0.95 6
+    bends 0.55 0.5 0.5
+    fields 0.4 4E8A30 6AA040 8A4A30
+    p EUCALYPTUS 0.04 12 160
+    p BROADLEAF 0.04 10 140
+    c 3E6A38
+    p COW 0.03 9 90
+    v 1
+    p COTTAGE 0.01 12 70
+    scatter RG_GIPPS_GUMS 0.02 10 90
+    scatter RG_SPUD_BAGS 0.008 8 10
+    scatter RG_CALF_PENS 0.008 9 20
+    landmark RG_MILKING_SHED 20 45
+    once 4
+    landmark RG_GIPPS_HALL 14 26
+    once 2
+    landmark RG_GIPPS_GUMS 14 40
+    once 4
+    landmark SILAGE_BALES 10 30
+    once 4
 
 place CAPE_YORK | CAPE YORK | AUSTRALIA | HAZE | QUEENSLAND
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land 80723E 726434 8E7E48
+    verge A8502C
+    road A0583A C89070
+    hills 4 2 1
+    ranges 6A6A6A A0A8B0 4
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.25 0.25 0.15
+    fields 0
+    p EUCALYPTUS 0.14 8 160
+    c 5E7A42
+    p GRASS_TUFT 0.35 1 50
+    p PALM 0.01 9 100
+    p COTTAGE 0.003 14 70
+    scatter RG_MAGNETIC_MOUNDS 0.03 10 80
+    scatter RG_CATHEDRAL_MOUND 0.035 8 60
+    scatter RG_CREEK_POST 0.008 8 9
+    scatter RG_CY_CAMP 0.005 9 16
+    landmark RG_BOULDER_PILE 70 150
+    once 3
+    landmark RG_CY_ROADHOUSE 16 30
+    once 2
+    landmark RG_MAGNETIC_MOUNDS 14 30
+    once 4
+    landmark RG_CY_HOUSE 18 40
+    c E8E4D8 A8ACB0
+    once 3
 
 place DARLING_DOWNS | DARLING DOWNS | AUSTRALIA | GOLDEN | QUEENSLAND
-    land 82A44E 769844 94AC58
-    hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    land 4A3A2C 42342A 564434
+    verge 6A5440
+    hills 3 1 0
+    ranges 5A6A78 A0B0C0 4
+    drive 2 0.25 0.97 4
+    bends 0.2 0.15 0.03
+    fields 0.9 A8502A C8A850 3A2E26
+    p EUCALYPTUS 0.012 12 150
+    p COTTAGE 0.005 14 80
+    scatter RG_COTTON_ROUNDS 0.012 10 50
+    scatter RG_DD_WINDMILL 0.006 12 70
+    scatter RG_SORGHUM_RACK 0.006 8 14
+    landmark RG_DD_SILOS 40 90
+    once 3
+    landmark RG_BUNYA_PINE 12 30
+    once 4
+    landmark RG_DOWNS_HOUSE 18 40
+    c F0ECE0 A8ACB0
+    once 3
+    landmark RG_COTTON_ROUNDS 10 24
+    once 4
 
 place CANTERBURY_PLAINS | CANTERBURY PLAINS | NEW ZEALAND | ALPINE | CANTERBURY
-    land 82A44E 769844 94AC58
+    land 98A058 8A924E A6AE64
+    verge 8A8268
     hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    ranges 5A6A88 F0F4FA 26
+    drive 2 0.25 0.97 4
+    bends 0.15 0.12 0.02
+    fields 0.85 C8B458 7AA040 8A7458
+    p SHEEP 0.03 9 90
+    p COTTAGE 0.005 14 80
+    scatter RG_SHELTER_BELT 0.02 14 80
+    scatter RG_HAY_ROW 0.008 9 18
+    scatter RG_CB_PIVOT 0.004 16 60
+    landmark RG_BRAIDED_BED 20 45
+    once 3
+    landmark RG_CB_PIVOT 16 40
+    once 4
+    landmark RG_SHELTER_BELT 12 22
+    once 4
+    landmark RG_RAKAIA_SALMON 12 20
 
 place MARLBOROUGH | MARLBOROUGH | NEW ZEALAND | GOLDEN | BLENHEIM
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
-    drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    land A09050 908044 AE9E5C
+    verge 9A8A68
+    hills 4 1 0
+    ranges 8A7A4A B8A880 14
+    drive 2 0.25 0.96 5
+    bends 0.3 0.3 0.15
+    fields 0.9 5E8A34 6A9438 9A8A50
+    p VINE_ROW 0.3 8 90
+    p OLIVE 0.012 8 80
+    p POPLAR 0.008 12 120
+    p COTTAGE 0.006 14 70
+    scatter RG_FROST_FAN 0.022 12 70
+    scatter RG_VINE_BLOCK 0.04 16 60
+    scatter RG_FRUIT_HUT 0.006 8 10
+    landmark RG_WINE_BARN 20 40
+    once 3
+    landmark RG_FROST_FAN 10 25
+    once 4
+    landmark RG_VINE_BLOCK 14 24
+    once 4
+    landmark RG_MB_HOUSE 18 36
+    c E8E2D0 3E4248
+    once 3
 
 place TARANAKI | TARANAKI | NEW ZEALAND | MORNING | STRATFORD
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    land 4E9234 427E2C 5CA03E
+    verge 6A5A40
+    hills 8 4 4
+    drive 2 0.25 0.96 5
+    bends 0.45 0.4 0.3
+    fields 0.4 4E9234 6AA844 5A4A34
+    p BROADLEAF 0.015 12 140
+    c 3A6A34
+    p COW 0.035 9 90
+    v 1
+    p COTTAGE 0.008 12 70
+    scatter RG_BOXTHORN_HEDGE 0.04 9 40
+    scatter RG_HERD_AT_GATE 0.01 9 20
+    landmark RG_TARANAKI_CONE 190 240
+    once 4
+    landmark RG_TK_MILKSHED 20 40
+    once 4
+    landmark RG_BOXTHORN_HEDGE 9 14
+    once 4
+    landmark RG_TK_HOUSE 16 30
+    c F0ECE0 8A3A30
+    once 3
 
 place NORTHLAND | BAY OF ISLANDS | NEW ZEALAND | NOON | NORTHLAND
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 4E8A38 437A30 5C9A44
+    verge A8603E
+    hills 16 7 4
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
+    bends 0.55 0.5 0.35
+    fields 0.3 5E9A40 8A9A48 9A5A38
+    p BROADLEAF 0.07 8 140
+    c 3A6838
+    p TREE_FERN 0.03 6 60
     p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    c 4E7A40
+    p SAILBOAT 0.008 30 200
+    p COTTAGE 0.01 12 70
+    scatter RG_NORFOLK_PINE 0.02 9 60
+    scatter POHUTUKAWA 0.025 8 40
+    scatter RG_CITRUS_BOX 0.007 8 10
+    landmark RG_BAY_CHURCH 18 36
+    once 2
+    landmark RG_KAURI 14 30
+    once 3
+    landmark RG_WAKA 14 26
+    landmark RG_PIERCED_ROCK 60 130
+    once 2
+    landmark RG_NORFOLK_PINE 12 24
+    once 4
 
 place TROBRIAND | TROBRIAND ISLANDS | PAPUA NEW GUINEA | TROPICAL | MILNE BAY
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
-    drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
+    land 4E8E36 448030 C8BA8E
+    verge C8BC98
+    road 8A7C62 8A7C62
+    hills 1 0 0
+    drive 2 0.2 0.93 5
+    bends 0.35 0.3 0.1
+    fields 0.25 5E9A40 4E8A38 8A7048
+    p PALM 0.18 6 90
+    p BANANA 0.05 6 50
+    p SHRUB 0.14 3 60 0.5 1
+    c 3E7A38
+    p HUT 0.025 10 55
+    scatter RG_YAM_HOUSE 0.022 9 35
+    scatter RG_YAM_HEAP 0.012 8 16
+    scatter RG_REEF_CANOES 0.008 9 30
+    landmark RG_TRO_GATHERING 12 20
+    once 4
+    landmark RG_YAM_HOUSE 9 14
+    once 4
+    landmark RG_REEF_CANOES 14 30
+    once 3
 
 place RAMELAU | MOUNT RAMELAU | EAST TIMOR | MORNING | AINARO
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 687A40 5C6E38 76884A
+    verge 9A6440
+    road 8A6A50 8A6A50
+    hills 42 20 14
+    ranges 4A6252 90A4A8 18
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.65 0.6 0.55
+    fields 0.4 8A9A48 A89850 8A5A38
+    p EUCALYPTUS 0.09 8 150
+    c 5A7450
+    p SHRUB 0.1 2 50 0.5 1
+    c 4E6E34
+    p ROCK 0.04 4 70
+    p HUT 0.022 9 60
+    scatter RG_MOUNTAIN_EUCALYPTS 0.03 9 70
+    scatter RG_COFFEE_PATIO 0.012 8 18
+    scatter RG_PONY_RIDER 0.006 8 10
+    landmark RG_RAMELAU_PEAK 150 220
+    landmark RG_HILL_CHURCH 30 60
+    landmark RG_MAMBAI_HOUSE 12 26
+    c A8884E 4E4234
+    once 4
+    landmark TIMOR_SACRED_HOUSE 14 28
+    once 3
 
 place VANUA_LEVU | VANUA LEVU | FIJI | TROPICAL | LABASA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 5A9A34 4E882C 6AAA40
+    verge A0603C
+    hills 14 6 3
+    ranges 4A6E5A 90AAB0 8
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.45 0.4 0.3
+    fields 0.65 7AA838 98B040 8A4A30
+    p PALM 0.06 8 120
+    p BROADLEAF 0.05 8 140
+    c 3E7434
+    p BANANA 0.03 6 50
+    p COTTAGE 0.014 10 60
+    scatter RG_CANE_PATCH_FJ 0.04 9 45
+    scatter RG_KAVA_SPICE_STALL 0.007 8 10
+    scatter RG_PINE_STAND 0.015 20 90
+    landmark RG_SUGAR_MILL 110 190
+    landmark RG_PINE_STAND 16 40
+    once 4
+    landmark V_FIJI_BURE 12 26
+    once 3
+    landmark RG_PINE_LOGS 10 16
+    once 3

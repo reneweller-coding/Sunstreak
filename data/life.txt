@@ -157,3 +157,8 @@ tea_picking | place:BOSEONG | field | spring, summer | 0.12
 anglers | place:ANDONG, KENTING | water | any | 0.06
 cane_cutting | place:CANE_COAST | field | any | 0.01
 shepherd | place:WHEATBELT | field | any | 0.03 | animal=sheep
+
+# --- Regions P
+shepherd | place:CANTERBURY_PLAINS | field | any | 0.05 | animal=sheep
+anglers | place:NORTHLAND, TROBRIAND | water | any | 0.07
+boat_launch | place:NORTHLAND, TROBRIAND | water | any | 0.05

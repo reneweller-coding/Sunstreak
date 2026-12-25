@@ -1,0 +1,1355 @@
+# Regions P: Gippsland, Cape York, the Darling Downs, the Canterbury Plains, Marlborough, Taranaki, Northland, the
+# Trobriands, Mount Ramelau and Vanua Levu (data/places/96-regions-p-oceania.txt). Colour A: walls, B: roofs.
+
+# ---- Gippsland ---------------------------------------------------------------------------------
+
+shape RG_GIPPS_HOUSE
+    # A weatherboard farmhouse of the dairy hills: painted boards, a steep iron roof, a brick chimney.
+    box 0 0.2 0 2.6 0.2 4 7A7468
+    box -0.4 1.7 0 2.2 1.3 3.8 A
+    box 1.81 0.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.8 0 0.01 0.02 3.8 A:0.8
+    casements 1.83 0.9 -3.3 0 1 6.6 1.6 3 1 1 1.2 F2F0EA
+    gable -0.4 3 0 2.2 3.8 1.8 0.35 B A
+    box 2.3 2.75 0 0.5 0.06 4 B:0.85
+    tube 2.7 0 -3.9 2.7 2.7 -3.9 0.06 4 F2F0EA
+    tube 2.7 0 -1.3 2.7 2.7 -1.3 0.06 4 F2F0EA
+    tube 2.7 0 1.3 2.7 2.7 1.3 0.06 4 F2F0EA
+    tube 2.7 0 3.9 2.7 2.7 3.9 0.06 4 F2F0EA
+    box -1.4 5 2.2 0.3 0.8 0.4 9A5444
+
+shape RG_GIPPS_HALL
+    # The small timber hall of a district: a tall gabled front with a porch and narrow windows.
+    box -1 2 0 3.4 2 6 E8E4D8
+    gable -1 4 0 3.4 6 2.6 0.2 9A3A30 E8E4D8
+    casements 2.42 1 -5.4 0 1 4.2 2.4 2 1 0.7 1.8 4A6A5A
+    casements 2.42 1 1.2 0 1 4.2 2.4 2 1 0.7 1.8 4A6A5A
+    box 2.7 1.2 0 0.35 1.2 0.9 E8E4D8
+    box 3.07 1 0 0.02 1 0.5 4A6A5A
+    gable 2.7 2.4 0 0.4 0.95 0.7 0.1 9A3A30 E8E4D8
+
+shape RG_MILKING_SHED
+    # A dairy shed with its yard: a long iron roof, open bay, a steel milk vat and pipe rails with cows waiting.
+    box -3 0.1 0 7 0.15 11 9A968C
+    tube 0 0 -9 0 3.2 -9 0.1 5 8A8E92
+    tube -7 0 -9 -7 3.8 -9 0.1 5 8A8E92
+    tube 0 0 -4.5 0 3.2 -4.5 0.1 5 8A8E92
+    tube -7 0 -4.5 -7 3.8 -4.5 0.1 5 8A8E92
+    tube 0 0 0 0 3.2 0 0.1 5 8A8E92
+    tube -7 0 0 -7 3.8 0 0.1 5 8A8E92
+    tube 0 0 4.5 0 3.2 4.5 0.1 5 8A8E92
+    tube -7 0 4.5 -7 3.8 4.5 0.1 5 8A8E92
+    tube 0 0 9 0 3.2 9 0.1 5 8A8E92
+    tube -7 0 9 -7 3.8 9 0.1 5 8A8E92
+    box -8 1.8 0 0.1 1.8 10 A8ACB0
+    quad 0.6 3.2 -10 -8.4 4 -10 -8.4 4 10 0.6 3.2 10 A8ACB0
+    quad 0.6 3.18 10 -8.4 3.98 10 -8.4 3.98 -10 0.6 3.18 -10 7A7E82
+    cyl -3 0.2 -12.5 1.6 1.6 3.4 12 D8DCE0
+    dome -3 3.6 -12.5 1.6 0.6 B8BCC0
+    tube 1.6 0.6 -10 1.6 0.6 10 0.05 4 C8CCD0
+    tube 1.6 1.1 -10 1.6 1.1 10 0.05 4 C8CCD0
+    tube 1.6 0 -10 1.6 1.15 -10 0.06 4 C8CCD0
+    tube 1.6 0 -6 1.6 1.15 -6 0.06 4 C8CCD0
+    tube 1.6 0 -2 1.6 1.15 -2 0.06 4 C8CCD0
+    tube 1.6 0 2 1.6 1.15 2 0.06 4 C8CCD0
+    tube 1.6 0 6 1.6 1.15 6 0.06 4 C8CCD0
+    tube 1.6 0 10 1.6 1.15 10 0.06 4 C8CCD0
+    tube 3.6 0.6 -10 3.6 0.6 10 0.05 4 C8CCD0
+    tube 3.6 1.1 -10 3.6 1.1 10 0.05 4 C8CCD0
+    tube 3.6 0 -10 3.6 1.15 -10 0.06 4 C8CCD0
+    tube 3.6 0 -6 3.6 1.15 -6 0.06 4 C8CCD0
+    tube 3.6 0 -2 3.6 1.15 -2 0.06 4 C8CCD0
+    tube 3.6 0 2 3.6 1.15 2 0.06 4 C8CCD0
+    tube 3.6 0 6 3.6 1.15 6 0.06 4 C8CCD0
+    tube 3.6 0 10 3.6 1.15 10 0.06 4 C8CCD0
+    animal cow 2.6 0 -6 -20 stand coat 1E1C1A ECE8E0
+    animal cow 2.6 0 -1 20 stand coat 1E1C1A ECE8E0
+    animal cow 2.6 0 5 60 stand coat 1E1C1A ECE8E0
+
+shape RG_GIPPS_GUMS
+    # Tall pale gums left standing on the green hill as shelter.
+    cyl 0 -1 -4 0.45 0.2 12.75 7 C8BCA8
+    blob 0 13.94 -4 2.4 1.9 2.4 4A6A40 0.6
+    blob 1.6 11.94 -3 2.4 1.9 2.4 4A6A40 0.6
+    blob -1.5 10.94 -5.2 2.4 1.9 2.4 4A6A40 0.6
+    cyl -2 -1 0 0.45 0.2 15.75 7 C8BCA8
+    blob -2 17.22 0 2.4 1.9 2.4 4A6A40 0.6
+    blob -0.4 15.22 1 2.4 1.9 2.4 4A6A40 0.6
+    blob -3.5 14.22 -1.2 2.4 1.9 2.4 4A6A40 0.6
+    cyl 1 -1 5 0.45 0.2 11.25 7 C8BCA8
+    blob 1 12.3 5 2.4 1.9 2.4 4A6A40 0.6
+    blob 2.6 10.3 6 2.4 1.9 2.4 4A6A40 0.6
+    blob -0.5 9.3 3.8 2.4 1.9 2.4 4A6A40 0.6
+
+shape RG_CALF_PENS
+    # A row of little calf hutches with red calves at the fence.
+    box -0.8 0.6 -3.2 0.8 0.6 0.9 E4E4E0
+    gable -0.8 1.2 -3.2 0.8 0.9 0.35 0.05 C8CCD0 E4E4E0
+    box 0.02 0.45 -3.2 0.02 0.45 0.35 2A2A2A
+    box -0.8 0.6 0 0.8 0.6 0.9 E4E4E0
+    gable -0.8 1.2 0 0.8 0.9 0.35 0.05 C8CCD0 E4E4E0
+    box 0.02 0.45 0 0.02 0.45 0.35 2A2A2A
+    box -0.8 0.6 3.2 0.8 0.6 0.9 E4E4E0
+    gable -0.8 1.2 3.2 0.8 0.9 0.35 0.05 C8CCD0 E4E4E0
+    box 0.02 0.45 3.2 0.02 0.45 0.35 2A2A2A
+    animal redcow 0.9 0 -1.6 0 stand scale 0.5
+    animal cow 0.9 0 1.8 30 lie scale 0.5 coat 1E1C1A ECE8E0
+    tube 1.9 0 -4.6 1.9 1 -4.6 0.06 4 7A6448
+    tube 1.9 0 -1.6 1.9 1 -1.6 0.06 4 7A6448
+    tube 1.9 0 1.6 1.9 1 1.6 0.06 4 7A6448
+    tube 1.9 0 4.6 1.9 1 4.6 0.06 4 7A6448
+    tube 1.9 0.9 -4.6 1.9 0.9 4.6 0.05 4 7A6448
+
+shape RG_SPUD_BAGS
+    # Sacks of potatoes from the red hills, stacked on a pallet at the farm gate.
+    box 0 0.1 0 0.6 0.1 1.2 9A7A50
+    box 0 0.4 -0.7 0.4 0.2 0.3 C8B080
+    box 0 0.4 0 0.4 0.2 0.3 C8B080
+    box 0 0.4 0.7 0.4 0.2 0.3 C8B080
+    box 0 0.85 -0.35 0.4 0.2 0.3 C8B080
+    box 0 0.85 0.35 0.4 0.2 0.3 C8B080
+    blob 0.6 0.12 1.6 0.16 0.12 0.2 C8A878 0.3 plain
+    blob 0.3 0.12 1.9 0.16 0.12 0.2 C8A878 0.3 plain
+    blob 0.9 0.12 1.9 0.16 0.12 0.2 C8A878 0.3 plain
+
+# ---- Cape York ---------------------------------------------------------------------------------
+
+shape RG_MAGNETIC_MOUNDS
+    # Magnetic termite mounds of the wet flats: thin grey blades, all turned the same way.
+    tbox 0 -0.3 -6 0.25 0.9 0 2.04 -6 0.16 0.75 8A8478
+    tbox 0 2.04 -6 0.16 0.75 0 3.4 -6.2 0.05 0.25 9A9486
+    spire 0 2.89 -5.55 0.14 0.85 4 8A8478
+    tbox -4 -0.3 -2 0.25 0.9 -4 1.44 -2 0.16 0.75 8A8478
+    tbox -4 1.44 -2 0.16 0.75 -4 2.4 -2.2 0.05 0.25 9A9486
+    spire -4 2.04 -1.55 0.14 0.6 4 8A8478
+    tbox 2 -0.3 1 0.25 0.9 2 2.4 1 0.16 0.75 8A8478
+    tbox 2 2.4 1 0.16 0.75 2 4 0.8 0.05 0.25 9A9486
+    spire 2 3.4 1.45 0.14 1 4 8A8478
+    tbox -2 -0.3 5 0.25 0.9 -2 1.68 5 0.16 0.75 8A8478
+    tbox -2 1.68 5 0.16 0.75 -2 2.8 4.8 0.05 0.25 9A9486
+    spire -2 2.38 5.45 0.14 0.7 4 8A8478
+    tbox -7 -0.3 7 0.25 0.9 -7 2.16 7 0.16 0.75 8A8478
+    tbox -7 2.16 7 0.16 0.75 -7 3.6 6.8 0.05 0.25 9A9486
+    spire -7 3.06 7.45 0.14 0.9 4 8A8478
+    tbox 3 -0.3 8 0.25 0.9 3 1.2 8 0.16 0.75 8A8478
+    tbox 3 1.2 8 0.16 0.75 3 2 7.8 0.05 0.25 9A9486
+    spire 3 1.7 8.45 0.14 0.5 4 8A8478
+    tbox -9 -0.3 -6 0.25 0.9 -9 1.8 -6 0.16 0.75 8A8478
+    tbox -9 1.8 -6 0.16 0.75 -9 3 -6.2 0.05 0.25 9A9486
+    spire -9 2.55 -5.55 0.14 0.75 4 8A8478
+
+shape RG_CATHEDRAL_MOUND
+    # A great fluted red termite mound, taller than a man twice over.
+    tbox 0 -0.5 0 1.5 1.5 0 2.5 0 0.8 0.8 A8542C
+    cyl 0 0 0 0.9 0.32 5.2 7 B05C30
+    spire 0 5.2 0 0.32 0.7 6 A8542C
+    cyl 0.8 0 0.6 0.6 0.21 3.6 7 B05C30
+    spire 0.8 3.6 0.6 0.21 0.7 6 A8542C
+    cyl -0.7 0 0.5 0.55 0.19 4 7 B05C30
+    spire -0.7 4 0.5 0.19 0.7 6 A8542C
+    cyl 0.2 0 -0.9 0.6 0.21 3.2 7 B05C30
+    spire 0.2 3.2 -0.9 0.21 0.7 6 A8542C
+    cyl -0.8 0 -0.6 0.4 0.14 2.6 7 B05C30
+    spire -0.8 2.6 -0.6 0.14 0.7 6 A8542C
+
+shape RG_BOULDER_PILE
+    # A hill of bare dark granite boulders heaped one on another.
+    blob 0 2 0 6 4.8 6 5A524C 0.45 plain
+    blob -2 2 -9 5 4 5 3E3A38 0.45 plain
+    blob 1 1.5 9 4.5 3.6 4.5 5A524C 0.45 plain
+    blob -7 4 2 6 4.8 6 5A524C 0.45 plain
+    blob -1 7 -2 4 3.2 4 3E3A38 0.45 plain
+    blob -4 8 4 3.5 2.8 3.5 3E3A38 0.45 plain
+    blob -3 11 0 2.6 2.08 2.6 4A4440 0.45 plain
+    blob 3 1 -14 2.8 2.24 2.8 4A4440 0.45 plain
+    blob 4 1 14 2.2 1.76 2.2 3E3A38 0.45 plain
+    blob -9 3 -8 4 3.2 4 5A524C 0.45 plain
+
+shape RG_CY_HOUSE
+    # A raised community house of the far north: pale walls on steel posts, a broad iron roof with deep eaves.
+    tube -2.2 0 -3.6 -2.2 1.1 -3.6 0.09 4 6A6E72
+    tube -2.2 0 0 -2.2 1.1 0 0.09 4 6A6E72
+    tube -2.2 0 3.6 -2.2 1.1 3.6 0.09 4 6A6E72
+    tube 2.2 0 -3.6 2.2 1.1 -3.6 0.09 4 6A6E72
+    tube 2.2 0 0 2.2 1.1 0 0.09 4 6A6E72
+    tube 2.2 0 3.6 2.2 1.1 3.6 0.09 4 6A6E72
+    box 0 1.2 0 2.6 0.1 4.2 9A968C
+    box -0.4 2.5 0 2 1.2 3.8 A
+    casements 1.63 1.9 -3.3 0 1 6.6 1.2 3 1 1.3 1 4A5A60
+    hip -0.3 3.75 0 2.75 4.7 1.1 0.2 B
+    tube 2.55 0 -4.1 2.55 3.75 -4.1 0.06 4 D8D4CC
+    tube 2.55 0 0 2.55 3.75 0 0.06 4 D8D4CC
+    tube 2.55 0 4.1 2.55 3.75 4.1 0.06 4 D8D4CC
+    box 2.55 1.85 0 0.04 0.05 4.1 D8D4CC
+
+shape RG_CY_ROADHOUSE
+    # A roadhouse on the long dirt road: an iron shed with a wide shade roof, fuel pumps and drums.
+    box -4 1.8 0 3 1.8 8 A8ACB0
+    gable -4 3.6 0 3 8 1.2 0.3 9A9EA2 A8ACB0
+    casements -0.98 1 -6 0 1 12 1.6 4 1 1.2 1.2 3A4A50
+    box 1.6 3.4 0 2.8 0.1 8.4 B8BCC0
+    tube 4.2 0 -8 4.2 3.4 -8 0.1 4 6A6E72
+    tube 4.2 0 0 4.2 3.4 0 0.1 4 6A6E72
+    tube 4.2 0 8 4.2 3.4 8 0.1 4 6A6E72
+    box 2.2 0.75 -2 0.25 0.75 0.35 C8402A
+    box 2.2 1.6 -2 0.27 0.12 0.37 E8E4DC
+    box 2.2 0.75 2 0.25 0.75 0.35 C8402A
+    box 2.2 1.6 2 0.27 0.12 0.37 E8E4DC
+    cyl 2 0 5 0.32 0.32 0.95 8 2A5A8A
+    cyl 2 0 5.7 0.32 0.32 0.95 8 2A5A8A
+    cyl 2 0 6.4 0.32 0.32 0.95 8 2A5A8A
+    box 1.6 3.75 0 0.05 0.3 2.6 E8DCC0
+    text 1.68 3.75 0 0.42 5A3A22 FUEL
+    person 3.2 0 -4.5 0 stand man top shirt C8B890 bottom shorts 5A4A38 hat cowboy 6A4A2A
+
+shape RG_CY_CAMP
+    # A dusty four-wheel drive with a roof rack, pulled up with swag and water drums.
+    car 0 0 0 0 jeep D8D4C8
+    box 0 1.95 -0.5 0.8 0.06 1.2 2A2A2E
+    tube -0.6 2.15 -1.1 0.6 2.15 -1.1 0.2 6 6A5A3A
+    tube -0.6 2.15 -0.3 0.6 2.15 -0.3 0.2 6 6A5A3A
+    tube -0.6 2.15 0.4 0.6 2.15 0.4 0.2 6 4A5A3A
+    box 0.9 0.25 -2.9 0.18 0.25 0.2 2A5A8A
+    box 0.9 0.25 -3.4 0.18 0.25 0.2 2A5A8A
+
+shape RG_CREEK_POST
+    # A depth marker post at a dry creek crossing, black figures on white.
+    box 0 1.1 0 0.08 1.1 0.12 F0EEE6
+    box 0.09 0.5 0 0.01 0.05 0.11 1E1E1E
+    box 0.09 1 0 0.01 0.05 0.11 1E1E1E
+    box 0.09 1.5 0 0.01 0.05 0.11 1E1E1E
+    box 0.09 2 0 0.01 0.05 0.11 1E1E1E
+    text 0.1 1.75 0 0.18 1E1E1E 2
+    blob -0.4 0.1 1.1 0.3 0.18 0.3 8A5A44 0.6 plain
+    blob 0.5 0.1 -0.9 0.3 0.18 0.3 8A5A44 0.6 plain
+    blob -0.2 0.1 -1.6 0.3 0.18 0.3 8A5A44 0.6 plain
+
+# ---- Darling Downs -----------------------------------------------------------------------------
+
+shape RG_DOWNS_HOUSE
+    # A broad farmhouse of the plains: low on short stumps, verandahs round it under one iron roof.
+    cyl -3 0 -4 0.12 0.12 0.7 6 8A8070
+    cyl -3 0 0 0.12 0.12 0.7 6 8A8070
+    cyl -3 0 4 0.12 0.12 0.7 6 8A8070
+    cyl 3 0 -4 0.12 0.12 0.7 6 8A8070
+    cyl 3 0 0 0.12 0.12 0.7 6 8A8070
+    cyl 3 0 4 0.12 0.12 0.7 6 8A8070
+    box 0 0.8 0 3.6 0.1 4.6 9A9488
+    box -0.2 2.2 0 2.4 1.3 3.4 A
+    casements 2.22 1.3 -3 0 1 6 1.6 3 1 0.9 1.4 F2F0EA
+    hip 0 3.5 0 3.6 4.8 1.9 0.05 B
+    tube 3.55 0 -4.5 3.55 3.5 -4.5 0.07 4 F2F0EA
+    tube 3.55 0 -1.5 3.55 3.5 -1.5 0.07 4 F2F0EA
+    tube 3.55 0 1.5 3.55 3.5 1.5 0.07 4 F2F0EA
+    tube 3.55 0 4.5 3.55 3.5 4.5 0.07 4 F2F0EA
+    box 3.55 1.6 0 0.04 0.04 4.5 F2F0EA
+
+shape RG_DD_SILOS
+    # A grain depot of the plain: a row of tall and squat steel and concrete silos with a gantry and an elevator leg.
+    box 0 -1 0 5 1.1 20 6A5A48
+    cyl 0 0 -15 3 3 22 14 D8D4C8
+    cyl 0 22 -15 3 0.3 1.6 14 A8ACB0
+    halo 0 7.26 -15 3.03 0.05 14 9A9EA2
+    halo 0 14.52 -15 3.03 0.05 14 9A9EA2
+    cyl 0 0 -8.5 3 3 22 14 D8D4C8
+    cyl 0 22 -8.5 3 0.3 1.6 14 A8ACB0
+    halo 0 7.26 -8.5 3.03 0.05 14 9A9EA2
+    halo 0 14.52 -8.5 3.03 0.05 14 9A9EA2
+    cyl 0 0 -2 2.5 2.5 12 14 C8CCD0
+    cyl 0 12 -2 2.5 0.3 1.6 14 A8ACB0
+    halo 0 3.96 -2 2.53 0.05 14 9A9EA2
+    halo 0 7.92 -2 2.53 0.05 14 9A9EA2
+    cyl 0 0 3.5 2.5 2.5 12 14 C8CCD0
+    cyl 0 12 3.5 2.5 0.3 1.6 14 A8ACB0
+    halo 0 3.96 3.5 2.53 0.05 14 9A9EA2
+    halo 0 7.92 3.5 2.53 0.05 14 9A9EA2
+    cyl 0 0 9 2.5 2.5 12 14 C8CCD0
+    cyl 0 12 9 2.5 0.3 1.6 14 A8ACB0
+    halo 0 3.96 9 2.53 0.05 14 9A9EA2
+    halo 0 7.92 9 2.53 0.05 14 9A9EA2
+    cyl 0 0 14.5 2.5 2.5 12 14 C8CCD0
+    cyl 0 12 14.5 2.5 0.3 1.6 14 A8ACB0
+    halo 0 3.96 14.5 2.53 0.05 14 9A9EA2
+    halo 0 7.92 14.5 2.53 0.05 14 9A9EA2
+    tube 3.4 0 18.5 3.4 26 18.5 0.5 6 8A8E92
+    tube 0 24 -15 3.4 26 18.5 0.25 5 8A8E92
+    box 3.4 26.6 18.5 0.8 0.7 0.8 6A6E72
+
+shape RG_COTTON_ROUNDS
+    # Cotton just picked, great round bales wrapped in yellow, in a row on the black soil.
+    box 0 0.03 0 2.4 0.04 9 2E2620
+    box 0 0.3 -6 1.2 0.3 0.8 5A4A38
+    tube -1.2 1.75 -6 1.2 1.75 -6 1.2 12 E8C830
+    tube 1.21 1.75 -6 1.24 1.75 -6 0.85 12 F4F2EC
+    box 0 0.3 -2 1.2 0.3 0.8 5A4A38
+    tube -1.2 1.75 -2 1.2 1.75 -2 1.2 12 E8C830
+    tube 1.21 1.75 -2 1.24 1.75 -2 0.85 12 F4F2EC
+    box 0 0.3 2 1.2 0.3 0.8 5A4A38
+    tube -1.2 1.75 2 1.2 1.75 2 1.2 12 E8C830
+    tube 1.21 1.75 2 1.24 1.75 2 0.85 12 F4F2EC
+    box 0 0.3 6 1.2 0.3 0.8 5A4A38
+    tube -1.2 1.75 6 1.2 1.75 6 1.2 12 E8C830
+    tube 1.21 1.75 6 1.24 1.75 6 0.85 12 F4F2EC
+
+shape RG_DD_WINDMILL
+    # A steel windmill over a stock tank.
+    tube -1 0 -1 -0.2 8 -0.2 0.07 4 8A8E92
+    tube -1 0 1 -0.2 8 0.2 0.07 4 8A8E92
+    tube 1 0 -1 0.2 8 -0.2 0.07 4 8A8E92
+    tube 1 0 1 0.2 8 0.2 0.07 4 8A8E92
+    tri 0.5 8.3 0 0.5 10 0.25 0.5 10 -0.25 C8CCD0
+    tri 0.5 8.3 0 0.5 9.65 1.07 0.5 9.9 0.63 C8CCD0
+    tri 0.5 8.3 0 0.5 8.93 1.6 0.5 9.37 1.35 C8CCD0
+    tri 0.5 8.3 0 0.5 8.05 1.7 0.5 8.55 1.7 C8CCD0
+    tri 0.5 8.3 0 0.5 7.23 1.35 0.5 7.67 1.6 C8CCD0
+    tri 0.5 8.3 0 0.5 6.7 0.63 0.5 6.95 1.07 C8CCD0
+    tri 0.5 8.3 0 0.5 6.6 -0.25 0.5 6.6 0.25 C8CCD0
+    tri 0.5 8.3 0 0.5 6.95 -1.07 0.5 6.7 -0.63 C8CCD0
+    tri 0.5 8.3 0 0.5 7.67 -1.6 0.5 7.23 -1.35 C8CCD0
+    tri 0.5 8.3 0 0.5 8.55 -1.7 0.5 8.05 -1.7 C8CCD0
+    tri 0.5 8.3 0 0.5 9.37 -1.35 0.5 8.93 -1.6 C8CCD0
+    tri 0.5 8.3 0 0.5 9.9 -0.63 0.5 9.65 -1.07 C8CCD0
+    box -0.9 8.3 0 0.9 0.05 0.05 6A6E72
+    box -2 8.3 0 0.4 0.55 0.03 B8BCC0
+    cyl 0 0 3.6 2 2 0.9 14 A8ACB0
+    cyl 0 0.8 3.6 1.85 1.85 0.11 14 4A6A78
+
+shape RG_BUNYA_PINE
+    # A bunya pine: a straight bare trunk under a tall egg of dark foliage.
+    cyl 0 -0.5 0 0.55 0.3 16 8 5A4636
+    blob 0 9 0 3 1.7 3 24462C 0.45
+    blob 0 11.5 0 3.8 1.7 3.8 24462C 0.45
+    blob 0 14 0 3.6 1.7 3.6 24462C 0.45
+    blob 0 16.5 0 2.8 1.7 2.8 24462C 0.45
+    blob 0 18.5 0 1.7 1.7 1.7 24462C 0.45
+
+shape RG_SORGHUM_RACK
+    # A red sorghum header's trailer heaped with grain by the field gate.
+    box 0 1.35 0 1.1 0.65 2.2 2E7A3A
+    blob 0 2.05 0 0.95 0.35 2 A8502A 0.4 plain
+    tyre -1.15 0.55 -0.6 0.55 0.35 10
+    tyre 1.15 0.55 -0.6 0.55 0.35 10
+    tube 0 0.9 2.2 0 0.6 3.4 0.07 4 3A3A3E
+
+# ---- Canterbury Plains -------------------------------------------------------------------------
+
+shape RG_CB_HOUSE
+    # A farm cottage of the plains: boards, an iron roof, a chimney of river stone.
+    box 0 0.2 0 2.6 0.2 4 7A7468
+    box -0.4 1.7 0 2.2 1.3 3.8 A
+    box 1.81 0.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.8 0 0.01 0.02 3.8 A:0.8
+    casements 1.83 0.9 -3.3 0 1 6.6 1.6 3 1 1 1.2 F2F0EA
+    gable -0.4 3 0 2.2 3.8 2 0.35 B A
+    box 2.3 2.75 0 0.5 0.06 4 B:0.85
+    tube 2.7 0 -3.9 2.7 2.7 -3.9 0.06 4 F2F0EA
+    tube 2.7 0 -1.3 2.7 2.7 -1.3 0.06 4 F2F0EA
+    tube 2.7 0 1.3 2.7 2.7 1.3 0.06 4 F2F0EA
+    tube 2.7 0 3.9 2.7 2.7 3.9 0.06 4 F2F0EA
+    box -1.4 4.6 -2.6 0.4 1.2 0.5 8A8880
+
+shape RG_SHELTER_BELT
+    # A shelter belt: a tall dense hedge of pines, clipped flat on top and sides, against the nor'wester.
+    cyl 0 0 -20 0.35 0.3 1.6 5 5A4434
+    cyl 0 0 -15 0.35 0.3 1.6 5 5A4434
+    cyl 0 0 -10 0.35 0.3 1.6 5 5A4434
+    cyl 0 0 -5 0.35 0.3 1.6 5 5A4434
+    cyl 0 0 0 0.35 0.3 1.6 5 5A4434
+    cyl 0 0 5 0.35 0.3 1.6 5 5A4434
+    cyl 0 0 10 0.35 0.3 1.6 5 5A4434
+    cyl 0 0 15 0.35 0.3 1.6 5 5A4434
+    cyl 0 0 20 0.35 0.3 1.6 5 5A4434
+    box 0 5 0 1.7 3.6 22.5 2A4A34
+    blob 1.5 3 -21 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 -21 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 4.7 -18 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 -18 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 6.4 -15 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 -15 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 3 -12 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 -12 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 4.7 -9 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 -9 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 6.4 -6 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 -6 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 3 -3 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 -3 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 4.7 0 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 0 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 6.4 3 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 3 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 3 6 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 6 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 4.7 9 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 9 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 6.4 12 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 12 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 3 15 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 15 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 4.7 18 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 18 1.5 0.45 1.8 35583A 0.3
+    blob 1.5 6.4 21 0.7 1.4 1.8 315438 0.5
+    blob 0 8.6 21 1.5 0.45 1.8 35583A 0.3
+
+shape RG_CB_PIVOT
+    # A pivot irrigator: one long steel arch after another on wheeled towers, spray hanging under it.
+    arch 0 3.6 -27.5 11 0.9 0.09 8 C8CCD0
+    tube 0 3.6 -33 0 3.6 -22 0.05 3 9A9EA2
+    tube -1.1 0.6 -33 0 3.6 -33 0.07 4 B8BCC0
+    tube -1.1 0.6 -33.2 -1.1 0.6 -32.8 0.6 10 2A2A2A
+    tube 1.1 0.6 -33 0 3.6 -33 0.07 4 B8BCC0
+    tube 1.1 0.6 -33.2 1.1 0.6 -32.8 0.6 10 2A2A2A
+    tube 0 3.6 -30.5 0 1.6 -30.5 0.03 3 8A8E92
+    spire 0 0.5 -30.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 -27.5 0 1.6 -27.5 0.03 3 8A8E92
+    spire 0 0.5 -27.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 -24.5 0 1.6 -24.5 0.03 3 8A8E92
+    spire 0 0.5 -24.5 0.7 1.1 5 E4F0F4 glass
+    arch 0 3.6 -16.5 11 0.9 0.09 8 C8CCD0
+    tube 0 3.6 -22 0 3.6 -11 0.05 3 9A9EA2
+    tube -1.1 0.6 -22 0 3.6 -22 0.07 4 B8BCC0
+    tube -1.1 0.6 -22.2 -1.1 0.6 -21.8 0.6 10 2A2A2A
+    tube 1.1 0.6 -22 0 3.6 -22 0.07 4 B8BCC0
+    tube 1.1 0.6 -22.2 1.1 0.6 -21.8 0.6 10 2A2A2A
+    tube 0 3.6 -19.5 0 1.6 -19.5 0.03 3 8A8E92
+    spire 0 0.5 -19.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 -16.5 0 1.6 -16.5 0.03 3 8A8E92
+    spire 0 0.5 -16.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 -13.5 0 1.6 -13.5 0.03 3 8A8E92
+    spire 0 0.5 -13.5 0.7 1.1 5 E4F0F4 glass
+    arch 0 3.6 -5.5 11 0.9 0.09 8 C8CCD0
+    tube 0 3.6 -11 0 3.6 0 0.05 3 9A9EA2
+    tube -1.1 0.6 -11 0 3.6 -11 0.07 4 B8BCC0
+    tube -1.1 0.6 -11.2 -1.1 0.6 -10.8 0.6 10 2A2A2A
+    tube 1.1 0.6 -11 0 3.6 -11 0.07 4 B8BCC0
+    tube 1.1 0.6 -11.2 1.1 0.6 -10.8 0.6 10 2A2A2A
+    tube 0 3.6 -8.5 0 1.6 -8.5 0.03 3 8A8E92
+    spire 0 0.5 -8.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 -5.5 0 1.6 -5.5 0.03 3 8A8E92
+    spire 0 0.5 -5.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 -2.5 0 1.6 -2.5 0.03 3 8A8E92
+    spire 0 0.5 -2.5 0.7 1.1 5 E4F0F4 glass
+    arch 0 3.6 5.5 11 0.9 0.09 8 C8CCD0
+    tube 0 3.6 0 0 3.6 11 0.05 3 9A9EA2
+    tube -1.1 0.6 0 0 3.6 0 0.07 4 B8BCC0
+    tube -1.1 0.6 -0.2 -1.1 0.6 0.2 0.6 10 2A2A2A
+    tube 1.1 0.6 0 0 3.6 0 0.07 4 B8BCC0
+    tube 1.1 0.6 -0.2 1.1 0.6 0.2 0.6 10 2A2A2A
+    tube 0 3.6 2.5 0 1.6 2.5 0.03 3 8A8E92
+    spire 0 0.5 2.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 5.5 0 1.6 5.5 0.03 3 8A8E92
+    spire 0 0.5 5.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 8.5 0 1.6 8.5 0.03 3 8A8E92
+    spire 0 0.5 8.5 0.7 1.1 5 E4F0F4 glass
+    arch 0 3.6 16.5 11 0.9 0.09 8 C8CCD0
+    tube 0 3.6 11 0 3.6 22 0.05 3 9A9EA2
+    tube -1.1 0.6 11 0 3.6 11 0.07 4 B8BCC0
+    tube -1.1 0.6 10.8 -1.1 0.6 11.2 0.6 10 2A2A2A
+    tube 1.1 0.6 11 0 3.6 11 0.07 4 B8BCC0
+    tube 1.1 0.6 10.8 1.1 0.6 11.2 0.6 10 2A2A2A
+    tube 0 3.6 13.5 0 1.6 13.5 0.03 3 8A8E92
+    spire 0 0.5 13.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 16.5 0 1.6 16.5 0.03 3 8A8E92
+    spire 0 0.5 16.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 19.5 0 1.6 19.5 0.03 3 8A8E92
+    spire 0 0.5 19.5 0.7 1.1 5 E4F0F4 glass
+    arch 0 3.6 27.5 11 0.9 0.09 8 C8CCD0
+    tube 0 3.6 22 0 3.6 33 0.05 3 9A9EA2
+    tube -1.1 0.6 22 0 3.6 22 0.07 4 B8BCC0
+    tube -1.1 0.6 21.8 -1.1 0.6 22.2 0.6 10 2A2A2A
+    tube 1.1 0.6 22 0 3.6 22 0.07 4 B8BCC0
+    tube 1.1 0.6 21.8 1.1 0.6 22.2 0.6 10 2A2A2A
+    tube 0 3.6 24.5 0 1.6 24.5 0.03 3 8A8E92
+    spire 0 0.5 24.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 27.5 0 1.6 27.5 0.03 3 8A8E92
+    spire 0 0.5 27.5 0.7 1.1 5 E4F0F4 glass
+    tube 0 3.6 30.5 0 1.6 30.5 0.03 3 8A8E92
+    spire 0 0.5 30.5 0.7 1.1 5 E4F0F4 glass
+    tube -1.1 0.6 33 0 3.6 33 0.07 4 B8BCC0
+    tube 1.1 0.6 33 0 3.6 33 0.07 4 B8BCC0
+
+shape RG_RAKAIA_SALMON
+    # The giant salmon of a river town, about 12 m long, leaping on its pole.
+    cyl 0 -1 0 0.5 0.4 7.6 10 8A8E92
+    blob 0 7.4 0 0.9 1.5 4.6 9AAEB8 0 plain
+    blob 0 6.7 0.3 0.8 0.9 4 E4D8D0 0 plain
+    blob 0 7.6 3.9 0.7 1.1 1.7 4A6070 0 plain
+    tri 0 7.6 -4.2 0 10.4 -6.4 0 7.4 -5.2 5A7484
+    tri 0 7.4 -5.2 0 5 -6.2 0 7.2 -4.2 5A7484
+    tri 0 8.7 -0.6 0 10.6 -1.8 0 8.4 -2.2 5A7484
+    blob -0.66 7.9 4.6 0.14 0.14 0.14 1A1A1A 0 plain
+    blob 0.66 7.9 4.6 0.14 0.14 0.14 1A1A1A 0 plain
+
+shape RG_BRAIDED_BED
+    # A braided river: a broad bed of grey shingle with milky blue channels winding through it.
+    tbox 0 -0.5 0 16 40 0 0.12 0 15 38 ACA89C
+    quad -7 0.16 -36 -5 0.16 -36 -6.92 0.16 -27 -8.92 0.16 -27 6AB0BC
+    quad -8.92 0.16 -27 -6.92 0.16 -27 -10.16 0.16 -18 -12.16 0.16 -18 6AB0BC
+    quad -12.16 0.16 -18 -10.16 0.16 -18 -10.76 0.16 -9 -12.76 0.16 -9 6AB0BC
+    quad -12.76 0.16 -9 -10.76 0.16 -9 -8 0.16 0 -10 0.16 0 6AB0BC
+    quad -10 0.16 0 -8 0.16 0 -5.24 0.16 9 -7.24 0.16 9 6AB0BC
+    quad -7.24 0.16 9 -5.24 0.16 9 -5.84 0.16 18 -7.84 0.16 18 6AB0BC
+    quad -7.84 0.16 18 -5.84 0.16 18 -9.08 0.16 27 -11.08 0.16 27 6AB0BC
+    quad -11.08 0.16 27 -9.08 0.16 27 -11 0.16 36 -13 0.16 36 6AB0BC
+    quad -4.1 0.16 -36 -1.1 0.16 -36 -2.46 0.16 -27 -5.46 0.16 -27 6AB0BC
+    quad -5.46 0.16 -27 -2.46 0.16 -27 -0.21 0.16 -18 -3.21 0.16 -18 6AB0BC
+    quad -3.21 0.16 -18 -0.21 0.16 -18 2.9 0.16 -9 -0.1 0.16 -9 6AB0BC
+    quad -0.1 0.16 -9 2.9 0.16 -9 3.09 0.16 0 0.09 0.16 0 6AB0BC
+    quad 0.09 0.16 0 3.09 0.16 0 0.12 0.16 9 -2.88 0.16 9 6AB0BC
+    quad -2.88 0.16 9 0.12 0.16 9 -2.39 0.16 18 -5.39 0.16 18 6AB0BC
+    quad -5.39 0.16 18 -2.39 0.16 18 -1.37 0.16 27 -4.37 0.16 27 6AB0BC
+    quad -4.37 0.16 27 -1.37 0.16 27 1.93 0.16 36 -1.07 0.16 36 6AB0BC
+    quad 4.61 0.16 -36 6.61 0.16 -36 9.91 0.16 -27 7.91 0.16 -27 6AB0BC
+    quad 7.91 0.16 -27 9.91 0.16 -27 10.88 0.16 -18 8.88 0.16 -18 6AB0BC
+    quad 8.88 0.16 -18 10.88 0.16 -18 8.33 0.16 -9 6.33 0.16 -9 6AB0BC
+    quad 6.33 0.16 -9 8.33 0.16 -9 5.39 0.16 0 3.39 0.16 0 6AB0BC
+    quad 3.39 0.16 0 5.39 0.16 0 5.63 0.16 9 3.63 0.16 9 6AB0BC
+    quad 3.63 0.16 9 5.63 0.16 9 8.76 0.16 18 6.76 0.16 18 6AB0BC
+    quad 6.76 0.16 18 8.76 0.16 18 10.97 0.16 27 8.97 0.16 27 6AB0BC
+    quad 8.97 0.16 27 10.97 0.16 27 9.55 0.16 36 7.55 0.16 36 6AB0BC
+    blob 3.64 0.2 21.09 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -11.36 0.2 -14.16 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -11.46 0.2 22.29 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 5.42 0.2 -32.98 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 13.5 0.2 33.46 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 4.31 0.2 8.32 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -9.59 0.2 -34.92 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 0.79 0.2 -31.71 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -8.67 0.2 -18.58 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -13.16 0.2 -2.6 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -1.67 0.2 24.65 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 0.54 0.2 10.1 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -0.01 0.2 11.7 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -1.19 0.2 -15.97 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 13.93 0.2 35.69 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 9.53 0.2 14.96 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -5.17 0.2 -19.46 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -5.91 0.2 -30.94 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 7.46 0.2 -7.17 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 9.7 0.2 -8.17 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob 12.83 0.2 25.01 0.7 0.35 0.9 8E8A80 0.6 plain
+    blob -13.98 0.2 -20.9 0.7 0.35 0.9 8E8A80 0.6 plain
+
+shape RG_HAY_ROW
+    # A row of wrapped bales along the fence.
+    box 0 0.2 -4.2 0.7 0.2 0.4 6A5A44
+    tube -0.65 1 -4.2 0.65 1 -4.2 0.65 10 B8C8B8
+    box 0 0.2 -2.8 0.7 0.2 0.4 6A5A44
+    tube -0.65 1 -2.8 0.65 1 -2.8 0.65 10 DCE4DC
+    box 0 0.2 -1.4 0.7 0.2 0.4 6A5A44
+    tube -0.65 1 -1.4 0.65 1 -1.4 0.65 10 DCE4DC
+    box 0 0.2 -0 0.7 0.2 0.4 6A5A44
+    tube -0.65 1 -0 0.65 1 -0 0.65 10 B8C8B8
+    box 0 0.2 1.4 0.7 0.2 0.4 6A5A44
+    tube -0.65 1 1.4 0.65 1 1.4 0.65 10 DCE4DC
+    box 0 0.2 2.8 0.7 0.2 0.4 6A5A44
+    tube -0.65 1 2.8 0.65 1 2.8 0.65 10 DCE4DC
+    box 0 0.2 4.2 0.7 0.2 0.4 6A5A44
+    tube -0.65 1 4.2 0.65 1 4.2 0.65 10 B8C8B8
+
+# ---- Marlborough -------------------------------------------------------------------------------
+
+shape RG_MB_HOUSE
+    # A house among the vines: light boards, a dark iron roof, a long verandah.
+    box 0 0.2 0 2.6 0.2 4 7A7468
+    box -0.4 1.7 0 2.2 1.3 3.8 A
+    box 1.81 0.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.8 0 0.01 0.02 3.8 A:0.8
+    casements 1.83 0.9 -3.3 0 1 6.6 1.6 3 1 1 1.2 F2F0EA
+    gable -0.4 3 0 2.2 3.8 1.5 0.35 B A
+    box 2.3 2.75 0 0.5 0.06 4 B:0.85
+    tube 2.7 0 -3.9 2.7 2.7 -3.9 0.06 4 F2F0EA
+    tube 2.7 0 -1.3 2.7 2.7 -1.3 0.06 4 F2F0EA
+    tube 2.7 0 1.3 2.7 2.7 1.3 0.06 4 F2F0EA
+    tube 2.7 0 3.9 2.7 2.7 3.9 0.06 4 F2F0EA
+
+shape RG_FROST_FAN
+    # A frost fan above the vines: a slim tower about 11 m with its two-bladed propeller tipped upward.
+    cyl 0 0 0 0.28 0.16 10.6 8 D8DCE0
+    box 0 10.8 0 0.35 0.3 0.45 B8BCC0
+    quad 0.45 10.75 -0.1 0.75 11.1 -2.8 0.55 11.35 -2.8 0.45 11.05 -0.1 E8ECF0
+    quad 0.45 11.05 -0.1 0.55 11.35 -2.8 0.75 11.1 -2.8 0.45 10.75 -0.1 E8ECF0
+    quad 0.45 10.55 0.1 0.15 10.3 2.8 0.35 10 2.8 0.45 10.8 0.1 E8ECF0
+    quad 0.45 10.8 0.1 0.35 10 2.8 0.15 10.3 2.8 0.45 10.55 0.1 E8ECF0
+
+shape RG_VINE_BLOCK
+    # A block of vine rows running down to the road, sheep cropping between them after harvest.
+    tube -8 0 -6 -8 1.5 -6 0.07 4 8A7458
+    tube -4 0 -6 -4 1.5 -6 0.07 4 8A7458
+    tube 0 0 -6 0 1.5 -6 0.07 4 8A7458
+    tube 4 0 -6 4 1.5 -6 0.07 4 8A7458
+    box -2 1.25 -6 6.2 0.5 0.35 6A9438
+    tube -8 0.7 -6 4 0.7 -6 0.05 3 6A5440
+    tube -8 0 -3 -8 1.5 -3 0.07 4 8A7458
+    tube -4 0 -3 -4 1.5 -3 0.07 4 8A7458
+    tube 0 0 -3 0 1.5 -3 0.07 4 8A7458
+    tube 4 0 -3 4 1.5 -3 0.07 4 8A7458
+    box -2 1.25 -3 6.2 0.5 0.35 5E8A34
+    tube -8 0.7 -3 4 0.7 -3 0.05 3 6A5440
+    tube -8 0 0 -8 1.5 0 0.07 4 8A7458
+    tube -4 0 0 -4 1.5 0 0.07 4 8A7458
+    tube 0 0 0 0 1.5 0 0.07 4 8A7458
+    tube 4 0 0 4 1.5 0 0.07 4 8A7458
+    box -2 1.25 0 6.2 0.5 0.35 6A9438
+    tube -8 0.7 0 4 0.7 0 0.05 3 6A5440
+    tube -8 0 3 -8 1.5 3 0.07 4 8A7458
+    tube -4 0 3 -4 1.5 3 0.07 4 8A7458
+    tube 0 0 3 0 1.5 3 0.07 4 8A7458
+    tube 4 0 3 4 1.5 3 0.07 4 8A7458
+    box -2 1.25 3 6.2 0.5 0.35 5E8A34
+    tube -8 0.7 3 4 0.7 3 0.05 3 6A5440
+    tube -8 0 6 -8 1.5 6 0.07 4 8A7458
+    tube -4 0 6 -4 1.5 6 0.07 4 8A7458
+    tube 0 0 6 0 1.5 6 0.07 4 8A7458
+    tube 4 0 6 4 1.5 6 0.07 4 8A7458
+    box -2 1.25 6 6.2 0.5 0.35 6A9438
+    tube -8 0.7 6 4 0.7 6 0.05 3 6A5440
+    animal sheep 2.5 0 -4.5 0 graze
+    animal sheep -1 0 1.5 40 graze
+
+shape RG_WINE_BARN
+    # A cellar door: a long barn of dark boards with a red roof, barrels and tables before it.
+    box -1 2 0 3.6 2 8 5A4A3E
+    gable -1 4 0 3.6 8 2.6 0.4 9A4A38 5A4A3E
+    casements 2.63 0.8 -7 0 1 14 2.4 5 1 1.3 1.9 E8E0D0
+    box 4.6 0.04 -5 0.55 0.04 0.55 8A7A60
+    tube 4.6 0 -5 4.6 0.75 -5 0.06 4 6A4A30
+    cyl 4.6 0.75 -5 0.6 0.6 0.06 10 A87C50
+    box 4.6 0.04 0 0.55 0.04 0.55 8A7A60
+    tube 4.6 0 0 4.6 0.75 0 0.06 4 6A4A30
+    cyl 4.6 0.75 0 0.6 0.6 0.06 10 A87C50
+    box 4.6 0.04 5 0.55 0.04 0.55 8A7A60
+    tube 4.6 0 5 4.6 0.75 5 0.06 4 6A4A30
+    cyl 4.6 0.75 5 0.6 0.6 0.06 10 A87C50
+    box 0 0.1 9 0.5 0.1 0.25 6A4A30
+    tube -0.6 0.65 9 0.6 0.65 9 0.42 10 8A5A34
+    box 0 0.1 9.9 0.5 0.1 0.25 6A4A30
+    tube -0.6 0.65 9.9 0.6 0.65 9.9 0.42 10 8A5A34
+
+shape RG_FRUIT_HUT
+    # A roadside hut with boxes of apricots, cherries and jars of olive oil.
+    box -0.6 1.1 0 0.1 1.1 1.5 7A8A6A
+    tube 0.6 0 -1.5 0.6 2.1 -1.5 0.06 4 6A5038
+    tube 0.6 0 1.5 0.6 2.1 1.5 0.06 4 6A5038
+    quad -0.8 2.4 -1.7 -0.8 2.4 1.7 0.9 2.05 1.7 0.9 2.05 -1.7 B83A30
+    box 0.1 0.5 0 0.4 0.5 1.3 A87C50
+    blob 0.15 1.1 -1 0.11 0.1 0.11 E89A28 0 plain
+    blob 0.15 1.1 -0.8 0.11 0.1 0.11 E89A28 0 plain
+    blob 0.15 1.1 -0.6 0.11 0.1 0.11 E89A28 0 plain
+    blob 0.15 1.1 -0.2 0.11 0.1 0.11 A01828 0 plain
+    blob 0.15 1.1 0 0.11 0.1 0.11 A01828 0 plain
+    blob 0.15 1.1 0.2 0.11 0.1 0.11 A01828 0 plain
+    blob 0.15 1.1 0.6 0.11 0.1 0.11 6A7A28 0 plain
+    blob 0.15 1.1 0.8 0.11 0.1 0.11 6A7A28 0 plain
+    blob 0.15 1.1 1 0.11 0.1 0.11 6A7A28 0 plain
+
+# ---- Taranaki ----------------------------------------------------------------------------------
+
+shape RG_TK_HOUSE
+    # A dairy farm house of the ring plain: boards and an iron roof behind its garden.
+    box 0 0.2 0 2.6 0.2 4 7A7468
+    box -0.4 1.7 0 2.2 1.3 3.8 A
+    box 1.81 0.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.8 0 0.01 0.02 3.8 A:0.8
+    casements 1.83 0.9 -3.3 0 1 6.6 1.6 3 1 1 1.2 F2F0EA
+    gable -0.4 3 0 2.2 3.8 1.7 0.35 B A
+    box 2.3 2.75 0 0.5 0.06 4 B:0.85
+    tube 2.7 0 -3.9 2.7 2.7 -3.9 0.06 4 F2F0EA
+    tube 2.7 0 -1.3 2.7 2.7 -1.3 0.06 4 F2F0EA
+    tube 2.7 0 1.3 2.7 2.7 1.3 0.06 4 F2F0EA
+    tube 2.7 0 3.9 2.7 2.7 3.9 0.06 4 F2F0EA
+    blob 2.2 0.5 -3.4 0.55 0.55 0.6 4A7A3A 0.4
+    blob 2.2 0.5 3.4 0.55 0.55 0.6 5A8A40 0.4
+
+shape RG_TARANAKI_CONE
+    # The lone volcano: an almost perfect cone, dark forest round its foot, rock above and snow on the summit.
+    cyl 0 -4 0 120 62 26 28 2C4A34
+    cyl 0 22 0 62 28 26 24 5A6A78
+    cyl 0 48 0 28 7 24 20 EEF2F6
+    cyl 0 72 0 7 3 3 12 E4E8EE
+    tri 26.85 47.8 10.3 28.4 47.8 4.5 44.43 34 11.91 E4EAF2
+    tri 11.7 47.8 26.27 16.9 47.8 23.27 23 34 39.84 E4EAF2
+    tri -10.3 47.8 26.85 -4.5 47.8 28.4 -11.91 34 44.43 E4EAF2
+    tri -26.27 47.8 11.7 -23.27 47.8 16.9 -39.84 34 23 E4EAF2
+    tri -26.85 47.8 -10.3 -28.4 47.8 -4.5 -44.43 34 -11.91 E4EAF2
+    tri -11.7 47.8 -26.27 -16.9 47.8 -23.27 -23 34 -39.84 E4EAF2
+    tri 10.3 47.8 -26.85 4.5 47.8 -28.4 11.91 34 -44.43 E4EAF2
+    tri 26.27 47.8 -11.7 23.27 47.8 -16.9 39.84 34 -23 E4EAF2
+    blob 18 40 -46 9 11 9 5A6A78 0.3 plain
+
+shape RG_BOXTHORN_HEDGE
+    # A boxthorn hedge clipped flat into a green wall along the paddock.
+    box 0 1.2 0 0.9 1.2 11 3A5A2E
+    blob 0.75 0.6 -10 0.35 0.6 1 466A34 0.6
+    blob 0.75 1.2 -8.2 0.35 0.6 1 466A34 0.6
+    blob 0.75 1.8 -6.4 0.35 0.6 1 466A34 0.6
+    blob 0.75 0.6 -4.6 0.35 0.6 1 466A34 0.6
+    blob 0.75 1.2 -2.8 0.35 0.6 1 466A34 0.6
+    blob 0.75 1.8 -1 0.35 0.6 1 466A34 0.6
+    blob 0.75 0.6 0.8 0.35 0.6 1 466A34 0.6
+    blob 0.75 1.2 2.6 0.35 0.6 1 466A34 0.6
+    blob 0.75 1.8 4.4 0.35 0.6 1 466A34 0.6
+    blob 0.75 0.6 6.2 0.35 0.6 1 466A34 0.6
+    blob 0.75 1.2 8 0.35 0.6 1 466A34 0.6
+    blob 0.75 1.8 9.8 0.35 0.6 1 466A34 0.6
+    blob 0 2.4 -9.5 0.85 0.2 1.4 4E7238 0.4
+    blob 0 2.4 -6.8 0.85 0.2 1.4 4E7238 0.4
+    blob 0 2.4 -4.1 0.85 0.2 1.4 4E7238 0.4
+    blob 0 2.4 -1.4 0.85 0.2 1.4 4E7238 0.4
+    blob 0 2.4 1.3 0.85 0.2 1.4 4E7238 0.4
+    blob 0 2.4 4 0.85 0.2 1.4 4E7238 0.4
+    blob 0 2.4 6.7 0.85 0.2 1.4 4E7238 0.4
+    blob 0 2.4 9.4 0.85 0.2 1.4 4E7238 0.4
+
+shape RG_TK_MILKSHED
+    # A milking shed of the ring plain: block walls, an iron roof, a tall steel vat and a feed silo.
+    box -2 1.6 0 3 1.6 8 D0CCC0
+    gable -2 3.2 0 3 8 1.6 0.5 3A6A4A D0CCC0
+    box 1.02 1.2 -5 0.02 1.2 1.1 2A3430
+    box 1.02 1.2 -1.5 0.02 1.2 1.1 2A3430
+    box 1.02 1.2 2 0.02 1.2 1.1 2A3430
+    box 1.02 1.2 5.5 0.02 1.2 1.1 2A3430
+    cyl -1 0 -11 1.5 1.5 4.5 12 D8DCE0
+    dome -1 4.5 -11 1.5 0.5 B8BCC0
+    cyl -1 2 11 1.4 1.4 4 12 C8CCD0
+    cyl -1 6 11 1.4 0.2 1 12 A8ACB0
+    cyl -1 0.8 11 0.2 1.4 1.2 12 A8ACB0
+    tube -1.9 0 10.1 -1.9 2.1 10.1 0.08 4 6A6E72
+    tube -1.9 0 11.9 -1.9 2.1 11.9 0.08 4 6A6E72
+    tube -0.1 0 10.1 -0.1 2.1 10.1 0.08 4 6A6E72
+    tube -0.1 0 11.9 -0.1 2.1 11.9 0.08 4 6A6E72
+
+shape RG_HERD_AT_GATE
+    # Black and white cows bunched at the paddock gate before milking.
+    animal cow -0.5 0 -3 0 graze coat 1E1C1A ECE8E0
+    animal cow -1.8 0 -1 30 stand coat 1E1C1A ECE8E0
+    animal cow -0.6 0 0.8 -20 graze coat 1E1C1A ECE8E0
+    animal cow -2.2 0 2.6 10 stand coat 1E1C1A ECE8E0
+    animal cow -0.4 0 3.4 60 graze coat 1E1C1A ECE8E0
+    tube 1.2 0 -2.4 1.2 1.3 -2.4 0.09 4 6A5440
+    tube 1.2 0 2.4 1.2 1.3 2.4 0.09 4 6A5440
+    tube 1.2 0.4 -2.4 1.2 0.4 2.4 0.04 4 B8BCC0
+    tube 1.2 0.7 -2.4 1.2 0.7 2.4 0.04 4 B8BCC0
+    tube 1.2 1 -2.4 1.2 1 2.4 0.04 4 B8BCC0
+
+# ---- Northland ---------------------------------------------------------------------------------
+
+shape RG_NL_HOUSE
+    # A bay-side house of white boards with a red iron roof and a picket fence.
+    box 0 0.2 0 2.6 0.2 4 7A7468
+    box -0.4 1.7 0 2.2 1.3 3.8 A
+    box 1.81 0.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 1.8 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.3 0 0.01 0.02 3.8 A:0.8
+    box 1.81 2.8 0 0.01 0.02 3.8 A:0.8
+    casements 1.83 0.9 -3.3 0 1 6.6 1.6 3 1 1 1.2 F2F0EA
+    gable -0.4 3 0 2.2 3.8 2 0.35 B A
+    box 2.3 2.75 0 0.5 0.06 4 B:0.85
+    tube 2.7 0 -3.9 2.7 2.7 -3.9 0.06 4 F2F0EA
+    tube 2.7 0 -1.3 2.7 2.7 -1.3 0.06 4 F2F0EA
+    tube 2.7 0 1.3 2.7 2.7 1.3 0.06 4 F2F0EA
+    tube 2.7 0 3.9 2.7 2.7 3.9 0.06 4 F2F0EA
+    box 3.6 0.45 -4 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 -3.5 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 -3 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 -2.5 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 -2 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 -1.5 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 -1 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 -0.5 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 0 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 0.5 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 1 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 1.5 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 2 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 2.5 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 3 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 3.5 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.45 4 0.03 0.45 0.05 F4F2EC
+    box 3.6 0.65 0 0.03 0.04 4 F4F2EC
+
+shape RG_BAY_CHURCH
+    # A small white weatherboard church of the bay: a steep red roof, pointed windows, a little bell gable.
+    box -0.5 1.9 0 2.8 1.9 5.5 F4F2EA
+    gable -0.5 3.8 0 2.8 5.5 2.8 0.3 8A3A30 F4F2EA
+    box 2.32 1.8 -3.8 0.02 0.85 0.35 3A4A5A
+    tri 2.33 2.65 -4.15 2.33 2.65 -3.45 2.33 3.2 -3.8 3A4A5A
+    box 2.32 1.8 -1.4 0.02 0.85 0.35 3A4A5A
+    tri 2.33 2.65 -1.75 2.33 2.65 -1.05 2.33 3.2 -1.4 3A4A5A
+    box 2.32 1.8 1.4 0.02 0.85 0.35 3A4A5A
+    tri 2.33 2.65 1.05 2.33 2.65 1.75 2.33 3.2 1.4 3A4A5A
+    box 2.32 1.8 3.8 0.02 0.85 0.35 3A4A5A
+    tri 2.33 2.65 3.45 2.33 2.65 4.15 2.33 3.2 3.8 3A4A5A
+    box -0.5 1.6 6.3 1.3 1.6 0.8 F4F2EA
+    gable -0.5 3.2 6.3 1.3 0.8 1.2 0.15 8A3A30 F4F2EA
+    box -0.5 6.9 -5.3 0.35 0.5 0.35 F4F2EA
+    spire -0.5 7.4 -5.3 0.55 1.1 4 8A3A30
+    box 4.6 0.4 -7 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 -6 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 -5 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 -4 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 -3 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 -2 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 -1 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 0 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 1 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 2 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 3 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 4 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 5 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 6 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.4 7 0.03 0.4 0.07 F4F2EC
+    box 4.6 0.6 0 0.03 0.04 7 F4F2EC
+
+shape RG_NORFOLK_PINE
+    # A Norfolk pine: a straight trunk with regular tiers of dark boughs narrowing to the tip.
+    cyl 0 -0.5 0 0.45 0.1 18 7 5A4A3A
+    cyl 0 3 0 4.2 1.05 0.75 9 305A3A
+    cyl 0 4.75 0 3.8 0.95 0.75 9 2A5236
+    cyl 0 6.5 0 3.4 0.85 0.75 9 305A3A
+    cyl 0 8.25 0 3 0.75 0.75 9 2A5236
+    cyl 0 10 0 2.6 0.65 0.75 9 305A3A
+    cyl 0 11.75 0 2.2 0.55 0.75 9 2A5236
+    cyl 0 13.5 0 1.8 0.45 0.75 9 305A3A
+    cyl 0 15.25 0 1.4 0.35 0.75 9 2A5236
+    cyl 0 17 0 1 0.25 0.75 9 305A3A
+    spire 0 18 0 0.6 1.8 6 2A5236
+
+shape RG_KAURI
+    # A great kauri: a huge smooth grey column of a trunk and a crown of thick limbs far up.
+    cyl 0 -1 0 2.3 2 24 14 9A948A
+    tube 0 21 0 8 25 0 0.55 6 8A847A
+    blob 8 26.5 0 3.6 2.4 3.6 35583A 0.5
+    tube 0 23 0 2.39 27 6.58 0.55 6 8A847A
+    blob 2.39 28.5 6.58 3.6 2.4 3.6 35583A 0.5
+    tube 0 20 0 -6.5 24 3.75 0.55 6 8A847A
+    blob -6.5 25.5 3.75 3.6 2.4 3.6 35583A 0.5
+    tube 0 24 0 -4.98 28 -4.18 0.55 6 8A847A
+    blob -4.98 29.5 -4.18 3.6 2.4 3.6 35583A 0.5
+    tube 0 22 0 4 26 -6.93 0.55 6 8A847A
+    blob 4 27.5 -6.93 3.6 2.4 3.6 35583A 0.5
+    blob 0 30 0 4.5 3 4.5 3A5E3E 0.5
+
+shape RG_PIERCED_ROCK
+    # A rock island off the point with a hole clean through it.
+    tbox 0 -2 -9 7 6 0 13 -7.65 4 4 6A625A
+    tbox 0 -2 9 7 6 0 13 7.65 4 4 6A625A
+    tbox 0 8 0 5 6 0 15 0 3.5 8 726A60
+    blob 0 14 -7 3.4 2.04 3.4 3A5E34 0.5
+    blob 0 16 1 3 1.8 3 3A5E34 0.5
+    blob 0 13 9 2.8 1.68 2.8 3A5E34 0.5
+
+shape RG_WAKA
+    # A great carved canoe of dark red timber resting on blocks under an open shelter.
+    hull 0 0.6 0 0.55 8.6 0 1.2 0 0.9 9.6 7A2A1E
+    tbox 0 1.2 9.2 0.12 0.4 0 2.8 10.2 0.06 0.15 8A3424
+    tbox 0 1.2 -9.2 0.12 0.4 0 3.6 -9.8 0.06 0.2 8A3424
+    box 1.02 0.95 -7 0.04 0.06 0.2 E8E0D0
+    box 1.02 0.95 -5 0.04 0.06 0.2 E8E0D0
+    box 1.02 0.95 -3 0.04 0.06 0.2 E8E0D0
+    box 1.02 0.95 -1 0.04 0.06 0.2 E8E0D0
+    box 1.02 0.95 1 0.04 0.06 0.2 E8E0D0
+    box 1.02 0.95 3 0.04 0.06 0.2 E8E0D0
+    box 1.02 0.95 5 0.04 0.06 0.2 E8E0D0
+    box 1.02 0.95 7 0.04 0.06 0.2 E8E0D0
+    box 0 0.3 -6 1.2 0.3 0.3 6A5440
+    box 0 0.3 0 1.2 0.3 0.3 6A5440
+    box 0 0.3 6 1.2 0.3 0.3 6A5440
+    tube -2.6 0 -11 -2.6 4.2 -11 0.14 5 6A4A30
+    tube -2.6 0 0 -2.6 4.2 0 0.14 5 6A4A30
+    tube -2.6 0 11 -2.6 4.2 11 0.14 5 6A4A30
+    tube 2.6 0 -11 2.6 4.2 -11 0.14 5 6A4A30
+    tube 2.6 0 0 2.6 4.2 0 0.14 5 6A4A30
+    tube 2.6 0 11 2.6 4.2 11 0.14 5 6A4A30
+    gable 0 4.2 0 2.8 11.4 1.2 0.3 8A8A62 6A4A30
+
+shape RG_CITRUS_BOX
+    # An honesty box of the orchards: bags of oranges and avocados on shelves under a small roof.
+    box 0 0.5 0 0.35 0.04 0.9 C8B48A
+    box 0 1.05 0 0.35 0.04 0.9 C8B48A
+    box 0 0.9 -0.9 0.35 0.9 0.05 E8E4D8
+    box 0 0.9 0.9 0.35 0.9 0.05 E8E4D8
+    box -0.33 0.9 0 0.03 0.9 0.9 E8E4D8
+    gable 0 1.8 0 0.45 1 0.35 0.1 3A6A8A E8E4D8
+    blob 0.08 0.66 -0.69 0.13 0.11 0.13 F08818 0 plain
+    blob 0.08 0.66 -0.41 0.13 0.11 0.13 F08818 0 plain
+    blob 0.08 1.2 -0.69 0.13 0.11 0.13 F08818 0 plain
+    blob 0.08 1.2 -0.41 0.13 0.11 0.13 F08818 0 plain
+    blob 0.08 0.66 -0.14 0.13 0.11 0.13 E8C828 0 plain
+    blob 0.08 0.66 0.14 0.13 0.11 0.13 E8C828 0 plain
+    blob 0.08 1.2 -0.14 0.13 0.11 0.13 E8C828 0 plain
+    blob 0.08 1.2 0.14 0.13 0.11 0.13 E8C828 0 plain
+    blob 0.08 0.66 0.41 0.13 0.11 0.13 3A5A28 0 plain
+    blob 0.08 0.66 0.69 0.13 0.11 0.13 3A5A28 0 plain
+    blob 0.08 1.2 0.41 0.13 0.11 0.13 3A5A28 0 plain
+    blob 0.08 1.2 0.69 0.13 0.11 0.13 3A5A28 0 plain
+
+# ---- Trobriand Islands -------------------------------------------------------------------------
+
+shape RG_YAM_HOUSE
+    # A yam house: an open crib of crossed logs on posts, showing the yams, under a high thatched roof with painted gable boards.
+    cyl -1.3 0 -1.7 0.18 0.18 0.9 6 6A4E34
+    cyl -1.3 0 1.7 0.18 0.18 0.9 6 6A4E34
+    cyl 1.3 0 -1.7 0.18 0.18 0.9 6 6A4E34
+    cyl 1.3 0 1.7 0.18 0.18 0.9 6 6A4E34
+    box 0 0.95 0 1.6 0.08 2.1 7A5A3A
+    tube -1.45 1.15 -2 -1.45 1.15 2 0.08 4 8A6A44
+    tube 1.45 1.15 -2 1.45 1.15 2 0.08 4 8A6A44
+    tube -1.55 1.31 -1.9 1.55 1.31 -1.9 0.08 4 8A6A44
+    tube -1.55 1.31 1.9 1.55 1.31 1.9 0.08 4 8A6A44
+    tube -1.45 1.47 -2 -1.45 1.47 2 0.08 4 8A6A44
+    tube 1.45 1.47 -2 1.45 1.47 2 0.08 4 8A6A44
+    tube -1.55 1.63 -1.9 1.55 1.63 -1.9 0.08 4 8A6A44
+    tube -1.55 1.63 1.9 1.55 1.63 1.9 0.08 4 8A6A44
+    tube -1.45 1.79 -2 -1.45 1.79 2 0.08 4 8A6A44
+    tube 1.45 1.79 -2 1.45 1.79 2 0.08 4 8A6A44
+    tube -1.55 1.95 -1.9 1.55 1.95 -1.9 0.08 4 8A6A44
+    tube -1.55 1.95 1.9 1.55 1.95 1.9 0.08 4 8A6A44
+    tube -1.45 2.11 -2 -1.45 2.11 2 0.08 4 8A6A44
+    tube 1.45 2.11 -2 1.45 2.11 2 0.08 4 8A6A44
+    tube -1.55 2.27 -1.9 1.55 2.27 -1.9 0.08 4 8A6A44
+    tube -1.55 2.27 1.9 1.55 2.27 1.9 0.08 4 8A6A44
+    tube -1.45 2.43 -2 -1.45 2.43 2 0.08 4 8A6A44
+    tube 1.45 2.43 -2 1.45 2.43 2 0.08 4 8A6A44
+    tube -1.55 2.59 -1.9 1.55 2.59 -1.9 0.08 4 8A6A44
+    tube -1.55 2.59 1.9 1.55 2.59 1.9 0.08 4 8A6A44
+    tube -1.45 2.75 -2 -1.45 2.75 2 0.08 4 8A6A44
+    tube 1.45 2.75 -2 1.45 2.75 2 0.08 4 8A6A44
+    tube -1.55 2.91 -1.9 1.55 2.91 -1.9 0.08 4 8A6A44
+    tube -1.55 2.91 1.9 1.55 2.91 1.9 0.08 4 8A6A44
+    blob 0.74 1.86 1.35 0.35 0.22 0.45 8A5E40 0.5 plain
+    blob -0.14 1.98 -0.84 0.35 0.22 0.45 BC9262 0.5 plain
+    blob -0.41 1.4 -0.47 0.35 0.22 0.45 8A5E40 0.5 plain
+    blob 0.46 1.44 -0.71 0.35 0.22 0.45 A87C50 0.5 plain
+    blob -0.88 1.86 -0.04 0.35 0.22 0.45 BC9262 0.5 plain
+    blob 0.11 1.84 -0.87 0.35 0.22 0.45 BC9262 0.5 plain
+    blob 0.49 1.8 -0.33 0.35 0.22 0.45 8A5E40 0.5 plain
+    blob -0.14 1.56 -0.64 0.35 0.22 0.45 BC9262 0.5 plain
+    blob -0.35 2.36 -0.81 0.35 0.22 0.45 8A5E40 0.5 plain
+    blob 0.89 2.02 0.22 0.35 0.22 0.45 A87C50 0.5 plain
+    blob 0.88 1.56 -0.68 0.35 0.22 0.45 BC9262 0.5 plain
+    blob -0.31 1.66 -1.19 0.35 0.22 0.45 A87C50 0.5 plain
+    blob -0.52 2.06 -1.36 0.35 0.22 0.45 8A5E40 0.5 plain
+    blob -0.23 1.84 1.29 0.35 0.22 0.45 8A5E40 0.5 plain
+    blob 0.6 1.46 -0.32 0.35 0.22 0.45 BC9262 0.5 plain
+    blob -0.62 2.39 0.89 0.35 0.22 0.45 A87C50 0.5 plain
+    gable 0 3 0 1.7 2.2 2.4 0.5 8A7440 9A7A4A
+    tube -2.2 2.8 2.72 0 5.5 2.72 0.13 4 E8E0D0
+    tube -2 2.8 2.78 0 5.25 2.78 0.07 4 A83A2A
+    tube 2.2 2.8 2.72 0 5.5 2.72 0.13 4 E8E0D0
+    tube 2 2.8 2.78 0 5.25 2.78 0.07 4 A83A2A
+    box 0 3.05 2.62 2.1 0.18 0.06 1E1C1A
+    box 0 3.3 2.64 1.8 0.08 0.06 E8E0D0
+    tube -2.2 2.8 -2.72 0 5.5 -2.72 0.13 4 E8E0D0
+    tube -2 2.8 -2.78 0 5.25 -2.78 0.07 4 A83A2A
+    tube 2.2 2.8 -2.72 0 5.5 -2.72 0.13 4 E8E0D0
+    tube 2 2.8 -2.78 0 5.25 -2.78 0.07 4 A83A2A
+    box 0 3.05 -2.62 2.1 0.18 0.06 1E1C1A
+    box 0 3.3 -2.64 1.8 0.08 0.06 E8E0D0
+
+shape RG_TRO_HOUSE
+    # A dwelling of the islands: walls of plaited palm a little off the ground under a steep thatch that comes down low.
+    cyl -1.6 0 -2.6 0.12 0.12 0.45 5 5A4430
+    cyl -1.6 0 0 0.12 0.12 0.45 5 5A4430
+    cyl -1.6 0 2.6 0.12 0.12 0.45 5 5A4430
+    cyl 1.6 0 -2.6 0.12 0.12 0.45 5 5A4430
+    cyl 1.6 0 0 0.12 0.12 0.45 5 5A4430
+    cyl 1.6 0 2.6 0.12 0.12 0.45 5 5A4430
+    box 0 0.3 0 1.95 0.15 3.05 6A5038
+    box 0 1.35 0 1.9 0.9 3 A
+    box 1.91 1.35 -2.8 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 -2.3 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 -1.8 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 -1.3 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 -0.8 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 -0.3 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 0.2 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 0.7 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 1.2 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 1.7 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 2.2 0.01 0.9 0.06 A:0.82
+    box 1.91 1.35 2.7 0.01 0.9 0.06 A:0.82
+    box 1.92 1.15 0 0.02 0.7 0.45 3A2A1C
+    gable 0 2.2 0 1.9 3 2.3 0.08 B A
+
+shape RG_TRO_GATHERING
+    # The village clearing: a ring of yam houses round bare swept sand, people and heaps of yams in the middle.
+    cyl -6 0 0 8 8 0.05 20 C8B48A
+    cyl -6.8 0 10 0.14 0.14 0.8 5 6A4E34
+    cyl -5.2 0 10 0.14 0.14 0.8 5 6A4E34
+    box -6 1.6 10 1.1 0.8 1.1 8A6A44
+    gable -6 2.4 10 1.2 1.4 1.7 0.3 9A8448 E8E0D0
+    box -6 2.45 10 1.25 0.12 1.25 A83A2A
+    cyl -13.87 0 7.07 0.14 0.14 0.8 5 6A4E34
+    cyl -12.27 0 7.07 0.14 0.14 0.8 5 6A4E34
+    box -13.07 1.6 7.07 1.1 0.8 1.1 8A6A44
+    gable -13.07 2.4 7.07 1.2 1.4 1.7 0.3 9A8448 E8E0D0
+    box -13.07 2.45 7.07 1.25 0.12 1.25 A83A2A
+    cyl -16.8 0 0 0.14 0.14 0.8 5 6A4E34
+    cyl -15.2 0 0 0.14 0.14 0.8 5 6A4E34
+    box -16 1.6 0 1.1 0.8 1.1 8A6A44
+    gable -16 2.4 0 1.2 1.4 1.7 0.3 9A8448 E8E0D0
+    box -16 2.45 0 1.25 0.12 1.25 A83A2A
+    cyl -13.87 0 -7.07 0.14 0.14 0.8 5 6A4E34
+    cyl -12.27 0 -7.07 0.14 0.14 0.8 5 6A4E34
+    box -13.07 1.6 -7.07 1.1 0.8 1.1 8A6A44
+    gable -13.07 2.4 -7.07 1.2 1.4 1.7 0.3 9A8448 E8E0D0
+    box -13.07 2.45 -7.07 1.25 0.12 1.25 A83A2A
+    cyl -6.8 0 -10 0.14 0.14 0.8 5 6A4E34
+    cyl -5.2 0 -10 0.14 0.14 0.8 5 6A4E34
+    box -6 1.6 -10 1.1 0.8 1.1 8A6A44
+    gable -6 2.4 -10 1.2 1.4 1.7 0.3 9A8448 E8E0D0
+    box -6 2.45 -10 1.25 0.12 1.25 A83A2A
+    blob -5 0.3 -2 1 0.6 1 9A6E46 0.8 plain
+    blob -7 0.3 1 1 0.6 1 9A6E46 0.8 plain
+    blob -4 0.3 3 1 0.6 1 9A6E46 0.8 plain
+    person -3.5 0 -3 0 sit man top tshirt C83A2A bottom wrap 2A4A6A
+    person -6 0 3 80 stand woman top tshirt 2A6AB8 bottom wrap 8A2A2A
+    person -8 0 -2 160 sit man top tshirt E8C020 bottom wrap 3A3A44
+    person -3 0 1.5 240 stand woman top tshirt 3A8A5A bottom wrap 6A3A6A
+
+shape RG_YAM_HEAP
+    # A conical heap of new yams on leaves, ringed with sticks.
+    cyl 0 0 0 1.3 1.3 0.06 12 5A8A40
+    blob 0.39 0.43 0.61 0.3 0.16 0.3 BC9262 0.5 plain
+    blob 0.31 0.23 0.89 0.3 0.16 0.3 8A5E40 0.5 plain
+    blob -0.7 0.29 -0.53 0.3 0.16 0.3 8A5E40 0.5 plain
+    blob 0.04 1.04 0.03 0.3 0.16 0.3 BC9262 0.5 plain
+    blob 0.07 0.21 0.96 0.3 0.16 0.3 BC9262 0.5 plain
+    blob -0.34 0.73 0.19 0.3 0.16 0.3 BC9262 0.5 plain
+    blob -0.49 0.64 -0.06 0.3 0.16 0.3 BC9262 0.5 plain
+    blob 0.69 0.2 0.7 0.3 0.16 0.3 8A5E40 0.5 plain
+    blob 0.33 0.58 -0.45 0.3 0.16 0.3 BC9262 0.5 plain
+    blob 0.02 1.01 0.07 0.3 0.16 0.3 A87C50 0.5 plain
+    blob 0.68 0.41 0.32 0.3 0.16 0.3 8A5E40 0.5 plain
+    blob 0.41 0.68 0.17 0.3 0.16 0.3 A87C50 0.5 plain
+    blob -0.28 0.83 -0.05 0.3 0.16 0.3 A87C50 0.5 plain
+    blob 0.06 1 0.07 0.3 0.16 0.3 8A5E40 0.5 plain
+    blob -0.54 0.2 -0.82 0.3 0.16 0.3 BC9262 0.5 plain
+    blob 0.49 0.61 -0.17 0.3 0.16 0.3 BC9262 0.5 plain
+    blob 0.03 1.05 0 0.3 0.16 0.3 8A5E40 0.5 plain
+    blob 0.68 0.45 -0.16 0.3 0.16 0.3 A87C50 0.5 plain
+    blob 0.53 0.54 0.27 0.3 0.16 0.3 A87C50 0.5 plain
+    blob -0.31 0.42 0.66 0.3 0.16 0.3 A87C50 0.5 plain
+    blob -0.07 1.01 -0.02 0.3 0.16 0.3 BC9262 0.5 plain
+    blob 0.04 1.04 -0.02 0.3 0.16 0.3 BC9262 0.5 plain
+    blob 0.19 0.45 -0.68 0.3 0.16 0.3 8A5E40 0.5 plain
+    blob -0.14 0.76 -0.32 0.3 0.16 0.3 A87C50 0.5 plain
+    blob -0.76 0.3 0.43 0.3 0.16 0.3 A87C50 0.5 plain
+    blob -0.78 0.3 -0.38 0.3 0.16 0.3 BC9262 0.5 plain
+    tube 1.4 0 0 1.2 0.9 0 0.04 3 7A5A3A
+    tube 0.99 0 0.99 0.85 0.9 0.85 0.04 3 7A5A3A
+    tube 0 0 1.4 0 0.9 1.2 0.04 3 7A5A3A
+    tube -0.99 0 0.99 -0.85 0.9 0.85 0.04 3 7A5A3A
+    tube -1.4 0 0 -1.2 0.9 0 0.04 3 7A5A3A
+    tube -0.99 0 -0.99 -0.85 0.9 -0.85 0.04 3 7A5A3A
+    tube -0 0 -1.4 -0 0.9 -1.2 0.04 3 7A5A3A
+    tube 0.99 0 -0.99 0.85 0.9 -0.85 0.04 3 7A5A3A
+
+shape RG_REEF_CANOES
+    # Outrigger canoes pulled up on the coral sand.
+    hull 0 0.15 -2.6 0.3 2.2 0 0.65 -2.6 0.42 2.8 6A4A30
+    tube 1.4 0.25 -4.2 1.4 0.25 -1 0.12 5 8A6A44
+    tube 0 0.7 -3.6 1.4 0.3 -3.6 0.05 4 8A6A44
+    tube 0 0.7 -1.6 1.4 0.3 -1.6 0.05 4 8A6A44
+    hull 0 0.15 2.6 0.3 2.2 0 0.65 2.6 0.42 2.8 6A4A30
+    tube 1.4 0.25 1 1.4 0.25 4.2 0.12 5 8A6A44
+    tube 0 0.7 1.6 1.4 0.3 1.6 0.05 4 8A6A44
+    tube 0 0.7 3.6 1.4 0.3 3.6 0.05 4 8A6A44
+
+# ---- Mount Ramelau -----------------------------------------------------------------------------
+
+shape RG_MAMBAI_HOUSE
+    # A round house of the high villages: low walls of split bamboo under a great cone of dark thatch.
+    cyl 0 0 0 3.4 3.4 0.35 12 7A7268
+    cyl 0 0.35 0 2.4 2.4 1.6 12 A
+    tube 2.43 0.35 0 2.43 1.95 0 0.06 3 A:0.7
+    tube 2.1 0.35 1.21 2.1 1.95 1.21 0.06 3 A:0.7
+    tube 1.22 0.35 2.1 1.22 1.95 2.1 0.06 3 A:0.7
+    tube 0 0.35 2.43 0 1.95 2.43 0.06 3 A:0.7
+    tube -1.21 0.35 2.1 -1.21 1.95 2.1 0.06 3 A:0.7
+    tube -2.1 0.35 1.21 -2.1 1.95 1.21 0.06 3 A:0.7
+    tube -2.43 0.35 0 -2.43 1.95 0 0.06 3 A:0.7
+    tube -2.1 0.35 -1.22 -2.1 1.95 -1.22 0.06 3 A:0.7
+    tube -1.22 0.35 -2.1 -1.22 1.95 -2.1 0.06 3 A:0.7
+    tube -0 0.35 -2.43 -0 1.95 -2.43 0.06 3 A:0.7
+    tube 1.22 0.35 -2.1 1.22 1.95 -2.1 0.06 3 A:0.7
+    tube 2.1 0.35 -1.22 2.1 1.95 -1.22 0.06 3 A:0.7
+    spire 0 1.8 0 3.42 4.2 14 B
+    cyl 0 4.9 0 0.65 0.45 0.5 8 B:0.75
+    spire 0 5.4 0 0.4 0.9 6 B:0.6
+    box 2.42 1.05 0 0.04 0.7 0.45 3A2A1C
+
+shape RG_RAMELAU_PEAK
+    # The summit of the island's highest mountain: a grey-green peak with a path of steps and a small white statue on top.
+    tbox 0 -5 0 50 80 -6 28 -4 20 28 52684A
+    tbox -6 28 -4 20 28 -8 52 -2 3 5 6E7068
+    blob 8 14 -30 14 11.2 14 48604A 0.5 plain
+    blob 2 24 22 12 9.6 12 48604A 0.5 plain
+    blob -4 38 -10 9 7.2 9 48604A 0.5 plain
+    blob 10 8 34 14 11.2 14 48604A 0.5 plain
+    box 22 6 0 1.6 0.3 0.9 B8AC96
+    box 18.7 11.3 -0.3 1.6 0.3 0.9 B8AC96
+    box 15.4 16.6 -0.6 1.6 0.3 0.9 B8AC96
+    box 12.1 21.9 -0.9 1.6 0.3 0.9 B8AC96
+    box 8.8 27.2 -1.2 1.6 0.3 0.9 B8AC96
+    box 5.5 32.5 -1.5 1.6 0.3 0.9 B8AC96
+    box 2.2 37.8 -1.8 1.6 0.3 0.9 B8AC96
+    box -1.1 43.1 -2.1 1.6 0.3 0.9 B8AC96
+    box -4.4 48.4 -2.4 1.6 0.3 0.9 B8AC96
+    cyl -8 52 -2 1.4 1 1.6 8 B8B4A8
+    tbox -8 53.6 -2 0.75 0.75 -8 56 -2 0.35 0.35 F4F4F0
+    blob -8 56.5 -2 0.45 0.55 0.45 F4F4F0 0 plain
+
+shape RG_HILL_CHURCH
+    # The big church of a mountain town: a wide white front with two square towers and an orange roof.
+    box -1 3.4 0 5 3.4 7 F0ECE0
+    gable -1 6.8 0 5 7 3 0.2 B8603A F0ECE0
+    box 2.2 5 -8.3 1.6 5 1.4 F0ECE0
+    hip 2.2 10 -8.3 1.9 1.7 2 0.1 B8603A
+    box 3.82 8.6 -8.3 0.02 0.8 0.5 3A4A5A
+    box 2.2 5 8.3 1.6 5 1.4 F0ECE0
+    hip 2.2 10 8.3 1.9 1.7 2 0.1 B8603A
+    box 3.82 8.6 8.3 0.02 0.8 0.5 3A4A5A
+    box 4.02 1.7 0 0.02 1.7 1.2 6A4428
+    box 4.02 3.2 -4.5 0.02 1 0.6 4A6A8A
+    box 4.02 3.2 4.5 0.02 1 0.6 4A6A8A
+    blob 4.05 6 0 0.05 0.9 0.9 4A6A8A 0 plain
+    box 5.5 0.15 0 1.5 0.2 8 B8B0A0
+
+shape RG_COFFEE_PATIO
+    # Coffee beans drying on mats and a concrete floor, sacks stacked by, a woman raking them.
+    box 0 0.06 0 2.2 0.07 3.6 B0AA9C
+    box 0 0.15 -2.2 1.7 0.03 0.9 B89A6A
+    box 0 0.15 0 1.7 0.03 0.9 8A5A34
+    box 0 0.15 2.2 1.7 0.03 0.9 A07A48
+    box -0.6 0.35 4.3 0.4 0.3 0.3 C8B48A
+    box -0.6 0.35 5 0.4 0.3 0.3 C8B48A
+    box -0.6 0.95 4.65 0.4 0.3 0.3 C8B48A
+    person 0.6 0.15 1.1 180 bend woman top shirt B83A5A full longdress 2A4A6A hat scarf E8E4D8
+
+shape RG_PONY_RIDER
+    # A rider on a small hill pony with baskets of vegetables, coming to market.
+    animal pony 0 0 0 90 walk
+    person 0 0 0 90 ride man seat 1.15 top jacket 3A4A5A bottom trousers 2A2A30 hat cap 8A2A22
+    box -0.45 0.95 -0.65 0.18 0.25 0.25 B89058
+    blob -0.45 1.28 -0.65 0.2 0.14 0.25 5A8A30 0.6 plain
+    box 0.45 0.95 -0.65 0.18 0.25 0.25 B89058
+    blob 0.45 1.28 -0.65 0.2 0.14 0.25 5A8A30 0.6 plain
+
+shape RG_MOUNTAIN_EUCALYPTS
+    # Pale mountain gums on a ridge, their crowns thin and grey-green.
+    cyl 0 -1 0 0.3 0.12 10.4 6 D0C4AC
+    blob 0 10.66 0 1.6 2 1.6 5A7450 0.7
+    blob 0.9 7.8 0.4 1 1.1 1 657C56 0.7
+    cyl -2 -1 -4 0.3 0.12 8 6 D0C4AC
+    blob -2 8.2 -4 1.6 2 1.6 5A7450 0.7
+    blob -1.1 6 -3.6 1 1.1 1 657C56 0.7
+    cyl 1 -1 4 0.3 0.12 8.8 6 D0C4AC
+    blob 1 9.02 4 1.6 2 1.6 5A7450 0.7
+    blob 1.9 6.6 4.4 1 1.1 1 657C56 0.7
+    cyl -3 -1 3 0.3 0.12 6.4 6 D0C4AC
+    blob -3 6.56 3 1.6 2 1.6 5A7450 0.7
+    blob -2.1 4.8 3.4 1 1.1 1 657C56 0.7
+
+# ---- Vanua Levu --------------------------------------------------------------------------------
+
+shape RG_LABASA_HOUSE
+    # A cane farmer's house: painted block walls, a corrugated iron roof, a porch with a rail.
+    box 0 0.2 0 2.6 0.2 4.2 8A867C
+    box -0.4 1.75 0 2.2 1.35 3.8 A
+    casements 1.83 1 -3.4 0 1 6.8 1.3 3 1 1.3 1 F0EEE6 bar
+    box 1.83 1.3 0 0.02 0.9 0.45 6A4428
+    hip 0 3.1 0 2.55 4.3 1.2 0.1 B
+    tube 2.55 0 -3.9 2.55 3.1 -3.9 0.07 4 F0EEE6
+    tube 2.55 0 -1.3 2.55 3.1 -1.3 0.07 4 F0EEE6
+    tube 2.55 0 1.3 2.55 3.1 1.3 0.07 4 F0EEE6
+    tube 2.55 0 3.9 2.55 3.1 3.9 0.07 4 F0EEE6
+    box 2.55 1.2 0 0.04 0.04 3.9 F0EEE6
+
+shape RG_PINE_STAND
+    # A plantation of pines in straight rows, tall bare stems and dark tops.
+    cyl 0 -0.5 -9 0.2 0.12 8 5 7A5A44
+    spire 0 4.5 -9 1.6 4.5 6 35603A
+    spire 0 6.8 -9 1.1 3.6 6 3E6A40
+    cyl -3.6 -0.5 -8.6 0.2 0.12 8 5 7A5A44
+    spire -3.6 4.5 -8.6 1.6 4.5 6 35603A
+    spire -3.6 6.8 -8.6 1.1 3.6 6 3E6A40
+    cyl -7.2 -0.5 -9 0.2 0.12 8 5 7A5A44
+    spire -7.2 4.5 -9 1.6 4.5 6 35603A
+    spire -7.2 6.8 -9 1.1 3.6 6 3E6A40
+    cyl 0 -0.5 -5.4 0.2 0.12 8 5 7A5A44
+    spire 0 4.5 -5.4 1.6 4.5 6 35603A
+    spire 0 6.8 -5.4 1.1 3.6 6 3E6A40
+    cyl -3.6 -0.5 -5 0.2 0.12 8 5 7A5A44
+    spire -3.6 4.5 -5 1.6 4.5 6 35603A
+    spire -3.6 6.8 -5 1.1 3.6 6 3E6A40
+    cyl -7.2 -0.5 -5.4 0.2 0.12 8 5 7A5A44
+    spire -7.2 4.5 -5.4 1.6 4.5 6 35603A
+    spire -7.2 6.8 -5.4 1.1 3.6 6 3E6A40
+    cyl 0 -0.5 -1.8 0.2 0.12 8 5 7A5A44
+    spire 0 4.5 -1.8 1.6 4.5 6 35603A
+    spire 0 6.8 -1.8 1.1 3.6 6 3E6A40
+    cyl -3.6 -0.5 -1.4 0.2 0.12 8 5 7A5A44
+    spire -3.6 4.5 -1.4 1.6 4.5 6 35603A
+    spire -3.6 6.8 -1.4 1.1 3.6 6 3E6A40
+    cyl -7.2 -0.5 -1.8 0.2 0.12 8 5 7A5A44
+    spire -7.2 4.5 -1.8 1.6 4.5 6 35603A
+    spire -7.2 6.8 -1.8 1.1 3.6 6 3E6A40
+    cyl 0 -0.5 1.8 0.2 0.12 8 5 7A5A44
+    spire 0 4.5 1.8 1.6 4.5 6 35603A
+    spire 0 6.8 1.8 1.1 3.6 6 3E6A40
+    cyl -3.6 -0.5 2.2 0.2 0.12 8 5 7A5A44
+    spire -3.6 4.5 2.2 1.6 4.5 6 35603A
+    spire -3.6 6.8 2.2 1.1 3.6 6 3E6A40
+    cyl -7.2 -0.5 1.8 0.2 0.12 8 5 7A5A44
+    spire -7.2 4.5 1.8 1.6 4.5 6 35603A
+    spire -7.2 6.8 1.8 1.1 3.6 6 3E6A40
+    cyl 0 -0.5 5.4 0.2 0.12 8 5 7A5A44
+    spire 0 4.5 5.4 1.6 4.5 6 35603A
+    spire 0 6.8 5.4 1.1 3.6 6 3E6A40
+    cyl -3.6 -0.5 5.8 0.2 0.12 8 5 7A5A44
+    spire -3.6 4.5 5.8 1.6 4.5 6 35603A
+    spire -3.6 6.8 5.8 1.1 3.6 6 3E6A40
+    cyl -7.2 -0.5 5.4 0.2 0.12 8 5 7A5A44
+    spire -7.2 4.5 5.4 1.6 4.5 6 35603A
+    spire -7.2 6.8 5.4 1.1 3.6 6 3E6A40
+    cyl 0 -0.5 9 0.2 0.12 8 5 7A5A44
+    spire 0 4.5 9 1.6 4.5 6 35603A
+    spire 0 6.8 9 1.1 3.6 6 3E6A40
+    cyl -3.6 -0.5 9.4 0.2 0.12 8 5 7A5A44
+    spire -3.6 4.5 9.4 1.6 4.5 6 35603A
+    spire -3.6 6.8 9.4 1.1 3.6 6 3E6A40
+    cyl -7.2 -0.5 9 0.2 0.12 8 5 7A5A44
+    spire -7.2 4.5 9 1.6 4.5 6 35603A
+    spire -7.2 6.8 9 1.1 3.6 6 3E6A40
+
+shape RG_KAVA_SPICE_STALL
+    # A market stall by the road: bundles of kava root, bags of spices and a heap of greens under a tarpaulin.
+    tube -0.5 0 -1.6 -0.5 2.3 -1.6 0.05 4 6A5038
+    tube 0.8 0 -1.6 0.8 2 -1.6 0.05 4 6A5038
+    tube -0.5 0 1.6 -0.5 2.3 1.6 0.05 4 6A5038
+    tube 0.8 0 1.6 0.8 2 1.6 0.05 4 6A5038
+    quad -0.7 2.4 -1.8 -0.7 2.4 1.8 1 1.95 1.8 1 1.95 -1.8 2A6AB8
+    box 0.1 0.5 0 0.45 0.5 1.4 9A7448
+    tube -0.15 1.05 -1 0.45 1.15 -1.2 0.03 3 A89068
+    tube -0.15 1.05 -0.95 0.45 1.15 -1.1 0.03 3 A89068
+    tube -0.15 1.05 -0.9 0.45 1.15 -1 0.03 3 A89068
+    tube -0.15 1.05 -0.85 0.45 1.15 -0.9 0.03 3 A89068
+    tube -0.15 1.05 -0.8 0.45 1.15 -0.8 0.03 3 A89068
+    tube -0.15 1.05 -0.65 0.45 1.15 -0.85 0.03 3 A89068
+    tube -0.15 1.05 -0.6 0.45 1.15 -0.75 0.03 3 A89068
+    tube -0.15 1.05 -0.55 0.45 1.15 -0.65 0.03 3 A89068
+    tube -0.15 1.05 -0.5 0.45 1.15 -0.55 0.03 3 A89068
+    tube -0.15 1.05 -0.45 0.45 1.15 -0.45 0.03 3 A89068
+    cyl 0.15 1 0 0.17 0.12 0.3 7 D8A020
+    cyl 0.15 1 0.35 0.17 0.12 0.3 7 A83A20
+    cyl 0.15 1 0.7 0.17 0.12 0.3 7 7A5A30
+    blob 0.1 1.15 1.15 0.3 0.18 0.3 3A7A2A 0.8 plain
+    person -0.6 0 0.3 0 stand woman top shirt E86A28 full longdress 2A8A7A
+
+shape RG_CANE_PATCH_FJ
+    # A small cane field with its tall grassy stems, a narrow line beside it.
+    box -0.5 0.03 0 3.4 0.04 6 7A4A30
+    spire -3.2 0 -5.5 0.55 2.4 5 7A9A30
+    spire -3.2 0 -4.4 0.55 2.7 5 8AAA38
+    spire -3.2 0 -3.3 0.55 3 5 A0A848
+    spire -3.2 0 -2.2 0.55 2.4 5 7A9A30
+    spire -3.2 0 -1.1 0.55 2.7 5 8AAA38
+    spire -3.2 0 0 0.55 3 5 A0A848
+    spire -3.2 0 1.1 0.55 2.4 5 7A9A30
+    spire -3.2 0 2.2 0.55 2.7 5 8AAA38
+    spire -3.2 0 3.3 0.55 3 5 A0A848
+    spire -3.2 0 4.4 0.55 2.4 5 7A9A30
+    spire -3.2 0 5.5 0.55 2.7 5 8AAA38
+    spire -1.9 0 -5.5 0.55 2.7 5 A0A848
+    spire -1.9 0 -4.4 0.55 3 5 7A9A30
+    spire -1.9 0 -3.3 0.55 2.4 5 8AAA38
+    spire -1.9 0 -2.2 0.55 2.7 5 A0A848
+    spire -1.9 0 -1.1 0.55 3 5 7A9A30
+    spire -1.9 0 0 0.55 2.4 5 8AAA38
+    spire -1.9 0 1.1 0.55 2.7 5 A0A848
+    spire -1.9 0 2.2 0.55 3 5 7A9A30
+    spire -1.9 0 3.3 0.55 2.4 5 8AAA38
+    spire -1.9 0 4.4 0.55 2.7 5 A0A848
+    spire -1.9 0 5.5 0.55 3 5 7A9A30
+    spire -0.6 0 -5.5 0.55 3 5 8AAA38
+    spire -0.6 0 -4.4 0.55 2.4 5 A0A848
+    spire -0.6 0 -3.3 0.55 2.7 5 7A9A30
+    spire -0.6 0 -2.2 0.55 3 5 8AAA38
+    spire -0.6 0 -1.1 0.55 2.4 5 A0A848
+    spire -0.6 0 0 0.55 2.7 5 7A9A30
+    spire -0.6 0 1.1 0.55 3 5 8AAA38
+    spire -0.6 0 2.2 0.55 2.4 5 A0A848
+    spire -0.6 0 3.3 0.55 2.7 5 7A9A30
+    spire -0.6 0 4.4 0.55 3 5 8AAA38
+    spire -0.6 0 5.5 0.55 2.4 5 A0A848
+    spire 0.7 0 -5.5 0.55 2.4 5 7A9A30
+    spire 0.7 0 -4.4 0.55 2.7 5 8AAA38
+    spire 0.7 0 -3.3 0.55 3 5 A0A848
+    spire 0.7 0 -2.2 0.55 2.4 5 7A9A30
+    spire 0.7 0 -1.1 0.55 2.7 5 8AAA38
+    spire 0.7 0 0 0.55 3 5 A0A848
+    spire 0.7 0 1.1 0.55 2.4 5 7A9A30
+    spire 0.7 0 2.2 0.55 2.7 5 8AAA38
+    spire 0.7 0 3.3 0.55 3 5 A0A848
+    spire 0.7 0 4.4 0.55 2.4 5 7A9A30
+    spire 0.7 0 5.5 0.55 2.7 5 8AAA38
+    spire 2 0 -5.5 0.55 2.7 5 A0A848
+    spire 2 0 -4.4 0.55 3 5 7A9A30
+    spire 2 0 -3.3 0.55 2.4 5 8AAA38
+    spire 2 0 -2.2 0.55 2.7 5 A0A848
+    spire 2 0 -1.1 0.55 3 5 7A9A30
+    spire 2 0 0 0.55 2.4 5 8AAA38
+    spire 2 0 1.1 0.55 2.7 5 A0A848
+    spire 2 0 2.2 0.55 3 5 7A9A30
+    spire 2 0 3.3 0.55 2.4 5 8AAA38
+    spire 2 0 4.4 0.55 2.7 5 A0A848
+    spire 2 0 5.5 0.55 3 5 7A9A30
+    box 3.6 0.08 0 0.45 0.08 6 5A5048
+    box 3.35 0.19 0 0.04 0.04 6 9A9A9A
+    box 3.85 0.19 0 0.04 0.04 6 9A9A9A
+
+shape RG_PINE_LOGS
+    # Pine logs stacked at the plantation gate.
+    tube -1.24 0.32 -2.2 -1.24 0.32 2.2 0.3 8 9A6A44
+    tube -1.24 0.32 2.2 -1.24 0.32 2.23 0.22 8 D8B884
+    tube -0.62 0.32 -2.2 -0.62 0.32 2.2 0.3 8 9A6A44
+    tube -0.62 0.32 2.2 -0.62 0.32 2.23 0.22 8 D8B884
+    tube 0 0.32 -2.2 0 0.32 2.2 0.3 8 9A6A44
+    tube 0 0.32 2.2 0 0.32 2.23 0.22 8 D8B884
+    tube 0.62 0.32 -2.2 0.62 0.32 2.2 0.3 8 9A6A44
+    tube 0.62 0.32 2.2 0.62 0.32 2.23 0.22 8 D8B884
+    tube 1.24 0.32 -2.2 1.24 0.32 2.2 0.3 8 9A6A44
+    tube 1.24 0.32 2.2 1.24 0.32 2.23 0.22 8 D8B884
+    tube -0.93 0.86 -2.2 -0.93 0.86 2.2 0.3 8 9A6A44
+    tube -0.93 0.86 2.2 -0.93 0.86 2.23 0.22 8 D8B884
+    tube -0.31 0.86 -2.2 -0.31 0.86 2.2 0.3 8 9A6A44
+    tube -0.31 0.86 2.2 -0.31 0.86 2.23 0.22 8 D8B884
+    tube 0.31 0.86 -2.2 0.31 0.86 2.2 0.3 8 9A6A44
+    tube 0.31 0.86 2.2 0.31 0.86 2.23 0.22 8 D8B884
+    tube 0.93 0.86 -2.2 0.93 0.86 2.2 0.3 8 9A6A44
+    tube 0.93 0.86 2.2 0.93 0.86 2.23 0.22 8 D8B884
+    tube -0.62 1.4 -2.2 -0.62 1.4 2.2 0.3 8 9A6A44
+    tube -0.62 1.4 2.2 -0.62 1.4 2.23 0.22 8 D8B884
+    tube 0 1.4 -2.2 0 1.4 2.2 0.3 8 9A6A44
+    tube 0 1.4 2.2 0 1.4 2.23 0.22 8 D8B884
+    tube 0.62 1.4 -2.2 0.62 1.4 2.2 0.3 8 9A6A44
+    tube 0.62 1.4 2.2 0.62 1.4 2.23 0.22 8 D8B884
+    tube -1.6 0 -1.2 -1.6 1.3 -1.2 0.09 4 5A4030
+    tube -1.6 0 1.2 -1.6 1.3 1.2 0.09 4 5A4030
+    tube 1.6 0 -1.2 1.6 1.3 -1.2 0.09 4 5A4030
+    tube 1.6 0 1.2 1.6 1.3 1.2 0.09 4 5A4030

@@ -222,3 +222,15 @@ place:CANE_COAST                  | giant     | 200-400 | 200-350 | 0.85 | track
 place:WHEATBELT                   | giant     | 700-1100 | 500-800 | 0.75 | fence
 place:MARGARET_RIVER              | patchwork | 80-160  | 70-140  | 0.60 | fence
 wild | place:BROKEN_HILL
+
+# --- Regions P
+place:GIPPSLAND                   | hedged    | 60-150  | 60-140  | 0.40 | fence
+place:DARLING_DOWNS               | giant     | 500-900 | 350-600 | 0.90 | track
+place:CANTERBURY_PLAINS           | giant     | 300-600 | 250-500 | 0.85 | hedge
+place:MARLBOROUGH                 | patchwork | 120-250 | 100-200 | 0.90 | fence
+place:TARANAKI                    | hedged    | 80-160  | 70-140  | 0.40 | hedge
+place:NORTHLAND                   | hedged    | 50-120  | 40-90   | 0.30 | hedge
+place:TROBRIAND                   | patchwork | 14-30   | 14-30   | 0.25 | none
+place:RAMELAU                     | terraces  | 25-60   | 20-50   | 0.40 | none
+place:VANUA_LEVU                  | patchwork | 50-120  | 60-140  | 0.65 | track
+wild | place:CAPE_YORK

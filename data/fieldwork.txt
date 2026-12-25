@@ -117,3 +117,7 @@ fetching | all | all | stubble, meadow, ploughed, pasture | 0.06 | old_tractor+t
 
 # --- Regions O
 cutting cane | place:CANE_COAST | 6-12 | sugar_cane | 0.35 | cane
+
+# --- Regions P
+cutting cane | place:VANUA_LEVU | 6-11 | sugar_cane | 0.20 | pickers
+picking cotton | place:DARLING_DOWNS | 4-6 | cotton | 0.30 | cotton
