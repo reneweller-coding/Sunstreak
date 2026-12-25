@@ -14,6 +14,7 @@
 #include "Biome.h"
 #include "MeshBuilder.h"
 
+#include <array>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -232,6 +233,75 @@ struct LookContext
     KindE       m_kind = KindE::ORDINARY;   ///< who is wanted (where no outfit of that kind is, anybody)
 };
 
+/** @brief A rocker's hair. */
+enum class RockHairE : uint8_t
+{
+    BALD,       ///< none
+    SHORT,      ///< cropped
+    LONG,       ///< to the shoulders
+    PONYTAIL,   ///< tied back
+};
+
+/** @brief A rocker's beard. */
+enum class RockBeardE : uint8_t
+{
+    NONE,        ///< shaven
+    STUBBLE,     ///< a few days' worth
+    HANDLEBAR,   ///< a long moustache
+    LONG,        ///< a long beard
+    PLAIT,       ///< a long beard, plaited
+};
+
+/** @brief A rocker's dark glasses. */
+enum class RockShadeE : uint8_t
+{
+    NONE,    ///< none
+    ROUND,   ///< two round ones
+    WRAP,    ///< wrapped round the face
+};
+
+/** @brief A rocker's upper body. */
+enum class RockTopE : uint8_t
+{
+    TEE,        ///< a T-shirt
+    CHECKED,    ///< a checked shirt
+    TATTOOED,   ///< bare, tattooed arms
+    LEATHER,    ///< a leather jacket
+};
+
+/** @brief What makes a rocker of a look (Rockers.h builds it); m_on is false for everybody else. */
+struct RockerStyle
+{
+    bool       m_on = false;                  ///< a rocker
+    RockHairE  m_hair = RockHairE::SHORT;     ///< the hair
+    RockBeardE m_beard = RockBeardE::NONE;    ///< the beard
+    RockShadeE m_shades = RockShadeE::NONE;   ///< dark glasses
+    RockTopE   m_top = RockTopE::TEE;         ///< the upper body
+    bool       m_bandana = false;             ///< a cloth tied round the head, in m_headColor
+    bool       m_goggles = false;             ///< an open helmet with goggles (else a half shell)
+    bool       m_vest = true;                 ///< a leather waistcoat, in m_accent
+    bool       m_chaps = false;               ///< leather over the jeans
+    uint8_t    m_bulk = 0;                    ///< 0 lean, 1 broad, 2 heavy
+};
+
+/** @brief One level cut through a figure's trunk: height, half width, half depth, how far forward its middle lies. */
+struct TrunkRing
+{
+    float m_y;    ///< height
+    float m_rx;   ///< half width
+    float m_rz;   ///< half depth
+    float m_z;    ///< its middle
+};
+
+/**
+ * @brief The trunk of the figure buildFigure() builds, from the hips to the neck.
+ * @param[in] female  a woman's build
+ * @param[in] fat     what a thick garment adds all round
+ * @param[in] old     a little bent
+ * @return its rings, from below
+ */
+std::array<TrunkRing, 7> figureTrunk( bool female, float fat, bool old );
+
 /** @brief One person's look: everything their figure's mesh depends on. */
 struct Look
 {
@@ -260,6 +330,7 @@ struct Look
     BeardE   m_beard = BeardE::NONE;         ///< the beard
     GlassesE m_glasses = GlassesE::NONE;     ///< spectacles
     KindE    m_kind = KindE::ORDINARY;       ///< the kind of the outfit
+    RockerStyle m_rocker;                    ///< a rocker's hair, beard and leathers
 };
 
 /**

@@ -7,6 +7,7 @@
 
 #include "MathUtil.h"
 #include "Rng.h"
+#include "Rockers.h"
 #include "Vehicles.h"
 
 #include <algorithm>
@@ -2131,8 +2132,7 @@ enum class CrownE
 {
     NOTHING,    ///< bare
     FULL,       ///< a full-face helmet
-    OPEN,       ///< an open one
-    BANDANA     ///< a cloth tied round
+    OPEN        ///< an open one
 };
 
 /**
@@ -2151,8 +2151,19 @@ bool geared( const Ride &ride )
 }
 
 /**
- * @brief A rider or passenger in the figure's own standing place: the figure, and on it boots, gloves, the jacket's stripe
- *        and what is on the head; then bent into the pose.
+ * @brief Whether most of a part of the world drives on the left.
+ * @param[in] fleet  the part of the world
+ * @return true if it does
+ */
+bool fleetKeepsLeft( FleetE fleet )
+{
+    return fleet == FleetE::BRITISH || fleet == FleetE::OCEANIA || fleet == FleetE::SOUTH_ASIA;
+}
+
+/**
+ * @brief A rider or passenger in the figure's own standing place: the figure (with the club's waistcoat, if any), on it
+ *        boots, gloves, the jacket's stripe and what is on the head; then bent into the pose, the free hand out if the
+ *        rider greets.
  * @param[in,out] mb    where the triangles go
  * @param[in]     ride  which
  * @param[in]     seat  0 the rider, 1 the passenger
@@ -2162,22 +2173,23 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
 {
     const Look &look = ride.m_look[seat];
     const Color helmet = ride.m_helmet[seat];
-    const bool  far = lvl == AFAR, kit = geared( ride ) && !( lvl == OWN && seat == 1 );
+    const bool  far = lvl == AFAR, rocker = look.m_rocker.m_on;   // a rocker's figure brings boots and gloves
+    const bool  kit = !rocker && geared( ride ) && !( lvl == OWN && seat == 1 );
     const float armX = look.m_female ? 0.142f : 0.163f, clear = look.m_female ? 0.016f : 0.0f, handX = armX + 0.04f + clear;
-    MeshBuilder figure;
-    buildFigure( look, figure, far ? FigureDetailE::FAR : FigureDetailE::NEAR );
+    MeshBuilder         figure;
+    const FigureDetailE fine = far ? FigureDetailE::FAR : FigureDetailE::NEAR;
+    if ( ride.m_club >= 0 )
+        buildClubMember( look, ride.m_club, figure, fine );
+    else
+        buildFigure( look, figure, fine );
     if ( kit )
     {
         const Color boot{ 30, 28, 28, 255 };
+        buildBoots( figure, boot, far );
         for ( int side = 0; side < 2; ++side )
         {
-            const float sx = side == 0 ? -1.0f : 1.0f;
-            size_t      first = figure.vertexCount();
-            figure.limb( { sx * 0.083f, 0.29f, -0.008f }, { sx * 0.083f, 0.06f, 0.008f }, 0.068f, 0.058f, far ? 4 : 8, boot,
-                         Gloss, 0 );
-            if ( !far ) figure.ball( { sx * 0.083f, 0.048f, 0.04f }, { 0.062f, 0.054f, 0.13f }, boot, 1, Gloss );
-            figure.tagLimb( first, side, HipY );
-            first = figure.vertexCount();
+            const float  sx = side == 0 ? -1.0f : 1.0f;
+            const size_t first = figure.vertexCount();
             figure.ball( { sx * handX, 0.80f, 0.064f }, { 0.043f, 0.072f, 0.054f }, boot, far ? 0 : 1, Matt );
             figure.tagLimb( first, 2 + side, ShoulderY );
         }
@@ -2191,9 +2203,12 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
     }
     CrownE crown = CrownE::NOTHING;
     if ( helmet.a != 0 )
-        crown = !chopperKind( ride.m_kind ) && geared( ride ) && !( lvl == OWN && seat == 1 ) ? CrownE::FULL : CrownE::OPEN;
-    else if ( chopperKind( ride.m_kind ) && ride.m_fleet == FleetE::NORTH_AMERICA )
-        crown = CrownE::BANDANA;
+    {
+        if ( rocker )
+            buildRockerHelmet( look, helmet, figure, fine );
+        else
+            crown = !chopperKind( ride.m_kind ) && geared( ride ) && !( lvl == OWN && seat == 1 ) ? CrownE::FULL : CrownE::OPEN;
+    }
     const int sub = far ? 0 : 1;
     if ( crown == CrownE::FULL )
     {
@@ -2218,12 +2233,6 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
         figure.ball( { 0.0f, 1.722f, -0.014f }, { 0.128f, 0.092f, 0.138f }, helmet, sub, Gloss );
         figure.ball( { 0.0f, 1.66f, -0.055f }, { 0.122f, 0.10f, 0.095f }, helmet, sub, Gloss );
     }
-    else if ( crown == CrownE::BANDANA )
-    {
-        const Color cloth = seat ? Color{ 40, 62, 120, 255 } : Color{ 150, 34, 34, 255 };
-        figure.ball( { 0.0f, 1.722f, -0.008f }, { 0.108f, 0.062f, 0.118f }, cloth, sub, Matt );
-        figure.ball( { 0.0f, 1.69f, -0.125f }, { 0.045f, 0.04f, 0.035f }, cloth, 0, Matt );
-    }
     const Pose pose = poseOf( layoutOf( ride.m_kind ), seat == 1 );
     // The bends of the two arms and legs: left first, as the figure's limbs are numbered.
     auto arm = [&]( float sx )
@@ -2238,7 +2247,17 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
         return Bend( { sx * 0.083f, HipY, 0.0f }, { sx * 0.083f, KneeY, 0.0f }, { sx * 0.083f, AnkleY, 0.0f }, root,
                      { sx * pose.m_foot.x, pose.m_foot.y, pose.m_foot.z }, { sx * pose.m_knee, 0.4f, 1.0f } );
     };
-    const Bend arms[2] = { arm( -1.0f ), arm( 1.0f ) }, legs[2] = { leg( -1.0f ), leg( 1.0f ) };
+    Bend       arms[2] = { arm( -1.0f ), arm( 1.0f ) };
+    const Bend legs[2] = { leg( -1.0f ), leg( 1.0f ) };
+    // Motorcyclists greet each other with the hand away from the oncoming side's throttle: held out low, two fingers
+    // down. +x is the rider's left.
+    const bool    greets = ride.m_greets && seat == 0;
+    const float   free = fleetKeepsLeft( ride.m_fleet ) ? -1.0f : 1.0f;
+    const Vector3 wave{ free * 0.56f, pose.m_hip.y + 0.22f, pose.m_hip.z + 0.14f };
+    if ( greets )
+        arms[free < 0.0f ? 0 : 1] = Bend( { free * armX, ShoulderY, 0.0f }, { free * ( armX + 0.018f + clear * 0.5f ), ElbowY, 0.0f },
+                                          { free * handX, 0.80f, 0.064f }, seated( { free * armX, ShoulderY, 0.0f }, pose ), wave,
+                                          { free * 0.5f, -1.0f, -0.2f } );
     mb.appendPosed( figure,
                     [&]( Vector3 p, int limb, float )
                     {
@@ -2250,19 +2269,23 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
                         return b.move( p, p.y >= KneeY - 0.002f );
                     },
                     { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+    if ( !greets ) return;
+    // The two fingers, spread and pointing down and out.
+    for ( float z : { -0.022f, 0.028f } )
+        mb.limb( { wave.x, wave.y - 0.01f, wave.z + z * 0.5f }, { wave.x + free * 0.045f, wave.y - 0.115f, wave.z + z * 1.6f },
+                 0.017f, 0.011f, far ? 3 : 6, look.m_skin, Matt, 0 );
 }
 
 /**
- * @brief Changes what a motorcycle's rider wears into motorcycle clothes where they are worn: leathers or a textile suit,
- *        on a chopper a leather jacket or a waistcoat and jeans; some on American choppers with a cloth instead of a helmet.
+ * @brief Changes what a motorcycle's rider wears into motorcycle clothes where they are worn: leathers or a textile suit
+ *        (the choppers' riders are rockers, rockerPerson()).
  * @param[in,out] look     the everyday look
- * @param[in,out] helmet   the helmet
  * @param[in]     kind     the machine
  * @param[in]     fleet    the part of the world
  * @param[in]     variant  0..RideVariants-1
  * @param[in]     seat     0 the rider, 1 the passenger
  */
-void dress( Look &look, Color &helmet, TwoE kind, FleetE fleet, int variant, int seat )
+void dress( Look &look, TwoE kind, FleetE fleet, int variant, int seat )
 {
     Ride who;
     who.m_kind = kind;
@@ -2276,26 +2299,27 @@ void dress( Look &look, Color &helmet, TwoE kind, FleetE fleet, int variant, int
     look.m_bottom = BottomE::TROUSERS;
     look.m_extras = 0;
     look.m_shoe = { 30, 28, 28, 255 };
-    if ( chopperKind( kind ) )
-    {
-        look.m_topColor = n % 2 ? Color{ 74, 48, 34, 255 } : Color{ 30, 28, 30, 255 };
-        look.m_bottomColor = { 62, 82, 118, 255 };
-        if ( n == 2 )
-        {   // The waistcoat over a shirt.
-            look.m_top = TopE::TSHIRT;
-            look.m_topColor = { 196, 192, 184, 255 };
-            look.m_extras = ExtraVest;
-            look.m_accent = { 32, 28, 28, 255 };
-        }
-        if ( fleet == FleetE::NORTH_AMERICA && variant >= 2 )
-        {
-            helmet = { 0, 0, 0, 0 };
-            look.m_style = HairE::DEFAULT;
-        }
-        return;
-    }
     look.m_topColor = suits[n];
     look.m_bottomColor = n == 2 ? Color{ 62, 64, 70, 255 } : Color{ 36, 36, 40, 255 };
+}
+
+/**
+ * @brief What a rocker rides in: a matt half shell or an open helmet where the country has one on nearly every head, on
+ *        American roads half of them bare, elsewhere most with one.
+ * @param[in,out] look     the rocker
+ * @param[out]    helmet   the helmet (alpha 0: bare)
+ * @param[in]     fleet    the part of the world
+ * @param[in]     variant  which of the riders
+ */
+void rockerHeadgear( Look &look, Color &helmet, FleetE fleet, int variant )
+{
+    static const Color shells[4] = { { 24, 24, 26, 255 }, { 24, 24, 26, 255 }, { 62, 24, 24, 255 }, { 48, 52, 40, 255 } };
+    const bool everyone = fleet == FleetE::EUROPE || fleet == FleetE::BRITISH || fleet == FleetE::OCEANIA ||
+                          fleet == FleetE::EAST_ASIA;
+    const bool worn = everyone || ( fleet == FleetE::NORTH_AMERICA ? variant % 2 != 0 : variant % 4 != 2 );
+    helmet = worn ? shells[static_cast<size_t>( look.m_key % 4 )] : Color{ 0, 0, 0, 0 };
+    if ( worn ) look.m_rocker.m_bandana = false;
+    rockerRekey( look );
 }
 
 }   // namespace
@@ -2417,7 +2441,15 @@ Ride makeRide( TwoE kind, FleetE fleet, int variant )
     const bool helmet[2] = { strict || ( kind == TwoE::ELECTRIC ? variant == 0 : variant != 2 ), strict };
     for ( int seat = 0; seat < 2; ++seat )
     {
-        const bool  woman = seat ? true : variant == 1;
+        const bool woman = seat ? true : variant == 1;
+        if ( chopperKind( kind ) )
+        {
+            const uint64_t who = static_cast<uint64_t>( static_cast<int>( kind ) * 4000 + static_cast<int>( fleet ) * 100 +
+                                                        variant * 10 + seat );
+            ride.m_look[seat] = rockerPerson( fleet, hash64( who ), woman );
+            rockerHeadgear( ride.m_look[seat], ride.m_helmet[seat], fleet, variant + seat * 2 );
+            continue;
+        }
         LookContext ctx;
         ctx.m_fleet = fleet;
         ctx.m_sunny = false;
@@ -2449,7 +2481,7 @@ Ride makeRide( TwoE kind, FleetE fleet, int variant )
         else if ( look.m_head == HeadE::HAT || look.m_head == HeadE::COWBOY || look.m_head == HeadE::CONICAL ||
                   look.m_head == HeadE::STRAW || look.m_head == HeadE::BOWLER )
             look.m_head = HeadE::NONE;   // the wind would take it
-        dress( look, ride.m_helmet[seat], kind, fleet, variant, seat );
+        dress( look, kind, fleet, variant, seat );
         look.m_key = hash64( look.m_key * 31 + hash64( seed + 1000000u ) );
         ride.m_look[seat] = look;
     }
@@ -2458,15 +2490,31 @@ Ride makeRide( TwoE kind, FleetE fleet, int variant )
 
 Look rockerLook( FleetE fleet, uint64_t seed )
 {
-    return makeRide( TwoE::CHOPPER, fleet, static_cast<int>( seed % RideVariants ) ).m_look[0];
+    return rockerPerson( fleet, seed, hashFloat( seed, 0x3031u ) < 0.25f );   // about a quarter are women
 }
 
 Ride makeClubRide( int club, FleetE fleet, int variant )
 {
     static constexpr TwoE kinds[ClubVariants] = { TwoE::LONGFORK, TwoE::CHOPPER, TwoE::BAGGER,   TwoE::BOBBER,
                                                   TwoE::CHOPPER,  TwoE::BAGGER,  TwoE::LONGFORK, TwoE::BOBBER };
-    Ride ride = makeRide( kinds[variant % ClubVariants], fleet, variant % RideVariants );
+    static const Color paints[ClubVariants] = { { 18, 18, 20, 255 }, { 38, 40, 46, 255 },    { 84, 18, 24, 255 },
+                                                { 22, 34, 60, 255 }, { 24, 46, 36, 255 },    { 116, 120, 128, 255 },
+                                                { 30, 26, 30, 255 }, { 140, 64, 20, 255 } };
+    const int v = variant % ClubVariants;
+    Ride      ride;
+    ride.m_kind = v == 0 && club % 2 ? TwoE::BAGGER : kinds[v];   // the road captain's: long fork or full dress
+    ride.m_fleet = fleet;
     ride.m_club = club;
+    ride.m_paint = paints[static_cast<size_t>( ( v + std::max( club, 0 ) * 3 ) % ClubVariants )];
+    ride.m_pillion = v == 3 || v == 6;
+    for ( int seat = 0; seat < 2; ++seat )
+    {
+        const bool     woman = seat == 1 || v == 2 || v == 5;
+        const uint64_t who = hash64( static_cast<uint64_t>( ( club + 1 ) * 1000 + static_cast<int>( fleet ) * 100 + v * 10 +
+                                                            seat ) );
+        ride.m_look[seat] = rockerPerson( fleet, who, woman );
+        rockerHeadgear( ride.m_look[seat], ride.m_helmet[seat], fleet, v + seat );
+    }
     return ride;
 }
 
@@ -2529,6 +2577,14 @@ Ride playerRide( TwoE kind, Color paint, Color leathers )
     ride.m_paint = paint;
     ride.m_look[0].m_topColor = leathers;
     ride.m_look[0].m_bottomColor = leathers;
+    if ( ride.m_look[0].m_rocker.m_on )
+    {   // On a chopper in a leather jacket; a club's waistcoat goes over it (m_club).
+        ride.m_look[0].m_top = TopE::JACKET;
+        ride.m_look[0].m_rocker.m_top = RockTopE::LEATHER;
+        ride.m_look[0].m_rocker.m_vest = false;
+        ride.m_look[0].m_rocker.m_chaps = false;
+        rockerRekey( ride.m_look[0] );
+    }
     ride.m_helmet[0] = ColorBrightness( paint, 0.1f );
     // Whoever rides along is dressed for every day, not in the kind's gear: the plain motorcycle's pillion.
     const Ride plain = makeRide( TwoE::MOTO, FleetE::EUROPE, 3 );
