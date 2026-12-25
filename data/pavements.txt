@@ -783,3 +783,14 @@ BRICK    | place:QIQIHAR | 9A4A3A 74362A | size=0.25
 SLABS    | place:MIANYANG | A8AAA4 7E807A | size=0.8
 TERRAZZO | place:NANCHONG | B8A488 8A765E | size=0.6
 SLABS    | place:DAZHOU | 74766E 54564E | size=0.6
+
+# --- Fill M43
+SLABS    | place:LUZHOU | B08A78 84645A | size=0.7
+SETTS    | place:YIBIN | 8C9A90 66746C | size=0.4
+BRICK    | place:ZIGONG | B4705A 86524A | size=0.3
+TILES    | place:ZHUZHOU | C8C4B8 A84A3A | size=0.6
+SLABS    | place:HENGYANG | C09080 946A5E | size=1.2
+WAVES    | place:YUEYANG | 9AB0B8 6A8490 | size=1.5
+HEX      | place:CHANGDE | B0A890 807866 | size=0.5
+SLABS    | place:BAOJI | C0A87C 94805C | size=0.5
+CONCRETE | place:WANZHOU | A8A49A 8A867E | size=2.0

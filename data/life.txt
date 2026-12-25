@@ -591,3 +591,7 @@ anglers | place:KRIBI | water | any | 0.08 | sea
 boat_launch | place:KRIBI | water | any | 0.08 | sea
 anglers | place:UBANGI, place:EQUATEUR | water | any | 0.08 | fresh
 boat_launch | place:EQUATEUR, place:UBANGI | water | any | 0.06 | fresh
+
+# --- Fill M43
+anglers | place:YIBIN, place:ZHUZHOU, place:HENGYANG, place:CHANGDE, place:WANZHOU, place:LUZHOU | water | any | 0.07
+boat_launch | place:YUEYANG | water | any | 0.08

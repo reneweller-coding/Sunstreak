@@ -634,3 +634,8 @@ seagulls       | place:KRIBI | coast | dawn,day,dusk | 0.30 | 0.45 | 300
 rooster        | place:GRASSFIELDS, place:ITURI, place:KWILU, place:NIARI, place:BATEKE | village | dawn,day | 0.40 | 0.45 | 250
 sheep_bells    | place:VAKAGA, place:ITURI | field | day,dusk | 0.20 | 0.35 | 200
 market         | place:GRASSFIELDS, place:LUALABA | village | day | 0.15 | 0.40 | 180
+
+# --- Fill M43
+ship_horn      | place:LUZHOU, place:YIBIN, place:YUEYANG, place:WANZHOU | town | any | 0.08 | 0.40 | 900
+seagulls       | place:YUEYANG | town | dawn,day,dusk | 0.30 | 0.45 | 300
+market         | place:ZIGONG, place:CHANGDE, place:BAOJI | town | day | 0.20 | 0.40 | 200

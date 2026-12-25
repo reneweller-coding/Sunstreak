@@ -500,3 +500,14 @@ place:YICHANG   | riverside | rail=painted paint=E8E4D8 tree=citrus boats=FL_YCH
 place:DAQING    | promenade | rail=iron tree=plane boats=LAKE_ROWBOAT
 place:MIANYANG  | riverside | wall=9A8A74 coping=C8BCA4 tree=plane boats=LAKE_ROWBOAT,HARBOUR_SAMPAN
 place:NANCHONG  | riverside | wall=A87A5A coping=C8A888 tree=citrus boats=NOUKA_BOAT,HARBOUR_SAMPAN
+
+# --- Fill M43
+place:LUZHOU   | riverside | rail=balustrade tree=none wall=9A7A66
+place:YIBIN    | promenade | rail=balustrade tree=none
+place:ZIGONG   | riverside | rail=parapet tree=none wall=A86A52
+place:ZHUZHOU  | riverside | rail=iron tree=maple
+place:HENGYANG | promenade | rail=balustrade tree=plane wall=A4503A
+place:YUEYANG  | harbour   | rail=none boats=HARBOUR_SAMPAN
+place:CHANGDE  | riverside | rail=seawall tree=none
+place:BAOJI    | promenade | rail=iron tree=cypress
+place:WANZHOU  | harbour   | rail=iron boats=CANAL_BARGE,HARBOUR_SAMPAN

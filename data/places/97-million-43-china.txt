@@ -3,7 +3,12 @@
 place LUZHOU | LUZHOU | CHINA | NOON | SICHUAN
     local 泸州
     town
-    land 7E9258 748850 88946A
+    land 708848 9A6248 849850
+    hills 16 6 8
+    ranges 4E6A46 8CA0A6 7
+    sea 1 0 -2
+    fresh
+    water 8A7050 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,13 +16,31 @@ place LUZHOU | LUZHOU | CHINA | NOON | SICHUAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.005 90 200
+    c C8C4BC
+    p BROADLEAF 0.04 3 40
+    c 2E5A28
+    p BAMBOO 0.012 3 40
+    c 6A9A40
+    scatter SKEWER_GRILL 0.002 0.8 4
+    scatter BAMBOO_TEAHOUSE 0.001 6 24
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    landmark FL_LUZHOU_BAOEN_PAGODA 14 24
+    once 4
+    landmark FL_LUZHOU_OLD_CELLAR_YARD 24 38
+    once 3
+    landmark FL_LUZHOU_LONGAN_ORCHARD 30 50
+    once 4
 
 place YIBIN | YIBIN | CHINA | DUSK | SICHUAN
     local 宜宾
     town
-    land 7E9258 748850 88946A
+    land 578C44 8A6A4A 6E9C50
+    hills 24 6 8
+    ranges 3A6A3E 7A98A0 10
+    sea 0 1 -1.5
+    fresh
+    water 3E7A62 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -25,13 +48,32 @@ place YIBIN | YIBIN | CHINA | DUSK | SICHUAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.005 90 200
+    c C8C4BC
+    p BAMBOO 0.07 3 45
+    c 7AAC42
+    p BROADLEAF 0.02 3 40
+    c 4A7A34
+    scatter BAMBOO_TEAHOUSE 0.0015 6 24
+    scatter HARBOUR_SAMPAN 0.001 8 20
+    scatter PARKED_SCOOTERS 0.002 0.8 3
+    landmark FL_YIBIN_DAGUAN_TOWER 20 32
+    once 4
+    landmark FL_YIBIN_BAMBOO_SEA_HILL 48 75
+    once 4
+    landmark FL_YIBIN_FIVE_GRAIN_YARD 22 36
+    once 3
 
 place ZIGONG | ZIGONG | CHINA | MORNING | SICHUAN
     local 自贡
     town
-    land 7E9258 748850 88946A
+    land 7A8448 A4604A 8C9050
+    hills 14 6 8
+    ranges 5A6A44 9AA4A0 5
+    sea 1 0 -1.2
+    fresh
+    water 6A6A48 0.8
+    bridges 0.08 ARCH A86A52
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -39,13 +81,30 @@ place ZIGONG | ZIGONG | CHINA | MORNING | SICHUAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.005 90 200
+    c C8C4BC
+    p BROADLEAF 0.04 3 40
+    c 3E6A30
+    scatter RED_LANTERN_LINE 0.002 3 10
+    scatter STEAMER_BASKET_STALL 0.0015 0.8 4
+    scatter ELECTRIC_TRICYCLE 0.003 0.8 3
+    landmark FL_ZIGONG_SALT_DERRICKS 40 60
+    once 5
+    landmark FL_ZIGONG_XIQIN_HALL 26 40
+    once 3
+    landmark FL_ZIGONG_DINOSAUR_BONES 22 34
+    once 3
+    landmark FL_ZIGONG_BRINE_PANS 20 34
 
 place ZHUZHOU | ZHUZHOU | CHINA | GOLDEN | HUNAN
     local 株洲
     town
-    land 7E9258 748850 88946A
+    land 6A8048 A4603A 7E924E
+    hills 8 5 8
+    ranges 56684E 9AA0A4 4
+    sea 0 1 -2
+    fresh
+    water 4E7260 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -53,13 +112,31 @@ place ZHUZHOU | ZHUZHOU | CHINA | GOLDEN | HUNAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.005 90 200
+    c C8C4BC
+    p BROADLEAF 0.035 3 40
+    c 3A6A2C
+    p PINE 0.008 3 40
+    c 2E5A36
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    scatter ELECTRIC_TRICYCLE 0.003 0.8 3
+    scatter NOODLE_CART 0.001 0.8 3
+    landmark FL_ZHUZHOU_ENGINE_WORKS 30 46
+    once 3
+    landmark FL_ZHUZHOU_INSULATOR_YARD 28 42
+    once 3
+    landmark FL_ZHUZHOU_KONGLING_CLIFF 34 55
+    once 4
 
 place HENGYANG | HENGYANG | CHINA | NIGHT | HUNAN
     local 衡阳
     town
-    land 7E9258 748850 88946A
+    land 648048 B0503A 789050
+    hills 14 5 8
+    ranges 3E5A44 68808C 9
+    sea 1 0 -2
+    fresh
+    water 3A6A6A 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -67,13 +144,30 @@ place HENGYANG | HENGYANG | CHINA | NIGHT | HUNAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.005 90 200
+    c C8C4BC
+    p BROADLEAF 0.04 3 40
+    c 3E6E30
+    p PINE 0.015 3 40
+    c 244A2E
+    scatter SKEWER_GRILL 0.003 0.8 4
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    scatter TAI_CHI_GROUP 0.001 3 20
+    landmark FL_HENGYANG_HENGSHAN_PEAK 75 110
+    once 3
+    landmark FL_HENGYANG_STONE_DRUM_ACADEMY 28 42
+    once 4
+    landmark FL_HENGYANG_HUIYAN_PAVILION 30 46
+    once 3
 
 place YUEYANG | YUEYANG | CHINA | MORNING | HUNAN
     local 岳阳
     town
-    land 7E9258 748850 88946A
+    land 7C8C50 A08458 90A05C
+    hills 4 4 8
+    sea 0 1 -1
+    fresh
+    water 7A98A0 0.8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -81,13 +175,31 @@ place YUEYANG | YUEYANG | CHINA | MORNING | HUNAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.005 90 200
+    c C8C4BC
+    p BROADLEAF 0.03 3 40
+    c 7A9A48
+    p REEDS 0.06 5 40
+    c B8A458
+    scatter HARBOUR_SAMPAN 0.0015 8 20
+    scatter PARKED_SCOOTERS 0.002 0.8 3
+    scatter LOTUS_POND 0.001 6 30
+    landmark FL_YUEYANG_TOWER 20 32 1.3
+    once 6
+    landmark FL_YUEYANG_CISHI_PAGODA 18 30
+    once 3
+    landmark FL_YUEYANG_REED_FISHERY 26 42
+    once 4
 
 place CHANGDE | CHANGDE | CHINA | GOLDEN | HUNAN
     local 常德
     town
-    land 7E9258 748850 88946A
+    land 6A8A46 8A6A48 80984E
+    hills 8 5 8
+    ranges 52704E 96A4AA 5
+    sea 1 0 -2
+    fresh
+    water 548070 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -95,13 +207,34 @@ place CHANGDE | CHANGDE | CHINA | GOLDEN | HUNAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.005 90 200
+    c C8C4BC
+    p BROADLEAF 0.035 3 40
+    c 3A742E
+    p FLOWER_BUSH 0.012 2 20
+    c E890A8
+    scatter LOTUS_POND 0.004 5 30
+    scatter TAI_CHI_GROUP 0.001 3 20
+    scatter ELECTRIC_TRICYCLE 0.002 0.8 3
+    landmark FL_CHANGDE_POETRY_WALL 16 24
+    once 4
+    landmark FL_CHANGDE_COVERED_BRIDGE 26 40
+    once 3
+    landmark FL_CHANGDE_SIMA_TOWER 26 42
+    once 4
+    landmark FL_CHANGDE_TANGERINE_GROVE 14 30
+    once 4
 
 place BAOJI | BAOJI | CHINA | HAZE | SHAANXI
     local 宝鸡
     town
-    land 7E9258 748850 88946A
+    land 8C8A50 C49A60 A0985A
+    hills 20 6 8
+    ranges 4A6242 7A8E9A 9
+    peak ridge 14 40 9 3A5640 EEF2F6 0.72
+    sea 0 1 -1.5
+    fresh
+    water 8A8058 0.8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -109,13 +242,33 @@ place BAOJI | BAOJI | CHINA | HAZE | SHAANXI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.005 90 200
+    c C8C4BC
+    p POPLAR 0.03 3 40
+    c 6E8A3C
+    p BROADLEAF 0.02 3 40
+    c 5A7A32
+    p PINE 0.008 3 40
+    c 34543A
+    scatter ELECTRIC_TRICYCLE 0.004 0.8 3
+    scatter NOODLE_CART 0.0015 0.8 3
+    scatter GUARDIAN_LIONS 0.0006 3 12
+    landmark FL_BAOJI_BRONZE_MUSEUM 24 36
+    once 4
+    landmark FL_BAOJI_LOESS_CAVES 30 46
+    once 4
+    landmark FL_BAOJI_STONE_DRUM_TOWER 36 60
+    once 5
 
 place WANZHOU | WANZHOU | CHINA | NOON | CHONGQING
     local 万州
     town
-    land 7E9258 748850 88946A
+    land 56803E 9A5A44 6E9048
+    hills 34 7 8
+    ranges 335A40 6E8A98 13
+    sea 1 0 -3
+    fresh
+    water 3A7266 0.95
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -123,5 +276,18 @@ place WANZHOU | WANZHOU | CHINA | NOON | CHONGQING
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.001 120 200
+    c 6A8AA8
+    p PANEL_BLOCK 0.005 90 200
+    c C8C4BC
+    p BROADLEAF 0.045 3 40
+    c 33662A
+    scatter HARBOUR_SAMPAN 0.001 8 20
+    scatter CANAL_BARGE 0.001 10 24
+    scatter PARKED_SCOOTERS 0.001 0.8 3
+    landmark FL_WANZHOU_BELL_TOWER 16 28
+    once 5
+    landmark FL_WANZHOU_ARCH_BRIDGE 70 110
+    once 3
+    landmark FL_WANZHOU_STAIR_STREET 22 36
+    once 5

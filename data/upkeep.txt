@@ -400,3 +400,9 @@ cars 40 0.3 | place:SUMBA, place:NEW_BRITAIN
 walls damp 0.3 | place:RAKHINE, place:SAMAR, place:KACHIN
 walls dust 0.35 | place:CENTRAL_HIGHLANDS_VN, place:BUKIDNON
 cars 50 0.35 | place:CENTRAL_HIGHLANDS_VN
+
+# --- Fill M43
+walls damp 0.25 | place:LUZHOU, place:YIBIN, place:ZIGONG, place:WANZHOU
+walls soot 0.15 | place:ZHUZHOU
+walls dust 0.2 | place:BAOJI
+fresh 75 | place:YIBIN, place:HENGYANG, place:YUEYANG, place:CHANGDE, place:WANZHOU
