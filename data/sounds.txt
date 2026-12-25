@@ -485,3 +485,12 @@ frogs | place:TABASCO, LOS_LLANOS | field,lake | dusk,night | 0.50 | 0.55 | 250
 desert_wind | place:COAHUILA, SONORA, NAZCA, HUACACHINA | field | any | 0.25 | 0.40 | 300
 seagulls | place:TAMAULIPAS | coast | day,dawn | 0.30 | 0.45 | 250
 ship_horn | place:PANAMA_CANAL | any | any | 0.15 | 0.60 | 700
+
+# --- Fill R21
+frogs | place:LIMPOPO_VALLEY, SOFALA | field,lake | dusk,night | 0.40 | 0.45 | 200
+seagulls | place:NAMIBE, SOFALA | coast | day,dawn | 0.30 | 0.45 | 250
+desert_wind | place:NAMIBE | field | any | 0.20 | 0.40 | 300
+
+# --- Fill R22
+desert_wind | place:MAKGADIKGADI, KAROO | field | any | 0.20 | 0.40 | 300
+frogs | place:KARIBA | lake | dusk,night | 0.45 | 0.45 | 220

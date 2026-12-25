@@ -310,3 +310,16 @@ valley clover | place:OSH | 5-9 | flowers_pink | 0.20
 canal reed | place:VAKHSH | all | reeds | 0.12
 forest fern | place:NURISTAN | 5-9 | fern | 0.25
 steppe poppies of spring | place:BALKH | 4-5 | flowers_yellow | 0.20
+
+# --- Fill R21
+red plateau flowers | place:LUNDA, NORTHERN_ZAMBIA | all | flowers_orange | 0.08
+lake reeds | place:NIASSA, SOFALA | all | reeds | 0.15
+flood plain grass | place:LIMPOPO_VALLEY | all | grass_lush | 0.45
+Namib gravel tufts | place:NAMIBE | all | tuft_dry | 0.10
+
+# --- Fill R22
+roadside cosmos | place:MAIZE_TRIANGLE | 2-5 | flowers_pink | 0.40
+white cosmos | place:MAIZE_TRIANGLE | 2-5 | flowers_white | 0.20
+flowering aloes of the hills | place:ZULULAND | 5-8 | flowers_orange | 0.12
+Kalahari tufts | place:GHANZI | all | tuft_dry | 0.25
+Karoo bushes | place:KAROO | all | tuft_dry | 0.15

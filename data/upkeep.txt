@@ -215,3 +215,17 @@ walls dust 0.35 | place:HERAT
 walls dust 0.45 | place:HELMAND
 walls damp 0.15 | place:NURISTAN
 walls dust 0.3 | place:BALKH
+
+# --- Fill R21
+walls damp 0.15 | place:NAMIBE, place:SOFALA
+walls dust 0.15 | place:LUNDA, place:CHIPATA, place:TONGA_PLATEAU
+fresh 75 | place:NAMIBE, place:LIMPOPO_VALLEY
+fresh 70 | place:LUNDA, place:NIASSA, place:SOFALA, place:NORTHERN_ZAMBIA, place:CHIPATA, place:TONGA_PLATEAU
+cars 25 0.2 | place:LUNDA, place:NORTHERN_ZAMBIA, place:NIASSA
+
+# --- Fill R22
+walls dust 0.2 | place:MAKGADIKGADI, place:GHANZI
+walls dust 0.08 | place:KAROO
+fresh 80 | place:KAROO, place:MAIZE_TRIANGLE, place:ZULULAND
+fresh 70 | place:KARIBA, place:MASHONALAND, place:MAKGADIKGADI, place:GHANZI
+cars 35 0.3 | place:GHANZI, place:MAKGADIKGADI

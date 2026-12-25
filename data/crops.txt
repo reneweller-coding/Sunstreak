@@ -1379,3 +1379,35 @@ almond blossom | place:BALKH | 3-4 | almond_blossom | 0.35
 almonds | place:BALKH | 5-9 | almonds | 0.20
 melons | place:BALKH | 6-9 | melons | 0.30
 wheat stubble | place:BALKH | 7-10 | stubble_haystacks | 0.25
+
+# --- Fill R21
+plateau cassava | place:LUNDA | all | cassava | 0.55
+lake cassava | place:NIASSA | all | cassava | 0.35
+lake maize stubble | place:NIASSA | 5-10 | stubble_haystacks | 0.30
+irrigated rice | place:LIMPOPO_VALLEY | 12-4 | rice | 0.45
+valley vegetables | place:LIMPOPO_VALLEY | 5-10 | cabbages | 0.40
+valley bananas | place:LIMPOPO_VALLEY | all | bananas | 0.20
+Sofala sugar | place:SOFALA | all | sugar_cane | 0.55
+coconut groves | place:SOFALA | all | coconuts | 0.15
+finger millet | place:NORTHERN_ZAMBIA | 2-6 | millet | 0.45
+plateau cassava gardens | place:NORTHERN_ZAMBIA | all | cassava | 0.30
+eastern cotton | place:CHIPATA | 4-7 | cotton | 0.40
+eastern sunflowers | place:CHIPATA | 2-5 | sunflowers | 0.45
+sunflowers for harvest | place:CHIPATA | 6-7 | sunflowers_dry | 0.30
+groundnuts | place:CHIPATA | 1-4 | peanuts | 0.20
+plateau maize | place:TONGA_PLATEAU | 1-4 | maize | 0.55
+standing dry maize | place:TONGA_PLATEAU | 5-7 | maize_dry | 0.45
+maize stacks | place:TONGA_PLATEAU | 6-10 | stubble_haystacks | 0.40
+
+# --- Fill R22
+Mashonaland tobacco | place:MASHONALAND | 12-3 | tobacco | 0.35
+Mashonaland maize | place:MASHONALAND | 5-7 | maize_dry | 0.35
+winter vegetables | place:MASHONALAND | 5-9 | cabbages | 0.25
+endless maize | place:MAIZE_TRIANGLE | 12-3 | maize | 0.55
+endless ripe maize | place:MAIZE_TRIANGLE | 4-7 | maize_dry | 0.55
+sunflower sea | place:MAIZE_TRIANGLE | 1-3 | sunflowers | 0.45
+ripe sunflowers | place:MAIZE_TRIANGLE | 4-6 | sunflowers_dry | 0.25
+maize stubble | place:MAIZE_TRIANGLE | 7-10 | stubble_round | 0.40
+Zululand sugar | place:ZULULAND | all | sugar_cane | 0.65
+homestead maize | place:ZULULAND | 12-4 | maize | 0.20
+banana patches | place:ZULULAND | all | bananas | 0.10

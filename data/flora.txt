@@ -911,3 +911,6 @@ p | BROADLEAF | place:NURISTAN | walnut | 0.6
 p | BROADLEAF | place:NURISTAN | holm oak | 0.4
 p | BROADLEAF | place:BALKH | balkh almond | 0.7
 p | BROADLEAF | place:BALKH | mulberry | 0.3
+
+# --- Fill R22 (no jacaranda avenues across the dry veld)
+avenue | place:KAROO | poplar | 15 | 0.01
