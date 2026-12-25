@@ -111,6 +111,7 @@ place SHAOXING | SHAOXING | CHINA | NOON | ZHEJIANG
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
+    p PANEL_BLOCK 0.006 90 220
     pastel
     p BROADLEAF 0.03 3 24
     c 4E7E3A
