@@ -344,3 +344,13 @@ place:RICHMOND | riverside | rail=iron tree=plane
 place:HARTFORD | riverside | rail=iron tree=maple
 place:MILWAUKEE | promenade | rail=painted paint=404A52 tree=linden
 place:LOUISVILLE | riverside | rail=iron tree=plane boats=CANAL_SLOOP
+
+# --- Fill M11
+place:VITORIA        | harbour   | wall=8A847A coping=B8B2A6 rail=painted paint=E8E8E0 boats=PANGA_BOAT,CANAL_SLOOP,FISHING_GOZZO
+place:NATAL          | promenade | rail=painted paint=2A6A9A beach tree=palm boats=JANGADA
+place:SAO_LUIS       | malecon   | wall=A8987C coping=C8BCA0 tree=palm boats=PANGA_BOAT
+place:JOAO_PESSOA    | promenade | rail=none beach tree=palm width=8 boats=PANGA_BOAT
+place:MACEIO         | promenade | rail=none beach tree=palm width=9 boats=JANGADA
+place:TERESINA       | riverside | wall=A08460 coping=C0A880 tree=none boats=PANGA_BOAT
+place:FLORIANOPOLIS  | harbour   | wall=8E887C coping=ACA698 tree=palm boats=PANGA_BOAT,FISHING_GOZZO,CANAL_SLOOP
+place:CUIABA         | riverside | wall=9A7454 coping=B89470 tree=none boats=PANGA_BOAT

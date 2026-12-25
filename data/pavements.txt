@@ -538,3 +538,8 @@ SLABS    | place:SAN_JUAN | B8B0A8 7A7A88 | size=0.45
 CONCRETE | place:MCALLEN, place:AUSTIN | D0C4A8 A89878 | size=1.6
 CONCRETE | place:OKLAHOMA_CITY | C0A890 9A6A50 | size=1.6
 TILES    | place:VIRGINIA_BEACH | D8D0BC B8A888 | size=0.8
+
+# --- Fill M11
+SLABS    | place:SAO_LUIS    | C4B69C 948468 | size=0.7
+CONCRETE | place:TERESINA    | BCA890 988268 | size=1.3
+CONCRETE | place:CUIABA      | C0A48A 9C8068 | size=1.2

@@ -1292,3 +1292,11 @@ tree | place:RICHMOND, place:LOUISVILLE | PLANE*2 GINKGO MAPLE
 tree | place:HARTFORD | MAPLE*3 LINDEN
 wires | place:SAN_JUAN, place:MCALLEN | tangle
 wires | place:MEMPHIS, place:LOUISVILLE, place:MILWAUKEE | loose
+
+# --- Fill M11
+tree      | place:NATAL, place:MACEIO | PALM
+tree      | place:VITORIA, place:JOAO_PESSOA | PALM FLAMETREE
+tree      | place:TERESINA, place:CUIABA | BANYAN*2 FLAMETREE
+tree      | place:FLORIANOPOLIS | BANYAN PALM
+tree      | place:SAO_LUIS | none
+wires     | place:SAO_LUIS, place:CUIABA, place:TERESINA | tangle

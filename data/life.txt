@@ -360,3 +360,8 @@ chickens | place:COORG, place:NILGIRIS, place:KONKAN | village | any | 0.05
 # --- Fill M05
 anglers | place:PITTSBURGH, place:HARRISBURG, place:CINCINNATI | water | any | 0.08
 boat_launch | place:MINNEAPOLIS, place:CLEVELAND | water | any | 0.08
+
+# --- Fill M11
+anglers     | place:VITORIA, place:TERESINA, place:FLORIANOPOLIS, place:CUIABA | water | any | 0.08
+boat_launch | place:NATAL, place:MACEIO, place:VITORIA | water | any | 0.08
+swimmers    | place:MACEIO, place:NATAL, place:JOAO_PESSOA | water | any | 0.08 | sea
