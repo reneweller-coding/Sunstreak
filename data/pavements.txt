@@ -739,3 +739,14 @@ BRICK    | place:CHEONGJU   | B8906C 94684A | size=0.25
 TERRAZZO | place:CHANGWON   | D8D0D0 B4949A | size=0.9
 CHECKER  | place:TAICHUNG   | C8B8A0 9A8468 | size=0.5
 TILES    | place:TAINAN     | B8785C 8A4A38 | size=0.3
+# --- Fill M41
+SETTS    | place:FUZHOU | 8E9690 626A66 | size=0.45
+BRICK    | place:PUTIAN | B86A50 8A4C3A | size=0.25
+SLABS    | place:QUANZHOU | C8C0AE 968E7C | size=0.8
+TILES    | place:NANCHANG | C4A898 98807A | size=0.4
+SETTS    | place:GANZHOU | 8C7A6A 62544A | size=0.25
+SLABS    | place:SHANGRAO | 9AA09C 6A706E | size=0.55
+BRICK    | place:LANZHOU | C4A47A 927A58 | size=0.3
+SLABS    | place:HOHHOT | B0A8A0 807870 | size=0.45
+TILES    | place:BAOTOU | B8A49C 8A7468 | size=0.5
+BRICK    | place:CHIFENG | B47460 885444 | size=0.25

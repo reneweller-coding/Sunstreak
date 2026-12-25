@@ -470,3 +470,11 @@ place:KITAKYUSHU | harbour   | wall=8A8478 coping=B8B4A8 boats=FISHING_GOZZO,SQU
 place:NAHA       | promenade | wall=CCC4B0 coping=E8E0CC rail=parapet tree=palm boats=FL_NAHA_SABANI beach
 place:ULSAN      | harbour   | wall=8A8E92 boats=SQUID_BOAT,FISHING_GOZZO tetrapods
 place:CHANGWON   | canal     | canal=18 tree=cherry
+# --- Fill M41
+place:FUZHOU   | promenade | rail=balustrade tree=banyan boats=HARBOUR_SAMPAN
+place:PUTIAN   | harbour | rail=seawall tree=palm boats=JUNK_MOORED,HARBOUR_SAMPAN
+place:QUANZHOU | promenade | rail=parapet tree=palm boats=JUNK_MOORED
+place:NANCHANG | promenade | rail=iron tree=linden
+place:GANZHOU  | riverside | rail=parapet tree=banyan boats=HARBOUR_SAMPAN
+place:LANZHOU  | riverside | rail=iron tree=linden
+place:BAOTOU   | riverside | rail=none tree=linden

@@ -1705,3 +1705,14 @@ code place:HAMAMATSU | 浜松:900 名古屋:100
 code place:KITAKYUSHU | 北九州:900 福岡:100
 code place:KUMAMOTO | 熊本:900 福岡:100
 code place:NAHA | 沖縄:1
+# --- Fill M41
+code place:FUZHOU | 闽A:940 闽B:30 闽J:30
+code place:PUTIAN | 闽B:940 闽A:30 闽C:30
+code place:QUANZHOU | 闽C:940 闽D:30 闽B:30
+code place:NANCHANG | 赣A:940 赣C:30 赣F:30
+code place:GANZHOU | 赣B:940 赣A:30 赣D:30
+code place:SHANGRAO | 赣E:940 赣A:30 赣H:30
+code place:LANZHOU | 甘A:940 甘D:30 甘G:30
+code place:HOHHOT | 蒙A:940 蒙B:30 蒙J:30
+code place:BAOTOU | 蒙B:940 蒙A:30 蒙K:30
+code place:CHIFENG | 蒙D:940 蒙A:30 蒙G:30
