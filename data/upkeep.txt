@@ -112,3 +112,8 @@ walls dust 0.4 | place:MULTAN, place:BAHAWALPUR, place:QUETTA, place:HYDERABAD_S
 walls soot 0.35 | place:FAISALABAD, place:GUJRANWALA
 walls damp 0.7 | place:CHITTAGONG, place:KHULNA
 fresh 80 | place:SARGODHA, place:SIALKOT
+# --- Fill M24
+fresh 92 | place:INDORE
+walls dust 0.45 | place:RAJKOT, place:GWALIOR
+walls soot 0.35 | place:KANPUR, place:MEERUT
+walls damp 0.3 | place:SURAT, place:JABALPUR

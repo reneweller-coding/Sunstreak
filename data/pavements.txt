@@ -469,3 +469,8 @@ SETTS    | place:MADRID, place:SANTIAGO | C0B8A8 A89E8C | size=0.5
 BRICK    | place:MULTAN, place:BAHAWALPUR, place:FAISALABAD | A8684A 84503A | size=0.25
 SLABS    | place:QUETTA | 9A9890 7A7870 | size=0.6
 TILES    | place:SARGODHA | C4B498 A09078 | size=0.5
+# --- Fill M24
+TILES    | place:VADODARA, place:BHOPAL | C0A080 8A6A54 | size=0.4
+SLABS    | place:GWALIOR | C8A482 9A785C | size=0.6
+BRICK    | place:RAJKOT | B07450 8A5438 | size=0.25
+SLABS    | place:INDORE | BCB8AC 8E8A80 | size=0.5

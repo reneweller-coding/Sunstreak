@@ -1462,3 +1462,13 @@ code place:GEORGE_TOWN | P:850 W:50 K:50 A:50
 # --- Fill M23
 code place:CHITTAGONG | চট্টগ্রাম:900 ঢাকা:100
 code place:KHULNA | খুলনা:900 ঢাকা:100
+# --- Fill M24
+code place:SURAT | GJ05:900 GJ01:100
+code place:VADODARA | GJ06:900 GJ01:100
+code place:RAJKOT | GJ03:900 GJ01:100
+code place:INDORE | MP09:900 MP04:100
+code place:BHOPAL | MP04:900 MP09:100
+code place:JABALPUR | MP20:900 MP09:100
+code place:GWALIOR | MP07:900 MP09:100
+code place:KANPUR | UP78:900 UP32:100
+code place:MEERUT | UP15:900 UP32:100

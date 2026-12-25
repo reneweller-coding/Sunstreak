@@ -318,3 +318,7 @@ swimmers | place:SIARGAO | water | any | 0.08
 # --- Fill M23
 anglers | place:CHITTAGONG, place:KHULNA | water | any | 0.08
 boat_launch | place:KHULNA | water | any | 0.08
+# --- Fill M24
+anglers | place:BHOPAL, place:SURAT | water | any | 0.08
+boat_launch | place:KANPUR | water | any | 0.08
+bathing | place:KANPUR | water | any | 0.08
