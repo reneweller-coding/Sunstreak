@@ -1517,3 +1517,13 @@ code place:NANYANG | 豫R:940 豫A:30 豫F:30
 code place:XINXIANG | 豫G:940 豫A:30 豫F:30
 code place:KAIFENG | 豫B:940 豫A:30 豫F:30
 code place:ANYANG | 豫E:940 豫A:30 豫F:30
+
+# --- Fill R06
+code place:KUBAN | 23:5 93:3 123:2
+code place:DON_STEPPE | 61:6 161:3
+code place:BLACK_EARTH | 36:5 31:3 46:2
+code place:SMOLENSK | 67
+code place:VOLOGDA | 35
+code place:KOMI | 11
+code place:CHUVASHIA | 21:6 121:2
+code place:YAMAL | 89

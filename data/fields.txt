@@ -518,3 +518,13 @@ place:RANGPUR_PLAIN               | patchwork | 30-60   | 40-80   | 0.90 | bund
 place:TURKISTAN | patchwork | 60-140 | 80-180 | 0.60 | ditch
 place:ZHETYSU | open | 100-200 | 100-220 | 0.45 | trees
 wild | place:ARAL_COAST, place:BALKHASH, place:ATYRAU_DELTA, place:USTYURT, place:ORKHON, place:BURABAY
+
+# --- Fill R06
+place:KUBAN                        | paddies   | 60-140  | 60-160  | 0.85 | bund
+place:DON_STEPPE                   | open      | 200-500 | 200-500 | 0.20 | track
+place:BLACK_EARTH                  | open      | 250-600 | 300-600 | 0.90 | track
+place:SMOLENSK                     | patchwork | 80-180  | 80-200  | 0.55 | trees
+place:VOLOGDA                      | patchwork | 90-200  | 90-220  | 0.40 | fence
+place:KOMI                         | patchwork | 40-90   | 40-90   | 0.15 | fence
+place:CHUVASHIA                    | patchwork | 40-100  | 60-160  | 0.75 | track
+wild | place:YAMAL
