@@ -351,3 +351,12 @@ place:PRAYAGRAJ | riverside | wall=B89878 coping=D8C4A0 tree=none boats=NOUKA_BO
 place:NASHIK    | riverside | wall=5A544C coping=9A9286 tree=none
 # --- Fill M07
 place:CANCUN | promenade | rail=painted paint=F4F2EA tree=palm beach
+# --- Fill M35
+place:PINGDINGSHAN | riverside | rail=iron tree=linden
+place:SHANGQIU | riverside | rail=parapet tree=cypress
+place:XINYANG | riverside | rail=balustrade tree=maple
+place:JINAN | promenade | rail=balustrade tree=cherry
+place:LINYI | riverside | rail=iron tree=ginkgo
+place:YANTAI | promenade | rail=iron tree=plane
+place:WEIFANG | riverside | rail=iron tree=plane
+place:JINING | riverside | rail=balustrade tree=linden

@@ -1330,3 +1330,15 @@ tree      | place:CANCUN | PALM
 wires     | place:CHIHUAHUA, place:TORREON, place:MERIDA | loose
 wires     | place:SAN_LUIS_POTOSI, place:CUERNAVACA | tangle
 wires     | place:CANCUN | tidy
+# --- Fill M35
+tree | place:PINGDINGSHAN | POPLAR LINDEN
+tree | place:SHANGQIU | POPLAR*2 CYPRESS
+tree | place:XINYANG | PLANE*2 MAPLE
+tree | place:JINAN | WILLOW
+tree | place:ZIBO | PLANE LINDEN
+tree | place:LINYI | GINKGO*2 PLANE
+tree | place:YANTAI | PLANE*2 CHERRY
+tree | place:WEIFANG | PLANE WILLOW
+tree | place:JINING | WILLOW*2 PLANE
+tree | place:TAIAN | CYPRESS GINKGO
+lamp | place:YANTAI | LAMP_GLOBES | reach=0

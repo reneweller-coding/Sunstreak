@@ -1547,3 +1547,14 @@ code place:AURANGABAD | MH20:900 MH12:100
 code place:SOLAPUR | MH13:900 MH12:100
 # --- Fill M09
 code place:AREQUIPA | V:940 A:60
+# --- Fill M35
+code place:PINGDINGSHAN | 豫D:940 豫A:30 豫K:30
+code place:SHANGQIU | 豫N:940 豫A:30 豫P:30
+code place:XINYANG | 豫S:940 豫A:30 豫Q:30
+code place:JINAN | 鲁A:940 鲁N:30 鲁H:30
+code place:ZIBO | 鲁C:940 鲁A:30 鲁G:30
+code place:LINYI | 鲁Q:940 鲁A:30 鲁H:30
+code place:YANTAI | 鲁F:940 鲁Y:30 鲁B:30
+code place:WEIFANG | 鲁G:940 鲁V:30 鲁A:30
+code place:JINING | 鲁H:940 鲁A:30 鲁Q:30
+code place:TAIAN | 鲁J:940 鲁A:30 鲁H:30
