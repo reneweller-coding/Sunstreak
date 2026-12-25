@@ -1195,3 +1195,9 @@ wires | place:DONETSK | tram
 wires | place:GAZA | loose
 tree | place:DONETSK | POPLAR LINDEN*2 MAPLE
 tree | place:GAZA | PALM*3 ORANGE FLAMETREE
+
+# --- Own C7
+wires | place:LAHORE, place:YANGON, place:JAKARTA | tangle
+tree | place:YANGON | BANYAN FLAMETREE PALM
+tree | place:TRIPURA | PALM BANYAN
+tree | place:JAKARTA | BANYAN PALM FLAMETREE

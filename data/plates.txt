@@ -1473,3 +1473,9 @@ code place:ODESA | BH:1
 code place:DONETSK | AH:1
 plate place:GAZA | 3-9999-99 | long | face F2F2EC ink 00703C rim 00703C | band right F2F2EC P ink 00703C; emboss
 plate place:GAZA | 3-9999-30 | long | face 00703C ink F2F2EC rim F2F2EC | band right 00703C P; emboss | for taxi bus
+
+# --- Own C7
+# Khyber Pakhtunkhwa: two letters and three or four figures, the province on the plate (facts after the English Wikipedia).
+plate region:PAKISTAN/KHYBER PAKHTUNKHWA | AA-999:4 AA-9999:3 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC KPK ink 141414; emboss
+plate region:PAKISTAN/KHYBER PAKHTUNKHWA | AA-999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi truck bus
+plate region:PAKISTAN/KHYBER PAKHTUNKHWA | AA/9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler

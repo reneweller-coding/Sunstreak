@@ -120,3 +120,9 @@ fresh 65 | place:KHARKIV, place:DNIPRO, place:ODESA
 
 # --- Fill M44
 fresh 70 | place:DONETSK, place:GAZA
+
+# --- Own C7
+# The valley's dust lies on cars and walls; Islamabad is a planned, green and well kept capital.
+cars 75 0.3 | place:KATHMANDU_VALLEY
+walls dust 0.45 | place:KATHMANDU_VALLEY
+fresh 75 | place:ISLAMABAD
