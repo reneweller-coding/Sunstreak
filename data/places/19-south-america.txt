@@ -53,6 +53,12 @@ place PAMPAS | PAMPAS | ARGENTINA | GOLDEN | BUENOS AIRES
     c 4E8A3A
     p EUCALYPTUS 0.05 10 150
     p WIND_PUMP 0.01 15 120
+    # --- Own L14
+    landmark OW_ESTANCIA_GATEWAY 7 14
+    once 2
+    scatter OW_SILO_BAGS 0.004 18 70 1 1
+    scatter OW_MATE_ON_THE_VERGE 0.004 4 7 1 1
+    scatter OW_SULKY 0.004 1.5 4 1 1
 
 place MENDOZA | MENDOZA | ARGENTINA | NOON | MENDOZA
     land B8A07A AC9472 A89A7A
@@ -63,6 +69,13 @@ place MENDOZA | MENDOZA | ARGENTINA | NOON | MENDOZA
     p POPLAR 0.1 4 80
     p ADOBE 0.006 15 100
     c C8A880 8A6A50
+    # --- Own L14
+    landmark OW_OLD_BODEGA 25 60
+    once 2
+    landmark OW_PUENTE_DEL_INCA 45 100
+    scatter OW_ARRIERO_MULES 0.004 7 30 1 1
+    scatter OW_OLIVE_STALL 0.004 3 6 1 1
+    scatter OW_BARREL_CART 0.004 4 14 1 1
 
 place ATACAMA | ATACAMA | CHILE | DESERT | ANTOFAGASTA
     peak cone -12 16 11 7A5650 F6F8FC 0.86
@@ -94,6 +107,13 @@ place ALTIPLANO | ALTIPLANO | BOLIVIA | ALPINE | ORURO
     c C8B060
     scatter ANDEAN_HOUSE 0.04 7 70
     c C8A070 2A6A9A
+    # --- Own L14
+    landmark OW_CARANGAS_CHURCH 30 70
+    landmark OW_PAINTED_CHULLPAS 20 70
+    once 3
+    scatter OW_ROUND_ADOBE_HUT 0.005 9 40 1 1
+    scatter OW_TASSEL_LLAMAS 0.005 3 12 1 1
+    scatter OW_CHUNO_FIELD 0.004 6 18 1 1
 
 place TITICACA | LAKE TITICACA | PERU | ALPINE | PUNO
     peak ridge -18 38 9 5C6490 F6F8FC 0.44
@@ -205,6 +225,14 @@ place AMAZON_RIVER | AMAZON RIVER | BRAZIL | HAZE | AMAZONAS
     floating
     p BANANA 0.06 3 40
     p PALM 0.1 3 60
+    # --- Own L14
+    landmark OW_FLOATING_HOUSE 14 45
+    once 4
+    landmark OW_MEETING_OF_WATERS 45 90
+    once 2
+    scatter OW_PIRARUCU_RACK 0.004 2 9 1 1
+    scatter OW_SCHOOL_BOAT 0.003 14 45 1 1
+    scatter OW_KAPOK_GIANT 0.004 12 45 1 1
 
 place PANTANAL | PANTANAL | BRAZIL | GOLDEN | MATO GROSSO DO SUL
 park wetland
@@ -352,6 +380,13 @@ place RUTA_40 | RUTA 40 | ARGENTINA | DESERT | SALTA
     p COTTAGE 0.002 30 150
     c E8E0D0 A83A2A
     p WIND_PUMP 0.003 20 120
+    # --- Own L14
+    landmark OW_ARROW_ROCKS 30 80
+    once 4
+    landmark OW_MOLINOS_CHURCH 30 70
+    scatter OW_PEPPER_CARPET 0.006 6 24 1 1
+    scatter OW_SPICE_STALL 0.004 3 6 1 1
+    scatter OW_ROUTE_FORTY_STONE 0.0015 2 5 1 1
 
 place VALPARAISO | VALPARAISO | CHILE | MORNING | VALPARAISO
     town
@@ -606,6 +641,14 @@ place RIO_DO_RASTRO | SERRA DO RIO DO RASTRO | BRAZIL | MIST | SANTA CATARINA
     p WATERFALL 0.003 30 150 0.4 0.6
     v 1
     p COTTAGE 0.01 8 60
+    # --- Own L14
+    landmark OW_BASALT_ESCARPMENT 45 100
+    once 4
+    landmark OW_RASTRO_LOOKOUT 4 8
+    once 2
+    scatter OW_TAIPA_CORRAL 0.004 10 30 1 1
+    scatter OW_FUJI_APPLE_STALL 0.004 3 6 1 1
+    scatter OW_COATI_ROCKS 0.004 3 8 1 1
 
 place SAO_PAULO | SAO PAULO | BRAZIL | HAZE | SAO PAULO
     town
@@ -642,6 +685,13 @@ place TRANSAMAZONICA | TRANSAMAZONICA | BRAZIL | HAZE | PARA
     v 2
     p RANCH_FENCE 0.3 6 6 1 1
     p HUT 0.005 8 40
+    # --- Own L14
+    landmark OW_BRAZIL_NUT_GIANT 20 70
+    once 5
+    landmark OW_COLONIST_SAWMILL 14 35
+    scatter OW_BOGGED_LORRY 0.002 3 6 1 1
+    scatter OW_COCOA_DRYING_DECK 0.004 6 16 1 1
+    scatter OW_DUST_LANCHONETE 0.003 5 9 1 1
 
 place HUMAHUACA | QUEBRADA DE HUMAHUACA | ARGENTINA | DESERT | JUJUY
     land B8A070 AC9468 A89A70
@@ -658,6 +708,13 @@ place HUMAHUACA | QUEBRADA DE HUMAHUACA | ARGENTINA | DESERT | JUJUY
     c F0ECE0 F0ECE0
     p LLAMA 0.03 8 80
     p POPLAR 0.03 6 60
+    # --- Own L14
+    landmark OW_SEVEN_COLOURS_HILL 70 150
+    once 2
+    landmark OW_PUCARA_HILLFORT 45 100
+    scatter OW_QUEBRADA_WEAVINGS 0.004 3 7 1 1
+    scatter OW_HILL_CEMETERY 0.003 14 45 1 1
+    scatter OW_JUJUY_DRUMMERS 0.003 4 10 1 1
 
 place IGUAZU | IGUAZU FALLS | ARGENTINA | HAZE | MISIONES
 park jungle
@@ -685,3 +742,11 @@ roam tapir 1 2 15 35 walk 1
     scatter WL_MACAW_CLAY 0.01 10 30 1.1 1.3
     scatter WL_ANTEATER 0.007 11 35 1.1 1.3
     scatter WL_CAIMANS 0.008 13 40 1.1 1.3
+    # --- Own L14
+    landmark OW_DEVILS_THROAT_BALCONY 25 60
+    once 3
+    landmark OW_SWIFT_CLIFF 25 70
+    once 4
+    scatter OW_BUTTERFLY_PUDDLE 0.006 2 8 1 1
+    scatter OW_PALMITO_PALMS 0.008 6 25 1 1
+    scatter OW_FOREST_COATIS 0.006 2 9 1 1

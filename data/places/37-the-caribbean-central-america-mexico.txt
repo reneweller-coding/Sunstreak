@@ -314,6 +314,14 @@ place BLUE_HOLE | BARRIER REEF | BELIZE | TROPICAL
     p SAILBOAT 0.02 40 200
     floating
     p MANGROVE 0.08 2 11
+    # --- Own L14
+    landmark OW_GREAT_BLUE_HOLE 60 140
+    once 3
+    landmark OW_HALF_MOON_LIGHTHOUSE 25 70
+    scatter OW_BOOBY_ROOKERY 0.004 5 12 1 1
+    scatter OW_SNORKEL_SKIFF 0.004 24 70 1 1
+    scatter OW_LOBSTER_TRAPS 0.004 3 8 1 1
+    scatter OW_CAYE_DOCK 0.003 8 10 1 1
 
 place RIVIERA_MAYA | TULUM | MEXICO | TROPICAL | QUINTANA ROO
     sea 0 1 -8
