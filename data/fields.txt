@@ -245,3 +245,15 @@ place:ECUADOR_COAST     | patchwork | 60-140  | 80-160  | 0.45 | fence
 place:ORIENTE           | patchwork | 20-50   | 30-60   | 0.25 | trees
 place:PERUVIAN_AMAZON   | patchwork | 20-50   | 30-60   | 0.20 | trees
 place:NICKERIE          | polder    | 80-160  | 250-450 | 0.70 | ditch
+
+# --- Regions X
+wild | place:TARAPACA
+place:LA_LIBERTAD | patchwork | 40-120  | 60-160  | 0.40 | ditch
+place:AYACUCHO    | terraces  | 20-60   | 30-70   | 0.45 | wall
+place:CHIQUITOS   | patchwork | 80-200  | 100-250 | 0.30 | fence
+place:TARIJA      | patchwork | 40-100  | 60-140  | 0.45 | fence
+place:ITAPUA      | open      | 150-300 | 150-350 | 0.70 | trees
+place:TACUAREMBO  | open      | 250-500 | 250-500 | 0.35 | fence
+place:CARMELO     | patchwork | 60-160  | 80-200  | 0.65 | trees
+place:COLCHAGUA   | patchwork | 80-200  | 120-300 | 0.75 | trees
+place:ARAUCANIA   | patchwork | 80-200  | 100-250 | 0.40 | fence

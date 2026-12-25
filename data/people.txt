@@ -1089,3 +1089,9 @@ skin region:COLOMBIA/CHOCO | 8A5A3C 7A4A2E 6A4028 5A3420 5A3420 4A2A1A A87048
 hair region:COLOMBIA/CHOCO | 16120F 1E1A18
 outfit region:VENEZUELA/MERIDA | traditional | 35 | any | poncho trousers | hat:0.6 beanie:0.2 | - | top=2A2A30,5A3A2A,3A3A5A,6A2A2A,8A8478 bottom=3A3A44,5A4A3A accent=C8302A,E8E4D8 head=2A2420,5A4A3A
 outfit region:ECUADOR/MANABI | traditional | 30 | any | tshirt trousers | straw:1.0 | - | top=E8E4D8,B8D0E8,C85030,3A8A5A bottom=3A4A6A,5A4A3A,E8E4D8 head=E8DCB0,F0E8C8
+
+# --- Regions X
+outfit region:PERU/AYACUCHO | traditional | 35 | f | shirt midiskirt shawl | hat:0.85 | bundle:0.2 | top=C83A5A,2A7A5A,E8A030,3A5A9A bottom=2A3A7A,6A2A4A,1E1E2A,C83A3A accent=C8302A,D8A030,2A8AC8 head=3A2A20,E8E0D0,8A6A44
+outfit region:PERU/AYACUCHO | traditional | 25 | m | poncho trousers | hat:0.7 | - | top=C8302A,8A4A2A,5A3A2A bottom=2A2A30,3A3A44 accent=2A2A30,D8A030 head=3A2A20,8A6A44
+outfit region:CHILE/O'HIGGINS | traditional | 25 | m | shirt trousers poncho | straw:0.95 | - | top=E8E4D8,B8D0E8,C8B890 bottom=3A3A44,5A4A3A accent=C8302A,2A3A8A,D8A030,6A3A2A head=D8C890,C8B070,2A2420
+outfit region:URUGUAY/TACUAREMBO | traditional | 35 | m | shirt trousers sash scarf | beret:0.8 hat:0.2 | - | top=E8E4D8,B8C8D8,5A6A8A,6A3A3A bottom=6A5A44,3A3A44,4A4238 accent=C8302A,2A2A30,F0ECE4 head=2A2420,8A2A2A

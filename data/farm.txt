@@ -278,3 +278,8 @@ HERD_AWASSI | place:MIDDLE_ATLAS | all | any | 0.3 | scatter
 # --- Regions W
 HERD_WHITE_ZEBU | place:COLOMBIAN_LLANOS | all | meadow, stubble | 0.5 | scatter
 HERD_FRIESIAN | place:BOYACA | all | meadow | 0.3 | scatter
+
+# --- Regions X
+HERD_WHITE_ZEBU | place:CHIQUITOS | all | meadow | 0.4 | scatter
+HERD_HEREFORD | place:TACUAREMBO | all | meadow | 0.5 | scatter
+HERD_GOATS | place:AYACUCHO | all | any | 0.08 | scatter

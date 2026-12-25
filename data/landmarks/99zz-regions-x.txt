@@ -1,0 +1,678 @@
+# Regions of the southern Andes and their neighbours (package X): village houses, landmarks and what stands at the roadside.
+# Houses face the road with +x. Placed by data/architecture.txt ("Regions X") and data/places/96-regions-x-southern-andes.txt.
+
+# ---- Moche Coast --------------------------------------------------------------------------------------------------
+shape RG_QUINCHA_HOUSE
+    # A coast house of cane and mud plaster: a flat roof of reed mats on poles, a painted front, its own shade roof.
+    box 0 1.45 0 2 1.45 3.6 A
+    box 0 0.5 0 2.02 0.5 3.62 A:0.7
+    box 0 2.98 0 2.1 0.09 3.85 B
+    repeat 7 0 0 1.1
+    tube -2.08 2.85 -3.3 2.08 2.85 -3.3 0.06 4 8A7248
+    box 2.02 1.1 0 0.02 1.1 0.5 3A5A7A
+    casements 2.01 1 -3.2 0 1 2.2 1.2 1 1 0.8 0.8 3A5A7A lit 0.3 shutters 3A5A7A
+    casements 2.01 1 1 0 1 2.2 1.2 1 1 0.8 0.8 3A5A7A lit 0.3 shutters 3A5A7A
+    box -0.8 3.4 -1.6 0.5 0.35 0.7 A:0.85
+
+shape RG_HUACA
+    # A temple mound of the Moche: stepped platforms of sun-dried brick, worn by the rains, a ramp up one side.
+    tbox 0 -3 0 19 30 0 7 0 17 28 B8905C
+    tbox -2 7 0 14 22 -2 13 0 12.5 20 AC8450
+    tbox -4 13 -2 9 14 -4 19 -2 7.5 12 B8905C
+    box 17.2 2.2 0 0.2 1.0 27 9A5A3A
+    box 12.6 9.3 0 0.2 0.8 19 C8A060
+    repeat 9 0 0 5.4
+    box 17.45 2.2 -21.6 0.1 0.6 1.2 D8B878
+    quad 20 0 24 16 0 24 10 13 6 14 13 6 A87C4C
+    quad 14 13 6 10 13 6 16 0 24 20 0 24 A87C4C
+    blob 8 0 -30 8 4 6 B08C58 0.6 plain
+    blob -12 0 31 9 5 7 A88450 0.6 plain
+
+shape RG_REED_BOATS
+    # Reed horses of the fishers, stood on their sterns in a row to dry, a net beside them.
+    box 0 0.02 0 2 0.02 4.6 D8C494
+    repeat 5 0 0 1.5
+    tube 0.6 0 -3 -0.2 2.4 -3 0.28 7 C0A458
+    repeat 5 0 0 1.5
+    tube -0.2 2.4 -3 -0.1 3.8 -3 0.12 6 C8AC60
+    repeat 5 0 0 1.5
+    tube 0.3 0.9 -3 0.14 1.4 -3 0.3 7 8A7440
+    person 1.3 0 1 180 bend man top tshirt 2A6A9A bottom shorts 3A3A44 hat straw D8C890
+
+shape RG_MUD_WALL
+    # A low wall of sun-dried brick between the fields, worn round at its top.
+    box 0 0.65 0 0.25 0.65 4.5 B08A5C
+    box 0 1.36 0 0.29 0.07 4.5 9A7648
+    repeat 3 0 0 3.2
+    box 0 0.7 -3.2 0.3 0.72 0.25 A88254
+
+shape RG_ALGARROBO
+    # The low crooked algarrobo of the dry coast.
+    tube 0 -0.5 0 0.4 1.4 -0.6 0.3 6 5A4632
+    tube 0.4 1.4 -0.6 -0.4 2.8 -1.6 0.18 5 5A4632
+    tube 0.2 1.2 -0.3 0.2 3 1.4 0.16 5 5A4632
+    blob -0.3 3.2 -1.8 2.2 1 2 5E7436 0.8 leafy
+    blob 0.2 3.5 1.4 2.4 1.1 2.2 6A803C 0.8 leafy
+    blob 0.8 2.6 0 1.6 0.8 1.6 586C30 0.8 leafy
+
+shape RG_CANE_CUTTERS
+    home place:LA_LIBERTAD | 0.005 6 24 | country
+    # Cut sugar cane heaped by the field's edge, a tipper being loaded.
+    repeat 5 0 0.12 0.1
+    tube -0.6 0.15 -2.4 0.6 0.15 -0.4 0.12 4 B8A850
+    repeat 5 0 0.12 0.1
+    tube 0.6 0.15 -2.2 -0.6 0.15 -0.6 0.12 4 9AA048
+    car 0 0 2.6 0 pickup 2A6AB8
+    person 1.3 0 -1 180 bend man top shirt C8502A hat straw D8C890
+
+# ---- Ayacucho -----------------------------------------------------------------------------------------------------
+shape RG_AYACUCHO_HOUSE
+    # A two-storey adobe house under clay tiles, a balcony beam, and on the ridge the little clay church that guards it.
+    box 0 0.2 0 2.3 0.2 4.2 8A847A
+    box 0 2.4 0 2 2 4 A
+    gable 0 4.4 0 2 4 1.3 0.35 B A
+    box 2.02 1.3 -2 0.02 0.9 0.45 3A6A8A
+    box 2.02 1.3 2 0.02 0.9 0.45 3A6A8A
+    casements 2.01 2.9 -3.4 0 1 6.8 1.2 3 1 0.7 0.9 3A6A8A lit 0.35 shutters 3A6A8A sill 6A4A30
+    box 0 5.85 0 0.28 0.22 0.4 C86A3A
+    gable 0 6.07 0 0.28 0.4 0.22 0.05 A84A2A C86A3A
+    box 0 6.2 0.55 0.13 0.55 0.13 C86A3A
+    box 0 6.2 -0.55 0.13 0.55 0.13 C86A3A
+    spire 0 6.75 0.55 0.2 0.3 4 A84A2A
+    spire 0 6.75 -0.55 0.2 0.3 4 A84A2A
+
+shape RG_USHNU
+    # The stepped stone platform of Vilcashuaman: four tiers of fitted stone, a long stair up its eastern face.
+    box -2 1.1 0 9 2.4 11 8A8274
+    box -2 4.6 0 7.2 1.1 9 938B7C
+    box -2 6.8 0 5.4 1.1 7 8A8274
+    box -2 9 0 3.6 1.1 5 938B7C
+    repeat 14 -0.42 0.72 0
+    box 10 0.36 0 0.25 0.36 1.4 A49C8C
+    box 3.6 9.2 0 0.3 1.2 0.35 6A6458
+    mirror
+    box 3.6 9.2 1.2 0.3 1.2 0.35 6A6458
+    box 3.6 10.55 0 0.35 0.18 1.7 7A746A
+    person 0 10.1 -2 0 watch man top poncho C8302A hat chullo 2A3A7A
+
+shape RG_MAIZE_BLANKET
+    home place:AYACUCHO | 0.007 3 14 | country
+    # Maize of many colours drying on blankets before the house, a woman shelling cobs.
+    box 0 0.03 -1.4 1.2 0.02 1.2 8A2A3A
+    box 0 0.03 1.4 1.2 0.02 1.2 2A4A7A
+    box 0 0.07 -1.4 0.9 0.03 0.9 E8C030
+    box 0 0.07 1.4 0.9 0.03 0.9 8A3A4A
+    blob 0 0.14 -1.4 0.45 0.14 0.45 F0E0B0 0.9 plain
+    person 1.4 0 0 0 ground woman top shirt D83A5A bottom midiskirt 2A3A7A hat hat 3A2A20
+
+shape RG_WEAVER_STALL
+    home place:AYACUCHO | 0.004 2 7 | stand
+    # Woven rugs hung on a frame and clay churches set out on a cloth.
+    mirror
+    tube 0 0 1.8 0 2 1.8 0.05 4 6A4A30
+    tube 0 1.95 -1.8 0 1.95 1.8 0.04 4 6A4A30
+    box 0.02 1.3 -1.1 0.03 0.6 0.55 A82A2A
+    box 0.02 1.3 0.1 0.03 0.6 0.55 2A4A7A
+    box 0.02 1.3 1.3 0.03 0.6 0.45 C88A2A
+    box 0.8 0.02 0 0.4 0.02 1.2 E8E0D0
+    repeat 4 0 0 0.6
+    box 0.8 0.18 -0.9 0.14 0.16 0.14 C86A3A
+    repeat 4 0 0 0.6
+    spire 0.8 0.32 -0.9 0.2 0.22 4 A84A2A
+    person -0.7 0 0.6 0 sit woman seat 0.4 top shirt 2A7A5A bottom midiskirt C83A3A hat hat 3A2A20
+
+# ---- Chiquitos ----------------------------------------------------------------------------------------------------
+shape RG_CHIQUITOS_HOUSE
+    # A house of the mission towns: white walls with an ochre foot, one long tiled roof carried over the walk on wooden posts.
+    box 0 0.15 0 3.4 0.15 6.2 A88860
+    box -1 1.55 0 2 1.25 6 A
+    box -1 0.65 0 2.02 0.35 6.02 A8602C
+    gable -0.2 2.8 0 3.3 6 1.6 0.25 B A
+    repeat 6 0 0 2.3
+    cyl 2.7 0.3 -5.75 0.14 0.14 2.5 8 6A4228
+    box 1.02 1.35 0 0.02 1 0.55 5A3A22
+    casements 1.01 1.1 -5 0 1 3.8 1.3 2 1 0.9 1 6A4228 lit 0.3 shutters 6A4228
+    casements 1.01 1.1 1.2 0 1 3.8 1.3 2 1 0.9 1 6A4228 lit 0.3 shutters 6A4228
+
+shape RG_MISSION_CHURCH
+    # A mission church of the Chiquitano forest: a broad low gable far out over twisted wooden columns, a painted front
+    # with a round window, a wooden bell tower standing free.
+    box 0 0.3 0 8 0.3 13 A89878
+    box -2 3.6 0 5 3 12 F2EAD6
+    gable -0.4 6.6 0 7.8 12.6 4.2 0.3 9A4A2E F2EAD6
+    mirror
+    repeat 5 0 0 2.4
+    cyl 6.8 0.6 1.6 0.28 0.28 6 8 7A4A28
+    mirror
+    cyl 6.8 0.6 1.6 0.36 0.36 0.5 8 A8702C
+    box 3.02 2.2 0 0.04 1.6 1.2 5A3A22
+    mirror
+    box 3.02 2 5.4 0.04 1.4 0.7 5A3A22
+    mirror
+    box 3.03 4.6 6 0.03 0.5 4.4 C8702C
+    cyl 3.05 6.4 0 0.3 0.3 0.1 10 C8702C
+    hoop 3.1 7.6 0 1.1 0.18 14 C8702C
+    mirror
+    box 3.02 3.4 2.6 0.02 2.6 0.18 A8502C
+    mirrorx
+    mirror
+    cyl 6.2 0 16 0.22 0.18 11 6 6A4228
+    mirrorx
+    mirror
+    cyl 9.2 0 16 0.22 0.18 11 6 6A4228
+    mirror
+    box 7.7 7.4 16 1.8 0.12 1.8 7A5030
+    mirror
+    hip 7.7 11 16 1.8 1.8 2 0.4 9A4A2E
+
+shape RG_TAJIBO
+    # The tajibo in bloom: a bare-limbed tree turned wholly rose or yellow before its leaves come.
+    cyl 0 -0.5 0 0.4 0.26 4.6 8 6A5844
+    tube 0 3.5 0 -1.6 6.2 -1.4 0.14 5 6A5844
+    tube 0 3.6 0 1.4 6.4 1.6 0.14 5 6A5844
+    blob 0 7 0 2.8 1.8 2.8 E060A0 0.8 leafy
+    blob -1.8 6.2 -1.8 1.9 1.3 1.9 E878B0 0.8 leafy
+    blob 1.6 6.4 1.9 2 1.3 2 D85098 0.8 leafy
+    box 0.8 0.02 0.6 1.8 0.01 1.8 C878A0
+
+shape RG_CARVER
+    home place:CHIQUITOS | 0.005 3 14 | country
+    # A carver at work under a roof of leaves, turned columns and carved panels leaning by him.
+    mirror
+    mirrorx
+    tube 1.2 0 1.8 1.2 2.2 1.8 0.07 4 6A4A30
+    quad 1.6 2.1 -2.2 -1.6 2.5 -2.2 -1.6 2.5 2.2 1.6 2.1 2.2 8A7A40
+    quad 1.6 2.1 2.2 -1.6 2.5 2.2 -1.6 2.5 -2.2 1.6 2.1 -2.2 8A7A40
+    repeat 3 0 0 0.5
+    cyl -0.8 0 -1.4 0.14 0.14 2 7 A86A34
+    box -0.8 0.7 1 0.06 0.7 0.5 B87A3C
+    box 0.3 0.6 0 0.4 0.08 0.9 7A5030
+    person 1 0 0 180 bend man top tshirt E8E4D8 bottom trousers 3A4A6A
+
+# ---- Tarija -------------------------------------------------------------------------------------------------------
+shape RG_TARIJA_HOUSE
+    # A country house of the valley: a gallery of white arches before ochre rooms, clay tiles, geraniums.
+    box 0 0.15 0 3 0.15 5.6 9A8A70
+    box -0.9 1.65 0 1.9 1.35 5.4 A
+    gable -0.2 3 0 2.9 5.4 1.4 0.3 B A
+    repeat 5 0 0 2.6
+    box 2.6 1.3 -5.2 0.18 1.15 0.18 F0EADC
+    repeat 4 0 0 2.6
+    arch 2.6 2.45 -3.9 2.6 0.45 0.12 7 F0EADC
+    box 2.6 2.95 0 0.14 0.1 5.4 F0EADC
+    box 1.02 1.3 0 0.02 1 0.5 5A3A22
+    casements 1.01 1.1 -4.6 0 1 3.4 1.3 2 1 0.8 0.9 5A3A22 lit 0.3 shutters 3A6A5A
+    casements 1.01 1.1 1.2 0 1 3.4 1.3 2 1 0.8 0.9 5A3A22 lit 0.3 shutters 3A6A5A
+    repeat 4 0 0 2.6
+    blob 2.8 0.5 -3.9 0.22 0.2 0.22 D8302A 0.6 plain
+
+shape RG_PARRAL
+    # Old vines led up a pergola beside the track, dark bunches hanging.
+    mirrorx
+    repeat 4 0 0 2.6
+    tube 1.3 0 -3.9 1.3 2 -3.9 0.07 4 6A4A30
+    repeat 4 0 0 2.6
+    tube -1.4 2.05 -3.9 1.4 2.05 -3.9 0.04 3 7A5A38
+    blob 0 2.3 -2.6 1.5 0.35 1.5 5A8A2C 0.8 leafy
+    blob 0.2 2.3 0.2 1.6 0.4 1.6 4E7E28 0.8 leafy
+    blob -0.2 2.3 2.9 1.5 0.35 1.5 66942E 0.8 leafy
+    repeat 6 0 0 1.4
+    blob 1.0 1.8 -3.4 0.14 0.24 0.14 4A2A5A 0.3 plain
+
+shape RG_MOLLE
+    # A molle, the pepper tree: a short trunk and long drooping sprays with pink berries.
+    cyl 0 -0.4 0 0.4 0.3 2.4 7 6A4E38
+    blob 0 4 0 2.8 1.8 2.8 6E8A3A 0.8 leafy
+    blob 1.4 2.9 1.2 1.3 1.4 1.3 7A9842 0.8 leafy
+    blob -1.2 2.8 -1.4 1.3 1.5 1.3 62802E 0.8 leafy
+    blob 2 3 0.6 0.3 0.35 0.3 D85A6A 0.6 plain
+    blob -0.6 3 2.4 0.3 0.35 0.3 D85A6A 0.6 plain
+
+shape RG_RED_GULLIES
+    # The red earth of the valley cut by the rains into ribs and pinnacles.
+    blob -4 -1 0 8 6 16 A8603C 0.35 plain
+    repeat 7 0 0 4.2
+    spire 0.6 -0.5 -12.6 2.4 7 7 B46A42
+    repeat 6 0 0 4.6
+    spire -2.8 0 -11 2.2 9.5 6 9E5634
+    repeat 4 0.2 0 6.4
+    spire 3.4 -0.5 -9 1.4 3.6 6 C07A4E
+
+# ---- Jesuit Missions (Itapua) -------------------------------------------------------------------------------------
+shape RG_ITAPUA_HOUSE
+    # A settler's house of red boards under a wide tin roof, a veranda round its front.
+    box 0 0.2 0 3.2 0.2 4.6 9A4A30
+    box -0.6 1.7 0 2.1 1.3 4.2 A
+    repeat 11 0 0 0.8
+    box 1.52 1.7 -4 0.02 1.3 0.03 A:0.75
+    hip -0.1 3 0 3.2 4.7 1.5 0.2 B
+    repeat 4 0 0 2.8
+    box 2.8 1.7 -4.2 0.08 1.3 0.08 F0ECE0
+    box 1.54 1.4 0 0.02 1 0.45 F0ECE0
+    casements 1.53 1.2 -3.4 0 1 2.2 1.3 1 1 0.9 1 F0ECE0 lit 0.3 shutters F0ECE0
+    casements 1.53 1.2 1.2 0 1 2.2 1.3 1 1 0.9 1 F0ECE0 lit 0.3 shutters F0ECE0
+
+shape RG_MISSION_RUIN
+    # The unfinished church of a mission in red sandstone: high walls without a roof, three tall doors, a row of pillar bases.
+    box 0 0.25 0 11 0.25 16 6A9A40
+    mirror
+    box -2 4.5 11 4 4.5 0.9 A8543A
+    mirror
+    box 3 3.4 7.6 0.9 3.4 1.4 B05C40
+    mirror
+    box 3 3.4 3 0.9 3.4 1.2 B05C40
+    mirror
+    arch 3 5.8 5.3 2.6 1.8 0.45 9 BC6A4A
+    arch 3 6.2 0 3.6 2.4 0.5 11 BC6A4A
+    box 3 9 0 0.9 0.5 9 A8543A
+    box -6 4 0 0.9 4 11 9E4C34
+    repeat 5 0 0 3.6
+    cyl 8 0 -7.2 0.7 0.6 1.6 8 A8543A
+    blob 7 0.4 10 1.2 0.7 1.6 9E5038 0.8 plain
+    person 9 0 2 0 walk woman top shirt E8E4D8 bottom trousers 3A4A6A carry backpack
+
+shape RG_TERERE
+    home place:ITAPUA | 0.007 3 16 | country
+    # Neighbours on low chairs in the shade of a tree, the flask and the cup of cold mate going round.
+    cyl 0 -0.3 -1.8 0.28 0.2 3 7 6A5038
+    blob 0 4.2 -1.8 2.6 1.7 2.6 3E7A30 0.7 leafy
+    person 0.4 0 -0.6 30 sit man seat 0.4 top tshirt E8E4D8 bottom shorts 3A4A6A
+    person 0.6 0 0.9 -30 sit woman seat 0.4 top shirt D8602A bottom trousers 2A2A34
+    cyl 0.9 0 0.15 0.14 0.14 0.42 7 2A5AB8
+
+shape RG_YERBA_DRYER
+    # A yerba mill shed with its smoking chimney, green sacks of leaves stacked before it.
+    box -3 2.2 0 3.5 2.2 6 B8744C
+    gable -3 4.4 0 3.6 6.2 1.6 0.4 9AA0A8 B8744C
+    box 0.52 1.5 0 0.02 1.5 2 3A2A20
+    cyl -5 4 -4 0.45 0.4 6 8 8A8E94
+    repeat 5 0 0 0.9
+    blob 2 0.45 2 0.45 0.45 0.45 8A8A48 0.3 plain
+    repeat 4 0 0 0.9
+    blob 2 1.15 2.45 0.42 0.35 0.42 7A7E40 0.3 plain
+    person 2.4 0 -1 0 walk man top shirt 3A6A4A carry bundle
+
+# ---- Tacuarembo ---------------------------------------------------------------------------------------------------
+shape RG_GAUCHO_HOUSE
+    # A low whitewashed ranch house under a tin roof, a porch, a water tank on a brick stand.
+    box 0 1.45 0 2 1.45 4.6 A
+    hip 0 2.9 0 2.0 4.6 1.2 0.1 B
+    box 2.02 1.1 0 0.02 1.1 0.5 3A5A4A
+    casements 2.01 1 -4 0 1 3 1.2 1 1 0.8 0.9 3A5A4A lit 0.3 shutters 3A5A4A
+    casements 2.01 1 1.2 0 1 3 1.2 1 1 0.8 0.9 3A5A4A lit 0.3 shutters 3A5A4A
+    box -1 1.8 6.2 0.7 1.8 0.7 A8583A
+    cyl -1 3.6 6.2 0.9 0.9 1.2 10 C8CCD0
+
+shape RG_BATOVI
+    # The lone flat-topped hill of the grasslands: a green cone crowned by a cap of dark rock.
+    cyl 0 -1 0 36 13 19 16 7A8C46
+    cyl 0 18 0 13 9 3 14 8A8458
+    cyl 0 21 0 8 7.4 6.5 12 6A5E50
+    box 0 27.7 0 6.8 0.3 6 7A8A48
+    blob 6 21 4 3 2 3 7A6E5C 0.7 plain
+
+shape RG_POST_FENCE
+    # The long wire fence of the ranches: weathered posts and four wires.
+    repeat 6 0 0 1.8
+    box 0 0.65 -4.5 0.07 0.65 0.07 7A6248
+    repeat 4 0 0.27 0
+    tube 0 0.3 -4.5 0 0.3 4.5 0.012 3 5A5A5A
+
+shape RG_GAUCHO
+    home place:TACUAREMBO | 0.005 6 30 | country
+    # A gaucho on horseback, beret and neck scarf, his dog beside him.
+    animal horse 0 0 0 0 stand coat 5A3A22 back 1.4
+    person 0 0 0 0 ride man top shirt B8C8D8 bottom trousers 4A4238 hat beret 2A2420 neckscarf C8302A seat 1.4
+    animal dog 0.8 0 1.6 30 stand
+
+shape RG_EUCALYPT_STAND
+    # A square of tall gums planted for shade on the open grass.
+    repeat 4 0 0 3.2
+    cyl 0 -0.3 -4.8 0.22 0.14 8 6 B8AC98
+    repeat 4 0 0 3.2
+    blob 0 9.6 -4.8 1.8 2.8 1.8 5A7A4A 0.8 leafy
+    repeat 3 0 0 3.2
+    cyl -2.6 -0.3 -3.2 0.2 0.13 7 6 A89C88
+    repeat 3 0 0 3.2
+    blob -2.6 8.4 -3.2 1.7 2.6 1.7 4E6E42 0.8 leafy
+
+shape RG_WINDPUMP_RANCH
+    # A wind pump over a round tank, sheep standing about.
+    mirror
+    mirrorx
+    tube 1.2 0 1.2 0.2 8 0.2 0.07 4 8A8E94
+    part turn 0.4 8.2 0 1 0 0 14 wind
+    ring 10 0 0
+    tri 0.4 8.2 0 0.4 9.8 -0.3 0.4 9.8 0.3 C8CCD0
+    vring 8 0
+    box 0.4 9.2 0 0.02 0.8 0.18 C8CCD0
+    end
+    box -0.5 8.2 0 0.9 0.04 0.02 A83A2A
+    cyl 3.5 0 0 2 2 0.8 12 9A9A90
+    cyl 3.5 0.75 0 1.85 1.85 0.07 12 4A7A8A water
+    animal sheep 4 0 3.2 40 graze
+    animal sheep 2.6 0 -3 200 stand
+    animal sheep 5.6 0 -1.8 120 graze
+
+# ---- Carmelo ------------------------------------------------------------------------------------------------------
+shape RG_CARMELO_HOUSE
+    # An old farm house of the river coast: rose plaster, a flat roof behind a moulded parapet, tall green shutters.
+    box 0 1.8 0 2.2 1.8 4.4 A
+    box 0 3.72 0 2.32 0.14 4.52 F0E8D8
+    box 0 4.05 0 2.1 0.2 4.3 A:0.85
+    box 2.22 1.3 0 0.02 1.3 0.55 2E5A44
+    casements 2.21 0.9 -3.9 0 1 2.8 1.9 2 1 0.8 1.6 2E5A44 lit 0.3 shutters 2E5A44 head F0E8D8
+    casements 2.21 0.9 1.1 0 1 2.8 1.9 2 1 0.8 1.6 2E5A44 lit 0.3 shutters 2E5A44 head F0E8D8
+
+shape RG_SWING_BRIDGE
+    # The iron swing bridge turned by hand on its round pier, its two lattice girders over the brown stream.
+    box 0 0.05 0 9 0.04 24 6A6244 water
+    cyl 0 -1 0 2.6 2.6 3.2 12 9A9488
+    mirror
+    box 0 1.4 17 2.6 1.6 1.6 9A9488
+    box 0 2.4 0 2.0 0.18 16 4A4E54
+    mirrorx
+    mirror
+    tube 1.9 2.5 15.6 1.9 5.2 0 0.14 5 5A6470
+    mirrorx
+    tube 1.9 2.5 -15.6 1.9 2.5 15.6 0.12 4 5A6470
+    mirrorx
+    repeat 9 0 0 3.6
+    tube 1.9 2.5 -14.4 1.9 3.0 -14.4 0.07 3 5A6470
+    mirrorx
+    box 1.9 3.9 0 0.14 1.4 0.14 5A6470
+    person 0 2.6 -4 90 walk man top shirt 3A6A9A hat beret 2A2420
+
+shape RG_STONE_CELLAR
+    # A wine cellar of rough stone with an arched door, barrels before it and a vine over the wall.
+    box -3 2 0 3.6 2 6 9A907C
+    gable -3 4 0 3.7 6.2 1.8 0.3 A85438 9A907C
+    box 0.62 1.2 0 0.03 1.2 0.9 3A2A1C
+    arch 0.66 2.4 0 1.8 0.9 0.16 9 B8B09C
+    repeat 3 0 0 0.95
+    cyl 1.4 0 2.2 0.42 0.42 0.9 10 7A4A2A
+    repeat 2 0 0 0.95
+    cyl 1.4 0.9 2.65 0.38 0.38 0.75 10 8A5630
+    blob 0.8 2.8 -3.4 0.5 1.2 2 4E7E30 0.8 leafy
+    person 2.2 0 -1.2 0 stand man top shirt E8E4D8 bottom trousers 4A4238 apron 5A3A2A
+
+shape RG_OLD_KILN_RUIN
+    # The walls of an old lime works and its chapel, brick arches standing open in the grass.
+    repeat 4 0 0 3.6
+    box 0 1.8 -5.4 0.5 1.8 0.45 A87050
+    repeat 3 0 0 3.6
+    arch 0 2.6 -3.6 3.2 1.5 0.34 9 B87C58
+    box 0 4.4 -1.8 0.5 0.3 4 A87050
+    box -4 1.4 0 0.45 1.4 6 9A9080
+    box -2 1.0 6 2 1.0 0.45 9A9080
+    blob 1.4 0.3 5 1 0.5 1.4 8A8070 0.8 plain
+
+shape RG_PLANE_AVENUE
+    # Tall pale-trunked trees lining the road as an arch of shade.
+    repeat 3 0 0 6
+    cyl 0 -0.4 -6 0.32 0.24 5 8 8E8468
+    repeat 3 0 0 6
+    blob 0 7.2 -6 3 3.2 3.2 6C9440 0.7 leafy
+
+shape RG_CHEESE_WINE_STAND
+    home place:CARMELO | 0.004 2 7 | stand
+    # Cheeses, jars of sweets and bottles on a cask table under a sunshade.
+    cyl 0 0 -0.8 0.42 0.42 0.9 10 7A4A2A
+    cyl 0 0 0.8 0.42 0.42 0.9 10 7A4A2A
+    box 0 0.93 0 0.45 0.03 1.3 A8845A
+    repeat 3 0 0 0.45
+    cyl 0 0.96 -1 0.18 0.18 0.14 10 E8D078
+    repeat 4 0 0 0.22
+    cyl 0 0.96 0.4 0.06 0.05 0.3 6 3A5A2A
+    tube -0.6 0 0 -0.6 2.3 0 0.03 4 8A8A90
+    spire -0.6 2.1 0 1.5 0.5 9 E8E0C8
+    person -1.1 0 0.6 0 stand woman top shirt C8502A
+
+# ---- Colchagua ----------------------------------------------------------------------------------------------------
+shape RG_HACIENDA_HOUSE
+    # A long adobe house of the central valley: heavy tiles carried out over a corridor, green doors in a cream wall.
+    box 0 0.25 0 3.2 0.25 7 9A8468
+    box -1 1.8 0 2 1.3 6.8 A
+    gable -0.2 3.1 0 3 6.8 1.7 0.2 B A
+    repeat 7 0 0 2.2
+    box 2.6 1.75 -6.6 0.11 1.3 0.11 6A3A26
+    box 1.02 1.55 -3.4 0.02 1.05 0.45 2E5A40
+    box 1.02 1.55 0 0.02 1.05 0.55 2E5A40
+    box 1.02 1.55 3.4 0.02 1.05 0.45 2E5A40
+    casements 1.01 1.3 -5.9 0 1 1.6 1.3 1 1 0.8 1 2E5A40 lit 0.3 shutters 2E5A40
+    casements 1.01 1.3 4.6 0 1 1.6 1.3 1 1 0.8 1 2E5A40 lit 0.3 shutters 2E5A40
+
+shape RG_POPLARS
+    # A windbreak of tall thin poplars between the vineyards.
+    repeat 5 0 0 2.4
+    cyl 0 -0.3 -4.8 0.14 0.1 3 5 7A6A54
+    repeat 5 0 0 2.4
+    blob 0 7 -4.8 0.95 5.4 0.95 6A8A38 0.7 leafy
+
+shape RG_VINE_ROSES
+    # The ends of the vine rows toward the road, each with its post and a rose bush.
+    repeat 4 0 0 2.6
+    box 0 0.75 -3.9 0.07 0.75 0.07 8A6A48
+    repeat 4 0 0 2.6
+    blob 0.4 0.45 -3.9 0.35 0.38 0.35 3A6A2C 0.8 leafy
+    repeat 4 0 0 2.6
+    blob 0.48 0.78 -3.8 0.16 0.14 0.16 D8303A 0.6 plain
+    repeat 4 0 0 2.6
+    tube 0 1.3 -3.9 -3 1.3 -3.9 0.015 3 6A6A6A
+    repeat 4 0 0 2.6
+    blob -1.6 1.05 -3.9 1.4 0.45 0.35 5A8A2A 0.8 leafy
+
+shape RG_OX_CART
+    home place:COLCHAGUA | 0.005 3 14 | country
+    # A two-wheeled cart of the valley with two oxen, loaded with grape bins.
+    box 0 0.85 -0.8 0.7 0.08 1.2 8A5A34
+    wheel -0.85 0.75 -0.8 0.75 6A4228
+    wheel 0.85 0.75 -0.8 0.75 6A4228
+    repeat 2 0 0 0.9
+    box 0 1.2 -1.25 0.6 0.27 0.4 9A7248
+    repeat 2 0 0 0.9
+    blob 0 1.52 -1.25 0.5 0.14 0.34 4A2A5A 0.9 plain
+    tube 0 0.9 0.3 0 1.1 2.4 0.05 4 6A4228
+    animal ox -0.55 0 2.3 0 stand coat 7A4A2A
+    animal ox 0.55 0 2.3 0 stand coat 4A3020
+    person 1.4 0 1 0 walk man top poncho C8502A hat straw D8C890
+
+shape RG_BODEGA
+    # An old winery: a long cream hall with a row of buttresses, a square gate tower and vats at its end.
+    box -4 2.8 -2 4 2.8 12 E8D8B4
+    gable -4 5.6 -2 4.1 12.2 2.4 0.4 A0502E E8D8B4
+    repeat 6 0 0 4.4
+    box 0.3 2.2 -13 0.45 2.2 0.4 D0BC94
+    repeat 5 0 0 4.4
+    box 0.02 1.8 -10.8 0.02 1.3 0.7 4A2A1C
+    box -2 4.6 13 2.6 4.6 2.6 E8D8B4
+    hip -2 9.2 13 2.6 2.6 2 0.5 A0502E
+    box 0.62 1.8 13 0.03 1.8 1.1 4A2A1C
+    arch 0.66 3.6 13 2.2 1.1 0.18 9 C8B48C
+    casements 0.61 6 10.8 0 1 4.4 1.4 2 1 0.8 1.1 4A2A1C lit 0.4
+    repeat 2 0 0 3
+    cyl -5 0 -18 1.3 1.3 4 10 B8BCC0
+
+# ---- Araucania ----------------------------------------------------------------------------------------------------
+shape RG_SHINGLE_HOUSE
+    # A wooden house of the south: walls of shingles, a steep roof, white window frames, smoke pipe.
+    box 0 0.2 0 2.5 0.2 4 6A625A
+    box 0 1.75 0 2.3 1.35 3.8 A
+    repeat 5 0 0.5 0
+    box 2.32 0.6 0 0.02 0.03 3.8 A:0.7
+    gable 0 3.1 0 2.3 3.8 2.1 0.2 B A
+    box 2.34 1.35 0 0.02 0.95 0.45 F0ECE0
+    casements 2.33 1.2 -3.1 0 1 2.2 1.3 1 1 1 1 F0ECE0 lit 0.4 bar
+    casements 2.33 1.2 0.9 0 1 2.2 1.3 1 1 1 1 F0ECE0 lit 0.4 bar
+    cyl -0.8 4 2 0.14 0.14 1.8 6 4A4A4E
+
+shape RG_RUKA
+    # A ruka as it is built today for gatherings and visitors: a frame of poles under a deep, rounded coat of thatch, its
+    # door to the sunrise, people at the door.
+    cyl 0 0 0 4.2 3.8 1.5 12 B89C60
+    dome 0 1.4 0 4.3 3 A8904E
+    cyl 0 4.2 0 0.7 0.4 0.6 8 8A743C
+    box 4.0 0.95 0 0.25 0.95 0.65 3A2A1C
+    tube 4.4 0 0.75 4.4 2.1 0.75 0.09 4 6A4A30
+    tube 4.4 0 -0.75 4.4 2.1 -0.75 0.09 4 6A4A30
+    tube 4.4 2.1 -0.9 4.4 2.1 0.9 0.09 4 6A4A30
+    person 5.2 0 1.6 0 stand woman full dress 2A2A34 shawl 2A3A7A hat scarf C8302A
+    person 5.3 0 -1.6 0 stand man top poncho 4A3A34
+
+shape RG_ARAUCARIA
+    # An old monkey-puzzle tree: a straight grey trunk and tiers of upturned limbs forming a parasol.
+    cyl 0 -0.5 0 0.55 0.25 16 9 6A5E52
+    ring 6 0 0
+    tube 0 10.5 0 3.4 11.4 0 0.2 4 3A5A2C
+    ring 6 0 30
+    tube 0 13 0 3 14.3 0 0.18 4 3A5A2C
+    ring 6 3.6 0
+    blob 0 11.9 0 0.95 0.55 0.95 2E5228 0.9 leafy
+    ring 6 3.1 30
+    blob 0 14.7 0 0.9 0.55 0.9 345A2C 0.9 leafy
+    blob 0 16.6 0 2.2 0.9 2.2 2E5228 0.7 leafy
+
+shape RG_VILLARRICA
+    # The snow-capped cone over the lakes, a thread of smoke from its mouth.
+    cyl 0 -3 0 75 9 58 18 4A5668
+    cyl 0 36 0 29 9 19.2 18 EEF2F6
+    cyl 0 54.8 0 9.2 7 3 14 3A3A42
+    blob 1 62 2 4 3.4 4 C8CCD4 0.6 plain
+    blob 4 68 5 6 4.4 6 D8DCE0 0.6 plain
+
+shape RG_PINON_STALL
+    home place:ARAUCANIA | 0.005 2 7 | stand
+    # Araucaria nuts in open sacks, jars of honey and berries on a plank under a little shingle roof.
+    mirror
+    mirrorx
+    tube 0.7 0 1.3 0.7 2.1 1.3 0.05 4 6A4A30
+    gable 0 2.1 0 0.9 1.5 0.5 0.1 6A4A34 8A6A48
+    box 0.2 0.75 0 0.45 0.04 1.2 8A6A48
+    repeat 3 0 0 0.7
+    cyl 0.65 0 -0.7 0.24 0.28 0.45 8 C8B488
+    repeat 3 0 0 0.7
+    blob 0.65 0.48 -0.7 0.22 0.08 0.22 B8662A 0.9 plain
+    repeat 4 0 0 0.35
+    cyl 0.2 0.79 -0.5 0.09 0.09 0.22 7 D89018
+    person -0.6 0 0 0 sit woman seat 0.45 top shirt 3A6A8A shawl 8A3A3A
+
+shape RG_WOODPILE
+    # Split firewood stacked for the winter along a shed, the smell of the south.
+    repeat 4 0 0.22 0
+    box 0 0.12 0 0.35 0.1 2.4 B0804C
+    repeat 10 0 0 0.5
+    cyl 0.37 0 -2.25 0.11 0.11 0.9 5 7A5434
+    quad 0.6 1.3 -2.6 -0.6 1.6 -2.6 -0.6 1.6 2.6 0.6 1.3 2.6 6A6A6E
+    quad 0.6 1.3 2.6 -0.6 1.6 2.6 -0.6 1.6 -2.6 0.6 1.3 -2.6 6A6A6E
+
+shape RG_SOUTH_LAKE
+    # A cold blue lake with a jetty and a rowing boat, dark trees on the far side.
+    box 0 0.04 0 14 0.03 26 2A5A7A water
+    box 11 0.45 0 3.4 0.07 0.8 8A6A48
+    repeat 3 0 0 0
+    tube 8 -0.5 0.7 8 0.5 0.7 0.1 4 5A4432
+    hull 9 0.1 -4 0.3 2 9 0.6 -4 0.55 2.5 A83A2A
+    repeat 8 0 0 6.4
+    cyl -15 -0.3 -22 0.4 0.3 3 5 5A4432
+    repeat 8 0 0 6.4
+    spire -15 2 -22 3 9 7 244A2A
+
+# ---- Tarapaca -----------------------------------------------------------------------------------------------------
+shape RG_PAMPA_HOUSE
+    # A house of the nitrate pampa: a long timber and tin row with a shaded walk, its paint bleached by the sun.
+    box 0 1.55 0 2 1.55 5 A
+    box 0 3.18 0 2.1 0.09 5.1 B
+    box 2.9 2.45 0 0.9 0.05 5 B
+    repeat 5 0 0 2.4
+    tube 3.7 0 -4.8 3.7 2.45 -4.8 0.06 4 8A6A48
+    repeat 3 0 0 3.2
+    box 2.02 1.05 -3.2 0.02 1.05 0.45 6A4A34
+    repeat 3 0 0 3.2
+    casements 2.01 1 -2.4 0 1 1.4 1.2 1 1 0.8 0.8 6A4A34 lit 0.25
+    repeat 12 0 0 0.85
+    box 2.01 2.7 -4.6 0.01 0.4 0.03 A:0.75
+
+shape RG_NITRATE_WORKS
+    # The old leaching plant of a nitrate works: rusty iron halls on legs, a long sloping belt, one tall chimney.
+    cyl -12 -1 -14 1.8 1.1 30 10 6A4434
+    cyl -12 27 -14 1.25 1.25 0.8 10 3A2A24
+    mirrorx
+    repeat 5 0 0 4
+    tube 3 -1 -6 3 8 -6 0.25 4 7A4830
+    box 0 10 2 3.6 2.2 9.4 8A5236
+    gable 0 12.2 2 3.6 9.4 2 0.3 9A6240 8A5236
+    box 3.62 10 2 0.02 0.8 8 4A2E22
+    box 0 17 2 2.2 3 3 7A4830
+    gable 0 20 2 2.2 3 1.4 0.2 9A6240 7A4830
+    tube 1 17 4 1 3 22 0.7 6 8A5A3C
+    tube -3 8 -6 -12 20 -14 0.3 4 6A4434
+    box -2 1.6 16 3 1.6 4 A8704C
+    blob 6 0 -16 7 4 9 C8B494 0.3 plain
+
+shape RG_ATACAMA_GIANT
+    # A bare brown hill that carries on its flank the giant drawn of cleared stones: a square head rayed like a sun.
+    tbox 0 -2 0 22 34 -8 24 0 6 20 9A7250
+    quad 17.6 4 -2.6 17.6 4 -0.8 13.8 10 -0.8 13.8 10 -2.6 E0C8A0
+    quad 17.6 4 0.8 17.6 4 2.6 13.8 10 2.6 13.8 10 0.8 E0C8A0
+    quad 13.9 10 -3.4 13.9 10 3.4 9.5 17 2.6 9.5 17 -2.6 E0C8A0
+    quad 9.6 17 -2.6 9.6 17 2.6 7.2 20.8 2.6 7.2 20.8 -2.6 E8D4AC
+    mirror
+    tube 12.4 12.6 3 11.6 14 7.4 0.45 4 E0C8A0
+    mirror
+    tube 11.6 14 7.4 9.4 17.4 7.8 0.45 4 E0C8A0
+    mirror
+    tube 8.4 19 2.8 8.8 18.4 6 0.3 3 E8D4AC
+    mirror
+    tube 7.6 20.4 2.8 6.8 21.6 5.6 0.3 3 E8D4AC
+    tube 7 21 -1.6 5.2 24 -2.4 0.3 3 E8D4AC
+    tube 7 21 0 4.8 24.6 0 0.3 3 E8D4AC
+    tube 7 21 1.6 5.2 24 2.4 0.3 3 E8D4AC
+    blob -6 2 28 12 8 14 8E6846 0.4 plain
+    blob -4 2 -30 14 9 16 A27A56 0.4 plain
+
+shape RG_TAMARUGO
+    # A tamarugo, the tree that lives on water deep under the salt.
+    tube 0 -0.4 0 -0.2 1.6 0.2 0.22 6 4A3A2C
+    tube -0.2 1.4 0.2 0.8 2.6 1 0.12 5 4A3A2C
+    tube -0.2 1.4 0.2 -0.8 2.8 -0.8 0.12 5 4A3A2C
+    blob 0 3.2 0 2 1 2 6A7048 0.9 leafy
+    blob 0.9 2.8 1.2 1.2 0.7 1.2 787C50 0.9 leafy
+
+shape RG_SALT_CRUST
+    # The broken plates of a salt flat, ridged white and brown.
+    box 0 0.03 0 3.6 0.02 5 C8B89C
+    blob -1.6 0.02 -3 1.4 0.3 1.3 E8E0D0 0.9 plain
+    blob 0.8 0.02 -1.4 1.6 0.35 1.5 D8CCB4 0.9 plain
+    blob -0.6 0.02 1.2 1.5 0.3 1.6 F0EADC 0.9 plain
+    blob 1.8 0.02 2.8 1.2 0.28 1.2 E0D4BC 0.9 plain
+    blob -2 0.02 3.6 1 0.25 1 D0C4A8 0.9 plain
+
+shape RG_NITRATE_LOCO
+    # A small old steam engine of the pampa left on a length of track with two iron wagons.
+    repeat 16 0 0 1.1
+    box 0 0.06 -8.2 1.1 0.05 0.14 5A4432
+    mirrorx
+    box 0.72 0.16 0 0.05 0.07 8.8 6A5A50
+    tube 0 1.5 2.2 0 1.5 5.4 0.75 10 3A2E2A
+    cyl 0 2.1 4.8 0.22 0.3 1 8 3A2E2A
+    box 0 1.9 1.3 0.95 0.85 0.9 6A3A28
+    box 0 2.85 1.3 1.05 0.09 1.05 3A2E2A
+    mirrorx
+    repeat 3 0 0 1.2
+    wheel 0.8 0.65 2.2 0.45 2A2420
+    repeat 2 0 0 3.6
+    box 0 1.25 -5.6 0.95 0.55 1.5 8A4A2E
+    mirrorx
+    repeat 4 0 0 1.8
+    wheel 0.8 0.6 -6.5 0.38 2A2420
+
+shape RG_TUNA
+    # A prickly pear against a mud wall's foot: flat pads heaped on one another, red fruit along their rims.
+    blob 0 0.5 -0.6 0.12 0.55 0.45 5A8444 0 plain
+    blob 0.2 0.45 0.5 0.45 0.5 0.12 648E48 0 plain
+    blob 0 1.3 -0.3 0.12 0.45 0.38 6A964C 0 plain
+    blob 0.2 1.2 0.7 0.36 0.42 0.1 58803E 0 plain
+    blob -0.1 1.9 0 0.1 0.34 0.3 709C50 0 plain
+    blob 0 1.78 -0.55 0.09 0.11 0.09 C83A2A 0 plain
+    blob 0.2 1.66 1 0.09 0.11 0.09 D8602A 0 plain
+    blob -0.1 2.26 0.12 0.09 0.11 0.09 C83A2A 0 plain
