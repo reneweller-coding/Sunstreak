@@ -647,7 +647,8 @@ struct Builder
     }
 
     /**
-     * @brief A plain gabled house of the far quay: where the town has none of its own shapes, and from afar.
+     * @brief A plain house of the far quay in the town's own colours: where none of its shapes is light enough, and from
+     *        afar. In Europe and America its gable faces the water, elsewhere the eaves.
      * @param[in,out] m      the mesh (the near one gets windows)
      * @param[in]     front  its front, metres beyond the road's edge
      * @param[in]     t0     where along the segment it begins
@@ -658,14 +659,30 @@ struct Builder
     {
         static const Color walls[5] = { { 170, 90, 68, 255 }, { 214, 190, 146, 255 }, { 132, 72, 60, 255 },
                                         { 226, 218, 200, 255 }, { 120, 140, 150, 255 } };
-        const Color wall = walls[h % 5], roof = { 94, 62, 54, 255 };
+        const BuildingStyle *own = m_s.m_houses;
+        const Color wall = own && !own->m_walls.empty() ? own->m_walls[( h >> 8 ) % own->m_walls.size()] : walls[h % 5];
+        const Color roof = own && !own->m_roofs.empty() ? own->m_roofs[( h >> 16 ) % own->m_roofs.size()]
+                                                        : Color{ 94, 62, 54, 255 };
         const float high = 7.0f + static_cast<float>( ( h >> 8 ) % 4 ), back = front + 7.0f, tm = 0.5f * ( t0 + t1 );
         strip( m, front, 0.0f, front, high, wall, t0, t1 );
-        m.tri( at( t0, front, high ), at( tm, front, high + 2.4f ), at( t1, front, high ), wall );
-        m.quad( at( t0, front, high ), at( t0, back, high ), at( tm, back, high + 2.4f ), at( tm, front, high + 2.4f ),
-                roof );
-        m.quad( at( tm, front, high + 2.4f ), at( tm, back, high + 2.4f ), at( t1, back, high ), at( t1, front, high ),
-                roof );
+        const FleetE fleet = countryInfo( m_s.m_rule ? m_s.m_rule->m_country : nullptr ).m_fleet;
+        if ( fleet == FleetE::EUROPE || fleet == FleetE::NORTH_AMERICA || fleet == FleetE::BRITISH ||
+             fleet == FleetE::EASTERN )
+        {
+            m.tri( at( t0, front, high ), at( tm, front, high + 2.4f ), at( t1, front, high ), wall );
+            m.quad( at( t0, front, high ), at( t0, back, high ), at( tm, back, high + 2.4f ), at( tm, front, high + 2.4f ),
+                    roof );
+            m.quad( at( tm, front, high + 2.4f ), at( tm, back, high + 2.4f ), at( t1, back, high ), at( t1, front, high ),
+                    roof );
+        }
+        else
+        {   // The eaves stand out over the wall, the ridge runs along the water.
+            const float ridge = front + 3.5f;
+            m.quad( at( t0, front - 0.5f, high - 0.15f ), at( t0, ridge, high + 2.0f ), at( t1, ridge, high + 2.0f ),
+                    at( t1, front - 0.5f, high - 0.15f ), roof );
+            m.tri( at( t0, front, high ), at( t0, ridge, high + 2.0f ), at( t0, back, high ), wall );
+            m.tri( at( t1, front, high ), at( t1, back, high ), at( t1, ridge, high + 2.0f ), wall );
+        }
         if ( &m != &m_o.m_near ) return;
         for ( float y = 0.9f; y + 1.6f < high; y += 2.6f )
             for ( int k = 0; k < 3; ++k )
