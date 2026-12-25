@@ -489,3 +489,5 @@ ship_horn | place:PANAMA_CANAL | any | any | 0.15 | 0.60 | 700
 # --- Fill R05
 frogs | place:LONGJI, place:YUANYANG, place:SICHUAN_BASIN | village,field | dusk,night | 0.45 | 0.45 | 180
 ship_horn | place:THREE_GORGES | field,village | day,dusk | 0.10 | 0.40 | 900
+# --- Own C11
+church_bells   | place:OURO_PRETO, place:OLINDA | town | dawn,day,dusk | 0.18 | 0.55 | 500
