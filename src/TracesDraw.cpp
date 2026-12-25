@@ -14,8 +14,13 @@
 #include "VectorFont.h"
 #include "Where.h"
 
+#include <rlgl.h>
+
 #include <algorithm>
 #include <cmath>
+#include <map>
+#include <string>
+#include <vector>
 
 namespace sunstreak
 {
@@ -37,29 +42,112 @@ const DataShape *shapeNamed( const std::string &name )
     return nullptr;
 }
 
-/** @brief One triangle of a souvenir as it stands on the shelf. */
+constexpr int    ShelfPixels = 256;       ///< a souvenir's picture is so wide and high
+constexpr int    ShelfFine = 2;           ///< and worked out so many times finer, for smooth edges
+constexpr size_t ShelfPictures = 60;      ///< so many are kept (a sheet shows 24)
+
+/**
+ * @brief The souvenirs' pictures made so far.
+ * @return them by shape
+ */
+std::map<std::string, Texture2D> &shelfPictures()
+{
+    static std::map<std::string, Texture2D> pictures;
+    return pictures;
+}
+
+/** @brief Lets go of the souvenirs' pictures. */
+void dropShelfPictures()
+{
+    if ( shelfPictures().empty() ) return;
+    rlDrawRenderBatchActive();   // (what this frame has drawn of them goes out first)
+    for ( auto &[name, picture] : shelfPictures() )
+        if ( picture.id ) UnloadTexture( picture );
+    shelfPictures().clear();
+}
+
+/** @brief A triangle seen from the front of the shelf. */
 struct ShelfTri
 {
-    Vector2 m_p[3];    ///< in a box of width -0.5..0.5 and height 0..1, y up
+    Vector3 m_p[3];    ///< x to the right, y up, z towards the viewer
     Color   m_color;   ///< shaded
-    float   m_near;    ///< the larger, the nearer
 };
 
 /**
- * @brief A shape seen a little from the side and above, shaded, fitted to its box, the far triangles first.
- * @param[in] name  the shape
- * @return the triangles (none if there is no such shape)
+ * @brief Paints triangles into a picture, the nearest in front.
+ * @param[in] tris  the triangles, x and y in 0..1
+ * @return the picture, clear where nothing is
  */
-const std::vector<ShelfTri> &shelfModel( const std::string &name )
+Image paintShelf( const std::vector<ShelfTri> &tris )
 {
-    static std::map<std::string, std::vector<ShelfTri>> cache;
-    static int                                          generation = -1;
-    if ( generation != dataGeneration() ) cache.clear(), generation = dataGeneration();
-    const auto it = cache.find( name );
-    if ( it != cache.end() ) return it->second;
-    std::vector<ShelfTri> &out = cache[name];
-    const DataShape       *shape = shapeNamed( name );
-    if ( !shape ) return out;
+    constexpr int      N = ShelfPixels * ShelfFine;
+    std::vector<float> depth( static_cast<size_t>( N * N ), -1.0e9f );
+    std::vector<Color> colour( static_cast<size_t>( N * N ), Color{ 0, 0, 0, 0 } );
+    for ( const ShelfTri &t : tris )
+    {
+        float x[3], y[3];
+        for ( int k = 0; k < 3; ++k )
+        {
+            x[k] = t.m_p[k].x * static_cast<float>( N );
+            y[k] = ( 1.0f - t.m_p[k].y ) * static_cast<float>( N );
+        }
+        const float area = ( x[1] - x[0] ) * ( y[2] - y[0] ) - ( x[2] - x[0] ) * ( y[1] - y[0] );
+        if ( std::abs( area ) < 1.0e-6f ) continue;
+        const int x0 = std::max( 0, static_cast<int>( std::min( { x[0], x[1], x[2] } ) ) ),
+                  x1 = std::min( N - 1, static_cast<int>( std::max( { x[0], x[1], x[2] } ) ) ),
+                  y0 = std::max( 0, static_cast<int>( std::min( { y[0], y[1], y[2] } ) ) ),
+                  y1 = std::min( N - 1, static_cast<int>( std::max( { y[0], y[1], y[2] } ) ) );
+        for ( int v = y0; v <= y1; ++v )
+            for ( int u = x0; u <= x1; ++u )
+            {
+                const float px = static_cast<float>( u ) + 0.5f, py = static_cast<float>( v ) + 0.5f;
+                const float b = ( ( px - x[0] ) * ( y[2] - y[0] ) - ( x[2] - x[0] ) * ( py - y[0] ) ) / area;
+                const float c = ( ( x[1] - x[0] ) * ( py - y[0] ) - ( px - x[0] ) * ( y[1] - y[0] ) ) / area;
+                if ( b < 0.0f || c < 0.0f || b + c > 1.0f ) continue;
+                const float  z = ( 1.0f - b - c ) * t.m_p[0].z + b * t.m_p[1].z + c * t.m_p[2].z;
+                const size_t at = static_cast<size_t>( v * N + u );
+                if ( z <= depth[at] ) continue;
+                depth[at] = z;
+                colour[at] = t.m_color;
+            }
+    }
+    Image  out = GenImageColor( ShelfPixels, ShelfPixels, Color{ 0, 0, 0, 0 } );
+    Color *pixel = static_cast<Color *>( out.data );
+    for ( int v = 0; v < ShelfPixels; ++v )
+        for ( int u = 0; u < ShelfPixels; ++u )
+        {
+            int r = 0, g = 0, b = 0, n = 0;
+            for ( int k = 0; k < ShelfFine * ShelfFine; ++k )
+            {
+                const Color &c = colour[static_cast<size_t>( ( v * ShelfFine + k / ShelfFine ) * N + u * ShelfFine +
+                                                             k % ShelfFine )];
+                if ( c.a ) r += c.r, g += c.g, b += c.b, ++n;
+            }
+            if ( n )
+                pixel[v * ShelfPixels + u] = { static_cast<unsigned char>( r / n ), static_cast<unsigned char>( g / n ),
+                                               static_cast<unsigned char>( b / n ),
+                                               static_cast<unsigned char>( 255 * n / ( ShelfFine * ShelfFine ) ) };
+        }
+    return out;
+}
+
+/**
+ * @brief The picture of a shape seen a little from the side and above, standing at its lower edge.
+ * @param[in]     name  the shape
+ * @param[in,out] make  so many may still be made this frame (each takes some milliseconds)
+ * @return the picture (id 0 if there is no such shape, or not yet)
+ */
+Texture2D shelfPicture( const std::string &name, int &make )
+{
+    static int generation = -1;
+    if ( generation != dataGeneration() || shelfPictures().size() >= ShelfPictures )
+        dropShelfPictures(), generation = dataGeneration();
+    const auto it = shelfPictures().find( name );
+    if ( it != shelfPictures().end() ) return it->second;
+    if ( --make < 0 ) return Texture2D{};
+    Texture2D       &picture = shelfPictures()[name];
+    const DataShape *shape = shapeNamed( name );
+    if ( !shape ) return picture;
     MeshBuilder m;
     buildDataShape( m, *shape );
     const float cy = std::cos( 0.45f ), sy = std::sin( 0.45f ), cp = std::cos( 0.3f ), sp = std::sin( 0.3f );
@@ -69,32 +157,40 @@ const std::vector<ShelfTri> &shelfModel( const std::string &name )
         const float x = p[0] * cy - p[2] * sy, z = p[0] * sy + p[2] * cy;
         return Vector3{ -z, p[1] * cp - x * sp, x * cp + p[1] * sp };
     };
-    const Vector3 light = Vector3Normalize( { -0.45f, 0.65f, 0.6f } );
-    Vector2       lo{ 1.0e9f, 1.0e9f }, hi{ -1.0e9f, -1.0e9f };
+    const Vector3         light = Vector3Normalize( { -0.45f, 0.65f, 0.6f } );
+    Vector2               lo{ 1.0e9f, 1.0e9f }, hi{ -1.0e9f, -1.0e9f };
+    std::vector<ShelfTri> tris;
     for ( size_t t = 0; t < m.triangleCount(); ++t )
     {
-        const Vector3 a = turn( &m.positions()[t * 9] ), b = turn( &m.positions()[t * 9 + 3] ),
-                      c = turn( &m.positions()[t * 9 + 6] );
-        for ( const Vector3 &v : { a, b, c } )
+        ShelfTri tri{ { turn( &m.positions()[t * 9] ), turn( &m.positions()[t * 9 + 3] ),
+                        turn( &m.positions()[t * 9 + 6] ) },
+                      {} };
+        for ( const Vector3 &v : tri.m_p )
         {
             lo = { std::min( lo.x, v.x ), std::min( lo.y, v.y ) };
             hi = { std::max( hi.x, v.x ), std::max( hi.y, v.y ) };
         }
-        const Vector3 n = Vector3Normalize( Vector3CrossProduct( Vector3Subtract( b, a ), Vector3Subtract( c, a ) ) );
-        if ( n.z <= 0.0f ) continue;   // turned away
+        Vector3 n = Vector3Normalize( Vector3CrossProduct( Vector3Subtract( tri.m_p[1], tri.m_p[0] ),
+                                                           Vector3Subtract( tri.m_p[2], tri.m_p[0] ) ) );
+        // (The builder's boxes and cylinders are wound the other way round: the side one sees is the one that is lit.)
+        if ( n.z < 0.0f ) n = Vector3Negate( n );
         const unsigned char *col = &m.colors()[t * 12];
         const float          k = 0.55f + 0.55f * std::max( 0.0f, Vector3DotProduct( n, light ) );
         const auto           lit = [k]( unsigned char v )
         { return static_cast<unsigned char>( std::min( 255.0f, static_cast<float>( v ) * k ) ); };
-        out.push_back( { { { a.x, a.y }, { b.x, b.y }, { c.x, c.y } },
-                         { lit( col[0] ), lit( col[1] ), lit( col[2] ), 255 },
-                         ( a.z + b.z + c.z ) / 3.0f } );
+        tri.m_color = { lit( col[0] ), lit( col[1] ), lit( col[2] ), 255 };
+        tris.push_back( tri );
     }
     const float size = std::max( { hi.x - lo.x, hi.y - lo.y, 0.01f } );
-    for ( ShelfTri &t : out )
-        for ( Vector2 &p : t.m_p ) p = { ( p.x - 0.5f * ( lo.x + hi.x ) ) / size, ( p.y - lo.y ) / size };
-    std::stable_sort( out.begin(), out.end(), []( const ShelfTri &a, const ShelfTri &b ) { return a.m_near < b.m_near; } );
-    return out;
+    for ( ShelfTri &t : tris )
+        for ( Vector3 &p : t.m_p )
+            p = { ( p.x - 0.5f * ( lo.x + hi.x ) ) / size + 0.5f, ( p.y - lo.y ) / size, p.z / size };
+    Image image = paintShelf( tris );
+    picture = LoadTextureFromImage( image );
+    UnloadImage( image );
+    GenTextureMipmaps( &picture );
+    SetTextureFilter( picture, TEXTURE_FILTER_TRILINEAR );
+    return picture;
 }
 
 }   // namespace
@@ -108,6 +204,7 @@ void TraceGear::release()
     if ( m_stickerMesh.vaoId ) UnloadMesh( m_stickerMesh );
     m_stickerMesh = Mesh{};
     m_stickerKey.clear();
+    dropShelfPictures();
 }
 
 const Mesh *TraceGear::stickers( const Livery &livery, const std::vector<std::string> &countries )
@@ -212,6 +309,7 @@ void drawShelf( float x, float y, float w, float h, float u, const std::vector<s
         DrawRectangle( static_cast<int>( x ), static_cast<int>( board + 6.0f * u ), static_cast<int>( w ),
                        static_cast<int>( 2.0f * u ), Color{ 80, 52, 28, 255 } );
     }
+    int make = 6;   // (new pictures this frame: a sheet is complete after four)
     for ( int i = 0; i < Each; ++i )
     {
         const size_t at = static_cast<size_t>( sheet * Each + i );
@@ -220,15 +318,11 @@ void drawShelf( float x, float y, float w, float h, float u, const std::vector<s
         const float mid = x + cw * ( static_cast<float>( i % Columns ) + 0.5f ),
                     foot = y + rh * static_cast<float>( i / Columns ) + rh - 22.0f * u;
         const float size = std::min( cw * 0.82f, rh - 34.0f * u );
-        for ( const ShelfTri &t : shelfModel( souvenirShape( country ) ) )
-        {
-            Vector2 a{ mid + t.m_p[0].x * size, foot - t.m_p[0].y * size };
-            Vector2 b{ mid + t.m_p[1].x * size, foot - t.m_p[1].y * size };
-            Vector2 c{ mid + t.m_p[2].x * size, foot - t.m_p[2].y * size };
-            // (raylib wants them anticlockwise on the screen.)
-            if ( ( b.x - a.x ) * ( c.y - a.y ) - ( b.y - a.y ) * ( c.x - a.x ) > 0.0f ) std::swap( b, c );
-            DrawTriangle( a, b, c, there ? t.m_color : Color{ 24, 20, 18, 190 } );
-        }
+        if ( const Texture2D picture = shelfPicture( souvenirShape( country ), make ); picture.id )
+            DrawTexturePro( picture,
+                            Rectangle{ 0.0f, 0.0f, static_cast<float>( ShelfPixels ), static_cast<float>( ShelfPixels ) },
+                            Rectangle{ mid - 0.5f * size, foot - size, size, size }, Vector2{ 0.0f, 0.0f }, 0.0f,
+                            there ? WHITE : Color{ 0, 0, 0, 170 } );
         const float room = cw - 8.0f * u, wide = textWidth( country, 10.0f * u );
         drawText( country, mid, foot + 10.0f * u, 10.0f * u * std::min( 1.0f, room / std::max( 1.0f, wide ) ),
                   there ? Gold : Dim, AlignE::CENTER );
