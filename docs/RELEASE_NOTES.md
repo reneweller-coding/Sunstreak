@@ -40,6 +40,9 @@
 - **Level crossings:** barriers, lamps, bells and signs as each railway country has them. Mostly they stand open; now and
   then the bell rings, the barriers fall and a train passes. Wait and the clock waits with you, or slip through just in
   time. Only in the endless run and the free tour.
+- **Things that have their time:** wedding convoys with ribbons, blinking and hooting, in 65 countries (sound the horn
+  beside one: GOOD WISHES), market stalls in the villages on market day, ploughs and gritters in winter, school buses,
+  pupils and crossing guards when school begins and ends.
 - **By the side of country roads:** kilometre stones, bus shelters from Finnish logs to coral stone, wayside crosses,
   shrines and fountains, and warning signs for the animals of the land: 73 new things in all.
 - **Working vehicles:** 46 of them in the traffic by country: post vans, refuse lorries (with the crew on the step in
