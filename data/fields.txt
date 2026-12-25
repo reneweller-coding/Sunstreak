@@ -219,3 +219,15 @@ place:KARAKALPAKSTAN               | open      | 80-180  | 80-200  | 0.25 | ditc
 place:ISSYK_KUL                    | patchwork | 40-90   | 60-140  | 0.60 | trees
 place:FANN_MOUNTAINS               | terraces  | 15-30   | 20-40   | 0.45 | wall
 place:KAZAKH_ALTAI                 | open      | 80-160  | 90-200  | 0.30 | fence
+
+# --- Regions L
+place:SWAT                         | terraces  | 20-40   | 25-50   | 0.65 | wall
+place:SINDH                        | patchwork | 50-100  | 60-140  | 0.75 | trees
+place:PAKISTANI_PUNJAB             | patchwork | 60-120  | 80-180  | 0.90 | ditch
+place:THARPARKAR                   | open      | 50-120  | 60-140  | 0.25 | fence
+place:BALOCHISTAN                  | terraces  | 25-50   | 30-60   | 0.25 | wall
+place:ANNAPURNA                    | terraces  | 18-40   | 20-45   | 0.60 | none
+place:TERAI                        | paddies   | 30-60   | 35-80   | 0.85 | bund
+place:MUSTANG                      | patchwork | 20-40   | 25-50   | 0.20 | wall
+place:JAFFNA                       | patchwork | 20-40   | 25-60   | 0.55 | fence
+place:CHITTAGONG_HILLS             | patchwork | 25-60   | 30-70   | 0.15 | none

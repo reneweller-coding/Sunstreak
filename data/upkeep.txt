@@ -82,3 +82,6 @@ fresh 85 | place:SHENZHEN
 
 # --- Regions K
 walls dust 0.5 | place:KYZYLKUM, place:KARAKALPAKSTAN, place:MONGOLIAN_ALTAI, place:WAKHAN
+
+# --- Regions L
+walls dust 0.5 | place:THARPARKAR, place:BALOCHISTAN, place:MUSTANG, place:SINDH
