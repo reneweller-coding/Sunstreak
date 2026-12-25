@@ -327,7 +327,10 @@ const Layout &layoutOf( TwoE kind )
     switch ( kind )
     {
     case TwoE::TOURER: return tourer;
-    case TwoE::CHOPPER: return chopper;
+    case TwoE::CHOPPER:
+    case TwoE::LONGFORK:
+    case TwoE::BOBBER:
+    case TwoE::BAGGER: return chopper;
     case TwoE::ENDURO: return enduro;
     case TwoE::SUPERMOTO: return supermoto;
     case TwoE::NAKED: return naked;
@@ -1027,7 +1030,10 @@ void machine( RideParts &out, const Ride &ride, LevelE lvl )
     out.m_rake = l.m_rake * DEG2RAD;
     switch ( ride.m_kind )
     {
-    case TwoE::CHOPPER: chopper( fr, ft, ride, l, lvl ); break;
+    case TwoE::CHOPPER:
+    case TwoE::LONGFORK:
+    case TwoE::BOBBER:
+    case TwoE::BAGGER: chopper( fr, ft, ride, l, lvl ); break;
     case TwoE::ENDURO:
     case TwoE::SUPERMOTO: trail( fr, ft, ride, l, lvl ); break;
     case TwoE::NAKED:
@@ -1188,7 +1194,7 @@ enum class CrownE
  */
 bool geared( const Ride &ride )
 {
-    if ( ride.m_kind == TwoE::CHOPPER ) return true;
+    if ( chopperKind( ride.m_kind ) ) return true;
     const bool rich = ride.m_fleet == FleetE::EUROPE || ride.m_fleet == FleetE::BRITISH ||
                       ride.m_fleet == FleetE::NORTH_AMERICA || ride.m_fleet == FleetE::OCEANIA ||
                       ride.m_fleet == FleetE::EAST_ASIA;
@@ -1237,8 +1243,8 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
     }
     CrownE crown = CrownE::NOTHING;
     if ( helmet.a != 0 )
-        crown = ride.m_kind != TwoE::CHOPPER && geared( ride ) && !( lvl == OWN && seat == 1 ) ? CrownE::FULL : CrownE::OPEN;
-    else if ( ride.m_kind == TwoE::CHOPPER && ride.m_fleet == FleetE::NORTH_AMERICA )
+        crown = !chopperKind( ride.m_kind ) && geared( ride ) && !( lvl == OWN && seat == 1 ) ? CrownE::FULL : CrownE::OPEN;
+    else if ( chopperKind( ride.m_kind ) && ride.m_fleet == FleetE::NORTH_AMERICA )
         crown = CrownE::BANDANA;
     const int sub = far ? 0 : 1;
     if ( crown == CrownE::FULL )
@@ -1322,7 +1328,7 @@ void dress( Look &look, Color &helmet, TwoE kind, FleetE fleet, int variant, int
     look.m_bottom = BottomE::TROUSERS;
     look.m_extras = 0;
     look.m_shoe = { 30, 28, 28, 255 };
-    if ( kind == TwoE::CHOPPER )
+    if ( chopperKind( kind ) )
     {
         look.m_topColor = n % 2 ? Color{ 74, 48, 34, 255 } : Color{ 30, 28, 30, 255 };
         look.m_bottomColor = { 62, 82, 118, 255 };
@@ -1374,7 +1380,13 @@ const TwoShape &twoShape( TwoE kind )
         { 2.04f, 0.86f, 205.0f, 1.05f, { 0.0f, 0.86f, -0.98f }, { 0.13f, 0.82f, -0.90f }, { 0.17f, 0.94f, 0.55f },
           { 0.0f, 0.96f, 0.66f } },
         { 1.92f, 0.74f, 205.0f, 0.85f, { 0.0f, 0.82f, -0.90f }, { 0.12f, 0.76f, -0.83f }, { 0.16f, 0.86f, 0.55f },
-          { 0.0f, 0.90f, 0.70f } } };
+          { 0.0f, 0.90f, 0.70f } },
+        { 2.42f, 0.88f, 390.0f, 0.95f, { 0.0f, 0.62f, -1.19f }, { 0.17f, 0.62f, -1.08f }, { 0.20f, 0.86f, 0.62f },
+          { 0.0f, 0.92f, 0.70f } },
+        { 2.42f, 0.88f, 340.0f, 0.95f, { 0.0f, 0.62f, -1.19f }, { 0.17f, 0.62f, -1.08f }, { 0.20f, 0.86f, 0.62f },
+          { 0.0f, 0.92f, 0.70f } },
+        { 2.42f, 0.88f, 460.0f, 0.95f, { 0.0f, 0.62f, -1.19f }, { 0.17f, 0.62f, -1.08f }, { 0.20f, 0.86f, 0.62f },
+          { 0.0f, 0.92f, 0.70f } } };
     return shapes[static_cast<size_t>( kind )];
 }
 

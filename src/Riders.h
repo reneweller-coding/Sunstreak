@@ -23,6 +23,7 @@ namespace sunstreak
 class Rng;
 
 constexpr int   RideVariants = 4;          ///< how many riders a kind has in a part of the world
+constexpr int   ClubVariants = 8;          ///< how many members a club has: 0 is its road captain
 constexpr float TwoMost = 0.45f;           ///< never more of the vehicles are two-wheelers
 constexpr float TwoTown = 1.3f;            ///< in towns more than the data says
 constexpr float TwoCountry = 0.7f;         ///< on country roads fewer
@@ -54,7 +55,19 @@ struct Ride
     bool   m_pillion = false;            ///< a passenger behind
     Look   m_look[2];                    ///< the rider and the passenger, adults both
     Color  m_helmet[2]{};                ///< their helmets (alpha 0: bare)
+    int    m_club = -1;                  ///< the club whose patch is on their waistcoats: its number in clubs() (-1: none)
+    bool   m_greets = false;             ///< the rider greets another motorcyclist: the free hand low, two fingers down
 };
+
+/**
+ * @brief Whether a kind is one of the V-twins of the long road: cruiser, long-fork chopper, bobber or bagger.
+ * @param[in] kind  which
+ * @return true if it is
+ */
+inline bool chopperKind( TwoE kind )
+{
+    return kind == TwoE::CHOPPER || kind == TwoE::LONGFORK || kind == TwoE::BOBBER || kind == TwoE::BAGGER;
+}
 
 /**
  * @brief The size and the lamps of a kind.
@@ -114,6 +127,23 @@ std::vector<std::pair<TwoE, FleetE>> rideCombos( const EverydayData &data );
  * @return the two-wheeler and its people
  */
 Ride makeRide( TwoE kind, FleetE fleet, int variant );
+
+/**
+ * @brief Somebody who has ridden a chopper for years: hair, beard, waistcoat or leather jacket, jeans and boots.
+ * @param[in] fleet  the part of the world
+ * @param[in] seed   which of them
+ * @return the look
+ */
+Look rockerLook( FleetE fleet, uint64_t seed );
+
+/**
+ * @brief A member of a motorcycle club on a machine: the club's patch on the waistcoat.
+ * @param[in] club     its number in clubs()
+ * @param[in] fleet    the part of the world it rides in
+ * @param[in] variant  0..ClubVariants-1: another person and another machine each; 0 is the road captain
+ * @return the two-wheeler and its people
+ */
+Ride makeClubRide( int club, FleetE fleet, int variant );
 
 /**
  * @brief The player's motorcycle in the pieces that move on their own, in the machine's place: facing +z, its wheels on
