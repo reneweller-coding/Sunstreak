@@ -644,7 +644,12 @@ roam elephant 2 5 25 75 walk 2
     drive 2 0.1 0.88 12
     bends 0.3 0.3 0.2
     road A8703E A8703E
-    p ACACIA 0.06 6 200
+    p ACACIA 0.09 7 200
+    p GRASS_TUFT 0.34 1 50
+    c B49A50 9A8A48
+    p SHRUB 0.05 6 90 0.9 1.5
+    c 7A7A40
+    p TERMITE_MOUND 0.015 6 80
     p ZEBRA 0.0067 25 150
     p GIRAFFE 0.0027 25 150
     p ELEPHANT 0.002 30 150

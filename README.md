@@ -10,7 +10,7 @@
 
 An arcade racer in the spirit of *Lotus III: The Ultimate Challenge*, round the whole world: a low camera, a road that
 bends, climbs and throws you over crests, traffic to slice through and a clock that only checkpoints refill. The road
-is generated as you drive, five metres at a time, and it carries you through 1,434 places in all 202 countries and
+is generated as you drive, five metres at a time, and it carries you through 2,006 places in all 202 countries and
 territories, every member of the United Nations among them, the big countries state by state and province by
 province, through the seasons and their festivals. At the borders the road forks and you choose where to go next;
 between continents and to the islands you drive along the sea floor in a glass tunnel, or onto a ferry or the car
@@ -73,20 +73,23 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 ## Highlights
 
-- **The whole world.** 1,434 places, from the white cliffs of Dover to the moai, each with its own landscape,
+- **The whole world.** 2,006 places, from the white cliffs of Dover to the moai, each with its own landscape,
   landmarks, houses, roadside stands and wildlife, its weather from thirty years of real climate (NASA POWER), its
   sun where it really stands, and its smog through the year.
 - **Every country drives its own way:** the side of the road, the markings, the signs (place names in their own
   scripts too), the speed cameras and tolls, the police in its livery, the ambulances, the traffic
   (Numbeo's index: scooter swarms, chaos, tractors, road trains), the road quality, and from OpenStreetMap the poles,
   lamps and guard rails of each place.
-- **Every town has a face of its own.** 444 towns, from Manhattan to Chefchaouen and nearly every capital
-  among them, each with a house shape, a landmark and something at its kerbs that no other has, shops with signs in the
+- **Every town has a face of its own.** 805 towns, from Manhattan to Chefchaouen, nearly every capital and nearly every
+  city of more than a million among them, each with a house shape, a landmark and something at its kerbs that no other has, shops with signs in the
   language of the place, its pavements, lamps and waterfront; in the country the villages of the region.
 - **Famous mountains on the horizon.** Fuji, Kilimanjaro, Ararat, Etna, Table Mountain and some 150 more stand over their
   places for the whole stage, snow-capped or smoking, move across the sky as the road turns and hide in fog and snow.
 - **National parks in 118 countries,** from Yosemite and the Grand Canyon to the Serengeti: their rock, forests, animals,
-  gates and signs, without fields or fences; and large countries in several regions, each with its own land and villages.
+  gates and signs, without fields or fences; and large countries in many regions, from the river islands of Bangladesh to the steppes
+  of Kazakhstan, each with its own land, houses, crops, animals and villages.
+- **Trains of the region.** 96 trains on the ground beside the road, from the freight trains of Kansas to the steam engine
+  of the Harz, and fast trains to race along their viaducts; no rails where no railway runs.
 - **Farmland as it is farmed there.** Walled pastures in Ireland, terraced paddies on Bali, watered circles in Texas,
   hops in Bavaria, tea in Assam: some 160 crops by country and month on fields of the region's size and shape, with
   its farmsteads, its herds and its tractors, harvesters, ox ploughs or rice planters at work.
@@ -206,8 +209,8 @@ the pavement furniture of the country (`data/streetscape.txt`), and the shops on
 country's language in its script, with awnings, doors and goods in front of the window (`data/shops.txt`). Between the
 shops there are front doors, shutters, curtains and pots, behind lit windows there are rooms, and the end walls carry
 windows, murals or ivy (`data/walls.txt`). The pavements are laid as the country lays them (`data/pavements.txt`), side
-streets lead away between the houses, and before a landmark a square stays open. Eighty-six towns have houses and
-landmarks of their own, and most places in the country have villages along the road, built as their region builds.
+streets lead away between the houses, and before a landmark a square stays open. Every town has houses and
+landmarks of its own, and most places in the country have villages along the road, built as their region builds.
 
 A town by the water has a waterfront (`data/waterfronts.txt`): canals with a second row of houses and humped bridges in
 Amsterdam and Copenhagen, mooring poles in Venice, sea walls, embankments, harbours with the boats of the region, and
