@@ -9,6 +9,7 @@
 #include "MathUtil.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdlib>
 
@@ -64,6 +65,12 @@ const PlaceClimate *placeClimate( BiomeE place )
                 c.m_cold = *std::min_element( c.m_t, c.m_t + 12 );
                 c.m_rain = 0.0f;
                 for ( float p : c.m_p ) c.m_rain += p;
+                c.m_warm = *std::max_element( c.m_t, c.m_t + 12 );
+                std::array<int, 12> months{};
+                for ( int m = 0; m < 12; ++m ) months[static_cast<size_t>( m )] = m;
+                std::stable_sort( months.begin(), months.end(), [&]( int a, int b ) { return c.m_t[a] < c.m_t[b]; } );
+                c.m_winterT = ( c.m_t[months[0]] + c.m_t[months[1]] + c.m_t[months[2]] ) / 3.0f;
+                c.m_winterP = ( c.m_p[months[0]] + c.m_p[months[1]] + c.m_p[months[2]] ) / 3.0f;
                 c.m_known = true;
             }
             return out;

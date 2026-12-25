@@ -178,4 +178,15 @@ float woodClose( const BiomeDef &place, uint64_t seed, long j, int side );
  */
 float placeTreeLine( BiomeE place );
 
+/**
+ * @brief Where snow lies on a place's mountains all year (World.cpp): about 4900 m in the tropics, 80 m lower for each degree of
+ *        latitude beyond 20, down to the sea near the poles; in winter far lower. Where the place's own climate is
+ *        known it has the last word: no snow by a road whose summers are warm (Tibet), and in winter only as much as
+ *        falls and stays (the dry, mild winters of the Altiplano leave the land brown).
+ * @param[in] place   the place
+ * @param[in] winter  0..1 how deep in winter it is
+ * @return metres above the sea (very high for the places off the map)
+ */
+float placeSnowLine( BiomeE place, float winter );
+
 }   // namespace sunstreak
