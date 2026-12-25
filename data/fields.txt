@@ -257,3 +257,24 @@ place:MAYOMBE    | patchwork | 25-60   | 30-70   | 0.14 | none
 place:ADAMAWA    | patchwork | 60-130  | 70-160  | 0.14 | fence
 place:BAMILEKE   | hedged    | 30-70   | 40-80   | 0.60 | hedge
 place:MANDARA    | terraces  | 30-80   | 30-70   | 0.30 | wall
+# --- Regions I
+wild | place:WAHIBA_SANDS, MUSANDAM
+place:JEBEL_NAFUSA    | terraces  | 20-50   | 20-50   | 0.35 | wall
+place:NILE_DELTA      | patchwork | 20-45   | 40-90   | 0.85 | ditch
+place:HARAZ           | terraces  | 25-60   | 10-25   | 0.65 | wall
+place:HADHRAMAUT      | oasis     | 20-40   | 30-60   | 0.35 | wall
+place:DHOFAR          | open      | 60-140  | 80-200  | 0.25 | wall
+place:NAJD            | pivot     | 400-800 | 400-700 | 0.30 | none
+place:BEKAA           | strips    | 25-70   | 150-350 | 0.80 | track
+place:IRAQI_KURDISTAN | terraces  | 30-70   | 20-50   | 0.35 | wall
+
+# --- Regions J
+wild | place:LUT_DESERT
+place:GILAN_HILLS | paddies   | 20-40   | 20-45   | 0.70 | bund
+place:URAMAN      | terraces  | 20-50   | 12-30   | 0.40 | wall
+place:ZAGROS      | open      | 60-140  | 60-160  | 0.20 | none
+place:KAKHETI     | strips    | 30-70   | 150-300 | 0.75 | trees
+place:SVANETI     | alpine    | 40-100  | 50-120  | 0.45 | fence
+place:ADJARA      | terraces  | 20-45   | 15-35   | 0.40 | fence
+place:SHEKI       | patchwork | 40-90   | 60-140  | 0.55 | trees
+place:SYUNIK      | open      | 80-200  | 80-220  | 0.40 | track

@@ -154,3 +154,12 @@ desert in bloom | place:ATACAMA | 9-10 | desert_purple | 1.00
 desert gold | region:USA/CALIFORNIA | 3 | desert_yellow | 0.15 | dry
 
 water hyacinth | country:INDIA, country:BANGLADESH, country:THAILAND, country:VIETNAM, country:CAMBODIA, country:MYANMAR | all | hyacinth | 0.20
+
+# --- Regions I
+monsoon grass | place:DHOFAR | 6-10 | grass_lush | 0.80
+hill poppies | place:IRAQI_KURDISTAN | 3-5 | flowers_red | 0.25
+
+# --- Regions J
+mountain poppies | place:ZAGROS | 4-5 | flowers_red | 0.30
+alpine flowers | place:SVANETI | 6-8 | flowers_yellow | 0.30
+forest ferns | place:ADJARA, GILAN_HILLS | 5-10 | fern | 0.30

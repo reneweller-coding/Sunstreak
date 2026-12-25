@@ -247,7 +247,7 @@ walnut orchard | country:CHILE, ARMENIA, GEORGIA | all | walnuts | 0.07
 walnut orchard | region:FRANCE/AUVERGNE-RHONE-ALPES, NOUVELLE-AQUITAINE | 4-10 | walnuts | 0.05
 pistachios | country:IRAN, SYRIA | all | pistachios | 0.20
 pistachios | region:TURKEY/SOUTHEASTERN ANATOLIA | all | pistachios | 0.30
-date palms | country:EGYPT, IRAQ, OMAN, SAUDI ARABIA, LIBYA, ALGERIA, TUNISIA, MAURITANIA, BAHRAIN | all | dates | 0.35
+date palms | country:EGYPT, IRAQ, OMAN, SAUDI ARABIA, LIBYA, ALGERIA, TUNISIA, MAURITANIA, BAHRAIN, -place:IRAQI_KURDISTAN, -place:JEBEL_NAFUSA, -place:DHOFAR | all | dates | 0.35
 date palms | country:MOROCCO | all | dates | 0.12
 coconut grove | country:PHILIPPINES, SRI LANKA, MALDIVES, FIJI, SAMOA, TONGA, KIRIBATI, TUVALU, MICRONESIA, PALAU, MARSHALL ISLANDS, NAURU, COMOROS, VANUATU | all | coconuts | 0.30
 coconut grove | region:INDIA/KERALA, GOA | all | coconuts | 0.25
@@ -508,7 +508,7 @@ ripe teff | country:ETHIOPIA | 11 | barley | 0.35
 sesame | country:SUDAN, MYANMAR | 8-10 | soya | 0.20
 vanilla | country:MADAGASCAR, COMOROS | all | coffee_bushes | 0.10
 paprika | country:HUNGARY | 8-10 | chillies | 0.07
-date gardens | country:OMAN | all | dates | 0.35
+date gardens | country:OMAN, -place:DHOFAR, -place:MUSANDAM | all | dates | 0.35
 
 # --- The countryside of 95-countryside.txt
 sugar cane | country:GUYANA, VENEZUELA, GABON | all | sugar_cane | 0.28
@@ -659,3 +659,40 @@ millet | place:MANDARA | 8-10 | millet | 0.35
 sorghum | place:MANDARA | 8-11 | sorghum | 0.30
 groundnuts | place:MANDARA | 7-9 | peanuts | 0.15
 dry terraces | place:MANDARA | 11-12,1-6 | stubble | 0.60
+# --- Regions I
+barley | place:JEBEL_NAFUSA | 1-4 | wheat_green | 0.35
+barley stubble | place:JEBEL_NAFUSA | 5-9 | stubble | 0.30
+hill olives | place:JEBEL_NAFUSA | all | olives | 0.45
+delta rice seedlings | place:NILE_DELTA | 5-6 | rice_flooded | 0.45
+delta rice | place:NILE_DELTA | 7-8 | rice | 0.45
+ripe delta rice | place:NILE_DELTA | 9 | rice_gold | 0.45
+rice stubble | place:NILE_DELTA | 10 | rice_stubble | 0.35
+berseem clover | place:NILE_DELTA | 11-4 | alfalfa | 0.35
+coffee terraces | place:HARAZ | all | coffee_bushes | 0.40
+qat bushes | place:HARAZ | all | tea | 0.20
+sorghum | place:HARAZ | 6-11 | sorghum | 0.30
+date gardens | place:HADHRAMAUT | all | dates | 0.45
+wadi wheat | place:HADHRAMAUT | 12,1-3 | wheat_green | 0.25
+monsoon meadow | place:DHOFAR | 6-11 | meadow | 0.70
+salalah bananas | place:DHOFAR | all | bananas | 0.15
+potatoes | place:BEKAA | 4-6,9-10 | potatoes | 0.25
+bekaa vineyards | place:BEKAA | 5-10 | vines | 0.30
+winter vines | place:BEKAA | 12,1-3 | vines_bare | 0.25
+hill vineyards | place:IRAQI_KURDISTAN | 4-10 | vines | 0.25
+
+# --- Regions J
+walnut groves | place:URAMAN | all | walnuts | 0.40
+hill barley | place:URAMAN | 4-6 | barley | 0.25
+rice seedlings | place:GILAN_HILLS | 4-5 | rice_flooded | 0.20
+kakheti vineyards | place:KAKHETI | 4-9 | vines | 0.65
+harvest vines | place:KAKHETI | 10-11 | vines_autumn | 0.65
+winter vines | place:KAKHETI | 12,1-3 | vines_bare | 0.65
+mountain potatoes | place:SVANETI | 6-9 | potatoes | 0.25
+mountain meadow | place:SVANETI | 5-9 | meadow | 0.50
+adjara maize | place:ADJARA | 6-9 | maize | 0.35
+adjara tobacco | place:ADJARA | 6-9 | tobacco | 0.20
+mandarin gardens | place:ADJARA | 10-1 | oranges | 0.20
+hazel gardens | place:SHEKI | all | hazel | 0.25
+sheki walnuts | place:SHEKI | all | walnuts | 0.15
+apricot orchards | place:SYUNIK | 5-7 | peaches | 0.10
+syunik wheat | place:SYUNIK | 6-8 | wheat | 0.35
