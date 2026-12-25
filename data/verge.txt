@@ -310,3 +310,15 @@ valley clover | place:OSH | 5-9 | flowers_pink | 0.20
 canal reed | place:VAKHSH | all | reeds | 0.12
 forest fern | place:NURISTAN | 5-9 | fern | 0.25
 steppe poppies of spring | place:BALKH | 4-5 | flowers_yellow | 0.20
+
+# --- Fill R19 and R20
+elephant grass | place:GRASSFIELDS, place:ITURI | all | grass_lush | 0.40
+highland flowers | place:GRASSFIELDS | 3-10 | flowers_orange | 0.10
+burnt yellow grass | place:LOPE | all | grass_gold | 0.70
+plateau grass | place:BATEKE | all | grass_gold | 0.45
+plateau tufts | place:BATEKE | all | tuft_dry | 0.25
+dry season grass | place:VAKAGA, place:LUALABA | all | grass_dry | 0.40
+golden grass | place:KWILU | 5-10 | grass_gold | 0.40
+tall grass | place:NIARI, place:UBANGI | all | grass_green | 0.35
+beach creeper flowers | place:KRIBI | all | flowers_purple | 0.08
+water lilies | place:EQUATEUR, place:UBANGI | all | lilies | 0.30

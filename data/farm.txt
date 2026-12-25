@@ -346,3 +346,9 @@ MATS_CHILLI | place:MALWA, place:VIDARBHA | 1-4 | any | 0.08 | edge
 # --- Fill R10
 HERD_BUFFALO | place:KHUZESTAN | all | any | 0.07 | edge
 HERD_AWASSI | place:LORESTAN | all | any | 0.07 | edge
+
+# --- Fill R19 and R20
+HERD_ANKOLE | place:ITURI | all | any | 0.10 | edge
+MATS_MAIZE | place:GRASSFIELDS, place:LUALABA | 6-10 | any | 0.05 | edge
+CACAO_DRYING | place:WOLEU_NTEM | 9-2 | any | 0.08 | edge
+HERD_GOATS | place:VAKAGA | all | any | 0.06 | edge

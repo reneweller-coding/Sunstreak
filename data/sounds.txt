@@ -485,3 +485,13 @@ frogs | place:TABASCO, LOS_LLANOS | field,lake | dusk,night | 0.50 | 0.55 | 250
 desert_wind | place:COAHUILA, SONORA, NAZCA, HUACACHINA | field | any | 0.25 | 0.40 | 300
 seagulls | place:TAMAULIPAS | coast | day,dawn | 0.30 | 0.45 | 250
 ship_horn | place:PANAMA_CANAL | any | any | 0.15 | 0.60 | 700
+
+# --- Fill R19 and R20
+tropical_birds | place:KRIBI, place:WOLEU_NTEM, place:EQUATEUR, place:UBANGI | village,field | dawn,day,dusk | 0.40 | 0.45 | 250
+parrots        | place:WOLEU_NTEM, place:EQUATEUR, place:LOPE | field,village | dawn,dusk | 0.30 | 0.40 | 250
+frogs          | place:EQUATEUR, place:UBANGI, place:VAKAGA | field,lake | dusk,night | 0.50 | 0.45 | 220
+elephants      | place:LOPE | field | dawn,dusk | 0.08 | 0.45 | 700
+seagulls       | place:KRIBI | coast | dawn,day,dusk | 0.30 | 0.45 | 300
+rooster        | place:GRASSFIELDS, place:ITURI, place:KWILU, place:NIARI, place:BATEKE | village | dawn,day | 0.40 | 0.45 | 250
+sheep_bells    | place:VAKAGA, place:ITURI | field | day,dusk | 0.20 | 0.35 | 200
+market         | place:GRASSFIELDS, place:LUALABA | village | day | 0.15 | 0.40 | 180

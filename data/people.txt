@@ -1294,3 +1294,29 @@ outfit region:AFGHANISTAN/NURISTAN | traditional | 60 | m | tunic trousers vest 
 outfit region:AFGHANISTAN/NURISTAN | traditional | 70 | f | longdress sash | headscarf:0.9 | basket:0.3 | top=1A1A20,241A2A accent=C8242A,E8E4D8 head=B8242A,E8E4D8,1A1A20
 outfit region:AFGHANISTAN/BALKH | traditional | 40 | m | coat trousers sash | turban:0.85 | - | top=2A6A4A,2A3A6A,6A2A2A,5A2A5A bottom=2A2A30,E8E4D8 accent=E8C040,E8E4D8 head=E8E4D8,2A2A30,C8B890
 outfit region:AFGHANISTAN/BALKH | traditional | 45 | f | longdress | headscarf:1.0 | bag:0.05 | top=2A5A8A,4A8AB0,6A3A5A head=4A8AB0,E8E4D8,2A5A8A
+
+# --- Fill R19 and R20
+outfit region:CAMEROON/NORTH-WEST | traditional | 40 | m | widerobe sash | kufi:0.85 | stick:0.1 bag:0.1 | top=17151E,1A2458,2A1A22 accent=E8A020,D8303A,2AA060 head=B8242A,17151A
+outfit region:CAMEROON/NORTH-WEST | traditional | 55 | f | shirt wrap | headscarf:0.85 | basket:0.25 | top=2A6AB8,D83A3A,E8A030,2A8A5A bottom=2A6AB8,D83A3A,E8A030,2A8A5A head=E8C030,D83A3A,E8E4D8
+outfit region:CAMEROON/SOUTH | traditional | 45 | m | tshirt shorts | hat:0.3 | bundle:0.05 | top=F0ECE0,D83A2A,2A8AC8,E8C030 bottom=2A3A5A,3A3A44,8A7A50 head=C8B070
+outfit region:CAMEROON/SOUTH | traditional | 50 | f | tunic wrap | headscarf:0.7 | basket:0.2 | top=F0ECE0,2A8AC8,E8602A bottom=E8602A,2A8A8A,8A2A6A head=E8E4D8,2A6AB8
+outfit region:GABON/WOLEU-NTEM | traditional | 30 | m | shirt trousers | hat:0.4 | basket:0.3 | top=8A6A4A,6A7A5A,E8E4D8 bottom=3A4A3A,4A3A2A head=C8B070,8A6A40
+outfit region:GABON/WOLEU-NTEM | traditional | 45 | f | shirt wrap | headscarf:0.75 | basket:0.35 | top=E8A030,2A8A5A,D83A6A bottom=2A6A8A,D8A030,6A2A5A head=C83A2A,2A5AA8
+outfit region:GABON/OGOOUE-IVINDO | traditional | 35 | m | shirt trousers | hat:0.6 cap:0.2 | bag:0.2 | top=8A8A50,A8986A,E8E4D8 bottom=5A5A38,4A4A40 head=7A7A48,C8B070
+outfit region:GABON/OGOOUE-IVINDO | traditional | 35 | f | tshirt wrap | headscarf:0.6 | basket:0.15 | top=E8E4D8,D8602A,3A8A8A bottom=8A3A2A,2A5A3A,3A3A6A head=D8A030,E8E4D8
+outfit region:CONGO/NIARI | traditional | 40 | m | sleeveless trousers | hat:0.6 | bundle:0.15 | top=D8602A,2A6A8A,E8E4D8 bottom=3A4A5A,4A4A38 head=C8B070,D8D0B0
+outfit region:CONGO/NIARI | traditional | 50 | f | shirt wrap | headscarf:0.8 | basket:0.15 bundle:0.1 | top=E83A6A,2A8A8A,E8C030 bottom=2A3A8A,D83A2A,3A7A3A head=E8C030,F0ECE0
+outfit region:CONGO/PLATEAUX | traditional | 30 | m | tunic wrap | kufi:0.4 cap:0.2 | stick:0.15 | top=8A2A2A,C89858,3A3A5A bottom=E8E4D8,8A6A4A head=2A2A30,8A2A2A
+outfit region:CONGO/PLATEAUX | traditional | 55 | f | shirt wrap | headscarf:0.8 | basket:0.4 | top=2A5AA8,D83A5A,E8C030 bottom=D8602A,2A6A4A,5A2A7A head=E8E4D8,E8A030
+outfit region:CENTRAL AFRICAN REPUBLIC/BASSE-KOTTO | traditional | 55 | f | shirt wrap | headscarf:0.8 | jar:0.15 basket:0.2 | top=2A8A5A,D83A6A,E8C030 bottom=E8A030,2A4AA8,C83A2A head=D83A2A,E8E4D8,2A6A4A
+outfit region:CENTRAL AFRICAN REPUBLIC/BASSE-KOTTO | traditional | 25 | m | shirt trousers | hat:0.4 | bundle:0.1 | top=E8E4D8,6A8AC8,8A6A4A bottom=3A3A44,6A5A40 head=C8B070
+outfit region:CENTRAL AFRICAN REPUBLIC/VAKAGA | traditional | 75 | m | widerobe | turban:0.6 kufi:0.35 | stick:0.15 | top=F4F2EA,D8E4F0,B8C8E0,E8DCC0 head=F4F2EA,E8E4D8,8A9AB8
+outfit region:CENTRAL AFRICAN REPUBLIC/VAKAGA | traditional | 80 | f | longdress shawl | headscarf:1.0 | jar:0.1 basket:0.15 | top=8A2A6A,2A6A8A,C83A3A,E87828 accent=E87828,E8C030,2A8A5A head=E87828,E8C030,2A3A6A
+outfit region:DR CONGO/ITURI | traditional | 40 | m | shirt trousers shawl | hat:0.5 | stick:0.4 | top=E8E4D8,3A6AA8,8A8A6A bottom=3A3A40,4A3A2A accent=B8282A,2A4A8A head=5A4030,3A3A30
+outfit region:DR CONGO/ITURI | traditional | 45 | f | shirt wrap shawl | headscarf:0.7 | basket:0.3 | top=2A8A5A,D83A3A,E8A030 bottom=D8602A,2A5A8A,7A2A5A accent=E8E4D8,C8A030 head=E8C030,D83A3A
+outfit region:DR CONGO/EQUATEUR | traditional | 55 | f | shirt wrap | headscarf:0.75 | basket:0.2 bundle:0.1 | top=E8A030,D83A2A,3A8A5A bottom=2A5AA8,2A6A6A,E83A6A head=D83A2A,F0ECE0,E8C030
+outfit region:DR CONGO/EQUATEUR | traditional | 30 | m | sleeveless wrap | - | bundle:0.1 | top=E8E4D8,3A5A8A bottom=3A5A8A,6A2A2A,2A6A4A
+outfit region:DR CONGO/KWILU | traditional | 45 | f | shirt wrap | headscarf:0.7 | basket:0.3 | top=E8A030,2A5AA8,D83A5A bottom=A8803C,B8904C,8A2A2A head=C83A2A,E8E4D8
+outfit region:DR CONGO/KWILU | traditional | 25 | m | shirt trousers | cap:0.4 hat:0.2 | bundle:0.15 | top=C8A868,8A4A3A,C8602A bottom=3A3A38,2A3A4A head=2A2A30,D8D0B0
+outfit region:DR CONGO/LUALABA | traditional | 55 | f | shirt wrap | headscarf:0.85 | basket:0.2 bundle:0.15 | top=1E8A5A,E8E4D8,E8A030 bottom=1E8A5A,C83A2A,2A5AA8 head=E8A030,1E8A5A,C83A2A
+outfit region:DR CONGO/LUALABA | traditional | 30 | m | shirt trousers | cap:0.5 | tool:0.15 bag:0.15 | top=3A5A3A,3A4A5A,D83A2A bottom=2A2620,3A3A44 head=8A2A2A,2A4A8A

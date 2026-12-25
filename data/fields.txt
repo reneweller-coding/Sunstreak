@@ -574,3 +574,17 @@ place:HERAT | strips | 30-60 | 80-160 | 0.40 | bund
 place:HELMAND | patchwork | 40-100 | 60-140 | 0.50 | ditch
 place:NURISTAN | terraces | 15-40 | 20-50 | 0.25 | wall
 place:BALKH | open | 60-140 | 80-160 | 0.30 | track
+
+# --- Fill R19 and R20
+place:GRASSFIELDS                | patchwork | 20-45   | 25-60   | 0.60 | hedge
+place:KRIBI                      | patchwork | 25-50   | 30-60   | 0.08 | trees
+place:WOLEU_NTEM                 | patchwork | 25-55   | 30-70   | 0.16 | none
+place:LOPE                       | patchwork | 20-40   | 25-50   | 0.03 | fence
+place:NIARI                      | open      | 100-220 | 120-300 | 0.60 | track
+place:BATEKE                     | patchwork | 40-80   | 50-100  | 0.07 | none
+place:UBANGI                     | patchwork | 30-70   | 40-90   | 0.28 | none
+place:VAKAGA                     | patchwork | 40-90   | 50-110  | 0.14 | fence
+place:ITURI                      | patchwork | 25-55   | 30-70   | 0.45 | hedge
+place:EQUATEUR                   | patchwork | 20-40   | 25-50   | 0.10 | none
+place:KWILU                      | patchwork | 35-75   | 40-100  | 0.28 | none
+place:LUALABA                    | patchwork | 45-100  | 50-130  | 0.22 | none
