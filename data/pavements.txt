@@ -654,3 +654,14 @@ SLABS    | place:BENGBU | C0AE90 8E8068 | size=0.5
 SETTS    | place:LUAN | 7C8886 56605E | size=0.35
 TILES    | place:NANNING | D0B8A0 A87860 | size=0.4
 TILES    | place:LIUZHOU | C8B4BC 9A8890 | size=0.4
+# --- Fill M41
+SETTS    | place:FUZHOU | 8E9690 626A66 | size=0.45
+BRICK    | place:PUTIAN | B86A50 8A4C3A | size=0.25
+SLABS    | place:QUANZHOU | C8C0AE 968E7C | size=0.8
+TILES    | place:NANCHANG | C4A898 98807A | size=0.4
+SETTS    | place:GANZHOU | 8C7A6A 62544A | size=0.25
+SLABS    | place:SHANGRAO | 9AA09C 6A706E | size=0.55
+BRICK    | place:LANZHOU | C4A47A 927A58 | size=0.3
+SLABS    | place:HOHHOT | B0A8A0 807870 | size=0.45
+TILES    | place:BAOTOU | B8A49C 8A7468 | size=0.5
+BRICK    | place:CHIFENG | B47460 885444 | size=0.25

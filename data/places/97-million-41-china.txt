@@ -3,7 +3,12 @@
 place FUZHOU | FUZHOU | CHINA | GOLDEN | FUJIAN
     local 福州
     town
-    land 7E9258 748850 88946A
+    land 4E8A3E 6E6A44 609A4A
+    hills 16 6 8
+    ranges 3E6A44 7E9AAA 11
+    sea 0 1 -2.0
+    fresh
+    water 5A7E5E 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,13 +16,36 @@ place FUZHOU | FUZHOU | CHINA | GOLDEN | FUJIAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.003 60 200
+    c 7AA0B8
+    p PANEL_BLOCK 0.006 60 180
+    c E8E2D4
+    p BROADLEAF 0.06 3 40
+    c 3A6E2C
+    p PALM 0.008 3 40
+    c 4A8A34
+    p BOAT 0.004 40 200
+    c 6A3A24 D8C8A0
+    floating
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    scatter BANYAN_TREE 0.0012 5 30
+    scatter STREET_MAHJONG 0.0008 1.5 5
+    scatter VILLAGE_TEMPLE_CHINA 0.0005 14 40
+    landmark FL_FUZHOU_TWIN_PAGODAS 34 52
+    once 3
+    landmark FL_FUZHOU_ZHENHAI_TOWER 40 70
+    once 3
+    landmark FL_FUZHOU_GREAT_BANYAN 12 22
+    once 4
 
 place PUTIAN | PUTIAN | CHINA | HAZE | FUJIAN
     local 莆田
     town
-    land 7E9258 748850 88946A
+    land 6E9450 A8704A 7EA05A
+    hills 12 6 8
+    ranges 56765A 93A6B4 8
+    sea 0 1 -2.0
+    water 4A8A94 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -25,13 +53,38 @@ place PUTIAN | PUTIAN | CHINA | HAZE | FUJIAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
+    p GLASS_TOWER 0.0015 60 200
+    c 8AAAC0
+    p PANEL_BLOCK 0.008 60 180
+    c E4DCD0
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 46742E
+    p PALM 0.012 3 40
+    c 5A8E38
+    p BOAT 0.005 40 200
+    c 2A5A7A E8E0C8
+    floating
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    scatter ELECTRIC_TRICYCLE 0.003 0.8 3
+    scatter VILLAGE_TEMPLE_CHINA 0.001 14 40
+    scatter SQUID_DRYING_LINE 0.0012 3 12
+    landmark FL_PUTIAN_GODDESS_ISLAND 100 160
+    once 4
+    floating
+    landmark FL_PUTIAN_SHIJIA_PAGODA 24 40
+    once 3
+    landmark FL_PUTIAN_LONGAN_ORCHARD 12 24
+    once 4
 
 place QUANZHOU | QUANZHOU | CHINA | NOON | FUJIAN
     local 泉州
     town
-    land 7E9258 748850 88946A
+    land 7A9450 B0764C 8AA25C
+    hills 12 6 8
+    ranges 5E7450 92A8BA 9
+    sea 0 1 -2.0
+    fresh
+    water 4E8280 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -39,13 +92,39 @@ place QUANZHOU | QUANZHOU | CHINA | NOON | FUJIAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.0015 60 200
+    c 90ACBC
+    p PANEL_BLOCK 0.006 60 180
+    c E0D4C4
+    p BROADLEAF 0.045 3 40
+    c 3E7230
+    p PALM 0.01 3 40
+    c 4E8A34
+    p FLOWER_BUSH 0.02 2 30
+    c D83820
+    p BOAT 0.004 40 200
+    c 8A3A20 E8D8A8
+    floating
+    scatter PARKED_SCOOTERS 0.005 0.8 3
+    scatter STREET_MAHJONG 0.001 1.5 5
+    scatter VILLAGE_TEMPLE_CHINA 0.0012 14 40
+    scatter PLASTIC_STOOL_STALL 0.001 1 4
+    landmark FL_QUANZHOU_TWIN_PAGODAS 36 56
+    once 3
+    landmark FL_QUANZHOU_MOSQUE_GATE 18 28
+    once 3
+    landmark FL_QUANZHOU_LUOYANG_BRIDGE 40 70
+    once 3
+    floating
 
 place NANCHANG | NANCHANG | CHINA | DUSK | JIANGXI
     local 南昌
     town
-    land 7E9258 748850 88946A
+    land 6A8A48 8A6A44 78964E
+    ranges 586A5E 8E8AA0 5
+    sea 0 1 -2.0
+    fresh
+    water 5E7678 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -53,13 +132,37 @@ place NANCHANG | NANCHANG | CHINA | DUSK | JIANGXI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
+    p GLASS_TOWER 0.002 60 200
+    c 5A8AB0
+    p PANEL_BLOCK 0.01 60 180
+    c E8D4C0
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 386830
+    p BOAT 0.005 40 200
+    c 3A3A44 C8B890
+    floating
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    scatter LOTUS_POND 0.002 5 30
+    scatter SHARED_BIKES 0.002 0.8 3
+    scatter TAI_CHI_GROUP 0.001 3 20
+    landmark FL_NANCHANG_TENGWANG_PAVILION 40 60
+    once 3
+    landmark FL_NANCHANG_GREAT_WHEEL 70 130
+    once 4
+    landmark FL_NANCHANG_SHENGJIN_PAGODA 24 40
+    once 3
+    landmark FL_NANCHANG_CRANE_FLATS 16 34
+    once 4
 
 place GANZHOU | GANZHOU | CHINA | MORNING | JIANGXI
     local 赣州
     town
-    land 7E9258 748850 88946A
+    land 5E8A3C A0603C 6E9646
+    hills 20 6 8
+    ranges 3E6A40 8CA2B0 11
+    sea 0 1 -2.0
+    fresh
+    water 6A7A52 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -67,13 +170,36 @@ place GANZHOU | GANZHOU | CHINA | MORNING | JIANGXI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.003 60 200
+    c 80A0B8
+    p PANEL_BLOCK 0.006 60 180
+    c E4D8C4
+    p BROADLEAF 0.045 3 40
+    c 336A2A
+    p PINE 0.01 8 60
+    c 2E5434
+    p BAMBOO 0.012 6 50
+    c 6A9A3A
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    scatter STEAMER_BASKET_STALL 0.001 1 4
+    scatter TAI_CHI_GROUP 0.001 3 20
+    scatter STREET_MAHJONG 0.0006 1.5 5
+    landmark FL_GANZHOU_SONG_CITY_WALL 26 42
+    once 3
+    landmark FL_GANZHOU_ROUND_STRONGHOLD 34 56
+    once 3
+    landmark FL_GANZHOU_SQUARE_STRONGHOLD 34 56
+    once 3
+    landmark FL_GANZHOU_BOAT_BRIDGE 30 48
+    once 3
+    floating
 
 place SHANGRAO | SHANGRAO | CHINA | GOLDEN | JIANGXI
     local 上饶
     town
-    land 7E9258 748850 88946A
+    land 70903E 9A7A48 84A04A
+    hills 26 6 8
+    ranges 4A7040 8E9EAE 14
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -81,13 +207,38 @@ place SHANGRAO | SHANGRAO | CHINA | GOLDEN | JIANGXI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.0015 60 200
+    c 88A4B8
+    p PANEL_BLOCK 0.008 60 180
+    c ECE8DC
+    p BROADLEAF 0.045 3 40
+    c 3E6E2A
+    p PINE 0.015 8 60
+    c 2E5634
+    p BAMBOO 0.012 6 50
+    c 7AA840
+    p FLOWER_BUSH 0.06 3 45
+    c F0D818
+    scatter TEA_PLUCKERS 0.003 5 30
+    scatter VG_SHAIQIU_RACKS 0.002 2 8
+    scatter ELECTRIC_TRICYCLE 0.003 0.8 3
+    scatter PARKED_SCOOTERS 0.002 0.8 3
+    landmark FL_SHANGRAO_RAPE_TERRACES 28 60
+    once 4
+    landmark FL_SHANGRAO_VALLEY_VILLAGE 22 40
+    once 4
+    landmark FL_SHANGRAO_SANQING_PEAK 45 100
+    once 3
 
 place LANZHOU | LANZHOU | CHINA | DESERT | GANSU
     local 兰州
     town
-    land C2A574 B89A68 CCB080
+    land C8A468 B8945A D4B47A
+    hills 26 6 8
+    ranges B8905A B89A82 15
+    sea 0 1 -2.0
+    fresh
+    water A8804A 0.95
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -95,13 +246,36 @@ place LANZHOU | LANZHOU | CHINA | DESERT | GANSU
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.002 60 200
+    c 7A9AB0
+    p PANEL_BLOCK 0.012 60 180
+    c D8C4A0
+    p BROADLEAF 0.03 3 40
+    c 5E8438
+    p POPLAR 0.015 3 40
+    c 6E8E40
+    p BOULDER 0.006 10 80
+    c BC9660
+    scatter NOODLE_CART 0.001 1 4
+    scatter SHEEPSKIN_RAFT 0.0012 30 80
+    scatter MELON_PILE 0.0015 2 8
+    scatter TAI_CHI_GROUP 0.001 3 20
+    scatter PARKED_SCOOTERS 0.002 0.8 3
+    landmark FL_LANZHOU_IRON_BRIDGE 38 58
+    once 3
+    floating
+    landmark FL_LANZHOU_WHITE_PAGODA_HILL 36 70
+    once 4
+    landmark FL_LANZHOU_WATER_WHEELS 22 36
+    once 4
+    floating
 
-place HOHHOT | HOHHOT | CHINA | DESERT | INNER MONGOLIA
+place HOHHOT | HOHHOT | CHINA | NOON | INNER MONGOLIA
     local 呼和浩特
     town
-    land C2A574 B89A68 CCB080
+    land 8A9C50 9A9456 7E944A
+    hills 6 6 8
+    ranges 6E6A56 8A9CB4 10
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -109,13 +283,36 @@ place HOHHOT | HOHHOT | CHINA | DESERT | INNER MONGOLIA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.003 60 200
+    c 6A9AC0
+    p PANEL_BLOCK 0.008 60 180
+    c E0D4BC
+    p BROADLEAF 0.025 3 40
+    c 527A34
+    p POPLAR 0.012 3 40
+    c 6A8A3E
+    p GRASS_TUFT 0.12 2 70
+    c 9AA850
+    scatter HERD_BLACKFACE_SHEEP 0.0012 14 60
+    scatter SHARED_BIKES 0.002 0.8 3
+    scatter SKEWER_GRILL 0.001 1 4
+    scatter RG_YURT_CAMP 0.0005 30 90
+    landmark FL_HOHHOT_FIVE_PAGODAS 26 40
+    once 3
+    landmark FL_HOHHOT_WHITE_DAGOBAS 26 42
+    once 3
+    landmark FL_HOHHOT_GREAT_MOSQUE 22 36
+    once 3
 
 place BAOTOU | BAOTOU | CHINA | DESERT | INNER MONGOLIA
     local 包头
     town
-    land C2A574 B89A68 CCB080
+    land B0985E A08452 BCA66C
+    hills 8 6 8
+    ranges 7A6250 9A9AA8 9
+    sea 0 1 -2.0
+    fresh
+    water 9A7C4E 0.95
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -123,13 +320,35 @@ place BAOTOU | BAOTOU | CHINA | DESERT | INNER MONGOLIA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.003 60 200
+    c 6090B8
+    p PANEL_BLOCK 0.01 60 180
+    c D0CCC4
+    p BROADLEAF 0.03 3 40
+    c 4E7434
+    p POPLAR 0.02 3 40
+    c 718C3C
+    p GRASS_TUFT 0.05 3 60
+    c B0A458
+    p CHIMNEY 0.003 90 220
+    c 9A8A80
+    scatter SHARED_BIKES 0.002 0.8 3
+    scatter TAI_CHI_GROUP 0.001 3 20
+    scatter ELECTRIC_TRICYCLE 0.002 0.8 3
+    scatter PARKED_SCOOTERS 0.002 0.8 3
+    landmark FL_BAOTOU_STEEL_WORKS 70 130
+    once 3
+    landmark FL_BAOTOU_DEER_LAWN 14 26
+    once 4
+    landmark FL_BAOTOU_WHITE_MONASTERY 36 64
+    once 3
 
-place CHIFENG | CHIFENG | CHINA | HAZE | INNER MONGOLIA
+place CHIFENG | CHIFENG | CHINA | NOON | INNER MONGOLIA
     local 赤峰
     town
-    land 7E9258 748850 88946A
+    land B49C60 A8845A C0AC6E
+    hills 14 6 8
+    ranges 96624E 8E9AB0 9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -137,5 +356,27 @@ place CHIFENG | CHIFENG | CHINA | HAZE | INNER MONGOLIA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.002 60 200
+    c 7A9CB8
+    p PANEL_BLOCK 0.008 60 180
+    c E4C8A0
+    p BROADLEAF 0.02 3 40
+    c 5A7E34
+    p POPLAR 0.022 3 40
+    c 748E3E
+    p GRASS_TUFT 0.08 2 70
+    c C0AA58
+    p BOULDER 0.008 8 80
+    c A86048
+    scatter ELECTRIC_TRICYCLE 0.003 0.8 3
+    scatter SKEWER_GRILL 0.0012 1 4
+    scatter MATS_MILLET 0.001 3 14
+    scatter PARKED_SCOOTERS 0.002 0.8 3
+    landmark FL_CHIFENG_RED_HILL 40 80
+    once 4
+    landmark FL_CHIFENG_GREAT_PAGODA 34 56
+    once 3
+    landmark FL_CHIFENG_SAND_DUNES 18 40
+    once 3
+    landmark FL_CHIFENG_MILLET_FIELD 14 30
+    once 4

@@ -1474,3 +1474,24 @@ tree | place:LUAN | MAPLE CYPRESS
 tree | place:NANNING | FLAMETREE*2 BANYAN PALM
 tree | place:LIUZHOU | CHERRY*3 BANYAN
 lamp | place:NANNING, place:WUHU | LAMP_GLOBES | reach=0
+# --- Fill M41
+tree | place:FUZHOU | BANYAN
+tree | place:PUTIAN | PALM*2 BANYAN
+tree | place:QUANZHOU | FLAMETREE*2 PALM
+tree | place:NANCHANG | LINDEN*2 WILLOW
+tree | place:GANZHOU | BANYAN ORANGE
+tree | place:SHANGRAO | MAPLE GINKGO
+tree | place:LANZHOU | WILLOW*2 LINDEN
+tree | place:HOHHOT | LINDEN POPLAR
+tree | place:BAOTOU | WILLOW POPLAR*2
+tree | place:CHIFENG | POPLAR
+lamp | place:FUZHOU | LAMP_GLOBES | reach=0
+lamp | place:PUTIAN | LAMP_SOLAR | reach=1.35
+lamp | place:QUANZHOU | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:NANCHANG | LAMP_LOTUS | reach=0
+lamp | place:GANZHOU | LAMP_EAST_TWIN | reach=2.8
+lamp | place:SHANGRAO | PLAIN
+lamp | place:LANZHOU | LAMP_CANDELABRA | reach=0
+lamp | place:HOHHOT | LAMP_GILDED | reach=0
+lamp | place:BAOTOU | LAMP_GULF_DOUBLE | reach=2.8
+lamp | place:CHIFENG | LAMP_EAST_TWIN

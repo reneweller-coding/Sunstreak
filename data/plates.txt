@@ -1641,3 +1641,14 @@ code place:BENGBU | 皖C:940 皖A:30 皖M:30
 code place:LUAN | 皖N:940 皖A:30 皖K:30
 code place:NANNING | 桂A:940 桂F:30 桂B:30
 code place:LIUZHOU | 桂B:940 桂A:30 桂C:30
+# --- Fill M41
+code place:FUZHOU | 闽A:940 闽B:30 闽J:30
+code place:PUTIAN | 闽B:940 闽A:30 闽C:30
+code place:QUANZHOU | 闽C:940 闽D:30 闽B:30
+code place:NANCHANG | 赣A:940 赣C:30 赣F:30
+code place:GANZHOU | 赣B:940 赣A:30 赣D:30
+code place:SHANGRAO | 赣E:940 赣A:30 赣H:30
+code place:LANZHOU | 甘A:940 甘D:30 甘G:30
+code place:HOHHOT | 蒙A:940 蒙B:30 蒙J:30
+code place:BAOTOU | 蒙B:940 蒙A:30 蒙K:30
+code place:CHIFENG | 蒙D:940 蒙A:30 蒙G:30

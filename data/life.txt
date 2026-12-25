@@ -467,3 +467,9 @@ anglers | place:HEFEI, place:WUHU, place:BENGBU, place:LUAN, place:LIUZHOU | wat
 tea_picking | place:LUAN | field | spring, summer | 0.2
 washing_line | place:HUAINAN | town | warm | 0.06
 kites | place:ZHANGJIAKOU | town | any | 0.03
+# --- Fill M41
+anglers | place:FUZHOU, place:NANCHANG, place:GANZHOU, place:LANZHOU | water | any | 0.07
+boat_launch | place:PUTIAN, place:QUANZHOU | water | any | 0.08
+kites | place:BAOTOU, place:HOHHOT, place:LANZHOU | town | any | 0.03
+washing_line | place:GANZHOU | town | warm | 0.06
+tea_picking | place:SHANGRAO | field | spring, summer | 0.2

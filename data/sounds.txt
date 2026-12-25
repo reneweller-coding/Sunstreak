@@ -541,3 +541,8 @@ brass_bells    | place:GAZIANTEP | town | day | 0.20 | 0.40 | 160
 ship_horn      | place:WUHU, place:BENGBU | town | any | 0.10 | 0.45 | 900
 wind_chimes    | place:WUHU, place:FUYANG | town | day,dusk | 0.12 | 0.40 | 130
 frogs          | place:NANNING, place:LIUZHOU | town | dusk,night | 0.30 | 0.40 | 200
+# --- Fill M41
+ship_horn      | place:FUZHOU, place:NANCHANG | town | any | 0.10 | 0.45 | 900
+seagulls       | place:PUTIAN, place:QUANZHOU | town | dawn,day | 0.30 | 0.45 | 300
+desert_wind    | place:CHIFENG | field | any | 0.20 | 0.35 | 300
+wind_chimes    | place:HOHHOT, place:QUANZHOU | town | day,dusk | 0.12 | 0.40 | 130

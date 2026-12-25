@@ -419,3 +419,11 @@ place:BENGBU  | riverside | rail=parapet tree=plane
 place:LUAN    | riverside | rail=balustrade tree=maple
 place:NANNING | promenade | rail=iron tree=palm
 place:LIUZHOU | riverside | rail=painted paint=2E6A58 tree=cherry
+# --- Fill M41
+place:FUZHOU   | promenade | rail=balustrade tree=banyan boats=HARBOUR_SAMPAN
+place:PUTIAN   | harbour | rail=seawall tree=palm boats=JUNK_MOORED,HARBOUR_SAMPAN
+place:QUANZHOU | promenade | rail=parapet tree=palm boats=JUNK_MOORED
+place:NANCHANG | promenade | rail=iron tree=linden
+place:GANZHOU  | riverside | rail=parapet tree=banyan boats=HARBOUR_SAMPAN
+place:LANZHOU  | riverside | rail=iron tree=linden
+place:BAOTOU   | riverside | rail=none tree=linden
