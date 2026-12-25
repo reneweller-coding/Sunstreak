@@ -443,3 +443,9 @@ place:BENGUELA | promenade | rail=balustrade tree=palm paint=E8D0C0 beach
 place:BUJUMBURA | promenade | rail=painted tree=palm
 place:MWANZA | promenade | rail=painted tree=neem
 place:GQEBERHA | promenade | rail=painted tree=palm beach
+# --- Fill M29
+place:HAIPHONG | harbour | wall=8E8C80 coping=ACA89A boats=HARBOUR_SAMPAN,HARBOUR_SAMPAN tree=none
+place:CHONBURI | harbour | boats=LONGTAIL_BOAT,SQUID_BOAT,HARBOUR_SAMPAN tree=palm
+place:CIREBON | harbour | boats=HARBOUR_SAMPAN,SQUID_BOAT tree=palm
+place:SEMARANG | harbour | boats=HARBOUR_SAMPAN
+place:SURAKARTA | riverside | tree=palm

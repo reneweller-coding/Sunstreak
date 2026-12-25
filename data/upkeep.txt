@@ -308,3 +308,7 @@ fresh 75 | place:JAMSHEDPUR
 cars 45 0.3 | place:MBUJI_MAYI, place:KANANGA
 cars 25 0.2 | place:BUKAVU, place:LUBUMBASHI
 fresh 75 | place:GQEBERHA, place:BENGUELA, place:BUJUMBURA
+# --- Fill M29
+walls damp 0.35 | place:HAIPHONG
+walls damp 0.4 | place:SEMARANG
+fresh 75 | place:BANDUNG, place:YOGYAKARTA_CITY, place:SURAKARTA

@@ -1,136 +1,287 @@
 # Cities of a million, skeletons of the tenth round.
 
-place HAIPHONG | HAIPHONG | VIETNAM | MORNING
+place HAIPHONG | HAIPHONG | VIETNAM | MORNING | HAI PHONG
     town
-    land 7E9258 748850 88946A
+    land 6E8A4A 647E42 7E9060
+    sea 1 0 -4
+    fresh
+    water 6A5A40 0.7
+    silt 0.5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E8C86A 9A3A2A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.02 12 50
+    c E4DCC8 9A4A36
+    pastel
+    p BROADLEAF 0.04 3 40
+    c 4E8A3A
+    scatter FLAME_TREE 0.02 3 24
+    scatter PHO_STALL 0.006 1 5
+    scatter PLASTIC_STOOL_STALL 0.009 2 10
+    scatter SCOOTER_ROW 0.02 1 6
+    scatter CYCLO 0.006 1 5
+    scatter HARBOUR_SAMPAN 0.006 12 60
+    landmark FL_HPG_OPERA_HOUSE 26 36
+    once 3
+    landmark FL_HPG_DU_HANG_PAGODA 24 34
+    once 3
+    landmark FL_HPG_PORT_CRANES 48 70
+    once 3
 
 place CHONBURI | CHONBURI | THAILAND | TROPICAL | CHONBURI
     local ชลบุรี
     town
-    land 7E9258 748850 88946A
+    land 7A9450 6E8844 8E9E62
+    sea 0 1 -3
+    water 4A8088
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c C8A878 7E888C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.02 12 50
+    c E4DCC8 9A4A36
+    pastel
+    p PALM 0.04 3 30
+    p BROADLEAF 0.03 4 40
+    c 3E7A34
+    scatter SONGTHAEW 0.008 1 4
+    scatter SPIRIT_HOUSE 0.004 2 8
+    scatter SATAY_CART 0.006 1 5
+    scatter WATER_BUFFALO 0.002 20 60
+    scatter PLASTIC_STOOL_STALL 0.006 2 10
+    landmark FL_CBI_NA_JA_SHRINE 24 34
+    once 3
+    landmark FL_CBI_KHAO_SAM_MUK 36 56
+    once 3
+    landmark FL_CBI_BUFFALO_RACE 22 34
+    once 3
 
 place BANDUNG | BANDUNG | INDONESIA | HAZE | WEST JAVA
+    ranges 3E6A52 6E90A0 12
+    peak broad 14 26 8 3E6254 8AA0A8 1 smoke
     town
-    land 7E9258 748850 88946A
+    land 5E8A46 4E7A3C 6E9A52
+    hills 1.4 0 0 0.5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F4F0E4 B8502E
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.02 12 50
+    c E4DCC8 9A4A36
+    pastel
+    p BROADLEAF 0.08 3 40
+    c 2E7034
+    scatter BANYAN_TREE 0.004 8 40
+    scatter NOODLE_CART 0.008 1 5
+    scatter SCOOTER_ROW 0.02 1 6
+    scatter MARKET_STALL 0.003 3 12
+    scatter OW_TEA_PLUCKERS 0.0015 20 60
+    landmark FL_BDG_GEDUNG_SATE 32 46
+    once 3
+    landmark FL_BDG_VILLA_ISOLA 36 52
+    once 3
+    landmark FL_BDG_TEA_HILL 36 56
+    once 3
 
 place KARAWANG | KARAWANG | INDONESIA | MORNING | WEST JAVA
     town
-    land 7E9258 748850 88946A
+    land 8AA848 7A9A3C 9CB858
+    water 6A7A58 0.5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.14 4 40
+    c E8E4D4 A86238
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.018 4 40
+    p BROADLEAF 0.012 4 40
+    c 4A8434
+    scatter PADDY_WITH_EGRETS 0.012 10 70
+    scatter WATER_BUFFALO 0.004 14 60
+    scatter SASAK_RICE_BARN 0.002 14 50
+    scatter BECAK 0.01 1 5
+    scatter NOODLE_CART 0.004 1 5
+    landmark FL_KRW_RICE_BARNS 22 32
+    once 3
+    landmark FL_KRW_OLD_WEIR 26 40
+    once 3
+    landmark FL_KRW_JIWA_TEMPLE 26 40
+    once 3
 
 place CIREBON | CIREBON | INDONESIA | TROPICAL | WEST JAVA
     peak cone -18 16 9 54646A F4F6FA 1
     town
-    land 7E9258 748850 88946A
+    land 96984E 888A42 A8A65E
+    sea 1 0 -5
+    water 4A7878
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c B05238 B85434
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.035 3 40
+    c 5E8A34
+    p PALM 0.025 4 34
+    scatter FLAME_TREE 0.003 4 24
+    scatter BECAK 0.024 1 6
+    scatter NOODLE_CART 0.006 1 5
+    scatter SCOOTER_ROW 0.012 1 6
+    scatter HARBOUR_SAMPAN 0.004 14 60
+    landmark FL_CRB_KASEPUHAN_GATE 18 28
+    once 3
+    landmark FL_CRB_SUNYARAGI 24 36
+    once 3
+    landmark FL_CRB_GREAT_MOSQUE 26 38
+    once 3
 
 place SERANG | SERANG | INDONESIA | GOLDEN | BANTEN
     peak broad -16 18 6 4E6A58 F4F6FA 1
     town
-    land 7E9258 748850 88946A
+    land 8E9A4A 808E40 A2A85A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 4 40
+    c E8ECE4 9A4A34
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.045 4 36
+    p BROADLEAF 0.03 4 40
+    c 4E8030
+    scatter BECAK 0.008 1 5
+    scatter SATAY_CART 0.004 1 5
+    scatter WATER_BUFFALO 0.002 18 60
+    scatter BANANA_PLANTATION 0.003 16 60
+    scatter PADDY_WITH_EGRETS 0.004 16 70
+    landmark FL_SRG_BANTEN_MINARET 28 42
+    once 3
+    landmark FL_SRG_SUROSOWAN_RUINS 18 28
+    once 3
+    landmark FL_SRG_KAIBON_GATE 18 28
+    once 3
 
 place MEDAN | MEDAN | INDONESIA | TROPICAL | NORTH SUMATRA
     town
-    land 7E9258 748850 88946A
+    land 58883E 4C7A34 6A9A4A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F4DC80 A8442C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.03 12 50
+    c E4DCC8 9A4A36
+    pastel
+    p PALM 0.05 4 36
+    p BROADLEAF 0.04 3 40
+    c 35752E
+    scatter BANYAN_TREE 0.004 8 40
+    scatter DURIAN_STALL 0.008 2 9
+    scatter PLASTIC_STOOL_STALL 0.006 2 10
+    scatter SCOOTER_ROW 0.014 1 6
+    scatter NOODLE_CART 0.005 1 5
+    landmark FL_MDN_MAIMUN_PALACE 28 40
+    once 3
+    landmark FL_MDN_GRAND_MOSQUE 30 44
+    once 3
+    landmark FL_MDN_PLANTATION_OFFICE 20 30
+    once 3
 
 place SEMARANG | SEMARANG | INDONESIA | HAZE | CENTRAL JAVA
+    ranges 4A6E48 7A98A0 10
     town
-    land 7E9258 748850 88946A
+    land 72904A 66843E 86A058
+    hills 1.8 0 0 0.4
+    sea 0 1 -4
+    water 4E6A68
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F2EEE2 C8602E
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.02 12 50
+    c E4DCC8 9A4A36
+    pastel
+    p BROADLEAF 0.06 3 40
+    c 3E7636
+    p PALM 0.012 4 34
+    scatter BECAK 0.01 1 5
+    scatter SCOOTER_ROW 0.018 1 6
+    scatter NOODLE_CART 0.006 1 5
+    scatter MARKET_STALL 0.003 3 12
+    landmark FL_SMG_LAWANG_SEWU 24 36
+    once 3
+    landmark FL_SMG_BLENDUK_CHURCH 26 38
+    once 3
+    landmark FL_SMG_SAM_POO_KONG 28 40
+    once 3
 
 place SURAKARTA | SURAKARTA | INDONESIA | MORNING | CENTRAL JAVA
     peak cone -16 16 8 54646A F4F6FA 1
     town
-    land 7E9258 748850 88946A
+    land 84984A 768A40 96A85A
+    sea 0 0.45 -3
+    fresh
+    water 6A6648 0.6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.21 4 40
+    c F2ECDC 7A3A2A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 46762C
+    scatter BANYAN_TREE 0.005 8 40
+    scatter BECAK 0.022 1 6
+    scatter SATAY_CART 0.005 1 5
+    scatter PLASTIC_STOOL_STALL 0.005 2 10
+    scatter MARKET_STALL 0.003 3 12
+    landmark FL_SKA_SANGGA_BUWANA 20 32
+    once 3
+    landmark FL_SKA_KRATON_GATE 24 36
+    once 3
+    landmark FL_SKA_PASAR_GEDE 22 34
+    once 3
 
 place YOGYAKARTA_CITY | YOGYAKARTA CITY | INDONESIA | TROPICAL | YOGYAKARTA
     peak cone 4 18 11 54586A F4F6FA 1 smoke
     town
-    land 7E9258 748850 88946A
+    land 68923E 5C8434 7CA24C
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 40
+    c F0ECDC 9A4830
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.045 3 40
+    c 4A8230
+    p PALM 0.02 4 34
+    scatter BANYAN_TREE 0.004 8 40
+    scatter BECAK 0.028 1 6
+    scatter OW_ANDONG 0.008 1 5
+    scatter PLASTIC_STOOL_STALL 0.008 2 10
+    scatter MARKET_STALL 0.003 3 12
+    landmark FL_YOG_TUGU 8 14
+    once 4
+    landmark FL_YOG_TAMAN_SARI 22 34
+    once 3
+    landmark FL_YOG_PLENGKUNG_GADING 12 20
+    once 3

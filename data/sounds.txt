@@ -555,3 +555,7 @@ temple_bell    | place:BHUBANESWAR | town | dawn,day,dusk | 0.20 | 0.55 | 350
 # --- Fill M19
 seagulls       | place:POINTE_NOIRE, place:GQEBERHA, place:BENGUELA | town,coast | dawn,day,dusk | 0.40 | 0.50 | 350
 ship_horn      | place:POINTE_NOIRE, place:BUJUMBURA, place:GOMA | town | any | 0.08 | 0.45 | 900
+# --- Fill M29
+ship_horn | place:HAIPHONG | town | any | 0.20 | 0.50 | 900
+gamelan | place:SURAKARTA, place:YOGYAKARTA_CITY, place:CIREBON | town | day,dusk,night | 0.45 | 0.70 | 350
+gongs_chimes | place:BANDUNG | town | day,dusk | 0.20 | 0.50 | 300
