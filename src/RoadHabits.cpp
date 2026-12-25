@@ -183,10 +183,12 @@ bool furnished( const Track &track, int stage, double s )
     return stageToll( track, stage, at ) && std::abs( at - s ) < 200.0;
 }
 
-// A level crossing keeps so far from a bump, a ford or a bridge (m); the road must be known so far ahead of one of them
-// before it is settled, so that a crossing to come has been found (it is found 120 m behind the road's end) and the
-// chunk that bakes it, the traffic and the car all get the same answer.
+/** @brief A level crossing keeps so far from a bump, a ford or a bridge (m). */
 constexpr double GateApart = 150.0;
+/**
+ * @brief The road must be known so far ahead of a bump, a ford or a bridge before it is settled (m): a crossing is found
+ *        120 m behind the road's end, and the chunk that bakes, the traffic and the car must all get the same answer.
+ */
 constexpr double GateKnown = 280.0;
 
 /**
