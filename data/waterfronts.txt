@@ -279,3 +279,15 @@ place:NASSAU | harbour | rail=painted paint=F0A0A8 tree=palm boats=CANAL_SLOOP,P
 # Capitals T
 place:MANAGUA    | malecon | rail=painted paint=F0F0E8 tree=palm boats=PANGA_BOAT
 place:GEORGETOWN | canal   | wall=8A6A58 coping=E8E4D8 canal=20 tree=palm boats=GIANT_WATER_LILIES
+
+# --- Fill M33
+place:DONGGUAN | riverside | tree=banyan boats=HARBOUR_SAMPAN
+place:ZHONGSHAN | riverside | tree=banyan boats=HARBOUR_SAMPAN
+place:HUIZHOU | promenade | rail=balustrade tree=banyan boats=HARBOUR_SAMPAN
+place:JIANGMEN | riverside | tree=banyan boats=HARBOUR_SAMPAN
+place:MAOMING | promenade | rail=painted
+place:CHAOZHOU | riverside | rail=balustrade boats=HARBOUR_SAMPAN
+place:QINGYUAN | riverside | boats=HARBOUR_SAMPAN,JUNK_MOORED
+place:ZHAOQING | promenade | rail=balustrade tree=banyan
+place:SHANTOU | harbour | boats=HARBOUR_SAMPAN,JUNK_MOORED,SQUID_BOAT
+place:ZHANJIANG | promenade | rail=painted tree=palm boats=HARBOUR_SAMPAN

@@ -464,3 +464,10 @@ SLABS    | place:ATHENS         | D8D2C4 ACA698 | size=0.6
 WAVES    | place:LISBON | E8E4D8 3A3A3E | size=0.9
 TILES    | place:BARCELONA | B8B4AC A8A49C | size=0.6
 SETTS    | place:MADRID, place:SANTIAGO | C0B8A8 A89E8C | size=0.5
+
+# --- Fill M33
+SETTS    | place:CHAOZHOU | 9C968A 706A60 | size=0.4
+TERRAZZO | place:HUIZHOU  | B8B4A8 8A8A84 | size=0.8
+BRICK    | place:ZHANJIANG | A86A4A 7A4A34 | size=0.3
+SLABS    | place:ZHONGSHAN | B4A89C 887C72 | size=0.6
+SLABS    | place:SHANTOU | A8A8A4 7A7A78 | size=0.8

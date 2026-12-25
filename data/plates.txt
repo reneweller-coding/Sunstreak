@@ -1458,3 +1458,15 @@ code place:SENDAI | 仙台:850 宮城:90 福島:20 品川:10
 code place:HIROSHIMA | 広島:850 福山:90 山口:30 岡山:20 品川:10
 code place:SURABAYA | L:760 W:150 N:30 S:30 AG:30
 code place:GEORGE_TOWN | P:850 W:50 K:50 A:50
+
+# --- Fill M33
+code place:DONGGUAN | 粤S:940 粤A:30 粤B:30
+code place:ZHONGSHAN | 粤T:940 粤A:30 粤B:30
+code place:SHANTOU | 粤D:940 粤A:30 粤B:30
+code place:HUIZHOU | 粤L:940 粤A:30 粤B:30
+code place:JIANGMEN | 粤J:940 粤A:30 粤B:30
+code place:ZHANJIANG | 粤G:940 粤A:30 粤B:30
+code place:MAOMING | 粤K:940 粤A:30 粤B:30
+code place:CHAOZHOU | 粤U:940 粤A:30 粤B:30
+code place:QINGYUAN | 粤R:940 粤A:30 粤B:30
+code place:ZHAOQING | 粤H:940 粤A:30 粤B:30

@@ -106,3 +106,9 @@ walls damp 0.35 | place:SARAWAK, place:SEPIK
 walls dust 0.3 | place:MADURA, place:ILOCOS
 cars 60 0.35 | place:SEPIK, place:FLORES, place:SARAWAK
 fresh 80 | place:BATANES, place:SIARGAO
+
+# --- Fill M33
+fresh 85 | place:DONGGUAN
+fresh 85 | place:ZHONGSHAN
+walls damp 0.45 | place:SHANTOU
+walls peel 0.3 | place:SHANTOU
