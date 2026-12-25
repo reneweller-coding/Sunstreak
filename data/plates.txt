@@ -1579,3 +1579,15 @@ code place:FLORIANOPOLIS | LWR:190 MAA:190 MCL:190 MFS:190 MHQ:180 BFA:8 CKP:8 D
 code place:CUIABA | JXZ:190 JYR:190 KAA:190 NJB:190 QBA:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
 # --- Own L16
 plate place:OMETEPE | \R\I_99-999:4 M_999-999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0067C6 NICARAGUA; emboss  # unconfirmed
+
+# --- Fill M37
+code place:XINGTAI | 冀E:940 冀A:30 冀D:30
+code place:ZHANGJIAKOU | 冀G:940 冀A:30 冀H:30
+code place:HEFEI | 皖A:940 皖N:30 皖D:30
+code place:WUHU | 皖B:940 皖A:30 皖E:30
+code place:HUAINAN | 皖D:940 皖A:30 皖C:30
+code place:FUYANG | 皖K:940 皖A:30 皖S:30
+code place:BENGBU | 皖C:940 皖A:30 皖M:30
+code place:LUAN | 皖N:940 皖A:30 皖K:30
+code place:NANNING | 桂A:940 桂F:30 桂B:30
+code place:LIUZHOU | 桂B:940 桂A:30 桂C:30

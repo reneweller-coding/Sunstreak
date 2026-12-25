@@ -485,3 +485,8 @@ frogs | place:TABASCO, LOS_LLANOS | field,lake | dusk,night | 0.50 | 0.55 | 250
 desert_wind | place:COAHUILA, SONORA, NAZCA, HUACACHINA | field | any | 0.25 | 0.40 | 300
 seagulls | place:TAMAULIPAS | coast | day,dawn | 0.30 | 0.45 | 250
 ship_horn | place:PANAMA_CANAL | any | any | 0.15 | 0.60 | 700
+
+# --- Fill M37
+ship_horn      | place:WUHU, place:BENGBU | town | any | 0.10 | 0.45 | 900
+wind_chimes    | place:WUHU, place:FUYANG | town | day,dusk | 0.12 | 0.40 | 130
+frogs          | place:NANNING, place:LIUZHOU | town | dusk,night | 0.30 | 0.40 | 200
