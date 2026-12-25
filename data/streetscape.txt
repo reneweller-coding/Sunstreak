@@ -1203,3 +1203,6 @@ tree | place:HUIZHOU | BANYAN WILLOW
 tree | place:ZHAOQING | WILLOW BANYAN
 lamp | place:ZHANJIANG | LAMP_SOLAR | reach=1.35
 lamp | place:DONGGUAN | PLAIN
+
+# --- Own C6
+tree | place:JOHANNESBURG | JACARANDA*3 PLANE*2

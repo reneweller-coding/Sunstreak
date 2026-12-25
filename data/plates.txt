@@ -1484,3 +1484,8 @@ code place:MAOMING | 粤K:940 粤A:30 粤B:30
 code place:CHAOZHOU | 粤U:940 粤A:30 粤B:30
 code place:QINGYUAN | 粤R:940 粤A:30 粤B:30
 code place:ZHAOQING | 粤H:940 粤A:30 粤B:30
+
+# --- Own C6
+# Agadez is region 1 on Niger's plates.
+plate place:AGADEZ | 1A_9999 | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC RN ink 141414; emboss
+plate place:AGADEZ | 1A_9999 | long | face F77F00 ink C8102E rim C8102E | band right F77F00 RN ink 141414; emboss | for taxi truck bus

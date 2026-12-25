@@ -397,3 +397,7 @@ market         | place:GAZA | town | day,dusk | 0.30 | 0.45 | 200
 # --- Fill R01
 frogs | place:HAOR_WETLANDS, place:BARISAL_DELTA | village,field | dusk,night | 0.5 | 0.45 | 180
 seagulls | place:COXS_BAZAR | coast | dawn,day,dusk | 0.35 | 0.50 | 350
+
+# --- Own C6
+scooters       | place:FREETOWN, place:KIGALI | town | dawn,day,dusk,night | 0.60 | 0.45 | 180
+market         | place:FREETOWN | town | day,dusk | 0.20 | 0.45 | 200
