@@ -76,17 +76,17 @@ place MAMBILLA | MAMBILLA PLATEAU | NIGERIA | MIST | TARABA
 place BENUE | BENUE VALLEY | NIGERIA | GOLDEN | BENUE
     sea 0 1 -2
     fresh
-    water 6E4622 1
-    land A8A452 98983E BCAA66
+    water 7E5A34 0.8
+    land 86A04A 78963E AEAA5E
     verge A0764A
     hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
     fields 0.5
-    p BROADLEAF 0.07 9 140
+    p BROADLEAF 0.12 9 140
     c 4A7A2E
-    p PALM 0.035 9 120
-    p BANANA 0.02 7 40
+    p PALM 0.05 9 120
+    p BANANA 0.04 8 40
     p GRASS_TUFT 0.18 1 50
     c B0A850
     p REEDS 0.1 6 60
