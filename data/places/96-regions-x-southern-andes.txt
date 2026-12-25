@@ -15,10 +15,9 @@ place LA_LIBERTAD | MOCHE COAST | PERU | HAZE | LA LIBERTAD
     p HUT 0.026 9 55
     scatter RG_ALGARROBO 0.09 9 35
     scatter RG_MUD_WALL 0.11 8 12
-    scatter RG_REED_BOATS 0.009 9 24
-    landmark RG_HUACA 50 90
-    once 2
-    landmark RG_REED_BOATS 10 20
+    landmark RG_HUACA 60 140 1.25
+    once 3
+    landmark RG_REED_BOATS 8 18
     once 4
     landmark RG_QUINCHA_HOUSE 13 24
     once 4
@@ -65,7 +64,7 @@ place CHIQUITOS | CHIQUITOS | BOLIVIA | GOLDEN | SANTA CRUZ
     p HUT 0.022 10 55
     scatter RG_PLANK_CORRAL 0.088 8 13
     scatter RG_TAJIBO 0.026 10 70
-    landmark RG_MISSION_CHURCH 35 60
+    landmark RG_MISSION_CHURCH 25 60
     once 2
     landmark RG_CHIQUITOS_HOUSE 13 24
     once 4
@@ -111,7 +110,7 @@ place ITAPUA | JESUIT MISSIONS | PARAGUAY | GOLDEN | ITAPUA
     scatter RG_PLANK_CORRAL 0.055 9 14
     scatter RG_TERERE 0.018 8 18
     scatter RG_TAJIBO 0.018 12 70
-    landmark RG_MISSION_RUIN 40 70
+    landmark RG_MISSION_RUIN 25 60
     once 2
     landmark RG_YERBA_DRYER 18 34
     once 3
@@ -135,7 +134,9 @@ place TACUAREMBO | TACUAREMBO | URUGUAY | GOLDEN | TACUAREMBO
     p HOUSE 0.001 30 120
     scatter RG_POST_FENCE 0.2 8 8.6
     scatter RG_EUCALYPT_STAND 0.035 14 50
-    scatter RG_GAUCHO 0.012 9 16
+    scatter RG_GAUCHO 0.03 8 16
+    scatter RG_RANCH_CATTLE 0.04 9 24
+    scatter RG_WINDPUMP_RANCH 0.012 14 35
     landmark RG_BATOVI 90 150
     once 3
     landmark RG_WINDPUMP_RANCH 18 40
@@ -228,12 +229,13 @@ place TARAPACA | TARAPACA | CHILE | GOLDEN | IQUIQUE
     p HOUSE 0.001 30 120
     scatter RG_SALT_CRUST 0.16 8 40
     scatter RG_MUD_WALL 0.05 9 14
-    scatter RG_TAMARUGO 0.03 9 20
+    scatter RG_TAMARUGO 0.08 9 22
+    scatter RG_RUSTY_CART 0.035 8 16
     scatter RG_TAMARUGO 0.048 9 90
     scatter RG_POST_FENCE 0.026 9 10
-    landmark RG_ATACAMA_GIANT 60 110
-    once 2
-    landmark RG_NITRATE_WORKS 45 80
+    landmark RG_ATACAMA_GIANT 80 180 1.4
+    once 3
+    landmark RG_NITRATE_WORKS 40 90
     once 2
     landmark RG_PAMPA_HOUSE 14 30
     once 4

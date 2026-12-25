@@ -407,12 +407,14 @@ shape RG_CHEESE_STALL
     person -0.5 0 0 0 sit woman seat 0.45 top shirt 2A8AC8
 
 shape RG_MEDANO
-    # A great dune of bare sand, people climbing it and one sliding down, a camel waiting for riders.
-    blob -4 -3 0 16 11 24 D0A868 0.12 plain
-    blob -8 -2 -16 12 9 14 C49C5C 0.12 plain
-    blob -7 -2 17 11 8 13 D8B478 0.12 plain
-    person 1 7.3 -3 180 walk man top tshirt D8302A bottom shorts 2A3A5A
-    person 3.6 6 4 0 crouch woman top tshirt 2A6AB8 bottom shorts E8E4D8
+    # A great dune of bare sand, broad and low with a soft crest, people walking it, a camel waiting for riders.
+    dome -5 -1.5 0 17 8.5 D4AE70
+    dome -7 -1.5 -15 14 6.5 CCA466
+    dome -6 -1.5 15 15 7 D8B478
+    dome -3 -1 -27 9 3.5 D0A86C
+    dome -3 -1 27 10 4 CAA264
+    person -5 6.9 -2 180 walk man top tshirt D8302A bottom shorts 2A3A5A
+    person 3 5.3 4 0 crouch woman top tshirt 2A6AB8 bottom shorts E8E4D8
     animal camel 13 0 -6 90 stand
     person 13 0 -3.6 180 stand man top shirt E8E4D8 hat cap C8302A
 

@@ -16,10 +16,10 @@ place LA_GUAJIRA | LA GUAJIRA | COLOMBIA | GOLDEN | LA GUAJIRA
     c 8A8A58
     p ROCK 0.04 4 90
     p HUT 0.02 10 60
-    scatter RG_CARDON_FENCE 0.14 7 13
+    scatter RG_CARDON_FENCE 0.18 7 11
     scatter RG_STICK_CORRAL 0.09 8 18
-    scatter RG_ENRAMADA 0.03 9 24
-    scatter RG_GUAJIRA_GOATS 0.035 7 18
+    scatter RG_ENRAMADA 0.06 8 18
+    scatter RG_GUAJIRA_GOATS 0.08 7 15
     landmark RG_SALINAS 40 90
     once 2
     landmark RG_PILON 130 200
@@ -128,7 +128,6 @@ place FALCON | MEDANOS DE CORO | VENEZUELA | GOLDEN | FALCON
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
     fields 0.05 C49C60 BC945A D0AA70
-    p DUNE 0.03 25 160
     p SHRUB 0.08 4 60 0.4 0.8
     c 7A8048
     p CACTUS 0.02 8 90
@@ -139,7 +138,7 @@ place FALCON | MEDANOS DE CORO | VENEZUELA | GOLDEN | FALCON
     scatter RG_CARDON_FENCE 0.05 8 18
     scatter RG_STICK_CORRAL 0.04 8 16
     scatter RG_GUAJIRA_GOATS 0.02 7 18
-    landmark RG_MEDANO 45 90
+    landmark RG_MEDANO 30 120
     once 4
     landmark RG_FALCON_HOUSE 14 26
     once 4

@@ -29,12 +29,13 @@ shape RG_HUACA
     blob -12 0 31 9 5 7 A88450 0.6 plain
 
 shape RG_REED_BOATS
+    home place:LA_LIBERTAD | 0.05 0 25 | shore
     # Reed horses of the fishers, stood on their sterns in a row to dry, a net beside them.
     box 0 0.02 0 2 0.02 4.6 D8C494
     repeat 5 0 0 1.5
-    tube 0.6 0 -3 -0.2 2.4 -3 0.28 7 C0A458
+    tube 0.5 0 -3 -0.2 2.8 -3 0.4 7 C0A458
     repeat 5 0 0 1.5
-    tube -0.2 2.4 -3 -0.1 3.8 -3 0.12 6 C8AC60
+    tube -0.2 2.8 -3 -0.05 4.6 -3 0.18 6 C8AC60
     repeat 5 0 0 1.5
     tube 0.3 0.9 -3 0.14 1.4 -3 0.3 7 8A7440
     person 1.3 0 1 180 bend man top tshirt 2A6A9A bottom shorts 3A3A44 hat straw D8C890
@@ -315,14 +316,35 @@ shape RG_POST_FENCE
     # The long wire fence of the ranches: weathered posts and four wires.
     repeat 6 0 0 1.8
     box 0 0.65 -4.5 0.07 0.65 0.07 7A6248
+    repeat 6 0 0 1.8
+    blob 0 0.08 -4.5 0.22 0.16 0.24 8A8478 0.6 plain
     repeat 4 0 0.27 0
     tube 0 0.3 -4.5 0 0.3 4.5 0.012 3 5A5A5A
+
+shape RG_RUSTY_CART
+    # An iron tip cart of the nitrate fields left to rust beside a few lengths of rail.
+    repeat 7 0 0 0.8
+    box 0 0.05 -2.4 0.9 0.04 0.1 5A4432
+    mirrorx
+    box 0.55 0.13 0 0.04 0.05 2.8 6A5A50
+    tbox 0 0.7 0 0.5 0.9 0 1.75 0 0.85 1.2 8A4A2A
+    box 0 1.76 0 0.75 0.03 1.1 4A2A1C
+    mirrorx
+    mirror
+    wheel 0.62 0.45 0.6 0.32 2A2420
+
+shape RG_RANCH_CATTLE
+    # Red-and-white beef cattle grazing at the wire.
+    animal cow 0 0 -2.2 30 graze coat 8A4A2A
+    animal cow 1.4 0 0.6 190 stand coat 6A3420
+    animal cow -0.8 0 3 80 graze coat A86A44
 
 shape RG_GAUCHO
     home place:TACUAREMBO | 0.005 6 30 | country
     # A gaucho on horseback, beret and neck scarf, his dog beside him.
     animal horse 0 0 0 0 stand coat 5A3A22 back 1.4
     person 0 0 0 0 ride man top shirt B8C8D8 bottom trousers 4A4238 hat beret 2A2420 neckscarf C8302A seat 1.4
+    quad -0.34 2.0 -0.28 0.34 2.0 -0.28 0.46 2.55 -0.1 -0.46 2.55 -0.1 9A3A2A
     animal dog 0.8 0 1.6 30 stand
 
 shape RG_EUCALYPT_STAND
