@@ -1,0 +1,777 @@
+# Regions of the Nordic and British countryside (package U): village houses, landmarks and what stands at the roadside.
+# Houses face the road with +x. Placed by data/architecture.txt ("Regions U") and data/places/96-regions-u-*.txt.
+
+# ---- Dalarna ------------------------------------------------------------------------------------------------------
+shape RG_DAL_HOUSE
+    # A falu-red timber house of Dalarna: two low storeys, white corner boards and window frames, a porch.
+    box 0 2.2 0 3 2.2 4.4 A
+    gable 0 4.4 0 3 4.4 2 0.35 B A
+    mirror
+    mirrorx
+    box 3.02 2.2 4.4 0.1 2.2 0.14 F4F2EA
+    casements 3.01 0.9 -4 0 1 2.8 1.3 2 1 0.9 1.1 F4F2EA lit 0.35 bar
+    casements 3.01 0.9 1.2 0 1 2.8 1.3 2 1 0.9 1.1 F4F2EA lit 0.35 bar
+    casements 3.01 2.8 -4 0 1 8 1.2 4 1 0.8 0.9 F4F2EA lit 0.2 bar
+    box 3.6 2.5 0 0.6 0.08 1.1 B
+    mirror
+    box 4.05 1.25 0.95 0.08 1.25 0.08 F4F2EA
+    box 3.03 1.1 0 0.03 1.1 0.55 3A5A4A
+    box -1 6.2 -2 0.3 0.6 0.3 7A3A30
+
+shape RG_HARBRE
+    # A log storehouse on short posts, the upper floor jutting out, dark with age.
+    box 0 0.03 0 2.45 0.03 2.75 6A6258
+    mirror
+    mirrorx
+    cyl 1.3 0 1.7 0.28 0.2 0.5 6 7A7468
+    box 0 1.5 0 1.7 1 2.1 A
+    box 0 3.35 0 2.05 0.85 2.4 A:0.9
+    gable 0 4.2 0 2.05 2.4 1.3 0.35 5A5048 A:0.9
+    repeat 5 0 0.42 0
+    box 1.72 0.7 0 0.02 0.03 2.1 4A2018
+    box 1.72 1.35 0 0.03 0.75 0.45 3A2418
+    box 2.07 3.3 0 0.02 0.35 0.3 2A1A10
+
+shape RG_GARDSGARD
+    # The roundpole fence: slanting split rails held between pairs of upright poles.
+    repeat 4 0 0 1.4
+    tube 0.09 0 -2.1 0.09 1.35 -2.1 0.035 4 8A8272
+    repeat 4 0 0 1.4
+    tube -0.09 0 -2.1 -0.09 1.3 -2.1 0.035 4 8A8272
+    repeat 6 0 0 0.85
+    tube 0 0.1 -3.1 0 1.15 -1.5 0.05 4 9A9280
+
+shape RG_DAL_HAYBARN
+    # A small grey log barn for hay out on the meadow, its walls leaning out a little, a shingle roof.
+    tbox 0 0 0 1.7 2.1 0 2.2 0 2.0 2.4 8C8476
+    repeat 6 0 0.33 0
+    box 1.9 0.25 0 0.03 0.03 2.2 5E584E
+    gable 0 2.2 0 2.0 2.4 1.1 0.35 706A60 8C8476
+    box 1.93 1.1 0 0.03 0.8 0.5 2E2A24
+
+shape RG_KLOCKSTAPEL
+    # A detached wooden bell tower beside the church: tarred shingles, sloping legs, an open bell stage and a spirelet.
+    box 0 -1.4 0 4.6 1.5 4.6 8A8478
+    mirror
+    mirrorx
+    tube 3.8 0 3.8 2.0 9 2.0 0.28 5 4A2E20
+    mirrorx
+    tube 3.7 0.5 -3.7 2.3 7.5 2.3 0.16 4 4A2E20
+    mirror
+    tube -3.7 0.5 3.7 2.3 7.5 -2.3 0.16 4 4A2E20
+    tbox 0 6 0 2.9 2.9 0 9.4 0 2.2 2.2 3E2A1E
+    box 0 9.6 0 2.6 0.2 2.6 8A2E24
+    mirror
+    mirrorx
+    box 1.9 11 1.9 0.22 1.2 0.22 8A2E24
+    box 0 12.4 0 2.4 0.2 2.4 8A2E24
+    cyl 0 10.2 0 0.8 0.4 1.1 8 8A6A30
+    tbox 0 12.6 0 2.7 2.7 0 14.4 0 1.2 1.2 33241A
+    cyl 0 14.4 0 1.1 1.1 1.4 8 8A2E24
+    dome 0 15.8 0 1.5 1.3 33241A
+    spire 0 16.9 0 0.45 3.2 8 33241A
+    blob 0 20.3 0 0.28 0.28 0.28 D8B040 shiny
+
+shape RG_WOODPILE
+    # Split birch stacked under a board roof for the winter.
+    box 0 0.7 0 0.45 0.7 2 C8B088
+    repeat 4 0 0.34 0
+    box 0.46 0.2 0 0.02 0.04 2 6A5A40
+    repeat 8 0 0 0.52
+    box 0.47 0.7 -1.8 0.01 0.7 0.03 6A5A40
+    box 0 1.5 0 0.65 0.05 2.2 5A4A3E
+
+shape RG_BERRY_STALL
+    # A table of lingonberries and blueberries in boxes at the gate, a crock for the money.
+    box 0 0.75 0 0.4 0.04 1.1 9A7A54
+    mirror
+    mirrorx
+    box 0.3 0.36 0.95 0.04 0.36 0.04 7A5A3C
+    repeat 3 0 0 0.5
+    box 0.1 0.88 -0.7 0.18 0.09 0.18 B02830
+    repeat 2 0 0 0.5
+    box -0.2 0.88 -0.45 0.14 0.09 0.18 2E3A6A
+    box 0 1.3 1.1 0.05 0.3 0.35 F0E8D0
+
+# ---- Gotland ------------------------------------------------------------------------------------------------------
+shape RG_GOTLAND_HOUSE
+    # A limestone farmhouse of Gotland: thick pale walls, a high steep roof, chimneys at both gables.
+    box 0 2.1 0 3.1 2.1 5 A
+    gable 0 4.2 0 3.1 5 3 0.15 B A
+    mirror
+    box 0 6.9 4.4 0.4 0.8 0.4 A:0.85
+    casements 3.11 1 -4.6 0 1 3.4 1.5 2 1 0.85 1.25 E8E4DA lit 0.35 bar head 8A847A
+    casements 3.11 1 1.2 0 1 3.4 1.5 2 1 0.85 1.25 E8E4DA lit 0.35 bar head 8A847A
+    casements 3.11 2.9 -3 0 1 6 1 3 1 0.6 0.7 E8E4DA lit 0.2
+    box 3.12 1.1 0 0.04 1.1 0.55 4A6A7A
+    box 3.14 2.35 0 0.08 0.12 0.8 8A847A
+
+shape RG_LAMBGIFT
+    # A sheep shed of Gotland: a low limestone wall under a deep, shaggy thatch of sedge.
+    box 0 0.7 0 2.2 0.7 4 A8A296
+    repeat 3 0 0.3 0
+    box 2.22 0.2 0 0.02 0.03 4 7A766C
+    gable 0 1.4 0 2.5 4.2 2.4 0.4 8A7A50 A8A296
+    tube 0 3.95 -4.5 0 3.95 4.5 0.22 5 6A5E3C
+    repeat 6 0 0 1.4
+    tube 0.3 4.1 -3.5 -0.3 4.6 -3.5 0.07 4 5A4A30
+    repeat 6 0 0 1.4
+    tube -0.3 4.1 -3.5 0.3 4.6 -3.5 0.07 4 5A4A30
+    box 2.23 0.55 0 0.03 0.55 0.7 2A2018
+
+shape RG_STUBBKVARN
+    # A post mill: the wooden mill house turning on one great post, four lattice sails, a tail beam to the ground.
+    cyl 0 -0.5 0 2.6 2.4 0.9 8 9A948A
+    mirror
+    mirrorx
+    tube 1.6 0.4 1.6 0 2.6 0 0.18 4 5A5248
+    tube 0 0.4 0 0 3.4 0 0.35 6 5A5248
+    box 0 4.8 0 1.7 1.5 1.5 8A8274
+    gable 0 6.3 0 1.7 1.5 1 0.15 5A5248 8A8274
+    tube -1.7 3.8 0 -5 0.2 0 0.14 4 5A5248
+    part turn 1.95 5.6 0 1 0 0 3 wind
+    vring 4 0 0
+    tube 1.95 5.6 0 1.95 10 0 0.08 4 6A6258
+    vring 4 0 0
+    box 1.98 8.4 0.5 0.02 1.5 0.42 B8B0A0
+    end
+    box 1.85 5.6 0 0.18 0.22 0.22 3A342C
+
+shape RG_RAUKAR
+    # Raukar: pillars of old reef limestone left standing on a shingle shore, broader at the head than at the foot.
+    blob 0 -0.8 0 9 1.3 18 9A948A 0.4 plain
+    cyl 0 -0.5 -11 1.9 1.1 3.4 7 938C80
+    blob 0 4 -11 2 1.8 1.8 9C958A 0.6 plain
+    cyl 1 -0.5 -5 2.6 1.4 5 7 8E877B
+    cyl 1.2 4.3 -5 1.4 1.9 2.2 7 989185
+    blob 1.2 7 -5 2.1 1.3 2 A09A8E 0.6 plain
+    cyl -1.5 -0.5 1 2.2 1.6 3 7 968F83
+    blob -1.5 3.6 1 2.3 1.9 2.1 938C80 0.7 plain
+    cyl 0.5 -0.5 7 1.6 0.9 4.6 6 8A8377
+    blob 0.4 5 7 1.7 1.5 1.5 9A9488 0.7 plain
+    cyl -0.5 -0.5 12 2.4 1.5 2.2 7 938C80
+    blob -0.4 2.4 12 1.9 1 1.7 9C958A 0.6 plain
+    blob 4 0.2 3 0.9 0.6 1.1 A8A298 0.8 plain
+    blob 3.5 0.2 -9 0.7 0.5 0.8 A8A298 0.8 plain
+
+shape RG_GUTE_FLOCK
+    # Gute sheep, the old horned breed of the island, grey-brown and dark, out on the stony pasture.
+    animal ram 0 0 -2 40 graze coat 5A4A3E 2A221C scale 0.85
+    animal sheep 1.4 0 0 120 graze coat 8A8278 3A322C scale 0.8
+    animal ram -1 0 1.6 -30 stand coat 3A302A 8A7A68 scale 0.85
+    animal sheep 0.3 0 3 200 graze coat 6A5A4A 2A221C scale 0.75
+
+# ---- Scania -------------------------------------------------------------------------------------------------------
+shape RG_SKANE_HOUSE
+    # A long half-timbered house of Scania: dark timbers, white or red brick between, a thick thatch.
+    box 0 0.2 0 2.7 0.2 6.4 6A6258
+    box 0 0.03 0 3.1 0.03 6.6 8A8478
+    box 0 1.55 0 2.6 1.2 6.3 A
+    repeat 8 0 0 1.8
+    box 2.62 1.55 -6.3 0.03 1.2 0.08 3A2A20
+    repeat 3 0 1.1 0
+    box 2.63 0.5 0 0.02 0.08 6.3 3A2A20
+    repeat 2 0 0 10.8
+    tube 2.64 0.5 -6.3 2.64 2.6 -4.5 0.07 4 3A2A20
+    hip 0 2.75 0 2.6 6.3 2.6 0.5 B
+    casements 2.66 1.1 -4.5 0 1 1.8 1.2 1 1 0.9 0.9 F0EEE6 lit 0.35 bar
+    casements 2.66 1.1 2.7 0 1 1.8 1.2 1 1 0.9 0.9 F0EEE6 lit 0.35 bar
+    box 2.67 1.3 0 0.03 0.95 0.5 2A5A3A
+    mirror
+    box 0 5.4 3 0.3 0.45 0.3 8A4434
+
+shape RG_SKANE_CHURCH
+    # A country church of Scania: whitewashed walls, a broad tower with stepped gables, red tile.
+    box 0 2.8 -4 3.6 2.8 6 F2F0E8
+    gable 0 5.6 -4 3.6 6 3.2 0.1 A4482E F2F0E8
+    box 0 7 4.4 2.9 7 2.6 F4F2EA
+    mirror
+    box 0 14.4 2.1 2.9 0.45 0.35 F4F2EA
+    mirror
+    box 0 15.2 2.8 2.9 0.45 0.35 F4F2EA
+    mirror
+    box 0 16 3.5 2.9 0.45 0.35 F4F2EA
+    box 0 16.7 4.4 2.9 0.45 0.6 F4F2EA
+    gable 0 14 4.4 2.8 2.0 2.8 0 A4482E F4F2EA
+    casements 3.61 1.6 -8.6 0 1 9 2.4 3 1 0.9 1.9 5A5A50 lit 0.5 bar
+    casements 2.91 9.5 3 0 1 2.8 1.8 2 1 0.6 1.3 3A2A20
+    box 2.92 1.3 4.4 0.03 1.3 0.8 5A3A24
+
+shape RG_PILE_ROW
+    home place:SCANIA | 0.002 7 30 | country
+    # A row of pollarded willows: thick short trunks, each with a mop of thin shoots, along a field's edge.
+    repeat 3 0 0 3.4
+    cyl 0 0 -3.4 0.42 0.34 2 7 6A5A44
+    repeat 3 0 0 3.4
+    blob 0 2.2 -3.4 0.55 0.4 0.55 6A5A44 0.6 plain
+    repeat 3 0 0 3.4
+    blob 0 3.5 -3.4 1.5 1.25 1.5 7A9A4A 0.6 leafy
+
+shape RG_SKANE_FARM
+    # A four-winged farm: long half-timbered wings round a cobbled yard, the gate open in the front one.
+    box -9 1.4 0 2.2 1.4 9 F0ECE0
+    hip -9 2.8 0 2.2 9 2 0.4 A08848
+    mirror
+    box -2.5 1.4 7 4.3 1.4 2 F0ECE0
+    mirror
+    gable -2.5 2.8 7 4.3 2 1.6 0.3 A08848 F0ECE0
+    mirror
+    box 4 1.4 5.8 2 1.4 3.2 F0ECE0
+    mirror
+    hip 4 2.8 5.8 2 3.2 1.8 0.4 A08848
+    box 4 3.1 0 2 0.3 2.6 3A2A20
+    hip 4 3.4 0 2 2.6 1.4 0.3 A08848
+    repeat 8 0 0 2.4
+    box 6.02 1.4 -8.4 0.02 1.4 0.07 3A2A20
+    mirror
+    box 6.03 1.5 5.8 0.02 0.07 3.2 3A2A20
+    casements 6.04 0.9 3.4 0 1 4.8 1 2 1 0.8 0.8 F0EEE6 lit 0.3
+    box -2 0.01 0 6 0.02 5 8A8272
+
+shape RG_ALES_STENAR
+    # Ale's Stones above the sea: upright boulders set in the outline of a ship, the two end stones twice as tall.
+    blob 0 -2.2 0 13 2.5 36 7E9A4E 0.1 plain
+    repeat 2 0 0 0
+    cyl 0 0 -30 0.75 0.3 3.1 6 7E786E
+    cyl 0 0 30 0.75 0.3 3.1 6 7E786E
+    cyl 2.9 0 -26 0.65 0.45 1.5 6 888278
+    cyl -2.9 0 -26 0.65 0.45 1.5 6 888278
+    cyl 5.2 0 -21 0.7 0.5 1.4 6 807A70
+    cyl -5.2 0 -21 0.7 0.5 1.4 6 807A70
+    cyl 7 0 -15 0.7 0.5 1.6 6 8A847A
+    cyl -7 0 -15 0.7 0.5 1.6 6 8A847A
+    cyl 8.2 0 -9 0.75 0.55 1.3 6 7E786E
+    cyl -8.2 0 -9 0.75 0.55 1.3 6 7E786E
+    cyl 9 0 -3 0.75 0.55 1.7 6 888278
+    cyl -9 0 -3 0.75 0.55 1.7 6 888278
+    cyl 9 0 3 0.75 0.55 1.4 6 807A70
+    cyl -9 0 3 0.75 0.55 1.4 6 807A70
+    cyl 8.2 0 9 0.75 0.55 1.6 6 8A847A
+    cyl -8.2 0 9 0.75 0.55 1.6 6 8A847A
+    cyl 7 0 15 0.7 0.5 1.3 6 7E786E
+    cyl -7 0 15 0.7 0.5 1.3 6 7E786E
+    cyl 5.2 0 21 0.7 0.5 1.6 6 888278
+    cyl -5.2 0 21 0.7 0.5 1.6 6 888278
+    cyl 2.9 0 26 0.65 0.45 1.4 6 807A70
+    cyl -2.9 0 26 0.65 0.45 1.4 6 807A70
+    person 3 0 -8 60 stand woman
+    person 3.4 0 -7 100 stand man
+
+shape RG_STRAWBERRY_STALL
+    home place:SCANIA | 0.004 2 6 | stand
+    # Strawberries and new potatoes sold from a little red booth at the field's edge.
+    box -0.6 1.1 0 0.7 1.1 1.3 A83428
+    gable -0.6 2.2 0 0.7 1.3 0.5 0.3 F0EEE6 A83428
+    box 0.3 0.85 0 0.3 0.04 1.2 E8E4D8
+    repeat 4 0 0 0.55
+    box 0.3 0.98 -0.82 0.2 0.1 0.22 C81E2E
+    box 0.12 1.85 0 0.02 0.22 0.9 F4F2EA
+    text 0.16 1.85 0 0.3 B01828 JORDGUBBAR
+    person -0.2 0 0.4 0 stand woman top shirt 3A6AA8
+
+# ---- Ostrobothnia -------------------------------------------------------------------------------------------------
+shape RG_OST_HOUSE
+    # An Ostrobothnian farmhouse: long, two storeys high, ochre red with many white-framed windows.
+    box 0 2.7 0 3 2.7 6.4 A
+    gable 0 5.4 0 3 6.4 1.9 0.4 B A
+    mirror
+    mirrorx
+    box 3.02 2.7 6.4 0.1 2.7 0.16 F4F2EA
+    box 3.02 2.75 0 0.05 0.08 6.4 F4F2EA
+    casements 3.01 0.9 -6 0 1 12 1.4 5 1 0.9 1.2 F4F2EA lit 0.3 bar head F4F2EA
+    casements 3.01 3.4 -6 0 1 12 1.4 5 1 0.9 1.2 F4F2EA lit 0.2 bar head F4F2EA
+    mirror
+    box -0.3 7.2 3.4 0.35 0.7 0.35 8A4434
+
+shape RG_OST_LATO
+    # A field barn of the plains: round logs gone silver-grey, walls widening upwards, open gaps to let the hay dry.
+    tbox 0 0 0 1.5 1.8 0 2.1 0 1.9 2.2 9A968C
+    repeat 6 0 0.3 0
+    box 1.72 0.3 0 0.06 0.025 2.0 5E5A52
+    gable 0 2.1 0 1.9 2.2 0.9 0.4 6E6A62 9A968C
+    box 1.86 1 0 0.02 0.75 0.45 34302A
+
+shape RG_OST_BELLTOWER
+    # The bell tower of an Ostrobothnian parish, standing by itself: tiers of white and red wood under a dark cap.
+    box 0 -1.3 0 3.6 1.4 3.6 8A8478
+    box 0 3.6 0 3 3.6 3 E8E0CC
+    mirror
+    mirrorx
+    box 3.02 3.6 3 0.16 3.6 0.16 A03428
+    box 0 7.4 0 3.5 0.25 3.5 3A3A3E
+    box 0 10 0 2.3 2.4 2.3 E8E0CC
+    casements 2.31 8.8 -1.4 0 1 2.8 2.2 2 1 0.7 1.8 3A2A20
+    box 0 12.6 0 2.7 0.2 2.7 3A3A3E
+    cyl 0 12.8 0 1.6 1.6 2.6 8 E8E0CC
+    dome 0 15.4 0 2 2 3A3A3E
+    cyl 0 17.3 0 0.5 0.5 1.2 6 E8E0CC
+    spire 0 18.5 0 0.6 2.4 6 3A3A3E
+    box 3.03 1.4 0 0.03 1.4 0.8 6A2A20
+
+shape RG_MILK_STAND
+    home place:OSTROBOTHNIA | 0.001 2 6 | country
+    # The plank stand at the road where the milk churns once waited, two old churns on it.
+    box 0 0.85 0 0.7 0.06 1.2 8A8070
+    mirror
+    mirrorx
+    box 0.55 0.4 1 0.07 0.4 0.07 6A6054
+    repeat 2 0 0 0.8
+    cyl 0 0.92 -0.4 0.22 0.22 0.55 8 B8BCC0 shiny
+    repeat 2 0 0 0.8
+    cyl 0 1.47 -0.4 0.22 0.12 0.18 8 B8BCC0 shiny
+
+# ---- Turku Archipelago --------------------------------------------------------------------------------------------
+shape RG_SKARGARD_HOUSE
+    # A wooden house of the islands, red or ochre, with white trim and a glazed porch.
+    box 0 0.25 0 2.9 0.25 4.3 8A7A70
+    box 3.5 0.2 0 0.82 0.2 1.25 8A7A70
+    box 0 1.9 0 2.8 1.4 4.2 A
+    gable 0 3.3 0 2.8 4.2 2.4 0.35 B A
+    mirror
+    mirrorx
+    box 2.82 1.9 4.2 0.1 1.4 0.14 F4F2EA
+    casements 2.81 1.2 -3.8 0 1 2.4 1.4 2 1 0.8 1.2 F4F2EA lit 0.35 bar
+    casements 2.81 1.2 1.4 0 1 2.4 1.4 2 1 0.8 1.2 F4F2EA lit 0.35 bar
+    box 3.5 1.5 0 0.7 1 1.1 F4F2EA
+    hip 3.5 2.5 0 0.7 1.1 0.5 0.15 B
+    casements 4.21 1 -0.9 0 1 1.8 1.3 3 1 0.45 1 5A6A7A lit 0.4
+
+shape RG_BOATHOUSE
+    home place:TURKU_ARCHIPELAGO | 0.012 3 40 | shore
+    # A red boathouse on a jetty with its doors to the water, a skiff tied beside it.
+    box 0 0.25 0 3.2 0.18 2.2 8A8478
+    box 0 1.55 0 2.2 1.15 1.7 9A3228
+    gable 0 2.7 0 1.7 2.2 1.2 0.2 4A4A4E 9A3228
+    mirror
+    box 2.22 1.55 1.7 0.04 1.15 0.1 F4F2EA
+    box 2.245 1.4 0 0.03 1 0.9 F4F2EA
+    box 2.29 1.35 0 0.02 0.9 0.8 7A281E
+    mirror
+    tube 3.1 -1.5 2.1 3.1 0.4 2.1 0.1 5 6A5A48
+    hull 3.4 -0.2 3.4 0.6 1.6 3.4 0.3 3.4 0.8 1.9 E8E4D8
+
+shape RG_ROAD_FERRY
+    home place:TURKU_ARCHIPELAGO | 0.004 25 90 | water
+    # A yellow road ferry on its cable: a flat deck with ramps, the wheelhouse on one side, two cars aboard.
+    box 0 0.5 0 3.6 0.6 9 E0A818
+    box 0 1.12 0 3.2 0.04 9 4A4A4E
+    mirror
+    box 0 1.2 10 2.8 0.08 1.2 6A6A6E
+    railing 3.5 1.1 -9 0 1 18 1 E8B820
+    box -2.9 2.2 0 0.7 1.1 2 E8B820
+    box -2.9 3.9 0 0.9 0.65 1.4 F0EEE6
+    boxwindows -2.9 3.6 0 0.9 1.4 0.7 lit
+    box -2.9 4.65 0 1.1 0.1 1.6 3A3A3E
+    car 0.6 1.15 -3.5 0 estate 3A5A8A
+    car 0.6 1.15 3 0 hatch B03028
+
+shape RG_SKERRY
+    # A back of red-grey granite worn smooth, lichen on it, a bent pine in a crack.
+    blob 0 -0.3 0 2.6 1.3 3.8 8E7670 0.45 plain
+    blob 1 0.1 2 1.4 0.8 1.8 9A827A 0.5 plain
+    blob -0.6 0.8 -1 1.1 0.3 1.4 B0A050 0.6 plain
+    tube -0.5 0.6 0.4 -0.2 2.4 0.2 0.12 5 7A4A30
+    blob -0.1 2.8 0 1.2 0.55 1.1 3A5A34 0.6 leafy
+
+shape RG_JUNIPER
+    # Juniper bushes, upright and dark, as they stand on stony pasture.
+    spire 0 0 0 0.55 2.4 6 33502E
+    spire 0.6 0 0.9 0.4 1.6 6 3C5A34
+    spire -0.4 0 1.5 0.45 2 6 2E4A2A
+    spire 0.3 0 -1.1 0.35 1.2 6 3C5A34
+
+shape RG_POTATO_STALL
+    home place:TURKU_ARCHIPELAGO | 0.003 2 6 | stand
+    # New potatoes, strawberries and dark island bread sold at the end of a farm track.
+    box 0 0.8 0 0.45 0.04 1.3 E8E4D8
+    mirror
+    mirrorx
+    box 0.35 0.4 1.15 0.04 0.4 0.04 7A5A3C
+    mirror
+    box -0.4 1.5 1.25 0.04 1.5 0.04 7A5A3C
+    box -0.1 3 0 0.6 0.04 1.45 A83428
+    repeat 3 0 0 0.45
+    box 0.1 0.95 -0.9 0.18 0.11 0.18 A8884A
+    repeat 2 0 0 0.45
+    box 0.05 0.92 0.5 0.18 0.08 0.18 C81E2E
+    box 0 0.95 1.1 0.14 0.09 0.18 4A2A18
+    person -0.7 0 0 0 stand man top shirt 2A5A8A
+
+# ---- Westfjords ---------------------------------------------------------------------------------------------------
+shape RG_IRON_HOUSE
+    # A house of the fjord villages: corrugated iron painted white or bright, a strong coloured roof, small windows.
+    box 0 0.35 0 2.8 0.35 4 8A8A86
+    box 0 2 0 2.7 1.3 3.9 A
+    repeat 13 0 0 0.6
+    box 2.72 2 -3.6 0.015 1.3 0.03 A:0.85
+    gable 0 3.3 0 2.7 3.9 2.2 0.2 B A
+    casements 2.73 1.3 -3.5 0 1 2.6 1.3 2 1 0.8 1 F4F2EA lit 0.45 bar
+    casements 2.73 1.3 0.9 0 1 2.6 1.3 2 1 0.8 1 F4F2EA lit 0.45 bar
+    box 2.74 1.7 0 0.03 0.95 0.45 3A4A5A
+    box -0.8 5 2.2 0.25 0.5 0.25 6A6A6A
+
+shape RG_HJALLUR
+    # A drying shed for hard fish: a timber frame with open slats on a stone foot, the split fish hanging in the dark.
+    box 0 0.2 0 1.6 0.2 3 6E6A62
+    mirror
+    mirrorx
+    box 1.45 1.6 2.85 0.08 1.2 0.08 6A5A48
+    repeat 14 0 0 0.42
+    box 1.45 1.6 -2.75 0.04 1.15 0.06 8A7A62
+    box -1.4 1.6 0 0.06 1.2 2.9 7A6A54
+    repeat 7 0 0 0.75
+    box 0.9 1.9 -2.3 0.05 0.45 0.18 C8BCA0
+    gable 0 2.85 0 1.55 3 1 0.25 5A5650 6A5A48
+
+shape RG_DYNJANDI
+    # Dynjandi: the river spreading over steps of dark basalt, narrow at the lip and ever wider towards the foot.
+    repeat 2 0 0 0
+    tbox -10 -3 0 8 40 -12 48 0 5 17 4A4A46
+    repeat 6 -0.55 8 0
+    box -3.4 3 0 0.9 0.35 27 4E5638
+    quad -1.0 0 -27 -1.0 0 27 -3.4 16 20 -3.4 16 -20 C4D6DC
+    quad -3.2 15 -18 -3.2 15 18 -5.4 32 12 -5.4 32 -12 D4E2E8
+    quad -5.2 31 -11 -5.2 31 11 -7.0 48 6 -7.0 48 -6 C4D6DC
+    repeat 8 0 0 6
+    box -1.7 7 -21 0.15 7 0.5 F0F6F8
+    repeat 6 0 0 5.6
+    box -3.9 23 -14 0.15 7 0.4 F0F6F8
+    box 2 0.1 0 4 0.2 30 6A8A94 water
+    blob 1 0.4 -12 1.6 1.2 2 4E4C46 0.8 plain
+    blob 2 0.4 9 1.3 1 1.6 4E4C46 0.8 plain
+    blob -1 0.6 0 1.5 0.8 8 E8F0F2 0.7 plain
+    box -12 48.4 -18 4 0.5 10 66704A
+    box -12 48.4 18 4 0.5 10 66704A
+
+shape RG_FJALL
+    # A flat-topped fjord mountain: a long back of black basalt in uneven ledges, green scree at the foot, old snow.
+    tbox 0 -4 0 38 90 -3 13 4 26 76 5C6044
+    tbox -4 13 6 24 70 -4 19 6 23 68 41413E
+    tbox -5 19 2 26 72 -8 30 0 18 56 62664A
+    tbox -8 30 0 18 56 -8 36 0 17 54 383836
+    tbox -9 36 -8 19 46 -12 46 -6 12 34 6A6A52
+    box -12 46.6 -6 12 0.7 34 6E7450
+    tri 19 13 -46 13 27 -38 19.5 13 -30 E4E8EC
+    tri 13.5 19 24 7 33 30 13.5 19 34 E4E8EC
+
+# ---- Orkney -------------------------------------------------------------------------------------------------------
+shape RG_ORK_HOUSE
+    # An Orkney farmhouse: low, grey-brown sandstone, a roof of heavy flags, chimneys tight on the gables.
+    box 0 1.7 0 2.9 1.7 5.4 A
+    gable 0 3.4 0 2.9 5.4 1.8 0.05 B A
+    repeat 3 -0.95 0.6 0
+    box 2.75 3.55 0 0.06 0.03 5.4 4A4640
+    mirror
+    box 0 5.3 5 0.5 0.9 0.4 A:0.85
+    casements 2.91 0.9 -4.8 0 1 3.4 1.2 2 1 0.7 1 F0EEE6 lit 0.4 head 6A645A
+    casements 2.91 0.9 1.4 0 1 3.4 1.2 2 1 0.7 1 F0EEE6 lit 0.4 head 6A645A
+    box 2.92 1.05 0 0.04 1.05 0.5 7A2A24
+
+shape RG_FLAG_FENCE
+    # Thin upright flags of sandstone set edge to edge, the old field fence of the islands.
+    box 0 0.55 -1.9 0.06 0.62 0.6 A2927A
+    box 0.02 0.5 -0.66 0.06 0.58 0.62 B0A086
+    box -0.02 0.58 0.6 0.06 0.66 0.62 968670
+    box 0.01 0.52 1.87 0.06 0.6 0.62 A89880
+
+shape RG_BRODGAR
+    # A great ring of thin standing slabs on a heather knoll, some taller than two people, their tops cut aslant.
+    blob 0 -1.8 0 17 2.1 26 6A7A46 0.1 plain
+    tbox 0 0 -22 0.25 1.1 0 4.4 -21.6 0.18 0.5 6E6458
+    tbox 8 0 -19 0.9 0.3 8 3.2 -19 0.6 0.2 776C5E
+    tbox 13 0 -13 0.8 0.35 13.2 3.8 -13 0.3 0.2 6A6054
+    tbox 14.5 0 -4 0.25 1 14.5 2.6 -4 0.2 0.8 706658
+    tbox 14 0 6 0.3 0.9 14 4.6 6.3 0.2 0.45 6E6458
+    tbox 11 0 15 0.8 0.3 11 2.9 15 0.65 0.22 7A6F60
+    tbox 4 0 21 1 0.3 4.2 3.6 21 0.55 0.2 6A6054
+    tbox -5 0 20 0.9 0.3 -5 2.4 20 0.8 0.2 776C5E
+    tbox -12 0 13 0.3 1 -12 4.2 13.4 0.2 0.4 6E6458
+    tbox -14.5 0 3 0.25 1.1 -14.5 3 3 0.2 0.9 706658
+    tbox -13 0 -9 0.35 0.9 -13 3.9 -9.2 0.2 0.5 6A6054
+    tbox -7 0 -18 0.9 0.3 -7 2.2 -18 0.75 0.2 7A6F60
+    person 3 0 2 30 stand woman top jacket A83428
+
+shape RG_CREELS
+    home place:ORKNEY, place:PEMBROKESHIRE, place:WESTFJORDS | 0.003 3 12 | coast
+    # Creels stacked at the roadside with coiled rope and orange floats.
+    repeat 3 0 0 0.9
+    box 0 0.25 -0.9 0.35 0.22 0.38 4A5A48
+    repeat 2 0 0 0.9
+    box 0 0.72 -0.45 0.35 0.22 0.38 3A4A5A
+    repeat 3 0 0 0.9
+    hoop 0.36 0.25 -0.9 0.2 0.03 8 C8B890
+    blob 0.6 0.18 1.1 0.2 0.2 0.2 F07820 0 plain
+    blob 0.5 0.16 -1.5 0.17 0.17 0.17 F07820 0 plain
+
+shape RG_BLACK_CATTLE
+    # Black beef cattle and their calves on the green.
+    animal cow 0 0 -2 30 graze coat 1E1A18 1E1A18
+    animal cow -2 0 1 150 stand coat 26201C 26201C
+    animal cow 1 0 2.5 -60 lie coat 1E1A18 1E1A18
+    animal cow 1.6 0 0.4 80 stand coat 3A2A20 3A2A20 scale 0.6
+
+# ---- Speyside -----------------------------------------------------------------------------------------------------
+shape RG_SPEY_HOUSE
+    # A house of the Spey villages: blocks of grey-pink granite, a slate roof with two dormers, chimneys on the gables.
+    box 0 1.9 0 2.9 1.9 4.6 A
+    gable 0 3.8 0 2.9 4.6 2.3 0.12 B A
+    mirror
+    box 0 6.3 4.25 0.55 0.8 0.35 A:0.85
+    mirror
+    box 1.9 4.6 2.2 0.8 0.55 0.6 A
+    mirror
+    gable 1.9 5.15 2.2 0.85 0.6 0.5 0.1 B A
+    mirror
+    box 2.72 4.6 2.2 0.02 0.35 0.35 2E3A4A
+    casements 2.91 0.9 -4.2 0 1 3 1.6 2 1 0.8 1.3 F4F2EA lit 0.35 head 7A7068 sill 7A7068
+    casements 2.91 0.9 1.2 0 1 3 1.6 2 1 0.8 1.3 F4F2EA lit 0.35 head 7A7068 sill 7A7068
+    box 2.92 1.15 0 0.04 1.15 0.5 2A4A3A
+
+shape RG_PAGODAS
+    # A malt distillery by the river: long grey stone ranges, two kilns under pagoda caps, warehouses and a tall stack.
+    box 0 -1.4 0 9 1.5 24 7A746A
+    box -1 3.2 -8 4 3.2 14 A49C8E
+    gable -1 6.4 -8 4 14 2.6 0.2 4A4E56 A49C8E
+    casements 3.01 0.8 -21 0 1 26 1.8 9 1 1 1.4 3A4A50 lit 0.3
+    casements 3.01 3.6 -21 0 1 26 1.8 9 1 1 1.4 3A4A50 lit 0.2
+    repeat 2 0 0 9
+    box -1 5.2 10 3.6 5.2 3.6 ACA496
+    repeat 2 0 0 9
+    tbox -1 10.4 10 4 4 -1 15.2 10 1 1 4A4E56
+    repeat 2 0 0 9
+    box -1 15.8 10 0.9 0.6 0.9 E0DCD0
+    repeat 2 0 0 9
+    tbox -1 16.4 10 1.8 1.8 -1 17.4 10 0.5 0.5 33383E
+    repeat 2 0 0 9
+    spire -1 17.4 10 0.5 1.4 6 33383E
+    box -7 2.2 2 2 2.2 16 8A847A
+    gable -7 4.4 2 2 16 1.4 0.2 3E424A 8A847A
+    cyl 4 0 -20 1 0.7 17 8 9A5A40
+
+shape RG_CRAIGELLACHIE
+    # The old iron bridge over the Spey: one slender lattice arch, a round battlemented tower at each corner.
+    box 0 -0.3 0 7 0.35 30 4E6A70 water
+    mirror
+    box 0 1 25 5.5 2.4 4 8A7A68
+    mirror
+    mirrorx
+    cyl 2.6 -2 22 1.6 1.5 11 10 9A8A76
+    mirror
+    mirrorx
+    halo 2.6 9 22 1.45 0.3 10 7A6A58
+    mirrorx
+    mirror
+    merlons 2.6 9.2 21 2.6 9.2 23 0.3 9A8A76
+    box 0 4.2 0 2.2 0.18 21 5A5A60
+    mirrorx
+    arch 2 0.2 0 21 3.3 0.22 14 D8D8D0
+    mirrorx
+    arch 2 0.9 0 19 2.2 0.12 14 D8D8D0
+    repeat 11 0 0 3.6
+    mirrorx
+    tube 2 1.8 -18 2 4.1 -18 0.07 4 D8D8D0
+    mirrorx
+    railing 2.15 4.35 -21 0 1 42 1.1 D8D8D0
+
+shape RG_CASKS
+    home place:SPEYSIDE | 0.003 3 20 | country
+    # Oak casks stacked on their sides in a pyramid outside a cooperage.
+    mirrorx
+    box 0.42 0.14 0 0.08 0.14 2 5A4A36
+    repeat 4 0 0 0.95
+    tube -0.6 0.72 -1.4 0.6 0.72 -1.4 0.45 8 8A5A30
+    repeat 3 0 0 0.95
+    tube -0.6 1.52 -0.93 0.6 1.52 -0.93 0.45 8 9A6A3A
+    repeat 2 0 0 0.95
+    tube -0.6 2.32 -0.46 0.6 2.32 -0.46 0.45 8 8A5A30
+    repeat 4 0 0 0.95
+    hoop 0.61 0.72 -1.4 0.36 0.05 8 3A3A3E
+    repeat 3 0 0 0.95
+    hoop 0.61 1.52 -0.93 0.36 0.05 8 3A3A3E
+
+shape RG_SALMON_ANGLER
+    home place:SPEYSIDE | 0.002 4 30 | stand
+    # A salmon angler by the estate road with a long rod, waders and a landing net.
+    person 0 0 0 20 hold man top jacket 4A5A34 bottom trousers 3A3A30 hat flatcap 6A5A40 hand 0.6 1.1 0
+    tube 0.6 1.1 0 1.6 3.8 0.6 0.03 4 3A3A30
+    tube -0.3 0 0.7 -0.1 1.5 0.7 0.03 4 7A5A38
+    hoop -0.1 1.75 0.7 0.28 0.03 8 7A5A38
+
+# ---- Pembrokeshire ------------------------------------------------------------------------------------------------
+shape RG_PEM_COTTAGE
+    # A limewashed cottage of Pembrokeshire: low walls, a grouted slate roof painted pale, one massive round chimney.
+    box 0 1.5 0 2.6 1.5 4.4 A
+    gable 0 3 0 2.6 4.4 1.9 0.15 B A
+    cyl 0.4 3.2 3.5 0.95 0.7 2.6 10 A
+    cyl 0.4 5.8 3.5 0.5 0.5 0.35 8 6A6A6A
+    box -0.3 4.4 -4 0.35 0.9 0.35 A:0.9
+    casements 2.61 0.8 -3.8 0 1 2.4 1.2 1 1 1 1 F4F2EA lit 0.4 bar
+    casements 2.61 0.8 1.4 0 1 2.4 1.2 1 1 1 1 F4F2EA lit 0.4 bar
+    box 2.62 1 0 0.04 1 0.48 2A4A6A
+
+shape RG_HARBOUR_ROW
+    # A row of tall narrow harbour houses, each washed in its own colour, as at Tenby.
+    box 0 -1.2 0 4.5 1.3 12.5 7A746A
+    box 0 3.6 -9 3 3.6 2.9 E8A0A0
+    box 0 4.2 -3 3 4.2 2.9 F0D880
+    box 0 3.4 3 3 3.4 2.9 90B8D8
+    box 0 4.0 9 3 4.0 2.9 A8D0B0
+    gable 0 7.2 -9 3 2.9 1.4 0.1 4A4E58 E8A0A0
+    gable 0 8.4 -3 3 2.9 1.4 0.1 4A4E58 F0D880
+    gable 0 6.8 3 3 2.9 1.4 0.1 4A4E58 90B8D8
+    gable 0 8.0 9 3 2.9 1.4 0.1 4A4E58 A8D0B0
+    casements 3.01 1 -11.5 0 1 23 1.5 8 1 1 1.3 F4F2EA lit 0.35 bar
+    casements 3.01 3.4 -11.5 0 1 23 1.5 8 1 1 1.3 F4F2EA lit 0.3 bar
+    casements 3.01 5.4 -5.5 0 1 5 1.2 2 1 0.9 1 F4F2EA lit 0.3
+    casements 3.01 5.2 6.5 0 1 5 1.2 2 1 0.9 1 F4F2EA lit 0.3
+
+shape RG_PENTRE_IFAN
+    # Pentre Ifan: a huge capstone resting on the points of three upright stones, open sky between.
+    blob 0 -1.4 0 7 1.7 10 6E8A48 0.1 plain
+    tbox 0.8 0 -2.6 0.5 0.45 0.8 2.6 -2.6 0.15 0.15 7E7A74
+    tbox -0.9 0 -2.6 0.45 0.4 -0.9 2.6 -2.6 0.15 0.15 77736C
+    tbox 0 0 2 0.45 0.55 0 2.2 2 0.2 0.2 7E7A74
+    tbox 0 0 -3.4 0.35 0.3 0 1.9 -3.4 0.2 0.2 6E6A64
+    tbox 0 2.55 -2.2 1.1 1.2 0 3.6 -2.4 1.0 1.1 847F78
+    tbox 0 2.3 0.8 1.3 2.0 0 3.2 0.6 1.0 1.9 847F78
+    blob 3 0.2 3 0.9 0.5 1.4 7A766E 0.7 plain
+    blob -2.5 0.2 5 0.8 0.5 1 7A766E 0.7 plain
+
+shape RG_HEDGEBANK
+    # A Welsh field bank: stones set in earth, thickly grown over with grass, blackthorn and gorse.
+    tbox 0 0 0 0.75 2.5 0 0.8 0 0.45 2.5 7A6A4A
+    tbox 0 0.8 0 0.5 2.5 0 1.15 0 0.35 2.5 5E8A36
+    blob 0.62 0.3 -1.5 0.2 0.24 0.45 9A948A 0.8 plain
+    blob 0.6 0.45 0.6 0.2 0.2 0.4 8A847A 0.8 plain
+    blob 0 1.45 -1.5 0.8 0.65 1.2 3E6E28 0.6 leafy
+    blob 0 1.6 0.9 0.85 0.75 1.4 558A30 0.6 leafy
+    blob 0.45 1.75 0 0.35 0.3 0.6 F0C818 0.8 leafy
+
+shape RG_DAFFODILS
+    home place:PEMBROKESHIRE | 0.012 4 25 | country spring
+    # Rows of daffodils grown for cutting, a picker bending over them with crates.
+    repeat 4 0.9 0 0
+    box -1.4 0.14 0 0.28 0.14 3 4E7A34
+    repeat 4 0.9 0 0
+    box -1.4 0.34 0 0.22 0.06 3 F4D020
+    person 2 0 1 -90 bend woman top jacket D86820 bottom trousers 3A4A5A
+    box 2.2 0.18 -0.6 0.3 0.18 0.4 3A6AB0
+
+# ---- Mountains of Mourne ------------------------------------------------------------------------------------------
+shape RG_MOURNE_HOUSE
+    # A small whitewashed farmhouse under the mountains: one storey, slate roof, a painted door, granite corners.
+    box 0 0.03 0 2.7 0.03 5.1 8A857A
+    box 0 1.4 0 2.5 1.4 5 A
+    gable 0 2.8 0 2.5 5 1.7 0.2 B A
+    mirror
+    mirrorx
+    box 2.52 1.4 5 0.06 1.4 0.22 8E8A84
+    mirror
+    box 0 4.5 4.6 0.35 0.7 0.35 A:0.9
+    casements 2.51 0.8 -4.4 0 1 3 1.2 2 1 0.8 1 F4F2EA lit 0.4 bar
+    casements 2.51 0.8 1.4 0 1 3 1.2 2 1 0.8 1 F4F2EA lit 0.4 bar
+    box 2.52 1 0 0.04 1 0.5 B02A24
+
+shape RG_MOURNE_WALL
+    # Dry stone of grey granite laid without mortar, chest high, with a row of coping stones.
+    tbox 0 0 0 0.45 2.5 0 1.2 0 0.3 2.5 A8A49C
+    repeat 3 0 0.36 0
+    box 0.43 0.2 0 0.02 0.02 2.5 75716A
+    repeat 8 0 0 0.62
+    box 0 1.34 -2.17 0.32 0.16 0.26 96928A
+
+shape RG_MOURNE_PEAK
+    # A dark heather summit with granite tors on it, the great wall running straight up and over and a stone tower on top.
+    blob 0 -6 0 34 26 58 5E6248 0.12 plain
+    blob -6 -4 26 22 18 26 66603E 0.15 plain
+    blob -2 18 -6 7 5 9 8A8680 0.7 plain
+    blob 4 14 12 4 4 5 827E78 0.8 plain
+    tube 2 1.5 58 8 15.5 34 0.9 4 B0ACA4
+    tube 8 15.5 34 9 20.5 8 0.9 4 B0ACA4
+    tube 9 20.5 8 9 19 -16 0.9 4 B0ACA4
+    tube 9 19 -16 7 11 -44 0.9 4 B0ACA4
+    cyl 9 19.8 8 2.2 2.2 4 8 9A968E
+    spire 9 23.8 8 2.6 1.4 8 7A766F
+
+shape RG_TOR
+    # Blocks of granite weathered round, piled one on another, heather at their foot.
+    blob 0 0.4 0 2.2 1.3 2.6 8A8680 0.6 plain
+    blob 0.2 2 -0.3 1.5 0.8 1.7 93908A 0.6 plain
+    blob -0.3 3.1 0 1 0.65 1.1 86827C 0.7 plain
+    blob 1.6 0.2 2.2 1.1 0.5 1.3 7A4A78 0.8 plain
+    blob -1.4 0.2 -2.4 1.2 0.45 1.1 6A5A40 0.8 plain
+
+shape RG_ROUND_PILLARS
+    home place:MOURNE | 0.008 3 9 | country
+    # A farm gate between two stout round pillars of granite, a five-barred iron gate hung on them.
+    mirror
+    cyl 0 0 2 0.55 0.5 1.6 10 9A968E
+    mirror
+    dome 0 1.6 2 0.56 0.45 7A766F
+    repeat 5 0 0.22 0
+    tube 0 0.25 -1.45 0 0.25 1.45 0.035 4 B02A24
+    mirror
+    tube 0 0.2 1.45 0 1.2 1.45 0.04 4 B02A24
+    tube 0 0.25 -1.45 0 1.13 1.45 0.035 4 B02A24
+
+shape RG_WIRE_FENCE
+    # A sheep fence of weathered posts and two wires.
+    repeat 3 0 0 1.8
+    tube 0 0 -1.8 0 1.05 -1.8 0.05 4 6A5E4E
+    tube 0 0.55 -2.5 0 0.55 2.5 0.012 3 9A9A98
+    tube 0 0.95 -2.5 0 0.95 2.5 0.012 3 9A9A98
+
+# ---- what stands more than once -----------------------------------------------------------------------------------
+shape RG_FABOD
+    # A summer farm in a clearing: a red cabin, two grey log sheds and the fence round the yard.
+    box 0 0.03 0 7 0.05 9 6E9A44
+    box -2 1.4 -4 2.2 1.4 3 8E2E24
+    gable -2 2.8 -4 2.2 3 1.4 0.3 5A5048 8E2E24
+    box 0.22 1.3 -4 0.04 0.5 0.5 F4F2EA
+    box -3 1.1 3 1.7 1.1 2 8C8476
+    gable -3 2.2 3 1.7 2 1 0.3 706A60 8C8476
+    box 2 0.9 4.5 1.4 0.9 1.6 847C6E
+    gable 2 1.8 4.5 1.4 1.6 0.8 0.3 706A60 847C6E
+    repeat 12 0 0 1.5
+    tube 6 0 -8.5 6 1.2 -7.4 0.05 4 9A9280
+    repeat 9 0 0 2
+    tube 6 0 -8.5 6 1.3 -8.5 0.05 4 8A8272
+    animal cow 3 0 -2 40 graze coat C89A6A F0E8DC scale 0.85
+    person 1.5 0 -5 30 stand woman top shirt F0ECE4 bottom longskirt 2A3A5A hat scarf C0342A
+
+shape RG_LIME_KILN
+    # An old lime kiln: a round stone tower, broader at the foot, with a dark stoking arch.
+    cyl 0 -0.5 0 3.4 2.6 5.5 10 9A9486
+    halo 0 5.05 0 2.5 0.28 10 7A756A
+    cyl 0 5 0 1.7 1.7 0.25 10 3A352E
+    box 3.05 1 0 0.35 1.1 0.8 2A241E
+    box 3.2 2.3 0 0.3 0.22 1.1 7E786C
+    blob -1.5 0.3 3.2 1.6 0.9 1.4 6E7A46 0.7 leafy
+
+shape RG_STENNESS
+    # The tall standing stones: four thin slabs as high as a house, their tops cut aslant, sheep beneath.
+    tbox 0 0 -5 0.2 0.9 0 5.6 -4.6 0.15 0.35 6E6458
+    tbox 2.5 0 1 0.9 0.2 2.5 5 1 0.45 0.14 776C5E
+    tbox -2 0 5 0.2 0.8 -2 4.8 5.3 0.14 0.4 6A6054
+    tbox -3.5 0 -2 0.7 0.2 -3.5 2.2 -2 0.55 0.16 706658
+    animal sheep 1.5 0 -2 60 graze coat E4E0D4 2A241E
+    animal sheep -1 0 2 200 lie coat E4E0D4 2A241E
+
+shape RG_WIND_TURBINE
+    # One of the island's wind turbines: a white tower, three blades turning.
+    cyl 0 -1 0 1.1 0.6 29 10 E4E4E0
+    box 0.1 28.4 0 1.3 0.7 0.7 ECECE8
+    part turn 1.6 28.4 0 1 0 0 9 wind
+    vring 3 0 0
+    tbox 1.6 28.4 0 0.1 0.55 1.6 40 0.25 0.08 0.12 F0F0EC
+    end
+    cyl 1.5 28.0 0 0.45 0.45 0.8 8 D8D8D4
+
+shape RG_PINE_CLUMP
+    # A few wind-bent pines standing together on the rocky ground.
+    tube 0 0 -1.6 0.3 4.2 -1.8 0.16 5 8A5A3A
+    tube 0.4 0 1.2 0.2 5.4 1.4 0.2 5 8A5A3A
+    tube -0.8 0 0.2 -1 3.2 0.2 0.12 5 7A4E34
+    blob 0.3 4.8 -1.8 1.6 1 1.6 2E5434 0.5 leafy
+    blob 0.2 6.1 1.4 1.9 1.3 1.8 36603A 0.5 leafy
+    blob -1 3.8 0.2 1.3 0.9 1.3 2C4E30 0.5 leafy

@@ -1,109 +1,287 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-u.txt).
 
 place DALARNA | DALARNA | SWEDEN | MORNING | DALARNA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 56903E 649C46 4A8034
+    verge 8A7A5A
+    hills 22 8 5
+    ranges 4A6658 8AA0A8 9
+    water 3E5A6E
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.4
+    p SPRUCE 0.28 16 170
+    p PINE 0.08 20 170
+    p BIRCH 0.1 7 60
+    p COTTAGE 0.034 9 45
+    p CHURCH 0.002 30 90
+    p GRASS_TUFT 0.12 2 14
+    c 8AAA48
+    scatter RG_GARDSGARD 0.42 6.5 7 1 1
+    scatter RG_DAL_HAYBARN 0.03 12 55
+    scatter RG_HARBRE 0.014 10 28
+    scatter RG_WOODPILE 0.018 8 18
+    scatter MIDSUMMER_POLE 0.006 9 22
+    landmark RG_KLOCKSTAPEL 45 90
+    landmark RG_FABOD 20 50
+    once 4
+    landmark MIDSUMMER_POLE 10 18
+    once 3
+    landmark RG_DAL_HAYBARN 12 30
+    once 4
 
 place GOTLAND | GOTLAND | SWEDEN | NOON | GOTLAND
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 92975A 84894E A09E6A
+    verge B4AC92
+    water 2E5E82
+    hills 8 3 1
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    fields 0.35
+    p PINE 0.08 14 140
+    c 3E5E36
+    p SHRUB 0.08 4 60 0.4 0.8
+    c 6E7A48
+    p ROCK 0.08 4 50
+    c A8A294
+    p STONE_WALL 0.3 5 5 1 1
+    p SHEEP 0.04 9 50
+    p COTTAGE 0.026 10 45
+    p CHURCH 0.002 30 90
+    scatter RG_JUNIPER 0.32 6 30
+    scatter RG_PINE_CLUMP 0.09 9 45
+    scatter RG_RAUKAR 0.006 18 55
+    scatter RG_LAMBGIFT 0.018 12 40
+    scatter RG_GUTE_FLOCK 0.014 9 30
+    scatter RG_STUBBKVARN 0.005 18 60
+    landmark RG_RAUKAR 45 90
+    once 3
+    landmark RG_STUBBKVARN 22 50
+    once 4
+    landmark RG_LIME_KILN 20 60
+    once 2
+    landmark RG_LAMBGIFT 14 30
+    once 3
 
 place SCANIA | SCANIA | SWEDEN | GOLDEN | SCANIA
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 8AA648 A89E46 7A9A44
+    verge 8E7652
+    hills 4 1 0
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    fields 0.85
+    p BROADLEAF 0.04 12 150
     c 4E8440
+    p COTTAGE 0.028 10 45
+    p CHURCH 0.0025 30 100
+    p COW 0.012 14 80
+    scatter RG_PILE_ROW 0.07 7 9 0.9 1.1
+    scatter RG_SKANE_FARM 0.008 22 70
+    scatter RG_SKANE_HOUSE 0.012 11 28
+    landmark RG_ALES_STENAR 45 80
+    landmark RG_SKANE_FARM 22 45
+    once 4
+    landmark RG_SKANE_CHURCH 35 80
+    once 3
+    landmark RG_PILE_ROW 9 16
+    once 4
 
 place OSTROBOTHNIA | OSTROBOTHNIA | FINLAND | OVERCAST | VAASA
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 94A04C A89A52 829442
+    verge 7E6A4E
+    hills 1 0 0
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    fields 0.85
+    p BIRCH 0.05 14 90
+    p SPRUCE 0.04 110 200
+    p COTTAGE 0.022 11 45
+    p CHURCH 0.0015 30 100
+    p GRASS_TUFT 0.14 2 14
+    c B0A850
+    scatter RG_OST_LATO 0.14 9 90 0.9 1.1
+    scatter RG_GARDSGARD 0.08 7 7.5 1 1
+    scatter RG_OST_HOUSE 0.008 14 30
+    landmark RG_OST_BELLTOWER 50 100
+    landmark RG_OST_HOUSE 18 35
+    once 4
+    landmark RG_OST_LATO 12 25
+    once 4
+    landmark RG_MILK_STAND 6 8
+    once 3
 
 place TURKU_ARCHIPELAGO | TURKU ARCHIPELAGO | FINLAND | MORNING | PARGAS
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 6A9448 5C8640 789A52
+    verge A08478
+    water 2A5672
+    hills 9 3 2
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    bends 0.55 0.5 0.3
+    fields 0.2
+    p PINE 0.2 9 130
+    c 3A5E38
+    p BIRCH 0.07 8 60
+    p ROCK 0.09 5 60
+    c 8E7A74
+    p REEDS 0.06 8 30
+    p COTTAGE 0.022 10 40
+    p CHURCH 0.0015 30 90
+    p SAILBOAT 0.012 40 200
+    scatter RG_SKERRY 0.14 6 30
+    scatter RG_JUNIPER 0.22 6 25
+    scatter RG_PINE_CLUMP 0.16 8 40
+    scatter RG_BOATHOUSE 0.02 14 40
+    scatter RG_GARDSGARD 0.07 7 7.5 1 1
+    scatter MIDSUMMER_POLE 0.004 10 25
+    landmark RG_SKARGARD_HOUSE 16 40
+    once 4
+    landmark RG_SKERRY 14 40 2.2
+    once 4
+    landmark MIDSUMMER_POLE 10 20
+    once 2
+    landmark RG_STUBBKVARN 25 60
+    once 2
 
 place WESTFJORDS | WESTFJORDS | ICELAND | OVERCAST | ISAFJORDUR
     sea 1 0 -4
-    land 7E8A58 727E4E 8A8E60
-    hills 34 14 8
-    ranges 5E666E DDE4EA 14
+    land 7E8A52 6E7C46 8E8A5A
+    verge 6E6458
+    water 2E4E62
+    hills 16 6 4
+    ranges 4A4E50 C8D0D6 16
     drive 2 0.2 0.95 5
-    bends 0.5 0.45 0.4
+    bends 0.6 0.55 0.4
     fields 0.1
-    p ROCK 0.1 3 80
-    p SHRUB 0.08 2 50 0.3 0.6
-    c 7A7A48
+    p ROCK 0.12 4 70
+    c 4E4C46
+    p BOULDER 0.012 12 80
+    c 45443F
+    p GRASS_TUFT 0.2 2 30
+    c A89A50
+    p SHEEP 0.04 7 50
+    p COTTAGE 0.014 10 35
+    p CHURCH 0.0012 30 80
+    scatter RG_FJALL 0.014 120 230 0.8 1.2
+    scatter RG_HJALLUR 0.016 10 35
+    scatter RG_IRON_HOUSE 0.008 11 26
+    scatter RG_WIRE_FENCE 0.35 6.5 7 1 1
+    landmark RG_DYNJANDI 70 100
+    landmark RG_FJALL 100 160
+    once 4
+    landmark RG_HJALLUR 12 26
+    once 4
+    landmark TURF_HOUSE 20 40
+    once 3
 
 place ORKNEY | ORKNEY | SCOTLAND | OVERCAST | ORKNEY
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 6A9E40 5C9038 82A648
+    verge 7A7258
+    water 36586E
+    hills 9 3 2
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    bends 0.4 0.35 0.2
+    fields 0.6
+    p COTTAGE 0.02 11 50
+    p SHEEP 0.04 8 60
+    p CHURCH 0.001 30 100
+    p GRASS_TUFT 0.16 2 16
+    c 90A848
+    scatter RG_FLAG_FENCE 0.85 5.5 5.6 1 1
+    scatter RG_BLACK_CATTLE 0.05 8 30
+    scatter RG_ORK_HOUSE 0.018 11 30
+    scatter STONE_CAIRN 0.004 10 50
+    landmark RG_BRODGAR 40 70
+    landmark RG_STENNESS 18 40
+    once 3
+    landmark BROCH 40 90
+    once 2
+    landmark RG_WIND_TURBINE 60 140
+    once 4
 
 place SPEYSIDE | SPEYSIDE | SCOTLAND | GOLDEN | MORAY
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 6E9440 B09A4A 5A8438
+    verge 8A7258
+    hills 24 9 6
+    ranges 4E5E5A 8A7A8A 9
+    water 5A5A4A
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.55 0.45 0.35
+    fields 0.6
+    p BROADLEAF 0.09 9 150
+    c 5E7E38
+    p SPRUCE 0.14 40 190
+    p PINE 0.05 20 120
+    p STONE_WALL 0.3 5 5 1 1
+    p COTTAGE 0.028 10 40
+    p SHEEP 0.02 10 60
+    scatter RG_SPEY_HOUSE 0.01 11 30
+    scatter RG_CASKS 0.012 8 22
+    scatter RG_PAGODAS 0.004 30 70
+    landmark RG_CRAIGELLACHIE 30 60
+    landmark RG_PAGODAS 28 45
+    once 3
+    landmark RG_CASKS 8 16
+    once 4
+    landmark RG_SPEY_HOUSE 16 30
+    once 3
 
 place PEMBROKESHIRE | PEMBROKESHIRE | WALES | OVERCAST | PEMBROKESHIRE
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 649E42 578E3A 8A9E4A
+    verge 8E6A50
+    water 2E6274
+    hills 14 5 3
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    bends 0.6 0.5 0.35
+    fields 0.55
+    p BROADLEAF 0.02 12 120
+    c 4E7A38
+    p FLOWER_BUSH 0.08 5 25 0.6 0.9
+    c E8C018
+    p COTTAGE 0.028 10 40
+    p CHURCH 0.0015 30 90
+    p SHEEP 0.035 9 60
+    scatter RG_HEDGEBANK 0.85 5.5 5.7 1 1
+    scatter RG_PEM_COTTAGE 0.022 9 24
+    scatter RG_DAFFODILS 0.008 8 20
+    scatter RG_HARBOUR_ROW 0.004 25 60
+    landmark RG_PENTRE_IFAN 30 60
+    landmark RG_HARBOUR_ROW 22 50
+    once 3
+    landmark RG_LIME_KILN 16 45
+    once 2
+    landmark RG_PEM_COTTAGE 12 24
+    once 4
 
 place MOURNE | MOUNTAINS OF MOURNE | NORTHERN IRELAND | OVERCAST | COUNTY DOWN
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 648E44 58803C 7E8250
+    verge 76685A
+    water 34586A
+    hills 34 14 9
+    ranges 56605C 8E96A0 14
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    bends 0.55 0.5 0.45
+    fields 0.4
+    p ROCK 0.08 5 70
+    c 8A867E
+    p GRASS_TUFT 0.14 2 30
+    c 9A8A48
+    p SHRUB 0.08 6 60 0.4 0.8
+    c 6A5A48
+    p COTTAGE 0.022 10 40
+    p SHEEP 0.06 8 60
+    scatter RG_MOURNE_WALL 0.85 5.5 5.7 1 1
+    scatter RG_MOURNE_PEAK 0.006 120 230 0.9 1.4
+    scatter RG_TOR 0.05 9 60 0.8 1.8
+    scatter RG_MOURNE_HOUSE 0.014 10 26
+    landmark RG_MOURNE_PEAK 100 170
+    once 2
+    landmark RG_TOR 14 40 2.2
+    once 4
+    landmark RG_ROUND_PILLARS 6 8
+    once 4
+    landmark RG_MOURNE_HOUSE 14 30
+    once 3
