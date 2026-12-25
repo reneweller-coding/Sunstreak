@@ -164,3 +164,7 @@ walls damp 0.45 | place:KONKAN, place:COORG
 walls dust 0.3 | place:VIDARBHA, place:RAYALASEEMA
 fresh 80 | place:NILGIRIS
 walls dust 0.1 | place:KUMAON, place:NILGIRIS
+# --- Fill M05
+walls soot 0.2 | place:PITTSBURGH
+walls soot 0.15 | place:CINCINNATI, CLEVELAND
+fresh 85 | place:COLUMBUS, MINNEAPOLIS

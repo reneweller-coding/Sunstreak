@@ -1265,3 +1265,17 @@ lamp      | place:HARBIN | LAMP_CANDELABRA | reach=0
 tree      | place:CHONGQING | BANYAN
 tree      | place:HARBIN | LINDEN*2 POPLAR
 tree      | place:BEIJING | LINDEN*2 GINKGO CYPRESS
+# --- Fill M05
+tree | place:MINNEAPOLIS | LINDEN*2 MAPLE
+tree | place:CLEVELAND | MAPLE*2 LINDEN
+tree | place:CINCINNATI | PLANE GINKGO
+tree | place:COLUMBUS | MAPLE PLANE
+tree | place:PITTSBURGH | PLANE
+tree | place:HARRISBURG | PLANE*2 MAPLE
+tree | place:KANSAS_CITY | MAPLE LINDEN CHERRY
+wires | place:PITTSBURGH | tangle
+wires | place:CLEVELAND, place:CINCINNATI | loose
+wires | place:MINNEAPOLIS, place:COLUMBUS | tidy
+lamp | place:COLUMBUS | BOSTON_GAS_LAMP | reach=0.3
+lamp | place:PITTSBURGH, place:HARRISBURG | LAMP_GLOBES | reach=0
+lamp | place:CINCINNATI, place:KANSAS_CITY | LAMP_CROOK_NY | reach=1.6

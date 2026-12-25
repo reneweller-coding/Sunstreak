@@ -2,91 +2,189 @@
 
 place MINNEAPOLIS | MINNEAPOLIS | USA | MORNING | MINNESOTA
     town
-    land 7E9258 748850 88946A
+    fog 0.0005 C4D8EC
+    sea 1 0 -4
+    fresh
+    water 3A5A70
+    land 6A8C4C 5E8044 788C78
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 4 40
+    c C8AE84 5A4A40
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 14 60
+    c D8CCAC 4A4E54
+    pastel
+    p GLASS_TOWER 0.035 50 220
+    c 5A8AB0
+    p BROADLEAF 0.08 3 40
+    c 4E8840
+    p SPRUCE 0.02 6 60
+    p BIRCH 0.02 4 50
+    scatter HOT_DOG_CART 0.003 5 9
+    landmark FL_MSP_MILL 36 52
+    once 3
+    landmark FL_MSP_WITCHHAT 26 40
+    once 3
+    landmark FL_MSP_OBELISK 60 90
+    once 4
 
-place CLEVELAND | CLEVELAND | USA | GOLDEN | OHIO
+place CLEVELAND | CLEVELAND | USA | OVERCAST | OHIO
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -5
+    fresh
+    water 5A7078
+    land 708A52 66804A 7A8890
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 4 40
+    c B8BCB8 4A4E54
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 14 60
+    c D8D4C4 5A4A44
+    pastel
+    p GLASS_TOWER 0.025 50 220
+    c 6A7A88
+    p BROADLEAF 0.06 3 40
+    c 5A8A3C
+    scatter SCHOOL_BUS 0.002 7 12
+    landmark FL_CLE_TERMINAL 60 90
+    once 4
+    landmark FL_CLE_MARKET 30 44
+    once 3
+    landmark FL_CLE_LIFT 30 46
+    once 3
 
-place CINCINNATI | CINCINNATI | USA | NIGHT | OHIO
+place CINCINNATI | CINCINNATI | USA | DUSK | OHIO
     town
-    land 7E9258 748850 88946A
+    sea 1 0 -8
+    fresh
+    water 6A6A48
+    land 5E7E40 547438 6A7A60
+    ranges 3E5A34 6E8A78 7
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c 9A4434 4A4A50
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.022 50 220
+    c B0A890
+    p BROADLEAF 0.08 3 40
+    c 4A7A30
+    landmark FL_CIN_ROEBLING 44 60
+    once 3
+    landmark FL_CIN_MUSIC_HALL 26 40
+    once 3
+    landmark FL_CIN_FOUNTAIN 12 18
+    once 4
 
 place COLUMBUS | COLUMBUS | USA | MORNING | OHIO
     town
-    land 7E9258 748850 88946A
+    land 74944C 6A8844 86967A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 40
+    c 9A3E2C 4A4A50
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.022 50 220
+    c 8A9CB0
+    p BROADLEAF 0.09 3 40
+    c 6A9A3A
+    scatter SCHOOL_BUS 0.002 7 12
+    landmark FL_COL_LEVEQUE 50 70
+    once 4
+    landmark FL_COL_STATEHOUSE 34 48
+    once 3
+    landmark FL_COL_PALMHOUSE 24 36
+    once 3
 
 place PITTSBURGH | PITTSBURGH | USA | GOLDEN | PENNSYLVANIA
     town
-    land 7E9258 748850 88946A
+    sea 1 0 -10
+    fresh
+    water 3E5A50
+    land 4E7034 44642C 5A7060
+    ranges 36502C 647C6C 11
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 40
+    c B89878 4A4A50
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.03 50 220
+    c 42525E
+    p BROADLEAF 0.11 3 60
+    c 3E6A2C
+    bridges 0.3 TRUSS E8B018
+    landmark FL_PIT_SISTER 36 54
+    once 3
+    landmark FL_PIT_CATHEDRAL 50 70
+    once 4
+    landmark FL_PIT_STEPS 18 28
+    once 4
+    landmark FL_PIT_FURNACE 40 60
+    once 2
 
 place HARRISBURG | HARRISBURG | USA | HAZE | PENNSYLVANIA
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -4
+    fresh
+    water 687458
+    land 6A8844 5E7C3C 70847A
+    ranges 4A5C58 8A9CAC 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 40
+    c A8503A 4A4E54
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 14 60
+    c D8D0C0 4A4A50
+    pastel
+    p BROADLEAF 0.09 3 40
+    c 5A8A34
+    p ROCK 0.01 30 90
+    c 7A766A
+    landmark FL_HBG_CAPITOL 46 62
+    once 4
+    landmark FL_HBG_MARKET 18 28
+    once 3
+    landmark FL_HBG_PYLONS 14 20
+    once 3
 
-place KANSAS_CITY | KANSAS CITY | USA | NOON | MISSOURI
+place KANSAS_CITY | KANSAS CITY | USA | SUNSET | MISSOURI
     town
-    land 7E9258 748850 88946A
+    land 8A944C 7E8844 969C78
+    ranges 6A7C46 9AA890 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c C8A878 8A4A38
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 14 60
+    c E0CCA4 B85030
+    pastel
+    p GLASS_TOWER 0.028 50 220
+    c 8A9AA8
+    p BROADLEAF 0.08 3 40
+    c 648A30
+    p FLOWER_BUSH 0.012 3 14
+    c C8508A
+    landmark FL_KC_LIBERTY 40 56
+    once 3
+    landmark FL_KC_PLAZATOWER 20 30
+    once 3
+    landmark FL_KC_HORSEFOUNTAIN 16 24
+    once 4

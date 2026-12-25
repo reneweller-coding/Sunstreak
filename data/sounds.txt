@@ -428,3 +428,7 @@ ship_horn      | place:CHONGQING | town | any | 0.10 | 0.45 | 900
 seagulls | place:KONKAN | coast | dawn,day,dusk | 0.35 | 0.5 | 350
 tropical_birds | place:COORG, place:NILGIRIS | village,field | dawn,day | 0.6 | 0.45 | 200
 frogs | place:COORG, place:KONKAN | village,field | dusk,night | 0.5 | 0.4 | 180
+# --- Fill M05
+ship_horn      | place:CLEVELAND, place:PITTSBURGH, place:CINCINNATI | town | any | 0.10 | 0.45 | 900
+church_bells   | place:CINCINNATI, place:PITTSBURGH | town | day,dusk | 0.20 | 0.50 | 500
+market         | place:CLEVELAND, place:HARRISBURG | town | day | 0.20 | 0.35 | 180

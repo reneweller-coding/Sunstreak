@@ -525,3 +525,8 @@ SLABS    | place:KURASHIKI  | A8A49A 7C786E | size=0.7
 SLABS    | place:LHASA     | A8A49C 807C74 | size=0.6
 SETTS    | place:HARBIN    | A49C94 706862 | size=0.2
 SLABS    | place:CHONGQING | 8A8A86 6A6A66 | size=0.6
+# --- Fill M05
+BRICK    | place:COLUMBUS | A4503C 7A3426 | size=0.25
+BRICK    | place:HARRISBURG | A86850 84503E | size=0.3
+SLABS    | place:CINCINNATI | B8AC9C 908474 | size=0.8
+SETTS    | place:PITTSBURGH | 9A948A 6A665E | size=0.3

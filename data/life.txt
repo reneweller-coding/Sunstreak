@@ -355,3 +355,7 @@ shepherd | place:KUMAON | field | any | 0.07 | animal=goat
 anglers | place:KONKAN | water | any | 0.12 | sea
 boat_launch | place:KONKAN | water | any | 0.12 | sea
 chickens | place:COORG, place:NILGIRIS, place:KONKAN | village | any | 0.05
+
+# --- Fill M05
+anglers | place:PITTSBURGH, place:HARRISBURG, place:CINCINNATI | water | any | 0.08
+boat_launch | place:MINNEAPOLIS, place:CLEVELAND | water | any | 0.08

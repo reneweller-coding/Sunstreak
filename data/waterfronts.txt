@@ -327,3 +327,9 @@ place:JINZHOU | riverside | rail=parapet tree=linden
 place:LUOYANG | riverside | rail=balustrade tree=cherry
 place:NANYANG | riverside | rail=balustrade tree=maple
 place:KAIFENG | promenade | rail=balustrade tree=maple
+# --- Fill M05
+place:MINNEAPOLIS | riverside | rail=painted paint=2E4A40 tree=maple boats=LAKE_ROWBOAT
+place:CLEVELAND | harbour | rail=painted paint=404A52 tree=none
+place:CINCINNATI | riverside | rail=painted paint=2A5AA0 tree=maple width=7
+place:PITTSBURGH | riverside | rail=painted paint=E8B018 tree=maple
+place:HARRISBURG | riverside | rail=iron paint=26302C tree=plane width=8
