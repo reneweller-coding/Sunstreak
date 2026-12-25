@@ -1,88 +1,250 @@
-# Regions of countries that had too few, skeletons of the tenth round.
+# Regions of countries that had too few, skeletons of the tenth round, filled by package R23.
 
 place SERTAO | SERTAO | BRAZIL | DESERT | PERNAMBUCO
-    land B09A68 A48E5E 9C9460
+    land B8986A AA8658 9C9068
+    verge B0764C
     hills 30 12 10
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
     fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    p SHRUB 0.3 3 130 0.6 1.2
+    p BROADLEAF 0.07 7 170 0.7 1.2
+    p CACTUS 0.04 6 90 0.6 1.0
+    p FENCE 0.25 4 4 1 1
+    p COTTAGE 0.03 10 70
+    scatter FL_SRT_DRY_BRUSH 0.0155 8 22 0.8 1.3
+    scatter FL_SRT_GOAT_PEN 0.0077 9 22
+    scatter FL_SRT_CISTERN_LID 0.0077 10 22
+    scatter FL_SRT_VAQUEIROS 0.0052 8 14
+    scatter FL_SRT_DONKEY_WATER 0.0039 8 14
+    scatter FL_SRT_HOUSE 0.007 11 36
+    landmark FL_SRT_GRANITE 24 70
+    once 5
+    landmark FL_SRT_CATAVENTO 16 40
+    once 3
+    landmark FL_SRT_CHAPEL 18 45
+    once 2
+    landmark FL_SRT_GOAT_PEN 12 26
+    once 4
 
 place MINAS_COFFEE | COFFEE HILLS | BRAZIL | MORNING | MINAS GERAIS
-    land 6A9448 5E883E 8A8E50
+    land 6A9448 5E883E 9A6A40
+    verge 9A6038
     hills 40 18 12
+    ranges 7A9A6A 8AA8B0
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.7
+    p BROADLEAF 0.07 8 150
+    p EUCALYPTUS 0.04 20 160
+    p PALM 0.01 10 90
+    p FENCE 0.2 4 4 1 1
+    p COTTAGE 0.03 10 70
+    scatter FL_COF_PACK_MULE 0.0052 8 14
+    scatter FL_COF_BUSH_ROWS 0.0168 9 30
+    scatter FL_COF_SACKS 0.0060 8 14
+    scatter FL_COF_CHEESE_STALL 0.0048 8 12
+    scatter FL_COF_GATE 0.0072 8 10
+    scatter FL_COF_HOUSE 0.006 12 40
+    scatter FL_COF_SLOPE 0.004 40 130 0.8 1.3
+    landmark FL_COF_FAZENDA 22 50
+    once 2
+    landmark FL_COF_DRYING_YARD 14 30
+    once 3
+    landmark FL_COF_SLOPE 24 60
+    once 5
+    landmark FL_COF_TULHA 16 40
+    once 2
 
 place PARANA_PINES | ARAUCARIA FOREST | BRAZIL | MIST | PARANA
-    land 5E9A42 6AA44C 548A3A
+    fog 0.0009
+    land 5A8A52 4E7E4A 7E9480
+    verge 8A5A40
     hills 18 6 4
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p PINE 0.24 9 170 0.8 1.3
+    p BROADLEAF 0.06 8 130
+    p FENCE 0.2 4 4 1 1
+    p COTTAGE 0.03 10 70
+    scatter FL_ARA_WOODPILE 0.0100 9 20
+    scatter FL_ARA_PINHAO_STALL 0.0071 8 12
+    scatter FL_ARA_MATE_BUNDLES 0.0071 8 18
+    scatter FL_ARA_PICKET 0.0114 8 11
+    scatter FL_ARA_HOUSE 0.007 12 36
+    scatter FL_ARA_POLISH_WAGON 0.0043 8 14
+    scatter FL_ARA_CANDELABRA 0.006 14 90 0.7 1.2
+    landmark FL_ARA_CANDELABRA 12 30
+    once 6
+    landmark FL_ARA_WOOD_CHURCH 22 55
+    once 2
+    landmark FL_ARA_BARBAQUA 16 40
+    once 3
 
 place RECONCAVO | RECONCAVO | BRAZIL | TROPICAL | BAHIA
-    land 5E9A42 6AA44C 548A3A
+    sea 0 1 -5
+    fresh
+    water 4A7068
+    land 4E8A38 5E963E 6A6236
+    verge 5A3E2A
     hills 18 6 4
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p PALM 0.1 6 130
+    p BROADLEAF 0.1 7 150
+    p BANANA 0.03 6 40
+    p BOAT 0.008 30 130
+    p FENCE 0.15 4 4 1 1
+    p COTTAGE 0.035 9 60
+    scatter FL_REC_SAMBA_RING 0.0044 8 13
+    scatter FL_REC_TOBACCO_LINES 0.0108 9 20
+    scatter FL_REC_DENDE_SELLER 0.0092 8 12
+    scatter FL_REC_CLAY_POTS 0.0092 8 13
+    scatter FL_REC_CANE_BULLOCKS 0.0062 8 14
+    scatter FL_REC_HOUSE 0.012 10 30
+    landmark FL_REC_CONVENT 26 50
+    once 2
+    landmark FL_REC_TOBACCO_BARN 18 40
+    once 3
+    landmark FL_REC_STILL_CHIMNEY 16 45
+    once 3
 
 place ACRE | ACRE | BRAZIL | HAZE | ACRE
-    land 3E7E34 38742E 4A863C
+    land 5E8E34 4A7C2E A8603A
+    verge 9A5A3C
+    road 8A5A44 8A5A44
     hills 16 6 4
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    fields 0.45
+    p JUNGLE_TREE 0.14 30 170
+    p PALM 0.05 6 80
+    p BANANA 0.04 5 40
+    p FERN 0.08 2 20
+    p FENCE 0.3 4 4 1 1
+    p COTTAGE 0.025 10 60
+    scatter FL_ACR_NUT_PILE 0.0083 8 13
+    scatter FL_ACR_RUBBER_TREE 0.0124 8 22
+    scatter FL_ACR_MANIOC_FLOUR 0.0069 10 22
+    scatter FL_ACR_STUMP_LOGS 0.0069 8 16
+    scatter FL_ACR_MUD_PICKUP 0.0055 8 10
+    scatter FL_ACR_HOUSE 0.009 11 34
+    landmark FL_ACR_NUT_GIANT 22 70
+    once 6
+    landmark FL_ACR_STILT_SCHOOL 16 35
+    once 2
+    landmark FL_ACR_GEOGLYPH_TOWER 24 45
+    once 2
 
-place MARAJO | MARAJO ISLAND | BRAZIL | RAIN | PARA
-    land 6E9A48 62903E 82A452
+place MARAJO | MARAJO ISLAND | BRAZIL | TROPICAL | PARA
+    sea 1 0 -2
+    fresh
+    water 7A7A5A 0.6
+    rain 0.2
+    land 6E9A48 5E8E3E 8AAA50
     hills 1 0 0 0.4
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    fields 0.5
+    p REEDS 0.15 3 60
+    p PALM 0.16 7 130
+    p BROADLEAF 0.05 12 160
+    p FENCE 0.25 4 4 1 1
+    p COTTAGE 0.025 10 60
+    scatter FL_MRJ_FLOODED_MEADOW 0.0160 8 28 0.9 1.4
+    scatter FL_MRJ_IBISES 0.0080 8 22
+    scatter FL_MRJ_BUFFALO_HERD 0.0080 9 24
+    scatter FL_MRJ_MARAJOARA_STALL 0.0046 8 12
+    scatter FL_MRJ_BUFFALO_RIDER 0.0034 8 12
+    scatter FL_MRJ_HOUSE 0.007 11 36
+    landmark FL_MRJ_CORRAL_STILTS 14 35
+    once 4
+    landmark FL_MRJ_JOANES_RUIN 20 45
+    once 2
+    landmark FL_MRJ_FISH_WEIR 14 30
+    once 2
 
 place GOIAS | GOIAS | BRAZIL | GOLDEN | GOIAS
-    land AE9E5C A09250 B8A868
+    land B8A260 A89452 B06C3E
+    verge A86E46
     hills 10 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.6
+    p BROADLEAF 0.18 8 160 0.7 1.2
+    p SHRUB 0.08 6 80 0.6 1.0
+    p PALM 0.015 10 120
+    p TERMITE_MOUND 0.03 7 60 0.6 1.1
+    c A8603A
+    p GRASS_TUFT 0.2 2 50
+    p FENCE 0.2 4 4 1 1
+    p COTTAGE 0.03 10 60
+    scatter FL_GOI_TERMITES 0.0162 8 24 0.8 1.4
+    scatter FL_GOI_CERRADO_GROVE 0.0100 10 30 0.8 1.2
+    scatter FL_GOI_PEQUI_STALL 0.0050 8 12
+    scatter FL_GOI_SEED_SACKS 0.0050 8 15
+    scatter FL_GOI_HORSE_CART 0.0037 8 14
+    scatter FL_GOI_HOUSE 0.007 11 34
+    landmark FL_GOI_VEREDA 16 45
+    once 4
+    landmark FL_GOI_ROSARIO_CHURCH 26 55
+    once 2
+    landmark FL_GOI_SILOS 40 100
+    once 3
 
 place SANTA_CATARINA | SANTA CATARINA VALLEYS | BRAZIL | MORNING | SANTA CATARINA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4E9A3A 62AA44 468A36
+    verge 7A8A4A
+    hills 26 12 8
+    ranges 4A7A50 6A94A0
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
+    bends 0.5 0.45 0.4
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p BROADLEAF 0.08 9 150
+    p PINE 0.015 30 160
+    p FLOWER_BUSH 0.07 4 25
+    p PALM 0.012 8 50
+    p FENCE 0.15 4 4 1 1
+    p COTTAGE 0.035 9 55
+    p CHURCH 0.003 14 40
+    scatter FL_SCV_WOOD_OVEN 0.0052 9 16
+    scatter FL_SCV_FLOWER_GARDEN 0.0166 8 14
+    scatter FL_SCV_PRESERVE_STALL 0.0076 8 12
+    scatter FL_SCV_BIKE_FARMER 0.0045 8 12
+    scatter FL_SCV_MAILBOX_SHELTER 0.0061 8 11
+    scatter FL_SCV_HOUSE 0.014 10 34
+    landmark FL_SCV_HALF_TIMBER_FARM 16 36
+    once 4
+    landmark FL_SCV_CHURCH 20 45
+    once 3
+    landmark FL_SCV_COVERED_BRIDGE 14 30
+    once 2
 
 place PAMPA_GAUCHO | GAUCHO PAMPA | BRAZIL | GOLDEN | RIO GRANDE DO SUL
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 8AA44E 7C9642 A8A862
+    hills 6 2 1
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
     fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    p BROADLEAF 0.03 14 170
+    p FENCE 0.45 4 4 1 1
+    p SHEEP 0.04 8 80
+    p HORSE 0.012 10 80
+    p COTTAGE 0.012 12 60
+    scatter FL_GAU_SHEEP 0.0138 9 34
+    scatter FL_GAU_RHEAS 0.0083 10 40
+    scatter FL_GAU_SADDLE_RAIL 0.0069 8 12
+    scatter FL_GAU_MATE_CIRCLE 0.0055 8 14
+    scatter FL_GAU_HORSEMAN 0.0055 8 18
+    scatter FL_GAU_HOUSE 0.005 12 40
+    scatter FL_GAU_OMBU 0.004 14 60 0.8 1.1
+    landmark FL_GAU_OMBU 12 30
+    once 4
+    landmark FL_GAU_STONE_CORRAL 14 35
+    once 4
+    landmark FL_GAU_ESTANCIA 26 60
+    once 2
+    landmark FL_GAU_SHEARING_SHED 18 45
+    once 2

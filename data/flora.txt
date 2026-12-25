@@ -980,3 +980,44 @@ p | PALM | place:DENKALIA | doum palm | 1
 p | BROADLEAF | place:ARSI | juniper | 1
 p | SHRUB | place:BARI_COAST | frankincense | 0.4
 p | SHRUB | place:BARI_COAST | thornbush | 0.6
+
+# --- Fill R23
+species | caatinga thorn | GNARL    |  4.6 |  4.6 | 1.0 | a49c90 | 8c906c | evergreen
+species | caatinga scrub | SHRUB    |  2.2 |  2.4 | 0.3 | b0a89c | 90906e | evergreen
+species | juazeiro       | DOME     |  6.5 |  7.5 | 1.6 | 7a7266 | 3c7030 | evergreen
+species | xiquexique     | OCOTILLO |  2.6 |  2.0 | 0.2 | 5a7a54 | 5e8a62 | evergreen
+species | cerrado tree   | GNARL    |  5.2 |  5.4 | 1.4 | 6a4c38/4a3426 | 6c7c30 | evergreen
+species | pequi          | SPREAD   |  7.0 |  8.0 | 1.8 | 70604c | 4e6e2a | evergreen
+species | jackfruit      | OVAL     |  9.0 |  6.0 | 2.5 | 6a5a4a | 1f4e22 | evergreen
+species | brazil nut     | UMBRELLA | 30.0 | 14.0 | 20  | 8a7a68 | 2a5a28 | evergreen
+p | BROADLEAF | place:SERTAO | caatinga thorn | 0.7
+p | BROADLEAF | place:SERTAO | juazeiro | 0.3
+p | SHRUB | place:SERTAO | caatinga scrub | 1
+p | CACTUS | place:SERTAO | xiquexique | 1
+p | BROADLEAF | place:MINAS_COFFEE | yellow ipe | 0.25
+p | BROADLEAF | place:MINAS_COFFEE | mango | 0.45
+p | BROADLEAF | place:MINAS_COFFEE | silk cotton | 0.3
+p | EUCALYPTUS | place:MINAS_COFFEE | blue gum | 1
+p | BROADLEAF | place:PARANA_PINES | cerrado tree | 0.1
+p | BROADLEAF | place:PARANA_PINES | yellow ipe | 0.2
+p | BROADLEAF | place:PARANA_PINES | camphor | 0.7
+p | PALM | place:RECONCAVO | oil palm | 0.75
+p | PALM | place:RECONCAVO | coconut palm | 0.25
+p | BROADLEAF | place:RECONCAVO | jackfruit | 0.4
+p | BROADLEAF | place:RECONCAVO | mango | 0.6
+p | JUNGLE_TREE | place:ACRE | brazil nut | 0.35
+p | JUNGLE_TREE | place:ACRE | kapok | 0.35
+p | JUNGLE_TREE | place:ACRE | rubber tree | 0.3
+p | PALM | place:MARAJO | areca palm | 0.6
+p | PALM | place:MARAJO | buriti | 0.4
+p | BROADLEAF | place:MARAJO | mango | 1
+p | BROADLEAF | place:GOIAS | cerrado tree | 0.75
+p | BROADLEAF | place:GOIAS | pequi | 0.25
+p | SHRUB | place:GOIAS | thornbush | 1
+p | PALM | place:GOIAS | buriti | 1
+p | BROADLEAF | place:SANTA_CATARINA | jacaranda | 0.2
+p | BROADLEAF | place:SANTA_CATARINA | camphor | 0.8
+p | FLOWER_BUSH | place:SANTA_CATARINA | hydrangea | 0.7
+p | FLOWER_BUSH | place:SANTA_CATARINA | azalea | 0.3
+p | BROADLEAF | place:PAMPA_GAUCHO | willow | 0.3
+p | BROADLEAF | place:PAMPA_GAUCHO | ceibo | 0.7

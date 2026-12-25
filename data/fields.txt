@@ -621,3 +621,14 @@ place:KAYES                        | patchwork | 30-60   | 40-80   | 0.45 | none
 place:LIPTAKO                      | patchwork | 40-80   | 50-100  | 0.20 | fence
 place:MARITIME_GUINEA              | paddies   | 20-40   | 20-45   | 0.60 | bund
 place:UPPER_GUINEA                 | patchwork | 30-70   | 40-90   | 0.50 | trees
+
+# --- Fill R23
+place:SERTAO                       | patchwork | 40-90   | 50-100  | 0.30 | fence
+place:MINAS_COFFEE                 | open      | 90-200  | 90-200  | 0.75 | track
+place:PARANA_PINES                 | patchwork | 80-180  | 90-200  | 0.55 | trees
+place:RECONCAVO                    | patchwork | 30-70   | 30-80   | 0.45 | trees
+place:ACRE                         | open      | 120-260 | 80-180  | 0.50 | fence
+place:MARAJO                       | open      | 100-240 | 90-200  | 0.50 | fence
+place:GOIAS                        | giant     | 400-800 | 300-600 | 0.60 | track
+place:SANTA_CATARINA               | patchwork | 30-80   | 40-90   | 0.60 | bund
+place:PAMPA_GAUCHO                 | open      | 200-400 | 200-400 | 0.75 | fence

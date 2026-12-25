@@ -517,3 +517,10 @@ kora           | place:KAYES, place:UPPER_GUINEA | village | dusk,night | 0.25 |
 frogs          | place:MARITIME_GUINEA | village,field | dusk,night | 0.6 | 0.45 | 300
 tropical_birds | place:MARITIME_GUINEA | village,field | dawn,day | 0.5 | 0.45 | 250
 rooster        | place:DAMAGARAM, place:OUADDAI, place:UPPER_GUINEA | village | dawn | 0.4 | 0.5 | 300
+
+# --- Fill R23
+sheep_bells    | place:SERTAO, place:PAMPA_GAUCHO | village,field | dawn,day,dusk | 0.25 | 0.45 | 220
+frogs          | place:MARAJO | village,field | dusk,night | 0.6 | 0.45 | 300
+tropical_birds | place:ACRE, place:MARAJO, place:RECONCAVO | village,field | dawn,day | 0.5 | 0.45 | 250
+rooster        | place:SERTAO, place:MINAS_COFFEE, place:SANTA_CATARINA | village | dawn | 0.35 | 0.5 | 300
+desert_wind    | place:PAMPA_GAUCHO | field | day,dusk | 0.25 | 0.4 | 500

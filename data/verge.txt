@@ -326,3 +326,17 @@ dry grass | place:IFOGHAS, place:TAGANT | all | tuft_dry | 0.15
 river reeds | place:KAYES, place:UPPER_GUINEA | all | reeds | 0.4 | wet
 pond lilies | place:LIPTAKO | all | lilies | 0.4
 elephant grass | place:UPPER_GUINEA | 8-2 | pampas | 0.15
+
+# --- Fill R23
+dry tufts | place:SERTAO | all | tuft_dry | 0.3
+red flowers of the thorn | place:SERTAO | all | flowers_red | 0.04
+road grass | place:MINAS_COFFEE | all | grass_green | 0.35
+araucaria ferns | place:PARANA_PINES | all | fern | 0.3
+winter blue | place:PARANA_PINES | all | flowers_blue | 0.12
+wet reeds | place:MARAJO | all | reeds | 0.35
+lilies of the flood | place:MARAJO | all | lilies | 0.3
+cerrado grass | place:GOIAS | all | grass_gold | 0.5
+garden edge | place:SANTA_CATARINA | all | flowers_pink | 0.1
+valley lilies | place:SANTA_CATARINA | all | flowers_white | 0.08
+campo grass | place:PAMPA_GAUCHO | all | grass_green | 0.5
+campo flowers | place:PAMPA_GAUCHO | all | flowers_yellow | 0.05

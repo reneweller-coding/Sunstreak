@@ -261,3 +261,8 @@ walls damp 0.5 | place:MARITIME_GUINEA
 fresh 75 | place:DAMAGARAM, place:KAYES
 fresh 70 | place:TAGANT
 cars 85 0.5 | place:TIBESTI, place:IFOGHAS
+
+# --- Fill R23
+walls dust 0.7 | place:SERTAO
+walls damp 0.4 | place:MARAJO, place:ACRE
+fresh 85 | place:SANTA_CATARINA
