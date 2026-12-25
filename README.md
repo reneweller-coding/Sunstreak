@@ -111,7 +111,8 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 - **Motorways and avenues.** 92 motorways in 55 countries, chosen at forks beside the road through the next place,
   with two carriageways, noise barriers, bridges, exits and rest areas as the country has them; and avenues with palms,
   trees or painted kerbs in 250 cities.
-- **Four cars and seven motorcycles** to drive, from a 125 to a supersport machine.
+- **Four cars and ten motorcycles** to drive, from a 125 to a supersport machine, four of them V-twins for the long road:
+  cruiser, bobber, long-fork chopper and bagger.
 - **Traffic with mass.** Each country's everyday mix of cars and paints, its lorries, buses, taxis and tuk-tuks, and as
   many two-wheelers as belong there, some with a second rider or a load. In a crash scooters fall
   and their riders come off, cars spin and stop with their hazard lights on, and the traffic brakes or goes round.
@@ -278,8 +279,9 @@ VIBRATION; on the Deck through Steam Input).
 
 Unlocks: the SPARROW (light, revvy four-cylinder) after 30 km, the VORTEX (V12, the fastest car) after 100 km or a title, the
 KESTREL (a turbocharged rally hatchback that keeps its grip on gravel and sand) after 40 countries. Of the motorcycles
-the WREN 125 and the SHRIKE (a naked twin) are there from the start; the RAVEN (a V-twin chopper) comes after 60 km, the
-SANDPIPER (an enduro, at home off the road) after 15 countries, the WAGTAIL (a supermoto) after 2 km of drifts, the ALBATROSS
+the WREN 125, the SHRIKE (a naked twin) and the VULTURE (a V-twin chopper with a long fork) are there from the start; the
+MAGPIE (a stripped V-twin bobber) comes after 40 km, the RAVEN (a V-twin cruiser) after 60 km, the CONDOR (a big V-twin
+with fairing and cases, made for crossing continents) after 30 countries, the SANDPIPER (an enduro, at home off the road) after 15 countries, the WAGTAIL (a supermoto) after 2 km of drifts, the ALBATROSS
 (a touring enduro) after 60 countries and the NEEDLETAIL (a supersport machine, the fastest of all) after 200 km or a title.
 On a motorcycle the decal's colour is that of the leathers, a crash throws the rider, who is back in the saddle two seconds
 later, and rivals hold back for a slower machine. The GARAGE dresses
@@ -607,7 +609,7 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --sound-test NAME FILE.wav    testing: write a sound of the places to a file and end; the names mix (several at
                                   once) and list (print the names, no file) are special
     --own-traffic                 testing: every vehicle is one of the place's own, where it has any
-    --car 0..10                   the vehicle: 0 to 3 the cars, 4 to 10 the motorcycles
+    --car 0..13                   the vehicle: 0 to 3 the cars, 4 to 13 the motorcycles
     --camera 0..4                 chase, far, bumper or cockpit camera; 4 from above (screenshots)
     --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway|village|mark:NAME:METRES
                                   (or railway, railway-end, each with :METRES if wanted)
