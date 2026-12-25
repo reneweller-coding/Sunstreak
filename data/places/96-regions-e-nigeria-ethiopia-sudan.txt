@@ -1,103 +1,258 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-e.txt).
 
 place HAUSALAND | HAUSALAND | NIGERIA | HAZE | KATSINA
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
+    land C09A5C B08A52 C8AA70
+    verge B07A48
+    hills 3 1 0
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
+    fields 0.6 C8B060 A89050 B87C4C
+    p BAOBAB 0.008 14 160
+    p BROADLEAF 0.05 12 150
+    c 4A7A34
+    p ACACIA 0.02 10 160
+    p SHRUB 0.08 2 80 0.4 0.8
     c 8A8A50
+    p HUT 0.03 9 70
+    p MOSQUE 0.002 45 180
+    landmark RG_GOBARAU_MINARET 60 110
+    landmark RG_HAUSA_MOSQUE 24 50
+    once 3
+    landmark RG_HAUSA_COMPOUND 13 30
+    c C08A50 A8925A
+    once 4
+    landmark RG_DYE_PITS 9 20
+    once 2
+    landmark RG_HAUSA_GRANARIES 9 18
+    once 4
 
 place JOS_PLATEAU | JOS PLATEAU | NIGERIA | MORNING | PLATEAU
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 6A9646 7C9E4C 8A7E56
+    verge 9A6440
+    hills 22 7 5
+    ranges 6A7E6A 9AAAB0 6
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
+    fields 0.5 6A9A48 9AA850 8A6040
+    p BOULDER 0.05 7 110 0.8 2.2
+    p ROCK 0.05 4 70
+    p GRANITE_DOME 0.003 120 320 0.25 0.5
+    p GRASS_TUFT 0.2 1 40
+    p BROADLEAF 0.04 8 150
     c 4E8440
+    p EUCALYPTUS 0.03 14 120
+    p HUT 0.018 9 70
+    landmark RG_RIYOM_ROCK 40 100
+    once 2
+    landmark RG_TIN_POND 14 35
+    once 3
+    landmark RG_PLATEAU_ROUND_HOUSE 13 30
+    c 9A6A48 8A7440
+    once 4
+    landmark RG_EUPHORBIA_HEDGE 8 12
+    once 4
+    landmark RG_POTATO_STALL 8 9
+    once 3
 
 place NIGER_DELTA | NIGER DELTA | NIGERIA | HAZE | BAYELSA
-    land 6E9A48 62903E 82A452
-    hills 1 0 0 0.4
-    drive 2 0.2 0.95 5
-    bends 0.25 0.2 0.05
-    fields 0.35
+    sea 1 0 -2
+    fresh
+    water 5A5A3A 0.8
+    land 3E7A32 36702C 4E8438
+    verge 8A5A3A
+    hills 1 0 0 0.3
+    drive 2 0.2 0.93 6
+    bends 0.3 0.25 0.05
+    fields 0.15 5E9A40 4E8A38 7A6A40
     p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    p PALM 0.12 5 110
+    p JUNGLE_TREE 0.14 12 160
+    p BANANA 0.07 4 45
+    p HUT 0.04 9 45
+    landmark RG_DELTA_STILT_HOUSE 12 28
+    c 3A8AA8 8A4A34
+    once 4
+    landmark RG_PALM_OIL_PRESS 9 20
+    once 3
+    landmark ZINC_ROOF_HOUSE 14 30
+    c 8AB8A8
+    once 3
 
 place OMO_VALLEY | OMO VALLEY | ETHIOPIA | GOLDEN | JINKA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    land B08A52 A27C48 BC9A5E
+    verge A85A34
+    road 8A5A40 8A5A40
+    hills 14 4 3
+    ranges 7A6A5A A898A0 7
+    drive 2 0.15 0.92 5
+    bends 0.35 0.35 0.3
+    fields 0.18 C0A058 A8904C 9A6A40
+    p ACACIA 0.09 7 170
+    p GRASS_TUFT 0.3 1 50
+    p SHRUB 0.12 3 90 0.6 1.2
+    c 7A8044
+    p TERMITE_MOUND 0.015 7 80 1.2 2.2
+    p HUT 0.014 10 80
+    p COW 0.015 9 90
+    v 1
+    landmark RG_TERMITE_SPIRES 16 45
+    once 4
+    landmark RG_THORN_KRAAL 12 28
+    once 4
+    landmark RG_ARI_HOUSE 13 30
+    c 8A6038 B09458
+    once 3
+    landmark RG_OMO_GRANARY 9 18
+    once 3
 
 place TIGRAY | TIGRAY | ETHIOPIA | GOLDEN | MEKELE
     local ትግራይ
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land A8885A 9C7A50 B4986A
+    verge A07A54
+    hills 40 14 12
+    ranges 9A6A4A B89890 9
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
+    fields 0.45 C8AA58 B89848 A06A44
+    p SHRUB 0.14 3 90 0.5 1
     c 7E8452
-    p ROCK 0.06 3 80
+    p ROCK 0.08 3 90
+    p BOULDER 0.02 8 100
+    p PRICKLY_PEAR 0.03 5 60
+    p EUCALYPTUS 0.02 10 120
+    p HUT 0.02 9 70
+    p CHURCH 0.002 40 160
+    landmark RG_GHERALTA_PINNACLE 80 170
+    once 3
+    landmark RG_TIGRAY_CHURCH 22 55
+    once 2
+    landmark RG_HIDMO_HOUSE 12 28
+    c A8906C 8A6A4A
+    once 4
+    landmark RG_SALT_CAMELS 8 11
+    once 2
 
 place LAKE_TANA | LAKE TANA | ETHIOPIA | MORNING | BAHIR DAR
     local ጣና ሐይቅ
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    sea 0 1 -3
+    fresh
+    water 4A7A86 0.6
+    land 649A40 74A646 8A8A48
+    verge 8A5034
+    hills 6 2 1
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.15
+    fields 0.6 8AB448 C8B458 7A5A3A
+    p BROADLEAF 0.07 8 150
+    c 3E7434
+    p EUCALYPTUS 0.07 10 120
+    p REEDS 0.06 3 40
+    p HUT 0.022 9 60
+    p CHURCH 0.0015 45 150
+    landmark RG_TANA_ISLAND_CHURCH 50 110
+    once 2
+    landmark RG_TANA_CHURCH 24 55
+    once 2
+    landmark RG_TANA_HOUSE 12 28
+    c 9A7450 A8904E
+    once 4
 
 place SIDAMA | SIDAMA | ETHIOPIA | MORNING | HAWASSA
     local ሲዳማ
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
+    land 4E8C38 468434 66983E
+    verge 9A4E30
+    road 7A625A 7A625A
+    hills 22 9 6
+    ranges 5A7A5A 90A8A8 6
+    drive 2 0.2 0.93 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.3 5A9A3E 7AAA44 8A5034
+    p BANANA 0.14 6 70
+    p BROADLEAF 0.12 8 160
+    c 3A7030
+    p BUSH 0.1 4 60
+    c 3E7430
+    p HUT 0.028 10 65
+    landmark RG_GREAT_SIDAMA_HOUSE 30 60
+    once 3
+    landmark RG_SIDAMA_HOUSE 13 28
+    c B89458 9A7C46
+    once 4
+    landmark RG_ENSET_GARDEN 9 14
+    once 4
 
 place NUBIA | NUBIA | SUDAN | GOLDEN | DONGOLA
     local النوبة
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    sea 1 0 -3
+    fresh
+    water 4A6A6A 0.6
+    land C49A62 B88E58 CCA870
+    verge C09A68
+    hills 6 2 1
+    drive 2 0.3 0.97 5
+    bends 0.25 0.25 0.1
+    fields 0.3 7AA844 C8B458 9A7A4C
+    p DATE_PALM 0.12 5 70
+    p ROCK 0.05 8 120
+    p SHRUB 0.05 3 70 0.4 0.8
+    c 7A8A50
+    p ADOBE 0.02 9 60
+    p MOSQUE 0.0015 45 180
+    landmark RG_DEFFUFA 80 160
+    landmark STEEP_PYRAMIDS 90 180
+    landmark RG_NUBIAN_HOUSE 13 30
+    c E8E0CC 2A6A9A
+    once 4
+    landmark RG_PUMP_CANAL 9 18
+    once 3
 
 place KASSALA | KASSALA | SUDAN | GOLDEN | KASSALA
     local كسلا
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
-    drive 2 0.2 0.95 5
+    land BC9A62 AE8C58 C6A872
+    verge B8905C
+    hills 3 1 0
+    drive 2 0.25 0.95 5
     bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
+    fields 0.35 6A9A40 8AAA48 A0784C
+    p BROADLEAF 0.09 7 90
+    c 3A6E30
+    p BANANA 0.07 6 60
+    p PALM 0.02 8 90
+    p ACACIA 0.03 12 160
+    p SHRUB 0.06 3 80 0.4 0.8
     c 8A8A50
+    p HUT 0.016 10 70
+    p ADOBE 0.012 10 70
+    p MOSQUE 0.002 50 180
+    landmark RG_TAKA_PEAKS 110 200
+    landmark RG_KASSALA_HOUSE 13 30
+    c C89C6A 7A5A3A
+    once 3
+    landmark RG_BEJA_TENT 13 32
+    c A88A50 8A7440
+    once 4
+    landmark RG_JEBENA_STALL 8 9
+    once 3
 
 place GEZIRA | GEZIRA | SUDAN | HAZE | WAD MADANI
     local الجزيرة
-    land 82A44E 769844 94AC58
-    hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    land 8E7A52 847048 9A8660
+    verge 8A7450
+    hills 0 0 0
+    drive 2 0.35 0.97 5
+    bends 0.15 0.15 0.0
+    fields 0.95 6E9A40 C8B460 E0DCC8
+    p BROADLEAF 0.015 10 150
+    c 4E7A40
+    p ACACIA 0.012 12 180
+    p ADOBE 0.012 14 90
+    p MOSQUE 0.0012 60 200
+    landmark RG_GEZIRA_REGULATOR 25 45
+    once 3
+    landmark RG_GEZIRA_HOUSE 13 30
+    c 9A7A52 6A5238
+    once 4
+    landmark RG_GEZIRA_CANAL 8 16
+    once 4
+    landmark RG_COTTON_SACKS 9 16
+    once 2

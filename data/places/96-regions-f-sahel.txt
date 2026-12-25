@@ -1,101 +1,229 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-f.txt).
 
 place DOGON | DOGON COUNTRY | MALI | GOLDEN | BANDIAGARA
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
-    drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
+    land C09464 B48858 C8A070
+    verge A8704C
+    hills 26 10 8
+    ranges 9A6A4A B89890 8
+    drive 2 0.2 0.93 5
+    bends 0.45 0.4 0.35
+    fields 0.4 6AA040 C8A858 A07044
+    p BAOBAB 0.015 9 110
+    p SHRUB 0.1 3 80 0.5 1
     c 7E8452
-    p ROCK 0.06 3 80
+    p BOULDER 0.03 7 90
+    p HUT 0.022 9 60
+    landmark RG_DOGON_CLIFF 90 160
+    once 2
+    landmark DOGON_GRANARIES 13 32
+    once 4
+    landmark TOGU_NA 10 22
+    once 3
+    landmark RG_ONION_GARDENS 8 14
+    once 4
 
 place INNER_NIGER_DELTA | INNER NIGER DELTA | MALI | HAZE | MOPTI
-    land 6E9A48 62903E 82A452
-    hills 1 0 0 0.4
+    sea 1 0 -2
+    fresh
+    water 6A7258 0.7
+    land 8AA24E 7C9646 A0A860
+    verge A8885C
+    hills 0 0 0
     drive 2 0.2 0.95 5
-    bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    bends 0.2 0.15 0.0
+    fields 0.55 7AB040 A8C050 8A7450
+    p REEDS 0.2 3 70
+    p GRASS_TUFT 0.2 1 40
+    p PALM 0.012 10 130
+    p COW 0.025 9 90
+    v 1
+    p HUT 0.018 9 60
+    landmark RG_DELTA_MOSQUE 35 70
+    once 2
+    landmark RG_DELTA_BANCO_HOUSE 13 30
+    c B08A5E 8A7040
+    once 4
+    landmark RG_FULANI_HUT 12 28
+    c B89C58 7A5A38
+    once 3
+    landmark RG_BOURGOU_STACKS 9 18
+    once 3
 
 place SIKASSO | SIKASSO | MALI | GOLDEN | SIKASSO
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land 7C9A40 6E8C38 96A04A
+    verge B0522E
+    road 7A605A 7A605A
+    hills 9 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.45 5A9A38 B8C050 A0522E
+    p BROADLEAF 0.14 6 150
+    c 2F6A2C
+    p BROADLEAF 0.05 8 100
+    c 4E8440
+    p PALM 0.015 10 130
+    p HUT 0.02 9 65
+    landmark RG_SIKASSO_TATA 35 60
+    landmark RG_MISSIRIKORO 90 160
+    landmark RG_SENUFO_HOUSE 13 30
+    c A85A36 A8904E
+    once 4
+    landmark RG_MANGO_STALL 8 9
+    once 3
 
 place MOSSI_PLATEAU | MOSSI PLATEAU | BURKINA FASO | HAZE | OUAHIGOUYA
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
+    land B87C4C AC7244 C28A58
+    verge A45E38
+    hills 2 1 0
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
+    fields 0.4 C8A850 8A9A44 9A5E38
+    p BAOBAB 0.007 12 150
+    p ACACIA 0.035 9 160
+    p SHRUB 0.08 3 80 0.4 0.8
     c 8A8A50
+    p HUT 0.025 10 70
+    landmark RG_BARRAGE_GARDEN 22 45
+    once 3
+    landmark RG_MOSSI_COMPOUND 13 32
+    c A86A42 B89C58
+    once 4
+    landmark RG_STONE_BUNDS 8 14
+    once 4
 
 place BANFORA | BANFORA | BURKINA FASO | GOLDEN | CASCADES
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land 6E9A3A 628C34 869E46
+    verge A8522E
+    hills 12 4 3
+    ranges 6A7A62 A0A8A0 6
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.35 0.3 0.2
+    fields 0.75 6AAE38 8ABC40 9A5A34
+    p PALM 0.05 8 130
+    p BROADLEAF 0.08 8 150
+    c 3A7430
+    p HUT 0.016 10 70
+    landmark RG_FABEDOUGOU_DOMES 40 90
+    landmark RG_KARFIGUELA_FALLS 55 100
+    landmark RG_BANFORA_HOUSE 13 30
+    c A85634 8A7440
+    once 3
+    landmark RG_CANE_STALL 8 9
+    once 3
 
 place AIR_MOUNTAINS | AIR MOUNTAINS | NIGER | GOLDEN | AGADEZ
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land B89668 AC8A5E C4A274
+    verge B09468
+    hills 14 5 4
+    ranges 4A3E3A 7A6A68 10
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    bends 0.35 0.35 0.3
+    fields 0.05 5A9A40 7AA844 9A7A50
+    p LAVA_ROCK 0.05 6 80
+    p BOULDER 0.04 8 110
+    p ACACIA 0.015 8 140
+    p DATE_PALM 0.012 8 90
+    p SHRUB 0.04 3 70 0.3 0.7
     c 8A8A58
-    p ROCK 0.08 3 90
+    p ADOBE 0.008 11 80
+    landmark RG_AIR_PEAKS 80 170
+    once 3
+    landmark RG_AIR_WELL_GARDEN 10 22
+    once 3
+    landmark RG_AIR_TENT 13 32
+    c B8905C 8A6A42
+    once 3
+    landmark RG_ONION_SACKS 8 10
+    once 2
 
 place NIGER_RIVER | NIGER RIVER BANKS | NIGER | HAZE | TILLABERI
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
-    drive 2 0.2 0.95 5
-    bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
+    sea 0 1 -3
+    fresh
+    water 7A7458 0.6
+    land C89458 BC884E D2A266
+    verge B87444
+    hills 8 3 2
+    ranges 9A5A3A C0947C 4
+    drive 2 0.25 0.95 5
+    bends 0.3 0.3 0.1
+    fields 0.65 5AAA3A 8AC048 A87848
+    p PALM 0.05 6 90
+    p ACACIA 0.035 9 160
+    p SHRUB 0.08 3 80 0.4 0.8
     c 8A8A50
+    p HUT 0.04 9 45
+    landmark RG_ZARMA_HUT 12 28
+    c B87A48 C0A862
+    once 4
+    landmark RG_STRAW_HUT 13 30
+    c C0A862 8A7440
+    once 3
+    landmark RG_BOURGOU_BOAT_GRASS 8 10
+    once 3
+    landmark SAHEL_DRAW_WELL 11 24
+    once 2
 
 place GUERA | GUERA MOUNTAINS | CHAD | GOLDEN | MONGO
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
+    land BA9658 AE8A50 C4A266
+    verge A87048
+    hills 7 3 1
+    ranges 8A7464 B4A098 8
     drive 2 0.2 0.95 5
-    bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
-    c 8A8A50
+    bends 0.3 0.3 0.15
+    fields 0.3 C0A850 8A9A44 96683E
+    p GRANITE_DOME 0.006 100 300 0.2 0.5
+    p BOULDER 0.07 7 130 0.8 2.6
+    p ACACIA 0.04 9 150
+    p GRASS_TUFT 0.2 1 45
+    p HUT 0.018 9 65
+    landmark RG_REINE_DE_GUERA 100 180
+    landmark RG_GUERA_HOUSE 13 30
+    c A87C56 B8A060
+    once 4
+    landmark RG_GROUNDNUT_HEAPS 9 16
+    once 4
 
 place MAYO_KEBBI | MAYO KEBBI | CHAD | HAZE | BONGOR
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    land 809A48 748C40 98A456
+    verge 8A6848
+    water 6A6A50 0.6
+    hills 0 0 0
+    drive 2 0.2 0.93 5
+    bends 0.25 0.2 0.0
+    fields 0.6 6AAA44 C8BC58 7A5A40
+    p PALM 0.05 7 110
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p REEDS 0.06 3 40
+    p HUT 0.026 9 65
+    landmark RG_MOUNDANG_FARM 18 45
+    once 4
+    landmark RG_MASSA_HOUSE 12 28
+    c 9A8868 A8904E
+    once 4
+    landmark RG_LOGONE_FISH_RACK 9 16
+    once 3
 
 place BANC_D_ARGUIN | BANC D ARGUIN | MAURITANIA | HAZE | NOUADHIBOU
     local حوض أركين
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    water 3A8A96
+    land C8A870 BC9C68 D2B27C
+    verge C0A070
+    hills 3 1 0
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.25 0.2 0.05
+    p SHRUB 0.05 3 60 0.3 0.6
+    c 8A9060
+    p FLAMINGO 0.04 10 60
+    p ADOBE 0.022 9 40
+    p BOAT 0.012 8 60
+    c 2A5A8A E8E4D8
+    floating
+    landmark RG_ARGUIN_SANDBANK 16 45
+    once 3
+    landmark RG_IMRAGUEN_HOUSE 11 24
+    c E8E4D8 2A6AA0
+    once 4
+    landmark RG_MULLET_RACKS 8 16
+    once 4
