@@ -306,3 +306,5 @@ sheep_bells    | country:ANDORRA                  | field,village | dawn,day,dus
 church_bells   | country:SAN MARINO, MALTA        | town          | day,dusk      | 0.35 | 0.80 | 700
 call           | country:BOSNIA                   | town,village  | prayer        | 0.25 | 0.55 | 600
 rooster        | country:SLOVAKIA                 | village       | dawn,day      | 0.20 | 0.55 | 350
+# --- Detail 11
+temple_bell    | place:KATHMANDU_VALLEY, place:VARANASI, place:TAMIL_NADU | town | dawn,day,dusk | 0.20 | 0.55 | 350
