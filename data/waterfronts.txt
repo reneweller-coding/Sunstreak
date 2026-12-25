@@ -404,3 +404,5 @@ place:SAMARA         | promenade | rail=painted paint=E8E4DA tree=linden beach
 place:UFA            | riverside | rail=iron tree=linden boats=CANAL_SLOOP
 place:PERM           | riverside | rail=iron tree=linden boats=HYDROFOIL_BOAT
 place:SARATOV        | riverside | rail=parapet tree=linden boats=CANAL_SLOOP,HYDROFOIL_BOAT
+# --- Fill M18
+place:ONITSHA | riverside | rail=parapet tree=palm boats=PANGA_BOAT

@@ -1367,3 +1367,20 @@ outfit region:NIGERIA/EDO | traditional | 30 | f | longdress scarf | headscarf:0
 outfit region:NIGERIA/RIVERS | traditional | 26 | m | shirt wrap | bowler:0.6 | - | top=ECE8DC,6A1E2A,1E3A6A,2A5A3A bottom=2A2A40,6A1E2A,1E3A6A accent=C8A030 head=1E1E22,3A2A22
 outfit region:NIGERIA/RIVERS | traditional | 30 | f | shirt wrap | turban:0.6 headscarf:0.2 | bag:0.15 | top=F4F0E4,E8506A,E8B020 bottom=8A1E2A,1E3A6A,2A6A4A accent=E8C040 head=8A1E2A,D8A030,1E5A8A
 outfit region:NIGERIA/OYO | traditional | 32 | m | widerobe | cap:0.7 | - | top=3A2A5A,6A2A2A,C8B890,2A4A6A,8A6A3A accent=C8A030 head=3A2A5A,6A2A2A,C8B890
+
+# --- Fill M18
+outfit region:NIGERIA/ABIA | traditional | 24 | m | shirt wrap | beanie:0.4 | stick:0.05 | top=ECE8DC,8A1E2A,1E1E22 bottom=2A2A30,6A1A2A,2A3A6A head=B81E28,8A1A22
+outfit region:NIGERIA/ABIA | traditional | 40 | f | shirt wrap | headscarf:0.4 turban:0.4 | bag:0.1 basket:0.06 | top=E8E0CC,D84880,2A8AC8,F0B020 bottom=B8283A,2A5AA8,3A8A5A,8A3A8A head=E8C040,D84880,2A8AC8
+outfit region:NIGERIA/ANAMBRA | traditional | 30 | m | tunic trousers | beanie:0.6 | bag:0.08 | top=8A1A22,1E1E22,2A3A6A,ECE8DC bottom=2A2A30,ECE8DC head=B81E28
+outfit region:NIGERIA/ANAMBRA | traditional | 35 | f | shirt wrap | turban:0.6 | basket:0.1 | top=F4F0E4,D8A030,C8303A bottom=C8303A,8A1A3A,2A6A5A head=C8303A,D8A030,8A1A3A
+outfit region:NIGERIA/ENUGU | traditional | 24 | m | tunic trousers | beanie:0.45 flatcap:0.1 | - | top=1E1E22,6A1A2A,3A2A4A,ECE8DC bottom=1E1E22,3A3A44 head=A81E28
+outfit region:NIGERIA/ENUGU | traditional | 28 | f | dress | headscarf:0.3 turban:0.3 | bag:0.15 | top=2A6AB8,E86898,3AA860,F0B020 accent=F4F0E4,8A1A3A head=2A6AB8,E86898,F0B020
+outfit region:NIGERIA/KWARA | traditional | 55 | m | widerobe | cap:0.85 | - | top=ECE8DC,2A4A8A,6A2A3A,C8B890,2E5A4A accent=C8A030,E8E4D8 head=8A1E3A,2A3A8A,E8E4D8,2E5A40
+outfit region:NIGERIA/KWARA | traditional | 55 | f | longdress shawl | headscarf:0.9 | basket:0.08 bag:0.06 | top=2A3A8A,8A1E3A,D8A030,1E5A4A accent=D8C8A8,6A2A6A head=2A3A8A,8A1E3A,D8A030,1E5A4A
+outfit region:NIGERIA/BORNO | traditional | 80 | m | widerobe | kufi:0.85 turban:0.1 | stick:0.04 | top=ECE8DC,F4F0E4,8AB0D8,C8D8C0,B8A888 accent=2A5AA8,8A6A30 head=C8303A,2E7A5A,2A4A8A,F4F0E4,D8A030
+outfit region:NIGERIA/BORNO | traditional | 80 | f | longdress shawl | headscarf:0.98 | basket:0.06 | top=8A2A5A,2A6A8A,D86830,3A7A4A,2A2A5A accent=E8C040,C8303A,2A8AC8 head=8A2A5A,2A6A8A,D86830,3A7A4A
+outfit region:NIGERIA/SOKOTO | traditional | 80 | m | widerobe | turban:0.6 kufi:0.35 | stick:0.08 | top=F4F0E4,ECE8DC,4A6A9A,2A2A4A accent=C8B890,2A4A7A head=F4F0E4,2A2A4A,8AB0D8
+outfit region:NIGERIA/SOKOTO | traditional | 85 | f | longdress shawl | headscarf:0.98 | basket:0.08 jar:0.05 | top=3A2A6A,8A1E3A,1E5A5A,C86A2A accent=2A2A5A,6A2A4A head=3A2A6A,8A1E3A,1E5A5A,C86A2A
+outfit region:NIGERIA/PLATEAU | traditional | 45 | any | jacket trousers | beanie:0.4 cap:0.15 | bag:0.1 basket:0.05 | top=8A3A2A,2E5A40,2A4A7A,6A3A5A,C8862A bottom=3A3A44,5A4A38 head=C8303A,2A2A34,D8A030
+outfit region:BURKINA FASO/HAUTS-BASSINS | traditional | 34 | m | tunic trousers | kufi:0.3 cap:0.1 | - | top=D8CCAC,8A6A42,3A3A4A,A8603A,2A4A7A bottom=D8CCAC,4A3A2A head=F4F0E4,8A3A2A
+outfit region:BURKINA FASO/HAUTS-BASSINS | traditional | 40 | f | shirt wrap | headscarf:0.75 | basket:0.14 jar:0.06 | top=E8902A,2A7AC8,C8303A,3A9A5A bottom=2A3A8A,8A3A8A,D8A030,1E6A5A head=E8902A,2A7AC8,C8303A,D8A030

@@ -527,3 +527,7 @@ church_bells   | place:CAMPINAS, place:PORTO_ALEGRE | town | day,dusk | 0.15 | 0
 # --- Fill M15
 tram_bell | place:NIZHNY_NOVGOROD, place:SAMARA, place:UFA, place:PERM, place:SARATOV, place:CHELYABINSK, place:KRASNODAR | town | dawn,day,dusk | 0.25 | 0.50 | 300
 ship_horn | place:NIZHNY_NOVGOROD, place:SAMARA, place:SARATOV, place:PERM | town | any | 0.08 | 0.40 | 900
+# --- Fill M18
+market         | place:ABA, place:ONITSHA, place:MAIDUGURI, place:SOKOTO, place:BOBO_DIOULASSO | town | day,dusk | 0.30 | 0.45 | 200
+church_bells   | place:ABA, place:ONITSHA, place:ENUGU | town | dawn,day | 0.10 | 0.40 | 500
+tuktuks        | place:ABA, place:MAIDUGURI, place:ILORIN | town | dawn,day,dusk,night | 0.45 | 0.45 | 150

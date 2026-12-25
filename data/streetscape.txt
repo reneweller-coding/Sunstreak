@@ -1437,3 +1437,14 @@ furniture | place:UFA | BENCH_WOOD*2 PLANTER_FLOWERS*2 BIN_IRON RUSSIAN_POST_BOX
 furniture | place:PERM | BENCH_WOOD*2 BIN_IRON SAND_BOX_RED BUS_SHELTER_GLASS*0.7 ELECTRIC_CABINET
 furniture | place:CHELYABINSK | BENCH_IRON*2 BIN_IRON STREET_CLOCK ADVERTISING_COLUMN*0.5
 furniture | place:KRASNODAR | BENCH_WOOD*2 PLANTER_FLOWERS*3 BIN_IRON
+# --- Fill M18
+tree      | place:ABA | PALM*2 MANGO
+tree      | place:ONITSHA | PALM FLAMETREE MANGO
+tree      | place:MAIDUGURI | NEEM
+tree      | place:ILORIN | NEEM FLAMETREE MANGO
+tree      | place:SOKOTO | NEEM*3 PALM
+tree      | place:JOS | JACARANDA*2 CYPRESS
+tree      | place:ENUGU | FLAMETREE PALM MANGO
+tree      | place:BOBO_DIOULASSO | MANGO*6 FLAMETREE
+wires     | place:ABA, place:ONITSHA | tangle
+wires     | place:MAIDUGURI, place:SOKOTO, place:ILORIN, place:JOS, place:ENUGU | loose
