@@ -1,0 +1,2356 @@
+# Things of their own, package L11: Japan from the Chureito pagoda to Furano, Taiwan, Australia, New Zealand, the
+# Caribbean and the Pacific.
+
+# ---- Chureito -----------------------------------------------------------------------------------------------------
+
+shape OW_ARAKURA_STAIRS
+    # The way up Arakurayama: a red torii at the foot, the long flight of stone steps with its red rail, the deck at the top.
+    box 7.6 2.0 -3 0.22 2 0.22 D23A28
+    box 7.6 2.0 3 0.22 2 0.22 D23A28
+    box 7.6 4.3 0 0.3 0.24 4.3 1E1A18
+    box 7.6 3.9 0 0.26 0.18 3.9 D23A28
+    box 7.6 3.1 0 0.14 0.14 3.2 D23A28
+    tbox 0 -2 0 8 9 -5 7 0 1 9 5E7A48
+    repeat 12 -0.95 0.55 0
+    box 6.2 0.4 0 0.5 0.3 2 B8B2A6
+    mirror
+    tube 6.4 1.6 2.1 -4.2 7.8 2.1 0.07 4 C83A2A
+    mirror
+    repeat 5 -2.4 1.4 0
+    box 5.4 1.6 2.1 0.07 0.7 0.07 C83A2A
+    box -6.5 7.3 0 2 0.12 5 8A6A4A
+    railing -4.5 7.4 -5 0 1 10 1 8A6A4A
+    person -5 7.42 -2.5 0 hold man top jacket 3A4A6A carry camera
+    person -5 7.42 0 0 watch woman top shirt E8E4DA hat hat D8C890
+    person -5 7.42 2.6 0 hold woman top jacket C84A3A carry camera
+    cyl -6 0 -8 0.3 0.2 4 6 4A3428
+    blob -6 5.4 -8 3 2.4 3 F2B8C8 0.4 leafy
+    cyl -6 0 8 0.3 0.2 4 6 4A3428
+    blob -6 5.2 8 2.8 2.2 2.8 F6C8D4 0.4 leafy
+
+shape OW_YOSHIDA_UDON
+    home place:CHUREITO | 0.012 7 16
+    # A udon house of Fujiyoshida: dark timber, a white noren, a bench with bowls of the firm local noodles.
+    box -2 1.4 0 1.8 1.4 3 6A4A34
+    gable -2 2.8 0 2.1 3.2 1.1 0.35 3A3E46 6A4A34
+    box -0.18 1.0 0 0.03 1.0 1.6 2A201A
+    box -0.12 1.9 -0.8 0.02 0.4 0.72 F2EEE2
+    mirror
+    box -0.1 2.45 0 0.04 0.14 1.8 8A2A20
+    box 0.8 0.45 1.9 0.35 0.05 0.9 8A6A44
+    mirror
+    box 0.8 0.22 1.2 0.05 0.22 0.05 4A3424
+    cyl 0.8 0.5 1.6 0.11 0.16 0.14 8 2A2A30
+    cyl 0.8 0.5 2.2 0.11 0.16 0.14 8 2A2A30
+    person 0.8 0 -1.8 0 sit man top shirt D8D0C0 seat 0.45
+    box 0.8 0.45 -1.8 0.3 0.05 0.5 8A6A44
+    box 0.4 1.2 3.4 0.03 1.2 0.25 C83A2A
+
+shape OW_FIRE_TORCHES
+    home place:CHUREITO | 0.008 6 14 | summer
+    # The Yoshida fire festival at the end of August: tall bundled torches stand along the street, men beside them.
+    repeat 3 0 0 3.4
+    cyl 0 0 -3.4 0.34 0.5 2.6 9 B08C50
+    repeat 3 0 0 3.4
+    cyl 0 0.7 -3.4 0.4 0.42 0.12 9 6A4A2A
+    repeat 3 0 0 3.4
+    cyl 0 1.7 -3.4 0.46 0.48 0.12 9 6A4A2A
+    repeat 3 0 0 3.4
+    spire 0 2.6 -3.4 0.36 0.7 7 FFB040 glow
+    person 0.9 0 -1.7 180 stand man top coat 2A3A6A hat scarf F0ECE0
+    person 0.9 0 1.7 90 watch woman full kimono 3A5A8A
+
+shape OW_PHOTO_TRIPODS
+    home place:CHUREITO | 0.009 5 14
+    # Early risers with tripods waiting for the mountain to clear.
+    repeat 3 0 0 1.4
+    tube 0 0 -1.7 0 1.3 -1.4 0.025 3 2A2A2E
+    repeat 3 0 0 1.4
+    tube 0 0 -1.1 0 1.3 -1.4 0.025 3 2A2A2E
+    repeat 3 0 0 1.4
+    box 0 1.4 -1.4 0.12 0.09 0.08 1E1E22
+    person -0.45 0 -1.4 0 bend man top jacket 5A6A4A hat cap 2A2A2A
+    person -0.45 0 0 0 stand woman top jacket D89040 hat beanie 8A2A2A
+    person -0.45 0 1.4 0 crouch man top jacket 3A3A50 carry backpack
+
+# ---- Mount Fuji ---------------------------------------------------------------------------------------------------
+
+shape OW_SENGEN_APPROACH
+    # The great vermilion torii of the northern Sengen shrine before its cedar avenue lined with stone lanterns.
+    box 0 0.1 0 6 0.1 9 B0A898
+    cyl 0 0 -5 0.55 0.48 9 10 D24028
+    mirror
+    cyl -1.4 0 -5 0.25 0.22 4.5 8 D24028
+    mirror
+    cyl 1.4 0 -5 0.25 0.22 4.5 8 D24028
+    mirror
+    box 0 7.4 0 0.3 0.3 6.2 D24028
+    box 0 9.2 0 0.45 0.35 7.4 D24028
+    box 0 9.75 0 0.6 0.22 8 2A201C
+    box 0 8.3 0 0.2 0.6 0.9 2A201C
+    box 0.22 8.3 0 0.02 0.45 0.65 D8B848
+    repeat 4 -3.6 0 0
+    box -3 0.7 -4 0.22 0.7 0.22 A8A498
+    repeat 4 -3.6 0 0
+    box -3 1.6 -4 0.36 0.24 0.36 98948A
+    repeat 4 -3.6 0 0
+    spire -3 1.84 -4 0.55 0.45 4 8A867C
+    repeat 4 -3.6 0 0
+    box -3 0.7 4 0.22 0.7 0.22 A8A498
+    repeat 4 -3.6 0 0
+    box -3 1.6 4 0.36 0.24 0.36 98948A
+    repeat 4 -3.6 0 0
+    spire -3 1.84 4 0.55 0.45 4 8A867C
+    repeat 4 -4 0 0
+    cyl -4 0 -8 0.6 0.35 8 7 6A4A38
+    repeat 4 -4 0 0
+    spire -4 5 -8 2.6 13 7 2E5436
+    repeat 4 -4 0 0
+    cyl -4 0 8 0.6 0.35 8 7 6A4A38
+    repeat 4 -4 0 0
+    spire -4 5 8 2.6 13 7 355C3A
+
+shape OW_SHIRAITO_FALLS
+    # Shiraito: a curved wall of dark lava rock, hundreds of thin white threads of spring water down it into a blue pool.
+    box -5 7 0 3 10 19 4A4640
+    box -2 6.5 -19 3 9.5 5 524E46
+    mirror
+    blob -5 17 0 5 2.4 24 3E6A34 0.5 leafy
+    blob -3 16.5 -21 4 3 5 447038 0.4 leafy
+    mirror
+    repeat 12 0 0 2.6
+    box -1.9 8 -14.3 0.06 8 0.22 E8F4F8
+    repeat 9 0 0 3.4
+    box -1.85 5.4 -13 0.07 5.4 0.5 F4FAFC
+    repeat 6 0 0 5
+    box -1.75 3 -12 0.06 3 0.12 FFFFFF
+    box 3 0.08 0 5 0.06 17 3A8AA0 water
+    blob -0.8 0.4 -8 1.6 0.8 2.4 E8F4F8 0.6 plain
+    blob -0.6 0.4 6 1.4 0.7 3 E8F4F8 0.6 plain
+    blob 7 0.2 -16 1.8 1.1 1.8 5A564C 0.6 plain
+    blob 8 0.2 15 2.2 1.2 2 56524A 0.6 plain
+
+shape OW_OSHINO_POND
+    # Oshino Hakkai: a clear spring pool, a thatched farmhouse with its water wheel.
+    box 3 0.1 0 4.5 0.08 7 1E7A9A water
+    repeat 9 0 0 1.8
+    blob 7.7 0.2 -7.2 0.5 0.35 0.7 8A867C 0.5 plain
+    box -5 1.5 0 3 1.5 4.5 E8E0CC
+    box -1.95 1.1 -1 0.04 1.1 0.9 4A3424
+    casements -1.96 1.0 0.8 0 3 0.9 1.1 2 1 1.2 0.9 5A4030
+    hip -5 3 0 3.6 5.2 3.4 0.5 7A6A44
+    box -5 6.5 0 0.4 0.25 2.6 4A3C28
+    part turn 0 1.5 6 1 0 0 5
+    at 0 -0.6 6
+    hoop 0 2.1 0 1.5 0.14 12 6A4A30
+    at 0 1.5 6
+    vring 8 0.75
+    box 0 0 0 0.2 0.75 0.06 6A4A30
+    at 0 0 0
+    end
+    box -1.2 0.6 6.0 0.9 0.14 0.16 6A4A30
+    person 7.6 0 3 180 watch woman top jacket C8C0E0
+
+shape OW_FUJIKO_PILGRIMS
+    home place:MOUNT_FUJI | 0.01 5 15
+    # Pilgrims of the mountain confraternity in white with staffs and sedge hats.
+    person 0 0 -1.6 90 walk man full robe F2F0EA hat conical C8B47A carry stick
+    person 0.2 0 -0.2 90 walk woman full robe F2F0EA hat conical C8B47A carry stick
+    person -0.1 0 1.3 90 walk man full robe F2F0EA hat conical C8B47A carry stick
+    box -1.4 0.6 0 0.14 0.6 0.2 8A867C
+    box -1.4 1.35 0 0.18 0.16 0.24 98948A
+
+shape OW_CLIMBING_STAFF_STALL
+    home place:MOUNT_FUJI | 0.011 6 15
+    # A hut counter selling the eight-sided climbing staffs, bells and ribbons on them.
+    box -1.6 1.3 0 1.2 1.3 2.2 8A6A48
+    gable -1.6 2.6 0 1.6 2.6 0.8 0.3 5A4A3A 8A6A48
+    box -0.2 0.9 0 0.25 0.06 2 6A4A30
+    repeat 9 0 0 0.45
+    tube 0.3 0 -1.8 -0.2 1.9 -1.8 0.035 8 D8B880
+    repeat 9 0 0 0.45
+    box -0.14 1.6 -1.8 0.02 0.22 0.1 D23A28
+    person -0.7 0 0.6 0 stand man top coat 2A3A6A
+
+shape OW_LAVA_PINE
+    home place:MOUNT_FUJI | 0.012 8 30
+    # Old lava of the Aokigahara flow: black ribbed rock, moss, a crooked red pine on it.
+    blob 0 0.3 0 2.6 1.1 3.4 2E2A28 0.8 plain
+    blob 1.4 0.2 3 1.4 0.8 1.6 3A3430 0.8 plain
+    blob -0.4 1.0 -0.6 1.4 0.5 2 4A6A30 0.5 plain
+    tube -0.4 1 -0.6 0.4 2.6 0 0.22 6 8A4A32
+    tube 0.4 2.6 0 -0.3 4.2 0.8 0.16 6 8A4A32
+    blob -0.3 4.5 0.9 1.7 0.7 1.9 2E5232 0.4 leafy
+    blob 1.0 3.2 -0.4 1.1 0.5 1.2 35583A 0.4 leafy
+
+# ---- Hakone -------------------------------------------------------------------------------------------------------
+
+shape OW_HAKONE_LAKE_TORII
+    # The red torii of Hakone shrine standing in Lake Ashi, cedars on the shore behind.
+    box 2 0.06 0 8 0.05 13 2A6A90 water
+    cyl 3 0 -4 0.5 0.45 8 10 D43A24
+    mirror
+    cyl 4.4 0 -4 0.22 0.2 3.6 8 D43A24
+    mirror
+    cyl 1.6 0 -4 0.22 0.2 3.6 8 D43A24
+    mirror
+    box 3 6.3 0 0.28 0.28 5 D43A24
+    box 3 8.1 0 0.4 0.3 6 D43A24
+    box 3 8.6 0 0.55 0.2 6.6 221C1A
+    box 3 7.2 0 0.18 0.55 0.8 221C1A
+    repeat 6 0 0 4.4
+    spire -8 0 -11 2.4 12 7 2C5034
+    repeat 5 0 0 4.6
+    spire -10.5 0 -9 2.8 15 7 345A38
+    box -6.4 0.5 0 0.8 0.5 13 7A7668
+
+shape OW_SEKISHO_GATE
+    # The Hakone checkpoint of the old highway: a black boarded gate, palisades and the low guard house.
+    box 0 0.05 0 6 0.05 12 B8AC94
+    box 0 2.4 -2.6 0.3 2.4 0.3 1E1A18
+    mirror
+    box 0 5 0 0.35 0.3 3.6 1E1A18
+    gable 0 5.3 0 0.9 3.8 0.8 0.3 3A3E44 1E1A18
+    repeat 14 0 0 0.45
+    box 0 1.2 3.2 0.08 1.2 0.12 241E1A
+    repeat 14 0 0 0.45
+    box 0 1.2 -9.05 0.08 1.2 0.12 241E1A
+    box 0 1.8 6.1 0.06 0.08 2.9 241E1A
+    mirror
+    box -4 1.5 -5 2 1.5 4.6 2A2420
+    hip -4 3 -5 2.6 5.2 1.4 0.4 44484E
+    box -1.95 1.3 -5 0.03 0.8 3 E8E2D0
+    person 1.2 0 -1.2 0 stand man full kimono 3A3A4A hat conical 2A2A2A carry stick
+
+shape OW_LAKE_GALLEON
+    # A sightseeing boat of Lake Ashi built like an old galleon: red and gold hull, three masts, white sails.
+    box 0 0.05 0 7 0.04 17 2A6A90 water
+    hull 0 0.2 0 2.6 11 0 3 0 3.4 12.5 A82A22
+    box 0 2.4 0 3.45 0.14 11 D8A830
+    box 0 3.8 -8 2.8 0.9 3.4 A82A22
+    windows 2.82 3.6 -11 0 6 6 0.6 lit
+    box 0 4.8 -8 2.9 0.1 3.5 D8A830
+    box 0 3.4 1 2.4 0.4 6 F0ECE0
+    windows 2.42 3.2 -5 0 1 12 0.45 lit
+    cyl 0 3 -4 0.18 0.1 11 6 6A4A30
+    cyl 0 3 2 0.2 0.1 13 6 6A4A30
+    cyl 0 3 8 0.16 0.09 9 6 6A4A30
+    box 0.1 9.5 -4 0.08 1.8 2.2 F4F0E4
+    box 0.1 11.2 2 0.08 2.2 2.8 F4F0E4
+    box 0.1 7 2 0.08 1.5 3 F4F0E4
+    box 0.1 8.4 8 0.08 1.5 1.8 F4F0E4
+    tube 0 3 11 0 5 16 0.12 4 6A4A30
+    box 0 15.6 2.6 0.04 0.35 0.6 D23A28
+
+shape OW_OWAKUDANI
+    # The great boiling valley: bare ochre and grey slopes, pipes of white steam rising from the vents.
+    blob 0 -1 0 9 5 15 B0A488 0.6 plain
+    blob -5 -1 -9 7 7 8 9A9280 0.6 plain
+    blob -4 -1 10 6 6 7 A89A70 0.6 plain
+    blob 3 2.6 -3 3 1.6 4 D0BC68 0.5 plain
+    blob 2 3 6 2.4 1.2 3 C8B478 0.5 plain
+    part swing 4 4 -3 0 0 1 5 5
+    blob 4 6 -3 1.1 1.6 1.1 F0F0EC 0.5 plain
+    blob 4.4 8.6 -3.2 1.6 1.9 1.7 E8E8E6 0.5 plain
+    blob 5 11.8 -3 2.2 2.1 2.3 E0E2E2 0.5 plain
+    end
+    part swing 3 3.5 6 0 0 1 6 6
+    blob 3 5.4 6 0.9 1.4 0.9 F0F0EC 0.5 plain
+    blob 3.4 7.8 6.2 1.4 1.6 1.4 E4E6E6 0.5 plain
+    end
+    blob 7 0 4 1.6 0.5 2.4 8A9A9A 0.3 plain
+
+shape OW_BLACK_EGG_STALL
+    home place:HAKONE | 0.01 6 15
+    # Eggs boiled black in the sulphur water, sold by the bag beside a giant egg of painted plaster.
+    blob -0.6 1.3 -1.6 0.85 1.2 0.85 1E1C1E plain
+    cyl -0.6 0 -1.6 0.7 0.7 0.15 10 8A867C
+    box 0 0.8 0.8 0.45 0.06 1.2 8A6A44
+    box 0 0.4 0.8 0.4 0.4 1.1 C8C0AC
+    repeat 4 0 0 0.45
+    blob 0 1.0 0.15 0.18 0.14 0.18 26222A plain
+    box -0.7 1.1 0.8 0.05 1.1 1.5 6A4A30
+    quad -0.7 2.5 -0.7 0.9 2.2 -0.7 0.9 2.2 2.3 -0.7 2.5 2.3 2A4A6A
+    person -0.3 0 1.4 0 stand woman top shirt E8E0D0 apron 2A3A5A hat scarf F0ECE0
+
+shape OW_AMAZAKE_HOUSE
+    home place:HAKONE | 0.009 7 18
+    # A thatched tea house of the old highway: sweet rice drink on benches under a red paper umbrella.
+    box -2.4 1.2 0 1.6 1.2 2.6 6A4A34
+    hip -2.4 2.4 0 2.3 3.3 1.7 0.3 8A7444
+    box -0.77 0.9 0 0.03 0.9 1.4 2A201A
+    box 0.7 0.45 0.4 0.55 0.06 1.5 B83428
+    box 0.7 0.22 0.4 0.5 0.22 1.4 5A3A28
+    cyl 0.4 0 -1.6 0.04 0.04 2.4 5 4A3424
+    spire 0.4 2.0 -1.6 1.4 0.6 12 C8302A
+    person 0.6 0 0 0 sit woman top jacket 7A8A6A seat 0.5
+    person 0.6 0 1.2 0 sit man top jacket 3A4A6A seat 0.5 hat cap 3A3A3A
+
+shape OW_CEDAR_STONE_ROAD
+    home place:HAKONE | 0.012 9 34
+    # A stretch of the old Tokaido: round paving stones under huge old cedars.
+    repeat 8 0 0 1.3
+    blob 0 0.05 -4.6 1.1 0.18 0.6 8A8A7A 0.3 plain
+    cyl 2.2 0 -3 0.7 0.4 9 8 6A4632
+    spire 2.2 6 -3 2.8 12 8 2A4A30
+    cyl -2.4 0 2.6 0.8 0.45 10 8 62422E
+    spire -2.4 7 2.6 3 13 8 30543A
+    person 0 0 1 90 walk man top jacket C8A030 carry backpack
+
+# ---- Hitachi Seaside Park ------------------------------------------------------------------------------------------
+
+shape OW_MIHARASHI_HILL
+    # Miharashi hill: a broad mound planted with round kochia bushes, green turning red, a path winding to the top.
+    blob 0 -3 0 13 11 24 7A9A4A 0.1 plain
+    repeat 9 -0.1 0 3.6
+    blob 9.5 3.2 -15 1.1 1.1 1.1 C83A3A plain
+    repeat 8 -0.1 0 3.8
+    blob 11 1.4 -13 1.1 1.0 1.1 9AC850 plain
+    repeat 7 -0.1 0 3.9
+    blob 7 5.4 -12 1.1 1.1 1.1 B85040 plain
+    repeat 5 0 0 4
+    blob 3.6 7.2 -8 1.1 1.1 1.1 A8C048 plain
+    box 0 8.1 0 1.4 0.1 6 D8C8A0
+    person 0.5 8.2 -3 0 watch woman top shirt E8E4DA hat hat D8C890
+    person 0.5 8.2 -1.6 0 watch child top tshirt E8A030
+    person 0.5 8.2 2.8 0 hold man top shirt 3A5A8A carry camera
+
+shape OW_IBARAKI_KOMINKA
+    # An old farmhouse of the district set up again in the park: thick thatch, paper doors, a veranda.
+    box 0 0.25 0 3.6 0.25 7.5 9A9488
+    box -0.4 1.7 0 2.8 1.2 6.6 5A4030
+    repeat 5 0 0 2.4
+    box 2.42 1.5 -4.8 0.03 0.9 0.95 F0ECDC
+    box 3.0 0.62 0 0.6 0.07 6.8 8A6A48
+    repeat 4 0 0 4.4
+    box 3.5 1.7 -6.6 0.09 1.1 0.09 4A3424
+    hip -0.4 2.9 0 3.9 8.0 3.8 0.4 8A7648
+    box -0.4 6.8 0 0.45 0.28 4.6 4A3C28
+    repeat 6 0 0 1.6
+    box -0.4 7.15 -4 0.7 0.09 0.09 2E2418
+
+shape OW_KOCHIA_PATCH
+    home place:HITACHI_SEASIDE | 0.014 5 30
+    # Kochia: rows of perfectly round bushes, summer green.
+    repeat 5 0 0 1.7
+    blob 0 0.55 -3.4 0.7 0.65 0.7 9AC848 plain
+    repeat 5 0 0 1.7
+    blob 1.8 0.5 -2.6 0.62 0.6 0.62 88BC48 plain
+    repeat 4 0 0 1.8
+    blob -1.8 0.55 -2.7 0.68 0.65 0.68 A8CC50 plain
+
+shape OW_HOSHIIMO_RACKS
+    home place:HITACHI_SEASIDE | 0.009 8 26
+    # Sliced sweet potato drying amber on slatted racks, a grower turning the pieces.
+    repeat 3 -1.5 0 0
+    box 0 0.8 0 0.55 0.04 2.6 B89868
+    repeat 3 -1.5 0 0
+    box 0 0.4 -2.4 0.5 0.4 0.05 6A5238
+    repeat 3 -1.5 0 0
+    box 0 0.4 2.4 0.5 0.4 0.05 6A5238
+    repeat 10 0 0 0.5
+    box -0.25 0.87 -2.3 0.18 0.03 0.18 E8A828
+    repeat 10 0 0 0.5
+    box 0.25 0.87 -2.3 0.18 0.03 0.18 D89420
+    repeat 10 0 0 0.5
+    box -1.5 0.87 -2.3 0.4 0.03 0.18 E09C24
+    person 1.0 0 0.5 180 bend woman top shirt 8AA0B8 apron E8E4DA hat hat D8C890
+
+shape OW_PARK_CYCLISTS
+    home place:HITACHI_SEASIDE | 0.009 5 16
+    # Rental bicycles on the park's cycle path, a parasol and a family.
+    bicycle 0 0 -2 0 E86A8A
+    bicycle 0 0 -0.6 0 4AA0D8
+    bicycle 0 0 0.8 0 E8C030
+    person -1.2 0 1.8 0 watch woman top shirt F0ECE0 bottom longskirt 7A8AB0 hat hat E8D8A8
+    person -1.2 0 2.8 0 stand child top tshirt 4AA860
+    person -1.4 0 -2 45 hold man top tshirt D8D8D8 carry camera
+    cyl -2.4 0 0 0.04 0.04 2.3 5 D8D8D8
+    spire -2.4 2.0 0 1.3 0.5 10 F0F0F4
+
+shape OW_MINATO_FISH_STALL
+    home place:HITACHI_SEASIDE | 0.008 7 16
+    # A fish stand from the harbour of Nakaminato: ice boxes, grilled skewers, blue banners.
+    box 0 0.55 0 0.6 0.55 1.8 E8ECEE
+    repeat 4 0 0 0.85
+    box 0.1 1.14 -1.3 0.4 0.06 0.34 C8E0E8
+    repeat 4 0 0 0.85
+    blob 0.15 1.24 -1.3 0.3 0.08 0.1 8A9AA8 plain
+    mirror
+    cyl -0.7 0 2 0.05 0.05 2.4 5 D8D8D8
+    box -0.3 2.5 0 1.3 0.08 2.2 1E5AA8
+    box 0.9 2.2 0 0.04 0.22 2.2 F4F4F0
+    mirror
+    box 0.8 1.3 2.4 0.03 1.0 0.25 1E5AA8
+    person -0.9 0 0 0 stand man top shirt F0F0F0 apron 1E3A6A hat scarf F0F0F0
+
+# ---- Irohazaka ----------------------------------------------------------------------------------------------------
+
+shape OW_KEGON_FALLS
+    # Kegon falls: a sheer wall of dark columns in autumn woods, one white fall of nearly a hundred metres from the lake.
+    box -8 24 -13 6 27 8 5A5450
+    box -8 24 13 6 27 8 56504C
+    box -12 21 0 4 24 6 4A4442
+    repeat 6 0 0 2.6
+    box -1.9 24 -19 0.5 24 0.7 6A645C
+    repeat 6 0 0 2.6
+    box -1.9 22 6 0.5 22 0.7 66605A
+    box -7 44 0 1.4 1.2 3.4 EAF4F8
+    tbox -5 -1 0 0.6 3.6 -6 45 0 0.4 2.2 F2F8FA
+    blob -4 1 0 3.4 3 5 E8F0F4 0.6 plain
+    box 2 0.1 0 6 0.08 10 4A8A8A water
+    blob -8 51 -13 7 4 9 C87028 0.5 leafy
+    blob -9 50 12 7 4.5 10 B83C22 0.5 leafy
+    blob -1 6 -21 4 6 5 D89A28 0.5 leafy
+    blob -1 5 21 4 6 5 A84A24 0.5 leafy
+
+shape OW_CHUZENJI_SHORE
+    # Lake Chuzenji: the red torii of Futarasan shrine at the road, swan boats and a jetty on the water behind.
+    box -6 0.06 0 6 0.05 14 2A5A80 water
+    cyl 3 0 -3.6 0.45 0.4 7 10 C83C26
+    mirror
+    box 3 5.6 0 0.25 0.25 4.4 C83C26
+    box 3 7.1 0 0.36 0.28 5.3 C83C26
+    box 3 7.6 0 0.5 0.18 5.8 241E1C
+    box -1.5 0.4 8 2.4 0.1 0.9 8A6A48
+    repeat 3 0 0 3.6
+    hull -5 0.1 -8 0.7 1.3 0 0.7 0 1.0 1.6 F4F4F0
+    repeat 3 0 0 3.6
+    tube -5 0.7 -6.8 -5 2.1 -6.2 0.18 6 F4F4F0
+    repeat 3 0 0 3.6
+    blob -5 2.25 -6 0.24 0.22 0.34 F4F4F0 plain
+    repeat 3 0 0 3.6
+    box -5 2.2 -5.65 0.08 0.06 0.14 E89020
+
+shape OW_GUARD_MONKEYS
+    home place:IROHAZAKA | 0.012 2.5 8
+    # Macaques of Nikko sitting on the crash barrier, waiting.
+    repeat 4 0 0 1.8
+    box 0 0.35 -2.7 0.07 0.35 0.09 8A8E92
+    box 0.06 0.72 0 0.05 0.16 3.4 C8CCD0
+    animal snowmonkey 0 0.88 -1.8 10 sit
+    animal snowmonkey 0 0.88 -0.9 -20 sit scale 0.6
+    animal snowmonkey 0 0.88 1.6 30 sit scale 1.1
+    animal snowmonkey -1.1 0 0.3 100 walk
+
+shape OW_CURVE_LETTER_SIGN
+    home place:IROHAZAKA | 0.012 1.6 3
+    # Each bend carries a letter of the old Iroha poem: a brown board with a great white character.
+    box 0 0.8 0 0.07 0.8 0.07 5A4430
+    box 0 2.0 0 0.08 0.6 0.55 6A4E34
+    box 0.09 2.25 0 0.01 0.06 0.3 F4F2E8
+    box 0.09 2.0 -0.16 0.01 0.3 0.05 F4F2E8
+    box 0.09 1.95 0.14 0.01 0.22 0.05 F4F2E8
+    box 0.09 1.72 0.02 0.01 0.05 0.22 F4F2E8
+
+shape OW_YUBA_STALL
+    home place:IROHAZAKA | 0.009 5 13
+    # Fried tofu skin, the speciality of Nikko, rolled and hot at a wooden booth.
+    box -0.8 1.3 0 0.9 1.3 1.5 9A7A54
+    gable -0.8 2.6 0 1.2 1.9 0.7 0.3 4A3A30 9A7A54
+    box 0.3 0.95 0 0.2 0.05 1.3 6A4A30
+    repeat 5 0 0 0.45
+    tube 0.3 1.1 -0.9 0.3 1.6 -0.9 0.09 6 E8C060
+    box 0.16 2.3 0 0.03 0.25 1.4 F0ECDC
+    cyl 0.3 0.98 1.0 0.25 0.25 0.3 10 2A2A2E
+    person -0.1 0 0.3 0 stand man top coat 4A3A5A apron E8E4DA
+
+shape OW_NIKKO_STATUES
+    home place:IROHAZAKA | 0.008 6 20
+    # A row of mossy stone figures with red bibs under the maples.
+    repeat 6 0 0 0.9
+    box 0 0.15 -2.25 0.3 0.15 0.3 7A766C
+    repeat 6 0 0 0.9
+    cyl 0 0.3 -2.25 0.24 0.16 0.6 7 8E8A80
+    repeat 6 0 0 0.9
+    blob 0 1.05 -2.25 0.17 0.19 0.17 9A968C plain
+    repeat 6 0 0 0.9
+    box 0.2 0.75 -2.25 0.04 0.12 0.13 C8302A
+    cyl -1.4 0 0 0.3 0.2 2.6 6 5A4030
+    blob -1.4 3.6 0 2.2 1.7 2.6 C8402A 0.4 leafy
+
+# ---- Ouchi Juku ---------------------------------------------------------------------------------------------------
+
+shape OW_OUCHI_THATCH
+    # A house of the post town: its gable end of white plaster and dark beams to the street under a deep hipped thatch.
+    box -0.6 1.4 0 3.4 1.4 3 E8E2D0
+    box 2.82 1.2 0 0.03 1.2 2.2 3A2A1E
+    repeat 4 0 0 1.2
+    box 2.86 1.3 -1.8 0.02 0.85 0.45 E8DCC0
+    box 3.3 2.45 0 0.6 0.08 3.3 5A4632
+    repeat 4 0 0 1.9
+    box 2.84 1.4 -2.85 0.04 1.4 0.08 3A2A1E
+    hip -0.6 2.8 0 4.1 3.9 3.2 0.3 7A6840
+    gable 1.4 4.3 0 1.5 1.7 1.7 0.1 7A6840 E8E2D0
+    box 2.92 4.75 -0.35 0.03 0.22 0.22 3A2A1E
+    mirror
+    box -0.6 6.05 0 0.3 0.18 0.9 4A3A26
+    blob -0.6 6.2 0 1.9 0.25 1.0 F4F6FA 0.3 plain
+
+shape OW_OUCHI_FIRE_TOWER
+    # The village fire lookout: an iron ladder tower with a little roofed stage and its bell.
+    tube -1.6 0 -1.6 -0.6 11 -0.6 0.1 5 3A3A3C
+    tube 1.6 0 -1.6 0.6 11 -0.6 0.1 5 3A3A3C
+    tube -1.6 0 1.6 -0.6 11 0.6 0.1 5 3A3A3C
+    tube 1.6 0 1.6 0.6 11 0.6 0.1 5 3A3A3C
+    tube 1.4 2 -1.4 1.0 6 1.0 0.05 4 4A4A4C
+    tube 1.4 2 1.4 1.0 6 -1.0 0.05 4 4A4A4C
+    box 0 11.1 0 1.1 0.08 1.1 4A4A4C
+    railing 1.05 11.2 -1.05 0 1 2.1 0.9 3A3A3C
+    box 0.6 12.4 0.6 0.05 1.3 0.05 3A3A3C
+    box -0.6 12.4 0.6 0.05 1.3 0.05 3A3A3C
+    box 0.6 12.4 -0.6 0.05 1.3 0.05 3A3A3C
+    box -0.6 12.4 -0.6 0.05 1.3 0.05 3A3A3C
+    hip 0 13.7 0 1.0 1.0 0.8 0.35 5A3A30
+    cyl 0 12.6 0 0.28 0.18 0.45 8 6A5A30
+    blob 0 14.5 0 1.0 0.2 1.0 F4F6FA 0.3 plain
+
+shape OW_TAKAKURA_SHRINE
+    # The way to the Takakura shrine: a grey-red torii, snow lanterns and great cedars loaded white.
+    box 0 2.6 -2.4 0.24 2.6 0.24 A84030
+    mirror
+    box 0 4.4 0 0.18 0.18 3 A84030
+    box 0 5.4 0 0.3 0.22 3.7 A84030
+    box 0 5.75 0 0.36 0.12 3.9 F0F2F8
+    repeat 3 -3 0 0
+    box -3 0.6 -2.6 0.2 0.6 0.2 9A968C
+    repeat 3 -3 0 0
+    blob -3 1.4 -2.6 0.45 0.3 0.45 EEF0F6 plain
+    repeat 3 -3 0 0
+    box -3 0.6 2.6 0.2 0.6 0.2 9A968C
+    repeat 3 -3 0 0
+    blob -3 1.4 2.6 0.45 0.3 0.45 EEF0F6 plain
+    box -12 1.6 0 2 1.6 2.6 6A4430
+    gable -12 3.2 0 2.6 3 1.8 0.4 E8ECF4 6A4430
+    repeat 3 -4.5 0 0
+    spire -4 0 -6 2.6 14 7 2C4636
+    repeat 3 -4.5 0 0
+    spire -4 10 -6 1.4 4.4 7 DCE4EC
+    repeat 3 -4.5 0 0
+    spire -5 0 6 2.6 13 7 304A3A
+    repeat 3 -4.5 0 0
+    spire -5 9.2 6 1.4 4.2 7 DCE4EC
+
+shape OW_NEGI_SOBA
+    home place:OUCHI_JUKU | 0.012 5 13
+    # Buckwheat noodles eaten with a whole leek: red cloth benches at a doorway, steaming bowls.
+    box 0 0.45 0 0.5 0.06 1.6 B83428
+    box 0 0.22 0 0.45 0.22 1.5 5A3A28
+    cyl 0.1 0.52 -0.7 0.12 0.18 0.16 8 3A2420
+    cyl 0.1 0.52 0.7 0.12 0.18 0.16 8 3A2420
+    tube 0.0 0.7 -0.8 0.35 1.05 -0.5 0.035 5 E8F0D0
+    tube 0.35 1.05 -0.5 0.55 1.25 -0.3 0.04 5 4A8A34
+    person -0.15 0 -0.1 0 sit woman top coat C87A3A hat beanie E8E4DA seat 0.5
+    person -0.15 0 1.3 0 sit man top coat 3A4A5A seat 0.5
+    box -1.0 1.0 -2 0.04 1.0 0.04 4A3424
+    box -1.0 1.55 -1.7 0.03 0.45 0.3 E8E0CC
+
+shape OW_SNOW_CHANNEL
+    home place:OUCHI_JUKU | 0.012 3 6
+    # The stream along the street, drink bottles cooling in it between stone edges.
+    box 0 0.08 0 0.35 0.05 3.4 2A4A5A water
+    mirrorx
+    box 0.5 0.18 0 0.14 0.18 3.4 8A8A82
+    repeat 6 0 0 0.3
+    cyl 0 0 -1.6 0.09 0.05 0.45 7 2A6A3A
+    repeat 4 0 0 0.3
+    cyl 0.05 0 0.6 0.09 0.05 0.45 7 8A4A20
+    mirrorx
+    blob 0.9 0.15 -2 0.6 0.35 1.4 F0F4FA 0.3 plain
+
+shape OW_YUKI_LANTERNS
+    home place:OUCHI_JUKU | 0.011 5 16
+    # Lanterns of snow for the February festival, a candle glowing in each.
+    repeat 4 0 0 1.8
+    dome 0 0 -2.7 0.65 0.95 EEF2F8
+    repeat 4 0 0 1.8
+    box 0.62 0.4 -2.7 0.04 0.18 0.16 FFB850 glow
+
+shape OW_SHINGORO_HEARTH
+    home place:OUCHI_JUKU | 0.008 5 14
+    # Rice cakes on skewers, spread with sesame miso, grilling round a square charcoal hearth.
+    box 0 0.35 0 0.7 0.35 0.7 7A5A3A
+    box 0 0.72 0 0.55 0.04 0.55 2A2A2A
+    box 0 0.77 0 0.25 0.02 0.25 E85020 glow
+    ring 8 0.45
+    tube 0 0.72 0 0 1.2 0 0.025 4 C8A870
+    ring 8 0.38
+    blob 0 1.2 0 0.09 0.15 0.09 8A4A22 plain
+    person -1.1 0 0 0 kneel woman top coat 5A3A5A apron E8E4DA hat scarf F0ECE0
+
+# ---- Matsushima ---------------------------------------------------------------------------------------------------
+
+shape OW_GODAIDO
+    # The Godaido on its islet: a small dark hall under a broad tiled roof, pines, the red bridge from the shore.
+    blob 0 -1 0 7 3.4 8 B8AC98 0.5 plain
+    box 0 2.5 0 3.6 0.2 3.6 8A867C
+    box 0 4.0 0 2.4 1.3 2.4 5A3A2A
+    casements 2.42 3.2 -1.9 0 3.8 1.0 1.4 3 1 1.3 1.4 2A1C14
+    hip 0 5.3 0 3.6 3.6 2.2 0.5 3E4650
+    cyl 0 7.5 0 0.2 0.05 1.0 6 3E4650
+    box 6.6 2.3 0 2.8 0.14 1.0 C83A26
+    mirror
+    box 6.6 3.0 0.95 2.8 0.07 0.06 C83A26
+    repeat 4 1.7 0 0
+    box 4.2 1.2 0 0.14 1.2 0.7 8A3A2A
+    blob 10 -0.6 0 2.2 2.8 2.6 B0A490 0.5 plain
+    tube -4 2 -3 -5.6 5.4 -4.4 0.25 6 5A3A2A
+    blob -5.8 5.8 -4.6 2.4 1.0 2.4 2E5234 0.4 leafy
+    tube -2 2 4.6 -1 5.8 6 0.22 6 5A3A2A
+    blob -0.8 6.2 6.2 2.2 1.0 2.4 35583A 0.4 leafy
+
+shape OW_FUKUURA_BRIDGE
+    # The long red bridge from the shore out to the wooded island of Fukuurajima, shown whole.
+    blob 0 -1 -36 8 4 6 A89C88 0.4 plain
+    blob 0 4 -36 7.5 4.5 6 3A6038 0.5 leafy
+    blob 0 6 -34 5 3.4 4 447040 0.5 leafy
+    box 0 2.2 -5 1.0 0.14 27 D03A26
+    mirrorx
+    box 0.95 3.1 -5 0.07 0.07 27 D03A26
+    repeat 14 0 0 4
+    box 0.95 2.65 -31 0.07 0.5 0.07 D03A26
+    repeat 14 0 0 4
+    box -0.95 2.65 -31 0.07 0.5 0.07 D03A26
+    repeat 9 0 0 6
+    box 0 1.0 -29 0.6 1.1 0.3 9A968C
+    box 0 0.9 23 2.4 1.3 1.8 8A867C
+
+shape OW_PINE_ISLET
+    # One of the bay's many islets: pale layered rock undercut by the sea, a crown of black pines.
+    tbox 0 -1 0 2.4 3.6 0 2 0 3.6 5.2 A89C86
+    tbox 0 2 0 3.6 5.2 0 6 0.4 2.6 3.8 CCC0A8
+    box 0 3.4 0 3.4 0.14 4.7 9A8E78
+    tube 0 5.5 -1.5 -1 8.6 -2.4 0.2 5 4A3428
+    tube 0 5.5 1.8 1 8 3 0.18 5 4A3428
+    blob -1.2 9 -2.6 2.4 1.0 2.6 22442C 0.45 leafy
+    blob 1.2 8.4 3.2 2.0 0.9 2.2 2A4C30 0.45 leafy
+    blob 0 6.6 0.4 2.6 1.1 2.8 2E5234 0.45 leafy
+
+shape OW_OYSTER_GRILL
+    home place:MATSUSHIMA | 0.01 5 11
+    # Oysters grilled in their shells on a long wire stove, a heap of empty shells beside it.
+    box 0 0.7 0 0.55 0.1 1.4 3A3A3C
+    box 0 0.32 0 0.4 0.32 1.2 6A6A6E
+    repeat 6 0 0 0.45
+    blob 0.1 0.86 -1.1 0.18 0.07 0.14 9A9488 0.5 plain
+    blob 0.2 0.2 2.2 0.8 0.35 0.8 C8C4B8 0.8 plain
+    person -0.95 0 -0.3 0 stand man top shirt 2A2A30 apron D23A28 hat scarf F0F0F0
+    person 1.3 0 0.8 180 watch woman top jacket A8C0D8
+    box -1.8 1.2 0 0.06 1.2 1.8 6A4A30
+    box -1.6 2.45 0 0.5 0.06 2 8A2A20
+
+shape OW_OYSTER_RAFT
+    home place:MATSUSHIMA | 0.01 40 180 | water
+    # Oyster rafts of bamboo poles on the sheltered water, the strings hanging below.
+    repeat 7 1.1 0 0
+    tube -3.3 0.35 -4 -3.3 0.35 4 0.07 5 B09860
+    repeat 5 0 0 2
+    tube -3.6 0.42 -4 3.6 0.42 -4 0.07 5 A88C54
+    repeat 3 3 0 0
+    box -3 0.15 -3 0.25 0.2 0.9 E8E4DA
+    mirror
+
+shape OW_KANRANTEI
+    home place:MATSUSHIMA | 0.004 10 30
+    # The moon-viewing tea house above the water: an open pavilion on a platform under a dark roof.
+    box 0 0.5 0 2.6 0.5 4 8A867C
+    box -0.8 2.0 0 1.6 1.0 3.6 6A4A34
+    repeat 4 0 0 2.4
+    box 1.8 2.0 -3.6 0.09 1.0 0.09 4A3424
+    box 0.82 1.9 0 0.02 0.8 2.6 E8D8A8
+    hip -0.2 3.0 0 2.7 4.4 1.6 0.4 3A4048
+    box 1.3 1.1 1.2 0.3 0.06 1.0 B83428
+    person 1.2 1.0 1.2 0 sit woman full kimono 4A6A8A seat 0.2
+
+# ---- Hiraizumi ----------------------------------------------------------------------------------------------------
+
+shape OW_KONJIKIDO_HALL
+    # The sheltering hall of the Golden Hall of Chusonji: a plain square house among cedars, stone steps before it.
+    box 0 0.5 0 5.6 0.5 7 B0AA9C
+    repeat 4 0.5 -0.25 0
+    box 5.9 0.9 0 0.25 0.1 2.4 A8A294
+    box -0.4 3.0 0 4.4 2.0 5.8 7A6650
+    repeat 5 0 0 2.6
+    box 4.03 3.0 -5.2 0.04 2.0 0.14 4A3A2C
+    box 4.05 2.6 0 0.03 1.6 1.5 2A2018
+    box 4.1 2.6 0 0.02 1.3 0.9 D8AC38
+    hip -0.4 5.0 0 5.8 7.2 3.4 0.3 4A5248
+    cyl -0.4 8.4 0 0.5 0.3 0.6 8 5A625A
+    blob -0.4 9.4 0 0.35 0.45 0.35 6A7268 plain
+    repeat 3 0 0 6
+    cyl -7 0 -6 0.5 0.3 7 7 6A4632
+    repeat 3 0 0 6
+    spire -7 4 -6 2.6 13 7 2C4C32
+    person 6.6 0 2 180 watch man top jacket 5A5A6A
+    person 6.6 0 3.2 180 watch woman top jacket A85A3A
+
+shape OW_MOTSUJI_POND
+    # The Pure Land garden of Motsuji: the wide pond, its leaning standing stone on a spit of pebbles.
+    box 0 0.08 0 7 0.06 14 3A6A78 water
+    blob 2 0.1 -6 3 0.3 3.4 B8B0A0 0.4 plain
+    tbox 2.4 0 -6 0.55 0.7 1.6 3.4 -5.6 0.2 0.3 5A5850
+    blob 1.0 0.4 -7 0.7 0.6 0.8 6A685E 0.6 plain
+    blob 3.2 0.3 -4.6 0.6 0.45 0.6 62605A 0.6 plain
+    blob -3 0.2 7 2 0.9 3 6A8A40 0.3 plain
+    blob -2.6 0.9 7.4 0.9 0.6 1 7A786C 0.6 plain
+    repeat 6 0 0 5
+    blob -9 1.8 -12 2 2 2.4 C8701C 0.4 leafy
+    repeat 5 0 0 5
+    blob -10.5 2.4 -9 2.2 2.4 2.4 8A9A30 0.4 leafy
+
+shape OW_TAKKOKU_HALL
+    # The Bishamon hall of Takkoku: a red temple on stilts built in under an overhanging grey cliff.
+    blob -7 6 0 5 10 14 7A766C 0.55 plain
+    blob -4 14 0 5 3 12 6A665E 0.5 plain
+    blob -7 18 0 5 3 11 4A6A30 0.5 leafy
+    repeat 6 0 0 3
+    box 0.6 1.6 -7.5 0.14 1.6 0.14 B03A28
+    repeat 6 0 0 3
+    box -2 1.6 -7.5 0.14 1.6 0.14 B03A28
+    box -1 3.3 0 2.2 0.14 8.4 8A2E22
+    box -1.6 5.0 0 1.5 1.5 6.6 B84030
+    repeat 5 0 0 2.4
+    box -0.05 4.7 -4.8 0.03 1.0 0.8 E8E0CC
+    railing 1.15 3.45 -8.3 0 1 16.6 1.0 C84430
+    box -0.8 6.6 0 2.3 0.12 7.6 3A3E3A
+    box 0.2 1.8 9.6 1.4 0.08 1.2 8A6A48
+
+shape OW_NANBU_IRON_STALL
+    home place:HIRAIZUMI | 0.011 5 14
+    # Black cast iron kettles and wind bells of the Iwate foundries on stepped shelves.
+    box 0 0.45 0 0.35 0.45 1.6 8A2A22
+    box -0.6 0.75 0 0.3 0.75 1.6 8A2A22
+    repeat 4 0 0 0.8
+    blob 0 1.1 -1.2 0.26 0.2 0.26 222226 plain
+    repeat 4 0 0 0.8
+    tube 0 1.3 -1.2 0 1.45 -1.0 0.03 4 2A2A2E
+    repeat 4 0 0 0.8
+    blob -0.6 1.7 -1.2 0.2 0.17 0.2 2A2628 plain
+    box -0.2 2.5 0 0.04 0.04 1.9 4A3424
+    repeat 7 0 0 0.55
+    cyl -0.2 2.15 -1.65 0.13 0.07 0.16 8 2E2E32
+    repeat 7 0 0 0.55
+    box -0.2 1.9 -1.65 0.01 0.18 0.06 E8E0C8
+    mirror
+    box -0.2 1.25 1.85 0.05 1.25 0.05 4A3424
+    person -1.3 0 0.4 0 stand man top coat 3A4A3A apron 2A2A2A
+
+shape OW_WANKO_SOBA
+    home place:HIRAIZUMI | 0.009 5 12
+    # Morioka's little bowls of noodles: a table with towers of red lacquer bowls, one guest still eating.
+    box 0 0.7 0 0.55 0.05 1.2 3A2A22
+    box 0 0.33 0 0.45 0.33 0.05 3A2A22
+    mirror
+    repeat 7 0 0.11 0
+    cyl 0 0.76 -0.8 0.13 0.17 0.09 8 B8241C
+    repeat 4 0 0.11 0
+    cyl 0.2 0.76 -0.4 0.13 0.17 0.09 8 A81E18
+    cyl 0.1 0.76 0.4 0.13 0.17 0.09 8 B8241C
+    person -0.8 0 0.4 0 sit man top shirt E8E4DA seat 0.45
+    person -0.6 0 1.4 -60 stand woman full kimono 6A2A3A apron E8E4DA
+
+shape OW_CHUSON_LOTUS
+    home place:HIRAIZUMI | 0.009 8 26
+    # A pond of the old lotus of Chusonji: round leaves and pink blooms on stalks.
+    box 0 0.06 0 2.6 0.05 4 4A6A60 water
+    repeat 6 0 0 1.3
+    cyl -1 0.4 -3.4 0.45 0.55 0.05 8 4A8A38
+    repeat 5 0 0 1.5
+    cyl 0.8 0.55 -3 0.4 0.5 0.05 8 5A9A40
+    repeat 4 0 0 2
+    tube 0 0 -3 0.1 1.2 -3 0.025 4 4A7A30
+    repeat 4 0 0 2
+    blob 0.1 1.3 -3 0.2 0.2 0.2 F0A0B8 0.3 plain
+
+# ---- Aomori -------------------------------------------------------------------------------------------------------
+
+shape OW_NEBUTA_FLOAT
+    # A Nebuta float in its open shed: a warrior and a dragon of painted paper, lit from inside, on a wheeled stage.
+    box 0 0.9 0 2.4 0.3 5 3A2A1E
+    tyre 2.2 0.55 -3.4 0.55 0.3
+    mirror
+    box 2.45 0.9 0 0.04 0.5 4.8 C8281E
+    repeat 8 0 0 1.2
+    blob 2.6 1.35 -4.2 0.26 0.34 0.26 FFE8C0 glow
+    blob 0 3.2 -1 1.5 2.0 1.6 D8382A plain lit
+    blob 0.4 5.6 -1 0.9 0.9 0.9 F4E8D0 plain lit
+    box 1.3 5.9 -1.3 0.04 0.1 0.2 1A1A1A
+    box 1.3 5.9 -0.7 0.04 0.1 0.2 1A1A1A
+    box 1.3 5.3 -1 0.04 0.12 0.45 A81E18
+    spire 0.4 6.3 -1 0.8 1.4 6 E8B830
+    tube 0 3.8 -2 1.2 6.6 -4 0.5 6 2A8AB0 lit
+    tube 0 3.6 0.4 1.6 4.4 2.6 0.55 6 2A9A6A lit
+    tube 1.6 4.4 2.6 0.4 2.4 4 0.5 6 2A9A6A lit
+    blob 1.8 4.9 3.2 0.9 0.7 1.0 3AAA70 plain lit
+    blob 2.4 5.1 3.5 0.2 0.2 0.2 FFE040 glow
+    tube 0 3.6 -1 2 2.2 1.4 0.3 6 E8C8A0 lit
+    tube 2 2.2 1.4 2.6 6.4 2.2 0.08 5 D8D8E0 shiny
+    box -3.4 4.4 -6.4 0.18 4.4 0.18 6A6E74
+    mirror
+    box -0.6 8.9 0 3.4 0.16 6.8 5A6A7A
+    box -3.6 4.4 0 0.08 4.4 6.4 7A828A
+    blob -0.6 9.2 0 3.4 0.35 6.8 EEF0F6 0.2 plain
+
+shape OW_ASPAM_TRIANGLE
+    # The triangle tower on the harbour: a tall wedge of glass and white concrete, the letter A seen from the road.
+    tri 3 0 -16 3 0 16 3 40 0 7A9AB0 glass
+    tri -3 0 16 -3 0 -16 -3 40 0 7A9AB0 glass
+    quad 3 0 16 -3 0 16 -3 40 0 3 40 0 E8E8E4
+    quad -3 0 -16 3 0 -16 3 40 0 -3 40 0 E8E8E4
+    box 3.1 7 0 0.05 0.3 13 E8E8E4
+    box 3.1 14 0 0.05 0.3 10.4 E8E8E4
+    box 3.1 21 0 0.05 0.3 7.6 E8E8E4
+    box 3.1 28 0 0.05 0.3 4.8 E8E8E4
+    box 3.15 17 0 0.04 17 0.3 E8E8E4
+    box 0 0.8 0 7 0.8 20 B8B4AC
+    cyl 0 39 0 0.4 0.1 5 6 C8C8C8
+
+shape OW_SANNAI_PILLARS
+    # Sannai-Maruyama: the rebuilt Jomon tower of six huge chestnut posts with three floors, a thatched pit house by it.
+    cyl 0 0 -4 0.55 0.5 14.5 8 7A5C3C
+    cyl 0 0 0 0.55 0.5 14.5 8 7A5C3C
+    cyl 0 0 4 0.55 0.5 14.5 8 7A5C3C
+    cyl -4 0 -4 0.55 0.5 14.5 8 725636
+    cyl -4 0 0 0.55 0.5 14.5 8 725636
+    cyl -4 0 4 0.55 0.5 14.5 8 725636
+    repeat 3 0 3.9 0
+    box -2 4.2 0 2.8 0.2 4.9 8A6C46
+    spire -1 0 12 4 4.4 10 8A7648
+    box 2.7 0.8 12 0.1 0.8 0.8 2A1E14
+    blob -2 0.1 0 6 0.4 17 EEF0F6 0.2 plain
+    blob -1 3.2 12 2.0 1.0 2.0 E8ECF4 0.3 plain
+
+shape OW_SCALLOP_GRILL
+    home place:AOMORI | 0.01 5 12
+    # Scallops of Mutsu Bay grilling in the half shell under a snow roof.
+    box -0.4 1.2 -1.8 0.08 1.2 0.08 5A4430
+    mirror
+    box -0.4 1.2 1.8 0.08 1.2 0.08 5A4430
+    box -0.4 2.5 0 0.9 0.1 2.1 2A4A7A
+    blob -0.4 2.8 0 0.9 0.25 2.1 F0F2F8 0.3 plain
+    box 0 0.75 0 0.45 0.1 1.3 3A3A3C
+    box 0 0.33 0 0.35 0.33 1.1 8A8A8E
+    repeat 5 0 0 0.5
+    cyl 0 0.86 -1 0.19 0.21 0.04 9 E8C0A0
+    repeat 5 0 0 0.5
+    blob 0 0.93 -1 0.1 0.06 0.1 F4EAD0 plain
+    box 0.5 2.1 0 0.03 0.25 1.6 F0ECE0
+    person -0.9 0 0 0 stand man top coat 2A3A5A hat beanie D23A28
+
+shape OW_APPLE_CRATES
+    home place:AOMORI | 0.01 5 13
+    # Tsugaru apples in stacked wooden crates, the red ones on top.
+    repeat 3 0 0 1.0
+    box 0 0.25 -1 0.45 0.24 0.45 B8945C
+    repeat 3 0 0 1.0
+    box 0 0.75 -1 0.45 0.24 0.45 C8A468
+    repeat 3 0 0 0.35
+    blob -0.2 1.06 -1.3 0.14 0.13 0.14 C82820 plain
+    repeat 3 0 0 0.35
+    blob 0.2 1.06 -0.3 0.14 0.13 0.14 D83428 plain
+    repeat 3 0 0 0.35
+    blob 0.0 1.06 0.7 0.14 0.13 0.14 E8B830 plain
+    person -1.0 0 0.2 0 stand woman top coat 7A2A3A apron E8E4DA hat scarf F0ECE0
+    blob -0.4 0.1 -2.2 0.9 0.35 0.7 EEF0F6 0.3 plain
+
+shape OW_APPLE_TREES_SNOW
+    home place:AOMORI | 0.012 9 34
+    # Low spreading apple trees in the snow, their branches propped on poles.
+    repeat 3 0 0 5
+    cyl 0 0 -5 0.3 0.22 1.4 6 5A4034
+    repeat 3 0 0 5
+    tube 0 1.3 -5 1.4 2.4 -6.4 0.12 4 5A4034
+    repeat 3 0 0 5
+    tube 0 1.3 -5 -1.3 2.6 -4 0.12 4 5A4034
+    repeat 3 0 0 5
+    tube 0 1.3 -5 0.3 2.8 -3.4 0.1 4 5A4034
+    repeat 3 0 0 5
+    tube 1.6 0 -6.6 1.3 2.3 -6.3 0.05 4 9A7A54
+    repeat 3 0 0 5
+    blob 0.2 2.6 -5 1.6 0.18 1.8 F0F4FA 0.6 plain
+
+shape OW_KAKU_SNOW_FENCE
+    home place:AOMORI | 0.012 4 10
+    # The wooden winter screen of Tsugaru houses against the drifting snow.
+    repeat 16 0 0 0.45
+    box 0 1.3 -3.4 0.05 1.3 0.17 8A6A48
+    box 0.08 0.7 0 0.05 0.08 3.7 5A4430
+    box 0.08 2.0 0 0.05 0.08 3.7 5A4430
+    blob 0.5 0.1 0 0.8 0.5 3.8 EEF0F6 0.3 plain
+
+# ---- Furano -------------------------------------------------------------------------------------------------------
+
+shape OW_TOMITA_FARMHOUSE
+    # A flower farm of the valley: a white house with red roofs, striped beds of lavender, poppies and marigolds before it.
+    box -8 1.8 0 3 1.8 7 F0ECE0
+    gable -8 3.6 0 3.4 7.4 2.2 0.4 B8382A F0ECE0
+    casements -4.98 1.0 -6 0 12 1.2 1.3 5 1 0.9 1.1 4A6A8A
+    box -8 1.6 10 2.4 1.6 2.4 E8E0CC
+    hip -8 3.2 10 2.8 2.8 1.8 0.3 A83228
+    repeat 3 -1.1 0 0
+    box 7 0.25 0 0.45 0.25 13 8A5AC0
+    repeat 2 -1.1 0 0
+    box 3.6 0.2 0 0.45 0.2 13 E0442A
+    repeat 2 -1.1 0 0
+    box 1.2 0.2 0 0.45 0.2 13 F0C028
+    box -1.1 0.18 0 0.45 0.18 13 F4F2EA
+    person -2.6 0 4 0 watch woman top shirt E8E4DA hat straw D8C890
+    person -2.6 0 -5 0 hold man top shirt 4A6A8A carry camera
+
+shape OW_BIEI_LONE_TREE
+    # A single poplar on the crest of a patchwork hill.
+    blob 0 -4 0 14 8 20 8AB048 0.1 plain
+    blob 6 -3 -10 9 5.4 10 D8B84A 0.1 plain
+    blob 5 -3 11 8 5 9 7A5A38 0.1 plain
+    cyl 0 3.4 0 0.4 0.25 3 7 5A4434
+    blob 0 10 0 2.0 4.8 2.0 3A6A2C 0.25 leafy
+
+shape OW_RED_SILO_BARN
+    # A Hokkaido dairy barn with its brick silo under a red cap.
+    box 0 1.8 0 3.4 1.8 6 E8E0D0
+    gable 0 3.6 0 3.8 6.3 1.2 0.3 B03A2A E8E0D0
+    gable 0 4.7 0 2.2 6.2 1.3 0.1 B03A2A E8E0D0
+    box 3.42 1.3 0 0.03 1.3 1.3 8A3A2A
+    casements 3.43 1.4 -5.6 0 3.6 0.9 0.9 2 1 0.8 0.9 F4F2EA
+    mirror
+    cyl 0 0 -8.4 2.1 2.1 9 12 A8563A
+    dome 0 9 -8.4 2.2 1.6 C0302A
+    repeat 3 0 2.4 0
+    cyl 0 2 -8.4 2.14 2.14 0.14 12 8A4430
+
+shape OW_HAY_ROLLS
+    home place:FURANO | 0.012 9 36
+    # Round bales on a mown field, some wrapped in white film.
+    tube -0.6 0.8 -3 0.6 0.8 -2.95 0.8 12 D8BC68
+    tube 0.4 0.8 0.4 1.6 0.8 0.45 0.8 12 F0F0EC
+    tube -1.4 0.8 3.2 -0.2 0.8 3.6 0.8 12 CCAE58
+    tube -3 0.8 -0.5 -1.8 0.8 -0.45 0.8 12 F4F4F0
+
+shape OW_ONION_CRATES
+    home place:FURANO | 0.009 8 26
+    # Furano onions curing in great slatted crates at the field's edge.
+    repeat 3 0 0 2.2
+    box 0 0.6 -2.2 0.8 0.55 0.95 A8844C
+    repeat 3 0 0 2.2
+    box 0 1.2 -2.2 0.7 0.08 0.85 C89040
+    repeat 3 0 0 2.2
+    blob -0.2 1.35 -2.5 0.22 0.2 0.22 D89A3A plain
+    repeat 3 0 0 2.2
+    blob 0.25 1.35 -1.9 0.22 0.2 0.22 C8842E plain
+    repeat 2 0 0 2.2
+    box 0 1.85 -1.1 0.8 0.55 0.95 98743E
+
+shape OW_MELON_STAND
+    home place:FURANO | 0.011 5 13
+    # Orange-fleshed Furano melons, sold by the slice and the box.
+    box 0 0.75 0 0.55 0.06 1.5 A8844C
+    box 0 0.35 0 0.5 0.35 1.4 F0ECE0
+    repeat 4 0 0 0.6
+    blob -0.15 1.0 -0.9 0.24 0.22 0.24 9AB880 plain
+    repeat 3 0 0 0.45
+    box 0.3 0.88 -0.5 0.12 0.07 0.18 F09030
+    box -0.8 2.3 0 0.9 0.06 1.9 E86A20
+    box -1.3 1.15 -1.7 0.04 1.15 0.04 6A4A30
+    mirror
+    person -1.0 0 0.3 0 stand woman top shirt F4F0E0 apron E86A20 hat straw D8C890
+
+# ---- Taroko -------------------------------------------------------------------------------------------------------
+
+shape OW_CHANGCHUN_SHRINE
+    # The Eternal Spring shrine: a yellow-roofed Chinese hall on the cliff, a waterfall gushing out from under it.
+    blob -9 6 0 5 14 15 A8A89E 0.55 plain
+    blob -10 19 -3 5 6 9 3E6A34 0.5 leafy
+    blob -9 16 10 4 4 6 447040 0.5 leafy
+    box -3.6 9.6 0 2.4 0.4 5.6 C8C4B8
+    box -4 11.4 0 1.8 1.4 4 A83428
+    repeat 4 0 0 2.2
+    cyl -1.6 10 -3.3 0.2 0.2 2.8 8 C83C2C
+    hip -3.8 12.8 0 2.8 5.2 1.3 0.6 D8A028
+    box -3.8 14.3 0 1.2 0.6 2.6 A83428
+    hip -3.8 14.9 0 2.0 3.6 1.2 0.5 E0AC30
+    box -2.6 4.6 0 0.1 4.6 1.2 EAF6FA
+    box -2.4 3.2 -0.8 0.08 3.2 0.3 FFFFFF
+    blob -1.6 0.6 0 1.6 1.0 2.4 E8F4F8 0.6 plain
+    box 1.4 0.1 0 2.8 0.08 6 5AB0B0 water
+
+shape OW_CIMU_PAVILION
+    # Cimu bridge: white marble rails with their little lions on a short span, the red pavilion on a marble rock.
+    blob -4 1.0 8 3.4 3 3.4 C8C8C0 0.7 plain
+    box 2 1.3 -2 1.4 0.16 8 D8D8D0
+    mirrorx
+    box 3.3 1.9 -2 0.08 0.07 8 ECEAE2
+    repeat 9 0 0 2
+    box 3.3 1.75 -10 0.12 0.3 0.12 ECEAE2
+    repeat 9 0 0 2
+    blob 3.3 2.2 -10 0.18 0.18 0.18 E4E2DA plain
+    box 2 0.5 -9.5 1.6 0.9 0.6 B8B8B0
+    mirror
+    box -4 3.9 8 2.4 0.14 2.4 D8D4C8
+    at -4 4 8
+    ring 6 1.9
+    cyl 0 0 0 0.14 0.14 2.8 8 C03426
+    hip 0 2.8 0 2.4 2.4 1.0 0.5 3A7A5A
+    hip 0 3.6 0 1.2 1.2 1.0 0.3 3A7A5A
+    cyl 0 4.6 0 0.18 0.05 0.6 6 D8A830
+    at 0 0 0
+
+shape OW_MARBLE_BOULDERS
+    home place:TAROKO | 0.012 6 24
+    # White marble blocks banded grey, washed down by the river.
+    blob 0 0.6 -1 1.5 1.2 1.7 D4D4CC 0.8 plain
+    blob 1.0 0.4 1.6 0.9 0.8 1.1 BEC0BC 0.8 plain
+    blob -0.8 0.3 2.6 0.7 0.5 0.8 E4E4DC 0.8 plain
+    tube -1.0 1.0 -1.8 1.2 1.5 -0.2 0.08 5 7A7E7C
+
+shape OW_TAROKO_MACAQUES
+    home place:TAROKO | 0.01 3 14
+    # Formosan rock macaques on a marble ledge above the road.
+    blob 0 0.3 0 1.0 0.7 2.2 C8C8C0 0.6 plain
+    animal macaque 0.1 0.95 -1.1 10 sit
+    animal macaque 0 1.0 0.3 -30 sit scale 1.1
+    animal macaque 0.2 0.85 1.4 60 sit scale 0.55
+    animal macaque 1.4 0 -0.3 90 walk
+
+shape OW_TRUKU_LOOKOUT
+    home place:TAROKO | 0.006 5 14
+    # A view point of the Truku: a wooden deck roofed with slate, posts banded in red and white weaving patterns.
+    box 0 0.25 0 1.6 0.25 2.4 8A6A48
+    repeat 2 0 0 4.4
+    box -1.4 1.8 -2.2 0.14 1.3 0.14 F0ECE0
+    repeat 2 0 0 4.4
+    box -1.4 1.3 -2.2 0.16 0.12 0.16 B8281E
+    repeat 2 0 0 4.4
+    box -1.4 2.0 -2.2 0.16 0.12 0.16 B8281E
+    gable -0.6 3.0 0 1.5 2.8 0.8 0.4 5A5E62 8A6A48
+    railing 1.55 0.5 -2.4 0 1 4.8 0.9 6A4A30
+    person 1.0 0.5 -0.8 0 watch man top jacket 3A5A7A carry camera
+    person 1.0 0.5 0.6 0 stand woman top sleeveless B8281E bottom skirt 2A2A2E
+
+# ---- Sun Moon Lake ------------------------------------------------------------------------------------------------
+
+shape OW_CIEN_PAGODA
+    # The Ci'en pagoda: nine storeys of pale walls and green tile eaves on its wooded hill above the lake.
+    blob 0 -4 0 16 12 18 3E7A34 0.45 leafy
+    cyl 0 6 0 6 6 1.4 8 C8C4B8
+    cyl 0 7.4 0 3.6 2.4 30 8 E8E0CC
+    repeat 8 0 3.4 0
+    cyl 0 10.2 0 5.0 3.4 0.8 8 4A7A62
+    repeat 8 0 3.4 0
+    cyl 0 9.6 0 3.8 3.8 0.6 8 B84A34
+    spire 0 37.4 0 3.4 3 8 4A7A62
+    cyl 0 40 0 0.3 0.1 5 6 D8A830
+    blob 0 42 0 0.6 0.6 0.6 D8A830 plain
+
+shape OW_WENWU_GATE
+    # The Wenwu temple on the north shore: two great vermilion lions before a gate under yellow roofs.
+    box 0 0.6 0 4 0.6 11 C8C4B8
+    repeat 4 0 0 4.4
+    cyl 0 1.2 -6.6 0.36 0.32 4.6 8 C83C28
+    box 0 6.0 0 0.6 0.4 8 A83424
+    hip 0 6.4 0 2.0 4.4 1.6 0.6 E0A828
+    hip 0 6.4 -6.6 1.7 2.4 1.0 0.5 D89C24
+    mirror
+    box -6 4.0 0 2.2 2.8 7 B04430
+    hip -6 6.8 0 3.2 8 2.2 0.5 E0A828
+    box 3 2.0 -9.4 1.0 0.8 1.2 A8A49A
+    mirror
+    box 2.9 3.5 -9.4 0.6 0.8 0.8 D03A24
+    mirror
+    blob 3.2 4.9 -9.4 0.75 0.75 0.75 D83E26 plain
+    mirror
+    blob 3.7 4.6 -9.4 0.45 0.35 0.5 D03A24 plain
+    mirror
+
+shape OW_THAO_FISH_NETS
+    home place:SUN_MOON_LAKE | 0.008 30 140 | water
+    # The Thao way of fishing: a bamboo raft with a great square net hung from crossed poles over the water.
+    box 0 0.25 0 1.4 0.14 3 B09454
+    box -0.6 0.9 -1.6 0.8 0.55 0.9 8A6A44
+    gable -0.6 1.45 -1.6 0.9 1.0 0.4 0.2 6A5A3A 8A6A44
+    tube 0 0.3 1.4 3 4 3 0.08 5 A88C50
+    tube 3 4 3 1.6 0.8 0.6 0.04 4 A88C50
+    tube 3 4 3 4.6 0.8 0.6 0.04 4 A88C50
+    tube 3 4 3 4.6 0.8 5.4 0.04 4 A88C50
+    tube 3 4 3 1.6 0.8 5.4 0.04 4 A88C50
+    quad 1.6 0.8 0.6 4.6 0.8 0.6 4.6 0.8 5.4 1.6 0.8 5.4 6A7A72 glass
+    person -0.2 0.4 0.8 30 hold man top shirt 6A7A8A hat conical C8B47A
+
+shape OW_THAO_SPAWN_ISLAND
+    home place:SUN_MOON_LAKE | 0.008 30 150 | water
+    # A floating island of reeds the Thao moor for spawning.
+    box 0 0.15 0 2.4 0.15 3.4 7A6A44
+    blob -0.8 0.6 -1.4 1.0 0.7 1.2 6AA040 0.6 leafy
+    blob 0.6 0.5 0.4 1.3 0.6 1.3 7AB048 0.6 leafy
+    blob -0.3 0.7 2.0 0.9 0.8 1.1 5A9038 0.6 leafy
+    tube 2.2 0 -3 2.3 1.8 -3.1 0.06 4 A88C50
+    tube 2.2 0 3 2.3 1.8 3.1 0.06 4 A88C50
+
+shape OW_TEA_EGG_STALL
+    home place:SUN_MOON_LAKE | 0.011 4 11
+    # Eggs stewed in black tea, a great pot steaming under a striped umbrella.
+    box 0 0.55 0 0.5 0.55 1.1 A8402E
+    cyl 0 1.1 -0.45 0.42 0.45 0.4 12 B8BCC0 shiny
+    repeat 6 0 0 0.13
+    blob 0.05 1.52 -0.75 0.055 0.07 0.055 7A4A28 plain
+    repeat 5 0 0 0.12
+    blob -0.15 1.55 -0.7 0.055 0.07 0.055 8A5830 plain
+    box 0.1 1.2 0.55 0.3 0.1 0.4 E8E0CC
+    cyl -0.3 0 0.9 0.04 0.04 2.5 5 8A8A8E
+    spire -0.3 2.2 0.9 1.4 0.55 10 3A8A5A
+    person -0.9 0 0 0 stand woman top shirt 8A4A6A apron E8E4DA hat cap E8E0CC
+    person 1.1 0 0.9 180 watch man top tshirt E8E8E8 carry backpack
+
+shape OW_ASSAM_TEA_BUSHES
+    home place:SUN_MOON_LAKE | 0.012 6 28
+    # Rows of the big-leaf Assam tea grown round the lake, a picker among them.
+    repeat 4 -1.6 0 0
+    blob 0 0.5 0 0.65 0.6 3.8 3A6E2C 0.15 leafy
+    person -0.8 0 1 0 bend woman top shirt B83A5A hat conical D8C890 carry basket
+
+shape OW_LAKE_CYCLISTS
+    home place:SUN_MOON_LAKE | 0.009 2.5 6
+    # Cyclists resting on the lakeside bikeway.
+    bicycle 0 0 -1.4 0 E8E8E8
+    bicycle 0 0 0.4 0 D83428
+    person -0.9 0 -1.2 0 stand man top tshirt 2A8AD8 bottom shorts 2A2A2E helmet F0F0F0
+    person -0.9 0 0.2 20 watch woman top tshirt E86A8A bottom shorts 3A3A3E helmet D83428
+    box -0.6 0.55 2.6 0.06 0.55 1.2 8A6A48
+    box -0.6 1.15 2.6 0.1 0.06 1.3 8A6A48
+
+# ---- Nullarbor ----------------------------------------------------------------------------------------------------
+
+shape OW_EUCLA_TELEGRAPH
+    # The old Eucla telegraph station: roofless limestone walls half swallowed by white dunes.
+    blob 0 -2 -10 6 4.6 9 E4D8BC 0.25 plain
+    blob -4 -2 9 7 5 10 DCD0B4 0.25 plain
+    box 2 2 -1 0.3 2 6.5 C8B898
+    box -5 2.2 -1 0.3 2.2 6.5 BCAC8C
+    box -1.5 2 -7.4 3.4 2 0.3 C0B090
+    box -1.5 1.6 5.4 3.4 1.6 0.3 C4B494
+    tri -5 4 -7.4 2 4 -7.4 -1.5 6.4 -7.4 C0B090
+    box 2.32 2.3 -4.5 0.02 0.9 0.55 3A3428
+    repeat 4 0 0 2.6
+    box 2.32 2.3 -4.5 0.02 0.9 0.55 3A3428
+    box -5 4.9 -3 0.35 0.7 0.35 A89878
+    blob 3 -0.5 2 2.6 1.6 5 E8DCC0 0.2 plain
+
+shape OW_BUNDA_LOOKOUT
+    # A lookout at the Bunda cliffs: a railed timber deck on the edge of the flat white and tan limestone.
+    box 0 0.15 0 3 0.15 9 D8CCB0
+    box 0 0.45 0 1.6 0.15 4 8A6A4A
+    railing -1.6 0.6 -4 0 1 8 1.0 6A4A30
+    person -0.9 0.6 -1.5 180 watch man top shirt B8A878 hat hat 8A6A44
+    person -0.9 0.6 0.2 180 hold woman top tshirt D85A3A carry camera
+    box 2.6 0.8 6 0.06 0.8 0.06 6A6A6A
+    box 2.6 1.6 6 0.06 0.5 0.8 8A5A34
+
+shape OW_OUTBACK_WINDPUMP
+    home place:NULLARBOR | 0.004 14 60
+    # A steel wind pump over a bore with its round water tank.
+    tube -1.2 0 -1.2 -0.25 8 -0.25 0.06 4 8A8E92
+    tube 1.2 0 -1.2 0.25 8 -0.25 0.06 4 8A8E92
+    tube -1.2 0 1.2 -0.25 8 0.25 0.06 4 8A8E92
+    tube 1.2 0 1.2 0.25 8 0.25 0.06 4 8A8E92
+    part turn 0.4 8.4 0 1 0 0 14 wind
+    at 0.4 8.4 0
+    vring 10 1.0
+    box 0 0 0 0.04 0.7 0.18 C8CCD0
+    hoop 0 0 0 0.2 0.04 8 8A8E92
+    at 0 0 0
+    end
+    box -1.0 8.4 0 0.9 0.35 0.03 C8CCD0
+    cyl 0 0 4.2 1.7 1.7 1.3 14 A8ACB0
+    cyl 0 1.3 4.2 1.75 1.75 0.1 14 6A6E72
+
+shape OW_NULLARBOR_SIGN
+    home place:NULLARBOR | 0.008 2 4
+    # The yellow warning diamond with camel, wombat and kangaroo, each on its plate.
+    box 0 1.3 0 0.06 1.3 0.06 8A8E92
+    repeat 3 0 -0.82 0
+    box 0.08 3.0 0 0.03 0.36 0.36 F4C818
+    box 0.12 3.06 0 0.01 0.1 0.2 1A1A1A
+    box 0.12 3.2 0.17 0.01 0.12 0.06 1A1A1A
+    box 0.12 2.2 0 0.01 0.14 0.14 1A1A1A
+    box 0.12 1.38 0 0.01 0.18 0.08 1A1A1A
+    box 0.12 1.26 -0.16 0.01 0.06 0.12 1A1A1A
+
+shape OW_NULLARBOR_WILDLIFE
+    home place:NULLARBOR | 0.011 8 36
+    # Wild camels and a wombat at its burrow among the bluebush.
+    animal camel 0 0 -3 30 stand
+    animal camel -2.4 0 0.6 -50 graze
+    animal wombat 2.2 0 3.4 60 walk
+    blob 1.4 0.1 4.6 1.0 0.35 1.0 C8A880 0.4 plain
+    blob 1.8 0.3 -1 0.8 0.5 0.8 8A9C90 0.7 plain
+    blob -1 0.3 4 0.9 0.6 0.9 7E9284 0.7 plain
+
+shape OW_NULLARBOR_TEE
+    home place:NULLARBOR | 0.003 7 20
+    # One hole of the long golf course across the plain: a green mat, a flag, a player swinging.
+    box 0 0.05 0 1.6 0.05 2.6 3A8A48
+    person 0 0.1 -0.6 0 swing man top shirt F4F4F0 bottom shorts B0A070 hat cap D83428
+    box -1.1 0.45 1.6 0.18 0.45 0.3 2A4A8A
+    tube -3 0 -4 -3 2.2 -4 0.035 5 E8E8E8
+    tri -3 2.2 -4 -3 1.7 -4 -2.95 1.95 -3.2 D82828
+
+# ---- Barossa ------------------------------------------------------------------------------------------------------
+
+shape OW_SEPPELT_MAUSOLEUM
+    # The family mausoleum on its hill: a small white Greek temple with stout Doric columns at the top of steps.
+    blob 0 -5 0 13 10 16 A89A58 0.1 plain
+    box 0 5.3 0 4.6 0.3 6 D8D0BC
+    box -0.8 8.0 0 3 2.4 4.4 E4DCC8
+    repeat 4 0 0 2.8
+    cyl 3.4 5.6 -4.2 0.55 0.45 4.6 10 F0EADA
+    box 0.2 10.6 0 4.2 0.4 5.4 E8E0CC
+    gable 0.2 11.0 0 4.1 5.3 1.5 0.2 C8C0AC E8E0CC
+    box 2.22 7.3 0 0.03 1.7 0.8 5A4030
+    repeat 5 0.9 -0.7 0
+    box 5.4 5.0 0 0.45 0.35 1.6 D8D0BC
+    repeat 5 0 0 3.6
+    spire -5 3 -7 1.0 7 8 2E4A2C
+
+shape OW_BAROSSA_CHURCH
+    # A Lutheran church of the valley's German settlers: ironstone walls, brick quoins, a tower with a slim spire.
+    box -1 2.8 1 3.2 2.8 6.4 8A6E58
+    gable -1 5.6 1 3.5 6.6 2.6 0.3 8A8E90 8A6E58
+    repeat 4 0 0 3
+    box 2.22 2.9 -3.6 0.03 1.4 0.45 3A3430
+    repeat 5 0 0 2.6
+    box 2.24 2.8 -4.9 0.06 2.8 0.2 A85A40
+    box 0 5.5 -7.4 2.0 5.5 2.0 8A6E58
+    box 2.02 1.4 -7.4 0.03 1.4 0.8 4A3020
+    cyl 2.04 7.4 -7.4 0.6 0.6 0.04 10 F0ECE0
+    box 0 11.2 -7.4 2.15 0.2 2.15 A85A40
+    spire 0 11.4 -7.4 2.1 9 4 6A6E72
+    box 0 21 -7.4 0.05 0.7 0.05 D8D8D0
+
+shape OW_DATE_PALM_AVENUE
+    home place:BAROSSA | 0.009 4 7
+    # The avenue of Canary date palms planted in the thirties: thick trunks, wide heavy crowns.
+    cyl 0 0 -3.5 0.5 0.4 5 9 7A5A3C
+    cyl 0 4.6 -3.5 0.55 0.75 0.8 9 8A6A44
+    fronds 0 5.6 -3.5 14 3.6 1.9 4A7030
+    cyl 0 0 3.5 0.5 0.4 5.4 9 7A5A3C
+    cyl 0 5 3.5 0.55 0.75 0.8 9 8A6A44
+    fronds 0 6.0 3.5 14 3.6 1.9 52782F
+
+shape OW_WINE_BARRELS
+    home place:BAROSSA | 0.011 5 14
+    # A cellar door: old oak barrels stacked, one upright with glasses, a slate-roofed board.
+    repeat 3 0 0 1.0
+    tube -0.6 0.82 -1.6 0.6 0.82 -1.6 0.48 12 8A5A32
+    repeat 2 0 0 1.0
+    tube -0.6 1.66 -1.1 0.6 1.66 -1.1 0.48 12 946438
+    box 0.4 0.18 -0.6 0.08 0.18 1.6 4A3424
+    box -0.4 0.18 -0.6 0.08 0.18 1.6 4A3424
+
+    cyl 0.2 0 1.8 0.45 0.45 1.05 12 7A4E2C
+    cyl 0.2 0.3 1.8 0.48 0.48 0.08 12 3A3A3C
+    cyl 0.1 1.05 1.65 0.05 0.04 0.3 6 6A1E2E
+    cyl 0.3 1.05 2.0 0.04 0.05 0.18 6 D8E0E0 glass
+    person -0.6 0 2.2 0 stand man top shirt 3A5A4A apron 4A2A2A
+    person 1.0 0 2.0 180 hold woman top shirt E8D8C0 hat straw C8A868
+
+shape OW_OLD_BUSH_VINES
+    home place:BAROSSA | 0.012 6 30
+    # Gnarled Shiraz bush vines over a century old, each standing by itself in the red soil.
+    box 0 0.03 0 3 0.02 4.4 9A5A3A
+    repeat 5 0 0 2
+    tube -1.6 0 -4 -1.4 0.8 -4.1 0.14 5 4A3428
+    repeat 5 0 0 2
+    blob -1.4 1.1 -4 0.65 0.45 0.65 B87A28 0.6 leafy
+    repeat 5 0 0 2
+    tube 1.2 0 -4 1.35 0.8 -3.9 0.14 5 4A3428
+    repeat 5 0 0 2
+    blob 1.3 1.1 -3.9 0.65 0.45 0.65 98902C 0.6 leafy
+
+shape OW_SMOKEHOUSE_STALL
+    home place:BAROSSA | 0.008 6 16
+    # A farm shed with mettwurst and smoked bacon hanging, loaves on the table.
+    box -1.4 1.3 0 1.1 1.3 2 8A6E58
+    gable -1.4 2.6 0 1.4 2.4 0.9 0.3 8A8E90 8A6E58
+    box -1.3 3.6 1.2 0.25 0.6 0.25 A85A40
+    box 0.2 0.8 0 0.4 0.05 1.5 7A5A3A
+    box 0.2 0.4 -1.3 0.35 0.4 0.05 5A4030
+    mirror
+    box 0.2 2.2 0 0.04 0.04 1.6 4A3424
+    repeat 8 0 0 0.4
+    tube 0.2 2.2 -1.4 0.2 1.65 -1.4 0.06 6 7A2A1E
+    repeat 4 0 0 0.6
+    blob 0.2 0.96 -0.9 0.2 0.12 0.14 B8803A plain
+    person -0.25 0 0 0 stand woman top shirt 6A7A9A apron F0ECE0
+
+# ---- Great Ocean Road ---------------------------------------------------------------------------------------------
+
+shape OW_MEMORIAL_ARCH
+    # The memorial arch of the road's builders, in its lay-by: stone piers, the great squared timber across.
+    box 0 0.05 0 3.4 0.05 8 8A8680
+    repeat 5 0 1.0 0
+    box 0 0.5 -5 1.1 0.48 1.0 B0A48E
+    repeat 5 0 1.0 0
+    box 0 0.5 5 1.1 0.48 1.0 A89C86
+    box 0 5.3 0 0.5 0.45 7 5A3E28
+    box 0 6.1 0 0.35 0.3 5.6 6A4A30
+    box 0.55 4.6 0 0.05 0.35 2.6 7A5A3A
+    box 0.62 4.6 0 0.02 0.08 2.2 E8D8A8
+    box 2.4 0.35 -2.6 0.6 0.35 0.9 9A9488
+    person 2.4 0.7 -2.9 0 stand man statue 5A5248 hat cowboy 5A5248
+    person 2.4 0.7 -2.1 -40 bend man statue 5A5248
+
+shape OW_SPLIT_POINT_LIGHT
+    # Split Point lighthouse at Aireys Inlet: a white tower with a red cap on the green headland.
+    blob 0 -3 0 9 5.4 11 6E8E48 0.15 plain
+    cyl 0 2 0 2.6 1.7 18 16 F4F2EA
+    cyl 0 20 0 2.3 2.3 0.4 16 F4F2EA
+    halo 0 21.2 0 2.2 0.06 16 3A3A3A
+    cyl 0 20.4 0 1.4 1.4 2.0 12 9AC8D8 glass
+    cyl 0 21 0 0.6 0.6 0.8 8 FFF0A0 glow
+    dome 0 22.4 0 1.7 1.5 C82A20
+    cyl 0 23.8 0 0.1 0.05 1.2 5 C82A20
+    box 2.3 3.6 0 0.2 1.2 0.6 5A3A2A
+    repeat 3 0 4.4 0
+    box 2.15 7.4 0 0.08 0.5 0.25 3A4A5A
+    box 5 3.0 5 2 1.2 2.6 F4F2EA
+    hip 5 4.2 5 2.4 3.0 1.2 0.3 B03428
+
+shape OW_APOSTLES
+    # The Twelve Apostles: tall golden limestone stacks in layers standing in the surf off the cliffs.
+    cyl 0 -1 -26 5 3.4 22 8 D09A58
+    cyl 0 21 -26 3.4 2.6 8 8 E0B070
+    cyl 2 -1 -8 6 4 30 7 C89050
+    cyl 2 29 -8 4 2 9 7 DCA864
+    cyl -2 -1 10 3.6 2.4 18 7 D8A460
+    cyl -2 17 10 2.4 2.6 3 7 E4BC80
+    cyl 1 -1 24 4.4 3 25 8 CC9454
+    cyl 1 24 24 3 1.4 6 8 DCAC6C
+    repeat 3 0 0 16
+    cyl 1.2 6 -20 5.2 5.0 0.6 8 B07C44
+    blob 0 0 -26 6.4 1.2 6.4 EAF4F6 0.7 plain
+    blob 2 0 -8 7.4 1.2 7.4 EAF4F6 0.7 plain
+    blob -2 0 10 4.6 1.0 4.6 EAF4F6 0.7 plain
+    blob 1 0 24 5.6 1.2 5.6 EAF4F6 0.7 plain
+    blob 4 0 1 2.4 2 3 B88848 0.8 plain
+
+shape OW_KOALA_WATCHERS
+    home place:GREAT_OCEAN_ROAD | 0.008 4 14
+    # A tall manna gum at Kennett River with two koalas asleep, people craning under it.
+    tube -1 0 0 -1.4 6 0 0.3 7 C8C0B0
+    tube -1.4 6 0 -0.4 9 1.4 0.18 6 C8C0B0
+    tube -1.4 6 0 -2 9.4 -1.4 0.16 6 BCB4A4
+    animal koala -1.2 5.2 0.35 0 sit
+    animal koala -0.55 8.6 1.2 30 sit scale 0.85
+    blob -0.4 10 1.8 1.8 1.2 1.6 6A8A5A 0.5 leafy
+    blob -2.2 10.4 -1.8 2.0 1.3 1.8 5E8050 0.5 leafy
+    person 0.8 0 -0.8 180 watch man top tshirt 2A6AA8 carry camera
+    person 0.9 0 0.4 180 watch woman top shirt E8E4DA hat hat D8C890
+    person 1.0 0 1.3 180 watch child top tshirt E8A030
+
+shape OW_COAST_SURFBOARDS
+    home place:GREAT_OCEAN_ROAD | 0.012 5 16
+    # Surfers of the coast: boards leaning on a rail, a van-side towel, two in wetsuits.
+    box 0 0.9 0 0.06 0.06 2.2 7A5A3A
+    box 0 0.45 -2.1 0.06 0.45 0.06 7A5A3A
+    mirror
+    blob 0.25 1.15 -1.4 0.07 1.15 0.28 F4F2EA plain
+    blob 0.25 1.05 -0.6 0.07 1.05 0.28 3AB0C0 plain
+    blob 0.25 1.2 0.2 0.07 1.2 0.28 E8C030 plain
+    blob 0.25 1.0 1.0 0.07 1.0 0.28 E8603A plain
+    person 1.1 0 -0.2 0 stand man full robe 1E1E22 long
+    person 1.0 0 1.4 40 walk woman top tshirt 1E1E22 bottom trousers 1E1E22
+
+# ---- Tasmania, Cradle Mountain ------------------------------------------------------------------------------------
+
+shape OW_DOVE_BOATSHED
+    # The old boat shed of Dove Lake: split timber walls, a shingled gable, standing with its doors to the water.
+    box 0 0.06 0 7 0.05 10 2A3A48 water
+    box -3 0.5 0 2.4 0.35 3.4 5A4A3A
+    box -3 2.0 0 2 1.2 3 8A6A50
+    gable -3 3.2 0 2.3 3.3 1.6 0.3 5A5048 7A5A42
+    box -0.98 1.8 0 0.03 1.0 1.6 3A2A20
+    repeat 9 0 0 0.66
+    box -0.96 2.0 -2.64 0.02 1.2 0.05 5A4232
+    tube 1.0 0.35 -3 -1 0.9 -3 0.12 5 6A5238
+    tube 1.0 0.35 3 -1 0.9 3 0.12 5 6A5238
+    blob 4 0.2 -7 1.4 1.0 1.8 8A8078 0.6 plain
+    blob -5 0.3 6.4 2 1.4 2.4 C87A34 0.7 plain
+
+shape OW_WALDHEIM_CHALET
+    # Waldheim, the forest chalet of the park's pioneers: dark shingled King Billy pine under tall rainforest.
+    box 0 1.5 0 3 1.5 5 6A4A38
+    gable 0 3.0 0 3.4 5.4 2.6 0.5 4A4440 6A4A38
+    casements 3.02 0.9 -4.4 0 8.8 1.3 1.2 4 1 1.0 1.0 D8D0C0 lit 0.3
+    box 2.4 4.4 0 0.8 0.7 1.4 6A4A38
+    box -1.6 5.6 3.2 0.4 1.2 0.4 8A8680
+    repeat 3 0 0 6.5
+    cyl -5.5 0 -6 0.6 0.35 5 7 5A4638
+    repeat 3 0 0 6.5
+    spire -5.5 2.5 -6 2.4 10 8 2C4230
+
+shape OW_PENCIL_PINES
+    home place:TASMANIA | 0.012 7 30
+    # Pencil pines: slim dark columns found nowhere but the high country of the island.
+    cyl 0 0 -1.6 0.2 0.14 1.2 6 6A5040
+    spire 0 0.7 -1.6 0.85 6.4 8 2E4A34
+    cyl -0.8 0 0.4 0.18 0.12 1 6 6A5040
+    spire -0.8 0.6 0.4 0.7 4.8 8 34503A
+    spire 0.5 0 2.0 0.75 5.4 8 2A4430
+    blob 0.8 0.3 -0.4 0.8 0.5 0.9 8A8078 0.7 plain
+
+shape OW_BUTTONGRASS
+    home place:TASMANIA | 0.016 5 26
+    # Buttongrass moor: tawny tussocks with their seed heads on thin stalks.
+    repeat 4 0 0 1.5
+    blob 0 0.3 -2.3 0.6 0.45 0.6 B89A4C 0.8 plain
+    repeat 3 0 0 1.6
+    blob 1.2 0.25 -1.6 0.5 0.38 0.5 A8904A 0.8 plain
+    repeat 3 0 0 1.6
+    tube -0.1 0.6 -1.6 -0.3 1.35 -1.5 0.012 3 C8AC60
+    repeat 3 0 0 1.6
+    blob -0.3 1.38 -1.5 0.05 0.09 0.05 8A7A3A plain
+
+shape OW_DUCKBOARD_WALKERS
+    home place:TASMANIA | 0.009 5 18
+    # Walkers of the Overland Track on the planks that carry it over the moor.
+    mirrorx
+    box 0.22 0.22 0 0.18 0.05 5 8A7A64
+    repeat 6 0 0 1.8
+    box 0 0.12 -4.5 0.55 0.06 0.1 5A4A3A
+    person 0 0.27 -1.2 90 walk man top jacket D84A28 carry backpack hat cap 2A3A4A
+    person 0 0.27 0.4 90 walk woman top jacket 2A7AA8 carry backpack hat beanie 3A3A3A
+
+shape OW_TASSIE_DEVIL
+    home place:TASMANIA | 0.008 6 20
+    # Tasmanian devils, black with a white collar, at a hollow log.
+    tube -0.4 0.4 -1.6 -0.2 0.45 1.2 0.45 9 6A5240
+    animal wombat 0.9 0 -0.6 40 stand coat 1C1A1A F0ECE0 scale 0.6
+    animal wombat 0.7 0 1.0 -60 walk coat 201C1C E8E4D8 scale 0.55
+
+# ---- Blue Mountains -----------------------------------------------------------------------------------------------
+
+shape OW_THREE_SISTERS
+    # The Three Sisters: three golden sandstone towers in a row off the end of the ridge, bush at their feet.
+    blob -2 -4 0 11 10 26 4A6A3E 0.45 leafy
+    tbox -2 0 -12 5 5.4 -2 16 -12 3.6 3.8 B87A48
+    tbox -2 16 -12 3.2 3.4 -2 28 -12 2.2 2.4 D49A5C
+    tbox -2 28 -12 2.6 2.8 -2 33 -12 0.8 1.0 C08850
+    tbox -2 0 1 4.6 4.6 -2 13 1 3.4 3.4 B47444
+    tbox -2 13 1 3.0 3.0 -2 24 1 2.0 2.2 CC9256
+    tbox -2 24 1 2.3 2.5 -2 28.5 1 0.7 0.9 B8804A
+    tbox -2 0 12.5 4.2 4.2 -2 10 12.5 3.0 3.0 AE7042
+    tbox -2 10 12.5 2.7 2.7 -2 19 12.5 1.8 2.0 C88C52
+    tbox -2 19 12.5 2.1 2.3 -2 23 12.5 0.6 0.8 B47C48
+    blob -2 33.4 -12 1.2 0.9 1.4 4A6A3A 0.5 leafy
+
+shape OW_HYDRO_MAJESTIC
+    # The long white spa hotel on the escarpment at Medlow Bath, its casino dome in the middle.
+    box -2 3.2 -14 4 3.2 9 F0ECDC
+    box -2 3.2 14 4 3.2 9 F0ECDC
+    box -2 4.0 0 4.6 4 5 F4F0E0
+    casements 2.02 0.8 -22 0 17 5.4 1.3 7 2 1.1 1.7 5A6A60 lit 0.3
+    casements 2.02 0.8 5 0 17 5.4 1.3 7 2 1.1 1.7 5A6A60 lit 0.3
+    casements 2.62 1.0 -4.4 0 8.8 6.4 1.3 3 2 1.6 2.2 5A6A60 lit 0.3
+    hip -2 6.4 -14 4.4 9.4 2.0 0.3 8A3A30
+    hip -2 6.4 14 4.4 9.4 2.0 0.3 8A3A30
+    cyl -2 8 0 3.6 3.6 1.0 16 F4F0E0
+    dome -2 9 0 3.6 3.4 E8E4D0
+    cyl -2 12.2 0 0.4 0.3 1.2 8 8A3A30
+
+shape OW_WENTWORTH_FALLS
+    # Wentworth falls: two white drops down the banded sandstone wall into the gum forest.
+    box -7 10 0 4 13 16 B8804C
+    repeat 4 0 5 0
+    box -2.95 3 0 0.06 0.5 16 8A5C38
+    box -2.7 17 -1 0.1 6 0.8 F0F8FA
+    box -2.0 11 0 1.4 0.5 3 A87444
+    box -0.5 5.5 0.6 0.1 5.5 1.4 F4FAFC
+    blob 0 0.6 0.8 2.2 1.4 3 E4F0F4 0.6 plain
+    blob -7 23.5 -8 5 2.4 8 5A7A4A 0.5 leafy
+    blob -7 23.5 9 5 2.2 7 4E7044 0.5 leafy
+    blob 0 1 -11 4 4 6 587848 0.5 leafy
+    blob 0 1 12 4 3.6 6 4E7048 0.5 leafy
+
+shape OW_LYREBIRD
+    home place:BLUE_MOUNTAINS | 0.009 5 16
+    # A superb lyrebird raking the leaf litter, its tail raised in two curved plumes.
+    animal pheasant 0 0 0 20 walk coat 5A4030 8A6A4A scale 1.5
+    tube -0.15 0.55 -0.3 -0.6 1.4 -0.9 0.05 5 A86A3A
+    tube -0.6 1.4 -0.9 -0.2 1.8 -1.2 0.03 4 C89060
+    tube 0.0 0.55 -0.35 0.45 1.4 -0.95 0.05 5 A86A3A
+    tube 0.45 1.4 -0.95 0.1 1.8 -1.3 0.03 4 C89060
+    tube -0.08 0.55 -0.3 -0.1 1.5 -1.25 0.02 3 E0DCD0
+    tube 0.4 0.35 1.8 1.2 0.3 3.4 0.3 8 6A4A34
+    blob 0.8 0.55 2.6 0.3 0.15 0.5 5A8A3A 0.5 plain
+
+shape OW_WARATAH
+    home place:BLUE_MOUNTAINS | 0.014 4 18
+    # Waratah and banksia of the sandstone heath, great red flower heads on straight stems.
+    repeat 4 0 0 1.1
+    tube 0 0 -1.7 0.1 1.6 -1.7 0.04 4 5A5A34
+    repeat 4 0 0 1.1
+    blob 0.1 1.75 -1.7 0.22 0.26 0.22 D8202A 0.4 plain
+    blob -0.3 0.7 -0.6 0.7 0.7 0.9 4A6A38 0.5 leafy
+    blob -0.2 0.6 1.2 0.6 0.6 0.8 55743C 0.5 leafy
+    blob -1.2 0.4 0.2 1.0 0.7 1.1 C89058 0.8 plain
+
+shape OW_ECHO_LOOKOUT
+    home place:BLUE_MOUNTAINS | 0.006 3 9
+    # A lookout on a sandstone shelf: an iron rail, walkers gazing into the blue valley.
+    blob -0.6 -0.2 0 2 0.9 3.6 C08A54 0.5 plain
+    railing -1.6 0.6 -2.8 0 1 5.6 1.0 2A4A3A
+    person -0.9 0.65 -1.4 180 watch man top shirt D8D0C0 carry backpack
+    person -0.9 0.65 0.4 180 hold woman top jacket 3A8A5A carry camera
+    animal cockatoo -1.6 1.65 1.8 180 perch
+
+# ---- Rotorua ------------------------------------------------------------------------------------------------------
+
+shape OW_ROTORUA_BATH_HOUSE
+    # The Bath House in the Government Gardens: half timbered Tudor revival under red tiles, turrets and gables.
+    box -2 2.4 0 3.6 2.4 17 EDE6D2
+    hip -2 4.8 0 4.2 17.6 3.0 0.3 A84A34
+    box 0 3.2 0 2.6 3.2 4 EDE6D2
+    gable 0 6.4 0 2.8 4.2 2.8 0.3 A84A34 EDE6D2
+    box 1.2 3.2 -12 1.4 3.2 3 EDE6D2
+    mirror
+    hip 1.2 6.4 -12 1.8 3.4 2.6 0.3 A84A34
+    mirror
+    box 1.64 2.5 0 0.01 0.08 17 3A2A20
+    box 1.66 4.6 0 0.01 0.08 17 3A2A20
+    repeat 9 0 0 1.4
+    box 1.66 3.6 -10.4 0.01 1.0 0.07 3A2A20
+    repeat 9 0 0 1.4
+    box 1.66 3.6 -0.0 0.01 1.0 0.07 3A2A20
+    repeat 5 0 0 1.6
+    box 2.63 4.4 -3.2 0.02 2.0 0.08 3A2A20
+    casements 1.64 0.6 -8.5 0 4.6 1.4 1.3 3 1 0.9 1.2 3A2A20
+    casements 1.64 0.6 4 0 4.6 1.4 1.3 3 1 0.9 1.2 3A2A20
+    box 2.62 1.2 0 0.03 1.2 1.1 3A2A20
+    cyl 0 6 -5.6 0.7 0.7 3.4 8 EDE6D2
+    mirror
+    spire 0 9.4 -5.6 1.1 2.6 8 A84A34
+    mirror
+
+shape OW_WHAKA_GATEWAY
+    # A carved red gateway before a meeting house: wide carved barge boards, a figure at the gable's peak.
+    box 3 2.2 -2.6 0.4 2.2 0.5 9A2A1E
+    mirror
+    box 3.42 1.6 -2.6 0.04 1.0 0.34 B83A28
+    mirror
+    blob 3.45 3.3 -2.6 0.12 0.4 0.34 7A2014 plain
+    mirror
+    tube 3 4.2 -3.6 3 6.0 0 0.22 6 9A2A1E
+    mirror
+    blob 3 6.5 0 0.3 0.55 0.35 7A2014 plain
+    box -5 1.6 0 4 1.6 4.4 8A3426
+    gable -5 3.2 0 4.4 4.8 2.6 0.7 6A5A48 8A3426
+    box -0.3 1.1 1.4 0.04 1.1 0.6 2A1A14
+    box -0.3 1.6 -1.8 0.04 0.6 1.0 2A1A14
+    repeat 4 0 0 2.4
+    box -0.2 1.6 -3.6 0.1 1.6 0.14 B83A28
+    tube -0.35 3.2 -4.8 -0.35 6.0 0 0.2 6 B03424
+    mirror
+    box -0.35 5.0 0 0.12 1.6 0.12 B03424
+    blob -0.3 6.4 0 0.28 0.5 0.3 7A2014 plain
+
+shape OW_ST_FAITHS
+    # The lakeside church of Ohinemutu: white and dark half timber, a red roof, a little turret.
+    box 0 2.0 0 3 2.0 6.5 EDE8D8
+    gable 0 4.0 0 3.3 6.8 2.8 0.3 A8402E EDE8D8
+    repeat 8 0 0 1.7
+    box 3.02 2.0 -6 0.01 2.0 0.08 3A2A20
+    box 3.02 2.9 0 0.01 0.07 6.5 3A2A20
+    casements 3.03 0.8 -5.2 0 10.4 1.8 1.1 4 1 0.8 1.6 3A2A20 lit 0.3
+    box 0.4 3.0 -7.4 1.3 3.0 1.3 EDE8D8
+    hip 0.4 6.0 -7.4 1.6 1.6 2.4 0.2 A8402E
+    box 0.4 8.8 -7.4 0.05 0.6 0.05 3A2A20
+    box 0.4 9.1 -7.4 0.05 0.05 0.35 3A2A20
+
+shape OW_MUD_POOL
+    home place:ROTORUA | 0.009 5 20
+    # A boiling mud pool behind its rail: grey mud plopping, steam drifting off.
+    cyl 0 0 0 2.8 3.0 0.25 14 B8B4A8
+    cyl 0 0.25 0 2.4 2.4 0.04 14 7A7872 shiny
+    dome -0.6 0.28 -0.8 0.45 0.35 8A8880
+    dome 0.8 0.28 0.6 0.3 0.24 8A8880
+    part swing 0 0.4 0 0 0 1 7 5
+    blob 0.2 1.4 0.1 0.6 0.8 0.6 EEEEEA 0.5 plain
+    blob 0.5 2.7 0.3 0.9 1.0 0.9 E2E4E4 0.5 plain
+    end
+    railing 3.1 0 -3 0 1 6 0.9 6A4A30
+
+shape OW_STEAM_VENT
+    home place:ROTORUA | 0.011 6 30
+    # Steam rising from a crack in a crust stained white and yellow.
+    blob 0 0 0 1.8 0.4 2.2 D8D0B0 0.6 plain
+    blob 0.4 0.15 0.6 0.9 0.3 1.0 C8B050 0.6 plain
+    part swing 0 0.3 0 1 0 1 8 6
+    blob 0 1.0 0 0.45 0.7 0.45 F2F2EE 0.5 plain
+    blob 0.2 2.2 0.1 0.75 0.9 0.75 E8EAEA 0.5 plain
+    blob 0.5 3.8 0.2 1.1 1.2 1.1 DEE2E4 0.5 plain
+    end
+
+shape OW_HANGI_STEAM_BOX
+    home place:ROTORUA | 0.008 5 14
+    # Food cooked over the steam of the ground: wooden boxes with sacking lids, a cook lifting one.
+    repeat 2 0 0 1.8
+    box 0 0.45 -0.9 0.7 0.45 0.75 8A6A44
+    repeat 2 0 0 1.8
+    box 0 0.95 -0.9 0.75 0.06 0.8 B0A078
+    part swing 0 1.2 0 1 0 0 6 4
+    blob 0 1.5 -0.9 0.3 0.45 0.3 EEEEEA 0.5 plain
+    end
+    person -1.3 0 0.9 0 bend woman top shirt 3A5A4A apron E8E4DA long
+
+shape OW_PUKEKOS
+    home place:ROTORUA | 0.009 4 16
+    # Pukeko strutting in the rank grass, blue with red bills.
+    animal pukeko 0 0 -1.4 30 walk
+    animal pukeko -0.9 0 0.3 -40 graze
+    animal pukeko 0.5 0 1.4 80 stand
+
+# ---- Bathsheba ----------------------------------------------------------------------------------------------------
+
+shape OW_BATHSHEBA_ROCKS
+    # The great rocks of Bathsheba: old coral limestone boulders undercut by the Atlantic till they stand like mushrooms.
+    cyl 0 -1 -6 2.6 1.6 3.4 9 7A6E58
+    blob 0 4.6 -6 4.8 3.2 5.2 8E8470 0.6 plain
+    blob 0.4 7.2 -6 2.6 0.9 3 5A6A3A 0.5 plain
+    cyl 1 -1 6 1.5 1.0 2.4 8 6A604C
+    blob 1 2.9 6 2.8 2.0 3.2 847A66 0.6 plain
+    blob -2 0.6 1 1.8 1.4 2 746A56 0.8 plain
+    blob 0 0 -6 4.2 0.8 4.4 EEF6F6 0.7 plain
+    blob 1 0 6 2.8 0.7 3 EEF6F6 0.7 plain
+
+shape OW_ST_JOSEPH_CHURCH
+    # The parish church of Saint Joseph on its ridge: coral stone, pointed windows, a square battlemented tower.
+    box 0 3.0 1 3.4 3 7 C8B894
+    gable 0 6.0 1 3.7 7.2 2.6 0.2 8A4A3A C8B894
+    repeat 4 0 0 3.2
+    box 3.42 2.8 -3.6 0.03 1.5 0.55 3A3A40
+    repeat 4 0 0 3.2
+    tri 3.45 4.3 -4.15 3.45 4.3 -3.05 3.45 5.3 -3.6 3A3A40
+    box 0 5.5 -8 2.2 5.5 2.2 BCAC88
+    merlons -2.2 11 -5.8 2.2 11 -5.8 0.25 BCAC88
+    merlons 2.2 11 -10.2 2.2 11 -5.8 0.25 BCAC88
+    box 2.22 1.5 -8 0.03 1.5 0.8 5A3A26
+    box 2.22 8.6 -8 0.03 0.9 0.45 3A3A40
+    repeat 4 0 0 2.6
+    box 7 0.5 -3 0.14 0.5 0.6 D8D4C8
+
+shape OW_ATLANTIS_HOTEL
+    # The old seaside hotel at Tent Bay: two storeys of verandas with white rails under a red tin roof.
+    box -2 3.2 0 3 3.2 9 F4F0E2
+    hip -2 6.4 0 3.6 9.6 2.2 0.3 B83C30
+    box 2.2 3.3 0 1.2 0.1 9 E8E4D8
+    railing 3.35 3.4 -9 0 1 18 1.0 FFFFFF
+    repeat 7 0 0 3
+    box 3.3 3.1 -9 0.08 3.1 0.08 FFFFFF
+    box 2.4 6.2 0 1.3 0.08 9.3 B83C30
+    casements 1.02 0.8 -8.4 0 16.8 1.6 1.2 6 1 1.1 1.5 2E8A8A
+    casements 1.02 4.0 -8.4 0 16.8 1.6 1.2 6 1 1.1 1.5 2E8A8A
+    person 2.4 3.4 -3 0 watch man top shirt E8E4DA
+    person 2.4 3.4 4 0 watch woman top shirt E8603A
+
+shape OW_SOUP_BOWL_SURFERS
+    home place:BATHSHEBA | 0.011 5 16
+    # Surfers who watch the Soup Bowl break from the grass, boards under arm and in the sand.
+    blob 0 0.95 -1.8 0.25 0.95 0.07 F4F2EA plain
+    blob -0.2 0.85 -1.0 0.25 0.85 0.07 E8C030 plain
+    person 0 0 0.2 0 watch man top sleeveless 2A2A2E bottom shorts D83428 skin 7A4A2E
+    box 0.1 0.95 0.55 0.05 0.3 0.9 3AB0C0
+    person 0.3 0 2 0 sit woman top tshirt F0ECE0 bottom shorts 2A4A8A
+    blob -0.6 0.07 2.8 0.3 0.07 1.1 E8603A plain
+
+shape OW_BLACKBELLY_SHEEP
+    home place:BATHSHEBA | 0.01 7 26
+    # Barbados Blackbelly sheep: reddish brown and hairy, grazing under a sea grape.
+    animal brownsheep 0.4 0 -1.6 20 graze coat 9A5A34 2A1C14
+    animal brownsheep -0.8 0 0.2 -60 stand coat 8A4E2C 221810
+    animal lamb 0.6 0 1.2 40 walk coat 9A5E38
+    cyl -2 0 2.4 0.25 0.18 2 6 8A7258
+    blob -2 2.8 2.4 1.8 1.1 2 4A7A34 0.4 leafy
+
+shape OW_SEA_GRAPE
+    home place:BATHSHEBA | 0.014 5 22
+    # Sea grape trees bent flat by the trade wind.
+    tube 0 0 0 -0.6 1.3 0.8 0.2 5 7A6450
+    tube -0.6 1.3 0.8 -1.2 1.9 2.4 0.14 5 7A6450
+    tube 0 0 0 0.4 1.5 -0.4 0.16 5 7A6450
+    blob -1.0 2.1 1.8 1.4 0.75 1.9 4E8A38 0.4 leafy
+    blob 0.2 1.9 -0.2 1.2 0.7 1.3 5C9A40 0.4 leafy
+    blob -1.4 1.7 3.4 0.9 0.55 1.1 467A34 0.4 leafy
+
+# ---- Coral Coast, Fiji --------------------------------------------------------------------------------------------
+
+shape OW_SIGATOKA_DUNES
+    # The great sand dunes at the mouth of the Sigatoka, grass on their landward side, walkers on the crest.
+    blob 0 -4 -10 12 13 16 D8C29A 0.15 plain
+    blob -5 -4 10 14 10 16 C8B088 0.15 plain
+    blob -12 -3 -2 8 9 12 7A8A4A 0.3 plain
+    person 0.5 8.9 -10 90 walk man top tshirt D83428
+    person 0.4 8.9 -8 90 walk woman top tshirt F4F2EA
+    repeat 6 0 0 5
+    blob 10 0.4 -14 1.2 0.8 1.4 8A9A52 0.8 plain
+
+shape OW_TAVUNI_FORT
+    # Tavuni hill fort: stepped stone house platforms and a ringed meeting ground on a grassy spur.
+    blob -4 -4 0 14 9 18 6A8A3E 0.1 plain
+    box -2 4.6 -5 3 0.8 4 7E7A70
+    box -2 5.7 -5 2.2 0.35 3 8E8A7E
+    box -4 4.8 5 2.6 0.8 3 76726A
+    at 1 4.6 2
+    ring 10 2.6
+    box 0 0.4 0 0.3 0.6 0.35 68645C
+    at 0 0 0
+    hip -2 6.0 -5 2 2.8 2.4 0.3 8A7A4A
+    cyl -2 5.2 -5 1.4 1.4 1.4 8 A89060
+    person 2.6 5.0 5 0 watch man top shirt 2A6A9A bottom wrap 3A3A4A
+
+shape OW_FIJI_METHODIST
+    # The village's Methodist church: long, white, a blue-green roof and a square porch tower, the drum beside the door.
+    box -2 2.2 1 3 2.2 7 F6F4EC
+    gable -2 4.4 1 3.4 7.3 2.4 0.4 2A7A7A F6F4EC
+    casements 1.02 1.0 -4.6 0 11.2 2.2 1.2 5 1 0.9 1.7 2A7A7A
+    box -2 3.6 -7.4 1.6 3.6 1.6 F6F4EC
+    hip -2 7.2 -7.4 1.9 1.9 2.6 0.2 2A7A7A
+    box -2 10.6 -7.4 0.06 0.8 0.06 F6F4EC
+    box -2 10.9 -7.4 0.06 0.06 0.4 F6F4EC
+    box -0.38 1.2 -7.4 0.03 1.2 0.6 6A4A30
+    tube 3 0.5 4 3 0.5 6.4 0.4 8 6A4A30
+    person 2.6 0 -5 0 walk man top shirt F4F2EA bottom skirt 2A2A3A
+    person 2.8 0 -3.6 0 walk woman full longdress F4F2EA hat hat F4F2EA
+
+shape OW_BILIBILI_RAFT
+    home place:CORAL_COAST | 0.011 8 40 | shore
+    # A bilibili: thick bamboo lashed into a raft, drawn half up the sand, a boy with its pole.
+    repeat 6 0 0 0.3
+    tube -2.6 0.22 -0.75 2.8 0.22 -0.75 0.14 7 B8B060
+    box -1.8 0.42 0 0.1 0.05 1.0 8A6A44
+    box 1.8 0.42 0 0.1 0.05 1.0 8A6A44
+    tube 0.4 0.5 1.0 1.4 2.4 2.4 0.05 4 A8A058
+    person 0.2 0.45 0 0 stand man top sleeveless D83428 bottom shorts 2A2A3A
+
+shape OW_KAVA_STALL
+    home place:CORAL_COAST | 0.01 5 14
+    # A roadside table with bundles of yaqona root and pawpaws under a thatch lean-to.
+    box 0 0.7 0 0.5 0.05 1.6 9A7A4E
+    box 0 0.33 -1.4 0.4 0.33 0.05 6A4A30
+    mirror
+    repeat 4 0 0 0.45
+    spire 0 0.75 -1.2 0.18 0.4 6 9A8A6A
+    repeat 3 0 0 0.36
+    blob 0.1 0.9 0.5 0.15 0.19 0.15 E8A828 plain
+    box -0.8 1.1 -1.7 0.06 1.1 0.06 8A6A44
+    mirror
+    quad -1.1 2.4 -2 0.8 1.9 -2 0.8 1.9 2 -1.1 2.4 2 A08C58
+    person -0.9 0 0.2 0 stand woman full longdress C83A6A
+
+shape OW_LOVO_OVEN
+    home place:CORAL_COAST | 0.008 6 18
+    # A lovo: food in leaf baskets on hot stones in the earth, smoke through the banana leaves.
+    cyl 0 0 0 1.5 1.7 0.15 12 4A3A2A
+    blob 0 0.3 0 1.1 0.35 1.3 4A8A34 0.4 leafy
+    ring 9 1.55
+    blob 0 0.15 0 0.2 0.16 0.2 7A766C 0.6 plain
+    part swing 0 0.5 0 1 0 0 8 5
+    blob 0 1.4 0 0.4 0.6 0.4 C8CCCC 0.5 plain
+    blob 0.2 2.6 0.2 0.6 0.7 0.6 D8DCDC 0.5 plain
+    end
+    person -2 0 0 0 crouch man top shirt 2A7A8A bottom wrap 4A3A3A
+
+shape OW_FIJI_CANE_CART
+    home place:CORAL_COAST | 0.008 6 20
+    # A bullock team with a cart load of sugar cane for the mill train of carts.
+    animal bull 0.5 0 2.6 0 stand coat 6A4A34
+    animal bull -0.5 0 2.6 0 stand coat 8A6A4A
+    box 0 1.15 1.6 1.0 0.08 0.08 5A4030
+    tube 0 0.9 -0.2 0 1.15 1.6 0.07 4 5A4030
+    box 0 0.95 -1.4 0.85 0.08 1.4 6A4A30
+    wheel 0.95 0.65 -1.4 0.65 4A3424
+    wheel -0.95 0.65 -1.4 0.65 4A3424
+    repeat 5 0.34 0 0
+    tube -0.68 1.2 -3 -0.68 1.3 0.1 0.15 5 8A9A40
+    repeat 4 0.34 0 0
+    tube -0.5 1.5 -2.9 -0.5 1.55 0 0.15 5 9A8A48
+    person -1.6 0 2 0 walk man top shirt 8A8A60 hat hat C8B070 carry stick
+
+# ---- Grand Anse ---------------------------------------------------------------------------------------------------
+
+shape OW_FORT_GEORGE
+    # Fort George on its headland over the harbour: grey stone ramparts with embrasures and old cannon.
+    blob -5 -4 0 13 9 18 4A7A38 0.4 plain
+    box -3 6.0 0 5 2.0 11 9A8E7A
+    merlons 2 8 -11 2 8 11 0.35 A89C86
+    box -5 9.2 -3 2.6 1.4 5 C8B8A0
+    hip -5 10.6 -3 3 5.4 1.6 0.2 B8483A
+    repeat 4 0 0 5.4
+    tube 0.6 8.55 -8 3.0 8.6 -8 0.24 8 2A2A2E
+    repeat 4 0 0 5.4
+    box 1.0 8.2 -8 0.6 0.2 0.45 5A3A28
+    cyl -6 8 8 0.08 0.08 6 5 D8D8D8
+
+shape OW_COCOA_BOUCAN
+    # A boucan: cocoa drying on the wide wooden floor, the tin roof rolled aside on its rails, a woman walking the beans.
+    box 0 1.0 0 2.8 0.14 4.5 8A6440
+    repeat 4 0 0 3
+    box 2.6 0.45 -4.5 0.14 0.45 0.14 5A4030
+    repeat 4 0 0 3
+    box -2.6 0.45 -4.5 0.14 0.45 0.14 5A4030
+    box 0 1.17 0 2.6 0.04 4.3 6A3A1E
+    mirrorx
+    box 2.7 1.25 4.5 0.07 0.07 6.5 4A4A4C
+    at 0 0 7.2
+    box 2.7 2.2 0 0.08 0.9 0.08 6A4A30
+    mirrorx
+    gable 0 3.0 0 3 3.6 1.3 0.3 9AA0A4 8A6440
+    at 0 0 0
+    person 0.4 1.2 -1 90 walk woman full dress D85A3A hat scarf E8C040
+    repeat 3 0 0 0.9
+    blob 3.6 0.4 -3.5 0.4 0.42 0.4 A88C5C 0.3 plain
+
+shape OW_SPICE_BOOTHS
+    home place:GRAND_ANSE | 0.01 5 13
+    # Booths of the spice market: baskets of nutmeg, mace, cinnamon and cocoa sticks, garlands of spice.
+    box 0 0.75 0 0.55 0.05 1.7 9A6A3A
+    box 0 0.36 0 0.5 0.36 1.6 E8C838
+    repeat 6 0 0 0.55
+    cyl 0 0.8 -1.4 0.22 0.25 0.16 8 A8804A
+    repeat 2 0 0 1.65
+    blob 0 0.99 -1.4 0.19 0.1 0.19 8A5430 plain
+    repeat 2 0 0 1.65
+    blob 0 0.99 -0.85 0.19 0.1 0.19 D84A20 plain
+    repeat 2 0 0 1.65
+    blob 0 0.99 -0.3 0.19 0.1 0.19 5A3020 plain
+    box -0.7 1.2 -1.75 0.05 1.2 0.05 6A4A30
+    mirror
+    hip -0.2 2.4 0 1.3 2.1 0.6 0.1 2A8A58
+    repeat 6 0 0 0.55
+    tube 0.4 2.35 -1.4 0.4 1.9 -1.4 0.05 5 A86A30
+    person -0.9 0 0.2 0 stand woman full dress 2A6AB0 hat scarf D83428
+
+shape OW_SEINE_PULLERS
+    home place:GRAND_ANSE | 0.008 8 40 | shore
+    # Seine fishing from the beach: men hauling the net rope hand over hand, the catch basket behind them.
+    tube -2 0.9 0 4 0.1 0.4 0.05 4 C8B888
+    person -1.6 0 -0.3 0 ride man top sleeveless D8D8D0 bottom shorts 3A4A6A seat 0.8 lean -10
+    person -0.3 0 0.3 0 stand man top tshirt D84A28 bottom shorts 2A2A2E lean -14 hand 0.2 1.0 0
+    person 1.0 0 -0.3 0 stand man top sleeveless E8C030 bottom shorts 5A4A30 lean -14 hand 1.5 0.9 0
+    blob -2.8 0.25 1.2 0.45 0.3 0.45 A8884C 0.3 plain
+    blob 3.4 0.15 1.6 1.2 0.25 1.0 6A6A5A 0.8 plain
+
+shape OW_NUTMEG_TRAYS
+    home place:GRAND_ANSE | 0.008 7 22
+    # Nutmegs and their scarlet mace laid out to dry on trays in the yard, jute sacks stacked by.
+    repeat 3 -1.4 0 0
+    box 0 0.6 0 0.55 0.05 2 8A6440
+    repeat 3 -1.4 0 0
+    box 0 0.3 -1.8 0.45 0.3 0.05 5A4030
+    repeat 3 -1.4 0 0
+    box 0 0.3 1.8 0.45 0.3 0.05 5A4030
+    box 0 0.68 0 0.45 0.03 1.9 C83424
+    box -1.4 0.68 0 0.45 0.03 1.9 7A4A2A
+    box -2.8 0.68 0 0.45 0.03 1.9 E86828
+    repeat 3 0 0 0.8
+    blob 0 0.35 2.8 0.4 0.4 0.38 B89868 0.2 plain
+    person 0.9 0 0 180 bend woman full dress E8E0D0 hat scarf 2A8A58
+
+# ---- Kaieteur -----------------------------------------------------------------------------------------------------
+
+shape OW_KAIETEUR_AIRSTRIP
+    # The little bush airstrip above the falls: a high-winged plane on red earth and the open rest house.
+    box 0 0.05 0 4 0.05 14 A8603A
+    tube 0 1.2 -7.6 0 1.2 -3 0.45 8 F4F4F0
+    tube 0 1.2 -11 0 1.2 -7.6 0.22 8 F4F4F0
+    box 0 1.85 -4.8 5.2 0.08 0.75 F4F4F0
+    box 0 2.0 -10.6 0.07 0.8 0.45 D83428
+    box 0 1.25 -10.6 1.7 0.05 0.35 D83428
+    box 0 1.45 -3.8 0.47 0.25 0.6 3A5A7A
+    box 0 1.2 -2.9 0.06 0.9 0.06 3A3A3C
+    tyre 0.9 0.35 -4.6 0.35 0.25
+    mirrorx
+    tyre 0 0.25 -9.8 0.25 0.2
+    box -2 1.5 6 2.2 0.1 3.4 8A6A48
+    repeat 3 0 0 3
+    box -3.8 1.5 3 0.12 1.5 0.12 6A4A30
+    repeat 3 0 0 3
+    box -0.4 1.5 3 0.12 1.5 0.12 6A4A30
+    hip -2 3.0 6 2.6 3.8 1.6 0.2 2A6A4A
+    person 1.5 0 2 180 watch woman top shirt B8B098 carry backpack hat hat 6A5A3A
+
+shape OW_GIANT_TANK_BROMELIAD
+    home place:KAIETEUR | 0.015 4 18
+    # Brocchinia: tank bromeliads taller than a person on the spray-soaked rock, the little golden frog on a leaf.
+    blob 0 0.1 0 2.0 0.5 2.6 6A625A 0.6 plain
+    cyl 0 0.2 -1 0.22 0.3 1.8 8 6A8A3A
+    fronds 0 2.1 -1 12 1.5 -0.3 A8B840
+    cyl -0.5 0.2 1.2 0.18 0.25 1.1 8 6A8A3A
+    fronds -0.5 1.4 1.2 11 1.2 -0.25 B8C048
+    fronds 0.6 0.5 0.4 9 1.0 0.1 8AA838
+    blob 0.55 2.45 -0.7 0.1 0.08 0.12 F8C018 glow
+
+shape OW_COCK_OF_THE_ROCK
+    home place:KAIETEUR | 0.009 5 16
+    # The orange cock-of-the-rock displaying on low branches over a mossy boulder.
+    blob -0.4 0.5 0 1.4 1.0 1.8 5A6A40 0.6 plain
+    tube -0.6 0 -1.8 0.3 2.1 -0.2 0.09 5 5A4632
+    tube 0.3 2.1 -0.2 -0.2 2.6 1.6 0.07 5 5A4632
+    animal parrot 0.3 2.15 -0.2 0 perch coat F86A10 3A2A20 scale 0.9
+    dome 0.48 2.52 -0.2 0.09 0.15 F87A18
+    animal parrot -0.1 2.55 1.2 30 perch coat F86A10 3A2A20 scale 0.85
+    animal parrot -0.3 1.45 0.1 -40 perch coat 6A4A30 4A3424 scale 0.8
+
+shape OW_KAIETEUR_LEDGE
+    home place:KAIETEUR | 0.005 6 20
+    # A bare sandstone ledge of the tableland, walkers lying to look over the edge.
+    blob 0 0.0 0 2.4 0.8 4 B89C80 0.4 plain
+    box 0 0.8 -0.5 1.6 0.16 2.4 C8AC90
+    person -0.2 0.98 -1.2 0 crouch man top shirt 8A9A6A hat hat 6A5A3A
+    person -0.6 0.98 0.6 0 sit woman top shirt D85A3A carry camera seat 0.1
+
+# ---- Demerara -----------------------------------------------------------------------------------------------------
+
+shape OW_RICE_MILL
+    # A rice mill of the coast: tall corrugated sheds, the bins and their chute, sacks on the loading floor.
+    box 0 3.0 0 4 3 7 A8B0B4
+    gable 0 6.0 0 4.3 7.2 1.8 0.2 8A4A38 A8B0B4
+    box -1 9.2 -3 1.8 2.0 2 98A0A4
+    gable -1 11.2 -3 2.0 2.1 0.8 0.1 8A4A38 98A0A4
+    cyl 0 0 9.6 1.6 1.6 7 10 B8BEC2
+    spire 0 7 9.6 1.75 1.4 10 8A9094
+    tube 0 8.2 9.6 1 7.4 4 0.22 6 6A6E72
+    box 4.02 1.6 0 0.03 1.6 1.4 3A3A3C
+    box 5 0.5 -3.6 1 0.5 2.4 9A9488
+    repeat 3 0 0 0.9
+    blob 5 1.35 -4.6 0.45 0.36 0.4 E8E0C8 0.2 plain
+    person 5.6 0 1.6 40 walk man top tshirt 3A6AA8 carry bundle
+
+shape OW_SEAWALL_BANDSTAND
+    # A bandstand on the sea wall: an iron pavilion on its round base, people taking the breeze.
+    cyl 0 0 0 4.2 4.2 1.4 16 B8B4A8
+    at 0 1.4 0
+    ring 8 3.2
+    cyl 0 0 0 0.1 0.1 3.0 6 F4F4F0
+    at 0 0 0
+    halo 0 2.5 0 3.3 0.05 16 F4F4F0
+    spire 0 4.4 0 4.0 1.6 16 B83428
+    cyl 0 5.8 0 0.12 0.05 1.1 5 F4F4F0
+    box 0 0.7 -8 0.9 0.7 4 A8A498
+    mirror
+    person 1.4 1.4 -1 0 watch man top shirt D8D8D0
+    person 1.2 1.4 1.2 0 sit woman top shirt E8C040 seat 0.45
+
+shape OW_RICE_ON_ROAD
+    home place:DEMERARA | 0.011 3 8
+    # Paddy spread to dry on tarpaulins on the shoulder, turned with a wooden rake.
+    box 0 0.05 0 1.0 0.04 4.6 2A5A9A
+    box 0 0.11 0 0.82 0.03 4.3 D8AC48
+    repeat 7 0 0.001 1.2
+    box 0 0.15 -3.6 0.8 0.005 0.14 C09030
+    person -1.4 0 0.4 0 bend man top shirt D8D0C0 bottom shorts 4A4A5A hat hat C8B070
+    tube -1.0 0.9 0.4 0.2 0.15 0.4 0.03 4 8A6A44
+    repeat 3 0 0 0.8
+    blob -1.6 0.35 2.4 0.36 0.4 0.36 E8E0C8 0.2 plain
+
+shape OW_DONKEY_DRAY
+    home place:DEMERARA | 0.008 5 18
+    # A donkey dray with green coconuts, the seller cutting one open.
+    animal donkey 0 0 1.9 0 stand
+    box 0 0.8 -0.4 0.75 0.07 1.3 7A5A3A
+    tube 0.4 0.8 0.8 0.3 0.85 2.0 0.04 4 5A4030
+    mirrorx
+    tyre 0.85 0.45 -0.5 0.45 0.16
+    mirrorx
+    repeat 4 0 0 0.45
+    blob -0.3 1.05 -1.3 0.22 0.2 0.22 5A9A30 plain
+    repeat 4 0 0 0.45
+    blob 0.3 1.05 -1.2 0.22 0.2 0.22 7AB040 plain
+    repeat 3 0 0 0.5
+    blob 0 1.38 -1.0 0.22 0.2 0.22 6AA838 plain
+    person 0.2 0 -2.2 90 hold man top sleeveless E8E4DA bottom shorts 5A4A30
+
+shape OW_PADDY_EGRETS
+    home place:DEMERARA | 0.011 8 34
+    # White egrets stalking the flooded paddy behind its low dam.
+    box 0 0.05 0 3 0.04 5 7A8A6A water
+    box 3.2 0.2 0 0.3 0.2 5 8A6A44
+    repeat 7 0 0 1.3
+    blob -1 0.18 -4 0.2 0.18 0.2 7AC048 0.5 plain
+    animal egret 0.6 0.05 -2 30 stand
+    animal egret -0.8 0.05 0.4 -50 graze
+    animal egret 1.2 0.05 2.2 100 walk
+    animal egret 2.9 0.4 -3.6 0 stand
+
+# ---- The Pitons ---------------------------------------------------------------------------------------------------
+
+shape OW_SULPHUR_SPRINGS
+    # Sulphur Springs: a hollow of bare grey and ochre ground, boiling black pools and clouds of steam.
+    blob 0 -2 0 9 4.4 13 B0AA98 0.6 plain
+    blob -5 -1.4 -6 6 7 7 9A8A62 0.6 plain
+    blob -6 -1 7 5 6 7 C0B070 0.6 plain
+    cyl 1 2.2 -2 2.0 2.0 0.1 12 3A3A3C shiny
+    cyl 2.6 2.1 4 1.3 1.3 0.1 10 5A5A58 shiny
+    part swing 1 2.4 -2 0 0 1 6 5
+    blob 1 4.0 -2 1.0 1.4 1.0 F0F0EC 0.5 plain
+    blob 1.4 6.6 -2 1.6 1.8 1.6 E2E4E4 0.5 plain
+    blob 2 9.8 -2.2 2.2 2.0 2.4 D8DCDC 0.5 plain
+    end
+    blob -3 6.6 -6 2.4 1.4 3 3E7A30 0.5 leafy
+    railing 8 1.4 -8 0 1 16 1.0 6A4A30
+    person 8.6 0.6 -2 180 watch man top tshirt E8C030 carry camera
+    person 8.6 0.6 1 180 watch woman top tshirt F4F2EA
+
+shape OW_DIAMOND_FALLS
+    # Diamond Falls: water down a rock face stained orange, green and grey by the minerals, in a flowered gorge.
+    box -6 7 0 3 10 9 6A625A
+    box -2.9 10 -2.6 0.1 6 1.8 C8782A
+    box -2.88 5 2.4 0.1 5 1.6 5A8A5A
+    box -2.86 12 2.8 0.08 3.6 1.4 B89A40
+    box -2.7 8.5 0 0.12 8.5 0.7 EAF4F4
+    box 1 0.1 0 4 0.08 5 8A9A7A water
+    blob 0 0.5 0 1.4 0.8 1.6 E8F0EC 0.6 plain
+    blob -4 17.5 -5 4 2.6 5 2E6A28 0.5 leafy
+    blob -4 17 6 4 2.4 5 387A30 0.5 leafy
+    blob -1 2 -8 2.6 3 3 3A7A30 0.5 leafy
+    blob -1 2 8 2.6 2.6 3 448038 0.5 leafy
+    blob 1.2 0.8 -5 0.6 0.5 0.8 D83468 0.5 leafy
+
+shape OW_SOUFRIERE_CHURCH
+    # The church of the Assumption at Soufriere: buff stone, a red roof, a tall tower over the door.
+    box -2 3.4 2 3.6 3.4 8 D8C8A0
+    gable -2 6.8 2 3.9 8.2 3.0 0.2 A83C30 D8C8A0
+    repeat 5 0 0 2.8
+    box 1.62 3.4 -3.6 0.03 1.8 0.5 3A4A5A
+    repeat 5 0 0 2.8
+    dome 1.0 5.2 -3.6 0.55 0.55 3A4A5A
+    box -2 6.5 -7.8 2.2 6.5 2.2 D0BC94
+    spire -2 13 -7.8 2.4 6 4 A83C30
+    box -2 19.6 -7.8 0.05 0.7 0.05 E8E4D8
+    cyl 0.22 10.4 -7.8 0.6 0.6 0.04 10 F0ECE0
+    box 0.22 1.7 -7.8 0.03 1.7 0.9 5A3A26
+    person 2 0 -8 0 walk woman full dress F0E8D0 hat hat F4F2EA
+
+shape OW_PAINTED_PIROGUES
+    home place:PITONS | 0.012 6 40 | shore
+    # Brightly painted fishing pirogues drawn up on the dark sand, nets heaped in the bows.
+    hull -0.4 0.1 -2.4 0.3 2.4 0 0.8 0 0.7 2.7 E8B820
+    box -0.4 0.82 -2.4 0.72 0.05 2.3 2A6AA8
+    hull 0.2 0.1 2.6 0.3 2.2 0.2 0.8 2.6 0.7 2.5 2A8A5A
+    box 0.2 0.82 2.6 0.72 0.05 2.1 D83428
+    blob 0.2 1.0 3.6 0.5 0.25 0.7 7A8A6A 0.8 plain
+    person -1.6 0 0.2 0 bend man top tshirt D8D8D0 bottom shorts 3A3A3A
+
+shape OW_BAGGED_BANANAS
+    home place:PITONS | 0.012 6 24
+    # Bananas in their blue bags on the plant, a grower with a bunch on his shoulder.
+    repeat 3 0 0 2.6
+    cyl 0 0 -2.6 0.16 0.11 2.6 6 7A9A44
+    repeat 3 0 0 2.6
+    fronds 0 2.6 -2.6 7 2.0 1.1 4A9A34
+    repeat 3 0 0 2.6
+    tbox 0.55 1.2 -2.6 0.3 0.3 0.45 2.2 -2.6 0.14 0.14 2A78D8
+    person 1.6 0 1.0 90 walk man top shirt 8A8A60 carry bundle
+
+shape OW_BREADFRUIT_TREE
+    home place:PITONS | 0.009 6 22
+    # A breadfruit tree with its deeply cut leaves and round green fruit, a woman with a basket under it.
+    cyl 0 0 0 0.35 0.22 3 7 7A6248
+    blob 0 4.6 0 2.8 2.0 3 2E6A24 0.55 leafy
+    blob 0.4 5.8 0.6 1.8 1.2 2 3E7A2C 0.55 leafy
+    ring 6 1.9
+    blob 0 3.4 0 0.24 0.27 0.24 A8C848 plain
+    person 1.2 0 1.2 180 watch woman full dress C84A6A hat scarf F0E8D0 carry basket
+
+# ---- Lalomanu -----------------------------------------------------------------------------------------------------
+
+shape OW_ALEIPATA_ISLETS
+    # Nu'utele and Nu'ulua off the Aleipata coast: steep old tuff rings, cliffed and green on top.
+    blob 0 -2 -12 9 11 17 6A5A46 0.5 plain
+    blob 0 6 -12 8.4 5.4 15 2E6A2C 0.5 leafy
+    blob 1 -2 18 6 8 9 706050 0.5 plain
+    blob 1 4 18 5.6 4 8 3A7632 0.5 leafy
+    blob 1 0 -12 10 0.8 19 EEF6F6 0.7 plain
+    blob 1 0 18 7 0.8 10 EEF6F6 0.7 plain
+
+shape OW_TWIN_TOWER_CHURCH
+    # A Samoan village church: white with coloured trim, two towers beside the gabled front, open louvred windows.
+    box -3 3.4 0 4 3.4 8 F6F4EC
+    gable -3 6.8 0 4.3 8.3 2.8 0.3 B83A30 F6F4EC
+    casements 1.02 1.2 -5 0 10 3.4 1.2 4 1 1.2 2.6 2A78B8
+    box 0.6 5.0 -8 1.6 5 1.6 F6F4EC
+    mirror
+    box 0.6 10.2 -8 1.8 0.2 1.8 2A78B8
+    mirror
+    dome 0.6 10.4 -8 1.5 2.0 B83A30
+    mirror
+    box 0.6 13.2 -8 0.06 0.8 0.06 F6F4EC
+    mirror
+    box 1.04 1.6 0 0.03 1.6 1.1 7A4A2A
+    box 1.06 5.4 0 0.02 0.2 8 2A78B8
+    box 1.08 8.0 0 0.02 0.7 0.7 2A78B8
+    person 3 0 -2 0 walk man top shirt F4F2EA bottom wrap 2A3A6A
+    person 3.2 0 -0.6 0 walk woman full longdress F4F2EA hat hat F4F2EA
+
+shape OW_BEACH_FALE_ROW
+    home place:LALOMANU | 0.01 4 14 | coast
+    # Open beach fales for guests: a floor on stumps, poles, a thatched roof and rolled blinds.
+    at 0 0 -3
+    box 0 0.55 0 1.4 0.1 1.5 9A7A50
+    box 1.2 0.25 1.3 0.1 0.25 0.1 6A4A30
+    mirrorx
+    box 1.2 0.25 -1.3 0.1 0.25 0.1 6A4A30
+    mirrorx
+    box 1.2 1.5 1.3 0.07 0.9 0.07 6A4A30
+    mirrorx
+    box 1.2 1.5 -1.3 0.07 0.9 0.07 6A4A30
+    mirrorx
+    hip 0 2.4 0 1.7 1.8 1.2 0.2 A89058
+    tube 1.26 2.25 -1.3 1.26 2.25 1.3 0.11 6 C8602A
+    box 0 0.68 0 0.6 0.03 1.0 D83468
+    at 0 0 3
+    box 0 0.55 0 1.4 0.1 1.5 9A7A50
+    box 1.2 0.25 1.3 0.1 0.25 0.1 6A4A30
+    mirrorx
+    box 1.2 0.25 -1.3 0.1 0.25 0.1 6A4A30
+    mirrorx
+    box 1.2 1.5 1.3 0.07 0.9 0.07 6A4A30
+    mirrorx
+    box 1.2 1.5 -1.3 0.07 0.9 0.07 6A4A30
+    mirrorx
+    hip 0 2.4 0 1.7 1.8 1.2 0.2 98824E
+    tube 1.26 2.25 -1.3 1.26 2.25 1.3 0.11 6 2A8A9A
+    person 0.4 0.65 0 0 sit woman top tshirt E8C030 bottom wrap D83468 seat 0.1
+    at 0 0 0
+
+shape OW_UMU_OVEN
+    home place:LALOMANU | 0.01 6 18
+    # The Sunday umu under its cookhouse roof: hot stones, breadfruit and taro wrapped in leaves.
+    repeat 2 0 0 3.6
+    box -1.4 1.1 -1.8 0.08 1.1 0.08 6A4A30
+    repeat 2 0 0 3.6
+    box 1.4 1.1 -1.8 0.08 1.1 0.08 6A4A30
+    gable 0 2.2 0 1.7 2.2 0.9 0.3 8A8E90 8A8E90
+    cyl 0 0 0 1.0 1.1 0.14 10 3A2E24
+    ring 8 0.7
+    blob 0 0.2 0 0.22 0.16 0.22 6A665E 0.6 plain
+    blob 0 0.35 0 0.45 0.22 0.55 4A8A34 0.5 leafy
+    person -1.0 0 0.6 0 crouch man top sleeveless 2A2A2E bottom wrap 8A2A2A
+    person -1.8 0 -0.8 0 stand man top tshirt 2A6A9A bottom wrap 3A3A5A
+
+shape OW_TARO_GARDEN
+    home place:LALOMANU | 0.011 8 26
+    # A family's taro patch: great heart-shaped leaves on long stalks.
+    repeat 5 0 0 1.4
+    blob 0 0.9 -2.8 0.55 0.16 0.7 2E7A2A plain
+    repeat 5 0 0 1.4
+    tube 0 0 -2.8 0 0.9 -2.8 0.035 4 5A7A34
+    repeat 4 0 0 1.5
+    blob -1.4 0.75 -2.2 0.5 0.15 0.65 3A8A32 plain
+    repeat 4 0 0 1.5
+    tube -1.4 0 -2.2 -1.4 0.75 -2.2 0.035 4 5A7A34
+    animal pig 1.4 0 0.5 30 graze coat 3A302C
+
+# ---- Marovo Lagoon ------------------------------------------------------------------------------------------------
+
+shape OW_TOMOKO_CANOE
+    # A tomoko war canoe in its thatched shed: black hull, high curling prow and stern set with white shell.
+    hull 0 0.5 0 0.3 5.6 0 1.3 0 0.7 6 1E1A18
+    tube 0 1.3 5.8 0 4.2 7.0 0.2 6 1E1A18
+    tube 0 1.3 -5.8 0 4.6 -6.6 0.2 6 1E1A18
+    repeat 7 0 0.32 0.14
+    blob 0.2 1.8 6.05 0.1 0.12 0.1 F4F0E4 plain
+    repeat 7 0 0.36 -0.09
+    blob 0.2 1.8 -5.95 0.1 0.12 0.1 F4F0E4 plain
+    box 0.62 1.0 0 0.04 0.1 5 B8382A
+    repeat 3 0 0 4.4
+    box -1.8 1.7 -4.4 0.12 1.7 0.12 6A4A30
+    repeat 3 0 0 4.4
+    box 1.8 1.7 -4.4 0.12 1.7 0.12 6A4A30
+    gable 0 3.4 0 2.3 5 2.0 0.4 8A7448 8A6A44
+    blob 1.2 1.2 6.4 0.24 0.3 0.24 2A201C plain
+    person 2.6 0 2 180 stand man top sleeveless 2A5A3A bottom shorts 3A3A3A
+
+shape OW_UPLIFTED_ISLET
+    # A lagoon islet of raised coral: a dark undercut limestone collar, jungle heaped on top.
+    cyl 0 -1 0 4.4 6.4 3.6 9 8A8474
+    blob 0 4.8 0 7 3.8 8 2A5E28 0.55 leafy
+    blob 1 7.4 -2 3.6 2.4 4 367030 0.55 leafy
+    blob -1 6.8 3 3.2 2.2 3.6 1E5222 0.55 leafy
+    cyl 3 3 4.6 0.2 0.14 6 5 8A7A5A
+    fronds 3 9 4.6 8 2.6 1.4 4A8A30
+
+shape OW_MAROVO_CARVER
+    home place:MAROVO | 0.011 5 14
+    # A carver of the lagoon: ebony and kerosene wood fish, bowls and canoe prow heads on a leaf-roofed bench.
+    box 0 0.65 0 0.45 0.05 1.6 8A6A44
+    box 0 0.3 -1.4 0.35 0.3 0.05 5A4030
+    mirror
+    repeat 3 0 0 0.8
+    blob 0 0.88 -1.1 0.1 0.18 0.32 2A201C plain
+    repeat 2 0 0 0.8
+    cyl 0.1 0.7 -0.7 0.13 0.19 0.14 8 7A4A24
+    tube 0 0.7 1.2 0 1.3 1.3 0.08 6 1E1814
+    blob 0 1.45 1.3 0.13 0.16 0.14 1E1814 plain
+    box -1.2 1.0 -1.8 0.06 1.0 0.06 6A4A30
+    mirror
+    quad -1.5 2.3 -2.1 0.7 1.8 -2.1 0.7 1.8 2.1 -1.5 2.3 2.1 8A7448
+    person -0.8 0 0.2 0 sit man top shirt 3A6A8A bottom shorts 4A4A3A seat 0.35
+
+shape OW_SAGO_THATCH
+    home place:MAROVO | 0.009 6 20
+    # Sago palm leaf sewn onto sticks for roofing, stacked to dry, a woman at the next panel.
+    repeat 4 0 0.12 0
+    box 0 0.15 0 0.6 0.05 2 9A8448
+    repeat 8 0 0 0.5
+    tube -0.7 0.62 -1.75 0.7 0.62 -1.75 0.03 3 6A5030
+    repeat 2 0 0 2.2
+    blob 1.6 0.25 -1.1 0.7 0.28 0.7 8AA040 0.6 leafy
+    person -1.3 0 0.4 0 ground woman top shirt D84A6A bottom skirt 2A3A5A
+
+shape OW_DUGOUT_PADDLERS
+    home place:MAROVO | 0.012 36 150 | water
+    # Children and their mother paddling a dugout across the still lagoon.
+    hull 0 0.0 0 0.15 2.6 0 0.45 0 0.4 3 6A4A30
+    person 0 0.1 -1.6 90 sit woman top shirt E8603A seat 0.25
+    person 0 0.1 0.2 90 sit child top tshirt 2A8AC8 seat 0.25
+    person 0 0.1 1.4 90 sit child top tshirt E8C030 seat 0.25
+    tube 0.3 0.9 -1.3 0.9 0.0 -1.0 0.035 4 8A6A44
+    blob 0 0.5 -0.6 0.25 0.2 0.35 6A9A30 plain
+
+# ---- Mapu a Vaea, Tonga -------------------------------------------------------------------------------------------
+
+shape OW_BLOWHOLE_SHELF
+    home place:TONGA_BLOWHOLES | 0.012 9 34 | shore
+    # The dark coral shelf of Houma where the swell drives through the holes and jumps high as a house.
+    blob 0 0.0 0 3.2 0.8 5 4A463C 0.8 plain
+    blob 1.6 0.2 3.6 1.8 0.7 2 565044 0.8 plain
+    cyl 0.2 0.6 -1 0.7 0.5 0.3 8 2A2822
+    part swing 0.2 0.8 -1 1 0 0 5 4
+    spire 0.2 0.8 -1 0.35 3.6 8 F4F8FA
+    blob 0.3 3.6 -1 0.6 0.8 0.6 FFFFFF 0.7 plain
+    blob 0.5 4.5 -0.7 0.4 0.55 0.45 F0F6F8 0.8 plain
+    blob 0.0 2.7 -1.3 0.45 0.55 0.45 F4F8FA 0.7 plain
+    end
+    blob 1.4 0.6 1.4 1.2 0.5 1.6 E8F4F4 0.7 plain
+
+shape OW_FLYING_FOX_TREE
+    home place:TONGA_BLOWHOLES | 0.007 10 34
+    # The sacred flying foxes of Tonga hanging by the dozen in a casuarina.
+    cyl 0 0 0 0.45 0.25 5 7 6A5848
+    tube 0 3.6 0 -0.4 6.6 -2.6 0.16 5 6A5848
+    tube 0 4.2 0 0.4 7 2.4 0.16 5 6A5848
+    blob -0.4 7.6 -2.6 1.8 1.2 2.0 5A7A50 0.6 leafy
+    blob 0.4 8.0 2.4 1.8 1.2 2.0 507048 0.6 leafy
+    blob 0 8.6 0 2.0 1.4 2.0 4A6A44 0.6 leafy
+    repeat 4 0 0.1 0.6
+    blob 0.5 5.4 -2.6 0.14 0.34 0.16 221A18 plain
+    repeat 4 0 0.1 0.6
+    blob 0.6 5.9 0.6 0.14 0.34 0.16 2A201C plain
+    animal fruitbat 2 8 -1 40 fly
+    animal fruitbat 2.6 9 2 -30 fly
+
+shape OW_TAPA_BEATERS
+    home place:TONGA_BLOWHOLES | 0.009 6 16
+    # Women beating mulberry bark into tapa on a long log, the painted cloth spread beside them.
+    tube 0 0.25 -1.8 0 0.25 1.8 0.18 8 8A6A44
+    person -0.6 0 -0.9 0 ground woman top shirt 8A2A3A bottom longskirt 2A2A3A
+    person -0.6 0 0.9 0 ground woman top shirt 2A5A6A bottom longskirt 3A2A2A
+    tube -0.25 0.75 -0.9 0.05 0.45 -0.9 0.04 5 5A3A22
+    tube -0.25 0.75 0.9 0.05 0.45 0.9 0.04 5 5A3A22
+    box 1.6 0.05 0 0.9 0.03 2.6 E0D0AC
+    repeat 5 0 0.001 1
+    box 1.6 0.09 -2 0.75 0.01 0.14 7A3A1E
+    box 1.6 0.1 0 0.1 0.01 2.4 3A241A
+
+shape OW_PANDANUS_MATS
+    home place:TONGA_BLOWHOLES | 0.009 6 18
+    # Pandanus strips bleaching on lines and a finished mat hung to air.
+    box 0 1.0 -2.4 0.06 1.0 0.06 6A4A30
+    mirror
+    box 0 2.0 0 0.04 0.04 2.4 6A4A30
+    repeat 11 0 0 0.2
+    box 0 1.45 -2.1 0.02 0.55 0.05 E8D8A8
+    box 0.05 1.3 1.2 0.02 0.68 0.95 C8AC6C
+    box 0.08 0.68 1.2 0.01 0.08 0.95 6A2A2A
+    person 1.0 0 -1.2 180 hold woman top shirt E8E0C8 bottom longskirt 2A2A2A
+
+shape OW_TAOVALA_WALKERS
+    home place:TONGA_BLOWHOLES | 0.01 3 9
+    # Islanders in their Sunday black and white with the woven mat tied round the waist.
+    person 0 0 -1 90 walk man top shirt F4F2EA bottom skirt 1E1E22
+    box 0 0.95 -1 0.2 0.2 0.25 C8A86C
+    person 0 0 0.4 90 walk woman top shirt F4F2EA bottom longskirt 1E1E22
+    box 0 0.92 0.4 0.19 0.17 0.24 B89458
+    person 0.1 0 1.6 90 walk child top shirt F4F2EA bottom shorts 2A2A3A
+
+# ---- Maracas Bay --------------------------------------------------------------------------------------------------
+
+shape OW_MARACAS_FISHING_DEPOT
+    home place:MARACAS_BAY | 0.006 8 40 | shore
+    # The fishing depot at the end of the bay: an open shed where the catch is cleaned, pirogues with outboards before it.
+    box -3 0.15 0 2.2 0.15 4.5 A8A498
+    repeat 4 0 0 3
+    box -1.2 1.5 -4.5 0.1 1.5 0.1 E8E4DA
+    repeat 4 0 0 3
+    box -4.8 1.5 -4.5 0.1 1.5 0.1 E8E4DA
+    gable -3 3.0 0 2.3 4.8 1.2 0.3 2A6AA8 2A6AA8
+    box -3 0.9 0 0.5 0.05 3.2 B8BCC0
+    person -4 0.3 -1 0 stand man top sleeveless D8D8D0 apron 3A5A3A
+    hull 1.6 0.15 -2.6 0.3 2.3 1.6 0.85 -2.6 0.7 2.6 F4F4F0
+    box 1.6 0.87 -2.6 0.72 0.05 2.2 D83428
+    hull 1.8 0.15 3 0.3 2.2 1.8 0.85 3 0.7 2.5 2A8AC8
+    box 1.8 0.87 3 0.72 0.05 2.1 F0C828
+    box 1.6 0.8 -5.1 0.16 0.4 0.12 3A3A3C
+    animal vulture -2.4 4.3 2 30 stand coat 1E1C1C 4A4440 scale 0.8
+
+shape OW_LIFEGUARD_TOWER
+    # The lifeguards' tower on the sand, red and yellow, its flag flying.
+    tube -1.4 0 -1.4 -0.9 3 -0.9 0.1 5 8A6A48
+    tube 1.4 0 -1.4 0.9 3 -0.9 0.1 5 8A6A48
+    tube -1.4 0 1.4 -0.9 3 0.9 0.1 5 8A6A48
+    tube 1.4 0 1.4 0.9 3 0.9 0.1 5 8A6A48
+    box 0 3.1 0 1.3 0.1 1.3 8A6A48
+    box -0.4 4.0 0 0.8 0.85 1.1 E83828
+    hip -0.2 4.9 0 1.3 1.4 0.7 0.2 F0C828
+    box 0.42 4.2 0 0.02 0.4 0.8 2A3A4A
+    box 1.1 5.6 1.1 0.04 2.3 0.04 D8D8D8
+    box 1.1 7.6 1.5 0.02 0.3 0.4 E83828
+    person 0.8 3.2 -0.4 0 watch man top tshirt E83828 bottom shorts F0C828
+
+shape OW_BAKE_AND_SHARK
+    home place:MARACAS_BAY | 0.011 5 13
+    # A bake and shark hut: fried dough and fish, a counter of sauces and salad bowls, people queueing.
+    box -1.4 1.4 0 1.2 1.4 2 F0C828
+    gable -1.4 2.8 0 1.7 2.4 0.8 0.4 D83428 F0C828
+    box -0.18 1.7 0 0.02 0.55 1.5 3A2A20
+    box 0.05 1.1 0 0.3 0.06 1.8 2A8A5A
+    repeat 6 0 0 0.45
+    cyl 0.05 1.18 -1.1 0.13 0.16 0.14 8 E8E4DA
+    repeat 3 0 0 0.9
+    blob 0.05 1.36 -0.9 0.11 0.07 0.11 D84A28 plain
+    person -0.5 0.2 0.2 0 stand woman top tshirt F4F2EA apron D83428 hat cap D83428
+    person 1.0 0 -0.6 180 stand man top sleeveless 2A6AA8 bottom shorts D8A030
+    person 1.1 0 0.8 180 stand woman top tshirt E86A8A bottom shorts F4F2EA
+
+shape OW_CHOW_VENDOR
+    home place:MARACAS_BAY | 0.009 3 9
+    # Lookout vendors on the north coast road: jars of preserved plum, tamarind balls and mango chow.
+    box 0 0.8 0 0.45 0.05 1.4 8A5A34
+    box 0 0.4 -1.2 0.35 0.4 0.05 5A3A22
+    mirror
+    repeat 7 0 0 0.38
+    cyl 0 0.85 -1.15 0.13 0.13 0.32 8 D8E0D8 glass
+    repeat 4 0 0 0.76
+    cyl 0 0.86 -1.15 0.11 0.11 0.2 8 B83428
+    repeat 3 0 0 0.76
+    cyl 0 0.86 -0.77 0.11 0.11 0.2 8 E8A828
+    cyl -0.6 0 0 0.04 0.04 2.4 5 8A8A8E
+    spire -0.6 2.1 0 1.5 0.6 10 E83828
+    person -0.7 0 0.7 0 sit woman top shirt 2A7A6A hat hat D8C890 seat 0.45
+
+shape OW_CORBEAUX
+    home place:MARACAS_BAY | 0.008 4 18
+    # Black corbeaux sunning on a driftwood log with wings held open.
+    tube 0 0.3 -2 0.3 0.45 2 0.28 7 9A8A72
+    animal vulture 0.05 0.65 -1.1 20 stand coat 1A1818 3A3430 scale 0.75
+    animal vulture 0.2 0.72 0.6 -30 stand coat 201C1C 403A36 scale 0.75
+    animal vulture 1.1 0 1.8 80 walk coat 1A1818 3A3430 scale 0.7

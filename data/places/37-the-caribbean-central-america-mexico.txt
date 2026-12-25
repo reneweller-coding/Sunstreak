@@ -21,6 +21,8 @@ place MARACAS_BAY | MARACAS BAY | TRINIDAD AND TOBAGO | TROPICAL
     pastel
     floating
     p COTTAGE 0.01 8 60
+    landmark OW_LIFEGUARD_TOWER 12 16
+    once 3
 
 place GRAND_ANSE | GRAND ANSE | GRENADA | TROPICAL
     sea 0 1 -2
@@ -41,6 +43,9 @@ place GRAND_ANSE | GRAND ANSE | GRENADA | TROPICAL
     scatter SHOTGUN_HOUSE 0.04 7 50
     c 8AC8B0 3A4A5A
     pastel
+    landmark OW_FORT_GEORGE 70 130
+    landmark OW_COCOA_BOUCAN 18 35
+    once 2
 
 place LA_SOUFRIERE | LA SOUFRIERE | SAINT VINCENT | MIST
     rain 0.3
@@ -77,6 +82,11 @@ place BATHSHEBA | BATHSHEBA | BARBADOS | TROPICAL
     scatter SHOTGUN_HOUSE 0.04 7 50
     c 8AC8B0 3A4A5A
     pastel
+    landmark OW_BATHSHEBA_ROCKS 16 50
+    once 4
+    floating
+    landmark OW_ST_JOSEPH_CHURCH 35 70
+    landmark OW_ATLANTIS_HOTEL 26 45
 
 place PITONS | THE PITONS | SAINT LUCIA | TROPICAL
     peak twin 8 18 12 37503C FFFFFF 1
@@ -93,6 +103,9 @@ place PITONS | THE PITONS | SAINT LUCIA | TROPICAL
     pastel
     floating
     p COTTAGE 0.01 8 60
+    landmark OW_SULPHUR_SPRINGS 30 60
+    landmark OW_DIAMOND_FALLS 35 70
+    landmark OW_SOUFRIERE_CHURCH 30 60
 
 place BOILING_LAKE | MORNE TROIS PITONS | DOMINICA | RAIN
     rain 0.5
