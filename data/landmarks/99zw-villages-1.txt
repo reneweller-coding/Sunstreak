@@ -28,6 +28,26 @@ shape VG_FLANDERS_FARM
     box 0 5.1 -5.2 0.35 0.55 0.35 8A3E2C
     box 0 5.1 4.4 0.35 0.55 0.35 8A3E2C
 
+shape VG_ABSHERON_HOUSE
+    # A house of the Absheron peninsula: pale sawn limestone, a flat roof with a low rim, arched blue windows, a high yard wall with a blue gate.
+    box -1 1.6 -0.8 2.4 1.6 3.6 A
+    box -3.3 3.38 0 0.1 0.18 3.6 A:0.9
+    box 1.3 3.38 0 0.1 0.18 3.6 A:0.9
+    box -1 3.38 -3.5 2.2 0.18 0.1 A:0.9
+    box -1 3.38 3.5 2.2 0.18 0.1 A:0.9
+    box -1 3.24 0 2.2 0.04 3.4 8A8478
+    box 1.43 1.05 -0.8 0.03 1.05 0.55 2A6A9A
+    casements 1.41 1 -4.1 0 1 2.6 1.4 2 1 0.75 1.3 2A6A9A lit 0.35
+    casements 1.41 1 0.1 0 1 2.6 1.4 2 1 0.75 1.3 2A6A9A lit 0.35
+    arch 1.45 2.35 -3.45 0.95 0.4 0.07 6 A:0.75
+    arch 1.45 2.35 -2.15 0.95 0.4 0.07 6 A:0.75
+    arch 1.45 2.35 0.75 0.95 0.4 0.07 6 A:0.75
+    arch 1.45 2.35 2.05 0.95 0.4 0.07 6 A:0.75
+    box 3.3 1.1 -3.2 0.18 1.1 2.2 A:0.92
+    box 3.3 1.1 3.3 0.18 1.1 2.1 A:0.92
+    box 3.3 1 0.1 0.06 1 1.1 2A6A9A
+    box 3.3 2.3 3.3 0.24 0.1 2.1 A:0.8
+
 shape VG_BOHEMIA_HOUSE
     # A South Bohemian farmstead: its curved plaster gable to the road with white mouldings, and the arched yard gate beside it.
     box -0.89 0.01 0 3.71 0.01 4.6 9A9284
@@ -182,6 +202,214 @@ shape VG_LAVAUX_HOUSE
     casements 3.01 4.45 -3.4 0 1 6.8 1.1 3 1 0.8 1 E8E0CC lit 0.35 shutters 2E6A48
     box 0 7.6 -1.6 0.3 0.55 0.3 A:0.85
 
+shape VG_JOGJA_HOUSE
+    # A Javanese village house of the Yogyakarta country: an open pillared front under its own roof, the tall tiled limasan behind.
+    box 0.6 0.18 0 3.6 0.18 4.6 B8B0A0
+    box -1.2 1.75 0 1.8 1.4 4 A
+    hip -1.2 3.15 0 1.9 4.2 2.3 0.5 B
+    box 3.6 1.27 -4.05 0.08 1.27 0.08 5A4428
+    box 3.6 1.27 -2.02 0.08 1.27 0.08 5A4428
+    box 3.6 1.27 0 0.08 1.27 0.08 5A4428
+    box 3.6 1.27 2.02 0.08 1.27 0.08 5A4428
+    box 3.6 1.27 4.05 0.08 1.27 0.08 5A4428
+    quad 3.85 2.55 4.4 3.85 2.55 -4.4 0.6 3.05 -4.4 0.6 3.05 4.4 B
+    box 0.63 1.46 0 0.03 1.1 0.7 3A6A4A
+    casements 0.61 1.1 -3.6 0 1 2.4 1.1 2 1 0.7 1 3A6A4A lit 0.35
+    casements 0.61 1.1 1.2 0 1 2.4 1.1 2 1 0.7 1 3A6A4A lit 0.35
+    box 3 0.55 2.8 0.3 0.06 0.9 8A6A40
+    box 3 0.42 2.8 0.2 0.08 0.75 6A4A2C
+
+shape VG_SHIIBA_HOUSE
+    # A mountain farmhouse of northern Miyazaki: long and narrow along its stone terrace, every room in one row behind a wooden veranda.
+    box 0 0.45 0 2.9 0.45 7 7A766C
+    box -0.5 2 0 1.7 1.1 6.4 A
+    hip -0.5 3.1 0 1.7 6.4 2 0.7 B
+    box 1.7 1.05 0 0.6 0.08 6.4 8A6A44
+    box 2.2 1.9 -6.2 0.08 1 0.08 5A4028
+    box 2.2 1.9 -3.72 0.08 1 0.08 5A4028
+    box 2.2 1.9 -1.24 0.08 1 0.08 5A4028
+    box 2.2 1.9 1.24 0.08 1 0.08 5A4028
+    box 2.2 1.9 3.72 0.08 1 0.08 5A4028
+    box 2.2 1.9 6.2 0.08 1 0.08 5A4028
+    casements 1.21 1.2 -6 0 1 3.6 1.7 2 1 1.3 1.6 6A4A30 lit 0.35
+    casements 1.21 1.2 -2 0 1 3.6 1.7 2 1 1.3 1.6 6A4A30 lit 0.35
+    casements 1.21 1.2 2 0 1 3.6 1.7 2 1 1.3 1.6 6A4A30 lit 0.35
+    box 2.75 1.3 -4 0.05 0.04 1.6 B89A50
+
+shape VG_CEDARS_HOUSE
+    # A house of the villages below the Cedars: dressed cream stone, three tall arches, a steep red tile roof.
+    box 0.33 0.01 0 3.12 0.01 4 9A9284
+    box 0 2.9 0 2.8 2.9 3.9 A
+    hip 0 5.8 0 2.8 3.9 2 0.3 B
+    casements 2.81 3.4 -1.45 0 1 0.9 1.6 1 1 0.6 1.5 3A5A4A lit 0.35
+    arch 2.86 4.55 -1 0.8 0.45 0.08 6 A:0.72
+    casements 2.81 3.4 -0.45 0 1 0.9 1.6 1 1 0.6 1.5 3A5A4A lit 0.35
+    arch 2.86 4.55 0 0.8 0.45 0.08 6 A:0.72
+    casements 2.81 3.4 0.55 0 1 0.9 1.6 1 1 0.6 1.5 3A5A4A lit 0.35
+    arch 2.86 4.55 1 0.8 0.45 0.08 6 A:0.72
+    box 3.1 3.25 0 0.35 0.07 1.6 A:0.85
+    railing 3.44 3.3 -1.6 0 1 3.2 0.8 2A2A2A bars
+    box 2.83 1.05 0 0.03 1.05 0.55 2E5A4A
+    casements 2.81 1 -3.6 0 1 2 1.3 1 1 0.8 1.2 3A5A4A lit 0.35
+    casements 2.81 1 1.6 0 1 2 1.3 1 1 0.8 1.2 3A5A4A lit 0.35
+    casements 2.81 3.5 -3.6 0 1 2 1.3 1 1 0.8 1.2 3A5A4A lit 0.35
+    casements 2.81 3.5 1.6 0 1 2 1.3 1 1 0.8 1.2 3A5A4A lit 0.35
+
+shape VG_DRYZONE_HOUSE
+    # A house of Myanmar's dry zone: a raised floor on posts, walls of woven bamboo, a thick roof of toddy palm leaf.
+    box -1.8 0.6 -3 0.09 0.6 0.09 6A5034
+    box -1.8 0.6 -1 0.09 0.6 0.09 6A5034
+    box -1.8 0.6 1 0.09 0.6 0.09 6A5034
+    box -1.8 0.6 3 0.09 0.6 0.09 6A5034
+    box 0 0.6 -3 0.09 0.6 0.09 6A5034
+    box 0 0.6 -1 0.09 0.6 0.09 6A5034
+    box 0 0.6 1 0.09 0.6 0.09 6A5034
+    box 0 0.6 3 0.09 0.6 0.09 6A5034
+    box 1.8 0.6 -3 0.09 0.6 0.09 6A5034
+    box 1.8 0.6 -1 0.09 0.6 0.09 6A5034
+    box 1.8 0.6 1 0.09 0.6 0.09 6A5034
+    box 1.8 0.6 3 0.09 0.6 0.09 6A5034
+    box 0 1.28 0 2.3 0.1 3.5 7A5A3A
+    box -0.35 2.55 0 1.7 1.2 3.2 A
+    hip -0.1 3.75 0 2.1 3.3 1.7 0.5 B
+    box 1.36 2.55 -2.4 0.02 1.2 0.04 8A6A40
+    box 1.36 2.55 -0.8 0.02 1.2 0.04 8A6A40
+    box 1.36 2.55 0.8 0.02 1.2 0.04 8A6A40
+    box 1.36 2.55 2.4 0.02 1.2 0.04 8A6A40
+    box 1.38 2.3 0 0.03 0.95 0.5 4A3420
+    casements 1.36 1.9 -2.9 0 1 2 0.9 1 1 0.9 0.8 6A4A2C lit 0.35
+    casements 1.36 1.9 0.9 0 1 2 0.9 1 1 0.9 0.8 6A4A2C lit 0.35
+    box 3.5 0.15 0 0.18 0.05 0.5 6A5034
+    box 3.15 0.45 0 0.18 0.05 0.5 6A5034
+    box 2.8 0.75 0 0.18 0.05 0.5 6A5034
+    box 2.45 1.05 0 0.18 0.05 0.5 6A5034
+    cyl 2.6 0 2.6 0.3 0.42 0.6 8 A0603C
+    cyl 2.6 0.6 2.6 0.42 0.2 0.25 8 A0603C
+
+shape VG_BULB_BARN
+    # A bulb barn of the tulip fields: brick under a tiled gable, row on row of narrow green drying doors down its long side.
+    box 0 2.2 0 3.2 2.2 5.6 A
+    gable 0 4.4 0 3.2 5.6 2 0.25 B A
+    box 3.22 1.2 -4.9 0.03 1.05 0.32 2E5A40
+    box 3.22 3.4 -4.9 0.03 0.75 0.32 2E5A40
+    box 3.25 1.75 -4.9 0.02 0.3 0.2 E8E4D8
+    box 3.22 1.2 -3.5 0.03 1.05 0.32 2E5A40
+    box 3.22 3.4 -3.5 0.03 0.75 0.32 2E5A40
+    box 3.25 1.75 -3.5 0.02 0.3 0.2 E8E4D8
+    box 3.22 1.2 -2.1 0.03 1.05 0.32 2E5A40
+    box 3.22 3.4 -2.1 0.03 0.75 0.32 2E5A40
+    box 3.25 1.75 -2.1 0.02 0.3 0.2 E8E4D8
+    box 3.22 1.2 -0.7 0.03 1.05 0.32 2E5A40
+    box 3.22 3.4 -0.7 0.03 0.75 0.32 2E5A40
+    box 3.25 1.75 -0.7 0.02 0.3 0.2 E8E4D8
+    box 3.22 1.2 0.7 0.03 1.05 0.32 2E5A40
+    box 3.22 3.4 0.7 0.03 0.75 0.32 2E5A40
+    box 3.25 1.75 0.7 0.02 0.3 0.2 E8E4D8
+    box 3.22 1.2 2.1 0.03 1.05 0.32 2E5A40
+    box 3.22 3.4 2.1 0.03 0.75 0.32 2E5A40
+    box 3.25 1.75 2.1 0.02 0.3 0.2 E8E4D8
+    box 3.22 1.2 3.5 0.03 1.05 0.32 2E5A40
+    box 3.22 3.4 3.5 0.03 0.75 0.32 2E5A40
+    box 3.25 1.75 3.5 0.02 0.3 0.2 E8E4D8
+    box 3.22 1.2 4.9 0.03 1.05 0.32 2E5A40
+    box 3.22 3.4 4.9 0.03 0.75 0.32 2E5A40
+    box 3.25 1.75 4.9 0.02 0.3 0.2 E8E4D8
+    box 3.22 0.12 0 0.04 0.12 5.6 8A8478
+
+shape VG_ANDAMAN_HOUSE
+    # A fishing house of Phang Nga bay on timber piles: plank walls in faded colours, a rusty-edged metal roof, a deck with a water jar.
+    box 0.35 0.01 0 2.75 0.01 3.6 6A5A48
+    cyl -2 0 -3 0.11 0.11 1.3 5 6A5238
+    cyl -2 0 0 0.11 0.11 1.3 5 6A5238
+    cyl -2 0 3 0.11 0.11 1.3 5 6A5238
+    cyl 0 0 -3 0.11 0.11 1.3 5 6A5238
+    cyl 0 0 0 0.11 0.11 1.3 5 6A5238
+    cyl 0 0 3 0.11 0.11 1.3 5 6A5238
+    cyl 2 0 -3 0.11 0.11 1.3 5 6A5238
+    cyl 2 0 0 0.11 0.11 1.3 5 6A5238
+    cyl 2 0 3 0.11 0.11 1.3 5 6A5238
+    box 0.2 1.36 0 2.8 0.08 3.6 8A6A48
+    box -0.6 2.6 0 1.8 1.2 3.1 A
+    gable -0.6 3.8 0 1.8 3.1 1 0.45 B A
+    box 1.23 2.42 -1 0.03 0.97 0.5 3A6A7A
+    casements 1.21 2.1 0.2 0 1 2.6 1 2 1 0.8 0.9 E8E4D8 lit 0.35
+    cyl 2.3 1.44 2.6 0.28 0.42 0.7 8 7A4A30
+    tube 2.9 1.5 -3.4 2.9 2.4 -3.4 0.05 4 6A5238
+    tube 2.9 2.4 -3.4 2.9 2.4 0 0.03 3 6A5238
+    box 2.9 2.1 -2.4 0.02 0.3 0.4 C84A3A
+    box 2.9 2.1 -1.1 0.02 0.3 0.4 E8E4D8
+
+shape VG_DELTA_VN_HOUSE
+    # A house of the northern Vietnamese rice villages: a low five-bay front under dark red tiles, a brick yard where rice is spread to dry.
+    box -1.6 1.3 0 1.8 1.3 5.2 A
+    gable -1.6 2.6 0 1.8 5.2 1.6 0.5 B A
+    box 1.2 1.1 -5.05 0.08 1.1 0.08 6A4A30
+    box 1.2 1.1 -3.03 0.08 1.1 0.08 6A4A30
+    box 1.2 1.1 -1.01 0.08 1.1 0.08 6A4A30
+    box 1.2 1.1 1.01 0.08 1.1 0.08 6A4A30
+    box 1.2 1.1 3.03 0.08 1.1 0.08 6A4A30
+    box 1.2 1.1 5.05 0.08 1.1 0.08 6A4A30
+    quad 1.45 2.2 5.4 1.45 2.2 -5.4 0.2 2.7 -5.4 0.2 2.7 5.4 B
+    box 0.23 1 -2.4 0.03 1 0.75 5A3A24
+    box 0.23 1 0 0.03 1 0.75 5A3A24
+    box 0.23 1 2.4 0.03 1 0.75 5A3A24
+    casements 0.21 0.9 -4.9 0 1 1.6 1.1 1 1 1 1 5A3A24 lit 0.35
+    casements 0.21 0.9 3.3 0 1 1.6 1.1 1 1 1 1 5A3A24 lit 0.35
+    box 3 0.03 0 1.6 0.03 5 A8603C
+    box 3 0.07 -1.8 1.1 0.01 1.8 D8B048
+    box 3 0.07 2.2 1.1 0.01 1.6 C89C3C
+    box 1.4 2.95 5.4 0.1 0.2 0.1 B89A70
+
+shape VG_SYLHET_HOUSE
+    # A house of the Sylhet tea country: mud-plastered walls on an earth plinth, a corrugated metal roof, a shaded front.
+    box 0.3 0.2 0 2.9 0.2 4.2 9A7050
+    box -0.3 1.5 0 2 1.1 3.7 A
+    hip -0.3 2.6 0 2.2 3.9 1.4 0.35 B
+    box 2.8 1.07 -3.55 0.08 1.07 0.08 7A5A38
+    box 2.8 1.07 -1.18 0.08 1.07 0.08 7A5A38
+    box 2.8 1.07 1.18 0.08 1.07 0.08 7A5A38
+    box 2.8 1.07 3.55 0.08 1.07 0.08 7A5A38
+    quad 3.05 2.15 3.9 3.05 2.15 -3.9 1.7 2.65 -3.9 1.7 2.65 3.9 B
+    box 1.73 1.35 0 0.03 0.95 0.5 2E6A8A
+    casements 1.71 1 -3.2 0 1 2 0.9 1 1 0.8 0.8 2E6A8A lit 0.35
+    casements 1.71 1 1.2 0 1 2 0.9 1 1 0.8 0.8 2E6A8A lit 0.35
+
+shape VG_NM_HOUSE
+    # A farmhouse of the Inner Mongolian grassland: red brick, a red tile roof, big white windows to the sun and a brick yard wall.
+    box -0.8 1.45 0 2.2 1.45 5 A
+    gable -0.8 2.9 0 2.2 5 1.5 0.3 B A
+    box 1.43 1.05 0 0.03 1.05 0.55 2A5A8A
+    casements 1.41 0.9 -4.6 0 1 3.8 1.5 2 1 1.3 1.4 F0EDE2 lit 0.35
+    casements 1.41 0.9 0.8 0 1 3.8 1.5 2 1 1.3 1.4 F0EDE2 lit 0.35
+    box 3.6 0.55 -3.6 0.14 0.55 1.6 A:0.85
+    box 3.6 0.55 3.6 0.14 0.55 1.6 A:0.85
+    box 3.6 0.75 -2 0.2 0.75 0.2 A:0.7
+    box 3.6 0.75 2 0.2 0.75 0.2 A:0.7
+    box 3.6 0.75 -5.2 0.2 0.75 0.2 A:0.7
+    box 3.6 0.75 5.2 0.2 0.75 0.2 A:0.7
+    box -0.8 4.3 -3.4 0.25 0.55 0.25 A:0.8
+
+shape VG_HEXI_HOUSE
+    # A courtyard farm of the Hexi corridor: a high wall of tan brick and earth, a red double gate under a tiled cap, the flat roofs behind.
+    box -0.69 0.01 0 3.51 0.01 5.3 B8946A
+    box -2.6 1.5 0 1.6 1.5 4.6 A
+    box -4.1 3.18 0 0.1 0.18 4.6 A:0.85
+    box -1.1 3.18 0 0.1 0.18 4.6 A:0.85
+    box -2.6 3.18 -4.5 1.4 0.18 0.1 A:0.85
+    box -2.6 3.18 4.5 1.4 0.18 0.1 A:0.85
+    box -2.6 3.04 0 1.4 0.04 4.4 8A8478
+    box 2.2 1.3 -3.1 0.25 1.3 2.1 A
+    box 2.2 1.3 3.1 0.25 1.3 2.1 A
+    box -0.4 1.1 -5 2.8 1.1 0.2 A:0.92
+    box -0.4 1.1 5 2.8 1.1 0.2 A:0.92
+    box 2.2 1.2 -0.45 0.07 1.2 0.45 A8302A
+    box 2.2 1.2 0.45 0.07 1.2 0.45 A8302A
+    box 2.2 1.45 -1.1 0.3 1.45 0.15 A:0.75
+    box 2.2 1.45 1.1 0.3 1.45 0.15 A:0.75
+    gable 2.2 2.9 0 0.45 1.35 0.45 0.15 B A
+    box -2.6 3.45 -2 0.9 0.12 1.4 E0B030
+    box -2.6 3.45 1.8 0.9 0.12 1.2 D89828
+
 shape VG_WILTS_COTTAGE
     # A Wiltshire cottage: flint walls banded with red brick, small white casements and a heavy thatch.
     box 0.25 0.01 0 2.75 0.01 4.5 7A9048
@@ -221,6 +449,97 @@ shape VG_SAAR_HOUSE
     casements 3.01 2.9 -5.6 0 1 5.6 1.2 3 1 0.85 1.1 F0EDE2 lit 0.35 shutters 6A7A5A
     box 3.03 0.95 5 0.03 0.95 0.45 6A4428
 
+shape VG_GHOR_HOUSE
+    # A house of the villages south of the Dead Sea: a low block of pale plaster, a flat roof with a water tank, a shaded front.
+    box 0.34 0.01 0 3.34 0.01 4.1 B8A078
+    box -0.6 1.5 0 2.4 1.5 4 A
+    box -2.9 3.18 0 0.1 0.18 4 A:0.9
+    box 1.7 3.18 0 0.1 0.18 4 A:0.9
+    box -0.6 3.18 -3.9 2.2 0.18 0.1 A:0.9
+    box -0.6 3.18 3.9 2.2 0.18 0.1 A:0.9
+    box -0.6 3.04 0 2.2 0.04 3.8 8A8478
+    box 3.4 1.15 -3.45 0.08 1.15 0.08 8A8478
+    box 3.4 1.15 0 0.08 1.15 0.08 8A8478
+    box 3.4 1.15 3.45 0.08 1.15 0.08 8A8478
+    quad 3.65 2.3 3.8 3.65 2.3 -3.8 1.8 2.8 -3.8 1.8 2.8 3.8 A:0.8
+    box 1.83 1.05 0 0.03 1.05 0.55 3A6A5A
+    casements 1.81 1.1 -3.5 0 1 2.4 1.1 1 1 1.1 1 4A6A6A lit 0.35
+    casements 1.81 1.1 1.1 0 1 2.4 1.1 1 1 1.1 1 4A6A6A lit 0.35
+    cyl -1.6 3.1 -2.2 0.55 0.55 1 8 E8E4DA
+    cyl -1.6 3.1 2 0.55 0.55 1 8 2A2A2A
+
+shape VG_STEPPE_HOUSE
+    # A village house of the Kazakh steppe: whitewashed adobe, a grey slate roof, windows framed in bright blue, a board fence before it.
+    box -0.8 1.35 0 2.3 1.35 4.6 A
+    hip -0.8 2.7 0 2.3 4.6 1.4 0.35 B
+    box 1.53 1.05 1.4 0.03 1.05 0.55 2A6AB0
+    casements 1.51 0.9 -4.2 0 1 4.6 1.1 3 1 0.8 1 2A6AB0 lit 0.35 shutters 3A7AC0
+    box 1.52 0.2 0 0.03 0.2 4.6 A:0.75
+    box 3.4 0.6 -4.6 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 -4.05 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 -3.5 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 -2.95 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 -2.4 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 -1.85 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 -1.3 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 -0.75 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 -0.2 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 0.35 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 0.9 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 2 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 2.55 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 3.1 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 3.65 0.03 0.6 0.2 3A7AA0
+    box 3.4 0.6 4.2 0.03 0.6 0.2 3A7AA0
+    box 3.36 0.85 -1.9 0.03 0.05 2.8 2A5A7A
+    box 3.36 0.85 3.3 0.03 0.05 1.3 2A5A7A
+    box -0.8 3.9 -2.6 0.25 0.45 0.25 A
+
+shape VG_MALDIVE_HOUSE
+    # A Maldivian island house: a low house of white coral lime behind its own yard wall, a tiled or metal roof, painted shutters.
+    box 0 0.04 0 3.6 0.04 4.6 EDE6D2
+    box -0.9 1.4 0 1.9 1.4 3.8 A
+    hip -0.9 2.8 0 1.9 3.8 1.3 0.45 B
+    box 1.03 1 0 0.03 1 0.55 2A7A8A
+    casements 1.01 1 -3.4 0 1 2.6 1.1 1 1 1 1 2A7A8A lit 0.35 shutters 2A8A9A
+    casements 1.01 1 0.8 0 1 2.6 1.1 1 1 1 1 2A7A8A lit 0.35 shutters 2A8A9A
+    box 3.3 0.55 -3.1 0.18 0.55 1.5 E4DCC8
+    box 3.3 0.55 2.8 0.18 0.55 1.8 E4DCC8
+    box 3.3 0.7 -4.6 0.24 0.7 0.22 D8D0BC
+    box 3.3 0.7 -1.6 0.24 0.7 0.22 D8D0BC
+    box 3.3 0.7 1 0.24 0.7 0.22 D8D0BC
+    box 3.3 0.7 4.6 0.24 0.7 0.22 D8D0BC
+
+shape VG_CHUKOTKA_HOUSE
+    # A house of a Chukotka coast village: a single storey in bright siding, lifted on short piles clear of the frozen ground.
+    cyl -1.8 0 -3.6 0.14 0.14 0.9 5 5A5650
+    cyl -1.8 0 -1.2 0.14 0.14 0.9 5 5A5650
+    cyl -1.8 0 1.2 0.14 0.14 0.9 5 5A5650
+    cyl -1.8 0 3.6 0.14 0.14 0.9 5 5A5650
+    cyl 1.8 0 -3.6 0.14 0.14 0.9 5 5A5650
+    cyl 1.8 0 -1.2 0.14 0.14 0.9 5 5A5650
+    cyl 1.8 0 1.2 0.14 0.14 0.9 5 5A5650
+    cyl 1.8 0 3.6 0.14 0.14 0.9 5 5A5650
+    box 0 2.15 0 2.4 1.3 4.2 A
+    gable 0 3.45 0 2.4 4.2 1.1 0.25 B A
+    box 2.43 1.85 1.6 0.03 1 0.5 5A3A2A
+    casements 2.41 1.7 -3.8 0 1 4.6 1 3 1 0.9 0.9 F4F2EA lit 0.35
+    box 2.42 0.95 0 0.02 0.08 4.2 F4F2EA
+    box 3.55 0.14 1.6 0.18 0.05 0.6 7A6A50
+    box 3.2 0.41 1.6 0.18 0.05 0.6 7A6A50
+    box 2.85 0.68 1.6 0.18 0.05 0.6 7A6A50
+
+shape VG_ALTAI_AIL
+    # An Altai summer house in the yard: six walls of logs under a six-sided roof with the smoke opening at its peak.
+    box 0.23 0.01 0 3.23 0.01 3 7A8A48
+    cyl 0 0 0 3 3 2.3 6 A
+    cyl 0 0.55 0 3.04 3.04 0.07 6 A:0.65
+    cyl 0 1.15 0 3.04 3.04 0.07 6 A:0.65
+    cyl 0 1.75 0 3.04 3.04 0.07 6 A:0.65
+    cyl 0 2.3 0 3.4 0.5 1.7 6 B
+    cyl 0 4 0 0.5 0.5 0.25 6 3A2A1C
+    box 2.63 0.95 0 0.05 0.95 0.55 3A2616
+
 shape VG_PRUSSIAN_HOUSE
     # An old brick farmhouse of the Sambian countryside: dark red brick, arched window heads, a steep red tile roof and stepped dormer.
     box 0.14 0.01 0 2.94 0.01 5.1 9A9284
@@ -241,3 +560,69 @@ shape VG_PRUSSIAN_HOUSE
     arch 2.86 2.35 2.05 1.1 0.35 0.09 5 A:0.7
     arch 2.86 2.35 3.75 1.1 0.35 0.09 5 A:0.7
     box 2.82 0.3 0 0.02 0.3 5 7A766C
+
+shape VG_TAIWAN_FARM
+    # A three-sided farmhouse of the Nantou hills: red brick wings round a paved forecourt, upturned ridges on a red tile roof.
+    box -2 1.4 0 1.7 1.4 4.6 A
+    gable -2 2.8 0 1.7 4.6 1.3 0.35 B A
+    box 1.1 1.2 -3.6 1.4 1.2 1 A
+    quad -0.55 3.2 -3.6 -0.55 2.2 -2.35 2.75 2.2 -2.35 2.75 3.2 -3.6 B
+    quad 2.75 3.2 -3.6 2.75 2.2 -4.85 -0.55 2.2 -4.85 -0.55 3.2 -3.6 B
+    tri 2.5 2.4 -4.6 2.5 3.2 -3.6 2.5 2.4 -2.6 A
+    tri -0.3 2.4 -2.6 -0.3 3.2 -3.6 -0.3 2.4 -4.6 A
+    casements 2.51 0.9 -4.2 0 1 1.2 1 1 1 0.8 0.9 E8E4D8 lit 0.35
+    box 1.1 1.2 3.6 1.4 1.2 1 A
+    quad -0.55 3.2 3.6 -0.55 2.2 4.85 2.75 2.2 4.85 2.75 3.2 3.6 B
+    quad 2.75 3.2 3.6 2.75 2.2 2.35 -0.55 2.2 2.35 -0.55 3.2 3.6 B
+    tri 2.5 2.4 2.6 2.5 3.2 3.6 2.5 2.4 4.6 A
+    tri -0.3 2.4 4.6 -0.3 3.2 3.6 -0.3 2.4 2.6 A
+    casements 2.51 0.9 3 0 1 1.2 1 1 1 0.8 0.9 E8E4D8 lit 0.35
+    tube -2 4.1 -4.14 -2 4.55 -5.15 0.12 4 B
+    tube -2 4.1 4.14 -2 4.55 5.15 0.12 4 B
+    box 1 0.03 0 1.7 0.03 2.5 B8A898
+    box -0.27 1.1 0 0.03 1.1 0.7 A8302A
+    casements -0.29 1 -2.3 0 1 1.4 1 1 1 0.8 0.9 E8E4D8 lit 0.35
+    casements -0.29 1 0.9 0 1 1.4 1 1 1 0.8 0.9 E8E4D8 lit 0.35
+
+shape VG_FLOATING_HOUSE
+    # A floating house of the bay: a painted plank cabin on a raft of barrels and timber, a fishing boat tied alongside.
+    cyl -2.2 -0.25 -3 0.5 0.5 0.55 6 2A5A9A
+    cyl -2.2 -0.25 -1 0.5 0.5 0.55 6 2A5A9A
+    cyl -2.2 -0.25 1 0.5 0.5 0.55 6 2A5A9A
+    cyl -2.2 -0.25 3 0.5 0.5 0.55 6 2A5A9A
+    cyl 0 -0.25 -3 0.5 0.5 0.55 6 2A5A9A
+    cyl 0 -0.25 -1 0.5 0.5 0.55 6 2A5A9A
+    cyl 0 -0.25 1 0.5 0.5 0.55 6 2A5A9A
+    cyl 0 -0.25 3 0.5 0.5 0.55 6 2A5A9A
+    cyl 2.2 -0.25 -3 0.5 0.5 0.55 6 2A5A9A
+    cyl 2.2 -0.25 -1 0.5 0.5 0.55 6 2A5A9A
+    cyl 2.2 -0.25 1 0.5 0.5 0.55 6 2A5A9A
+    cyl 2.2 -0.25 3 0.5 0.5 0.55 6 2A5A9A
+    box 0 0.4 0 3 0.1 3.8 7A5A3A
+    box -0.6 1.6 -0.3 1.7 1.1 2.6 3A8A9A
+    gable -0.6 2.7 -0.3 1.7 2.6 0.7 0.35 9AA0A8 3A8A9A
+    box 1.13 1.4 -0.8 0.03 0.9 0.45 E8E4D8
+    casements 1.11 1.3 0.1 0 1 1.8 0.8 1 1 0.9 0.7 E8E4D8 lit 0.35
+    box 4 0.15 -0.2 0.6 0.25 2.4 8A5A34
+    box 4 0.42 -0.2 0.45 0.03 2.2 B08050
+
+shape VG_SHAIQIU_RACKS
+    # Autumn drying in a Wuyuan yard: wide round bamboo trays of red chillies, yellow chrysanthemums and corn on a timber rack.
+    box -0.9 0.4 -2.4 0.08 0.4 0.08 6A4A30
+    box -0.9 0.4 2.4 0.08 0.4 0.08 6A4A30
+    box -0.9 0.8 0 0.06 0.06 2.5 6A4A30
+    box 0.7 0.75 -2.4 0.08 0.75 0.08 6A4A30
+    box 0.7 0.75 2.4 0.08 0.75 0.08 6A4A30
+    box 0.7 1.5 0 0.06 0.06 2.5 6A4A30
+    cyl -0.9 0.86 -1.7 0.75 0.75 0.06 10 B8945A
+    cyl -0.9 0.92 -1.7 0.62 0.62 0.04 10 C83A24
+    cyl 0.7 1.56 -1.7 0.75 0.75 0.06 10 B8945A
+    cyl 0.7 1.62 -1.7 0.62 0.62 0.04 10 E8B828
+    cyl -0.9 0.86 0 0.75 0.75 0.06 10 B8945A
+    cyl -0.9 0.92 0 0.62 0.62 0.04 10 E8B828
+    cyl 0.7 1.56 0 0.75 0.75 0.06 10 B8945A
+    cyl 0.7 1.62 0 0.62 0.62 0.04 10 C83A24
+    cyl -0.9 0.86 1.7 0.75 0.75 0.06 10 B8945A
+    cyl -0.9 0.92 1.7 0.62 0.62 0.04 10 D87820
+    cyl 0.7 1.56 1.7 0.75 0.75 0.06 10 B8945A
+    cyl 0.7 1.62 1.7 0.62 0.62 0.04 10 C83A24

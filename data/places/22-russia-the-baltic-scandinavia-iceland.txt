@@ -17,6 +17,10 @@ place KAMCHATKA | KAMCHATKA | RUSSIA | MIST | FAR EAST
     p BIRCH 0.1 4 80
     p SHRUB 0.2 2 60
     c 6A8A50
+    p CABIN 0.008 14 80
+    c 7A5A40 5A6A7A
+    scatter RG_FISH_RACK 0.006 8 30 1 1
+    scatter RG_SLED_DOGS 0.003 8 30 1 1
 
 place LAKE_BAIKAL | LAKE BAIKAL | RUSSIA | ARCTIC | SIBERIA
     local ОЗЕРО БАЙКАЛ
