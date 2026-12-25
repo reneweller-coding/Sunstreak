@@ -75,6 +75,7 @@ place GUERRERO | ACAPULCO | MEXICO | NOON | GUERRERO
     pastel
 
 place MORELOS | MORELOS | MEXICO | MORNING | MORELOS
+    peak cone 14 18 10 564E68 F4F6FA 0.72 smoke
     land 7AA048 6E9440 7A8A58
     fields 0.4 8AB04A D8C060 6A9A3A
     hills 14 4 4
@@ -91,6 +92,7 @@ place MORELOS | MORELOS | MEXICO | MORNING | MORELOS
     pastel
 
 place PUEBLA | CHOLULA | MEXICO | MORNING | PUEBLA
+    peak cone -12 18 12 564E68 F4F6FA 0.70 smoke
     land 8AA058 7E9450 8A9A68
     fields 0.4 8AB04A D8C060 C8A050
     hills 12 3 3
@@ -120,6 +122,7 @@ place TLAXCALA | TLAXCALA | MEXICO | MORNING | TLAXCALA
     pastel
 
 place VERACRUZ | VERACRUZ | MEXICO | TROPICAL | VERACRUZ
+    peak cone 20 14 9 66709A F4F6FA 0.62
     town
     sea 1 0 -3
     water 2A8AA8
@@ -222,12 +225,11 @@ place MICHOACAN | PATZCUARO | MEXICO | MIST | MICHOACAN
     floating
 
 place COLIMA | VOLCAN DE COLIMA | MEXICO | MORNING | COLIMA
+    peak cone -10 16 11 564C54 FFFFFF 1 smoke
     land 5E9A48 549040 5E8A50
     hills 20 6 6
     drive 2 0.3 0.98 17
     bends 0.5 0.45 0.45
-    p VOLCANO_CONE 0.004 250 500 1.4 1.8
-    c 5A5A5E F2F4F8
     p PALM 0.08 3 60
     p BANANA 0.06 4 60
     p FLAT_HOUSE 0.01 10 60

@@ -6,6 +6,7 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place RWANDA_HILLS | THOUSAND HILLS | RWANDA | MIST
+    peak cone -14 16 10 465668 FFFFFF 1
     land 5A9E3E 50923A 5E8E4A
     fields 0.5 6AAA40 8A9A44 A87A50
     hills 40 10 10

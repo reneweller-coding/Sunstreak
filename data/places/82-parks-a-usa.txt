@@ -181,6 +181,7 @@ parkname NATIONAL PARK
     once 2
 
 place OLYMPIC | OLYMPIC | USA | RAIN | WASHINGTON
+    peak massif -12 26 10 56607A F6F8FC 0.56
 park forest
 parkname NATIONAL PARK
     lamps 0
@@ -206,8 +207,6 @@ parkname NATIONAL PARK
     scatter WL_BEARS_STREAM 0.008 10 30 1.1 1.3
     scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
     landmark OLY_GIANT_SPRUCE 18 40
-    once 2
-    landmark OLY_MOUNT_OLYMPUS 180 260
     once 2
     scatter OLY_MOSS_MAPLE 0.02 7 30 1.2 2
     scatter OLY_MOUNT_OLYMPUS 0.003 200 280 1 1.3
@@ -319,6 +318,7 @@ parkname NATIONAL PARK
     scatter ACD_LIGHTHOUSE 0.003 40 90 1 1.1
 
 place HAWAII_VOLCANOES | HAWAII VOLCANOES | USA | OVERCAST | HAWAII
+    peak broad -8 38 9 5A4E52 F2F5FA 0.93
 park mountain
 parkname NATIONAL PARK
     lamps 0

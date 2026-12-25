@@ -170,6 +170,7 @@ place CYCLADES | CYCLADES | GREECE | NOON | NAXOS
     once 3
 
 place CRETE | CRETE | GREECE | GOLDEN | RETHYMNO
+    peak broad -14 32 8 80707A F4F6FA 0.82
     local ΚΡΗΤΗ
     sea -1 0 -5
     land A09058 948450 8C8C50
@@ -221,6 +222,7 @@ place CORFU | CORFU | GREECE | NOON | IONIAN ISLANDS
     once 4
 
 place HALKIDIKI | HALKIDIKI | GREECE | NOON | MACEDONIA
+    peak cone -16 12 9 6A6C80 F4F6FA 0.88
     local ΧΑΛΚΙΔΙΚΗ
     sea 1 0 -4
     land 84904A 788440 969854

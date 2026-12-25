@@ -112,6 +112,7 @@ parkname NATIONAL PARK
     scatter WL_NEST_TREE 0.006 13 40 1.0 1.2
 
 place TONGARIRO | TONGARIRO | NEW ZEALAND | OVERCAST | MANAWATU-WHANGANUI
+    peak cone -8 17 12 574C50 F4F6FA 0.68 smoke
 park mountain
 parkname NATIONAL PARK
     roam duck 3 6 9 25 walk 2
@@ -131,7 +132,6 @@ parkname NATIONAL PARK
     c 5A6438
     p ROCK 0.14 3 80 0.8 1.8
     c 4A3E3A
-    landmark NGAURUHOE 220 260
     landmark TONGARIRO_EMERALD 50 90
     scatter WL_GOATS 0.008 11 35 1.0 1.2
     scatter WL_FALLEN_GIANT 0.006 13 40 0.9 1.1

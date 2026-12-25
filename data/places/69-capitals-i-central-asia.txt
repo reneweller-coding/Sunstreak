@@ -75,6 +75,7 @@ place DUSHANBE | DUSHANBE | TAJIKISTAN | GOLDEN
     landmark DYU_FLAGPOLE 80 110 0.6
 
 place BISHKEK | BISHKEK | KYRGYZSTAN | ALPINE
+    peak ridge -16 38 10 545E82 F4F6FA 0.60
     local Бишкек
     town
     sky 4C8CD8 DCE8F0
@@ -101,6 +102,7 @@ place BISHKEK | BISHKEK | KYRGYZSTAN | ALPINE
     landmark BSK_MARBLE_MUSEUM 40 52
 
 place ALMATY | ALMATY | KAZAKHSTAN | MORNING | ALMATY
+    peak ridge -14 36 11 505C80 F4F6FA 0.60
     local Алматы
     town
     sky 4A8ADC D8E8F4
@@ -212,6 +214,7 @@ place YEKATERINBURG | YEKATERINBURG | RUSSIA | WINTER | URALS
     landmark EKB_ROUND_TOWER 85 115 0.6
 
 place URUMQI | URUMQI | CHINA | MORNING | XINJIANG
+    peak massif 16 26 8 5A6488 F4F6FA 0.55
     local 乌鲁木齐
     town
     sky 62A0DC E8E4D4

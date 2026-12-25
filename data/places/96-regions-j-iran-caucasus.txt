@@ -150,6 +150,7 @@ place KAKHETI | KAKHETI | GEORGIA | GOLDEN | TELAVI
     once 3
 
 place SVANETI | SVANETI | GEORGIA | ALPINE | MESTIA
+    peak horn 8 14 14 4E5468 F6F8FC 0.56
     local სვანეთი
     land 649A48 58903E 74A454
     hills 58 30 20

@@ -42,6 +42,7 @@ place FLORENCE | FLORENCE | ITALY | GOLDEN | TUSCANY
     scatter ROMAN_DRINKING_FOUNTAIN 0.004 2 6
 
 place NAPLES | NAPLES | ITALY | NOON | CAMPANIA
+    peak twin 16 22 9 5A5470 FFFFFF 1
     town
     pollution 60
     cobbles
@@ -70,8 +71,6 @@ place NAPLES | NAPLES | ITALY | NOON | CAMPANIA
     landmark NAPLES_CASTEL_NUOVO 40 60
     floating
     landmark NAPLES_CASTEL_NUOVO 40 60
-    floating
-    landmark VESUVIUS 420 500
     floating
     scatter VESPA_SCOOTER 0.05 0.5 3
     scatter SCOOTER_ROW 0.006 1 4
@@ -152,6 +151,7 @@ place PORTO | PORTO | PORTUGAL | MORNING
     scatter LISBON_TRAM 0.008 1 5
 
 place TBILISI | TBILISI | GEORGIA | GOLDEN
+    peak horn -22 9 5 6A74A0 F6F8FC 0.42
     town
     local თბილისი
     pollution 55

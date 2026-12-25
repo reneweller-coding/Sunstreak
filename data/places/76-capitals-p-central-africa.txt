@@ -28,6 +28,7 @@ place YAOUNDE | YAOUNDE | CAMEROON | MIST | CENTRE
     scatter MARKET_UMBRELLAS 0.006 3 10
 
 place DOUALA | DOUALA | CAMEROON | RAIN | LITTORAL
+    peak broad 22 22 7 56667A FFFFFF 1
     town
     pollution 70
     sea 0 1 -3

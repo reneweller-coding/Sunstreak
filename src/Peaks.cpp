@@ -97,7 +97,8 @@ float peakAzimuth( float heading, float offset )
 float peakShow( const Environment &env, float smog )
 {
     float show = 1.0f - smoothstepf( 0.0022f, 0.0045f, env.m_fogDensity );
-    show *= 1.0f - smoothstepf( 0.15f, 0.6f, env.m_snow );
+    // A winter's light flurries only veil it; a snowfall front hides it.
+    show *= 1.0f - smoothstepf( 0.3f, 0.8f, env.m_snow );
     show *= 1.0f - 0.5f * smoothstepf( 0.2f, 0.8f, env.m_rain );
     show *= 1.0f - 0.25f * clampf( smog, 0.0f, 1.0f );
     return show * ( 1.0f - env.m_underwater );
@@ -128,7 +129,8 @@ void placePeak( Environment &env, Track &track, double s, float smog )
     else
         return;
     env.m_peak = peak;
-    env.m_peak.m_height *= share;
+    // It must stand out of the place's ranges.
+    env.m_peak.m_height = share * std::max( peak.m_height, std::min( 16.0f, 1.1f * env.m_mountainHeight ) );
     env.m_peakAzimuth = peakAzimuth( track.stageHeading( at ), peak.m_offset );
     env.m_peakShow = share > 0.0f ? peakShow( env, smog ) : 0.0f;
 }

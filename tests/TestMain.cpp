@@ -792,7 +792,7 @@ int main( int argc, char **argv )
                "the data files read cleanly" );
         {   // The mountains on the horizon: their numbers within their ranges, their outlines from the ground up and down
             // again, and each stands where its place says beside the way the stage's road takes on the whole.
-            int  peaks = 0;
+            int  peaks = 0, veiled = 0;
             bool fit = true, outlines = true;
             for ( int i = 0; i < biomeCount(); ++i )
             {
@@ -800,6 +800,12 @@ int main( int argc, char **argv )
                 if ( p.m_shape == PeakShapeE::NONE ) continue;
                 ++peaks;
                 fit = fit && peakFits( p );
+                // A place whose own air already hides it would have it for nothing.
+                if ( peakShow( biomeDef( static_cast<BiomeE>( i ) ).m_env, 0.0f ) < 0.3f )
+                {
+                    ++veiled;
+                    std::printf( "      veiled by its own haze: %s\n", biomeKey( static_cast<BiomeE>( i ) ).c_str() );
+                }
             }
             for ( int k = 1; k < static_cast<int>( PeakShapeE::COUNT ); ++k )
             {
@@ -813,8 +819,8 @@ int main( int argc, char **argv )
                 outlines = outlines && high == 1.0f && knots.front().x == -1.0f && knots.front().y == 0.0f &&
                            knots.back().x == 1.0f && knots.back().y == 0.0f;
             }
-            std::printf( "      %d places with a mountain on the horizon\n", peaks );
-            check( peaks >= 4 && fit && outlines, "the mountains on the horizon fit their ranges" );
+            std::printf( "      %d places with a mountain on the horizon, %d veiled by their own haze\n", peaks, veiled );
+            check( peaks >= 80 && fit && outlines, "the mountains on the horizon fit their ranges" );
             bool stands = true;
             for ( const char *id : { "MOUNT_FUJI", "KILIMANJARO", "CAPE_TOWN", "SAKURAJIMA" } )
             {

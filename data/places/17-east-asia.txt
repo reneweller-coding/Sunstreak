@@ -94,6 +94,7 @@ place BAMBOO_SEA | BAMBOO SEA | CHINA | MIST | SICHUAN
     c B02020 3A3A40
 
 place TIBET | TIBET | CHINA | ALPINE | TIBET
+    peak horn 10 18 11 6A5E66 F4F6FA 0.52
     local 西藏
     sky 1E5ACC A8C8E8
     land A89A70 9C8E68 8A8A70
@@ -211,6 +212,7 @@ place HANOK_VILLAGE | HANOK VILLAGE | SOUTH KOREA | GOLDEN
     landmark RE_HANOK_GATE 12 15
 
 place JEJU | JEJU | SOUTH KOREA | MORNING
+    peak broad 10 30 9 46564E F2F5FA 0.86
     local 제주
     island JEJU
     sea 1 0 -4
@@ -222,8 +224,6 @@ place JEJU | JEJU | SOUTH KOREA | MORNING
     p STONE_WALL 0.4 3 3 1 1
     p BROADLEAF 0.1 4 60 0.5 0.7
     c 3E7A30
-    p VOLCANO_CONE 0.002 300 600
-    c 5A6A50 6A7A58
     p COTTAGE 0.01 10 80
     c 4A4844 8A7A5A
 
@@ -280,6 +280,7 @@ place SHIRAKAWA_GO | SHIRAKAWA-GO | JAPAN | WINTER | CHUBU
     c 6A4A32 3A3E44
 
 place TOKYO | TOKYO | JAPAN | NIGHT | KANTO
+    peak cone -22 9 5 5A6488 F4F6FA 0.66
     town
     local 東京
     pollution 42
@@ -460,6 +461,7 @@ place HARBIN | HARBIN | CHINA | NIGHT | HEILONGJIANG
     landmark HB_BRICK_CATHEDRAL 30 40
 
 place KUMGANG | KUMGANG MOUNTAINS | NORTH KOREA | MORNING
+    peak massif 8 28 11 70707C F2F5FA 0.88
     local 금강산
     land 5E9446 568A40 5E8450
     verge C8C4B8
@@ -502,15 +504,13 @@ place SEOUL | SEOUL | SOUTH KOREA | DUSK
     landmark SL_HILL_TOWER 85 100 0.8
 
 place HAKONE | HAKONE TURNPIKE | JAPAN | MORNING | KANTO
+    peak cone 14 16 11 4A5578 F4F6FA 0.64
     local 箱根ターンパイク
     land 5E9446 568A40 5E8450
     hills 40 30 -20
     drive 2 0.5 0.98 8
     bends 0.85 0.75 0.85
     rails
-    p VOLCANO_CONE 0.0 450 550 2.6 2.6
-    c 4A5A7A F4F6FA
-    once
     p CEDAR 0.35 4 150
     p TORII 0.003 6 20
     p CHERRY 0.04 4 60

@@ -99,6 +99,7 @@ place COL_DE_TURINI | COL DE TURINI | FRANCE | NIGHT | PROVENCE
     p ROCK 0.08 3 40
 
 place CORSICA | CORSICA | FRANCE | NOON | CORSICA
+    peak massif -14 30 10 7A6668 F4F6FA 0.82
     island CORSICA
     sea 0 1 -24
     water 1E7A9E

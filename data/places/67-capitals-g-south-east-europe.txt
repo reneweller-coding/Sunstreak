@@ -1,6 +1,7 @@
 # Capitals and big cities of the tour, each with houses and a building of its own (landmarks/99x-capitals-g.txt).
 
 place SOFIA | SOFIA | BULGARIA | MORNING
+    peak broad -18 30 8 46586A F4F6FA 0.82
     local София
     town
     landmark SOFIA_NEVSKY 52 75
@@ -184,6 +185,7 @@ place MINSK | MINSK | BELARUS | WINTER
     scatter TROLLEYBUS 0.003 2 3
 
 place THESSALONIKI | THESSALONIKI | GREECE | GOLDEN
+    peak massif -20 24 6 6A74A0 F4F6FA 0.66
     local Θεσσαλονίκη
     town
     landmark THESS_WHITE_TOWER 30 44
@@ -215,11 +217,11 @@ place THESSALONIKI | THESSALONIKI | GREECE | GOLDEN
     scatter CITY_KIOSK 0.005 2 4
 
 place YEREVAN | YEREVAN | ARMENIA | DUSK
+    peak twin -8 26 11 686890 F4F6FA 0.58
     local Երևան
     town
     landmark YER_CASCADE 38 56
     landmark YER_CLOCK_BUILDING 44 64
-    landmark YER_ARARAT 330 370 1.7
     land 9A8C54 90824C C4A494
     road 685E60
     drive 3 1.1 0.97 0

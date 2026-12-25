@@ -50,6 +50,7 @@ place DELHI | DELHI | INDIA | HAZE | DELHI
     landmark LOTUS_TEMPLE 120 200
 
 place UTTARAKHAND | RISHIKESH | INDIA | MORNING | UTTARAKHAND
+    peak twin -10 24 11 586084 F4F6FA 0.45
     town
     local ऋषिकेश
     fresh
@@ -202,6 +203,7 @@ place BIHAR | BODH GAYA | INDIA | HAZE | BIHAR
     landmark RE_BODHGAYA_BODHI 8 11
 
 place SIKKIM | KANGCHENJUNGA | INDIA | ALPINE | SIKKIM
+    peak massif 6 28 13 586084 F6F8FC 0.40
     local कंचनजंघा
     land 5E9A48 549040 5E8A50
     ranges 6A7080 F4F6FA 16

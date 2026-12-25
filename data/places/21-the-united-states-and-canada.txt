@@ -109,6 +109,7 @@ place BIG_SUR | BIG SUR | USA | MORNING | CALIFORNIA
     floating
 
 place YOSEMITE | YOSEMITE | USA | ALPINE | CALIFORNIA
+    peak dome -8 16 12 8C8884 FFFFFF 1
 park mountain
 parkname NATIONAL PARK
 roam deer 2 6 15 50 graze 3
@@ -149,6 +150,7 @@ roam deer 2 4 15 35 walk 1
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place CASCADES | CASCADES | USA | RAIN | WASHINGTON
+    peak cone -8 19 12 505A78 F8FAFF 0.42
     rain 0.2
     land 4E8A44 467E3E 4A7A48
     hills 36 12 12 0.1
@@ -157,8 +159,6 @@ place CASCADES | CASCADES | USA | RAIN | WASHINGTON
     tunnels 0.1
     bridges 0.15 TRUSS 4A6A5A
     p SPRUCE 0.55 3 150
-    p VOLCANO_CONE 0.004 350 650 1.6 2.0
-    c 5A6070 F4F6FA
     p CABIN 0.01 8 60
 
 place YELLOWSTONE | YELLOWSTONE | USA | MORNING | WYOMING
@@ -405,6 +405,7 @@ place PRAIRIES | PRAIRIES | CANADA | MORNING | SASKATCHEWAN
     c F2F2EE 3A3A40
 
 place BANFF | BANFF | CANADA | ALPINE | ALBERTA
+    peak massif -10 24 12 6A666E F4F6FA 0.72
 park mountain
 parkname NATIONAL PARK
 roam elk 3 9 18 60 graze 3
@@ -430,6 +431,7 @@ roam bear 1 2 25 60 walk 1
     scatter WL_BIGHORN 0.008 11 35 1.1 1.3
 
 place DENALI | DENALI | USA | ARCTIC | ALASKA
+    peak massif -8 32 14 56607E F8FAFF 0.34
 park tundra
 parkname NATIONAL PARK
 roam moose 1 2 20 60 walk 2
@@ -546,6 +548,7 @@ place OREGON_COAST | OREGON COAST | USA | OVERCAST | OREGON
     c C8B898 4A4A50
 
 place SEATTLE | SEATTLE | USA | RAIN | WASHINGTON
+    peak broad -16 18 9 5A668C F8FAFF 0.34
     town
     pollution 39
     rain 0.3
@@ -560,8 +563,6 @@ place SEATTLE | SEATTLE | USA | RAIN | WASHINGTON
     p GLASS_TOWER 0.1 20 250
     c 6A8AA0
     p SPRUCE 0.15 4 100
-    p VOLCANO_CONE 0.002 450 650 2.2 2.6
-    c 8A8A90 F4F6FA
     p SHIP 0.004 80 250
     floating
 
@@ -595,6 +596,7 @@ roam elk 3 7 18 60 graze 1
     scatter WL_ELK 0.008 10 30 1.1 1.3
 
 place TETONS | GRAND TETON | USA | MORNING | WYOMING
+    peak massif -10 26 13 58586E F4F6FA 0.72
 park mountain
 parkname NATIONAL PARK
 roam bison 4 10 20 70 graze 3
@@ -667,6 +669,7 @@ roam roadrunner 1 2 8 20 run 2
     landmark WHITE_SANDS_DUNE 110 200 1.4
 
 place PIKES_PEAK | PIKES PEAK | USA | ALPINE | COLORADO
+    peak broad 10 28 11 8A6660 F4F6FA 0.74
     serpentine 16
     summit 4302 PIKES PEAK
     legend 156 TURNS UP TO 4302 M
@@ -860,6 +863,7 @@ place YUKON | KLONDIKE HIGHWAY | CANADA | ARCTIC | YUKON
     c F2F2EE 3A3A40
 
 place ICEFIELDS | ICEFIELDS PARKWAY | CANADA | ALPINE | ALBERTA
+    peak massif -10 30 13 5C6072 F6F8FC 0.54
 park mountain
 parkname NATIONAL PARK
 roam elk 3 7 18 60 graze 2
@@ -887,6 +891,7 @@ roam moose 1 2 20 55 walk 1
     scatter WL_BEARS_STREAM 0.008 10 30 1.1 1.3
 
 place SEA_TO_SKY | SEA TO SKY HIGHWAY | CANADA | MIST | BRITISH COLUMBIA
+    peak massif -12 24 10 505A70 F6F8FC 0.56
     sea 0 1 -20
     water 2A5A6A
     land 4E8040 46763A 4A7044

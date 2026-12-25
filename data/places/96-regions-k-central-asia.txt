@@ -129,6 +129,7 @@ place SONG_KUL | SONG KUL | KYRGYZSTAN | ALPINE | NARYN
 
 # Issyk-Kul: the great blue lake, orchards and poplar rows, white cottages with blue shutters, red cliffs and snow behind.
 place ISSYK_KUL | ISSYK KUL | KYRGYZSTAN | MORNING | KARAKOL
+    peak ridge 20 40 9 56648A F4F6FA 0.55
     local ЫСЫК-КӨЛ
     sea 1 0 -3
     fresh
@@ -183,6 +184,7 @@ place FANN_MOUNTAINS | FANN MOUNTAINS | TAJIKISTAN | ALPINE | PENJIKENT
 
 # The Kazakh Altai: larch and cedar forest over deep meadows, log villages, deer farms and beehives.
 place KAZAKH_ALTAI | KAZAKH ALTAI | KAZAKHSTAN | ALPINE | KATON-KARAGAY
+    peak twin 10 24 11 56647E F6F8FC 0.50
     local ҚАЗАҚСТАН АЛТАЙЫ
     land 5C9644 508A3A 6CA24C
     verge 7A6A48

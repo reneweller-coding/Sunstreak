@@ -87,6 +87,7 @@ place PERSEPOLIS | PERSEPOLIS | IRAN | DESERT | FARS
     p ADOBE 0.01 8 60
 
 place TEHRAN | TEHRAN | IRAN | HAZE | TEHRAN
+    peak cone 20 16 9 5E5E80 F4F6FA 0.55
     town
     local تهران
     pollution 80
@@ -384,6 +385,7 @@ place LAMU | LAMU | KENYA | TROPICAL | LAMU
     scatter OF_LAMU_DONKEY 0.07 1.6 2.6
 
 place NYIRAGONGO | NYIRAGONGO | DR CONGO | MIST | NORTH KIVU
+    peak broad 6 24 11 46404A FFFFFF 1 smoke
     fog 0.003
     land 3E7A32 38702C 3E6A3A
     hills 30 10 10

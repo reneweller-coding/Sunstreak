@@ -1,6 +1,7 @@
 # Capitals and big cities of the tour, each with houses and a building of its own (landmarks/99x-capitals-f.txt).
 
 place BERN | BERN | SWITZERLAND | MORNING
+    peak massif 10 28 7 6874A0 F6F8FC 0.45
     town
     land 6E9248 668A44 8A9078
     ranges 6A7A94 E0E8F4 9
@@ -86,6 +87,7 @@ place ZAGREB | ZAGREB | CROATIA | MORNING
     landmark ZAG_CATHEDRAL 75 110 0.6
 
 place TURIN | TURIN | ITALY | HAZE | PIEDMONT
+    peak horn -16 12 8 626C96 F6F8FC 0.55
     town
     land 768C4C 6E8246 928C80
     ranges 6A7A94 E4EAF4 13
