@@ -47,6 +47,7 @@ place MW_DE_A7 | AUTOBAHN A7 | GERMANY | GOLDEN | LOWER SAXONY
     bends 0.1 0.07 0.1
     gantries 1200
     posts 50
+    p PINE 0.55 19 42
     p PINE 0.42 18 110
     p BIRCH 0.12 18 90
     p SHRUB 0.06 18 70
@@ -76,6 +77,7 @@ place MW_DE_A3 | AUTOBAHN A3 | GERMANY | MORNING | RHINELAND-PALATINATE
     gantries 900
     posts 50
     bridges 0.08 BEAM
+    p SPRUCE 0.55 19 42
     p SPRUCE 0.35 18 120
     p OAK 0.1 18 90
     p COTTAGE 0.006 60 200
@@ -521,6 +523,7 @@ place MW_BE_E411 | E411 | BELGIUM | MIST | WALLONIA
     posts 50
     lamps 45
     bridges 0.1 BEAM
+    p SPRUCE 0.55 19 42
     p SPRUCE 0.38 18 150
     p BROADLEAF 0.1 18 110
     p FERN 0.05 16 34
@@ -574,6 +577,7 @@ place MW_AT_A10 | TAUERN AUTOBAHN A10 | AUSTRIA | MORNING
     posts 50
     tunnels 0.25
     bridges 0.2 BEAM
+    p SPRUCE 0.55 19 42
     p SPRUCE 0.35 18 140
     p CHALET 0.012 50 150
     p CHURCH 0.002 70 200
@@ -598,6 +602,7 @@ place MW_PL_A2 | AUTOSTRADA A2 | POLAND | MORNING | GREATER POLAND
     bends 0.07 0.049 0.07
     gantries 1800
     posts 50
+    p PINE 0.55 19 42
     p PINE 0.2 22 140
     p BROADLEAF 0.04 22 160
     p BIRCH 0.05 20 90
@@ -758,6 +763,7 @@ place MW_SE_E4 | E4 | SWEDEN | MORNING | KRONOBERG
     bends 0.15 0.105 0.15
     gantries 2000
     posts 50
+    p SPRUCE 0.55 19 42
     p SPRUCE 0.45 22 150
     p BIRCH 0.14 22 90
     p ROCK 0.03 19 70
@@ -811,6 +817,7 @@ place MW_TR_O4 | OTOYOL O-4 | TURKEY | MIST | BLACK SEA
     posts 50
     tunnels 0.15
     bridges 0.2 BEAM
+    p PINE 0.55 19 42
     p PINE 0.3 18 150
     p BROADLEAF 0.15 20 120
     p HOUSE 0.006 55 170
@@ -886,6 +893,7 @@ place MW_RU_M11 | M-11 NEVA | RUSSIA | OVERCAST | NORTHWEST RUSSIA
     bends 0.07 0.049 0.07
     gantries 2200
     posts 50
+    p BIRCH 0.55 19 42
     p BIRCH 0.3 22 120
     c 7A9A44
     p SPRUCE 0.3 24 150
@@ -939,6 +947,7 @@ place MW_BY_M1 | M1 | BELARUS | MORNING
     bends 0.08 0.056 0.08
     gantries 2400
     posts 50
+    p PINE 0.55 19 42
     p PINE 0.3 22 150
     p BIRCH 0.14 22 100
     scatter MW_WILD_FENCE 0.06 20 21 1 1
