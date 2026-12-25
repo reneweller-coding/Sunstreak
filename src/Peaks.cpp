@@ -129,8 +129,11 @@ void placePeak( Environment &env, Track &track, double s, float smog )
     else
         return;
     env.m_peak = peak;
-    // It must stand out of the place's ranges.
-    env.m_peak.m_height = share * std::max( peak.m_height, std::min( 16.0f, 1.1f * env.m_mountainHeight ) );
+    // It must stand out of the place's ranges: it is higher than they are, and round about it they duck (the far one is
+    // drawn up to 1.2 times their height).
+    const float full = std::max( peak.m_height, std::min( 16.0f, 1.1f * env.m_mountainHeight ) );
+    env.m_peak.m_height = share * full;
+    env.m_peakDuck = share * ( 1.0f - std::min( 1.0f, 0.6f * full / std::max( env.m_mountainHeight, 0.01f ) ) );
     env.m_peakAzimuth = peakAzimuth( track.stageHeading( at ), peak.m_offset );
     env.m_peakShow = share > 0.0f ? peakShow( env, smog ) : 0.0f;
 }

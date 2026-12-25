@@ -809,6 +809,7 @@ struct Environment
     HorizonPeak m_peak;          ///< the mountain on the horizon (Peaks.h; none in a place's own light)
     float m_peakAzimuth = 0.0f;  ///< where it stands (radians, atan(x, z) as the sky counts)
     float m_peakShow = 0.0f;     ///< 0..1 how clearly it is seen (0: hidden or none)
+    float m_peakDuck = 0.0f;     ///< 0..1 how much lower the ranges are round about it
 };
 
 /** @brief The vehicles a region adds to the everyday traffic. */

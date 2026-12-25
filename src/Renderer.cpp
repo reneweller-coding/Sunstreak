@@ -250,7 +250,7 @@ void peakUniforms( const Shader &s, const Environment &e )
     const Vector3 range = linearRgb( e.m_mountainFar );
     setV3( s, "peakRock", Vector3Lerp( linearRgb( p.m_rock ), Vector3Scale( range, 0.8f ), dark ) );
     setV3( s, "peakSnow", Vector3Lerp( linearRgb( p.m_snow ), Vector3Add( Vector3Scale( range, 2.0f ), { 0.02f, 0.03f, 0.05f } ), dark ) );
-    setV2( s, "peakLook", p.m_snowLine, p.m_smoke ? 1.0f : 0.0f );
+    setV3( s, "peakLook", { p.m_snowLine, p.m_smoke ? 1.0f : 0.0f, e.m_peakDuck } );
 }
 
 }   // namespace

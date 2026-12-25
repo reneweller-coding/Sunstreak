@@ -599,7 +599,7 @@ uniform vec4 peak;            // azimuth, half width, height (radians), how clea
 uniform vec2 peakKnot[16];    // its outline: x -1..1 across the foot, y 0..1 up
 uniform vec3 peakRock;
 uniform vec3 peakSnow;
-uniform vec2 peakLook;        // snow line 0..1 of the height, smoke 0 or 1
+uniform vec3 peakLook;        // snow line 0..1 of the height, smoke 0 or 1, how much the ranges duck beside it
 out vec4 finalColor;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -786,8 +786,14 @@ void main()
     }
 
     float base = -horizonDrop;
-    float farTop = base + radians(mountHeight * (0.75 + 0.45 * ridge(az, mountSeed)));
-    float nearTop = base + radians(mountHeight * (0.42 + 0.32 * ridge(az * 1.0, mountSeed + 5.0)));
+    float range = mountHeight;
+    if (peak.w > 0.0)
+    {
+        float off = abs(mod(peak.x - az + 3.14159265, 6.2831853) - 3.14159265) / peak.y;
+        range *= 1.0 - peakLook.z * peak.w * (1.0 - smoothstep(0.9, 2.4, off));
+    }
+    float farTop = base + radians(range * (0.75 + 0.45 * ridge(az, mountSeed)));
+    float nearTop = base + radians(range * (0.42 + 0.32 * ridge(az * 1.0, mountSeed + 5.0)));
     if (el < farTop)
     {
         float k = clamp((farTop - el) / max(farTop - base, 0.001), 0.0, 1.0);
