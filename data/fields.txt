@@ -222,3 +222,15 @@ place:ASHANTI        | patchwork | 30-80   | 40-100  | 0.35 | trees
 place:NORTHERN_GHANA | patchwork | 50-120  | 60-150  | 0.55 | none
 place:ATACORA        | patchwork | 40-100  | 60-120  | 0.45 | none
 place:KPALIME        | patchwork | 30-70   | 40-90   | 0.35 | trees
+
+# --- Regions H
+place:RIF             | terraces  | 30-80  | 30-80   | 0.35 | none
+place:DRAA_VALLEY     | oasis     | 30-60  | 30-80   | 0.50 | bund
+place:MIDDLE_ATLAS    | open      | 100-200| 100-200 | 0.20 | none
+place:SOUSS           | patchwork | 80-160 | 100-200 | 0.35 | track
+place:KABYLIA         | terraces  | 30-70  | 30-70   | 0.25 | trees
+place:HOGGAR          | oasis     | 20-50  | 20-50   | 0.03 | bund
+place:MATMATA         | patchwork | 30-60  | 30-60   | 0.15 | none
+place:CAP_BON         | patchwork | 60-140 | 80-160  | 0.55 | trees
+place:CHOTT_EL_DJERID | oasis     | 30-60  | 30-60   | 0.04 | bund
+place:FEZZAN          | oasis     | 30-70  | 30-80   | 0.15 | bund

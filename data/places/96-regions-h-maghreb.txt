@@ -2,111 +2,187 @@
 
 place RIF | RIF | MOROCCO | MORNING | CHEFCHAOUEN
     local الريف
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
-    drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
+    land 8A8E52 7E8448 969A5A
+    verge B89468
+    hills 40 16 10
+    ranges 6A7A58 A0A89C 18
+    drive 2 0.15 0.92 4
+    bends 0.65 0.6 0.55
     fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    p OLIVE 0.1 6 110
+    p SHRUB 0.16 2 80 0.5 1
+    c 5E7038
+    p BROADLEAF 0.06 10 140
+    c 4A6A30
+    p PINE 0.05 16 180
+    p PRICKLY_PEAR 0.03 4 30
+    p ROCK 0.04 6 90
+    c 9A9488
+    p HUT 0.028 10 80
+    p MOSQUE 0.002 30 120
+    landmark RG_RIF_SPRING 60 90
 
 place DRAA_VALLEY | DRAA VALLEY | MOROCCO | GOLDEN | ZAGORA
     local وادي درعة
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land B8905C AC8452 C49C68
+    verge A87C50
+    hills 2 0 0 0.3
+    ranges 8A5A44 B08468 14
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
-    c 8A8A58
+    bends 0.3 0.25 0.1
+    fields 0.5
+    water 6A7A5A
+    p DATE_PALM 0.2 4 100
+    p SHRUB 0.04 2 60 0.4 0.8
+    c 7A8050
+    p HUT 0.022 12 80
+    p MOSQUE 0.002 30 120
+    landmark RG_DRAA_KASBAH 70 140
 
 place MIDDLE_ATLAS | MIDDLE ATLAS | MOROCCO | ALPINE | IFRANE
     local الأطلس المتوسط
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 748A48 687E40 849A54
+    verge 8A6A4A
+    hills 30 10 8
+    ranges 66727A E4E8EE 18
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.55 0.5 0.45
+    fields 0.2
+    p CEDAR 0.16 8 160
+    p BROADLEAF 0.08 10 140
+    c 4E6A30
+    p ROCK 0.05 5 80
+    c 8A8478
+    p GRASS_TUFT 0.15 1 40
+    c B0A860
+    p COTTAGE 0.016 10 70
+    p HUT 0.008 14 90
+    landmark RG_GREAT_CEDAR 60 90
 
 place SOUSS | SOUSS VALLEY | MOROCCO | GOLDEN | TAROUDANT
     local سوس
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land BC8E60 B08458 C89A6A
+    verge AE7A50
+    hills 2 0 0 0.3
+    ranges 8A6A5A C8B4AC 24
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
+    bends 0.2 0.2 0.1
     fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    p OLIVE 0.05 8 100
+    p PALM 0.02 10 120
+    p SHRUB 0.07 3 70 0.4 0.8
+    c 7A8448
+    p HUT 0.022 12 80
+    p MOSQUE 0.002 30 120
+    landmark RG_TAROUDANT_WALL 60 110
 
 place KABYLIA | KABYLIA | ALGERIA | MORNING | TIZI OUZOU
     local القبائل
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
-    drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    land 74904A 688440 849E56
+    verge A8845C
+    hills 36 16 10
+    ranges 6A7C70 C4CCD4 20
+    drive 2 0.2 0.95 5
+    bends 0.65 0.6 0.55
+    fields 0.3
+    p OLIVE 0.14 5 120
+    p BROADLEAF 0.1 8 140
+    c 4A7034
+    p SHRUB 0.08 3 60 0.5 1
+    c 5A7038
+    p PRICKLY_PEAR 0.012 5 30
+    p COTTAGE 0.02 9 60
+    p HUT 0.02 10 70
+    p MOSQUE 0.002 30 120
+    landmark RG_KABYLE_VILLAGE 90 170
 
 place HOGGAR | HOGGAR | ALGERIA | GOLDEN | TAMANRASSET
     local الهقار
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land 9C7050 8E6446 AA7E5C
+    verge 96704E
+    hills 10 4 5
+    ranges 4A3430 7A5A50 26
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
+    fields 0.03
+    p BOULDER 0.07 6 110
+    c 5A4238
     p ROCK 0.08 3 90
+    c 4A3630
+    p ACACIA 0.012 8 120
+    p SHRUB 0.04 3 70 0.3 0.6
+    c 8A8450
+    p PEAK 0.004 200 420
+    c 5A4038 6A4A40
+    p HUT 0.006 16 90
+    landmark RG_HOGGAR_PLUGS 110 200
 
 place MATMATA | MATMATA | TUNISIA | GOLDEN | GABES
     local مطماطة
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land BC9A68 B08E5E C8A674
+    verge AE8C60
+    hills 26 12 7
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    fields 0.15
+    p OLIVE 0.06 8 110
+    p DATE_PALM 0.015 8 90
+    p SHRUB 0.08 2 80 0.3 0.7
+    c 8A8450
+    p ROCK 0.04 4 80
+    c A88C68
+    p HUT 0.02 12 80
+    p MOSQUE 0.0015 30 120
+    landmark RG_MATMATA_GREAT 60 90
 
 place CAP_BON | CAP BON | TUNISIA | NOON | NABEUL
     local الوطن القبلي
     sea 1 0 -4
-    land A8A068 9A945C B4AC78
-    hills 22 8 5
+    land 7C9446 708A3E 8AA252
+    verge B89870
+    hills 10 3 2
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.4
-    p OLIVE 0.12 4 90
-    p SHRUB 0.15 2 60 0.5 1
-    c 6E7E48
+    bends 0.4 0.35 0.3
+    fields 0.55
+    p OLIVE 0.08 5 100
+    p CYPRESS 0.04 6 90
+    p PALM 0.02 6 60
+    p PRICKLY_PEAR 0.02 4 30
+    p FLOWER_BUSH 0.03 2 20
+    c C83A8A
+    p HUT 0.014 10 60
+    p COTTAGE 0.012 10 60
+    p MOSQUE 0.0025 30 120
+    landmark RG_KELIBIA_FORT 90 170
 
 place CHOTT_EL_DJERID | CHOTT EL DJERID | TUNISIA | HAZE | TOZEUR
     local شط الجريد
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    land C4BAAA B8AE9E D0C8BA
+    verge B4A284
+    hills 0 0 0 0.1
+    ranges 9A8474 C0AEA0 5
+    drive 2 0.2 0.98 7
+    bends 0.1 0.1 0.02
+    fields 0.04
+    p DATE_PALM 0.015 20 140
+    p SHRUB 0.02 4 60 0.3 0.5
+    c 8A8660
+    p HUT 0.003 20 100
+    landmark RG_DJERID_TOWER 70 140
 
 place FEZZAN | FEZZAN | LIBYA | GOLDEN | SABHA
     local فزان
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land CA9C62 BE9058 D6A86E
+    verge BC9466
+    hills 2 0 1
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.2 0.2 0.1
+    fields 0.15
+    p DUNE 0.03 40 220
+    c C89458 D4A266
+    p DATE_PALM 0.07 5 90
+    p SHRUB 0.04 3 70 0.3 0.6
+    c 7A8048
+    p HUT 0.016 12 80
+    p MOSQUE 0.0015 30 120
+    landmark RG_UBARI_LAKE 70 140

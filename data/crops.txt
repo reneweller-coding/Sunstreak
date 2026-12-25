@@ -568,3 +568,25 @@ millet | place:ATACORA | 8-10 | millet | 0.30
 coffee | place:KPALIME | all | coffee_bushes | 0.40
 cocoa | place:KPALIME | all | cocoa | 0.35
 maize | place:KPALIME | 5-8 | maize | 0.20
+
+# --- Regions H
+wheat on the terraces | place:RIF | 3-5 | wheat_green | 0.35
+ripe wheat | place:RIF | 6 | wheat | 0.35
+stubble | place:RIF | 7-10 | stubble_haystacks | 0.30
+olive grove | place:RIF, place:KABYLIA | all | olives | 0.30
+vegetables | place:DRAA_VALLEY | all | cabbages | 0.20
+alfalfa | place:DRAA_VALLEY, place:FEZZAN, place:CHOTT_EL_DJERID | all | alfalfa | 0.45
+winter barley | place:DRAA_VALLEY, place:FEZZAN | 1-4 | wheat_green | 0.35
+date garden | place:DRAA_VALLEY, place:FEZZAN, place:CHOTT_EL_DJERID | all | dates | 0.30
+barley | place:MIDDLE_ATLAS | 4-6 | wheat_green | 0.35
+mountain meadow | place:MIDDLE_ATLAS | 4-10 | meadow | 0.45
+oranges | place:SOUSS | all | oranges | 0.40
+winter wheat | place:SOUSS | 1-4 | wheat_green | 0.30
+melons | place:SOUSS | 5-8 | melons | 0.20
+figs and orchards | place:KABYLIA | all | orchard_green | 0.25
+barley | place:MATMATA | 2-4 | wheat_green | 0.30
+olive terraces | place:MATMATA | all | olives | 0.40
+oranges | place:CAP_BON | all | oranges | 0.40
+lemons | place:CAP_BON | all | lemons | 0.15
+peppers | place:CAP_BON | 6-10 | chillies | 0.30
+vines | place:CAP_BON | 4-9 | vines | 0.20
