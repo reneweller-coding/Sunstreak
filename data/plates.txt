@@ -1532,3 +1532,6 @@ code place:NILGIRIS | TN43
 code place:AWADH | UP40:6 UP43:3
 code place:KUMAON | UK01:5 UK04:4
 code place:RAYALASEEMA | AP02:5 AP21:3
+
+# --- Fill M04
+plate place:SAN_JUAN | $/AAA-999 | wide | face F2F2EC ink 141414 | band top F2F2EC PUERTO RICO ink 1A3A8A; sticker corner C8302A; nofront

@@ -1279,3 +1279,16 @@ wires | place:MINNEAPOLIS, place:COLUMBUS | tidy
 lamp | place:COLUMBUS | BOSTON_GAS_LAMP | reach=0.3
 lamp | place:PITTSBURGH, place:HARRISBURG | LAMP_GLOBES | reach=0
 lamp | place:CINCINNATI, place:KANSAS_CITY | LAMP_CROOK_NY | reach=1.6
+# --- Fill M04 / M06
+tree | place:GREENSBORO, place:GREENVILLE | MAPLE*3 PLANE
+tree | place:AUSTIN | PLANE*2 FLAMETREE
+tree | place:MCALLEN | PALM
+tree | place:OKLAHOMA_CITY | PLANE MAPLE
+tree | place:MEMPHIS | PLANE*2 MAPLE
+tree | place:SAN_JUAN | PALM*2 FLAMETREE
+tree | place:INDIANAPOLIS, place:MILWAUKEE | LINDEN*2 MAPLE
+tree | place:VIRGINIA_BEACH | none
+tree | place:RICHMOND, place:LOUISVILLE | PLANE*2 GINKGO MAPLE
+tree | place:HARTFORD | MAPLE*3 LINDEN
+wires | place:SAN_JUAN, place:MCALLEN | tangle
+wires | place:MEMPHIS, place:LOUISVILLE, place:MILWAUKEE | loose

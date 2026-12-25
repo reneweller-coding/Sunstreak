@@ -168,3 +168,6 @@ walls dust 0.1 | place:KUMAON, place:NILGIRIS
 walls soot 0.2 | place:PITTSBURGH
 walls soot 0.15 | place:CINCINNATI, CLEVELAND
 fresh 85 | place:COLUMBUS, MINNEAPOLIS
+# --- Fill M04 / M06
+walls damp 0.25 | place:SAN_JUAN
+walls dust 0.2 | place:MCALLEN, place:OKLAHOMA_CITY

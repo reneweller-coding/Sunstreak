@@ -2,78 +2,139 @@
 
 place INDIANAPOLIS | INDIANAPOLIS | USA | GOLDEN | INDIANA
     town
-    land 7E9258 748850 88946A
+    land 6E8A42 7A6A40 909880
+    sea 0 1 -3
+    fresh
+    water 4A7A78
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.1 0.1 0.05
+    hills 0 0 0
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 40
+    c A0503A 4A4E54
+    p GLASS_TOWER 0.01 60 220
+    c 8AA0B8 D0C8B0
+    p BROADLEAF 0.08 3 40
+    c 568A36
+    scatter STREET_CLOCK 0.003 4 8
+    scatter HOT_DOG_CART 0.004 5 9
+    landmark FL_IND_MONUMENT 40 60
+    landmark FL_IND_WAR_MEMORIAL 45 65
+    landmark FL_IND_ATHENAEUM 30 46
 
 place VIRGINIA_BEACH | VIRGINIA BEACH | USA | NIGHT | VIRGINIA
     town
-    land 7E9258 748850 88946A
+    land 7A9050 D8C49A 9AAA9A
+    sea 1 0 -3
+    water 2A6A8A
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.2 0.2 0.1
+    hills 2 1 3
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 4 40
+    c B8BCC0 5A5248
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PINE 0.12 6 60
+    p BUSH 0.06 2 30
+    c 6A8A48
+    scatter STILT_BEACH_HOUSE 0.004 16 40
+    scatter DEADRISE_WORKBOAT 0.002 40 110
+    floating
+    scatter BEACH_CHAIR 0.005 4 14
+    landmark FL_VAB_LIGHTHOUSES 36 55
+    landmark FL_VAB_SURF_STATION 24 36
+    landmark FL_VAB_THOROUGHGOOD 26 40
 
 place RICHMOND | RICHMOND | USA | MORNING | VIRGINIA
     town
-    land 7E9258 748850 88946A
+    land 5E8A40 9A5A38 809070
+    sea 1 0 -3
+    fresh
+    water 5A6A58 1.0
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.35 0.35 0.3
+    hills 16 5 3
+    lamps 24
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.21 4 40
+    c A04A36 4A4448
+    p GLASS_TOWER 0.006 60 150
+    p BROADLEAF 0.12 3 40
+    c 3E7230
+    p FLOWER_BUSH 0.03 2 16
+    scatter STREET_CLOCK 0.003 4 8
+    landmark FL_RIC_OLD_CITY_HALL 34 50
+    landmark FL_RIC_STATE_CAPITOL 45 65
+    landmark FL_RIC_CARILLON 30 50
 
 place HARTFORD | HARTFORD | USA | GOLDEN | CONNECTICUT
     town
-    land 7E9258 748850 88946A
+    land 5A8440 7A5A40 7A8A70
+    sea 1 0 -3
+    fresh
+    water 4A6470 1.1
+    ranges 3A5A50 6A8A84 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    hills 8 3 3
+    lamps 28
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 9A4A38 3A3A40
+    p GLASS_TOWER 0.01 60 160
+    c 6A8AA8 B8A890
+    p BROADLEAF 0.1 3 40
+    c 4C8434
+    scatter STREET_CLOCK 0.003 4 8
+    scatter HOT_DOG_CART 0.003 5 9
+    landmark FL_HFD_CAPITOL 50 70
+    landmark FL_HFD_OLD_STATE_HOUSE 26 40
+    landmark FL_HFD_ARCH 22 32
 
 place MILWAUKEE | MILWAUKEE | USA | HAZE | WISCONSIN
     town
-    land 7E9258 748850 88946A
+    land 648C44 8A7A58 9AA494
+    sea 1 0 -3
+    fresh
+    water 4A7A8A
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.15 0.15 0.1
+    hills 6 2 3
+    lamps 28
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c D8C084 6A4A3A
+    p GLASS_TOWER 0.006 60 180
+    p BROADLEAF 0.07 3 40
+    c 568838
+    p SAILBOAT 0.004 60 250
+    floating
+    scatter HOT_DOG_CART 0.003 5 9
+    landmark FL_MKE_CITY_HALL 40 60
+    landmark FL_MKE_DOMES 45 70
+    landmark FL_MKE_BASILICA 34 50
 
 place LOUISVILLE | LOUISVILLE | USA | NOON | KENTUCKY
     town
-    land 7E9258 748850 88946A
+    land 5E9446 8A6A48 869678
+    sea 1 0 -3
+    fresh
+    water 6A6A4A 1.2
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.3 0.3 0.2
+    hills 5 2 3
+    lamps 28
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 9A3E30 4A4A50
+    p GLASS_TOWER 0.006 60 160
+    p BROADLEAF 0.11 3 40
+    c 4A8A38
+    landmark PADDLE_STEAMER 40 70
+    floating
+    scatter STREET_CLOCK 0.003 4 8
+    landmark FL_LOU_WATER_TOWER 36 55
+    landmark FL_LOU_TWIN_SPIRES 45 70
+    landmark FL_LOU_COURTHOUSE 30 44
