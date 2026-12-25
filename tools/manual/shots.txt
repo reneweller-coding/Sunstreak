@@ -38,7 +38,7 @@ lab         | --screen lab --quit-after 4
 settings    | --screen settings --quit-after 4
 rallies     | --screen rallies --quit-after 4
 cricket     | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome PUNJAB --distance 130 --quit-after 9.2
-paddy       | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome MEKONG_DELTA --distance 130 --quit-after 8
+paddy       | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome MEKONG_DELTA --distance 900 --quit-after 8
 fields      | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome SUNFLOWER_STEPPE --date 08-28 --distance 780 --quit-after 8
 oldtown     | --play --autopilot --travel --biome CHEFCHAOUEN --time day --weather clear --date 05-10 --seed 3 --distance 300 --quit-after 9
 terraces    | --play --autopilot --travel --biome BALI --time day --weather clear --date 07-10 --seed 3 --distance 700 --quit-after 9

@@ -48,6 +48,10 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 | | |
 |:---:|:---:|
+| ![Elephants in Amboseli below Kilimanjaro](docs/screenshots/amboseli-kilimanjaro.jpg) | ![Between the granite walls of Yosemite](docs/screenshots/yosemite.jpg) |
+| Elephants in Amboseli below Kilimanjaro | Between the granite walls of Yosemite |
+| ![Mount Fuji in April](docs/screenshots/mount-fuji.jpg) | ![A village below the Annapurna range](docs/screenshots/annapurna-village.jpg) |
+| Mount Fuji in April | A village below the Annapurna range |
 | ![Along a canal in Amsterdam](docs/screenshots/amsterdam-canal.jpg) | ![New York by day](docs/screenshots/new-york.jpg) |
 | Along a canal in Amsterdam | New York by day |
 | ![The blue old town of Chefchaouen](docs/screenshots/chefchaouen.jpg) | ![Kyoto in cherry blossom](docs/screenshots/kyoto-blossom.jpg) |
