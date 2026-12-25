@@ -403,3 +403,8 @@ HERD_ZEBU | place:CENTRAL_HIGHLANDS_VN | all | any | 0.05 | edge
 HERD_DUCKS | place:NINH_BINH | all | any | 0.08 | edge
 HERD_ZEBU | place:BUKIDNON | all | any | 0.12 | edge
 HERD_BUFFALO | place:SAMAR | all | any | 0.06 | edge
+
+# --- Fill R29
+HERD_GEESE | place:PERIGORD | all | meadow, stubble, ploughed, orchard_bare | 0.20 | edge
+HERD_BLACKFACE_SHEEP | place:MAESTRAZGO | all | stubble, ploughed, barley | 0.20 | edge
+HERD_IBERIAN_PIGS | place:SUMADIJA | all | plums, orchard_bare, stubble | 0.10 | edge

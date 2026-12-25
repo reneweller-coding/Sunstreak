@@ -416,3 +416,9 @@ fresh 75 | place:NINGBO, place:HUZHOU
 # --- Fill R28
 walls dust 0.2 | place:BLACK_SEA_STEPPE, place:BARAGAN
 fresh 85 | place:HIGH_COAST, place:NORTH_KARELIA, place:GREATER_POLAND
+
+# --- Fill R29
+walls damp 0.35 | place:RIAS_BAIXAS
+walls damp 0.2 | place:MOLDAVIAN_HILLS, place:KRAJINA
+walls dust 0.3 | place:MAESTRAZGO
+fresh 85 | place:ALSACE, place:MOLDAVIAN_HILLS

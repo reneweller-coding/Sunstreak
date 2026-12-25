@@ -625,3 +625,12 @@ boat_launch | region:INDONESIA/MALUKU | water | any | 0.05
 cotton_picking | region:CHINA/XINJIANG, region:CHINA/SHANDONG, region:CHINA/HEBEI | field | autumn | 0.08 | below=1500
 cotton_picking | region:TURKEY/AEGEAN, region:TURKEY/MEDITERRANEAN, region:TURKEY/SOUTHEASTERN ANATOLIA | field | autumn | 0.08 | below=1000
 cotton_picking | region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES, -place:BLUE_MOUNTAINS | field | autumn | 0.05 | below=700
+# --- Fill R29
+hay_making | place:MOLDAVIAN_HILLS | field | summer, autumn | 0.10
+shepherd | place:MOLDAVIAN_HILLS | field | warm | 0.07 | animal=sheep
+chickens | place:SUMADIJA | village | any | 0.10
+shepherd | place:STARA_PLANINA | field | warm | 0.14 | animal=sheep
+storks | place:ALSACE | village | spring, summer | 0.30
+grape_harvest | place:ALSACE | field | autumn, summer | 0.12
+anglers | place:RIAS_BAIXAS | water | any | 0.08
+shepherd | place:MAESTRAZGO | field | any | 0.08 | animal=sheep

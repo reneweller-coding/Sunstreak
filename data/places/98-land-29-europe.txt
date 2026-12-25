@@ -1,80 +1,278 @@
 # Regions of countries that had too few, skeletons of the tenth round.
 
 place MOLDAVIAN_HILLS | MOLDAVIAN HILLS | ROMANIA | MORNING | SUCEAVA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 528636 5E9240 46762E
+    verge 4A5E2E
+    hills 30 14 7
+    ranges 2E4A3A 6A8490 10
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
+    bends 0.55 0.45 0.45
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p BROADLEAF 0.05 7 50 0.5 0.8
+    c 4A8038
+    p BROADLEAF 0.07 9 150
+    c 3E7434
+    p SPRUCE 0.12 14 180
+    p SPRUCE 0.05 60 220 1 1.6
+    p FENCE 0.3 5 5
+    p COTTAGE 0.022 9 80
+    p CHURCH 0.0008 45 150
+    p COW 0.01 10 60
+    p SHEEP 0.008 12 70
+    landmark FL_MOL_PAINTED_MONASTERY 40 80
+    once 3
+    landmark FL_MOL_HAY_POLES 12 40
+    once 8
+    landmark FL_MOL_SHEEPFOLD 14 45
+    once 4
+    landmark FL_MOL_SUN_GATE 8 11
+    once 5
+    scatter FL_MOL_SUN_GATE 0.0069 8 20 1 1
+    scatter FL_MOL_HAY_POLES 0.0069 8 20 1 1
+    scatter FL_MOL_BLACK_POTTERY 0.0069 8 20 1 1
+    scatter FL_MOL_EGG_PAINTERS 0.0069 8 20 1 1
+    scatter FL_MOL_SHEEPFOLD 0.0069 12 24 1 1
+    scatter FL_MOL_HORSE_WAGON 0.0069 12 24 1 1
 
-place SUMADIJA | SUMADIJA | SERBIA | MORNING | KRAGUJEVAC
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+place SUMADIJA | SUMADIJA | SERBIA | MORNING | SUMADIJA
+    land 7A9A3A 8CA044 6C8A34
+    verge 8E5A36
+    hills 24 9 5
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.5 0.45 0.35
+    fields 0.6
+    p BROADLEAF 0.08 9 150
+    c 4A7A30
+    p OAK 0.05 12 170 1 1.6
+    p BROADLEAF 0.03 6 60 0.5 0.8
+    c 5A8A38
+    p FENCE 0.3 5 5
+    p COTTAGE 0.022 10 90
+    p CHURCH 0.0008 45 160
+    p COW 0.006 12 60
+    p SHEEP 0.008 12 70
+    landmark FL_SUM_HOMESTEAD 24 55
+    once 4
+    landmark FL_SUM_OAK_GROVE 18 50
+    once 6
+    landmark FL_SUM_PLUM_ORCHARD 10 26
+    once 8
+    landmark FL_SUM_MAIZE_HUT 9 18
+    once 5
+    scatter FL_SUM_PLUM_ORCHARD 0.0069 8 20 1 1
+    scatter FL_SUM_COPPER_STILL 0.0069 8 20 1 1
+    scatter FL_SUM_PIGS_UNDER_OAK 0.0069 8 20 1 1
+    scatter FL_SUM_RASPBERRY_CANES 0.0069 8 20 1 1
+    scatter FL_SUM_MAIZE_HUT 0.0069 8 20 1 1
+    scatter FL_SUM_PLUM_TRAILER 0.0069 8 20 1 1
 
 place STARA_PLANINA | STARA PLANINA | SERBIA | ALPINE | PIROT
     local Стара планина
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 8E9248 7C8640 A0985A
+    verge 8A5440
+    hills 46 24 14
+    ranges 6A7450 A8B090 12
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.3
+    p SHEEP 0.06 5 35
+    p BROADLEAF 0.04 6 50 0.5 0.8
+    c 4A7430
+    p STONE_WALL 0.04 5 14
+    p HAYBALE 0.006 8 30
+    p ROCK 0.015 20 90
+    p SHRUB 0.07 4 60 0.6 1
+    c 56702E
+    p FENCE 0.15 5 5
+    p BROADLEAF 0.04 14 160
+    c 3E6E2E
+    p GRASS_TUFT 0.3 1 30
+    c B0A860
+    p SHEEP 0.03 9 80
+    p STONE_WALL 0.02 5 30
+    p COTTAGE 0.012 10 70
+    landmark FL_STP_BALD_SUMMIT 70 140
+    once 4
+    landmark FL_STP_TALL_WATERFALL 20 50
+    once 3
+    landmark FL_STP_RED_GORGE 18 45
+    once 4
+    landmark FL_STP_STONE_FOLD 9 18
+    once 8
+    scatter FL_STP_SHEEPDOG_FLOCK 0.0138 8 20 1 1
+    scatter FL_STP_KNOTTED_RUGS 0.0069 8 20 1 1
+    scatter FL_STP_STONE_FOLD 0.0069 8 20 1 1
+    scatter FL_STP_RED_ROCKS 0.0138 8 20 1 1
 
-place KRAJINA | BOSNIAN KRAJINA | BOSNIA | MORNING | KRAJINA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+place KRAJINA | BOSNIAN KRAJINA | BOSNIA | MORNING | UNA-SANA
+    water 18947A
+    land 468A38 529840 3A7830
+    verge 4A6A34
+    hills 26 12 7
+    ranges 2E5648 6E9092 11
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.55 0.5 0.4
+    fields 0.45
+    p BROADLEAF 0.07 7 45 0.5 0.8
+    c 468234
+    p HAYBALE 0.006 10 40
+    p COW 0.01 10 45
+    p BROADLEAF 0.13 8 150
+    c 347030
+    p SPRUCE 0.03 30 180
+    p SHRUB 0.08 4 50 0.6 1.1
+    c 3E7A34
+    p FENCE 0.2 5 5
+    p COTTAGE 0.018 10 80
+    p MOSQUE 0.0005 40 140
+    p CHURCH 0.0005 40 140
+    p SHEEP 0.008 12 60
+    landmark FL_KRA_RIVER_STEPS 14 30
+    once 8
+    landmark FL_KRA_WOODEN_MILLS 12 26
+    once 7
+    landmark FL_KRA_STONE_BRIDGE 16 34
+    once 2
+    landmark FL_KRA_CASTLE_KNOLL 60 120
+    scatter FL_KRA_PLUM_PEAR 0.0138 8 20 1 1
+    scatter FL_KRA_TROUT_TROUGHS 0.0138 8 20 1 1
+    scatter FL_KRA_MILL_WHEEL_HUT 0.0138 8 20 1 1
 
 place ALSACE | ALSACE | FRANCE | GOLDEN | GRAND EST
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 86A046 98A04A 728C3C
+    verge 7A6A40
+    hills 22 9 6
+    ranges 2C4A40 6A8290 13
     drive 2 0.25 0.96 6
     bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    fields 0.7
+    p BROADLEAF 0.03 7 45 0.5 0.8
+    c 568A34
+    p FENCE 0.12 5 5
+    p COW 0.005 14 60
+    p BROADLEAF 0.03 10 150
+    c 4A7A34
+    p VINE_ROW 0.1 7 70
+    p COTTAGE 0.022 10 80
+    p CHURCH 0.001 40 150
+    landmark FL_ALS_RED_CASTLE 110 170
+    landmark FL_ALS_WALLED_WINE_VILLAGE 16 34
+    once 3
+    landmark FL_ALS_STORK_WHEEL 9 20
+    once 8
+    landmark FL_ALS_SANDSTONE_FOUNTAIN 8 11
+    once 4
+    scatter FL_ALS_STORK_WHEEL 0.0069 8 20 1 1
+    scatter FL_ALS_BREAD_OVEN 0.0069 8 20 1 1
+    scatter FL_ALS_POTTERY_STAND 0.0069 8 20 1 1
+    scatter FL_ALS_SANDSTONE_FOUNTAIN 0.0069 8 20 1 1
+    scatter FL_ALS_GRAPE_CART 0.0138 8 20 1 1
 
 place PERIGORD | PERIGORD | FRANCE | MORNING | NOUVELLE-AQUITAINE
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    water 4E6E52
+    land 86903E 9A9446 72823A
+    verge B08C50
+    hills 24 10 6
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
+    bends 0.55 0.5 0.4
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p BROADLEAF 0.07 7 45 0.5 0.8
+    c 62802C
+    p FENCE 0.25 5 5
+    p HAYBALE 0.012 9 40
+    p SHEEP 0.008 10 50
+    p BROADLEAF 0.09 9 150
+    c 56742C
+    p OAK 0.05 14 180 0.8 1.2
+    p POPLAR 0.008 14 80
+    p STONE_WALL 0.025 5 25
+    p COTTAGE 0.016 11 80
+    p CHURCH 0.0007 40 150
+    p COW 0.006 12 60
+    landmark FL_PER_RIVER_REACH 14 30
+    once 4
+    landmark FL_PER_CAVE_CLIFF 24 55
+    once 4
+    landmark FL_PER_TOWERED_MANOR 30 65
+    once 2
+    landmark FL_PER_TOBACCO_BARN 14 35
+    once 5
+    landmark FL_PER_WALNUT_TREES 10 28
+    once 9
+    scatter FL_PER_WALNUT_TREES 0.0069 8 20 1 1
+    scatter FL_PER_GEESE_YARD 0.0138 8 20 1 1
+    scatter FL_PER_NUT_TABLE 0.0069 8 20 1 1
+    scatter FL_PER_STONE_HUT 0.0069 8 20 1 1
+    scatter FL_PER_TOBACCO_BARN 0.0069 8 20 1 1
 
 place RIAS_BAIXAS | RIAS BAIXAS | SPAIN | OVERCAST | GALICIA
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    water 3A6A72
+    land 4E8A46 447C3C 5C944C
+    verge 6A7058
+    hills 18 8 4
+    ranges 3A5A52 8AA0A4 10
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    bends 0.55 0.45 0.35
+    fields 0.4
+    p BROADLEAF 0.05 7 45 0.5 0.8
+    c 3E7434
+    p PINE 0.04 8 40 0.6 0.9
+    p FENCE 0.15 5 5
+    p COW 0.008 10 40
+    p EUCALYPTUS 0.09 16 180
+    p PINE 0.03 20 160
+    p BROADLEAF 0.03 9 140
+    c 3A6E34
+    p SHRUB 0.1 3 60 0.5 1
+    c 4E7A40
+    p BOULDER 0.004 20 80
+    p STONE_WALL 0.05 5 30
+    p COTTAGE 0.02 10 70
+    landmark FL_RIA_GRANARY_ROW 14 30
+    once 3
+    landmark FL_RIA_STONE_CHAPEL 20 45
+    once 2
+    landmark FL_RIA_HIGH_VINES 9 24
+    once 8
+    landmark FL_RIA_STONE_GRANARY 9 20
+    once 6
+    scatter FL_RIA_STONE_GRANARY 0.0069 8 20 1 1
+    scatter FL_RIA_HIGH_VINES 0.0138 8 20 1 1
+    scatter FL_RIA_SCALLOP_STALL 0.0069 8 20 1 1
+    scatter FL_RIA_STONE_CROSS 0.0069 8 20 1 1
+    scatter FL_RIA_NETS_AND_CREELS 0.0069 8 20 1 1
 
 place MAESTRAZGO | MAESTRAZGO | SPAIN | GOLDEN | ARAGON
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land AC946A 9C8660 8E8660
+    verge 9A8462
+    hills 34 16 12
+    ranges 8A7C6A C4B8A4 12
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    bends 0.6 0.55 0.5
+    fields 0.3
+    p OAK 0.025 6 45 0.4 0.6
+    p SHRUB 0.16 3 80 0.5 1
+    c 6E7446
+    p OAK 0.035 12 150 0.5 0.8
+    p PINE 0.02 40 180
+    p GRASS_TUFT 0.15 1 20
+    c B8A870
+    p STONE_WALL 0.05 5 40
+    p COTTAGE 0.008 12 70
+    p SHEEP 0.008 12 60
+    landmark FL_MAE_TABLE_ROCK_TOWN 80 150
+    once 2
+    landmark FL_MAE_BARE_MOUNTAIN 80 170
+    once 5
+    landmark FL_MAE_ROCK_ORGAN_PIPES 30 70
+    once 3
+    landmark FL_MAE_VULTURE_CRAG 16 40
+    once 4
+    landmark FL_MAE_STONE_WALLS 8 20
+    once 10
+    scatter FL_MAE_SHEPHERD_HUT 0.0069 8 20 1 1
+    scatter FL_MAE_STONE_WALLS 0.0069 8 20 1 1
+    scatter FL_MAE_TRUFFLE_OAKS 0.0069 8 20 1 1
+    scatter FL_MAE_HAM_STALL 0.0069 8 20 1 1
+    scatter FL_MAE_ROCK_PILE 0.0138 8 20 1 1

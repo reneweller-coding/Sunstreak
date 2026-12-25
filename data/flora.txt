@@ -804,7 +804,7 @@ avenue | region:INDIA/TAMIL NADU | palmyra | 10 | 0.15
 avenue | region:USA/GEORGIA, SOUTH CAROLINA, LOUISIANA | live oak | 15 | 0.12
 avenue | region:USA/FLORIDA | royal palm | 15 | 0.08
 avenue | region:ARGENTINA/MENDOZA | plane | 10 | 0.2
-avenue | country:CHILE | poplar | 10 | 0.1
+avenue | country:CHILE, -place:ATACAMA, -place:LAUCA, -place:TARAPACA | poplar | 10 | 0.1
 avenue | region:NEW ZEALAND/OTAGO, CANTERBURY | poplar | 10 | 0.12
 avenue | country:CUBA, DOMINICAN REPUBLIC | royal palm | 15 | 0.15
 avenue | country:AUSTRALIA | blue gum | 10 | 0.08

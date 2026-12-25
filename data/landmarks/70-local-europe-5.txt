@@ -121,7 +121,7 @@ shape BUCKET_WHEEL_EXCAVATOR
     box 0 1.5 10 12 1.5 3 3A3A3A
 
 shape COOLING_TOWERS
-    home FRANCE, GERMANY, CZECHIA, BELGIUM, SPAIN, USA, ROMANIA, UKRAINE | 0.001 60 200 | country
+    home FRANCE, GERMANY, CZECHIA, BELGIUM, SPAIN, USA, ROMANIA, UKRAINE, -place:MOLDAVIAN_HILLS, -place:PERIGORD, -place:MAESTRAZGO, -place:POLISSIA | 0.001 60 200 | country
     # The cooling towers of a power station: huge waisted concrete shells, white clouds of steam rising from two of them.
     tbox 0 0 0 30 30 0 40 0 20 20 C8C4BC
     tbox 0 40 0 20 20 0 70 0 22 22 C8C4BC

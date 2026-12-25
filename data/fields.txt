@@ -725,3 +725,12 @@ place:NORTH_KARELIA | patchwork | 40-80 | 60-130 | 0.28 | none
 place:LUBLIN | strips | 6-14 | 180-380 | 0.95 | none
 place:GREATER_POLAND | open | 150-300 | 150-300 | 0.85 | track
 place:BARAGAN | open | 600-1000 | 500-800 | 0.96 | track
+# --- Fill R29
+place:MOLDAVIAN_HILLS | strips | 80-180 | 100-240 | 0.55 | none
+place:SUMADIJA | patchwork | 40-90 | 50-120 | 0.60 | trees
+place:STARA_PLANINA | alpine | 60-140 | 80-200 | 0.35 | none
+place:KRAJINA | patchwork | 40-90 | 50-110 | 0.45 | hedge
+place:ALSACE | strips | 60-120 | 120-260 | 0.75 | track
+place:PERIGORD | patchwork | 50-110 | 60-140 | 0.55 | trees
+place:RIAS_BAIXAS | patchwork | 25-55 | 30-70 | 0.45 | wall
+place:MAESTRAZGO | terraces | 25-60 | 30-70 | 0.30 | wall

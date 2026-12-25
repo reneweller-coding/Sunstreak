@@ -1530,3 +1530,8 @@ outfit region:POLAND/LUBLIN | traditional | 3 | f | shirt longskirt apron vest |
 outfit region:POLAND/GREATER POLAND | traditional | 1.5 | f | longdress apron | headscarf:0.9 | basket:0.2 | top=2A2A4A,6A1E2A accent=F4F0E4 head=F4F0E4
 outfit region:ROMANIA/IALOMITA | traditional | 4 | f | shirt midiskirt apron vest | headscarf:1.0 | basket:0.2 | top=F2F0E8 bottom=2A2420,7A1E28 accent=1E1E24,A8202A head=2A2420,E8E4D8
 outfit region:ROMANIA/IALOMITA | farmer | 10 | any | shirt trousers vest | straw:0.6 | tool:0.2 | top=E8E4D8,5A6A7A bottom=3A3A36 accent=2A2420 head=C8B068
+# --- Fill R29
+outfit region:ROMANIA/SUCEAVA | traditional | 7 | f | shirt midiskirt apron vest | headscarf:0.9 | basket:0.15 | top=F2F0E8 bottom=1E1A18,2A2420,5A1A22 accent=1E1A18,A8202A head=F2F0E8,2A2420,8A1E28
+outfit region:ROMANIA/SUCEAVA | traditional | 5 | m | shirt trousers vest | hat:0.8 | stick:0.1 | top=F2F0E8 bottom=F2F0E8,2A2A30 accent=D8C8A8,3A2A20 head=2A2420
+outfit region:SERBIA/SUMADIJA | traditional | 6 | m | shirt trousers vest | flatcap:1.0 | - | top=F2F0E8,E8E4D8 bottom=4A4A38,3A3020 accent=2A2420,4A2A20 head=5A5A3A
+outfit region:SERBIA/PIROT | traditional | 9 | f | shirt longskirt apron vest | headscarf:0.95 | basket:0.2 stick:0.1 | top=E8E4D8,6A2A2A bottom=2A2A30,3A2A3A accent=A8241E,D89028 head=F2F0E8,8A1E2A
