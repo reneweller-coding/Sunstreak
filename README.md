@@ -123,6 +123,12 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 - **Life on the road.** Hitchhikers and courier jobs, local heroes who challenge you in their own language, patrol
   cars that give chase, fast trains to race along their viaducts, airliners landing across the road, festivals from
   Holi to the Christmas markets, monsoon floods and snow walls.
+- **A journey that leaves its traces.** The car takes on the land's own dirt until a roadside wash makes it shine, every
+  country driven through leaves its sticker at the back, and a souvenir from each of 202 countries can stand on the
+  shelf in the passport. A travel guide says a sentence about nearly every place.
+- **Roads with habits of their own.** Level crossings with the barriers and bells of their country, speed bumps, fords,
+  lifting bridges, road works, guard rails and petrol stations as they look there; wedding convoys on Saturdays, stalls
+  on market day, snow ploughs in winter and school buses in the morning.
 - **Fifty radio stations,** every track composed from its own seed (koto, bollywood, samba, tango, gamelan,
   flamenco, bhangra, zydeco, soukous ...), engines of four, eight and twelve cylinders with the Doppler of the traffic, 75 awards, a
   championship, rallies and journeys, a Track Lab whose codes friends can share, ghosts of your best drives.
