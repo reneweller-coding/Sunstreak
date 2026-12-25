@@ -1,116 +1,292 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-k.txt).
 
-place KHAO_YAI | KHAO YAI | THAILAND | MIST | NAKHON RATCHASIMA
+place KHAO_YAI | KHAO YAI | THAILAND | TROPICAL | NAKHON RATCHASIMA
 park jungle
 parkname NATIONAL PARK
     local เขาใหญ่
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam elephant 2 4 18 55 walk 3
+roam deer 2 5 16 45 graze 3
+roam macaque 3 8 9 22 walk 3
+roam gaur 2 5 20 60 graze 1
+    land 5E8A3A 527E34 7A9A50
+    hills 20 6 6
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.4 8 150
+    p BROADLEAF 0.1 7 120
+    c 3E7430
+    p FERN 0.12 3 20
+    p GRASS_TUFT 0.2 1 30
+    c 98A850
+    p BAMBOO 0.02 9 40
+    landmark KY_HAEW_SUWAT 70 110
+    landmark KY_STRANGLER_FIG 40 80
+    # The park's animals and small things.
+    scatter WL_ELEPHANT_FAMILY 0.012 12 34 1.1 1.3
+    scatter WL_GAUR 0.008 14 38 1.1 1.3
+    scatter WL_DEER_LANGURS 0.01 11 30 1.1 1.3
+    scatter HORNBILLS 0.008 10 24 1.1 1.3
+    scatter WL_RANGER_HUT_ASIA 0.004 14 35 1 1
 
-place PHONG_NHA | PHONG NHA | VIETNAM | MIST | QUANG BINH
+place PHONG_NHA | PHONG NHA | VIETNAM | MORNING | QUANG BINH
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam langur 3 7 10 28 walk 3
+roam macaque 3 8 9 25 walk 2
+roam boar 1 4 14 35 walk 1
+roam deer 2 4 16 45 graze 1
+    land 2E6430 2A5A2C 5A6A52
+    hills 34 12 12
+    water 2E9A86
+    ranges 5A7268 8AA0A0 11
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.55 8 150
+    c 2E6430
+    p FERN 0.2 3 18
+    p BANANA 0.03 8 30
+    p KARST 0.012 90 300 0.8 1.6
+    p BAMBOO 0.03 10 40
+    cliffs left 30 150 limestone 9CA294 4E6440 gap 0.45 falls 0.1
+    landmark PN_KARST_TOWERS 80 140
+    landmark PN_CAVE_MOUTH 55 85
+    # The park's animals and small things.
+    scatter LANGUR_MONKEYS 0.008 10 22 1.1 1.3
+    scatter WL_DEER_LANGURS 0.01 12 32 1.1 1.3
+    scatter WL_WATER_BUFFALO 0.006 14 36 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
 
-place NAM_HA | NAM HA | LAOS | MIST
+place NAM_HA | NAM HA | LAOS | MORNING
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+roam boar 2 5 12 35 walk 2
+roam deer 2 4 16 45 graze 2
+roam macaque 3 6 9 25 walk 2
+roam gaur 1 3 25 60 graze 1
+    land 7A9A44 6E8E3E 8A8A58
+    hills 34 14 14
+    ranges 4E7058 90AAA0 13
+    water 6A9A72
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.6 0.55 0.5
     posts 0
-    p BROADLEAF 0.3 5 150
+    p BAMBOO 0.14 6 60 0.9 1.3
+    p BROADLEAF 0.5 7 150
     c 4E8440
-    p FERN 0.15 1 20
+    p BROADLEAF 0.08 9 150 1.2 1.7
+    c 6E9438
+    p BANANA 0.04 7 30
+    p FERN 0.1 3 20
+    landmark NH_RIVER_CASCADE 45 80
+    landmark NH_BIG_TREE 30 70
+    # The park's animals and small things.
+    scatter WL_GAUR 0.008 14 38 1.1 1.3
+    scatter WL_DEER_LANGURS 0.01 11 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
+    scatter HORNBILLS 0.008 10 24 1.1 1.3
+    scatter WL_NEST_TREE 0.006 14 36 1.1 1.3
 
 place CARDAMOMS | CARDAMOM MOUNTAINS | CAMBODIA | TROPICAL
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam elephant 2 4 20 60 walk 3
+roam boar 2 5 12 35 walk 1
+roam macaque 3 7 9 25 walk 2
+roam deer 2 4 16 45 graze 1
+    land 46782E 406E2A 9A6A42
+    hills 26 8 8
+    ranges 3E6252 7A948C 9
+    water 7A5A34
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.52 8 150
+    c 2A5E30
+    p BROADLEAF 0.07 8 100
+    c 58803A
+    p PALM 0.02 8 60
+    p FERN 0.18 3 20
+    landmark CD_RIVER_FALLS 55 90
+    landmark CD_TABLE_MOUNTAIN 180 250
+    # The park's animals and small things.
+    scatter WL_ELEPHANT_GRASS 0.01 13 36 1.1 1.3
+    scatter WL_GAUR 0.008 14 38 1.1 1.3
+    scatter HORNBILLS 0.01 10 24 1.1 1.3
+    scatter WL_CROCODILES 0.005 12 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.007 10 30 1.1 1.3
 
 place TAMAN_NEGARA | TAMAN NEGARA | MALAYSIA | TROPICAL | PAHANG
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam tapir 1 2 14 35 walk 3
+roam elephant 2 3 22 60 walk 1
+roam boar 2 5 12 35 walk 2
+roam macaque 3 7 9 25 walk 2
+    land 2C5A28 285224 6A5A3A
+    hills 18 6 6
+    ranges 345848 6A8A80 7
+    water 9A7448
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.6 8 150
+    p JUNGLE_TREE 0.05 10 150 1.3 1.6
+    c 346A30
+    p TREE_FERN 0.03 6 30
+    p FERN 0.22 3 20
+    landmark TN_CANOPY_WALK 25 50
+    landmark TN_LONGBOATS 40 75
+    # The park's animals and small things.
+    scatter WL_TAPIRS 0.012 10 28 1.1 1.3
+    scatter HORNBILLS 0.01 10 24 1.1 1.3
+    scatter WL_DEER_LANGURS 0.01 11 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.01 10 30 1.1 1.3
+    scatter WL_RANGER_HUT_ASIA 0.004 14 35 1 1
 
 place KINABALU | MOUNT KINABALU | MALAYSIA | MORNING | SABAH
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
+roam macaque 2 5 9 22 walk 2
+roam squirrel 1 3 9 14 run 2
+roam deer 1 3 18 45 graze 1
+    land 4E7A4A 466E42 7A7A68
     hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+    ranges 56707A 9AB0BC 13
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p BROADLEAF 0.4 8 150
+    c 3A6A3E
+    p SPRUCE 0.1 9 150
+    c 2E5438
+    p TREE_FERN 0.06 6 40
+    p FERN 0.14 3 20
+    p ROCK 0.03 5 60
+    landmark KB_SUMMIT 200 260
+    landmark KB_GRANITE_HORN 90 150
+    # The park's animals and small things.
+    scatter WL_DEER_LANGURS 0.008 11 30 1.1 1.3
+    scatter HORNBILLS 0.008 10 24 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
+    scatter WL_NEST_TREE 0.006 14 36 1.1 1.3
 
-place GUNUNG_LEUSER | GUNUNG LEUSER | INDONESIA | MIST | NORTH SUMATRA
+place GUNUNG_LEUSER | GUNUNG LEUSER | INDONESIA | TROPICAL | NORTH SUMATRA
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam orangutan 1 2 12 30 walk 3
+roam macaque 3 7 9 25 walk 2
+roam langur 2 5 10 28 walk 2
+roam elephant 2 3 25 60 walk 1
+    land 3A6E2C 346428 5A6A3C
+    hills 30 12 12
+    ranges 3E6058 7A9A98 14
+    water 4A9A7A
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.56 8 150
+    c 357030
+    p BROADLEAF 0.06 8 100
+    c 6A8E34
+    p BANANA 0.03 7 25
+    p FERN 0.2 3 20
+    landmark GL_BOHOROK_RIVER 45 80
+    landmark GL_ORANGUTANS_BOUGH 13 20 1.2
+    # The park's animals and small things.
+    scatter GL_ORANGUTANS_BOUGH 0.012 11 24 1.1 1.3
+    scatter HORNBILLS 0.008 10 24 1.1 1.3
+    scatter WL_TAPIRS 0.006 12 32 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
+    scatter WL_RANGER_HUT_ASIA 0.003 14 35 1 1
 
-place ULU_TEMBURONG | ULU TEMBURONG | BRUNEI | MIST
+place ULU_TEMBURONG | ULU TEMBURONG | BRUNEI | OVERCAST
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam proboscis 2 5 10 28 walk 3
+roam macaque 3 7 9 25 walk 2
+roam boar 2 4 12 35 walk 1
+roam monitor 1 2 9 20 walk 1
+    land 24542C 204C28 4A5A38
+    hills 36 14 14
+    ranges 2E5450 6A8A8C 12
+    water 7A8A5A
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.66 8 150
+    c 2A6238
+    p TREE_FERN 0.05 6 35
+    p FERN 0.24 3 18
+    landmark UT_CANOPY_TOWERS 45 80
+    landmark UT_LONGBOAT_JETTY 40 70
+    # The park's animals and small things.
+    scatter PROBOSCIS_MONKEYS 0.009 11 30 1.1 1.3
+    scatter HORNBILLS 0.01 10 24 1.1 1.3
+    scatter WL_CROCODILES 0.004 12 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.01 10 30 1.1 1.3
+    scatter WL_NEST_TREE 0.006 14 36 1.1 1.3
 
 place MACRITCHIE | MACRITCHIE | SINGAPORE | TROPICAL
 park forest
 parkname NATURE RESERVE
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+roam macaque 3 9 9 20 walk 5
+roam monitor 1 1 9 16 walk 2
+roam boar 2 4 14 35 walk 1
+roam squirrel 1 2 9 14 run 1
+    land 5A9446 50883E 8A9A68
+    hills 10 3 3
+    sea 1 0 -2
+    water 4A7A6A
+    sand B8A078
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.6 0.5 0.4
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p BROADLEAF 0.45 6 150
+    c 4E8E3A
+    p BROADLEAF 0.06 8 80 1.2 1.5
+    c 2E6A34
+    p PALM 0.025 7 50
+    p FERN 0.14 2 20
+    landmark MR_TREETOP_WALK 30 55
+    landmark MR_KAYAK_PAVILION 14 24
+    # The park's animals and small things.
+    scatter MR_MONKEY_SIGN 0.004 9 16 1 1
+    scatter WL_DEER_LANGURS 0.008 11 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.006 10 30 1.1 1.3
+    scatter WL_NEST_TREE 0.006 14 36 1.1 1.3
+    scatter HORNBILLS 0.006 10 24 1.1 1.3
 
 place NINO_KONIS | NINO KONIS SANTANA | EAST TIMOR | MORNING
 park coast
 parkname NATIONAL PARK
-    land 7A9A58 6E8E50 8A9A68
-    hills 14 4 4
+roam macaque 3 7 9 25 walk 2
+roam deer 2 5 14 40 graze 3
+roam buffalo 1 3 18 45 graze 2
+roam boar 2 4 12 30 walk 1
+    land 9A9A50 8E8E48 C8BEA8
+    hills 16 6 6
+    sea 1 0 -8
+    water 22B0C0
+    sand EADFC0
     drive 2 0.2 0.95 7
-    bends 0.45 0.4 0.35
+    bends 0.55 0.5 0.35
     posts 0
-    p SHRUB 0.2 2 80 0.5 1
-    c 5E7E48
-    p ROCK 0.08 3 60
+    p SHRUB 0.16 3 80 0.5 1
+    c 5E7E48 67884B 4D693B
+    p BROADLEAF 0.12 8 150
+    c 6E8A3A
+    p PALM 0.05 6 50
+    p GRASS_TUFT 0.25 1 30
+    c B0A860
+    p ROCK 0.05 4 60
+    c C8BEA8
+    cliffs right 40 50 limestone C0B69E 5E7040 gap 0.55
+    landmark NK_STILT_HOUSE 22 40
+    landmark NK_REEF_ARCH 55 90
+    # The park's animals and small things.
+    scatter WL_WATER_BUFFALO 0.008 12 32 1.1 1.3
+    scatter WL_DEER_LANGURS 0.01 12 32 1.1 1.3
+    scatter WL_CROCODILES 0.004 12 30 1.1 1.3
+    scatter WL_NEST_TREE 0.006 14 36 1.1 1.3

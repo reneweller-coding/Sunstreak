@@ -4,152 +4,380 @@ place JIUZHAIGOU | JIUZHAIGOU | CHINA | MORNING | SICHUAN
 park forest
 parkname NATIONAL PARK
     local 九寨沟
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+roam goldenmonkey 3 8 10 28 walk 3
+roam deer 2 4 18 45 graze 2
+roam macaque 2 5 10 25 walk 1
+    land 6A8A48 608040 A8A080
+    hills 34 16 16
+    ranges 4A5A68 E4EAF0 15
+    water 18B0C8
+    drive 2 0.35 0.97 7
+    bends 0.6 0.55 0.6
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p SPRUCE 0.22 8 150
+    c 2E5236
+    p BROADLEAF 0.1 8 150
+    c E8A020
+    p BROADLEAF 0.08 7 120
+    c C8361E
+    p BROADLEAF 0.07 9 150
+    c F0C830
+    p BROADLEAF 0.05 7 100
+    c 7A8A30
+    p BUSH 0.12 3 25
+    c D86820 ED7021 B1571A
+    cliffs right 55 150 jungle 4A6034 B0AC98 gap 0.45 falls 0.15
+    landmark JZ_BLUE_TERRACES 32 60
+    landmark JZ_PEARL_FALLS 65 110
+    # The park's animals and small things.
+    scatter JZ_BOARDWALK 0.006 9 18 1 1
+    scatter GOLDEN_MONKEYS 0.006 11 30 1.1 1.3
+    scatter WL_YAKS 0.006 14 38 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
+    scatter WL_NEST_TREE 0.005 14 36 1.1 1.3
 
 place SHIRETOKO | SHIRETOKO | JAPAN | OVERCAST | HOKKAIDO
 park mountain
 parkname NATIONAL PARK
     local 知床
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam bear 1 2 14 40 walk 3
+roam sika 3 7 12 40 graze 3
+roam sikastag 1 3 14 45 walk 2
+roam fox 1 2 9 20 run 1
+    land 6E9050 648448 7A7A6A
+    hills 26 14 14
+    sea 1 0 -14
+    water 1E4E72
+    sand 6A625A
+    ranges 56646E E8EEF2 12
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p SPRUCE 0.22 9 150
+    c 26463A
+    p BIRCH 0.14 7 120
+    p BROADLEAF 0.08 10 150
+    c 4A7234
+    p BUSH 0.3 2 25
+    c 6A9A4A 74A64D 56813C
+    p ROCK 0.04 4 60
+    c 5A544E
+    landmark SR_RAUSU 190 260
+    landmark SR_FURE_FALLS 40 80
+    # The park's animals and small things.
+    scatter BROWN_BEAR 0.008 10 30 1.1 1.3
+    scatter WL_ELK 0.008 14 38 1.1 1.3
+    scatter WL_BEARS_STREAM 0.007 12 32 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
 
 place SEORAKSAN | SEORAKSAN | SOUTH KOREA | MORNING
 park mountain
 parkname NATIONAL PARK
     local 설악산
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+roam boar 2 4 12 35 walk 2
+roam roedeer 1 3 14 40 graze 3
+roam squirrel 1 3 9 14 run 2
+roam goat 1 3 20 45 walk 1
+    land 7A8A48 6E7E40 B0A898
+    hills 32 16 16
+    ranges 6A6E7A C8CCD4 14
+    water 4A9A9A
+    drive 2 0.3 0.97 7
+    bends 0.65 0.6 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p SNOW_PINE 0.0 9 150
+    p PINE 0.2 7 150
+    c 2E5034
+    p BROADLEAF 0.18 8 150
+    c C83A1E
+    p BROADLEAF 0.09 7 120
+    c E88A20
+    p BROADLEAF 0.06 9 150
+    c D8B830
+    p BUSH 0.1 3 25
+    c A84A24 B84F25 893E1D
+    p ROCK 0.05 4 60
+    c C0B8AE
+    cliffs left 40 130 granite CCB8A0 7A6A58 gap 0.45
+    landmark SK_ULSANBAWI 170 250
+    landmark SK_BIRYONG_FALLS 50 90
+    # The park's animals and small things.
+    scatter SK_STONE_CAIRNS 0.006 9 16 1 1
+    scatter WL_GOATS 0.009 14 38 1.1 1.3
+    scatter WL_BEARS_STREAM 0.006 14 36 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.007 10 30 1.1 1.3
 
 place KHUSTAIN | KHUSTAIN | MONGOLIA | GOLDEN | TOV
 park steppe
 parkname NATIONAL PARK
     local Хустайн
-    land A8A06A 9C9462 B0A878
-    hills 18 4 4
-    ranges 7A7A80 E0E4EA 12
+roam pony 4 10 16 60 graze 5
+roam stag 2 5 25 70 walk 2
+roam marmot 2 5 9 20 run 3
+roam wolf 1 2 25 60 run 1
+    land B8A862 AC9C5A C0AC80
+    hills 24 7 7
+    ranges 7A7490 C8B0A8 10
     drive 2 0.12 0.95 6
     bends 0.3 0.3 0.3
     posts 0
-    p GRASS_TUFT 0.35 1 60
+    p GRASS_TUFT 0.5 1 70
+    c C8B868
+    p BIRCH 0.02 120 300
+    p SHRUB 0.02 8 90 0.3 0.6
+    c 7A8048 868A4B 646B3B
+    p ROCK 0.02 6 120
+    c A8927C
+    landmark KH_GRANITE_TOR 80 140
+    landmark KH_TAKHI_BAND 14 24 1.15
+    # The park's animals and small things.
+    scatter PRZEWALSKI_HORSES 0.016 11 28 1.1 1.3
+    scatter KH_TAKHI_BAND 0.014 13 36 1.1 1.3
+    scatter KH_STELAE 0.003 12 28 1 1
+    scatter WL_PRAIRIE_DOGS 0.008 9 20 1.1 1.3
 
 place ALA_ARCHA | ALA ARCHA | KYRGYZSTAN | ALPINE
 park mountain
 parkname NATIONAL PARK
     local Ала-Арча
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+roam ibex 3 7 18 55 walk 3
+roam marmot 2 4 9 20 run 3
+roam goat 3 6 14 40 graze 1
+roam eagle 1 1 14 30 walk 0.3
+    land 6A8A4A 608042 9A9488
+    hills 34 16 16
+    ranges 56606E E8EEF4 18
+    water 8AC0CC
+    drive 2 0.3 0.95 7
+    bends 0.65 0.6 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p SPRUCE 0.14 8 150
+    c 24443A
+    p CEDAR 0.03 8 100
+    p SHRUB 0.1 3 50 0.3 0.7
+    c 4A6248 51694B 3C523B
+    p ROCK 0.1 3 60
+    c 9A9690
+    p GRASS_TUFT 0.2 1 30
+    cliffs right 42 180 granite 7E7A76 4A4A4E gap 0.4 falls 0.2
+    landmark AA_CORONA 190 260
+    landmark AA_RIVER_GORGE 26 50
+    # The park's animals and small things.
+    scatter AA_FOOTBRIDGE 0.004 11 22 1 1
+    scatter WL_GOATS 0.008 14 36 1.1 1.3
+    scatter HORSE_HERD 0.004 16 45 1.1 1.3
+    scatter WL_PRAIRIE_DOGS 0.006 10 20 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.004 10 30 1.1 1.3
 
 place ZAAMIN | ZAAMIN | UZBEKISTAN | ALPINE | JIZZAKH
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam ibex 3 7 18 55 walk 3
+roam marmot 2 4 9 20 run 2
+roam bear 1 1 30 60 walk 1
+roam vulture 1 2 14 35 walk 0.5
+    land A09A62 948E58 C0B498
+    hills 30 12 12
+    ranges 8A8490 E0E0E8 13
     drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    bends 0.55 0.5 0.55
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p CEDAR 0.17 8 150 0.6 1.1
+    c 2E4E36
+    p SHRUB 0.14 3 60 0.4 0.9
+    c 486446 4F6C49 3B5439
+    p GRASS_TUFT 0.3 1 40
+    c B8B070
+    p ROCK 0.08 4 80
+    c C0B6A2
+    cliffs left 55 110 limestone C4BAA4 7A7A5A gap 0.55
+    landmark ZM_ROCK_SPURS 90 150
+    landmark ZM_OLD_JUNIPER 14 26
+    # The park's animals and small things.
+    scatter ZM_OLD_JUNIPER 0.006 12 40 1 1
+    scatter WL_GOATS 0.009 13 36 1.1 1.3
+    scatter ZM_SUMMER_CAMP 0.003 18 34 1 1
+    scatter WL_NEST_TREE 0.004 14 36 1.1 1.3
 
 place GOLESTAN | GOLESTAN | IRAN | MORNING | GOLESTAN
 park forest
 parkname NATIONAL PARK
     local گلستان
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+roam boar 3 7 12 35 walk 3
+roam stag 2 4 18 55 graze 2
+roam roedeer 1 3 14 40 graze 2
+roam leopard 1 1 30 60 walk 0.4
+    land 7A8A40 6E7E38 B8A478
+    hills 30 12 12
+    ranges 7A7262 C8C0B0 11
+    water 3A8A6A
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.55 0.5 0.45
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p BROADLEAF 0.34 8 150
+    c 3E6A2E
+    p BROADLEAF 0.09 7 120
+    c C09A2E
+    p BROADLEAF 0.05 9 150
+    c A8622A
+    p POPLAR 0.02 8 60
+    p SHRUB 0.1 2 30 0.4 0.8
+    c 6A7A38 74833A 56662D
+    p GRASS_TUFT 0.2 1 30
+    c B8AA60
+    cliffs left 38 120 limestone C8AE84 6E6A42 gap 0.35 falls 0.1
+    landmark GO_LIMESTONE_CRAG 90 160
+    landmark GO_FOREST_FALLS 45 80
+    # The park's animals and small things.
+    scatter RED_DEER_STAGS 0.01 12 34 1.1 1.3
+    scatter WL_BIGHORN 0.008 14 38 1.1 1.3
+    scatter GO_SPRING 0.004 10 20 1 1
+    scatter LEOPARD_IN_TREE 0.003 14 32 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
 
-place DILIJAN | DILIJAN | ARMENIA | MIST
+place DILIJAN | DILIJAN | ARMENIA | OVERCAST
 park forest
 parkname NATIONAL PARK
     local Դիլիջան
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+roam roedeer 2 4 14 40 graze 3
+roam bear 1 1 25 55 walk 1
+roam boar 2 4 12 35 walk 2
+roam fox 1 1 9 20 run 1
+    land 4E8A3A 468034 7A8A60
+    hills 38 18 18
+    ranges 3E6258 8AA0AA 12
+    water 3A6A52
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.7 0.6 0.55
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p BROADLEAF 0.44 7 150
+    c 447C30
+    p BROADLEAF 0.09 8 150
+    c C88A2A
+    p SPRUCE 0.05 10 150
+    c 2A4A34
+    p FERN 0.1 3 20
+    p GRASS_TUFT 0.25 1 25
+    landmark DJ_MONASTERY 60 110
+    landmark DJ_PARZ_LAKE 30 55
+    # The park's animals and small things.
+    scatter RED_DEER_STAGS 0.007 12 34 1.1 1.3
+    scatter WL_BEARS_STREAM 0.006 14 36 1.1 1.3
+    scatter WOLF_PACK 0.004 16 40 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.009 10 30 1.1 1.3
+    scatter DJ_PICNIC_SHELTER 0.004 11 24 1 1
 
 place DANA | DANA | JORDAN | DESERT
 park canyon
 parkname BIOSPHERE RESERVE
     local ضانا
-    land B8805A AC7450 C49068
-    hills 14 4 4
-    drive 2 0.2 0.97 7
-    bends 0.5 0.45 0.4
+roam ibex 3 7 14 40 walk 4
+roam fox 1 1 12 30 run 1
+roam goat 4 9 16 45 walk 1
+    land C0865A B47A50 CC9C70
+    hills 14 -20 8
+    ranges A86A50 E0B890 10
+    drive 2 0.25 0.97 7
+    bends 0.6 0.55 0.55
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
-    c 7A8450
-    p ROCK 0.08 3 80
+    p GRASS_TUFT 0.3 1 60
+    c 8A8A50
+    p CYPRESS 0.025 10 120 0.7 1.1
+    p ROCK 0.1 3 80
+    c B87850
+    fog 0.0006
+    gorge right 8 200 300 4 8E4A2E C89A6A 6E3A28 B87A50 river 5A7A4A
+    cliffs left 30 80 strata A8603C D8B084 gap 0.4
+    landmark DN_OLD_STONES 45 80
+    landmark DN_SANDSTONE_DOMES 90 150
+    # The park's animals and small things.
+    scatter WL_GOATS 0.01 12 30 1.1 1.3
+    scatter WL_BIGHORN 0.008 14 32 1.1 1.3
+    scatter DN_RSCN_TRAIL_POST 0.004 9 18 1 1
+    scatter WL_CONDORS_ROCK 0.005 14 34 1.1 1.3
 
 place HATTA | HATTA MOUNTAINS | UAE | DESERT
 park desert
 parkname MOUNTAIN CONSERVATION RESERVE
     local حتا
-    land C8A070 BC9464 D0AC80
-    hills 14 4 4
-    drive 2 0.12 0.97 6
-    bends 0.35 0.3 0.3
+roam goat 4 8 12 35 walk 3
+roam donkey 2 4 14 40 walk 2
+roam fox 1 1 12 30 run 1
+    land A87A5A 9C7052 B48A68
+    hills 30 16 16
+    ranges 6A4438 B08878 13
+    water 16B4B0
+    drive 2 0.3 0.97 6
+    bends 0.6 0.55 0.55
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 80
+    p SHRUB 0.1 2 60 0.35 0.7
+    c 7A8A50 869554 647341
+    p ACACIA 0.015 9 90 0.5 0.8
+    p DATE_PALM 0.012 10 60
+    p ROCK 0.2 3 80
+    c 7A5444
+    p BOULDER 0.03 8 60
+    c 6A483A
+    cliffs both 34 90 strata 6E4A3C 9A6E56 gap 0.55
+    landmark HT_DAM_LAKE 30 60
+    landmark HT_WATCHTOWER 40 80
+    # The park's animals and small things.
+    scatter WL_GOATS 0.012 11 30 1.1 1.3
+    scatter HT_ROCK_POOLS 0.004 14 28 1 1
+    scatter WL_BIGHORN 0.005 16 36 1.1 1.3
 
 place KHOR_AL_ADAID | KHOR AL ADAID | QATAR | DESERT
 park desert
 parkname NATURE RESERVE
     local خور العديد
-    land C8A070 BC9464 D0AC80
-    hills 14 4 4
+roam camel 3 8 18 55 walk 3
+roam oryx 2 5 20 60 walk 2
+roam fox 1 1 10 25 run 1
+    land E4BC7C D8B070 ECCC94
+    hills 8 3 3
+    sea 1 0 -2
+    water 1A9AB4
+    sand F0DCAC
     drive 2 0.12 0.97 6
     bends 0.35 0.3 0.3
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 80
+    p DUNE 0.03 30 220 0.5 1.1
+    c E8C080
+    p DUNE 0.02 200 500 1.6 2.6
+    c DCAE70
+    p GRASS_TUFT 0.06 1 30
+    c A8A060
+    landmark KA_GREAT_DUNE 60 110
+    # The park's animals and small things.
+    scatter WL_FLAMINGOS 0.012 12 30 1.1 1.3
+    scatter WL_ORYX_DUNE 0.01 13 40 1.1 1.3
+    scatter KA_DESERT_CAMP 0.003 20 40 1 1
 
 place JAL_AZ_ZOR | JAL AZ ZOR | KUWAIT | DESERT
 park desert
 parkname NATURE RESERVE
     local جال الزور
-    land C8A070 BC9464 D0AC80
-    hills 14 4 4
+roam camel 3 9 16 55 walk 4
+roam fox 1 1 10 25 run 1
+roam hedgehog 1 1 9 12 walk 0.5
+    land C2A678 B69A6E CCB48A
+    hills 10 3 3
+    sea 0 1 -2
+    water 5AA0A8
+    sand B0A078
     drive 2 0.12 0.97 6
-    bends 0.35 0.3 0.3
+    bends 0.3 0.3 0.3
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 80
+    p SHRUB 0.22 2 90 0.3 0.6
+    c 8A9050 979B54 717841
+    p GRASS_TUFT 0.2 1 40
+    c A8A468
+    p ROCK 0.04 4 80
+    c C8A474
+    cliffs left 75 75 strata B08050 DCC090 gap 0.2
+    landmark JA_ESCARPMENT_SPUR 150 220
+    landmark JA_MUSHROOM_ROCK 30 70
+    # The park's animals and small things.
+    scatter WL_FLAMINGOS 0.01 14 34 1.1 1.3
+    scatter JA_BIRD_WALK 0.004 14 28 1 1
+    scatter WL_ORYX_DUNE 0.004 16 40 1.1 1.3
