@@ -1533,6 +1533,9 @@ int main( int argc, char **argv )
                 for ( int k = 0; k < 60 * 400 && !won && !lost; ++k )
                 {
                     tour.generateTo( car.m_s + 3000.0 );
+                    // In the outer lane, as a driver keeps it: on the middle line it would stand in both lanes' way.
+                    const Segment &here = tour.segment( static_cast<long>( car.m_s / SegmentLength ) );
+                    car.m_x = laneCenter( here.m_lanes - 1, here.m_lanes, here.m_halfWidth );
                     car.m_speed = hero.m_state == HeroStateE::DUEL ? pace : 40.0f;
                     HeroEvents ev;
                     hero.update( 1.0f / 60.0f, tour, car, none, true, ev );

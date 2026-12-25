@@ -5,7 +5,7 @@ place MECCA | MECCA | SAUDI ARABIA | DESERT | MECCA
     town
     peak horn 24 9 7 4E3E36 4E3E36 1
     ranges 4A3A32 8A7468 16
-    land 7E6656 6E5A4C 8C7462
+    land 64524A 54463E 745F52
     verge 937C66
     hills 46 30 12
     tunnels 0.07
