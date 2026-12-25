@@ -14,6 +14,16 @@
   Huacachina between high dunes.
 - **Fields behind the railway:** the land beyond a railway beside the road is no longer empty; fields begin right behind
   the line, with their crops and hedges. Sorghum has green stalks under its red-brown heads.
+- **Petrol stations:** 66 kinds along the country roads, each at home in its country: the flat canopy and the general store
+  of the United States, a pump by the door of a village house in France, a mushroom roof in Germany, round concrete roofs
+  and striped tanks in Siberia, a grass roof in Iceland, hoses that hang from the ceiling in Japan, a mosque beside the
+  pumps in Arabia, petrol in bottles in Benin.
+- **By the side of country roads:** kilometre stones, bus shelters from Finnish logs to coral stone, wayside crosses,
+  shrines and fountains, and warning signs for the animals of the land: 73 new things in all.
+- **Working vehicles:** 46 of them in the traffic by country: post vans, refuse lorries (with the crew on the step in
+  Brazil), tankers for water and kvass, gas deliveries, concrete mixers, ice cream and bread vans, mobile libraries.
+- **Cities that no longer share their colours:** some 90 places got the walls and roofs that are true to them. Liverpool is
+  pale and Leeds dark, Milan, Turin, Rome and Venice each have a tone of their own.
 
 ## 1.5.0
 
