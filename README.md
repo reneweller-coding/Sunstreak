@@ -10,7 +10,7 @@
 
 An arcade racer in the spirit of *Lotus III: The Ultimate Challenge*, round the whole world: a low camera, a road that
 bends, climbs and throws you over crests, traffic to slice through and a clock that only checkpoints refill. The road
-is generated as you drive, five metres at a time, and it carries you through 2,006 places in all 202 countries and
+is generated as you drive, five metres at a time, and it carries you through 2,010 places in all 202 countries and
 territories, every member of the United Nations among them, the big countries state by state and province by
 province, through the seasons and their festivals. At the borders the road forks and you choose where to go next;
 between continents and to the islands you drive along the sea floor in a glass tunnel, or onto a ferry or the car
@@ -18,18 +18,18 @@ train under the Channel.
 
 **Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. Everything you see and hear is made by
 the program itself: the low-poly world, the sky, the stroke font, the engines and thirty-one radio stations that
-compose their music as you listen. No textures, no samples, no recordings: the game is one file of 27 MB.
+compose their music as you listen. No textures, no samples, no recordings: the game is one file of 52 MB.
 
 ![Tokyo at night: stage one of a world tour](docs/screenshots/tokyo-night.jpg)
 
 ## Download
 
-**[Sunstreak-1.4.0-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.4.0/Sunstreak-1.4.0-windows-x64.zip)**
+**[Sunstreak-1.5.0-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.5.0/Sunstreak-1.5.0-windows-x64.zip)**
 for Windows 10 and 11: unpack it anywhere and start `Sunstreak.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.4.0/Sunstreak-1.4.0-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.5.0/Sunstreak-1.5.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included: on the Steam Deck copy it over and add
 `Sunstreak` to Steam as a non-Steam game. The
-**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.4.0/Sunstreak-Manual.pdf)** (also in
+**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.5.0/Sunstreak-Manual.pdf)** (also in
 both archives) shows every screen and mode with pictures the game took itself. The same packages are on
 **[itch.io](https://reneweller-coding.itch.io/sunstreak)**, where the itch app installs and updates them.
 
@@ -73,27 +73,28 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 ## Highlights
 
-- **The whole world.** 2,006 places, from the white cliffs of Dover to the moai, each with its own landscape,
+- **The whole world.** 2,010 places, from the white cliffs of Dover to the moai, each with its own landscape,
   landmarks, houses, roadside stands and wildlife, its weather from thirty years of real climate (NASA POWER), its
   sun where it really stands, and its smog through the year.
 - **Every country drives its own way:** the side of the road, the markings, the signs (place names in their own
   scripts too), the speed cameras and tolls, the police in its livery, the ambulances, the traffic
   (Numbeo's index: scooter swarms, chaos, tractors, road trains), the road quality, and from OpenStreetMap the poles,
   lamps and guard rails of each place.
-- **Every town has a face of its own.** 805 towns, from Manhattan to Chefchaouen, nearly every capital and nearly every
-  city of more than a million among them, each with a house shape, a landmark and something at its kerbs that no other has, shops with signs in the
-  language of the place, its pavements, lamps and waterfront; in the country the villages of the region.
-- **Famous mountains on the horizon.** Fuji, Kilimanjaro, Ararat, Etna, Table Mountain and some 150 more stand over their
+- **Every town has a face of its own.** 809 towns, from Manhattan to Chefchaouen, nearly every capital and nearly
+  every city of more than a million among them, each with a house shape, a landmark and something at its kerbs that no
+  other has, shops with signs in the language of the place, its pavements, lamps and waterfront; in the country the
+  villages of the region.
+- **Famous mountains on the horizon.** Fuji, Kilimanjaro, Ararat, Etna, Table Mountain and some 230 more stand over their
   places for the whole stage, snow-capped or smoking, move across the sky as the road turns and hide in fog and snow.
-- **National parks in 118 countries,** from Yosemite and the Grand Canyon to the Serengeti: their rock, forests, animals,
-  gates and signs, without fields or fences; and large countries in many regions, from the river islands of Bangladesh to the steppes
-  of Kazakhstan, each with its own land, houses, crops, animals and villages.
-- **Trains of the region.** 96 trains on the ground beside the road, from the freight trains of Kansas to the steam engine
-  of the Harz, and fast trains to race along their viaducts; no rails where no railway runs.
+- **National parks in 118 countries,** from Yosemite and the Grand Canyon to the Serengeti: their rock, forests,
+  animals, gates and signs, without fields or fences; and large countries in many regions, from the river islands of
+  Bangladesh to the steppes of Kazakhstan, each with its own land, houses, crops, animals and villages.
+- **Trains of the region.** 95 trains on the ground beside the road, from the freight trains of Kansas to the steam
+  engine of the Harz, and fast trains to race along their viaducts; no rails where no railway runs.
 - **Farmland as it is farmed there.** Walled pastures in Ireland, terraced paddies on Bali, watered circles in Texas,
   hops in Bavaria, tea in Assam: some 160 crops by country and month on fields of the region's size and shape, with
   its farmsteads, its herds and its tractors, harvesters, ox ploughs or rice planters at work.
-- **177 trees and shrubs** where they grow, with leaves instead of green balls: cherry blossom in April, red maples in
+- **190 trees and shrubs** where they grow, with leaves instead of green balls: cherry blossom in April, red maples in
   October, bare crowns in winter, avenues of planes and poplars, bluebells, heather and flowering deserts in their weeks.
 - **Number plates** of the country, with its colours, bands and mixture of letters and digits, most of them with the code
   of the town you drive through, at their true size.
@@ -118,8 +119,8 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   steer.
 - **A world that stands on its ground.** Houses on terraces where the land slopes, drives, hedges and gardens in the
   villages, pavements, parked cars, shops and traffic lights in the towns (each in its country's style), forests of
-  close-standing trees that come up to the roadside in the wooded regions, rock above the tree line and snow above the snow line, the shadows of drifting clouds,
-  chimney smoke, flocks of birds, surf along the shore.
+  close-standing trees that come up to the roadside in the wooded regions, rock above the tree line and snow above the
+  snow line, the shadows of drifting clouds, chimney smoke, flocks of birds, surf along the shore.
 - **Steam Deck ready:** Gaming Mode, gamepad glyphs and rumble, performance profiles; about 2 ms a frame on a
   desktop PC and about 3 ms on the Deck.
 
@@ -154,9 +155,9 @@ soundtrack.
 | Read the data files again | F5 | |
 | Landmark viewer | F6 | |
 
-The clock starts at 55 s. Every checkpoint (2.5 km) adds time, a little less each stage. Near misses (passing
-traffic close and fast) fill the boost tank and raise the combo; overtakes and speed add to the score. A drift of
-30 m or more and a pass straight out of a slipstream score too (DRIFT in the settings: off, its look only, or full). The run ends
+The clock starts at 55 s. Every checkpoint (2.5 km) adds time, a little less each stage. Near misses (passing traffic
+close and fast) fill the boost tank and raise the combo; overtakes and speed add to the score. A drift of 30 m or more
+and a pass straight out of a slipstream score too (DRIFT in the settings: off, its look only, or full). The run ends
 when the clock reaches zero; the results show the track code to drive the same road again.
 
 ONCOMING TRAFFIC (Settings: OFF, LIGHT, NORMAL, DENSE; off at first) makes every road of two or four lanes a road
@@ -186,20 +187,21 @@ and comes to rest with its hazard lights on, and drives on after a while if litt
 moves. Mirrors, hubcaps, strips of bumper and loads lie on the road for a few seconds, the vehicles of both directions
 brake, change lanes or go round, and what slides goes farther on a wet or snowy road.
 
-The roadside has its own life (`data/life.txt`): people sit at the cafe tables of a French or Italian street, on the low
-stools of a street food cart in Vietnam, at the tea houses of Turkey and Uzbekistan, and wait at the bus stops; beside the
-villages children play the country's game, football nearly everywhere, cricket in India, England and the Caribbean,
-baseball in the USA, Japan and Cuba, basketball in the Philippines and the Balkans, kites in Afghanistan, petanque in
-France, tai chi in China, sepak takraw in Thailand, hurling in Ireland, ice hockey on a frozen pond in Canada and Russia;
-at the water people fish, wash clothes with the laundry laid out to dry, swim, push a boat out and bathe buffalo; in the
-fields they bend over paddies and tea, pick grapes in autumn, make hay in summer, mind sheep, camels, llamas and yaks,
-cut sugar cane and pick cotton; hens scratch in the yards, dogs lie by the road, storks nest on the roofs of Poland and
-Spain, a seller stands behind many a roadside stand, and along the verge cyclists ride in the Netherlands and China,
-cycle rickshaws in Bangladesh and hand carts in Pakistan. Flocks of pigeons, crows, sparrows and gulls sit on the road
-and the verge ahead and fly up, scattering, when the car comes near, and in the villages of South and Southeast Asia,
-Latin America, Africa, Eastern Europe, Arabia, Turkey and Greece a dog gets up as the car passes and runs along beyond the
-shoulder for a few seconds. The scenes are baked into the world's chunks, so they cost no
-more than the houses; fewer are out at night and in the rain, none in a storm, and with PEDESTRIANS OFF nobody.
+The roadside has its own life (`data/life.txt`): people sit at the cafe tables of a French or Italian street, on the
+low stools of a street food cart in Vietnam, at the tea houses of Turkey and Uzbekistan, and wait at the bus stops;
+beside the villages children play the country's game, football nearly everywhere, cricket in India, England and the
+Caribbean, baseball in the USA, Japan and Cuba, basketball in the Philippines and the Balkans, kites in Afghanistan,
+petanque in France, tai chi in China, sepak takraw in Thailand, hurling in Ireland, ice hockey on a frozen pond in
+Canada and Russia; at the water people fish, wash clothes with the laundry laid out to dry, swim, push a boat out and
+bathe buffalo; in the fields they bend over paddies and tea, pick grapes in autumn, make hay in summer, mind sheep,
+camels, llamas and yaks, cut sugar cane and pick cotton; hens scratch in the yards, dogs lie by the road, storks nest
+on the roofs of Poland and Spain, a seller stands behind many a roadside stand, and along the verge cyclists ride in
+the Netherlands and China, cycle rickshaws in Bangladesh and hand carts in Pakistan. Flocks of pigeons, crows,
+sparrows and gulls sit on the road and the verge ahead and fly up, scattering, when the car comes near, and in the
+villages of South and Southeast Asia, Latin America, Africa, Eastern Europe, Arabia, Turkey and Greece a dog gets up
+as the car passes and runs along beyond the shoulder for a few seconds. The scenes are baked into the world's chunks,
+so they cost no more than the houses; fewer are out at night and in the rain, none in a storm, and with PEDESTRIANS
+OFF nobody.
 
 The towns are built as each country builds (`data/architecture.txt`): closed rows of town houses along the pavement,
 Haussmann fronts in Paris, painted wooden houses in San Francisco, terraces in London, shophouses in Bangkok and
@@ -233,8 +235,8 @@ VIBRATION; on the Deck through Steam Input).
   Europe, the Americas, Asia, the steppe or the islands, every place of the tour, the random tour to every country,
   getting away from the police of every livery, hitchhikers from 50 countries, the festivals, 10000 overtakes, a
   marathon run, the daily challenge on 30 days, 40075 km. They are announced when earned and kept with the records.
-- **Travel**: the world tour without a clock, on and on from where the last tour stopped, for the places, the passport and
-  the postcards. Speed cameras and the police still fine you, in points.
+- **Travel**: the world tour without a clock, on and on from where the last tour stopped, for the places, the passport
+  and the postcards. Speed cameras and the police still fine you, in points.
 - **Championship**: five races on generated tracks against eleven rivals, from the back of the grid; points
   10-8-6-5-4-3-2-1 per race, the standings after each. Rivals draft in your slipstream and you in theirs.
 - **Track Lab**: mode (time attack or a race against the eleven), scenery (the world tour, all mixed, or one place:
@@ -277,8 +279,8 @@ Gravel, dirt and sand tracks (the Gibb River Road, the Yungas, the Sani Pass, th
 markings, crunch under the tyres, throw up dust and hold less than asphalt.
 
 Assists and accessibility (Settings): STEER ASSIST (light or strong) steers where your hands are idle, keeps the road
-and goes round the traffic; BRAKE ASSIST brakes for bends, obstacles and animals taken too fast; COLOUR BLIND swaps the HUD's
-red and green for vermilion and sky blue; TEXT SIZE enlarges every text to 115 or 130 %.
+and goes round the traffic; BRAKE ASSIST brakes for bends, obstacles and animals taken too fast; COLOUR BLIND swaps
+the HUD's red and green for vermilion and sky blue; TEXT SIZE enlarges every text to 115 or 130 %.
 
 Settings > 3D RESOLUTION renders the 3D picture at 50 to 200 % of the window (less is faster, more smooths the edges;
 the text stays sharp). RESET SETTINGS puts every setting back to its default (the car and the best runs stay); ERASE
@@ -298,105 +300,106 @@ Scandinavia, Greenland and Iceland, and back to Ireland. The road lies as high a
 next place at up to 8 %, already before the border where no fork comes first, from the Dead Sea at -400 m to La Paz at
 3850 m and the Himalaya above 5000; a pass's stage starts with an approach as long as the climb to its foot needs (up
 from Venice to the Stelvio 38 km), and its hairpins top out at the height on its sign; the HUD shows the height (ALT,
-in feet with MPH). Each stage shows its place and country: Tuscany, the
-Serengeti with its herds, Cappadocia under balloons, Ha Long Bay, the Avenue of Baobabs, Route 66, Las Vegas and
-Tokyo at night, the Great Wall, Uluru, the moai, the Florida Keys and seven hundred more. The big countries are
-driven region by region, each with its own landscape and sights, and the stage line names the place, its state and
-its country (HILL COUNTRY - TEXAS - USA): all fifty states of the United States and the capital, all sixteen German
-Lander, every province and territory of Canada, every state and territory of Australia, every region of France and
-Italy, every community of Spain, every state of Brazil, Mexico and India, every province of Argentina and China, every
-province of South Africa, and many of Russia, Japan, Indonesia and some forty more countries. Where a state or province
-begins, a sign says so. Where the country writes in its own script, the place sign is bilingual, the name in that
-script above the Latin one: Cyrillic, Greek, Georgian, Armenian, Hebrew, Arabic and Persian, the scripts of India by
-state, Sinhala, Thaana, Thai, Lao, Khmer, Burmese, Ge'ez, Chinese, Japanese and Korean. The famous roads have their
-own: the Stelvio, the Transfagarasan, the Atlantic Road, Trollstigen, the Nordschleife, the Yungas Road, the Road of
-Bones, the Dalton Highway beside its pipeline, the Nullarbor with its kangaroo, camel and cow signs, Bonneville, the
-Tail of the Dragon and the Road to Hana. Twenty-eight of them are legendary roads: a banner when they begin, your best
-time over each from end to end, and their signature. The passes climb in hairpins, numbered on the outside and
-counting down to the top where the pass's name and height stand (48 TORNANTE up to the Passo dello Stelvio at 2757 m,
-36 KEHRE up the Grossglockner, Trollstigen, the Transfagarasan, Irohazaka, Pikes Peak, Tianmen, the Gata Loops), on
-one mountainside whose land lies the same seen from every leg; the legs below stay in sight. Other high mountains climb
-in hairpins now and then too. The Atlantic Road has its humped bridges over the sea that seem to end in the air.
-Traffic slows for the hairpins, and the checkpoint time counts them in. The roads follow their country: yellow down the middle in the Americas,
-Scandinavia, China, Korea and mainland Southeast Asia, a yellow edge on the centre side in Arabia and on the outer edge
-in Ireland and southern Africa; lanes from 3.65 m wide in North America to 3 m in Japan; paved shoulders, the plain
-verge or the painted kerbs of the towns (black and white in Malaysia and Russia, red and white in Thailand, black and
-yellow in India and the Gulf); cat's eyes in Britain and Ireland; concrete slabs on American freeways, German and
-Belgian motorways and Philippine highways; and, by each country's road quality (the WEF's index), faded markings,
-patches, potholes that thump the car and stretches of gravel where the asphalt ends: in Chad and Mongolia more of the
-road is gravel than not. The traffic drives the country's way, as much of it as Numbeo's traffic index says: swarms
-of scooters riding side by side in Vietnam, Indonesia and India; cars weaving across the lines, changing lanes on a whim
-and honking in India, Egypt or Nigeria; tractors on the country roads of Europe; road trains in the outback. The air is as clean or as dirty as Numbeo's
-pollution index has it, by country and for some eighty cities of their own: over Delhi, Kathmandu, Lagos or Cairo the
-haze thickens and browns, the sky pales and the colours fade, and litter lies by the road, more of it the dirtier the
-air (plastic bags everywhere; bags caught in thorn bushes in Africa and India, styrofoam boxes in Southeast Asia,
-smouldering heaps, black bin bags in Europe, a car wreck now and then), while Helsinki and Reykjavik stay clear. On about one stage in three a patrol car of the country's police waits at the roadside,
-in its own livery (a black-and-white cruiser in the United States, blue and yellow checks in Britain, a carabinieri
-car in Italy, green and white in Chile, a white jeep in India and some thirty more): past it too fast and it gives chase with its lights and siren
-(the long wail, or the two tones in Europe). Get 400 m ahead and you have escaped (+2500); let it pull up beside you
-and the fine is five seconds (POLICE in the settings turns them off); hold B (the right stick pressed in) to look back.
-The cockpit camera puts you in the driver's seat, on the left or, where they keep left, on the right (it slides over at
-the border), behind a turning wheel and live dials, with what the country's drivers hang from the mirror or stand on the
-dashboard: fuzzy dice in America, a nodding dog in Germany, a beckoning cat in Japan, marigolds in India, jasmine in
-Thailand, a red knot in China, pompoms in Mexico, a blue eye charm in Turkey, a dashcam in Russia, a koala in Australia.
-Early on the first stage and on two of three after it a hitchhiker waits by the road, thumb out, under a bobbing pink
-arrow that shows 600 m ahead (and as a pink dot on the minimap): slow down beside them and they get in with a hello in their
-language, then take them to the next place before their patience runs out (+3000 and five seconds, and their thanks:
-DANKE, ARIGATO, SHUKRAN, ASANTE ...); too slow and they get out at the roadside. Sometimes it is a courier job instead: a courier with a fragile parcel for
-the next place (hit nothing on the way, or it breaks), a paramedic with an organ for the hospital at the next checkpoint
+in feet with MPH). Each stage shows its place and country: Tuscany, the Serengeti with its herds, Cappadocia under
+balloons, Ha Long Bay, the Avenue of Baobabs, Route 66, Las Vegas and Tokyo at night, the Great Wall, Uluru, the moai,
+the Florida Keys and seven hundred more. The big countries are driven region by region, each with its own landscape
+and sights, and the stage line names the place, its state and its country (HILL COUNTRY - TEXAS - USA): all fifty
+states of the United States and the capital, all sixteen German Lander, every province and territory of Canada, every
+state and territory of Australia, every region of France and Italy, every community of Spain, every state of Brazil,
+Mexico and India, every province of Argentina and China, every province of South Africa, and many of Russia, Japan,
+Indonesia and some forty more countries. Where a state or province begins, a sign says so. Where the country writes in
+its own script, the place sign is bilingual, the name in that script above the Latin one: Cyrillic, Greek, Georgian,
+Armenian, Hebrew, Arabic and Persian, the scripts of India by state, Sinhala, Thaana, Thai, Lao, Khmer, Burmese,
+Ge'ez, Chinese, Japanese and Korean. The famous roads have their own: the Stelvio, the Transfagarasan, the Atlantic
+Road, Trollstigen, the Nordschleife, the Yungas Road, the Road of Bones, the Dalton Highway beside its pipeline, the
+Nullarbor with its kangaroo, camel and cow signs, Bonneville, the Tail of the Dragon and the Road to Hana.
+Twenty-eight of them are legendary roads: a banner when they begin, your best time over each from end to end, and
+their signature. The passes climb in hairpins, numbered on the outside and counting down to the top where the pass's
+name and height stand (48 TORNANTE up to the Passo dello Stelvio at 2757 m, 36 KEHRE up the Grossglockner,
+Trollstigen, the Transfagarasan, Irohazaka, Pikes Peak, Tianmen, the Gata Loops), on one mountainside whose land lies
+the same seen from every leg; the legs below stay in sight. Other high mountains climb in hairpins now and then too.
+The Atlantic Road has its humped bridges over the sea that seem to end in the air. Traffic slows for the hairpins, and
+the checkpoint time counts them in. The roads follow their country: yellow down the middle in the Americas,
+Scandinavia, China, Korea and mainland Southeast Asia, a yellow edge on the centre side in Arabia and on the outer
+edge in Ireland and southern Africa; lanes from 3.65 m wide in North America to 3 m in Japan; paved shoulders, the
+plain verge or the painted kerbs of the towns (black and white in Malaysia and Russia, red and white in Thailand,
+black and yellow in India and the Gulf); cat's eyes in Britain and Ireland; concrete slabs on American freeways,
+German and Belgian motorways and Philippine highways; and, by each country's road quality (the WEF's index), faded
+markings, patches, potholes that thump the car and stretches of gravel where the asphalt ends: in Chad and Mongolia
+more of the road is gravel than not. The traffic drives the country's way, as much of it as Numbeo's traffic index
+says: swarms of scooters riding side by side in Vietnam, Indonesia and India; cars weaving across the lines, changing
+lanes on a whim and honking in India, Egypt or Nigeria; tractors on the country roads of Europe; road trains in the
+outback. The air is as clean or as dirty as Numbeo's pollution index has it, by country and for some eighty cities of
+their own: over Delhi, Kathmandu, Lagos or Cairo the haze thickens and browns, the sky pales and the colours fade, and
+litter lies by the road, more of it the dirtier the air (plastic bags everywhere; bags caught in thorn bushes in
+Africa and India, styrofoam boxes in Southeast Asia, smouldering heaps, black bin bags in Europe, a car wreck now and
+then), while Helsinki and Reykjavik stay clear. On about one stage in three a patrol car of the country's police waits
+at the roadside, in its own livery (a black-and-white cruiser in the United States, blue and yellow checks in Britain,
+a carabinieri car in Italy, green and white in Chile, a white jeep in India and some thirty more): past it too fast
+and it gives chase with its lights and siren (the long wail, or the two tones in Europe). Get 400 m ahead and you have
+escaped (+2500); let it pull up beside you and the fine is five seconds (POLICE in the settings turns them off); hold
+B (the right stick pressed in) to look back. The cockpit camera puts you in the driver's seat, on the left or, where
+they keep left, on the right (it slides over at the border), behind a turning wheel and live dials, with what the
+country's drivers hang from the mirror or stand on the dashboard: fuzzy dice in America, a nodding dog in Germany, a
+beckoning cat in Japan, marigolds in India, jasmine in Thailand, a red knot in China, pompoms in Mexico, a blue eye
+charm in Turkey, a dashcam in Russia, a koala in Australia. Early on the first stage and on two of three after it a
+hitchhiker waits by the road, thumb out, under a bobbing pink arrow that shows 600 m ahead (and as a pink dot on the
+minimap): slow down beside them and they get in with a hello in their language, then take them to the next place
+before their patience runs out (+3000 and five seconds, and their thanks: DANKE, ARIGATO, SHUKRAN, ASANTE ...); too
+slow and they get out at the roadside. Sometimes it is a courier job instead: a courier with a fragile parcel for the
+next place (hit nothing on the way, or it breaks), a paramedic with an organ for the hospital at the next checkpoint
 (hurry), or a police officer whose car was just stolen: catch the thief by staying close beside or behind it for a
-moment before it reaches the next checkpoint.
-Now and then there is something to see (data/spectacles.txt): an airliner coming in to land low across the road near
-the big airports and over the Caribbean islands, two fighter jets roaring overhead in the deserts of the American west
-and the Emirates, hot-air balloons over Cappadocia, Bagan, Luxor and the Serengeti, a container ship on the Panama Canal
-or off Singapore, an airship over southern Germany.
-In half the stages of regions with a fast train, and in one of six in their towns (data/trains.txt: the Shinkansen, the
-TGV, the ICE, the AVE, the Frecciarossa, the KTX and 13 more), a viaduct runs beside the road for a few kilometres, out of a
-stone portal and into another, and the train races you along it: it starts just ahead and speeds up to its top speed
-(at most 93 % of your car's). Pass its nose before the stretch ends for +4000 and five seconds.
-Elsewhere the railway runs on the ground beside the road: out of one tunnel and into another, kilometres apart, on its
-bank of stones with sleepers, signals and halts, and overhead wires where the country has them. The trains are those of
-the region: long freight trains in Kansas and Kazakhstan, the Indian Pacific across the Nullarbor, country railcars in Japan, the black steam engine of the
-Harz, the little trains of Darjeeling; one passes about once a minute. A place no railway reaches has none.
-On two stages in three a local hero turns up beside you before a checkpoint, in a car of your class, and challenges you to the next
-one in their language (WETTEN, DASS NICHT? / SHOUBU DA! / EAT MY DUST!). Beat them there for +5000 and five seconds and a
-grumble (MIST! / KUSO!); let them win and they taunt you (LAHME ENTE! / OSOI! / SUNDAY DRIVER!). What everyone says,
-and the heroes' first names, are in data/phrases.txt.
-Every few kilometres an ambulance or a fire engine of the country comes along on a run, lights flashing and siren
-going: yellow and green checks in Britain, day-glo red stripes in Germany, the red crescent in the Gulf, a red pumper
-in the United States. The traffic ahead of it pulls over; keep out of its way when it overtakes and you earn +1000.
-Landmarks stand where they belong, once per stage: Big Ben and Tower Bridge,
-the Arc de Triomphe, the Colosseum and St Peter's, the Leaning Tower, the Sagrada Familia, Neuschwanstein, the
-Brandenburg Gate, the Acropolis, St Basil's, the Christ the Redeemer and Cristo Rei statues, the Statue of Liberty,
-the Opera House, the Petronas Towers, the Space Needle, the Capitol and the Washington Monument, the HOLLYWOOD sign,
-the Sphinx, the Colossi of Memnon, Borobudur, Harbin's ice castle, the burning crater of Darvaza, Great Zimbabwe,
-Bled's island church and the torii of Miyajima in the sea, and over a hundred and fifty more built from the data files:
-the Eiffel Tower, Cologne Cathedral, the Elbphilharmonie, the Wartburg and the Frauenkirche, the Gateway Arch, the
-Golden Gate, the Alamo, Mount Rushmore and Devils Tower, the CN Tower and the Chateau Frontenac, the Matterhorn, the
-Pont du Gard and Carcassonne, the Taj Mahal, the Golden Temple and the Statue of Unity, the Terracotta Army and the
-Leshan Buddha, Himeji Castle and the Skytree, the Motherland Calls and Kizhi, the Hagia Sophia, Petra, Abu Simbel,
-Machu Picchu, Shwedagon, Djenne's mud mosque, Preikestolen and many more. RANDOM TOUR leaps instead of driving on: after
-every stage the road forks to two countries drawn at random, each in another part of the world, and never one the round
-has been to; between landmasses comes the sea floor, a ferry or the car train. The round goes on from run to run (the
-stage line counts it, 37 / 202 COUNTRIES) until every country is done, and then the next begins. ALL MIXED shuffles every biome, the twelve
-that are not on the map included: Night Metro, Storm Marsh, Neon Horizon, Neon Rain, Dawn Expressway, Lunar Highway (low gravity),
-Red Planet, Crystal Desert, Fungal Glade, Cloud Highway, Pumpkin Hollow and Total Eclipse.
+moment before it reaches the next checkpoint. Now and then there is something to see (data/spectacles.txt): an
+airliner coming in to land low across the road near the big airports and over the Caribbean islands, two fighter jets
+roaring overhead in the deserts of the American west and the Emirates, hot-air balloons over Cappadocia, Bagan, Luxor
+and the Serengeti, a container ship on the Panama Canal or off Singapore, an airship over southern Germany. In half
+the stages of regions with a fast train, and in one of six in their towns (data/trains.txt: the Shinkansen, the TGV,
+the ICE, the AVE, the Frecciarossa, the KTX and 13 more), a viaduct runs beside the road for a few kilometres, out of
+a stone portal and into another, and the train races you along it: it starts just ahead and speeds up to its top speed
+(at most 93 % of your car's). Pass its nose before the stretch ends for +4000 and five seconds. Elsewhere the railway
+runs on the ground beside the road: out of one tunnel and into another, kilometres apart, on its bank of stones with
+sleepers, signals and halts, and overhead wires where the country has them. The trains are those of the region: long
+freight trains in Kansas and Kazakhstan, the Indian Pacific across the Nullarbor, country railcars in Japan, the black
+steam engine of the Harz, the little trains of Darjeeling; one passes about once a minute. A place no railway reaches
+has none. On two stages in three a local hero turns up beside you before a checkpoint, in a car of your class, and
+challenges you to the next one in their language (WETTEN, DASS NICHT? / SHOUBU DA! / EAT MY DUST!). Beat them there
+for +5000 and five seconds and a grumble (MIST! / KUSO!); let them win and they taunt you (LAHME ENTE! / OSOI! /
+SUNDAY DRIVER!). What everyone says, and the heroes' first names, are in data/phrases.txt. Every few kilometres an
+ambulance or a fire engine of the country comes along on a run, lights flashing and siren going: yellow and green
+checks in Britain, day-glo red stripes in Germany, the red crescent in the Gulf, a red pumper in the United States.
+The traffic ahead of it pulls over; keep out of its way when it overtakes and you earn +1000. Landmarks stand where
+they belong, once per stage: Big Ben and Tower Bridge, the Arc de Triomphe, the Colosseum and St Peter's, the Leaning
+Tower, the Sagrada Familia, Neuschwanstein, the Brandenburg Gate, the Acropolis, St Basil's, the Christ the Redeemer
+and Cristo Rei statues, the Statue of Liberty, the Opera House, the Petronas Towers, the Space Needle, the Capitol and
+the Washington Monument, the HOLLYWOOD sign, the Sphinx, the Colossi of Memnon, Borobudur, Harbin's ice castle, the
+burning crater of Darvaza, Great Zimbabwe, Bled's island church and the torii of Miyajima in the sea, and over a
+hundred and fifty more built from the data files: the Eiffel Tower, Cologne Cathedral, the Elbphilharmonie, the
+Wartburg and the Frauenkirche, the Gateway Arch, the Golden Gate, the Alamo, Mount Rushmore and Devils Tower, the CN
+Tower and the Chateau Frontenac, the Matterhorn, the Pont du Gard and Carcassonne, the Taj Mahal, the Golden Temple
+and the Statue of Unity, the Terracotta Army and the Leshan Buddha, Himeji Castle and the Skytree, the Motherland
+Calls and Kizhi, the Hagia Sophia, Petra, Abu Simbel, Machu Picchu, Shwedagon, Djenne's mud mosque, Preikestolen and
+many more. RANDOM TOUR leaps instead of driving on: after every stage the road forks to two countries drawn at random,
+each in another part of the world, and never one the round has been to; between landmasses comes the sea floor, a
+ferry or the car train. The round goes on from run to run (the stage line counts it, 37 / 202 COUNTRIES) until every
+country is done, and then the next begins. ALL MIXED shuffles every biome, the twelve that are not on the map
+included: Night Metro, Storm Marsh, Neon Horizon, Neon Rain, Dawn Expressway, Lunar Highway (low gravity), Red Planet,
+Crystal Desert, Fungal Glade, Cloud Highway, Pumpkin Hollow and Total Eclipse.
 
 Weather fronts pass over the tour (Settings > WEATHER): showers, fog banks and thunderstorms in temperate places,
 downpours in the tropics, snow showers in the cold and the mountains, sandstorms in the deserts. They are announced a
 little ahead, last a kilometre or two, and wet, snowy or sandy roads hold less. In the rain the road turns into a dark
 mirror (the cars, the trees and the street lamps stand in it), puddles gather, and over 100 km/h the tyres float on
-them: AQUAPLANING, hardly any grip until they find the road again. In the snow grey slush lies in blotches and sprays up
-behind the car. In South and Southeast Asia every other tropical front is the monsoon: a downpour, and stretches where
-the road is flooded from edge to edge (fountains of water, a little drag, aquaplaning at speed). Fog lies low in the
-valleys of the temperate and cold places at dawn and dusk and in fog banks; over the deserts on clear days dust devils
-whirl beside the road, and where it is hot the air shimmers over the asphalt at the horizon. TIME OF DAY keeps each place's own light
-by default; TOUR CLOCK lets the sun follow the time zones (morning wherever the run starts, an hour more every ten
-kilometres, and the longitude of each place on top: east of you it is already evening); DAWN, DAY, DUSK and NIGHT fix
-the hour. Every place sounds like itself: the surf on the shore it lies on, wind over deserts and mountains, insects
-and birds in the tropics, the hum and horns of a city, rain on the car, the joints of a bridge and the engine echoing
-in a tunnel. Sirens and horns are Doppler-shifted, higher as they come nearer and lower as they go, and the rush of a
-car going past is the higher the faster you pass it.
+them: AQUAPLANING, hardly any grip until they find the road again. In the snow grey slush lies in blotches and sprays
+up behind the car. In South and Southeast Asia every other tropical front is the monsoon: a downpour, and stretches
+where the road is flooded from edge to edge (fountains of water, a little drag, aquaplaning at speed). Fog lies low in
+the valleys of the temperate and cold places at dawn and dusk and in fog banks; over the deserts on clear days dust
+devils whirl beside the road, and where it is hot the air shimmers over the asphalt at the horizon. TIME OF DAY keeps
+each place's own light by default; TOUR CLOCK lets the sun follow the time zones (morning wherever the run starts, an
+hour more every ten kilometres, and the longitude of each place on top: east of you it is already evening); DAWN, DAY,
+DUSK and NIGHT fix the hour. Every place sounds like itself: the surf on the shore it lies on, wind over deserts and
+mountains, insects and birds in the tropics, the hum and horns of a city, rain on the car, the joints of a bridge and
+the engine echoing in a tunnel. Sirens and horns are Doppler-shifted, higher as they come nearer and lower as they go,
+and the rush of a car going past is the higher the faster you pass it.
 
 The seasons (Settings > SEASONS: AS TODAY by the date, AS YOU TRAVEL a year every 400 km, or OFF) reach the temperate
 and cold places: in autumn the broadleaf trees, bushes, hedges and vines turn orange, red and gold, the fields to
@@ -405,11 +408,12 @@ are bare and it snows; in spring the green is fresh, some trees blossom and peta
 place's real climate (monthly temperature and rain of thirty years, `climate.txt`): snow lies where the air stayed
 below freezing, so the south turns the year round by itself and Patagonia is white in July, while the tropics and the
 deserts keep their one look. The showers follow the rain of the month as well: hardly any in the dry season of Mumbai,
-a monsoon in July, snow in the Alps in January where the same road sees rain in July. On their dates the festivals come: Holi in India with bunting
-and colour in the air, the carnival in Brazil, red lanterns for the Lunar New Year in China, Taiwan, Vietnam, Korea,
-Singapore and Malaysia, Diwali with lights along the road and fireworks at night, Christmas markets with stalls, fairy
-lights and trees in Germany, Austria, Switzerland, Czechia and Alsace, the Oktoberfest's tents in Bavaria, fireworks
-everywhere at New Year and the northern lights in the far north from autumn to spring.
+a monsoon in July, snow in the Alps in January where the same road sees rain in July. On their dates the festivals
+come: Holi in India with bunting and colour in the air, the carnival in Brazil, red lanterns for the Lunar New Year in
+China, Taiwan, Vietnam, Korea, Singapore and Malaysia, Diwali with lights along the road and fireworks at night,
+Christmas markets with stalls, fairy lights and trees in Germany, Austria, Switzerland, Czechia and Alsace, the
+Oktoberfest's tents in Bavaria, fireworks everywhere at New Year and the northern lights in the far north from autumn
+to spring.
 
 Every country keeps its own rules of the road. Where they drive on the left (Britain and Ireland, Japan, India, Southeast
 Asia, Australia and the Pacific, southern and eastern Africa, much of the Caribbean) the slow traffic keeps left, cars
@@ -468,10 +472,10 @@ The next stage is the place you chose, and the tour goes on from there.
 
 Where two places lie on different landmasses (the continents, Britain, Ireland, Iceland, Japan's islands, Sicily,
 Zanzibar, the Caribbean, the Pacific and every other island) and no land joins them (data/landlinks.txt: Africa and
-Eurasia meet at Sinai), a stage on the sea floor lies between them, a third as long as one on land: a glass
-tunnel of steel ribs with a light in every crown, the light of the sea instead of the sun, marine snow drifting
-down. Over land as far as it goes, the tour crosses where the two lands come nearest (Hesse to Madagascar through
-Africa and over the Mozambique Channel), in the sea nearest that crossing's middle, forty-two of them, each with its own floor and its own
+Eurasia meet at Sinai), a stage on the sea floor lies between them, a third as long as one on land: a glass tunnel of
+steel ribs with a light in every crown, the light of the sea instead of the sun, marine snow drifting down. Over land
+as far as it goes, the tour crosses where the two lands come nearest (Hesse to Madagascar through Africa and over the
+Mozambique Channel), in the sea nearest that crossing's middle, forty-two of them, each with its own floor and its own
 life: the wreck of the Titanic in the North Atlantic, a U-boat in the Channel, the Christ of the Abyss in the Ligurian
 Sea, the Thistlegorm on the Red Sea reef, the ghost fleet of Chuuk, Yonaguni's stone terraces, a galleon in the
 Caribbean, a whale's skeleton on the sand. Shoals, sharks, hammerheads, whale sharks, humpbacks, orcas, dolphins,
@@ -631,15 +635,16 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 
 - `places/*.txt`: every place. `place ID | NAME | COUNTRY | SKY | REGION`, then one builder step per line: the light
   (`sun`, `fog`, `clouds`, `sky`, `ranges`, `rain`, `snow`, `look`, `light`), the ground (`land`, `verge`, `water`,
-  `fields`, `shine`, `road`, `kerbs`, `sand`), the land (`hills`, `sea`), the road (`drive`, `bends`, `posts`, `lamps`,
-  `gantries`, `rails`, `tunnels`, `bridges`), the things beside it (`p KIND chance nearest farthest`, painted with `c`,
-  varied with `v`, `pastel`, `floating`, `once`; `landmark NAME nearest farthest [scale]`; `scatter NAME ...` strews a
-  landmark shape), the mountain on its horizon (`peak`), a national park (`park`, `parkname`, `roam`; both in
-  `data/README.txt`), `like ID` to start from another place or a `template`, `drop KIND` to take a rule away, `island NAME`
-  for a place on an island of its own, `cobbles` for an old town, `namealone` for a town whose status is disputed (it is shown without a country), and for
-  the seas `underwater`, `swim NAME weight liftMin liftMax [min max] [circle]` (circle: round over the tube, as sharks do) and `crossing ferry|train`.
-  New places go into new files after the last one, so the numbers of the old ones (and the track codes that use them)
-  stay; the records keep places by their IDs.
+  `fields`, `shine`, `road`, `kerbs`, `sand`), the land (`hills`, `sea`), the road (`drive`, `bends`, `posts`,
+  `lamps`, `gantries`, `rails`, `tunnels`, `bridges`), the things beside it (`p KIND chance nearest farthest`, painted
+  with `c`, varied with `v`, `pastel`, `floating`, `once`; `landmark NAME nearest farthest [scale]`; `scatter NAME
+  ...` strews a landmark shape), the mountain on its horizon (`peak`), a national park (`park`, `parkname`, `roam`;
+  both in `data/README.txt`), `like ID` to start from another place or a `template`, `drop KIND` to take a rule away,
+  `island NAME` for a place on an island of its own, `cobbles` for an old town, `namealone` for a town whose status is
+  disputed (it is shown without a country), and for the seas `underwater`, `swim NAME weight liftMin liftMax [min max]
+  [circle]` (circle: round over the tube, as sharks do) and `crossing ferry|train`. New places go into new files after
+  the last one, so the numbers of the old ones (and the track codes that use them) stay; the records keep places by
+  their IDs.
 - `countries.txt`: each country's side of the road, vehicles, markings, signs, radio station, flag and landmass.
 - `traffic.txt`: the everyday cars of each region and country: the paints, and per `fleet:` or `country:` how often each
   body and paint comes, the share of lorries, that of the region's own models and that of the two-wheelers with their
@@ -656,24 +661,24 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `landmarks/*.txt` and `creatures/*.txt`: shapes in a small language (`00-language.txt` describes it): boxes, tapered
   boxes, columns, cones, rods, balls, domes, roofs, windows, arches, rings, repeated, turned and mirrored, and whole
   people, animals, car and bus bodies, wheels and hulls (`person`, `animal`, `car`, `busbody`, `wheel`, `hull` and
-  more). A vehicle shape with `drives` lines joins the moving traffic of the places its `home` lines name, with a share
-  in per cent, in town, country or both (`93-driving.txt`; together at most 35 per cent of a place's traffic). The
-  creatures swim round the undersea tunnels; the ferry, the car train, the festivals' stalls and tents and the regional
-  houses are shapes too. A block `part turn|nod|swing PX PY PZ AX AY AZ ... end` makes the primitives in it move about a pivot
-  and an axis (sails and wheels turn, a beam nods, a swing swings): near the road they move, far away they stand still.
-  A shape's `home` line may carry tags: a climate, `coast` or `inland`, `town` or `country`, `water`, `pastel`, `stand`,
-  a season, and for its placing `shore` (front out over the water), `climb` (up the slope behind it), `free` (turns as it
-  will) and `away` (its own water lies on its front side, so it turns its back to the road); a `coast` shape stands on
-  the sea side too, as far as its land goes.
+  more). A vehicle shape with `drives` lines joins the moving traffic of the places its `home` lines name, with a
+  share in per cent, in town, country or both (`93-driving.txt`; together at most 35 per cent of a place's traffic).
+  The creatures swim round the undersea tunnels; the ferry, the car train, the festivals' stalls and tents and the
+  regional houses are shapes too. A block `part turn|nod|swing PX PY PZ AX AY AZ ... end` makes the primitives in it
+  move about a pivot and an axis (sails and wheels turn, a beam nods, a swing swings): near the road they move, far
+  away they stand still. A shape's `home` line may carry tags: a climate, `coast` or `inland`, `town` or `country`,
+  `water`, `pastel`, `stand`, a season, and for its placing `shore` (front out over the water), `climb` (up the slope
+  behind it), `free` (turns as it will) and `away` (its own water lies on its front side, so it turns its back to the
+  road); a `coast` shape stands on the sea side too, as far as its land goes.
 - `festivals.txt`: the festivals, their dates and places and what they bring (bunting, lanterns, lights, lamps,
   stalls, tents, trees, confetti, fireworks, the aurora).
 - `climate.txt`: the climate of each place: twelve monthly mean temperatures and twelve monthly rain sums (NASA POWER
   30-year climatology, made by `world_data.py` in the WorldData tools); places without a line keep the seasons of their
   latitude.
 - `people.txt`: what people wear: the everyday clothes of the twelve regions of the world and of every country, the
-  traditional dress of countries and of some of their regions (with the share of the people who wear it), skin and hair for countries
-  and for regions of large ones, the headwear and loads; the format is described at its top. The pedestrians and the
-  riders of the two-wheelers are dressed from it.
+  traditional dress of countries and of some of their regions (with the share of the people who wear it), skin and
+  hair for countries and for regions of large ones, the headwear and loads; the format is described at its top. The
+  pedestrians and the riders of the two-wheelers are dressed from it.
 - `architecture.txt`: how the towns are built: KINDS | WHERE | SHAPES (| OPTION). It puts shapes of `landmarks/` in the
   place of the general buildings the places name (`ROW_HOUSES`, `FLAT_HOUSE`, `GLASS_TOWER`, `PANEL_BLOCK`,
   `SUPERTALL`), by country, region or place; WHERE is written as in `life.txt`, the most particular line counts. `lot=N`
@@ -687,9 +692,9 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `plates.txt`: the number plates: `plate | letters | code | visitors | never`, WHERE as in `life.txt`; the format is
   described at its top. Signs beyond the Latin letters are traced into `plate-glyphs.txt` by
   `tools/make_plate_glyphs.py`: run it after adding one.
-- `shops.txt`: the shops: the trades and the goods they put out, the words for them in each language, and how the shops of
-  a country look (signs, colours, awnings, doors, shutters). `shop-words.txt` holds the words as filled letters; it is
-  written by `tools/make_signs.py --shops`, run it after adding a word.
+- `shops.txt`: the shops: the trades and the goods they put out, the words for them in each language, and how the
+  shops of a country look (signs, colours, awnings, doors, shutters). `shop-words.txt` holds the words as filled
+  letters; it is written by `tools/make_signs.py --shops`, run it after adding a word.
 - `pavements.txt`: what the pavements of the towns are laid with: KIND | WHERE | COLOUR COLOUR (| `kerb=`, `size=`), from
   granite slabs and clinker to black and white waves, cement tiles and bare earth.
 - `walls.txt`: what a town house's end wall carries where it shows: windows, plain plaster, faded advertisements, murals,
@@ -701,42 +706,43 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `sounds.txt`: what can be heard in passing: SOUND | WHERE | PLACE | TIME | PER KM | LOUDNESS | REACH. The sounds are
   synthesised in `src/PlaceSynth.cpp` and `src/PlacePhrases.cpp`; `--sound-test` writes one to a file.
 - `verge.txt`: the plants of the verge and the water: grass tufts, wild flowers, heather, ferns, reeds, lilies, lotus,
-  papyrus. NAME | WHERE | MONTHS | LOOK | SHARE (| OPTION). WHERE is written as in `life.txt`, MONTHS is `all`, a month
-  (1 is January), a range (`5-7`, `11-2`) or a list; the options are `wet`, `above=N`, `below=N` and the climates `dry`,
-  `humid`, `mild`, `cool`. LOOK is a name of the table in `src/Verge.cpp`; SHARE is how thickly it grows (the shares of the
-  lines that fit a place and month add up; one is a full verge). They stand in the strip to about 10 m beyond the shoulder,
-  at most 300 to a chunk, and sway in the wind.
-- `fields.txt`: the farmland beside the road: WHERE | LAYOUT | LENGTH | DEPTH | SHARE | EDGE. The layouts are open, strips,
-  patchwork, hedged, polder, paddies, terraces, giant, pivot, oasis and alpine; the edges hedges, walls, ditches, bunds,
-  tracks, trees and fences. A `wild` line lists places without farmland.
+  papyrus. NAME | WHERE | MONTHS | LOOK | SHARE (| OPTION). WHERE is written as in `life.txt`, MONTHS is `all`, a
+  month (1 is January), a range (`5-7`, `11-2`) or a list; the options are `wet`, `above=N`, `below=N` and the
+  climates `dry`, `humid`, `mild`, `cool`. LOOK is a name of the table in `src/Verge.cpp`; SHARE is how thickly it
+  grows (the shares of the lines that fit a place and month add up; one is a full verge). They stand in the strip to
+  about 10 m beyond the shoulder, at most 300 to a chunk, and sway in the wind.
+- `fields.txt`: the farmland beside the road: WHERE | LAYOUT | LENGTH | DEPTH | SHARE | EDGE. The layouts are open,
+  strips, patchwork, hedged, polder, paddies, terraces, giant, pivot, oasis and alpine; the edges hedges, walls,
+  ditches, bunds, tracks, trees and fences. A `wild` line lists places without farmland.
 - `crops.txt`: what grows on the fields, in the same format as `verge.txt`: CROP | WHERE | MONTHS | LOOK | SHARE. The
   looks are listed at its top, from winter wheat to rice in four stages and the orchards in blossom, fruit and bare. A
   place's fields get the crops whose lines fit the place and the month, the particular lines (place, region, country)
   outweighing the general ones. Where a scene of `life.txt` brings its own crop the field keeps off it.
 - `farm.txt`: what stands on the farmland: farmsteads, barns, greenhouses, hop poles, bales, grain drying on mats, herds.
   SHAPE | WHERE | MONTHS | CROPS | CHANCE | SPOT.
-- `fieldwork.txt`: the work on the fields: WORK | WHERE | MONTHS | CROPS | CHANCE | MACHINE, from ploughing with a tractor
-  or an ox to the combine harvester and the tea pickers; and `machines.txt`: which of the twelve forms of tractor belongs
-  where, on the fields and on the road, in which paints.
+- `fieldwork.txt`: the work on the fields: WORK | WHERE | MONTHS | CROPS | CHANCE | MACHINE, from ploughing with a
+  tractor or an ox to the combine harvester and the tea pickers; and `machines.txt`: which of the twelve forms of
+  tractor belongs where, on the fields and on the road, in which paints.
 - `flora.txt`: which trees and shrubs grow where: `species` lines describe them (form, height, bark, leaves, blossom,
-  autumn), `p` lines say which species a place's trees are, `avenue` lines plant the roadside, `floor` lines the ground of
-  the woods and `bloom` lines the carpets of flowers.
-- `life.txt`: street and village life, one line per scene: what people DO in each country. KIND | WHERE | PLACE | SEASON |
-  CHANCE (| OPTION). The kinds are cafe tables, street food on low stools, tea houses, benches and bus stops in a town;
-  football, cricket, baseball, basketball, kites, petanque, tai chi, table tennis, sepak takraw, hurling and ice hockey on
-  a patch beside a village; anglers, washing, swimmers, a boat pushed out, cattle in the shallows and pilgrims bathing at the steps of a ghat at a shore; paddies, tea
-  picking, the grape harvest, hay making, shepherds and herders, sugar cane and cotton in the fields; chickens and dogs
-  in a village, washing lines, a flag on a pole in the garden and strings of bunting; and four that are not scenes of their own: the share of roadside stands that have a seller, of village
-  houses that carry a stork's nest, of the village dogs that roam free (they get up and run along beside the road when
-  the car passes close and slowly) and of the people on the verge who cycle, pedal a rickshaw or pull a cart. The
-  options are `fresh` and `sea` (the kind of water), `animal=NAME` and `option=NAME`, `wet` (not where the climate is
-  arid), `above=N` and `below=N` (only where the place's roads lie above or below N metres: tea grows in the hills,
-  paddies and cane in the lowlands); a test holds the chances that fit one place to 0.45 in all. WHERE
-  lists `fleet:NAME`, `country:NAME`, `region:COUNTRY/REGION`, `place:NAME`, `all`, `-country:NAME` and `-place:NAME`; SEASON is
-  `any`, `warm`, `cold` or a list; the chance is that of a cell of 60 m of road and side. The format is described at
-  its top. An environment variable tries it out: `SUNSTREAK_LIFE=football` (or several kinds with commas) bakes those
-  kinds in turn in every cell where they can stand, `SUNSTREAK_LIFE=off` bakes none, `SUNSTREAK_LIFE=list` prints where
-  the data's own scenes stand.
+  autumn), `p` lines say which species a place's trees are, `avenue` lines plant the roadside, `floor` lines the
+  ground of the woods and `bloom` lines the carpets of flowers.
+- `life.txt`: street and village life, one line per scene: what people DO in each country. KIND | WHERE | PLACE |
+  SEASON | CHANCE (| OPTION). The kinds are cafe tables, street food on low stools, tea houses, benches and bus stops
+  in a town; football, cricket, baseball, basketball, kites, petanque, tai chi, table tennis, sepak takraw, hurling
+  and ice hockey on a patch beside a village; anglers, washing, swimmers, a boat pushed out, cattle in the shallows
+  and pilgrims bathing at the steps of a ghat at a shore; paddies, tea picking, the grape harvest, hay making,
+  shepherds and herders, sugar cane and cotton in the fields; chickens and dogs in a village, washing lines, a flag on
+  a pole in the garden and strings of bunting; and four that are not scenes of their own: the share of roadside stands
+  that have a seller, of village houses that carry a stork's nest, of the village dogs that roam free (they get up and
+  run along beside the road when the car passes close and slowly) and of the people on the verge who cycle, pedal a
+  rickshaw or pull a cart. The options are `fresh` and `sea` (the kind of water), `animal=NAME` and `option=NAME`,
+  `wet` (not where the climate is arid), `above=N` and `below=N` (only where the place's roads lie above or below N
+  metres: tea grows in the hills, paddies and cane in the lowlands); a test holds the chances that fit one place to
+  0.45 in all. WHERE lists `fleet:NAME`, `country:NAME`, `region:COUNTRY/REGION`, `place:NAME`, `all`, `-country:NAME`
+  and `-place:NAME`; SEASON is `any`, `warm`, `cold` or a list; the chance is that of a cell of 60 m of road and side.
+  The format is described at its top. An environment variable tries it out: `SUNSTREAK_LIFE=football` (or several
+  kinds with commas) bakes those kinds in turn in every cell where they can stand, `SUNSTREAK_LIFE=off` bakes none,
+  `SUNSTREAK_LIFE=list` prints where the data's own scenes stand.
 - `upkeep.txt`: how clean or worn a place is: `walls KIND AMOUNT | WHERE` for soot, damp, peeling plaster and dust on the
   houses, `fresh PCT | WHERE` for the share of freshly painted ones, `cars PCT AMOUNT | WHERE` for the dirt on the cars.
   Without a line the program derives it from the air, the climate and the roads of the place.

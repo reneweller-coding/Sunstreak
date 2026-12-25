@@ -1,36 +1,44 @@
 # Sunstreak release notes
 
-## Next version (not released)
+## 1.5.0
 
 Nearly every city of more than a million people is on the tour now, large countries are divided into the regions they really
 have, and the oldest places of the game have got as much of their own as the newest.
 
-- **361 new cities, 805 towns in all:** nearly all cities of more than a million people, among them the holy cities of Mecca,
-  Medina, Karbala, Najaf and Qom, about ninety cities in China, and many more in India, Brazil, Russia,
-  Nigeria, Mexico and the United States. Each has houses, landmarks and a thing at its kerbs that no other town has, and a
-  skyline with its own towers.
-- **211 new regions:** Bangladesh has its tea hills, wetlands and river islands, Kazakhstan its steppes, canyons and salt lakes;
-  China, India, Russia, Iran, Iraq, Vietnam, Indonesia, Turkey, Canada, Australia and many more have new ones too. The tour
-  has 2,006 places. A journey right across it takes more stages than before, so its old best times do not compare.
-- **No place without something of its own:** in 1.4.0 304 landscapes showed nothing that did not stand elsewhere as well. Now
-  every landscape has at least two things that at most three other places in the world share, and every town at least four.
-  Yosemite, Bavaria, Banff, the Fuji country and hundreds more have their own farmhouses, rocks, wells, boats, stalls, plants
-  and animals.
-- **Railways:** the short piece of track in the middle of nowhere is gone. Lines run for kilometres from tunnel to tunnel with
-  their signals and halts, and carry the trains of the region: 96 kinds, from the freight trains of the prairie to steam in
-  the Harz. The first train passes soon after you reach the line. Where no railway runs there is none.
-- **Rocks that look grown:** crags, cliffs, granite domes, limestone towers and dunes are no longer heaps of boxes and balls.
-  Mount Rushmore has its four faces, the Buddha of Leshan sits in his cliff, and the karst of Ha Long and Guilin rises steep and
-  wooded.
-- **Traffic, dirt and air by region:** within the large countries the vehicles, the state of the road, the litter and the haze
-  differ by region and town, not only by country. They are plausible steps between the regions, not measured values.
+- **365 new cities, 809 towns in all:** nearly all cities of more than a million people, among them the holy cities of
+  Mecca, Medina, Karbala, Najaf and Qom, the last four capitals that were missing (Cardiff, Belfast, Nuuk and
+  Papeete), about ninety cities in China, and many more in India, Brazil, Russia, Nigeria, Mexico and the United
+  States. Each has houses, landmarks and a thing at its kerbs that no other town has, and a skyline with its own
+  towers.
+- **211 new regions:** Bangladesh has its tea hills, wetlands and river islands, Kazakhstan its steppes, canyons and
+  salt lakes; China, India, Russia, Iran, Iraq, Vietnam, Indonesia, Turkey, Canada, Australia and many more have new
+  ones too. The tour has 2,010 places. A journey right across it takes more stages than before, so its old best times
+  do not compare.
+- **No place without something of its own:** in 1.4.0 304 landscapes showed nothing that did not stand elsewhere as
+  well. Now every landscape has at least two things that at most three other places in the world share, and every town
+  at least four. Yosemite, Bavaria, Banff, the Fuji country and hundreds more have their own farmhouses, rocks, wells,
+  boats, stalls, plants and animals.
+- **Railways:** the short piece of track in the middle of nowhere is gone. Lines run for kilometres from tunnel to
+  tunnel with their signals and halts, and carry the trains of the region: 95 kinds, from the freight trains of the
+  prairie to steam in the Harz. The first train passes soon after you reach the line. Where no railway runs there is
+  none.
+- **Rocks that look grown:** crags, cliffs, granite domes, limestone towers and dunes are no longer heaps of boxes and
+  balls. Mount Rushmore has its four faces, the Buddha of Leshan sits in his cliff, and the karst of Ha Long and
+  Guilin rises steep and wooded.
+- **Traffic, dirt and air by region:** within the large countries the vehicles, the state of the road, the litter and
+  the haze differ by region and town, not only by country. They are plausible steps between the regions, not measured
+  values.
 - **Concrete roads** where roads are made of concrete, with their joints and their paler grey.
-- **Snow where snow lies:** the snow line follows the climate of the place. The Tibetan plateau is green in July, and Cusco and
-  La Paz have no snow by the road in their dry winter.
-- **Streets by day:** the light of the street lamps no longer whitens the road in daylight; it falls on it from dusk on.
+- **Snow where snow lies:** the snow line follows the climate of the place. The Tibetan plateau is green in July, and
+  Cusco and La Paz have no snow by the road in their dry winter.
+- **Streets by day:** the light of the street lamps no longer whitens the road in daylight; it falls on it from dusk
+  on.
 - **Place signs** in their own script for all new places that have one: 731 names.
-- **Less memory:** vehicles and trains are loaded only where they drive. In the places measured the game takes about a quarter
-  to two fifths less memory than 1.4.0, starts as fast and runs as fast.
+- **Less memory:** vehicles and trains are loaded only where they drive. In the places measured the game takes about a
+  quarter to two fifths less memory than 1.4.0, on a Windows PC and on a Steam Deck, starts about as fast and runs as
+  fast: on the Deck (75 % resolution, no shadows) Tokyo takes 2.9 ms a frame, Cairo
+  2.5 ms, the Black Forest and the Himalaya 2.2 ms.
+- **A larger program:** all these places are inside the one file, which is 52 MB now instead of 27.
 
 ## 1.4.0
 
