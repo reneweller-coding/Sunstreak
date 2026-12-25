@@ -12,13 +12,16 @@ have, and the oldest places of the game have got as much of their own as the new
 - **211 new regions:** Bangladesh has its tea hills, wetlands and river islands, Kazakhstan its steppes, canyons and salt lakes;
   China, India, Russia, Iran, Iraq, Vietnam, Indonesia, Turkey, Canada, Australia and many more have new ones too. The tour
   has 2,006 places. A journey right across it takes more stages than before, so its old best times do not compare.
-- **Hardly a place without something of its own:** in 1.4.0 304 landscapes showed nothing that did not stand elsewhere in their
-  country as well. Yosemite, Bavaria, Banff, the Fuji country and hundreds more have their own farmhouses, rocks, wells,
-  boats, stalls, plants and animals now.
+- **No place without something of its own:** in 1.4.0 304 landscapes showed nothing that did not stand elsewhere as well. Now
+  every landscape has at least two things that at most three other places in the world share, and every town at least four.
+  Yosemite, Bavaria, Banff, the Fuji country and hundreds more have their own farmhouses, rocks, wells, boats, stalls, plants
+  and animals.
 - **Railways:** the short piece of track in the middle of nowhere is gone. Lines run for kilometres from tunnel to tunnel with
   their signals and halts, and carry the trains of the region: 96 kinds, from the freight trains of the prairie to steam in
   the Harz. The first train passes soon after you reach the line. Where no railway runs there is none.
 - **Rocks that look grown:** crags, cliffs, granite domes, limestone towers and dunes are no longer heaps of boxes and balls.
+  Mount Rushmore has its four faces, the Buddha of Leshan sits in his cliff, and the karst of Ha Long and Guilin rises steep and
+  wooded.
 - **Traffic, dirt and air by region:** within the large countries the vehicles, the state of the road, the litter and the haze
   differ by region and town, not only by country. They are plausible steps between the regions, not measured values.
 - **Concrete roads** where roads are made of concrete, with their joints and their paler grey.
