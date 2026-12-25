@@ -109,7 +109,7 @@ place SANTA_FE | SANTA FE | USA | GOLDEN | NEW MEXICO
     posts 0
     p ROW_HOUSES 0.22 3 24
     c C8926A 8A5A40
-    p SHRUB 0.05 30 80
+    p SHRUB 0.05 30 80 1.9 1.9
     c 6A7A50
     p MESA 0.004 200 400
     c B07A5A

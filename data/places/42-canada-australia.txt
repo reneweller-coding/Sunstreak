@@ -108,7 +108,7 @@ roam emu 2 5 16 55 run 3
     bends 0.25 0.25 0.15
     p PILLAR 0.03 6 120 0.3 0.5
     c C8A060 C8A060
-    p SHRUB 0.15 2 80 0.4 0.6
+    p SHRUB 0.15 2 80 1.0 1.6
     c 8A9A60
     p KANGAROO 0.01 8 80
     landmark ROCK_PINNACLES 20 40

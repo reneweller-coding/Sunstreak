@@ -62,8 +62,8 @@ place SERRA_DA_ESTRELA | SERRA DA ESTRELA | PORTUGAL | ALPINE | GUARDA
     c 8E8880
     p ROCK 0.14 4 60
     c 9A948A
-    p SHRUB 0.1 5 60 0.4 0.8
-    c 9A9030
+    p SHRUB 0.1 5 60 1.0 1.6
+    c 60591D
     p PINE 0.07 25 150
     p COTTAGE 0.014 11 45
     scatter RG_BOULDER_PILE 0.09 8 60 0.7 1.6
@@ -144,7 +144,7 @@ place AKAMAS | AKAMAS | CYPRUS | GOLDEN | PAPHOS
     fields 0.2
     p PINE 0.1 14 150
     c 4A6630
-    p SHRUB 0.3 4 70 0.5 1
+    p SHRUB 0.3 4 70 1.0 1.9
     c 56682E
     p ROCK 0.08 4 60
     c B8A880
@@ -177,8 +177,8 @@ place KARST | SLOVENE KARST | SLOVENIA | GOLDEN | STANJEL
     c 8A7A30
     p PINE 0.08 16 150
     c 33502E
-    p SHRUB 0.1 6 60 0.5 0.9
-    c A0582A
+    p SHRUB 0.1 6 60 1.0 1.7
+    c 8B4C24
     p ROCK 0.07 4 40
     c A8A498
     p COTTAGE 0.028 10 45
@@ -271,8 +271,8 @@ place SOUTH_GREENLAND | SOUTH GREENLAND | GREENLAND | MORNING | NARSAQ
     fields 0.4
     p ROCK 0.1 4 70
     c 8A6A5E
-    p SHRUB 0.1 4 60 0.4 0.9
-    c 5A7438
+    p SHRUB 0.1 4 60 1.0 1.7
+    c 4F6631
     p GRASS_TUFT 0.25 2 30
     c A0A850
     p ICEBERG 0.025 50 400 0.5 1.6

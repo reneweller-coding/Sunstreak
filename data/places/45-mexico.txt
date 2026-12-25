@@ -359,8 +359,8 @@ place TAMAULIPAS | TAMAULIPAS | MEXICO | HAZE | TAMAULIPAS
     land 9AA060 8E9458 A09A6A
     drive 2 0.3 1.0 17
     bends 0.25 0.25 0.15
-    p SHRUB 0.2 2 80
-    c 7A8A50
+    p SHRUB 0.2 2 80 1.9 1.9
+    c 6C7B47
     p COW 0.02 10 120
     c 8A5A3A F2EEE0
     p RANCH_FENCE 0.2 4 4 1 1
@@ -477,7 +477,7 @@ place SONORA | SONORAN DESERT | MEXICO | DESERT | SONORA
     drive 2 0.15 1.0 17
     bends 0.25 0.25 0.2
     p CACTUS 0.12 4 120 1.0 1.6
-    p SHRUB 0.1 2 60
+    p SHRUB 0.1 2 60 1.9 1.9
     c 8A9060
     p MESA 0.005 150 400
     c A8704A

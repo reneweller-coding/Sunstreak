@@ -78,8 +78,8 @@ place SANI_PASS | SANI PASS | LESOTHO | ALPINE
     bends 1.0 1.0 1.0
     posts 0
     p ROCK 0.3 3 60
-    p SHRUB 0.2 2 50 0.5 0.8
-    c 8A8A50
+    p SHRUB 0.2 2 50 1.0 1.6
+    c 6D6D3F
     p RONDAVEL 0.008 10 80
     c 8A8278 9A8A5A
     p SHEEP 0.03 8 80
@@ -148,8 +148,8 @@ place CHAPMANS_PEAK | CHAPMANS PEAK | SOUTH AFRICA | NOON | WESTERN CAPE
     bends 0.8 0.7 0.5
     tunnels 0.15
     rails
-    p SHRUB 0.35 2 60 0.5 0.9
-    c 6A7A48
+    p SHRUB 0.35 2 60 1.0 1.7
+    c 546139
     p FLOWER_BUSH 0.06 2 30 0.5 0.8
     c E88A3A
     p PEAK 0.006 150 350 0.7 1.0

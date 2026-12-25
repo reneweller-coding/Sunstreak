@@ -87,8 +87,8 @@ place SANTORINI | SANTORINI | GREECE | NOON
     c FAFAF8 2A5AB8
     p ROUND_MILL 0.004 45 100
     v 1
-    p SHRUB 0.06 30 60 0.4 0.6
-    c 7A8A50
+    p SHRUB 0.06 30 60 1.0 1.6
+    c 637041
     scatter CYCLADIC_HOUSE 0.02 35 60
     c 2A5AA8
     landmark SANT_BLUE_DOMES 10 15
@@ -186,7 +186,7 @@ place DALMATIA | DALMATIAN COAST | CROATIA | NOON
     bridges 0.08 ARCH D8D4C8
     p ROCK 0.2 2 40
     p STONE_WALL 0.4 3 3 1 1
-    p SHRUB 0.2 2 50
+    p SHRUB 0.2 2 50 1.9 1.9
     c 6A7A50
     p OLIVE 0.05 5 60
     p ROW_HOUSES 0.02 8 60

@@ -207,7 +207,7 @@ place SKAGEN | SKAGEN | DENMARK | OVERCAST | NORTH JUTLAND
     fields 0.1
     p GRASS_TUFT 0.8 2 50
     c A0A258
-    p SHRUB 0.08 3 60 0.4 0.9
+    p SHRUB 0.08 3 60 1.0 1.7
     c 5E7048
     p PINE 0.02 30 150 0.5 0.8
     p DUNE 0.06 16 90 0.3 0.6
@@ -237,8 +237,8 @@ place BORNHOLM | BORNHOLM | DENMARK | NOON | BORNHOLM
     p BROADLEAF 0.08 12 150
     c 4E8440
     p BOULDER 0.09 5 60
-    p SHRUB 0.08 2 60 0.5 1
-    c 5E7E48
+    p SHRUB 0.08 2 60 1.0 1.9
+    c 4F6A3C
     p COTTAGE 0.018 10 90
     landmark RG_ROUND_CHURCH 30 90
     once 3

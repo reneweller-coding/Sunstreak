@@ -18,8 +18,8 @@ place ALBANIAN_RIVIERA | ALBANIAN RIVIERA | ALBANIA | NOON
     p FLAT_HOUSE 0.03 6 60
     c F0ECE0 B0583A
     p CYPRESS 0.05 4 60
-    p SHRUB 0.2 2 60
-    c 6A7A48
+    p SHRUB 0.2 2 60 1.9 1.9
+    c 58663C
     p SAILBOAT 0.008 60 250
     floating
     # --- Own L1

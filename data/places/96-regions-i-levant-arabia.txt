@@ -11,8 +11,8 @@ place JEBEL_NAFUSA | JEBEL NAFUSA | LIBYA | GOLDEN | NALUT
     fields 0.3
     p TERRACES 0.012 14 140
     p OLIVE 0.1 6 110
-    p SHRUB 0.1 2 60 0.4 0.8
-    c 7A7C4E
+    p SHRUB 0.1 2 60 1.0 1.6
+    c 6F7147
     p ROCK 0.05 3 80
     p PALM 0.008 10 90
     p ADOBE 0.022 10 90
@@ -61,8 +61,8 @@ place HARAZ | HARAZ MOUNTAINS | YEMEN | GOLDEN | MANAKHAH
     cliffs right 90 150 granite 8A7058 5A4838 gap 0.45
     fields 0.6
     p TERRACES 0.03 13 170
-    p SHRUB 0.1 2 60 0.4 0.8
-    c 6E7A40
+    p SHRUB 0.1 2 60 1.0 1.6
+    c 525B2F
     p ROCK 0.05 3 80
     p ADOBE 0.018 14 100
     p MOSQUE 0.0015 30 120
@@ -85,8 +85,8 @@ place HADHRAMAUT | HADHRAMAUT | YEMEN | GOLDEN | SEIYUN
     fields 0.35
     p DATE_PALM 0.05 6 80
     p PALM 0.1 6 110
-    p SHRUB 0.05 2 60 0.4 0.8
-    c 7E8252
+    p SHRUB 0.05 2 60 1.0 1.6
+    c 73774B
     p ADOBE 0.022 12 100
     p MOSQUE 0.002 30 120
     landmark RI_SHIBAM_BLOCK 100 160
@@ -111,8 +111,8 @@ place DHOFAR | DHOFAR | OMAN | MIST | SALALAH
     fields 0.25
     p BROADLEAF 0.05 8 150
     c 4E8440
-    p SHRUB 0.14 2 80 0.5 1
-    c 5A8A38
+    p SHRUB 0.14 2 80 1.0 1.9
+    c 406228
     p PALM 0.02 8 90
     p BANANA 0.02 6 40
     p CAMEL 0.012 6 90
@@ -139,8 +139,8 @@ place WAHIBA_SANDS | WAHIBA SANDS | OMAN | GOLDEN | SHARQIYAH
     c C08046
     p ACACIA 0.025 10 120
     c 6E7A44
-    p SHRUB 0.06 2 70 0.3 0.7
-    c 8A8456
+    p SHRUB 0.06 2 70 1.0 1.6
+    c 706C46
     p CAMEL 0.012 10 90
     p HUT 0.008 16 110
     landmark RI_WAHIBA_CAMP 45 130
@@ -164,8 +164,8 @@ place MUSANDAM | MUSANDAM | OMAN | NOON | KHASAB
     fields 0.02
     p ROCK 0.1 3 70
     p BOULDER 0.02 6 60
-    p SHRUB 0.05 2 60 0.3 0.7
-    c 7E8050
+    p SHRUB 0.05 2 60 1.0 1.6
+    c 717247
     p DATE_PALM 0.015 6 60
     p HOUSE 0.012 10 80
     p MOSQUE 0.0012 25 90
@@ -185,8 +185,8 @@ place NAJD | NAJD | SAUDI ARABIA | GOLDEN | QASSIM
     fields 0.4
     p DATE_PALM 0.08 6 90
     p PALM 0.08 8 130
-    p SHRUB 0.05 2 60 0.4 0.8
-    c 8A8A58
+    p SHRUB 0.05 2 60 1.0 1.6
+    c 74744A
     p ADOBE 0.02 10 90
     p MOSQUE 0.002 25 110
     landmark RI_NAJD_TOWER 60 130
@@ -231,8 +231,8 @@ place IRAQI_KURDISTAN | IRAQI KURDISTAN | IRAQ | MORNING | RAWANDUZ
     fields 0.3
     p OAK 0.1 7 130 0.5 0.9
     c 5E7A34
-    p SHRUB 0.12 2 70 0.5 1
-    c 748048
+    p SHRUB 0.12 2 70 1.0 1.9
+    c 5D6639
     p POPLAR 0.015 6 60
     p ROCK 0.05 3 80
     p HOUSE 0.016 12 90

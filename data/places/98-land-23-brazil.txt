@@ -7,7 +7,7 @@ place SERTAO | SERTAO | BRAZIL | DESERT | PERNAMBUCO
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
     fields 0.35
-    p SHRUB 0.3 3 130 0.6 1.2
+    p SHRUB 0.3 3 130 1.0 1.9
     p BROADLEAF 0.07 7 170 0.7 1.2
     p CACTUS 0.04 6 90 0.6 1.0
     p FENCE 0.25 4 4 1 1
@@ -174,7 +174,7 @@ place GOIAS | GOIAS | BRAZIL | GOLDEN | GOIAS
     bends 0.3 0.3 0.2
     fields 0.6
     p BROADLEAF 0.18 8 160 0.7 1.2
-    p SHRUB 0.08 6 80 0.6 1.0
+    p SHRUB 0.08 6 80 1.1 1.9
     p PALM 0.015 10 120
     p TERMITE_MOUND 0.03 7 60 0.6 1.1
     c A8603A

@@ -10,8 +10,8 @@ place RIF | RIF | MOROCCO | MORNING | CHEFCHAOUEN
     bends 0.65 0.6 0.55
     fields 0.35
     p OLIVE 0.1 6 110
-    p SHRUB 0.16 2 80 0.5 1
-    c 5E7038
+    p SHRUB 0.16 2 80 1.0 1.9
+    c 5A6B35
     p BROADLEAF 0.06 10 140
     c 4A6A30
     p PINE 0.05 16 180
@@ -34,8 +34,8 @@ place DRAA_VALLEY | DRAA VALLEY | MOROCCO | GOLDEN | ZAGORA
     fields 0.5
     water 6A7A5A
     p DATE_PALM 0.2 4 100
-    p SHRUB 0.04 2 60 0.4 0.8
-    c 7A8050
+    p SHRUB 0.04 2 60 1.0 1.6
+    c 71764A
     p HUT 0.022 12 80
     p MOSQUE 0.002 30 120
     landmark RG_DRAA_KASBAH 70 140
@@ -73,8 +73,8 @@ place SOUSS | SOUSS VALLEY | MOROCCO | GOLDEN | TAROUDANT
     fields 0.35
     p OLIVE 0.05 8 100
     p PALM 0.02 10 120
-    p SHRUB 0.07 3 70 0.4 0.8
-    c 7A8448
+    p SHRUB 0.07 3 70 1.0 1.6
+    c 707942
     p HUT 0.022 12 80
     p MOSQUE 0.002 30 120
     landmark RG_TAROUDANT_WALL 60 110
@@ -92,8 +92,8 @@ place KABYLIA | KABYLIA | ALGERIA | MORNING | TIZI OUZOU
     p OLIVE 0.14 5 120
     p BROADLEAF 0.1 8 140
     c 4A7034
-    p SHRUB 0.08 3 60 0.5 1
-    c 5A7038
+    p SHRUB 0.08 3 60 1.0 1.9
+    c 516532
     p PRICKLY_PEAR 0.012 5 30
     p COTTAGE 0.02 9 60
     p HUT 0.02 10 70
@@ -115,8 +115,8 @@ place HOGGAR | HOGGAR | ALGERIA | GOLDEN | TAMANRASSET
     p ROCK 0.08 3 90
     c 4A3630
     p ACACIA 0.012 8 120
-    p SHRUB 0.04 3 70 0.3 0.6
-    c 8A8450
+    p SHRUB 0.04 3 70 1.0 1.6
+    c 5A5634
     p PEAK 0.004 200 420
     c 5A4038 6A4A40
     p HUT 0.006 16 90
@@ -133,8 +133,8 @@ place MATMATA | MATMATA | TUNISIA | GOLDEN | GABES
     fields 0.15
     p OLIVE 0.06 8 110
     p DATE_PALM 0.015 8 90
-    p SHRUB 0.08 2 80 0.3 0.7
-    c 8A8450
+    p SHRUB 0.08 2 80 1.0 1.6
+    c 827C4B
     p ROCK 0.04 4 80
     c A88C68
     p HUT 0.02 12 80
@@ -172,7 +172,7 @@ place CHOTT_EL_DJERID | CHOTT EL DJERID | TUNISIA | HAZE | TOZEUR
     bends 0.1 0.1 0.02
     fields 0.04
     p DATE_PALM 0.015 20 140
-    p SHRUB 0.02 4 60 0.3 0.5
+    p SHRUB 0.02 4 60 1.0 1.6
     c 8A8660
     p HUT 0.003 20 100
     landmark RG_DJERID_TOWER 70 140
@@ -189,7 +189,7 @@ place FEZZAN | FEZZAN | LIBYA | GOLDEN | SABHA
     p DUNE 0.03 40 220
     c C89458 D4A266
     p DATE_PALM 0.07 5 90
-    p SHRUB 0.04 3 70 0.3 0.6
+    p SHRUB 0.04 3 70 1.0 1.6
     c 7A8048
     p HUT 0.016 12 80
     p MOSQUE 0.0015 30 120

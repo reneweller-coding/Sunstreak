@@ -8,7 +8,7 @@ place LA_LIBERTAD | MOCHE COAST | PERU | HAZE | LA LIBERTAD
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.15
     fields 0.3 8A9A50 B4945C 6E8C42
-    p SHRUB 0.07 4 70 0.4 0.8
+    p SHRUB 0.07 4 70 1.0 1.6
     c 7A8450
     p ROCK 0.03 5 90
     p DUNE 0.006 50 180
@@ -33,8 +33,8 @@ place AYACUCHO | AYACUCHO | PERU | GOLDEN | AYACUCHO
     fields 0.5 A89456 8A7A48 96924E
     p PRICKLY_PEAR 0.05 7 70
     p EUCALYPTUS 0.035 10 140
-    p SHRUB 0.1 4 60 0.4 0.9
-    c 7A7A3E
+    p SHRUB 0.1 4 60 1.0 1.7
+    c 686834
     p BOULDER 0.012 10 90
     p ADOBE 0.018 10 55
     p CHURCH 0.0012 30 120
@@ -80,8 +80,8 @@ place TARIJA | TARIJA | BOLIVIA | GOLDEN | TARIJA
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
     fields 0.45 A8885A 94905A B09462
-    p SHRUB 0.14 3 80 0.5 1
-    c 7E8452
+    p SHRUB 0.14 3 80 1.0 1.9
+    c 6B7045
     p ROCK 0.03 5 80
     p COTTAGE 0.018 10 55
     scatter RG_MOLLE 0.066 9 60

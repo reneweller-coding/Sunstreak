@@ -16,8 +16,8 @@ place ROUTE_66 | ROUTE 66 | USA | GOLDEN | ARIZONA
     p POLE 0.15 6 6 1 1
     p BILLBOARD 0.006 8 30
     p CACTUS 0.02 6 80
-    p SHRUB 0.15 2 60
-    c 9A9A6A
+    p SHRUB 0.15 2 60 1.9 1.9
+    c 88885E
     p MESA 0.006 100 300
     p WATER_TOWER 0.003 40 120
     c D8D8D8
@@ -67,7 +67,7 @@ roam coyote 1 2 15 50 run 2
     p DUNE 0.015 30 200
     c E0C8A0
     p ROCK 0.08 3 60
-    p SHRUB 0.05 3 60 0.4 0.6
+    p SHRUB 0.05 3 60 1.0 1.6
     c 9A9A70
     # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
     scatter WL_BIGHORN 0.013 10 30 1.1 1.3
@@ -92,8 +92,8 @@ roam roadrunner 1 2 14 30 run 1
     bends 0.35 0.3 0.3
     p JOSHUA_TREE 0.12 5 150
     p KOPJE 0.015 20 200
-    p SHRUB 0.1 2 60
-    c 9A9A70
+    p SHRUB 0.1 2 60 1.9 1.9
+    c 919169
     p ROCK 0.06 3 60
     # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
     scatter WL_BIGHORN 0.013 10 30 1.1 1.3
@@ -116,8 +116,8 @@ place BIG_SUR | BIG SUR | USA | MORNING | CALIFORNIA
     bends 0.8 0.65 0.7
     bridges 0.15 ARCH D8D4CC
     p REDWOOD 0.03 20 80
-    p SHRUB 0.3 2 60
-    c 7A8A58
+    p SHRUB 0.3 2 60 1.9 1.9
+    c 637047
     p BROADLEAF 0.04 4 60
     c 4E7A3A
     p SEA_STACK 0.01 40 200
@@ -235,8 +235,8 @@ roam bighorn 3 6 15 40 walk 1
     ranges B8604A D8906A 8
     drive 2 0.3 1.0 7
     bends 0.45 0.4 0.35
-    p SHRUB 0.1 2 60
-    c 8A9A6A
+    p SHRUB 0.1 2 60 1.9 1.9
+    c 77855B
     fog 0.00042
     gorge right 7 240 340 4 B04A28 EAC290 7A3222 D8844A river 3A8A80
     p PINE 0.04 4 60 0.5 0.8
@@ -265,8 +265,8 @@ roam pronghorn 3 7 18 70 run 1
     p BUTTE 0.006 80 300
     p MESA 0.004 100 300
     p ROCK 0.08 3 60
-    p SHRUB 0.08 2 60
-    c 8A9A6A
+    p SHRUB 0.08 2 60 1.9 1.9
+    c 6E7B55
     p PINE 0.03 4 60 0.4 0.6
     # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
     scatter WL_BIGHORN 0.014 10 30 1.1 1.3
@@ -308,8 +308,8 @@ place WEST_TEXAS | WEST TEXAS | USA | GOLDEN | TEXAS
     p WIND_PUMP 0.008 15 120
     p COW 0.03 10 120
     v 1
-    p SHRUB 0.15 2 60
-    c 8A9A60
+    p SHRUB 0.15 2 60 1.9 1.9
+    c 7D8B57
     p WINDMILL 0.01 60 300
     p FENCE 0.4 6 6 1 1
     p WATER_TOWER 0.002 40 150
@@ -553,8 +553,8 @@ place LA_FREEWAY | LOS ANGELES | USA | HAZE | CALIFORNIA
     p FLAT_HOUSE 0.08 6 60
     c F0E0C8 C85A3A
     pastel
-    p SHRUB 0.1 2 60
-    c 7A8A50
+    p SHRUB 0.1 2 60 1.9 1.9
+    c 647242
     landmark LA_CITY_HALL 60 80
     landmark LA_OBSERVATORY 50 65
     landmark OW_LA_UNION_STATION 40 60
@@ -572,8 +572,8 @@ place HOLLYWOOD | HOLLYWOOD HILLS | USA | GOLDEN | CALIFORNIA
     p WAX_PALM 0.12 2 30
     p FLAT_HOUSE 0.06 6 60
     c F4F2EA 4A4A50
-    p SHRUB 0.25 2 60
-    c 7A8048
+    p SHRUB 0.25 2 60 1.9 1.9
+    c 6E7341
     p GLASS_TOWER 0.006 150 300
     c 7A9AB0
     landmark OW_HOLLYWOOD_ROUND_TOWER 36 55
@@ -716,8 +716,8 @@ roam pronghorn 3 7 18 70 run 2
     c 5A5E66 F4F6FA
     p BISON 0.03 10 120
     p BARN 0.004 30 150
-    p SHRUB 0.3 2 80 0.4 0.7
-    c 9AA088
+    p SHRUB 0.3 2 80 1.0 1.6
+    c 707563
     p SPRUCE 0.08 20 150
     p RANCH_FENCE 0.2 6 6 1 1
     p CABIN 0.01 8 60
@@ -760,8 +760,8 @@ place SEDONA | SEDONA | USA | GOLDEN | ARIZONA
     p MONOLITH 0.006 150 400 0.6 1.0
     c B85A3A
     p BUTTE 0.006 100 300
-    p SHRUB 0.3 2 80
-    c 5E7A48
+    p SHRUB 0.3 2 80 1.9 1.9
+    c 4F673C
     p AGAVE 0.05 3 40
     p ADOBE 0.01 10 60
     c C8806A 8A5A44
@@ -1024,8 +1024,8 @@ place DALTON | DALTON HIGHWAY | USA | ARCTIC | ALASKA
     p PIPELINE 1.0 11 11 1 1
     p SPRUCE 0.08 6 150 0.5 0.8
     p MOOSE 0.01 10 100
-    p SHRUB 0.2 2 60
-    c 8A7A48
+    p SHRUB 0.2 2 60 1.9 1.9
+    c 76683D
     p WARNING_SIGN 0.003 1 1 1 1
     v 2
 

@@ -131,8 +131,8 @@ place YINCHUAN | YINCHUAN | CHINA | DESERT | NINGXIA
     pastel
     p POPLAR 0.04 5 45
     c 7A9A44
-    p SHRUB 0.05 8 80
-    c 8E8E52
+    p SHRUB 0.05 8 80 1.9 1.9
+    c 88884E
     scatter RG_VINE_BLOCK 0.006 12 50
     scatter OW_TAN_SHEEP 0.004 10 40
     scatter OW_GOJI_PICKERS 0.003 8 30

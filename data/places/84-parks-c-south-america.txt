@@ -299,7 +299,7 @@ roam rhea 2 4 18 55 walk 1
     c E0C88E
     p GRASS_TUFT 0.35 1 45
     c 8A9A50
-    p SHRUB 0.1 4 70 0.5 1
+    p SHRUB 0.1 4 70 1.0 1.9
     c 5E7E48
     p ROCK 0.05 3 60
     landmark POLONIO_LIGHTHOUSE 70 90 1.2

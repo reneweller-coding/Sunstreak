@@ -51,8 +51,8 @@ place ANDROY | ANDROY SPINY FOREST | MADAGASCAR | GOLDEN | ANDROY
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
     fields 0.15
-    p SHRUB 0.22 3 90 0.5 1.2
-    c 6E7A52
+    p SHRUB 0.22 3 90 1.0 1.9
+    c 646F4A
     p CACTUS 0.02 8 70
     c 6A8A58
     p BAOBAB 0.004 25 160 0.5 0.7
@@ -152,7 +152,7 @@ place KARAMOJA | KARAMOJA | UGANDA | GOLDEN | MOROTO
     bends 0.3 0.3 0.2
     fields 0.12
     p ACACIA 0.035 10 180
-    p SHRUB 0.12 3 80 0.4 0.9
+    p SHRUB 0.12 3 80 1.0 1.7
     c 8A8A54
     p GRASS_TUFT 0.3 1 60
     p HUT 0.031 12 100

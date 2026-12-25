@@ -90,7 +90,7 @@ place THARPARKAR | THARPARKAR | PAKISTAN | GOLDEN | SINDH
     fields 0.2
     p DUNE 0.008 50 220
     c C4985A
-    p SHRUB 0.12 2 90 0.5 1.0
+    p SHRUB 0.12 2 90 1.0 1.9
     c 7E8044
     p ACACIA 0.025 8 150 0.5 0.9
     p HUT 0.03 9 80
@@ -120,8 +120,8 @@ place BALOCHISTAN | BALOCHISTAN | PAKISTAN | GOLDEN | ZIARAT
     fields 0.2
     p ROCK 0.09 3 80
     c A89074
-    p SHRUB 0.07 2 60 0.4 0.7
-    c 7E8452
+    p SHRUB 0.07 2 60 1.0 1.6
+    c 72784A
     p CYPRESS 0.09 7 140 0.45 0.9
     c 35502E
     p HUT 0.018 10 70
@@ -201,8 +201,8 @@ place MUSTANG | MUSTANG | NEPAL | ALPINE | JOMSOM
     fields 0.15
     p ROCK 0.08 3 90
     c 9A8470
-    p SHRUB 0.04 2 60 0.3 0.6
-    c 8A8660
+    p SHRUB 0.04 2 60 1.0 1.6
+    c 787453
     p POPLAR 0.02 6 40 0.6 0.9
     c 7A9A40
     p HUT 0.022 9 60

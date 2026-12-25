@@ -27,8 +27,8 @@ place KAOKOLAND | KAOKOLAND | NAMIBIA | GOLDEN | KUNENE
     drive 2 0.2 0.95 5
     bends 0.4 0.35 0.3
     fields 0.03
-    p SHRUB 0.14 3 90 0.5 1.0
-    c 7A8040
+    p SHRUB 0.14 3 90 1.0 1.9
+    c 5C6130
     p ROCK 0.1 4 100 0.8 1.6
     c 8A5A40
     p BAOBAB 0.004 20 160
@@ -48,8 +48,8 @@ place DAMARALAND | DAMARALAND | NAMIBIA | GOLDEN | ERONGO
     fields 0.02
     p BOULDER 0.06 6 110 0.8 2.0
     c 9A4E30
-    p SHRUB 0.07 3 90 0.3 0.7
-    c A89E58
+    p SHRUB 0.07 3 90 1.0 1.6
+    c 6D6739
     p GRASS_TUFT 0.12 2 60
     c D8C070
     p HUT 0.003 12 70
@@ -69,7 +69,7 @@ place KATANGA | KATANGA | DR CONGO | HAZE | HAUT-KATANGA
     p TERMITE_MOUND 0.035 7 100 1.6 3.0
     p GRASS_TUFT 0.35 1 60
     c C4A850
-    p SHRUB 0.08 4 70 0.5 1
+    p SHRUB 0.08 4 70 1.0 1.9
     p HUT 0.016 9 60
     landmark RG_SMELTER_HEAP 150 220
     landmark RG_GIANT_ANTHILL 60 110
@@ -177,8 +177,8 @@ place MANDARA | MANDARA MOUNTAINS | CAMEROON | GOLDEN | RHUMSIKI
     p ROCK 0.09 5 100 0.8 1.8
     c 7A6A58
     p ACACIA 0.02 10 150
-    p SHRUB 0.06 4 80 0.4 0.8
-    c 76803C
+    p SHRUB 0.06 4 80 1.0 1.6
+    c 6B7436
     p HUT 0.016 10 70
     landmark RG_KAPSIKI_PEAK 140 220
     once 2

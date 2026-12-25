@@ -113,7 +113,7 @@ place BORNO | BORNO | NIGERIA | DESERT | BORNO
     bends 0.2 0.15 0.08
     fields 0.25
     p ACACIA 0.035 10 160
-    p SHRUB 0.05 6 80 0.5 0.9
+    p SHRUB 0.05 6 80 1.0 1.7
     c 8A8A50
     p HUT 0.03 10 60
     landmark FL_BOR_LAKE_BOATS 20 35
@@ -183,7 +183,7 @@ place LAGOON_COAST | LAGOON COAST | IVORY COAST | TROPICAL | GRAND-BASSAM
     fields 0.3
     p PALM 0.25 6 90
     p BANANA 0.02 7 40
-    p SHRUB 0.06 4 50 0.5 1
+    p SHRUB 0.06 4 50 1.0 1.9
     c 5E8E48
     p HUT 0.035 10 60
     scatter FL_LAG_COCONUTS 0.012 10 45

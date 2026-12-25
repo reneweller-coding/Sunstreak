@@ -8,7 +8,7 @@ place KARAKUM | KARAKUM DESERT | TURKMENISTAN | DESERT | DASHOGUZ
     bends 0.3 0.3 0.25
     fields 0
     p DUNE 0.01 45 220
-    p SHRUB 0.07 2 80 0.4 0.8
+    p SHRUB 0.07 2 80 1.0 1.6
     c 8A8A58
     p BUSH 0.02 6 70
     p HOUSE 0.01 12 80
@@ -31,8 +31,8 @@ place MERV | MERV OASIS | TURKMENISTAN | GOLDEN | MARY
     bends 0.25 0.25 0.1
     fields 0.6
     p POPLAR 0.035 9 70
-    p SHRUB 0.06 2 60 0.4 0.8
-    c 8A8A58
+    p SHRUB 0.06 2 60 1.0 1.6
+    c 7B7B4E
     p BROADLEAF 0.025 10 90
     c 5A8034
     p HOUSE 0.012 12 80
@@ -57,8 +57,8 @@ place KOPET_DAG | KOPET DAG | TURKMENISTAN | MORNING | AHAL
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
     fields 0.2
-    p SHRUB 0.16 2 80 0.5 1
-    c 7E8452
+    p SHRUB 0.16 2 80 1.0 1.9
+    c 71774A
     p ROCK 0.08 3 80
     p BROADLEAF 0.05 8 100
     c 6A8A42
@@ -85,8 +85,8 @@ place SURKHANDARYA | SURKHANDARYA | UZBEKISTAN | GOLDEN | SURKHANDARYA
     fields 0.35
     p BUSH 0.06 5 60
     p POPLAR 0.025 10 80
-    p SHRUB 0.07 2 60 0.4 0.8
-    c 8A8A58
+    p SHRUB 0.07 2 60 1.0 1.6
+    c 6E6E46
     p ROCK 0.02 6 80
     p HOUSE 0.014 12 80
     c C89058 A8402E

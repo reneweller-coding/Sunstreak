@@ -50,7 +50,7 @@ place MAIDUGURI | MAIDUGURI | NIGERIA | DESERT | BORNO
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    p SHRUB 0.03 4 50 0.5 1
+    p SHRUB 0.03 4 50 1.0 1.9
     c 8A8A50
     landmark FL_MDG_SHEHU_PALACE 20 30
     once 3
@@ -89,8 +89,8 @@ place SOKOTO | SOKOTO | NIGERIA | DESERT | SOKOTO
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    p SHRUB 0.025 4 60 0.5 1
-    c 9A8A50
+    p SHRUB 0.025 4 60 1.0 1.9
+    c 897B47
     landmark FL_SOK_SULTAN_PALACE 18 28
     once 3
     landmark FL_SOK_CENTRAL_MOSQUE 30 44

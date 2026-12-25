@@ -188,8 +188,8 @@ place KHAMIS_MUSHAIT | KHAMIS MUSHAIT | SAUDI ARABIA | MORNING | ASIR
     c DCC49C 8A3A2A
     pastel
     p CEDAR 0.05 6 120
-    p SHRUB 0.1 3 60
-    c 6A7A40
+    p SHRUB 0.1 3 60 1.9 1.9
+    c 5D6B38
     p ROCK 0.05 6 90
     c 7A6A58
     landmark FL_KM_DALLAH 14 24

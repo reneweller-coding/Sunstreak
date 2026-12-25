@@ -176,8 +176,8 @@ place SANTIAGO_DEL_ESTERO | SANTIAGO DEL ESTERO | ARGENTINA | HAZE | SANTIAGO DE
     drive 2 0.2 1.0 14
     bends 0.15 0.2 0.1
     p ACACIA 0.06 6 150
-    p SHRUB 0.15 2 80
-    c 7A8A50
+    p SHRUB 0.15 2 80 1.9 1.9
+    c 707F4A
     p COW 0.02 10 120
     c 8A5A3A F2EEE0
     p ADOBE 0.01 8 60
@@ -194,8 +194,8 @@ place CORDOBA_AR | SIERRAS DE CORDOBA | ARGENTINA | MORNING | CORDOBA
     hills 26 8 8
     drive 2 0.4 0.98 14
     bends 0.55 0.45 0.5
-    p SHRUB 0.15 2 80
-    c 7A8A50
+    p SHRUB 0.15 2 80 1.9 1.9
+    c 677443
     p CHURCH 0.004 40 150
     c F2F0EA C86A3A
     p COTTAGE 0.012 10 80
@@ -225,8 +225,8 @@ place SAN_LUIS_AR | SAN LUIS | ARGENTINA | GOLDEN | SAN LUIS
     bends 0.3 0.3 0.25
     p GRANITE_DOME 0.004 100 300 0.6 0.9
     c 9A8A7A
-    p SHRUB 0.15 2 80
-    c 7A8A50
+    p SHRUB 0.15 2 80 1.9 1.9
+    c 707F4A
     p HORSE 0.008 10 100
     p COTTAGE 0.01 8 60
     # --- Own L14
@@ -344,8 +344,8 @@ place CHACO_PROVINCE | IMPENETRABLE | ARGENTINA | HAZE | CHACO
     bends 0.25 0.25 0.1
     p ACACIA 0.1 6 150
     p CACTUS 0.03 4 80
-    p SHRUB 0.2 2 80
-    c 6A7A48
+    p SHRUB 0.2 2 80 1.9 1.9
+    c 627142
     p HUT 0.01 8 60
     # --- Own L14
     landmark OW_ALGIBE_RANCHO 12 30

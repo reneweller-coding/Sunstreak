@@ -43,8 +43,8 @@ roam ostrich 1 3 12 40 walk 1
     bends 0.3 0.3 0.25
     posts 0
     p ACACIA 0.04 12 200
-    p SHRUB 0.16 3 90 0.6 1.2
-    c 8A8A58
+    p SHRUB 0.16 3 90 1.0 1.9
+    c 555536
     p GRASS_TUFT 0.2 1 40
     c C8A860
     p TERMITE_MOUND 0.012 9 80
@@ -74,7 +74,7 @@ roam giraffe 1 4 18 55 walk 2
     bends 0.45 0.4 0.3
     posts 0
     p ACACIA 0.05 12 160
-    p SHRUB 0.14 3 80 0.5 1
+    p SHRUB 0.14 3 80 1.0 1.9
     c 8A8450
     p PALM 0.06 14 45
     p ROCK 0.02 8 80

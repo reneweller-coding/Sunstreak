@@ -47,8 +47,8 @@ parkname NATIONAL PARK
     gorge right 8 170 250 4 8A2E1A B0502C 4A2A26 963C24 river 2A8A78
     p GRASS_TUFT 0.3 1 60 0.8 1.3
     c C8B460
-    p SHRUB 0.08 2 60 0.4 0.8
-    c 7A8450
+    p SHRUB 0.08 2 60 1.0 1.6
+    c 4B5131
     p ROCK 0.08 3 60
     c 8A3A22
     landmark KARIJINI_WALL 60 110
@@ -73,8 +73,8 @@ parkname NATIONAL PARK
     posts 0
     p EUCALYPTUS 0.3 4 120
     c 6A8450
-    p SHRUB 0.2 2 80 0.5 1
-    c 5E7E48
+    p SHRUB 0.2 2 80 1.0 1.9
+    c 486137
     p ROCK 0.1 3 60 0.8 1.6
     c D8988A
     landmark FREYCINET_HAZARDS 150 230
@@ -98,8 +98,8 @@ parkname NATIONAL PARK
     posts 0
     p EUCALYPTUS 0.22 7 130 0.5 0.8
     c 8AA080
-    p SHRUB 0.25 2 80 0.4 0.8
-    c 6A7848
+    p SHRUB 0.25 2 80 1.0 1.6
+    c 637043
     p ROCK 0.12 3 80 1.0 2.0
     c 90928C
     p GRASS_TUFT 0.2 1 30
@@ -128,8 +128,8 @@ parkname NATIONAL PARK
     posts 0
     p GRASS_TUFT 0.45 1 60 0.9 1.5
     c C8A048
-    p SHRUB 0.15 2 80 0.4 0.8
-    c 5A6438
+    p SHRUB 0.15 2 80 1.0 1.6
+    c 515A32
     p ROCK 0.14 3 80 0.8 1.8
     c 4A3E3A
     landmark TONGARIRO_EMERALD 50 90
@@ -153,8 +153,8 @@ parkname NATIONAL PARK
     p TREE_FERN 0.18 3 60
     p BROADLEAF 0.32 6 130
     c 3E6E30
-    p SHRUB 0.2 2 60 0.5 1
-    c 5E7E48
+    p SHRUB 0.2 2 60 1.0 1.9
+    c 3A4E2C
     p ROCK 0.06 3 60
     c C0A486
     landmark SPLIT_APPLE_ROCK 22 45
@@ -181,7 +181,7 @@ parkname WILDLIFE SANCTUARY
     bends 0.3 0.3 0.05
     posts 0
     p PALM 0.35 3 90
-    p SHRUB 0.25 2 40 0.6 1.2
+    p SHRUB 0.25 2 40 1.0 1.9
     c 4E8A40
     landmark ATOLL_BEACON 40 80
     scatter ATOLL_SEABIRD_BUSH 0.014 10 30
@@ -202,7 +202,7 @@ parkname CONSERVATION AREA
     bends 0.3 0.3 0.05
     posts 0
     p PALM 0.35 3 90
-    p SHRUB 0.2 2 40 0.5 1
+    p SHRUB 0.2 2 40 1.0 1.9
     c 3E7A34
     p BANANA 0.04 4 40
     landmark JALUIT_MOTU 45 90

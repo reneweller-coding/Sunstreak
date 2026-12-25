@@ -14,8 +14,8 @@ place KAMCHATKA | KAMCHATKA | RUSSIA | MIST | FAR EAST
     bends 0.5 0.45 0.5
     p GEYSER 0.006 30 200
     p BIRCH 0.1 4 80
-    p SHRUB 0.2 2 60
-    c 6A8A50
+    p SHRUB 0.2 2 60 1.9 1.9
+    c 51693D
     p CABIN 0.008 14 80
     c 7A5A40 5A6A7A
     scatter RG_FISH_RACK 0.006 8 30 1 1

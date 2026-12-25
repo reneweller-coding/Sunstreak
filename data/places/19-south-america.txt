@@ -36,8 +36,8 @@ place PATAGONIA | PATAGONIA | ARGENTINA | ALPINE | CHUBUT
     p PEAK 0.006 250 500 1.2 1.6
     c 8A8A92 F4F6FA
     p GRASS_TUFT 0.3 1 60
-    p SHRUB 0.1 3 60
-    c 8A8A5A
+    p SHRUB 0.1 3 60 1.9 1.9
+    c 858557
     p COTTAGE 0.002 15 90
     # --- Own L13
     landmark OW_PAT_SHEARING_SHED 40 90
@@ -99,8 +99,8 @@ place ATACAMA | ATACAMA | CHILE | DESERT | ANTOFAGASTA
     drive 2 0.1 0.95 2
     bends 0.3 0.3 0.3
     p FLAMINGO 0.05 2 30
-    p SHRUB 0.05 3 60 0.4 0.6
-    c C8B060
+    p SHRUB 0.05 3 60 1.0 1.6
+    c 897942
     p LLAMA 0.01 15 120
     v 0
     # --- Country (package 101)
@@ -122,8 +122,8 @@ place ALTIPLANO | ALTIPLANO | BOLIVIA | ALPINE | ORURO
     p LLAMA 0.06 10 120
     p ADOBE 0.015 10 100
     c B8987A C8B070
-    p SHRUB 0.2 2 60 0.5 0.8
-    c C8B060
+    p SHRUB 0.2 2 60 1.0 1.6
+    c 887841
     scatter ANDEAN_HOUSE 0.04 7 70
     c C8A070 2A6A9A
     # --- Own L14
@@ -355,8 +355,8 @@ roam rhea 2 5 15 60 run 1
     p PEAK 0.004 250 500 1.0 1.4
     c 5A5450 F0F2F6
     p LLAMA 0.01 25 100
-    p SHRUB 0.3 2 80 0.4 0.7
-    c A89A58
+    p SHRUB 0.3 2 80 1.0 1.6
+    c 837845
     # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
     scatter WL_GUANACOS 0.02 10 30 1.1 1.3
     scatter WL_CONDORS_ROCK 0.013 11 35 1.1 1.3
@@ -408,8 +408,8 @@ place RUTA_40 | RUTA 40 | ARGENTINA | DESERT | SALTA
     drive 2 0.08 0.94 14
     bends 0.12 0.2 0.15
     posts 60
-    p SHRUB 0.35 2 150 0.3 0.6
-    c A89A58
+    p SHRUB 0.35 2 150 1.0 1.6
+    c 90844B
     p LLAMA 0.02 8 100
     p FENCE 0.3 8 8 1 1
     p COTTAGE 0.002 30 150
@@ -517,8 +517,8 @@ place CHACO | GRAN CHACO | PARAGUAY | HAZE | BOQUERON
     drive 2 0.08 0.86 14
     bends 0.15 0.2 0.0
     posts 0
-    p SHRUB 0.35 2 80
-    c 6A7A40
+    p SHRUB 0.35 2 80 1.9 1.9
+    c 62713B
     p PALM 0.1 6 150
     p BAOBAB 0.01 8 120 0.4 0.6
     p COW 0.03 8 100
@@ -581,7 +581,7 @@ place NAZCA | NAZCA DESERT | PERU | DESERT | ICA
     p DUNE 0.01 100 400 1.0 2.0
     c D8A070
     p ROCK 0.06 3 60
-    p SHRUB 0.02 2 40
+    p SHRUB 0.02 2 40 1.9 1.9
     c 7A8A48
     p ADOBE 0.01 8 60
     landmark OW_DESERT_VIEWING_TOWER 9 14
@@ -616,8 +616,8 @@ roam sealion 1 4 9 25 walk 1
     p TORTOISE 0.03 4 40 0.9 1.3
     p PRICKLY_PEAR 0.1 3 60 1.2 1.8
     p LAVA_ROCK 0.15 3 60
-    p SHRUB 0.15 2 60
-    c 7A8A48
+    p SHRUB 0.15 2 60 1.9 1.9
+    c 4B552C
     p FLAMINGO 0.006 8 11
     scatter WL_SEALIONS 0.014 10 30 1.1 1.3
     scatter WL_FLAMINGOS 0.012 11 35 1.1 1.3

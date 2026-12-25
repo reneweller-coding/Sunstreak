@@ -64,10 +64,10 @@ place KYZYLKUM | KYZYLKUM | UZBEKISTAN | GOLDEN | NAVOIY
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
     fields 0
-    p SHRUB 0.16 2 90 0.5 1.1
-    c 7E8460
-    p SHRUB 0.06 4 60 0.3 0.6
-    c A09460
+    p SHRUB 0.16 2 90 1.0 1.8
+    c 676C4E
+    p SHRUB 0.06 4 60 1.0 1.6
+    c 716944
     p DUNE 0.006 60 220
     c B8844E
     p HUT 0.006 12 90
@@ -89,7 +89,7 @@ place KARAKALPAKSTAN | KARAKALPAKSTAN | UZBEKISTAN | HAZE | MOYNAQ
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.1
     fields 0.2
-    p SHRUB 0.12 2 90 0.3 0.8
+    p SHRUB 0.12 2 90 1.0 1.6
     c 8A845A
     p REEDS 0.02 5 60
     c B0A060

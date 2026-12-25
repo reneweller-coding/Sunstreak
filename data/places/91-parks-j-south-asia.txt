@@ -51,8 +51,8 @@ roam peacock 2 4 9 20 walk 2
     p BROADLEAF 0.3 6 150 0.6 1.0
     c 8A8A30
     scatter BANYAN_TREE 0.006 14 60
-    p SHRUB 0.14 3 60 0.5 1.0
-    c 9A8A38
+    p SHRUB 0.14 3 60 1.0 1.9
+    c 7F722E
     p ROCK 0.05 3 60
     p GRASS_TUFT 0.3 1 30
     c C8AC50
@@ -115,8 +115,8 @@ roam boar 2 5 9 25 run 1
     p BROADLEAF 0.4 5 150 1.2 2.0
     c 58862C
     p BAMBOO 0.03 8 50
-    p SHRUB 0.12 3 40 0.5 0.9
-    c 4A7A2A
+    p SHRUB 0.12 3 40 1.0 1.7
+    c 3C6422
     p ROCK 0.03 3 30
     p FERN 0.1 1 20
     scatter WL_ELEPHANT_FAMILY 0.007 16 35 1.1 1.3
@@ -206,7 +206,7 @@ roam vulture 1 3 10 30 graze 1
     bends 0.45 0.4 0.35
     posts 0
     cliffs left 34 55 strata A88260 D0AC82 gap 0.45
-    p SHRUB 0.09 4 90 0.4 0.8
+    p SHRUB 0.09 4 90 1.0 1.6
     c 8A8A58
     p ROCK 0.06 3 80
     scatter HGL_HOODOOS 0.012 26 90 1.4 2.4
@@ -256,7 +256,7 @@ roam guineafowl 3 7 9 25 walk 1
     cliffs left 40 48 strata A85C38 E0AA74 gap 0.55
     p GRASS_TUFT 0.45 1 60 0.9 1.6
     c D8BC58
-    p SHRUB 0.05 3 80 0.4 0.8
+    p SHRUB 0.05 3 80 1.0 1.6
     c 7A8450
     p ROCK 0.05 3 80 1.0 2.2
     scatter ISL_MASSIF 0.006 70 200 0.6 1.1

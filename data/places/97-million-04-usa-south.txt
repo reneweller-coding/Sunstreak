@@ -39,7 +39,7 @@ place AUSTIN | AUSTIN | USA | MORNING | TEXAS
     c 7A9AB0 505860
     p OAK 0.12 3 40
     c 4E6A34
-    p SHRUB 0.05 2 30
+    p SHRUB 0.05 2 30 1.9 1.9
     scatter FOOD_TRUCK_POD 0.006 9 18
     scatter BBQ_SMOKER 0.005 6 20
     scatter FL_AUS_MOONTOWER 0.0015 14 40

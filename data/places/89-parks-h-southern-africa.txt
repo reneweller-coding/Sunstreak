@@ -22,8 +22,8 @@ roam giraffe 1 3 20 55 walk 1
     p DEAD_TREE 0.015 12 70
     p GRASS_TUFT 0.25 1 45
     p REEDS 0.08 14 40
-    p SHRUB 0.1 6 80 0.5 1
-    c 8A8040
+    p SHRUB 0.1 6 80 1.0 1.9
+    c 83793C
     scatter CHOBE_SWIM 0.012 24 40 1 1.2
     scatter WL_ELEPHANT_FAMILY 0.02 9 26 1.2 1.4
     scatter WL_BUFFALO_BIRDS 0.01 9 30 1.1 1.3
@@ -162,7 +162,7 @@ roam meerkat 3 7 9 16 run 1
     posts 0
     p GRASS_TUFT 0.35 1 60 0.8 1.3
     c D8C880
-    p SHRUB 0.06 4 80 0.4 0.8
+    p SHRUB 0.06 4 80 1.0 1.6
     c 9A9A60
     p ACACIA 0.012 14 150
     scatter RED_DUNE 0.025 30 90 0.8 1.3
@@ -216,8 +216,8 @@ roam vulture 1 2 14 30 walk 1
     bends 0.55 0.5 0.45
     posts 0
     p BROADLEAF 0.14 9 120 0.5 0.9
-    p SHRUB 0.15 3 70 0.5 1
-    c 4E7030
+    p SHRUB 0.15 3 70 1.0 1.9
+    c 3C5725
     p GRASS_TUFT 0.3 1 35
     c A8A850
     p ROCK 0.07 3 60
@@ -249,7 +249,7 @@ roam zebra 4 8 15 50 graze 1
     bends 0.4 0.35 0.35
     posts 0
     p BAOBAB 0.05 12 180 0.7 1.2
-    p SHRUB 0.18 3 90 0.6 1.3
+    p SHRUB 0.18 3 90 1.0 2.1
     c 667A38
     p GRASS_TUFT 0.3 1 45
     c C8AC60
@@ -279,7 +279,7 @@ roam wildebeest 4 9 16 55 graze 1
     p BROADLEAF 0.04 12 120 0.6 0.9
     c 6A7A34
     p DEAD_TREE 0.02 11 90
-    p SHRUB 0.08 4 80 0.5 1
+    p SHRUB 0.08 4 80 1.0 1.9
     c 7A7A40
     p GRASS_TUFT 0.35 1 45
     c D0B464

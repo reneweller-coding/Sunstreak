@@ -21,8 +21,8 @@ place KORDOFAN | KORDOFAN | SUDAN | GOLDEN | NORTH KORDOFAN
     c 7A8C54
     p GRASS_TUFT 0.18 1 50
     c D8B868
-    p SHRUB 0.05 2 70 0.4 0.8
-    c 8A8A50
+    p SHRUB 0.05 2 70 1.0 1.6
+    c 83834C
     p HUT 0.022 9 60
     c C8A458 A88A48
     landmark FL_KRD_WATER_BAOBAB 12 30
@@ -50,7 +50,7 @@ place RED_SEA_HILLS | RED SEA HILLS | SUDAN | NOON | RED SEA
     drive 2 0.2 0.95 5
     bends 0.4 0.4 0.35
     fields 0.05
-    p SHRUB 0.06 2 80 0.4 0.8
+    p SHRUB 0.06 2 80 1.0 1.6
     c 7E7E50
     p ROCK 0.1 3 90 0.6 1.8
     c 463A34
@@ -173,7 +173,7 @@ place NUGAAL | NUGAAL VALLEY | SOMALIA | GOLDEN | NUGAL
     drive 2 0.15 0.92 7
     bends 0.45 0.4 0.35
     fields 0.04
-    p SHRUB 0.14 2 80 0.5 1
+    p SHRUB 0.14 2 80 1.0 1.9
     c 7E8452
     p ROCK 0.07 3 80
     c D4C4A0

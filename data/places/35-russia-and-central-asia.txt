@@ -59,8 +59,8 @@ roam fox 1 1 14 40 walk 1
     bends 0.35 0.3 0.3
     road 9A8A70 9A8A70
     posts 0
-    p SHRUB 0.1 2 60
-    c 8A8A50
+    p SHRUB 0.1 2 60 1.9 1.9
+    c 81814B
     p HORSE 0.006 10 80
     gorge right 11 140 240 3 C86A40 A0503A D89058 A85A38 river 6A8A70
     scatter WL_GOATS 0.014 10 30 1.1 1.3

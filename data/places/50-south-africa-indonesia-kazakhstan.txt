@@ -64,8 +64,8 @@ place NAMAQUALAND | NAMAQUALAND | SOUTH AFRICA | NOON | NORTHERN CAPE
     drive 2 0.1 0.98 12
     bends 0.3 0.3 0.25
     p KOPJE 0.008 30 200
-    p SHRUB 0.1 2 60
-    c 8A9060
+    p SHRUB 0.1 2 60 1.9 1.9
+    c 6E734C
     p WIND_PUMP 0.004 20 120
     p COTTAGE 0.01 8 60
     landmark OW_NQ_CHURCH 60 120
@@ -265,7 +265,7 @@ place BAIKONUR | BAIKONUR | KAZAKHSTAN | DESERT | KYZYLORDA
     hills 2 0 0
     drive 2 0.1 1.0 22
     bends 0.08 0.1 0.05
-    p SHRUB 0.1 2 80
+    p SHRUB 0.1 2 80 1.9 1.9
     c 8A8A60
     p CAMEL 0.006 20 120
     p POWER_PYLON 0.01 40 150

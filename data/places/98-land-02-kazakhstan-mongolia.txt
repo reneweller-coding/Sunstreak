@@ -11,7 +11,7 @@ place ARAL_COAST | ARAL COAST | KAZAKHSTAN | HAZE | KYZYLORDA
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.15
     fields 0
-    p SHRUB 0.07 2 80 0.4 0.8
+    p SHRUB 0.07 2 80 1.0 1.6
     c 8A8A58
     p REEDS 0.03 6 50
     p HOUSE 0.012 12 80
@@ -41,8 +41,8 @@ place TURKISTAN | TURKISTAN | KAZAKHSTAN | GOLDEN | TURKISTAN
     p POPLAR 0.07 9 70
     p BROADLEAF 0.03 10 90
     c 5A8034
-    p SHRUB 0.05 2 60 0.4 0.8
-    c 8A8A58
+    p SHRUB 0.05 2 60 1.0 1.6
+    c 74744A
     p HOUSE 0.014 12 80
     c E8DCC0 9A4A3A
     landmark FL_YASAWI 70 140
@@ -125,8 +125,8 @@ place BALKHASH | LAKE BALKHASH | KAZAKHSTAN | NOON | KARAGANDA
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.15
     fields 0
-    p SHRUB 0.07 2 80 0.4 0.8
-    c 8A8A58
+    p SHRUB 0.07 2 80 1.0 1.6
+    c 7A7A4D
     p REEDS 0.08 5 40
     p HOUSE 0.01 12 70
     c D8D4C8 6A7078
@@ -156,8 +156,8 @@ place ATYRAU_DELTA | ATYRAU DELTA | KAZAKHSTAN | HAZE | ATYRAU
     p REEDS 0.3 4 80
     p BROADLEAF 0.03 9 100
     c 7A9248
-    p SHRUB 0.03 3 60
-    c 8A9068
+    p SHRUB 0.03 3 60 1.9 1.9
+    c 5C6045
     p HOUSE 0.012 12 70
     c 4A7A8A 9A9EA0
     landmark FL_SARAISHYK 40 90
@@ -179,7 +179,7 @@ place USTYURT | USTYURT PLATEAU | KAZAKHSTAN | DESERT | MANGYSTAU
     drive 2 0.2 0.96 5
     bends 0.25 0.2 0.1
     fields 0
-    p SHRUB 0.045 2 90 0.3 0.6
+    p SHRUB 0.045 2 90 1.0 1.6
     c 8C8A68
     p ROCK 0.02 4 90
     c C4BAA4

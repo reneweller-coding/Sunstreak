@@ -41,7 +41,7 @@ roam camel 2 5 25 70 walk 1
     verge B85A34
     drive 2 0.15 0.95 7
     bends 0.2 0.2 0.15
-    p SHRUB 0.3 2 60 0.5 0.8
+    p SHRUB 0.3 2 60 1.0 1.6
     c B8A85A
     p EUCALYPTUS 0.03 8 120
     p TERMITE_MOUND 0.03 4 80
@@ -77,8 +77,8 @@ place GREAT_OCEAN_ROAD | GREAT OCEAN ROAD | AUSTRALIA | MORNING | VICTORIA
     p SEA_STACK 0.02 40 200 1.0 1.6
     c D8A870
     floating
-    p SHRUB 0.3 2 50
-    c 6A8A50
+    p SHRUB 0.3 2 50 1.9 1.9
+    c 556F40
     p EUCALYPTUS 0.05 6 80
     p COTTAGE 0.01 8 60
     landmark OW_MEMORIAL_ARCH 12 20

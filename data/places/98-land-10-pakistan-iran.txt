@@ -10,7 +10,7 @@ place POTOHAR | POTOHAR PLATEAU | PAKISTAN | GOLDEN | PUNJAB
     fields 0.55
     p ACACIA 0.04 8 120
     c 6A7A3A
-    p SHRUB 0.1 8 80 0.5 1
+    p SHRUB 0.1 8 80 1.0 1.9
     c 6E7A40
     p HUT 0.03 10 70
     scatter FL_POT_RED_GULLY 0.006 10 36
@@ -37,7 +37,7 @@ place CHOLISTAN | CHOLISTAN | PAKISTAN | DESERT | PUNJAB
     bends 0.25 0.2 0.2
     fields 0.04
     p DUNE 0.05 20 160
-    p SHRUB 0.07 8 90 0.4 0.9
+    p SHRUB 0.07 8 90 1.0 1.7
     c 7E8450
     p HUT 0.016 10 60
     scatter FL_CHO_CAMEL_REST 0.006 8 24
@@ -118,7 +118,7 @@ place LORESTAN | LORESTAN | IRAN | MORNING | LORESTAN
     fields 0.3
     p OAK 0.1 10 130
     c 56682A
-    p SHRUB 0.07 8 80 0.5 1
+    p SHRUB 0.07 8 80 1.0 1.9
     c 8A8040
     p ROCK 0.07 8 80
     p HUT 0.025 10 60
@@ -143,7 +143,7 @@ place SISTAN | SISTAN | IRAN | DESERT | SISTAN AND BALUCHESTAN
     drive 2 0.2 0.95 5
     bends 0.2 0.15 0.15
     fields 0.08
-    p SHRUB 0.05 8 90 0.4 0.8
+    p SHRUB 0.05 8 90 1.0 1.6
     c 8E9070
     p DUNE 0.015 30 160
     p HUT 0.024 10 60
@@ -168,7 +168,7 @@ place MINAB | HORMOZGAN PALMS | IRAN | HAZE | HORMOZGAN
     bends 0.35 0.3 0.2
     fields 0.35
     p DATE_PALM 0.14 8 100
-    p SHRUB 0.05 8 60 0.4 0.8
+    p SHRUB 0.05 8 60 1.0 1.6
     c 7A8A50
     p HUT 0.028 10 60
     scatter FL_MIN_MANGO_TREE 0.008 9 26

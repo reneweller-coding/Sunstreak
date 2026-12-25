@@ -12,8 +12,8 @@ place KONKAN | KONKAN COAST | INDIA | TROPICAL | MAHARASHTRA
     fields 0.3
     p PALM 0.1 4 90
     p BANANA 0.03 8 40
-    p SHRUB 0.08 2 50 0.5 1
-    c 4E7E38
+    p SHRUB 0.08 2 50 1.0 1.9
+    c 436D30
     p BROADLEAF 0.06 10 120
     c 2E6A2A
     p HUT 0.045 9 60
@@ -195,8 +195,8 @@ place RAYALASEEMA | RAYALASEEMA | INDIA | GOLDEN | ANDHRA PRADESH
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
     fields 0.4
-    p SHRUB 0.14 3 80 0.5 1
-    c 7E8452
+    p SHRUB 0.14 3 80 1.0 1.9
+    c 646841
     p ROCK 0.05 6 90
     c A87458
     p ACACIA 0.02 10 120

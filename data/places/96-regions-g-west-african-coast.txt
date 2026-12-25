@@ -32,7 +32,7 @@ place SALOUM | SALOUM DELTA | SENEGAL | GOLDEN | FATICK
     p MANGROVE 0.18 2 30
     p PALM 0.05 6 120
     p BAOBAB 0.014 14 150
-    p SHRUB 0.08 3 60 0.4 0.9
+    p SHRUB 0.08 3 60 1.0 1.7
     c 6A7A48
     p BOAT 0.05 36 120
     c 2A6AC8 E0A820
@@ -52,7 +52,7 @@ place FERLO | FERLO | SENEGAL | HAZE | LINGUERE
     bends 0.2 0.2 0.1
     fields 0.12
     p ACACIA 0.035 10 170
-    p SHRUB 0.09 3 90 0.4 0.9
+    p SHRUB 0.09 3 90 1.0 1.7
     c 7A7A44
     p GRASS_TUFT 0.22 1 50
     c CCA84E

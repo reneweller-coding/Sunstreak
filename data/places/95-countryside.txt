@@ -41,7 +41,7 @@ place TSWAPONG | TSWAPONG HILLS | BOTSWANA | GOLDEN | CENTRAL
     bends 0.3 0.3 0.25
     fields 0.25
     p ACACIA 0.1 8 160
-    p SHRUB 0.2 2 80 0.5 1
+    p SHRUB 0.2 2 80 1.0 1.9
     c 7A8048
     p KOPJE 0.008 40 200
     p TERMITE_MOUND 0.02 6 60

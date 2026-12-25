@@ -116,8 +116,8 @@ place HARRAN | HARRAN PLAIN | TURKEY | GOLDEN | SOUTHEASTERN ANATOLIA
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.1
     fields 0.7
-    p SHRUB 0.04 3 60 0.4 0.7
-    c 8A8448
+    p SHRUB 0.04 3 60 1.0 1.6
+    c 6D6839
     p MOSQUE 0.001 30 100
     p HOUSE 0.012 11 60
     c B88454 9A6A3C

@@ -12,8 +12,8 @@ place COXS_BAZAR | COX'S BAZAR | BANGLADESH | TROPICAL | CHITTAGONG
     fields 0.3
     p PALM 0.12 4 90
     p BANANA 0.03 8 40
-    p SHRUB 0.06 2 50 0.5 1
-    c 5E8E48
+    p SHRUB 0.06 2 50 1.0 1.9
+    c 496F38
     p HUT 0.04 9 70
     p MOSQUE 0.002 25 90
     scatter FL_COX_JHAU 0.09 4 26 0.8 1.2

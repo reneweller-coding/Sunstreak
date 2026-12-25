@@ -42,8 +42,8 @@ place URAMAN | URAMAN | IRAN | GOLDEN | KURDISTAN
     c 5A7C34
     p OAK 0.05 15 160 0.5 0.8
     c 6A7A38
-    p SHRUB 0.1 2 60 0.4 0.8
-    c 787A46
+    p SHRUB 0.1 2 60 1.0 1.6
+    c 626439
     p ROCK 0.06 3 80
     p HOUSE 0.04 9 80
     p MOSQUE 0.001 30 120
@@ -69,8 +69,8 @@ place QESHM | QESHM | IRAN | HAZE | HORMOZGAN
     p BADLAND 0.008 40 220
     c B8A078
     p DATE_PALM 0.03 6 90
-    p SHRUB 0.07 2 60 0.3 0.7
-    c 7A8450
+    p SHRUB 0.07 2 60 1.0 1.6
+    c 757F4D
     p ACACIA 0.01 10 90 0.5 0.8
     c 6E7C48
     p MANGROVE 0.04 10 60
@@ -119,8 +119,8 @@ place ZAGROS | ZAGROS | IRAN | MORNING | BAKHTIARI
     p OAK 0.14 8 170 0.5 0.9
     c 5E7632
     p GRASS_TUFT 0.2 1 50
-    p SHRUB 0.08 2 60 0.4 0.8
-    c 7E8048
+    p SHRUB 0.08 2 60 1.0 1.6
+    c 636438
     p ROCK 0.06 3 80
     p ADOBE 0.006 18 100
     landmark RI_BAKHTIARI_TENT 22 80
@@ -235,8 +235,8 @@ place SYUNIK | SYUNIK | ARMENIA | GOLDEN | TATEV
     fields 0.4
     p OAK 0.07 8 160 0.6 1
     c 667434
-    p SHRUB 0.08 2 60 0.4 0.8
-    c 7A7C44
+    p SHRUB 0.08 2 60 1.0 1.6
+    c 6A6B3B
     p ROCK 0.06 3 80
     p COTTAGE 0.013 12 90
     p CHURCH 0.0008 40 150

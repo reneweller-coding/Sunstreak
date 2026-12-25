@@ -76,8 +76,8 @@ place VERDON | GORGES DU VERDON | FRANCE | NOON | PROVENCE
     tunnels 0.12
     rails
     bridges 0.1 ARCH D8D0BC
-    p SHRUB 0.35 2 60 0.6 1.0
-    c 6E7E48
+    p SHRUB 0.35 2 60 1.1 1.9
+    c 667543
     p CHALK_ROCK 0.02 10 120
     p OLIVE 0.04 6 60
     p FLOWER_BUSH 0.06 3 30 0.6 0.9
@@ -125,8 +125,8 @@ place CORSICA | CORSICA | FRANCE | NOON | CORSICA
     drive 2 0.4 0.97 6
     bends 0.85 0.75 0.7
     bridges 0.06 ARCH A8A098
-    p SHRUB 0.45 2 80 0.6 1.0
-    c 5E7040
+    p SHRUB 0.45 2 80 1.1 1.9
+    c 55663A
     p BOULDER 0.05 6 80
     p WATCHTOWER 0.004 30 120
     c B8A88A

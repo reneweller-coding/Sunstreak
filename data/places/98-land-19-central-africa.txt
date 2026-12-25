@@ -124,7 +124,7 @@ place BATEKE | BATEKE PLATEAU | CONGO | GOLDEN | PLATEAUX
     fields 0.07
     p GRASS_TUFT 0.675 1 90
     c DCD084
-    p SHRUB 0.03 10 90 0.4 0.8
+    p SHRUB 0.03 10 90 1.0 1.6
     c 6A7A38
     p HUT 0.015 10 50
     landmark FL_BTK_CIRQUE 50 100

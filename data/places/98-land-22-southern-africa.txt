@@ -71,7 +71,7 @@ place MAKGADIKGADI | MAKGADIKGADI PANS | BOTSWANA | NOON | CENTRAL
     fields 0.0
     p GRASS_TUFT 0.16 1 50
     c C8B46A
-    p SHRUB 0.02 10 80 0.3 0.6
+    p SHRUB 0.02 10 80 1.0 1.6
     c 9A9466
     p PALM 0.006 25 140
     p HUT 0.02 10 55
@@ -100,8 +100,8 @@ place GHANZI | GHANZI | BOTSWANA | GOLDEN | GHANZI
     fields 0.02
     p ACACIA 0.07 8 150
     c 7A7A36
-    p SHRUB 0.08 7 70 0.4 0.8
-    c 8A8440
+    p SHRUB 0.08 7 70 1.0 1.6
+    c 706B34
     p GRASS_TUFT 0.2 1 45
     c D4B462
     p TERMITE_MOUND 0.004 12 70
@@ -132,10 +132,10 @@ place KAROO | KAROO | SOUTH AFRICA | GOLDEN | WESTERN CAPE
     drive 2 0.2 0.95 5
     bends 0.25 0.25 0.1
     fields 0.02
-    p SHRUB 0.3 5 60 0.5 0.9
-    c 7E8460
-    p SHRUB 0.12 12 120 0.4 0.8
-    c 9A9A72
+    p SHRUB 0.3 5 60 1.0 1.7
+    c 6C7152
+    p SHRUB 0.12 12 120 1.0 1.6
+    c 707053
     p GRASS_TUFT 0.08 1 40
     c C8B478
     p ROCK 0.02 10 90

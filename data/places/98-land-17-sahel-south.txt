@@ -10,7 +10,7 @@ place DAMAGARAM | DAMAGARAM | NIGER | GOLDEN | ZINDER
     p GRANITE_DOME 0.004 90 260 0.2 0.4
     c 92725E
     p ACACIA 0.025 10 160
-    p SHRUB 0.07 3 80 0.4 0.8
+    p SHRUB 0.07 3 80 1.0 1.6
     c 8A8A50
     p HUT 0.022 10 60
     scatter FL_DMG_BOULDER_HOUSES 0.008 12 22
@@ -36,8 +36,8 @@ place ADER | ADER VALLEYS | NIGER | HAZE | TAHOUA
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
     fields 0.45 4A8A4A 6A9A50 8A5034
-    p SHRUB 0.12 3 80 0.4 0.9
-    c 6E7A40
+    p SHRUB 0.12 3 80 1.0 1.7
+    c 50592E
     p PALM 0.008 14 100
     p ACACIA 0.012 10 140
     p HUT 0.018 10 60
@@ -68,8 +68,8 @@ place TIBESTI | TIBESTI | CHAD | DESERT | TIBESTI
     fields 0.04
     p PILLAR 0.004 60 250 0.5 0.9
     c 4A3C36
-    p SHRUB 0.04 3 80 0.3 0.6
-    c 8A8A58
+    p SHRUB 0.04 3 80 1.0 1.6
+    c 727248
     p HUT 0.014 10 60
     scatter FL_TIB_DATE_BASKETS 0.006 8 12
     scatter FL_TIB_CAMEL_SALT 0.006 8 18
@@ -187,7 +187,7 @@ place LIPTAKO | LIPTAKO SAHEL | BURKINA FASO | HAZE | SAHEL
     fields 0.2 B8A858 C89A58
     p DUNE 0.012 45 180 0.5 0.9
     p ACACIA 0.03 9 160
-    p SHRUB 0.09 3 80 0.4 0.8
+    p SHRUB 0.09 3 80 1.0 1.6
     c 8A8A50
     p GRASS_TUFT 0.12 1 50
     c C8B060
@@ -285,8 +285,8 @@ place TAGANT | TAGANT | MAURITANIA | DESERT | TAGANT
     bends 0.4 0.35 0.35
     fields 0.04
     p DUNE 0.006 60 200 0.4 0.8
-    p SHRUB 0.05 3 80 0.3 0.7
-    c 8A8A58
+    p SHRUB 0.05 3 80 1.0 1.6
+    c 7D7D50
     p HUT 0.014 10 60
     scatter FL_TGT_DARK_BLOCKS 0.008 9 22
     scatter FL_TGT_DATE_SELLERS 0.006 8 11

@@ -8,8 +8,8 @@ place LOESS_PLATEAU | LOESS PLATEAU | CHINA | GOLDEN | SHAANXI
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.55
     fields 0.4
-    p SHRUB 0.1 2 80 0.5 1
-    c 7E8452
+    p SHRUB 0.1 2 80 1.0 1.9
+    c 787E4E
     p POPLAR 0.025 9 80
     p BROADLEAF 0.04 9 90 0.5 0.8
     c 6A8A38
@@ -68,8 +68,8 @@ place TURPAN | TURPAN | CHINA | DESERT | XINJIANG
     bends 0.35 0.3 0.2
     fields 0.4
     p POPLAR 0.05 9 60
-    p SHRUB 0.05 2 60 0.4 0.7
-    c 8A8A58
+    p SHRUB 0.05 2 60 1.0 1.6
+    c 79794D
     p HOUSE 0.012 12 80
     c C49864 8A6238
     landmark FL_TUR_EMIN_MINARET 55 110
@@ -99,7 +99,7 @@ place KASHGAR | KASHGAR | CHINA | GOLDEN | XINJIANG
     p POPLAR 0.2 7 30
     p BROADLEAF 0.03 10 80
     c 5A8432
-    p SHRUB 0.04 2 60 0.4 0.8
+    p SHRUB 0.04 2 60 1.0 1.6
     c 8A8A58
     p HOUSE 0.015 12 80
     c D0A870 6A4A2A

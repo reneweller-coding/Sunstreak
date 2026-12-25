@@ -53,8 +53,8 @@ place PONT_DU_GARD | PONT DU GARD | FRANCE | NOON | OCCITANIE
     bends 0.5 0.45 0.4
     p OLIVE 0.1 6 80
     p CYPRESS 0.06 4 60
-    p SHRUB 0.2 2 60
-    c 7A8A58
+    p SHRUB 0.2 2 60 1.9 1.9
+    c 6C7A4D
     p COTTAGE 0.01 10 80
     c E0D0B0 B0603A
     landmark PONT_DU_GARD 70 110 0.9
@@ -89,7 +89,7 @@ place NAVARRA | BARDENAS REALES | SPAIN | DESERT | NAVARRE
     c C8B48A
     p BADLAND 0.01 20 200
     c C0A880
-    p SHRUB 0.1 2 60
+    p SHRUB 0.1 2 60 1.9 1.9
     c 8A9060
     p COTTAGE 0.01 8 60
     # --- Country (package 101)

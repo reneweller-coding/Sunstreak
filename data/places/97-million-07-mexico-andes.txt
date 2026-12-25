@@ -60,7 +60,7 @@ place CHIHUAHUA | CHIHUAHUA | MEXICO | DESERT | CHIHUAHUA
     c C8A088 8A4438
     pastel
     p BROADLEAF 0.025 3 40
-    p SHRUB 0.05 6 60
+    p SHRUB 0.05 6 60 1.9 1.9
     p CACTUS 0.02 8 60
     scatter TACO_STAND 0.004 4 10
     scatter PALETA_CART 0.004 4 8
@@ -86,7 +86,7 @@ place TORREON | TORREON | MEXICO | DESERT | COAHUILA
     pastel
     p BROADLEAF 0.02 3 40
     p PALM 0.015 4 30
-    p SHRUB 0.04 8 60
+    p SHRUB 0.04 8 60 1.9 1.9
     p CACTUS 0.02 10 60
     scatter TACO_STAND 0.004 4 10
     scatter ELOTES_CART 0.005 4 8
@@ -110,7 +110,7 @@ place SALTILLO | SALTILLO | MEXICO | DESERT | COAHUILA
     pastel
     p PINE 0.03 10 80
     p BROADLEAF 0.03 3 40
-    p SHRUB 0.04 8 60
+    p SHRUB 0.04 8 60 1.9 1.9
     scatter TAMALE_POT 0.005 4 8
     scatter ELOTES_CART 0.004 4 8
     scatter NOPAL_ROWS 0.002 20 70
@@ -134,7 +134,7 @@ place SAN_LUIS_POTOSI | SAN LUIS POTOSI | MEXICO | DUSK | SAN LUIS POTOSI
     pastel
     p BROADLEAF 0.04 3 40
     p CACTUS 0.02 8 60
-    p SHRUB 0.02 10 60
+    p SHRUB 0.02 10 60 1.9 1.9
     scatter PLAZA_FOUNTAIN 0.005 8 16
     scatter ELOTES_CART 0.006 4 8
     scatter PALETA_CART 0.005 4 8

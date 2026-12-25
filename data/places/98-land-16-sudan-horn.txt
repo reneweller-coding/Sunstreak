@@ -47,8 +47,8 @@ place BARI_COAST | BARI COAST | SOMALIA | NOON | BARI
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
     fields 0.0
-    p SHRUB 0.05 2 70 0.4 0.8
-    c 7E8450
+    p SHRUB 0.05 2 70 1.0 1.6
+    c 787D4C
     p ROCK 0.1 3 90 0.6 1.7
     c 9A6A4C
     p BOAT 0.008 40 150
@@ -81,8 +81,8 @@ place OGADEN | OGADEN | ETHIOPIA | DESERT | SOMALI
     fields 0.08
     p ACACIA 0.07 8 160
     c 6A7A3A
-    p SHRUB 0.1 2 80 0.5 1
-    c 80804A
+    p SHRUB 0.1 2 80 1.0 1.9
+    c 5B5B34
     p TERMITE_MOUND 0.012 8 90
     c A84E28
     p GRASS_TUFT 0.08 1 50
@@ -181,8 +181,8 @@ place DENKALIA | RED SEA COAST | ERITREA | NOON | SOUTHERN RED SEA
     p ROCK 0.08 3 90 0.5 1.5
     c 2A2624
     p PALM 0.012 8 80
-    p SHRUB 0.04 2 60 0.4 0.7
-    c 8A8A58
+    p SHRUB 0.04 2 60 1.0 1.6
+    c 696943
     p BOAT 0.008 40 150
     c 3A8A6A F0F0F0
     p HUT 0.022 9 60

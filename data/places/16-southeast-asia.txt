@@ -284,8 +284,8 @@ roam pony 2 5 14 45 walk 1
     p VOLCANO_CONE 0.003 260 520 0.7 1.0
     c 5A5450 6E6862
     p GEYSER 0.006 200 400 2.5 3.0
-    p SHRUB 0.05 3 60
-    c 8A9A6A
+    p SHRUB 0.05 3 60 1.9 1.9
+    c 555F41
     p HORSE 0.02 10 80
     scatter WL_WATER_BUFFALO 0.014 10 30 1.1 1.3
     scatter WL_FALLEN_GIANT 0.012 11 35 1.1 1.3
@@ -469,7 +469,7 @@ place DILI | DILI | EAST TIMOR | NOON
     p FLAT_HOUSE 0.1 4 34
     c C8D8E8 A84C30
     p PALM 0.04 3 40
-    p SHRUB 0.04 45 90
-    c 7A8A48
+    p SHRUB 0.04 45 90 1.9 1.9
+    c 6F7D41
     landmark RA_DILI_PALACE 17 24
     landmark RA_DILI_BANYAN_SHORE 9 12

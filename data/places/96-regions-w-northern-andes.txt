@@ -13,8 +13,8 @@ place LA_GUAJIRA | LA GUAJIRA | COLOMBIA | GOLDEN | LA GUAJIRA
     c 5A7A40
     p ACACIA 0.035 8 120 0.5 0.8
     c 6E7A3E
-    p SHRUB 0.16 3 80 0.4 0.8
-    c 8A8A58
+    p SHRUB 0.16 3 80 1.0 1.6
+    c 78784C
     p ROCK 0.04 4 90
     p HUT 0.02 10 60
     scatter RG_CARDON_FENCE 0.18 7 11
@@ -130,7 +130,7 @@ place FALCON | MEDANOS DE CORO | VENEZUELA | GOLDEN | FALCON
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
     fields 0.05 C49C60 BC945A D0AA70
-    p SHRUB 0.08 4 60 0.4 0.8
+    p SHRUB 0.08 4 60 1.0 1.6
     c 7A8048
     p CACTUS 0.02 8 90
     c 5A7A40
@@ -157,8 +157,8 @@ place ECUADOR_COAST | ECUADOR COAST | ECUADOR | HAZE | MANABI
     fields 0.4 88A04E A09658 74903E
     p PALM 0.09 7 90
     p BANANA 0.06 6 50
-    p SHRUB 0.08 3 50 0.5 1
-    c 5E8E48
+    p SHRUB 0.08 3 50 1.0 1.9
+    c 507A3D
     p HUT 0.028 9 55
     scatter RG_CEIBO 0.022 13 50
     scatter RG_CACAO_MAT 0.025 7 12
