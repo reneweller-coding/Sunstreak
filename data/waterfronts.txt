@@ -486,3 +486,10 @@ place:KUNSHAN | canal | wall=9A9A94 coping=D8D6CC canal=20 boats=HARBOUR_SAMPAN
 place:TAIZHOU_JIANGSU | canal | wall=7E8A7E coping=B8BCB0 canal=24 boats=HARBOUR_SAMPAN
 place:JIANGYIN | harbour | boats=RIVER_CARGO_BARGE,HARBOUR_SAMPAN
 place:SUQIAN | promenade | rail=painted paint=2A6A5A tree=none boats=LAKE_ROWBOAT
+# --- Fill M36
+place:ZAOZHUANG | riverside | rail=balustrade tree=linden boats=HARBOUR_SAMPAN
+place:WEIHAI | harbour | rail=iron tree=cherry boats=HARBOUR_SAMPAN,FISHING_GOZZO
+place:RIZHAO | promenade | rail=painted width=8 beach tree=plane
+place:LIAOCHENG | promenade | rail=balustrade tree=linden boats=LAKE_ROWBOAT
+place:TANGSHAN | riverside | rail=iron tree=linden
+place:QINHUANGDAO | promenade | beach tree=cherry

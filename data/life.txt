@@ -571,3 +571,8 @@ boat_launch | place:PUTIAN, place:QUANZHOU | water | any | 0.08
 kites | place:BAOTOU, place:HOHHOT, place:LANZHOU | town | any | 0.03
 washing_line | place:GANZHOU | town | warm | 0.06
 tea_picking | place:SHANGRAO | field | spring, summer | 0.2
+
+# --- Fill M36
+anglers | place:ZAOZHUANG, place:WEIHAI, place:RIZHAO, place:LIAOCHENG, place:TANGSHAN, place:QINHUANGDAO | water | any | 0.07
+tai_chi | place:HEZE | town | any | 0.08
+tea_picking | place:RIZHAO | field | spring, summer | 0.15

@@ -368,3 +368,6 @@ fresh 88 | place:KUNSHAN, JIANGYIN, CHANGSHU
 fresh 82 | place:NANTONG, YANGZHOU, TAIZHOU_JIANGSU, YANCHENG
 walls dust 0.3 | place:XUZHOU
 walls damp 0.2 | place:HUAIAN
+
+# --- Fill M36
+fresh 90 | place:WEIHAI, place:RIZHAO

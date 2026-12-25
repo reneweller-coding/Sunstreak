@@ -614,3 +614,6 @@ erhu          | place:YANGZHOU, KUNSHAN | town | day,dusk | 0.80 | 0.55 | 200
 ship_horn     | place:HUAIAN, JIANGYIN | lake | any | 0.40 | 0.50 | 700
 seagulls      | place:YANCHENG | town,field | dawn,day,dusk | 0.80 | 0.40 | 300
 frogs         | place:KUNSHAN, TAIZHOU_JIANGSU, SUQIAN | town,lake | dusk,night | 1.00 | 0.45 | 180
+# --- Fill M36
+seagulls       | place:WEIHAI, place:RIZHAO, place:QINHUANGDAO | town,coast | dawn,day,dusk | 0.40 | 0.55 | 350
+ship_horn      | place:WEIHAI, place:QINHUANGDAO | town | any | 0.10 | 0.45 | 900
