@@ -1766,3 +1766,8 @@ sugar beet | place:GREATER_POLAND | 6-10 | sugar_beet | 0.30
 black earth | place:BARAGAN | all | ploughed | 0.60
 ripe wheat | place:BARAGAN | 6-7 | wheat | 0.50
 maize | place:BARAGAN | 7-9 | maize | 0.40
+# --- Country (package 101)
+potatoes | region:AFGHANISTAN/BAMIYAN | 6-9 | potatoes | 0.45
+rapeseed | region:CHINA/INNER MONGOLIA | 7-8 | rapeseed | 0.30
+peanuts | region:MYANMAR/MANDALAY | 7-11 | peanuts | 0.20
+cotton | region:TURKEY/AEGEAN | 9-10 | cotton | 0.25

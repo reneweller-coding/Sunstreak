@@ -116,6 +116,13 @@ place TIBET | TIBET | CHINA | ALPINE | TIBET
     v 1
     p HOUSE 0.01 8 60
     landmark OW_TIBET_DARCHOG 20 45
+    # --- Country (package 101)
+    fields 0.25
+    p GRASS_TUFT 0.05 1 50
+    p ROCK 0.04 4 90
+    p BROADLEAF 0.012 10 60 0.6 0.9
+    p STONE_WALL 0.02 5 30 1 1
+    scatter CO_TIBET_TUSSOCKS 0.018 4 60 1 1
 
 place ANHUI_VILLAGES | ANHUI VILLAGES | CHINA | MIST | ANHUI
     local 皖南古村落
@@ -130,6 +137,13 @@ place ANHUI_VILLAGES | ANHUI VILLAGES | CHINA | MIST | ANHUI
     p BAMBOO 0.06 3 40
     landmark OW_TANGYUE_ARCHES 35 70
     landmark OW_MOON_POND 20 45
+    # --- Country (package 101)
+    p BROADLEAF 0.05 9 90
+    p PINE 0.03 30 180
+    p BUSH 0.07 3 40 1.0 1.6
+    p CYPRESS 0.015 9 40
+    p STONE_WALL 0.03 5 30 1 1
+    scatter CO_ANHUI_TEA_SHRUBS 0.012 8 30 1 1
 
 place SHANGHAI | SHANGHAI | CHINA | NIGHT | SHANGHAI
     town
@@ -188,6 +202,8 @@ place GOBI | GOBI DESERT | MONGOLIA | DESERT | OMNOGOVI
     c 8A8A5A
     landmark OW_FLAMING_CLIFF 90 200
     once 3
+    # --- Country (package 101)
+    scatter CO_GOBI_PEBBLES 0.03 3 50 1 1
 
 place MONGOLIAN_STEPPE | MONGOLIAN STEPPE | MONGOLIA | MORNING | ARKHANGAI
     local АРХАНГАЙ
@@ -200,6 +216,10 @@ place MONGOLIAN_STEPPE | MONGOLIAN STEPPE | MONGOLIA | MORNING | ARKHANGAI
     p SHEEP 0.04 10 150
     p YAK 0.02 10 150
     landmark OW_TAIKHAR_ROCK 70 150
+    # --- Country (package 101)
+    p GRASS_TUFT 0.1 1 60
+    p FLOWER_BUSH 0.015 3 40 0.3 0.6
+    scatter CO_MONGOLIAN_STEPPE_STONES 0.008 5 60 1 1
 
 place HANOK_VILLAGE | HANOK VILLAGE | SOUTH KOREA | GOLDEN
     town
@@ -233,11 +253,18 @@ place JEJU | JEJU | SOUTH KOREA | MORNING
     fields 0.5 F0D830 6AA040 3A3A38
     drive 2 0.5 0.98 1
     bends 0.5 0.4 0.35
+    p BROADLEAF 0.12 8 120
+    p PINE 0.08 10 120
     p STONE_WALL 0.4 3 3 1 1
     p BROADLEAF 0.1 4 60 0.5 0.7
     c 3E7A30
     p COTTAGE 0.01 10 80
     c 4A4844 8A7A5A
+    # --- Country (package 101)
+    p BUSH 0.05 4 40 1.0 1.6
+    p PINE 0.03 15 120
+    p GRASS_TUFT 0.05 1 30
+    scatter CO_JEJU_TANGERINE_TREES 0.014 9 35 1 1
 
 place MOUNT_FUJI | MOUNT FUJI | JAPAN | MORNING | CHUBU
     peak cone 8 17 12 4A5578 F4F6FA 0.66

@@ -113,6 +113,10 @@ place NEGEV | NEGEV | ISRAEL | DESERT
     p HOUSE 0.004 20 120
     c ECE4D0 9A8A6A
     scatter LAUNDRY_LINES 0.002 10 40 1 1
+    # --- Country (package 101)
+    p SHRUB 0.015 3 60 1.0 1.8
+    c 6E6B45
+    scatter CO_NEGEV_FLINTS 0.035 3 50 1 1
 
 place BETHLEHEM | BETHLEHEM HILLS | PALESTINE | GOLDEN
     local بيت لحم
@@ -159,6 +163,10 @@ place PALMYRA | PALMYRA | SYRIA | DESERT
     landmark OW_PALMYRA_TOWER_TOMBS 60 120
     once 2
     landmark OW_FAKHR_CASTLE 180 240
+    # --- Country (package 101)
+    p SHRUB 0.012 3 60 1.0 1.8
+    c 77744C
+    scatter CO_PALMYRA_ASHLARS 0.02 6 50 1 1
 
 place CYPRUS | TROODOS | CYPRUS | NOON
     local ΤΡΟΟΔΟΣ
@@ -192,6 +200,11 @@ place PAMUKKALE | PAMUKKALE | TURKEY | NOON | AEGEAN
     p BALLOON 0.003 100 300
     landmark OW_HIERA_THEATRE 70 130
     landmark OW_DOMITIAN_GATE 40 80
+    # --- Country (package 101)
+    fields 0.35
+    p PINE 0.025 20 150
+    p GRASS_TUFT 0.03 1 30
+    scatter CO_PAMUKKALE_TRAVERTINE 0.016 6 50 1 1
 
 place ATHENS | ATHENS | GREECE | NOON
     town
@@ -278,6 +291,8 @@ place DARVAZA | DARVAZA | TURKMENISTAN | NIGHT | AHAL
     scatter OW_TURKMEN_OY 0.0108 14 55
     scatter OW_KARAKUM_WELL 0.009 12 40
     scatter OW_BRUSH_PEN 0.009 14 45
+    # --- Country (package 101)
+    scatter CO_DARVAZA_CLAY_LUMPS 0.012 4 40 1 1
 
 place BAND_E_AMIR | BAND-E AMIR | AFGHANISTAN | ALPINE | BAMIYAN
     local بند امیر
@@ -303,3 +318,9 @@ place BAND_E_AMIR | BAND-E AMIR | AFGHANISTAN | ALPINE | BAMIYAN
     landmark OW_BA_DAM 45 100
     once 2
     landmark OW_BA_SHRINE 30 60
+    # --- Country (package 101)
+    p SHRUB 0.008 2 40 1.0 1.8
+    c 6E6A44
+    p GRASS_TUFT 0.03 1 30
+    p ROCK 0.012 4 70
+    scatter CO_BAND_E_AMIR_ROCKS 0.014 6 50 1 1

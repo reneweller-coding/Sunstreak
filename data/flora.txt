@@ -1118,3 +1118,38 @@ p | BROADLEAF | region:SOUTH AFRICA/LIMPOPO, region:SOUTH AFRICA/NORTH WEST | ma
 p | PALM | region:TAIWAN/NANTOU | areca palm | 0.5 | also
 # --- Fill R28
 avenue | place:GREATER_POLAND | lime | 10 | 0.45
+# --- Country (package 101)
+p | BROADLEAF | place:GUIZHOU | camphor | 0.6
+p | BROADLEAF | place:GUIZHOU | metasequoia | 0.4
+p | BROADLEAF | place:ANHUI_VILLAGES | camphor | 0.7
+p | BROADLEAF | place:ANHUI_VILLAGES | paulownia | 0.3
+p | BROADLEAF | place:LIAONING, NINGXIA | willow | 0.6
+p | BROADLEAF | place:LIAONING, NINGXIA | poplar | 0.4
+p | BROADLEAF | place:TIBET | willow | 0.8
+p | BROADLEAF | place:TIBET | poplar | 0.2
+p | BROADLEAF | place:YUNNAN | camphor | 0.6
+p | BROADLEAF | place:YUNNAN | paulownia | 0.4
+p | BROADLEAF | place:DARJEELING | tree rhododendron | 0.4
+p | BROADLEAF | place:DARJEELING | oak | 0.3
+p | BROADLEAF | place:DARJEELING | camphor | 0.3
+p | SPRUCE | place:DARJEELING | sawara | 1.0
+p | BROADLEAF | place:KASHMIR | plane | 0.5
+p | BROADLEAF | place:KASHMIR | willow | 0.35
+p | BROADLEAF | place:KASHMIR | poplar | 0.15
+p | BROADLEAF | place:LADAKH | willow | 0.7
+p | BROADLEAF | place:LADAKH | poplar | 0.3
+p | BROADLEAF | place:MADHYA_PRADESH | teak | 0.4
+p | BROADLEAF | place:MADHYA_PRADESH | mango | 0.3
+p | BROADLEAF | place:MADHYA_PRADESH | neem | 0.3
+p | BROADLEAF | place:ODISHA | mango | 0.45
+p | BROADLEAF | place:ODISHA | banyan | 0.2
+p | BROADLEAF | place:ODISHA | rain tree | 0.2
+p | BROADLEAF | place:ODISHA | neem | 0.15
+p | BROADLEAF | place:RAJASTHAN | neem | 1.0
+p | BROADLEAF | place:BAGAN | neem | 0.6
+p | BROADLEAF | place:BAGAN | rain tree | 0.4
+p | BROADLEAF | place:SULAWESI, YOGYAKARTA | mango | 0.5
+p | BROADLEAF | place:SULAWESI, YOGYAKARTA | rain tree | 0.3
+p | BROADLEAF | place:SULAWESI, YOGYAKARTA | kapok | 0.1
+p | BROADLEAF | place:INLE_LAKE | rain tree | 0.5
+p | BROADLEAF | place:INLE_LAKE | mango | 0.5
