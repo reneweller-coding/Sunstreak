@@ -1,0 +1,683 @@
+# Regions D (Namibia, DR Congo, Cameroon): village houses, landmarks and things at the roadside of ten regions
+# (data/places/96-regions-d-namibia-congo-cameroon.txt). Facts: work/colour/research/regions-D.md.
+
+# ---- village houses (placed by data/architecture.txt) ----
+
+shape RG_CAPRIVI_HUT
+    # Caprivi: a round house of sticks plastered with pale mud under a wide cap of grass.
+    cyl 0 0 0 3.15 3.15 0.08 12 C2AA80
+    cyl 0 0 0 2.3 2.3 1.8 12 A
+    repeat 3 0 0.5 0
+    halo 0 0.4 0 2.32 0.03 12 A:0.75
+    spire 0 1.7 0 3.1 2.2 12 B
+    spire 0 3.1 0 1.1 1.0 8 B:0.82
+    box 2.3 0.75 0 0.03 0.75 0.4 3A2A1C
+
+shape RG_CAPRIVI_YARD
+    # A courtyard fenced with tall reeds, a square house and a round one inside.
+    box 0 0.03 0 3.6 0.03 4.8 C2AA80
+    box -1.0 1.0 -1.9 1.6 1.0 2.0 A
+    gable -1.0 2.0 -1.9 1.6 2.0 1.3 0.35 B A
+    box 0.61 0.75 -1.9 0.02 0.75 0.4 3A2A1C
+    cyl -1.0 0 2.6 1.5 1.5 1.6 10 A:0.9
+    spire -1.0 1.5 2.6 2.1 1.7 10 B:0.9
+    box -3.4 0.9 0 0.06 0.9 4.6 B89A62
+    repeat 2 0 0 9.2
+    box 0 0.9 -4.6 3.4 0.9 0.06 B89A62
+    box 3.4 0.9 -2.9 0.06 0.9 1.7 B89A62
+    box 3.4 0.9 2.9 0.06 0.9 1.7 B89A62
+
+shape RG_HIMBA_HUT
+    # Kaokoland: a small house of bent poles plastered with clay and dung, a low rounded cone.
+    cyl 0 0 0 2.0 2.0 0.06 12 9A6A48
+    cyl 0 0 0 1.75 1.6 0.9 12 A
+    dome 0 0.9 0 1.6 1.2 A
+    spire 0 1.9 0 0.6 0.5 8 A:0.85
+    box 1.72 0.5 0 0.05 0.5 0.32 2A1A12
+
+shape RG_DAMARA_HOUSE
+    # Damaraland: a low house of stone and sheet iron, a shade of poles and branches in front.
+    box 0 0.03 0 3.4 0.03 4.2 A8704A
+    box -0.8 1.1 0 1.8 1.1 3.2 A
+    quad -2.9 2.45 -3.45 -2.9 2.45 3.45 1.3 2.2 3.45 1.3 2.2 -3.45 B
+    quad -2.9 2.43 3.45 -2.9 2.43 -3.45 1.3 2.18 -3.45 1.3 2.18 3.45 B:0.7
+    box 1.02 0.9 -0.5 0.02 0.9 0.42 3A2A1C
+    box 1.02 1.35 1.6 0.02 0.35 0.4 2A2420
+    repeat 2 0 0 5.4
+    tube 3.1 0 -2.7 3.1 2.0 -2.7 0.07 4 6A5038
+    box 2.2 2.05 0 1.15 0.07 2.9 7A6440
+
+shape RG_KATANGA_HOUSE
+    # Katanga: a house of burnt brick under grass thatch, a doorway framed in white lime.
+    box 0 0.04 0 3.2 0.04 4.4 9A6038
+    box 0 1.15 0 2.1 1.15 3.4 A
+    hip 0 2.3 0 2.55 3.85 2.0 0.4 B
+    box 2.11 1.0 0 0.015 1.0 0.62 E8E0CC
+    box 2.13 0.92 0 0.015 0.92 0.45 4A3020
+    repeat 2 0 0 4.0
+    box 2.11 1.35 -2.0 0.015 0.4 0.45 E8E0CC
+    repeat 2 0 0 4.0
+    box 2.13 1.35 -2.0 0.015 0.3 0.35 2A201C
+
+shape RG_KASAI_HOUSE
+    # Kasai: a rectangular house with a saddle roof and walls of woven palm, its panels banded.
+    box 0 0.04 0 3.0 0.04 4.0 B8744A
+    box 0 1.15 0 2.0 1.15 3.0 A
+    repeat 7 0 0 1.0
+    box 2.01 1.15 -3.0 0.012 1.15 0.06 6A4A2A
+    box 2.008 1.55 0 0.008 0.07 3.0 6A4A2A
+    gable 0 2.3 0 2.0 3.0 1.7 0.45 B A
+    tube 0 4.1 -3.5 0 4.1 3.5 0.1 4 6A5030
+    box 2.03 0.9 0.3 0.02 0.9 0.42 3A2A1C
+
+shape RG_KIVU_HOUSE
+    # Kivu: a house of poles and mud washed pale, a roof of iron, a stone step on the slope side.
+    box 0 0.35 0 3.0 0.35 4.0 7A7268
+    box -0.2 1.85 0 2.0 1.15 3.4 A
+    gable -0.2 3.0 0 2.0 3.4 1.35 0.4 B A
+    box -0.2 0.95 0 2.02 0.25 3.42 A:0.7
+    box 1.82 1.6 0 0.02 0.9 0.45 2A5A6A
+    repeat 2 0 0 4.2
+    box 1.82 2.05 -2.1 0.02 0.4 0.45 2A5A6A
+
+shape RG_MAYOMBE_HOUSE
+    # Mayombe: a plank house on short posts under iron sheets, a porch along the front.
+    box 0 0.25 0 3.2 0.25 4.2 5A4A38
+    box -0.5 1.65 0 2.0 1.15 3.4 A
+    repeat 11 0 0 0.62
+    box 1.51 1.65 -3.1 0.012 1.15 0.03 A:0.65
+    gable -0.5 2.8 0 2.0 3.4 1.2 0.35 B A
+    quad 1.5 2.75 -3.6 1.5 2.75 3.6 3.2 2.35 3.6 3.2 2.35 -3.6 B:0.85
+    repeat 3 0 0 3.4
+    tube 3.05 0.5 -3.4 3.05 2.38 -3.4 0.07 4 6A4A32
+    box 1.53 1.4 0 0.02 0.9 0.45 4A3424
+    repeat 2 0 0 4.4
+    box 1.53 1.75 -2.2 0.02 0.4 0.45 2A2A26
+
+shape RG_MBORORO_HUT
+    # Adamawa: a round house with a tall pointed hat of thatch, a knot of grass at its tip.
+    cyl 0 0 0 3.35 3.35 0.08 12 A87048
+    cyl 0 0 0 2.4 2.4 1.7 12 A
+    spire 0 1.6 0 3.3 3.6 12 B
+    spire 0 4.5 0 0.55 1.3 8 B:0.75
+    box 2.4 0.75 0 0.03 0.75 0.42 3A2A1C
+
+shape RG_ADAMAWA_MOSQUE
+    # A village mosque of the plateau: a whitewashed hall with green doors, a short square tower with a small green dome.
+    box 0 0.06 0 3.1 0.06 4.7 B89870
+    box -0.5 1.6 0 3.0 1.6 4.2 EDE8DA
+    hip -0.5 3.2 0 3.3 4.5 1.3 0.2 9AA0A8
+    box 2.52 1.0 0 0.03 1.0 0.55 2A7A4A
+    repeat 2 0 0 4.6
+    box 2.52 1.6 -2.3 0.03 0.65 0.4 2A7A4A
+    box 1.4 2.9 -5.2 1.0 2.9 1.0 EDE8DA
+    box 1.4 5.95 -5.2 1.15 0.15 1.15 2A7A4A
+    dome 1.4 6.1 -5.2 0.85 1.0 3A8A5A
+    tube 1.4 7.0 -5.2 1.4 8.0 -5.2 0.05 3 4A4A4A
+
+shape RG_BAMILEKE_HOUSE
+    # Bamileke: a square house of bamboo and raffia over earth, under a tall pyramid of thatch with carved posts in front.
+    box 0 0.15 0 3.9 0.15 3.9 8A4A30
+    box 0 1.45 0 2.4 1.15 2.4 A
+    repeat 9 0 0 0.55
+    box 2.41 1.45 -2.2 0.012 1.15 0.035 A:0.62
+    box 2.415 2.2 0 0.01 0.07 2.4 4A2A18
+    box 2.415 1.2 0 0.01 0.07 2.4 4A2A18
+    spire 0 2.55 0 3.9 4.9 4 B
+    spire 0 6.6 0 0.5 1.4 6 B:0.75
+    repeat 2 0 0 5.4
+    tube 2.95 0.3 -2.7 2.95 2.55 -2.7 0.13 6 4A2A1A
+    box 2.43 1.25 0 0.02 0.75 0.42 2A1A12
+
+shape RG_MANDARA_HOUSE
+    # Mandara: a small round house of dry stone with a steep pointed thatch.
+    cyl 0 0 0 2.55 2.55 0.1 12 8A6A4A
+    cyl 0 0 0 1.85 1.7 1.8 10 A
+    repeat 2 0 0.7 0
+    halo 0 0.5 0 1.84 0.035 10 A:0.7
+    spire 0 1.7 0 2.45 2.9 10 B
+    spire 0 4.2 0 0.3 0.9 6 B:0.7
+    box 1.8 0.65 0 0.08 0.65 0.34 2A1A12
+
+shape RG_MANDARA_COMPOUND
+    # A family's compound: round stone houses and tall granaries held together by a stone wall.
+    box 0 0.03 0 3.6 0.03 4.6 A08058
+    cyl -1.0 0 -2.6 1.6 1.45 1.7 10 A
+    spire -1.0 1.6 -2.6 2.1 2.5 10 B
+    cyl -1.6 0 0.4 0.8 1.05 2.1 8 A:0.85
+    spire -1.6 2.1 0.4 1.2 1.1 8 B:0.85
+    cyl 0.1 0 2.8 1.5 1.35 1.6 10 A:0.92
+    spire 0.1 1.5 2.8 2.0 2.3 10 B:0.9
+    box 3.3 0.55 -2.7 0.25 0.55 1.7 8A8078
+    box 3.3 0.55 2.7 0.25 0.55 1.7 8A8078
+    box -3.3 0.55 0 0.25 0.55 4.4 827870
+
+# ---- Caprivi ----
+
+shape RG_HIPPO_CHANNEL
+    # A channel of the river: hippos half under water, a mokoro poled along the reeds, an egret.
+    at 0 -0.04 0
+    box 0 0.06 0 11 0.03 20 4A7488 water
+    animal hippo -3 -0.55 -8 40 stand
+    animal hippo -5 -0.65 -4 110 stand scale 0.85
+    animal egret 8 0.05 10 90 stand
+    hull 2 0.08 6 0.25 3.0 2 0.42 6 0.42 3.5 5A4028
+    person 2 0.3 3.8 90 stand man top shirt 2A6A8A bottom shorts 3A3A3A hat hat B8A070
+    tube 2.2 -0.3 3.6 1.9 2.9 4.2 0.035 3 8A7050
+    repeat 6 0 0 6.5
+    blob -12 0.9 -17 1.2 1.3 1.6 7A9A40 0.7 leafy
+    repeat 4 0 0 9
+    blob 12.5 0.7 -15 1.0 1.0 1.4 8AA044 0.7 leafy
+
+shape RG_MOKORO_LANDING
+    # A landing place: dugouts drawn up on the sand, bundles of cut thatch and baskets.
+    box 0 0.03 0 5 0.02 9 C8B488
+    hull -2 0.02 -3 0.25 3.0 -2 0.45 -3 0.42 3.5 5A4028
+    hull -0.6 0.02 -1 0.25 2.8 -0.6 0.45 -1 0.42 3.3 6A4A30
+    hull 0.9 0.02 -3.6 0.22 2.6 0.9 0.42 -3.6 0.4 3.0 584028
+    repeat 4 0 0 0.9
+    tube -2.4 0.3 3 -0.2 0.3 3 0.3 7 C0A460
+    repeat 3 0 0 0.9
+    tube -2.3 0.82 3.45 -0.3 0.82 3.45 0.28 7 B89A58
+    person 1.6 0 3.5 180 bend woman top shirt D8602A bottom wrap 2A5A8A hat turban E8B020
+    person 2.4 0 -1.5 -40 stand man top tshirt 3A8A4A bottom trousers 4A4438
+
+shape RG_THATCH_BUNDLES
+    # Bundles of thatching grass and poles stood up for sale by the road.
+    home place:CAPRIVI | 0.008 3 10 | country
+    repeat 5 0 0 0.85
+    cyl 0 0 -1.8 0.42 0.12 1.9 7 C8AC66
+    repeat 5 0 0 0.85
+    halo 0 0.9 -1.8 0.3 0.04 7 7A5A30
+    repeat 3 0 0 0.3
+    tube 0.3 0 2.5 -0.3 2.6 2.5 0.06 3 6A5034
+
+shape RG_MILLET_STORE
+    # A granary basket of woven reed on legs, pearl millet heads drying beside it.
+    home place:CAPRIVI | 0.005 6 25 | country
+    mirrorx
+    tube 0.6 0 -0.6 0.6 0.6 -0.6 0.08 4 5A4430
+    mirrorx
+    tube 0.6 0 0.6 0.6 0.6 0.6 0.08 4 5A4430
+    cyl 0 0.6 0 0.85 1.05 1.3 12 B89458
+    spire 0 1.85 0 1.35 0.9 12 A88A4C
+    box -0.2 0.04 2.0 0.9 0.03 0.9 9A8458
+    blob -0.2 0.14 2.0 0.75 0.12 0.75 9A8A70 0.8 plain
+
+# ---- Kaokoland ----
+
+shape RG_HIMBA_HOMESTEAD
+    # A homestead: huts in a ring round the fire and the kraal of mopane branches, goats in it, a woman and children.
+    at 0 0 0
+    cyl 0 0 0 11 11 0.05 16 9A6C48
+    ring 30 4.2 0
+    tube 0 0 0 0.2 1.1 0.15 0.1 3 6A5240
+    animal goat 1.4 0 -1.0 30 stand
+    animal goat -1.2 0 0.6 190 graze coat E0D8C8
+    animal cow 0.2 0 2.2 100 stand coat 5A3020 scale 0.95
+    cyl -8 0 -4 1.6 1.45 0.9 10 9A5A3A
+    dome -8 0.9 -4 1.45 1.1 9A5A3A
+    cyl -8 0 4.5 1.5 1.35 0.85 10 A4643C
+    dome -8 0.85 4.5 1.35 1.0 A4643C
+    cyl -1 0 -9 1.7 1.5 0.9 10 945434
+    dome -1 0.9 -9 1.5 1.1 945434
+    cyl 1 0 9 1.5 1.35 0.85 10 9E5E3C
+    dome 1 0.85 9 1.35 1.0 9E5E3C
+    cyl 6.5 0 0 0.6 0.6 0.14 10 4A4440
+    spire 6.5 0.1 0 0.25 0.45 6 E8762A glow
+    person 6.5 0 1.2 90 ground woman top sleeveless A84A2A bottom skirt 6A3A22 hat shaved 7A2A18 skin 9A4A2E
+    person 7.5 0 -2 0 stand woman top sleeveless A84A2A bottom skirt 5A3220 long hair 8A3220 skin 9A4A2E
+    person 7.8 0 -0.9 20 stand child top sleeveless A06040 bottom wrap 6A4A30 skin 7A4A30
+
+shape RG_OCHRE_MOUNTAINS
+    # Bare ochre and purple-brown ridges, one behind the other.
+    at 0 -4 0
+    tbox 10 0 -40 20 36 6 26 -46 6 10 A0603C
+    tbox 4 0 34 22 40 0 34 30 5 9 8E5640
+    tbox -18 0 -2 20 44 -20 48 -8 4 8 7A5458
+    blob 16 6 -8 10 9 14 9A5C3A 0.45
+    blob 18 4 62 9 8 12 A86C44 0.5
+    blob 17 4 -70 9 8 12 86503C 0.5
+    repeat 5 0 0 22
+    blob 29 2 -45 3 2.6 3.5 6A7440 0.7 leafy
+
+shape RG_WATER_CARRIERS
+    # Two women with jerrycans on the way from the borehole.
+    home place:KAOKOLAND | 0.006 3 14 | country
+    person 0 0 -0.9 90 walk woman top sleeveless A84A2A bottom skirt 6A3A22 long hair 8A3220 skin 9A4A2E carry jerrycan
+    person 0.3 0 0.9 90 walk woman top sleeveless A04626 bottom skirt 5A3220 long hair 8A3220 skin 9A4A2E carry bundle
+    animal donkey -1.0 0 -0.2 90 walk scale 0.9
+    box -1.0 1.0 -0.4 0.36 0.22 0.3 E8C81E
+
+shape RG_MOPANE_FENCE
+    # A kraal fence of crooked mopane branches.
+    home place:KAOKOLAND | 0.006 7 30 | country
+    repeat 14 0 0 0.5
+    tube 0 0 -3.3 0.15 1.4 -3.1 0.07 3 7A5A44
+    repeat 13 0 0 0.5
+    tube 0.1 0 -3.1 -0.2 1.1 -3.35 0.06 3 6A4A38
+    tube 0 0.8 -3.4 0.1 0.85 3.4 0.05 3 7A5A44
+
+# ---- Damaraland ----
+
+shape RG_VINGERKLIP
+    # A finger of red rock standing alone on its cone of rubble, as the Vingerklip does.
+    at 0 -3 0
+    tbox 0 0 0 20 24 0 16 0 7 8 8E5C3C
+    cyl 0 16 0 4.6 3.6 9 9 96603E
+    cyl 0 25 0 4.0 4.4 7 9 804430
+    cyl 0 32 0 3.4 3.0 8 9 9C6440
+    cyl 0 40 0 3.9 3.2 5 9 A05434
+    blob 12 7 -9 4 4 5 96522E 0.6
+    blob 10 8 12 4.5 4 5 AC663E 0.6
+    blob 17 4 3 3 3 3.5 8A4A2C 0.6
+
+shape RG_RED_TABLE
+    # Table mountains of red rock, flat on top with steep banded sides.
+    at 0 -4 0
+    tbox 0 0 -26 26 44 0 18 -26 15 30 A0582E
+    tbox 0 18 -26 14 28 0 32 -26 13 26 B45C34
+    tbox 0 32 -26 13.6 26.8 0 35 -26 13.4 26.4 8A3E28
+    tbox -8 0 46 22 24 -8 16 46 12 15 9A5430
+    tbox -8 16 46 11 13 -8 27 46 10 12 AC5A34
+    tbox -8 27 46 10.5 12.6 -8 29.5 46 10.4 12.4 843A26
+    blob 22 4 4 5 5 7 90502E 0.6
+    blob 21 3 -74 5 5 7 86482C 0.6
+
+shape RG_CRYSTAL_STALL
+    # An unmanned stall: quartz and pink salt crystals on a plank table, a tin for the money.
+    home place:DAMARALAND | 0.007 3 9 | country
+    box 0 0.7 0 0.45 0.04 1.4 7A5A3A
+    mirrorx
+    tube 0.35 0 -1.3 0.35 0.7 -1.3 0.05 3 6A4A30
+    mirrorx
+    tube 0.35 0 1.3 0.35 0.7 1.3 0.05 3 6A4A30
+    repeat 4 0 0 0.5
+    spire 0.05 0.74 -1.1 0.15 0.3 5 E8E4F0 shiny
+    repeat 3 0 0 0.5
+    spire -0.2 0.74 -0.85 0.12 0.22 5 E8A8B0 shiny
+    cyl 0.1 0.74 1.1 0.11 0.11 0.2 8 8A9298 shiny
+    box -0.1 1.6 0 0.03 0.22 0.7 E8E0C8
+    repeat 2 0 0 1.3
+    tube -0.1 0.7 -0.65 -0.1 1.5 -0.65 0.03 3 5A4030
+
+shape RG_DONKEY_CART_D
+    # A donkey cart made from the back of an old pickup, two donkeys before it.
+    home place:DAMARALAND, place:KAOKOLAND | 0.005 3 18 | country
+    box 0 0.8 -0.6 0.8 0.06 1.0 3A6A9A
+    mirrorx
+    box 0.82 1.05 -0.6 0.04 0.22 1.0 4A7AAA
+    box 0 1.05 -1.62 0.8 0.22 0.04 4A7AAA
+    mirrorx
+    tyre 0.95 0.42 -0.7 0.42 0.22
+    blob -0.3 1.1 -1.0 0.3 0.25 0.35 C8B898
+    tube 0 0.83 0.4 0 0.83 2.3 0.04 3 4A3A2A
+    mirrorx
+    animal donkey 0.45 0 2.2 90 walk scale 0.95
+    person 0 0.4 0.15 90 sit man seat 0.5 top shirt 8A8A7A bottom trousers 3A3A4A hat hat 6A4A30
+
+# ---- Katanga ----
+
+shape RG_SMELTER_HEAP
+    # The smelter of Lubumbashi's kind: one very tall chimney beside a long dark slag hill.
+    at 0 -3 0
+    tbox 6 0 14 20 40 6 17 12 9 28 3A3432
+    blob 18 3 -16 8 7 10 2E2A28 0.5
+    blob 17 3 44 9 7 11 383230 0.5
+    cyl -14 0 -32 3.2 1.9 68 12 C0B8AC
+    cyl -14 60 -32 2.1 1.95 5 12 A8382A
+    box -14 6 -18 6 6 8 8A8A86
+    gable -14 12 -18 6 8 2.5 0.3 6A6A6E 8A8A86
+    repeat 4 0 0 3.6
+    box -7.9 7 -23.4 0.05 1.8 1.0 3A4A5A
+    blob -12 74 -30 5 3.4 6 C8C4C0 0.3
+    blob -9 80 -20 7 4.4 8 D4D0CC 0.3
+
+shape RG_GIANT_ANTHILL
+    # A cathedral of red earth raised by termites, taller than a house, a small tree growing from it.
+    at 0 -0.5 0
+    spire 0 0 0 4.2 4.5 10 9A5632
+    spire 0.3 1.5 -0.6 2.2 6.2 8 A45E38
+    spire -1.0 1.2 1.2 1.7 4.6 8 8E4E2E
+    spire 0.8 0.8 2.0 1.4 3.6 7 A86240
+    spire -0.6 1.0 -2.2 1.2 3.4 7 965234
+    tube 1.6 2.4 -1.6 3.0 5.4 -2.6 0.16 4 6A5038
+    blob 3.2 6.0 -2.8 1.8 1.3 1.9 4A6A28 0.6 leafy
+
+shape RG_CHARCOAL_CARGO
+    # A bicycle loaded with three long charcoal sacks and pushed by its owner with a stick for a handle.
+    home place:KATANGA, place:KASAI | 0.008 3 10 | country
+    bicycle 0 0 0 0 1E2A3A
+    tube 0 1.2 -0.55 0 2.0 -0.55 0.3 7 9A8E74
+    tube -0.45 0.85 -0.55 -0.45 1.75 -0.55 0.24 7 8A8068
+    tube 0.45 0.85 -0.55 0.45 1.75 -0.55 0.24 7 8A8068
+    blob 0 2.12 -0.55 0.34 0.14 0.34 1C1C1C 0.5 plain
+    tube 0 1.0 0.4 -0.7 1.15 0.4 0.03 3 7A5A38
+    person -0.75 0 0.3 90 walk man top shirt A84A2A bottom trousers 3A3A34 hand -0.2 1.0 0.45
+
+shape RG_CASSAVA_SACKS
+    # Long sacks of cassava and a heap of sweet potatoes waiting for a lorry.
+    home place:KATANGA | 0.006 3 9 | country stand
+    repeat 3 0 0 0.75
+    cyl 0 0 -1.2 0.34 0.26 1.5 8 D8D0BC
+    repeat 3 0 0 0.75
+    cyl 0 1.5 -1.2 0.28 0.14 0.25 8 B8A888
+    blob 0.2 0.22 1.4 0.6 0.25 0.7 9A4A38 0.8 plain
+    person -0.7 0 1.2 0 sit woman seat 0.25 top shirt 2A8A8A bottom wrap D8602A hat turban E8C020
+
+# ---- Kasai ----
+
+shape RG_SAND_GULLY
+    # A great gully eaten into the red and yellow sand, its walls fluted, green on the rim.
+    at 0 -1 0
+    box -4 0.9 0 9 0.1 24 9C5A38
+    tbox -15 0 0 2.5 24 -13 9 0 2 24 C87040
+    tbox -10 0 -16 2 6 -11 7 -16 1.2 5 D8884C
+    tbox -10 0 8 2 7 -11 6 8 1 5.5 B45C32
+    spire -7 0.8 -6 1.6 6 7 C46C3C
+    spire -6 0.8 18 1.3 4.6 7 D08048
+    spire -8 0.8 2 1.0 3.6 6 BC6436
+    blob 1 1 -19 3 1.5 4 A8582E 0.6
+    repeat 6 0 0 8
+    blob -16 9.4 -20 2.6 2.0 3.0 5A7A2E 0.7 leafy
+
+shape RG_RAFFIA_STREAM
+    # A stream bed with raffia palms: huge fronds rising almost from the ground.
+    at 0 -0.04 0
+    box 0 0.06 0 4 0.03 16 7A8470 water
+    repeat 3 0 0 11
+    cyl -3 0 -11 0.35 0.3 1.6 6 7A6040
+    repeat 3 0 0 11
+    fronds -3 1.6 -11 11 6.0 -0.6 4A7A2A
+    repeat 2 0 0 12
+    cyl 3.5 0 -5 0.3 0.25 1.0 6 7A6040
+    repeat 2 0 0 12
+    fronds 3.5 1.0 -5 10 5.0 -0.4 5A8A30
+    person 2.2 0 1 180 bend man top tshirt D8B848 bottom shorts 4A4A40
+
+shape RG_PALM_OIL_STALL
+    # Red palm oil in bottles and yellow cans, bunches of oil palm fruit beside them.
+    home place:KASAI, place:MAYOMBE | 0.007 3 9 | country stand
+    box 0 0.6 0 0.4 0.04 1.2 7A5A38
+    mirrorx
+    tube 0.3 0 -1.1 0.3 0.6 -1.1 0.05 3 5A4030
+    mirrorx
+    tube 0.3 0 1.1 0.3 0.6 1.1 0.05 3 5A4030
+    repeat 7 0 0 0.3
+    cyl 0.1 0.64 -0.95 0.09 0.09 0.34 6 C8381C
+    repeat 2 0 0 0.45
+    box 0.1 0.28 1.6 0.16 0.26 0.14 E8C81E
+    blob 0.3 0.22 -1.7 0.3 0.26 0.3 A8301C 0.8 plain
+    blob -0.2 0.2 -2.2 0.28 0.22 0.28 8A2818 0.8 plain
+    person -0.7 0 0 0 sit woman seat 0.45 top shirt 8A3AA8 bottom wrap E8B020 hat turban 3A8A5A
+
+shape RG_CARGO_BIKE
+    # A trader's bicycle hung all round with cans, bundles and a sack, walked over long distances.
+    home place:KASAI, place:MAYOMBE | 0.006 3 10 | country
+    bicycle 0 0 0 0 3A2A2A
+    box 0 1.15 -0.6 0.34 0.34 0.4 B8A888
+    mirrorx
+    box 0.32 0.65 -0.55 0.1 0.24 0.18 E8C81E
+    mirrorx
+    box 0.3 0.65 -0.1 0.08 0.2 0.15 D8D8D0
+    blob 0 1.65 -0.6 0.3 0.2 0.38 5A8A4A 0.6 plain
+    person -0.6 0 0.3 90 walk man top shirt 3A5A8A bottom trousers 4A4438 hand -0.1 1.0 0.45
+
+# ---- Lake Kivu ----
+
+shape RG_SAMBAZA_BOATS
+    # Three long boats lashed side by side with poles, lamps hung out, as the night fishers of the lake lie at the shore by day.
+    at 0 -0.04 0
+    box 0 0.06 0 9 0.03 14 3A7288 water
+    hull -3.5 0.08 0 0.35 5.0 -3.5 0.7 0 0.6 6.0 2A6A8A
+    hull 0 0.08 0 0.35 5.0 0 0.7 0 0.6 6.0 B8402A
+    hull 3.5 0.08 0 0.35 5.0 3.5 0.7 0 0.6 6.0 E0B030
+    tube -5.5 0.95 -3 5.5 0.95 -3 0.08 4 7A5A38
+    tube -5.5 0.95 3 5.5 0.95 3 0.08 4 7A5A38
+    tube 0 0.7 6 0 1.4 10.5 0.06 4 7A5A38
+    tube 0 0.7 -6 0 1.4 -10.5 0.06 4 7A5A38
+    repeat 3 3.5 0 0
+    cyl -3.5 1.0 0 0.16 0.16 0.3 8 E8E0C0 glow
+    person -3.5 0.45 2 0 sit man seat 0.3 top shirt D8D0B8 bottom shorts 3A3A3A
+    person 0 0.45 -2 0 stand man top tshirt 2A8A4A bottom shorts 4A4438
+    person 3.5 0.45 1 180 bend man top tshirt E86A2A bottom shorts 3A3A4A
+
+shape RG_BANANA_BUNCHES
+    # Great bunches of green bananas stood at the roadside for the market.
+    home place:KIVU | 0.008 3 9 | country stand
+    repeat 4 0 0 0.8
+    blob 0 0.5 -1.2 0.33 0.5 0.33 6A9A34 0.9 plain
+    repeat 4 0 0 0.8
+    cyl 0 0.95 -1.2 0.06 0.05 0.3 5 7A8A3A
+    person -0.8 0 0.4 0 stand woman top shirt D8402A bottom wrap 2A6A8A hat turban E8B020
+
+shape RG_KIVU_TERRACES
+    # Steps cut into the steep slope, beans and bananas on them.
+    home place:KIVU | 0.004 16 40 | country
+    box 2 0.4 0 1.4 0.4 5 6A8A34
+    box 0 1.0 0 1.0 1.0 5 7A5030
+    box 0 2.05 0 1.0 0.07 5 5A8A30
+    box -2 1.8 0 1.0 1.8 5 82542E
+    box -2 3.65 0 1.0 0.07 5 6E9A38
+    repeat 3 0 0 3.4
+    cyl -2 3.7 -3.4 0.14 0.1 1.4 5 7A9A4A
+    repeat 3 0 0 3.4
+    fronds -2 5.1 -3.4 6 1.5 0.5 4E8A2E
+
+# ---- Mayombe ----
+
+shape RG_FOREST_GIANT
+    # A forest giant left standing: a pale trunk on plank buttresses and a broad crown high above the rest.
+    at 0 -0.5 0
+    cyl 0 0 0 1.3 0.8 24 9 B8B0A0
+    ring 5 0 0
+    tri 1.0 0 0 4.5 0 0 0.9 7 0 A8A090
+    ring 5 0 0
+    tri 4.5 0 0 1.0 0 0 0.9 7 0 A8A090
+    blob 0 27 0 9 4.5 10 2E6A2A 0.5 leafy
+    blob 4 25 -6 5.5 3.5 6 3A7A30 0.6 leafy
+    blob -3 30 5 6 3.5 6 286028 0.6 leafy
+    blob 9 3 -7 4 4 4.5 33702C 0.6 leafy
+    blob -6 3 8 4.5 4 4.5 2A6228 0.6 leafy
+
+shape RG_LOG_YARD
+    # A yard of the loggers: trunks of red wood stacked, a yellow loader and a shed.
+    box 0 0.03 0 7 0.02 14 9A5A34
+    repeat 4 1.15 0 0
+    tube -2 0.58 -9 -2 0.58 2 0.56 8 8A4A30
+    repeat 3 1.15 0 0
+    tube -1.4 1.55 -8.6 -1.4 1.55 1.8 0.54 8 9A5638
+    repeat 2 1.15 0 0
+    tube -0.85 2.5 -8.4 -0.85 2.5 1.4 0.52 8 824430
+    repeat 4 1.15 0 0
+    cyl -2 0.3 2.02 0.3 0.3 0.04 8 D89A68
+    box 1 1.2 7 1.1 0.8 1.8 E0A820
+    box 1 2.5 6.4 0.9 0.6 0.9 E0A820
+    box 1 2.6 6.4 0.92 0.35 0.7 2A3A4A glass
+    mirrorx
+    tyre 1.25 0.7 8.2 0.7 0.4
+    mirrorx
+    tyre 1.25 0.7 5.8 0.7 0.4
+    box -5 1.4 8 1.5 1.4 3 8A7460
+    gable -5 2.8 8 1.5 3 0.9 0.4 9AA0A8 8A7460
+
+shape RG_TIMBER_LORRY
+    home place:MAYOMBE
+    drives 7 lorry country pace 0.6
+    drives 3 lorry city pace 0.6
+    # A lorry carrying three great logs chained down.
+    vehicle
+    cabfront 0 1.6 3.6 1.15 1.0 0.95 C83A2A
+    headlamps 0 0.9 4.56 0.85
+    box 0 0.95 -1.3 1.15 0.14 3.9 2A2A2E
+    taillamps 0 0.82 -5.22 0.85
+    mirrorx
+    tube 0.56 1.65 -5.0 0.56 1.65 2.3 0.54 8 8A4A30
+    tube 0 2.56 -4.8 0 2.56 2.0 0.52 8 9A5638
+    repeat 3 0 0 3.2
+    box 1.16 1.75 -4.2 0.05 0.7 0.08 4A4A4E
+    repeat 3 0 0 3.2
+    box -1.16 1.75 -4.2 0.05 0.7 0.08 4A4A4E
+    mirrorx
+    tyre 0.95 0.52 3.3 0.52 0.32
+    mirrorx
+    tyre 0.95 0.52 -2.9 0.52 0.32
+    mirrorx
+    tyre 0.95 0.52 -4.2 0.52 0.32
+
+# ---- Adamawa ----
+
+shape RG_CRATER_LAKE
+    # A round lake sunk in an old crater, a grassy rim with a few trees.
+    at 0 -0.04 0
+    cyl 0 0.04 0 13 13 0.03 20 3A6A8A water
+    ring 24 15 0
+    blob 0 0.4 0 2.4 1.5 2.4 8A9A48 0.5 plain
+    ring 7 17.5 0.3
+    blob 0 2.6 0 1.8 1.7 1.8 4A6A2A 0.6 leafy
+
+shape RG_MBORORO_HERD
+    # A herd of white humped zebu with their herder on a horse.
+    animal zebu 2 0 -9 80 walk coat E8E4DC
+    animal zebu -1 0 -6 100 walk coat C8A888
+    animal zebu 1 0 -2 70 graze coat F0ECE4
+    animal zebu -3 0 1 90 walk coat 8A5A3A
+    animal zebu 2 0 3 110 walk coat E8E4DC
+    animal zebu -1 0 6 85 walk coat D8D0C0
+    animal horse 3.5 0 9 90 walk coat 5A3424
+    person 3.5 0 8.85 90 ride man seat 1.3 top tunic 2A4A8A bottom trousers 2A2A3A hat turban F0ECE0
+
+shape RG_CALABASH_MILK
+    # A woman selling milk and curds from calabashes in a basket.
+    home place:ADAMAWA | 0.006 3 9 | country stand
+    box 0 0.03 0 0.8 0.02 1.4 B89A60
+    repeat 3 0 0 0.6
+    dome 0.2 0.05 -0.7 0.26 0.3 C89038
+    repeat 3 0 0 0.6
+    spire 0.2 0.33 -0.7 0.1 0.14 8 8A5A28
+    cyl -0.3 0.05 -0.4 0.3 0.42 0.25 10 9A6A30
+    person -0.75 0 0.4 0 sit woman seat 0.2 top shirt 2A6AA8 bottom wrap D8A030 hat turban C83A8A
+
+# ---- Bamileke ----
+
+shape RG_CHEFFERIE
+    # A chief's compound: a long front of bamboo walls with carved posts under three tall cones of thatch.
+    at 0 -0.5 0
+    box 0 0.8 0 6.5 0.5 15 8A4630
+    box -1 3.0 0 4 1.8 13 9A7A48
+    repeat 2 0 0 0
+    box 3.02 3.0 0 0.02 1.8 13 A8884E
+    repeat 21 0 0 1.2
+    box 3.05 3.0 -12 0.02 1.8 0.06 4A3018
+    box 3.06 3.9 0 0.02 0.12 13 3A2212
+    box 3.06 2.2 0 0.02 0.12 13 3A2212
+    box 0.5 5.0 0 6 0.2 14.5 6A4A2A
+    repeat 11 0 0 2.7
+    tube 5.6 1.3 -13.5 5.6 4.9 -13.5 0.26 6 4A2A18
+    repeat 11 0 0 2.7
+    blob 5.62 3.2 -13.5 0.34 0.5 0.34 6A3A20 0.3
+    spire 0 5.1 -9 5.8 9.5 14 A8925A
+    spire 0 5.1 0 6.6 12.0 14 B09A60
+    spire 0 5.1 9 5.8 9.5 14 A8925A
+    spire 0 13.4 -9 0.6 2.0 6 6A5430
+    spire 0 15.8 0 0.7 2.6 6 6A5430
+    spire 0 13.4 9 0.6 2.0 6 6A5430
+    repeat 3 0 0 8
+    box 3.1 2.3 -8 0.03 1.0 0.7 2A1810
+
+shape RG_CHEFFERIE_GATE
+    # The gate of the compound: two posts carved with figures under a tall cone of thatch, a bamboo fence on either side.
+    box 0 0.1 0 2.4 0.1 3.0 8A4630
+    mirror
+    cyl 0 0.2 -1.7 0.42 0.38 3.4 8 4A2A18
+    mirror
+    blob 0 1.3 -1.7 0.55 0.55 0.55 6A3A20 0.3
+    mirror
+    blob 0 2.4 -1.7 0.5 0.6 0.5 5A3018 0.3
+    box 0 3.75 0 1.4 0.18 2.4 6A4A2A
+    spire 0 3.9 0 3.2 4.8 12 A8925A
+    spire 0 8.0 0 0.4 1.3 6 6A5430
+    mirror
+    box 0 1.0 -8 0.08 1.0 5.6 9A7A44
+    repeat 8 0 0 1.5
+    box 0.1 1.1 -13.0 0.03 1.1 0.05 4A3018
+    repeat 8 0 0 1.5
+    box 0.1 1.1 2.5 0.03 1.1 0.05 4A3018
+
+shape RG_RAFFIA_STOOLS
+    # Carved stools and raffia-bamboo furniture set out for sale.
+    home place:BAMILEKE | 0.006 3 9 | country stand
+    repeat 4 0 0 0.9
+    cyl 0 0 -1.4 0.3 0.2 0.5 8 5A3018
+    repeat 4 0 0 0.9
+    cyl 0 0.5 -1.4 0.36 0.36 0.1 8 6A3A20
+    box -0.7 0.45 2.2 0.3 0.04 0.8 C8A860
+    box -0.95 0.8 2.2 0.04 0.35 0.8 C8A860
+    repeat 2 0 0 1.4
+    box -0.7 0.22 1.5 0.28 0.22 0.04 B89850
+    person -0.9 0 0 0 sit man seat 0.45 top shirt 2A3A7A bottom trousers 3A3A3A hat cap 6A2A1A
+
+shape RG_MARKET_POTATOES
+    # Heaps of potatoes, leeks and cabbages from the highland fields, a sack or two.
+    home place:BAMILEKE | 0.007 3 9 | country stand
+    box 0 0.03 0 0.8 0.02 1.8 6A8A4A
+    blob 0.2 0.2 -1.2 0.45 0.25 0.45 C8A060 0.8 plain
+    blob 0.2 0.22 -0.1 0.4 0.24 0.4 C83A28 0.8 plain
+    blob 0.2 0.25 1.0 0.45 0.3 0.45 7AAA48 0.8 plain
+    blob -0.4 0.35 1.6 0.3 0.4 0.3 D8CCA8
+    person -0.8 0 -0.2 0 watch woman top shirt E8B020 bottom wrap 2A3A8A hat turban 2A3A8A
+
+# ---- Mandara ----
+
+shape RG_KAPSIKI_PEAK
+    # The plug of Rhumsiki: a needle of grey volcanic rock out of a skirt of rubble, smaller spines round it.
+    at 0 -4 0
+    tbox 0 0 0 30 40 0 20 0 11 14 8A7454
+    tbox 0 20 0 9 11 1 46 1 5 6 8A8078
+    tbox 1 46 1 5 6 2 62 2 2.6 3 968C82
+    spire 2 62 2 2.8 8 7 8A8076
+    tbox 4 14 -26 4 5 4 34 -28 1.4 1.8 7E746C
+    tbox 2 10 30 6 7 1 36 30 2.2 2.6 8E847A
+    spire 1 36 30 2.3 5 6 80766E
+    blob 18 8 -12 8 7 9 847460 0.6
+    blob 16 8 18 9 8 10 90806A 0.6
+    blob 26 4 -30 5 4 6 7A6A56 0.6
+    repeat 4 0 0 18
+    blob 28 3 -20 3 2.6 3 5E6E30 0.7 leafy
+
+shape RG_STONE_TERRACES
+    # A hillside laid in terraces behind walls of dry stone, millet on the steps.
+    at 0 -1 0
+    box 4 1.4 0 2 0.5 16 8A8076
+    box 4 1.96 0 2 0.06 16 B89A48
+    box 0 2.1 0 2 1.2 15 827870
+    box 0 3.36 0 2 0.06 15 8A9A40
+    box -4 3.0 0 2 2.1 13 8A7E72
+    box -4 5.16 0 2 0.06 13 B89A48
+    box -8 4.0 0 2 3.1 11 7A7068
+    box -8 7.16 0 2 0.06 11 9AA048
+    repeat 9 0 0 3.2
+    spire 4 2.0 -13 0.5 1.6 5 C0A048
+    repeat 8 0 0 3.0
+    spire -4 5.2 -11 0.5 1.5 5 B89440
+    cyl -8 7.2 -5 1.2 1.1 1.4 9 8A7060
+    spire -8 8.5 -5 1.6 1.9 9 A8925A
+
+shape RG_MANDARA_GRANARY
+    # A tall clay granary under its own little hat of straw.
+    home place:MANDARA | 0.008 6 24 | country
+    repeat 3 0 0 0.6
+    blob 0 0.12 -0.6 0.24 0.18 0.24 7A7068 0.6
+    cyl 0 0.25 0 0.55 0.95 1.0 10 A87A54
+    cyl 0 1.25 0 0.95 0.5 1.1 10 A87A54
+    spire 0 2.2 0 0.85 0.9 10 B8A060
+    box 0.82 1.3 0 0.04 0.18 0.18 3A2A1C
+
+shape RG_MILLET_THRESHING
+    # Heads of millet and sorghum spread on flat stone, women beating them.
+    home place:MANDARA | 0.005 5 20 | country
+    cyl 0 0 0 2.4 2.4 0.16 14 9A9088
+    cyl 0 0.16 0 1.6 1.6 0.1 12 A8582E
+    person 1.6 0 -0.8 120 bend woman top shirt D8602A bottom wrap 2A3A7A hat turban E8C020
+    person -1.2 0 1.2 -60 stoop woman top shirt 2A8A6A bottom wrap C83A2A hat turban 2A8A6A
+    tube 1.0 1.0 -0.4 0.2 0.35 0 0.03 3 7A5A38
