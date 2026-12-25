@@ -445,6 +445,8 @@ struct Pavement
 Pavement pavementAt( const Track &track, const Models &models, uint64_t seed, long j, float side )
 {
     Pavement        p;
+    // A motorway through a town has its houses behind the verge: no pavement, no parked cars, no side streets.
+    if ( track.segment( j ).motorway() ) return p;
     const uint64_t  sideKey = side < 0 ? 0x1111ull : 0x2222ull;
     const BiomeDef &rule = ruling( track.segment( j ), hashFloat( seed ^ sideKey, static_cast<uint64_t>( j ) ) );
     const Plots     plots = plotsOf( rule, models );
@@ -1248,7 +1250,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const float level = X.m_terrain.m_seaLevel + xs.m_trench;
             const double sx = static_cast<double>( X.m_index ) * SegmentLength;
             TrainStretch rails;
-            if ( pave.m_width > 0.0f && water > 0.93f && level > -10.5f && level < -0.6f && xs.m_gallery == 0 &&
+            if ( pave.m_width > 0.0f && !xs.motorway() && water > 0.93f && level > -10.5f && level < -0.6f && xs.m_gallery == 0 &&
                  reach <= 0.0f && !peel && xs.m_runway == 0.0f && !( xs.m_flags & ( SEG_TUNNEL | SEG_BRIDGE | SEG_FORK ) ) &&
                  !track.serpentineAt( X.m_index ) && track.crossingAt( sx ).m_type == CrossingE::NONE &&
                  !( stageTrain( track, track.stageAt( sx ), rails ) && rails.m_side == ( s == 0 ? -1.0f : 1.0f ) &&
@@ -1581,7 +1583,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     auto festivalHere = [&]( long jj ) -> const Festival *
     {
         const Segment &s = track.segment( jj );
-        if ( s.m_flags & SEG_FORK ) return nullptr;
+        if ( ( s.m_flags & SEG_FORK ) || s.motorway() ) return nullptr;
         // (A national park does not dress up for feasts.)
         if ( biomeDef( track.stageBiome( s.m_stage ) ).m_park != ParkE::NONE ) return nullptr;
         const int f = festivalAt( static_cast<BiomeE>( s.m_blend < 0.5f ? s.m_biome : s.m_biomeTo ),
@@ -1921,7 +1923,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         {
             const Segment &sq = track.segment( q );
             if ( ( sq.m_flags & ( SEG_TUNNEL | SEG_BRIDGE | SEG_FORK | SEG_CHECKPOINT | SEG_START | SEG_FINISH ) ) ||
-                 sq.m_gallery != 0 || sq.m_runway != 0.0f || ( side < 0 ? sq.m_reachL : sq.m_reachR ) > 0.0f )
+                 sq.m_gallery != 0 || sq.m_runway != 0.0f || ( side < 0 ? sq.m_reachL : sq.m_reachR ) > 0.0f ||
+                 sq.motorway() )
                 return p;
         }
         const double sj0 = static_cast<double>( j ) * SegmentLength;
@@ -3114,7 +3117,13 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             int                limit = 0;
             bool               mph = false;
             const bool         camera = local < stageSegs / 2 && stageCamera( track, stage, cs, limit, mph );
-            const bool         sign = ( local == 40 && place.m_country && !place.m_underwater && !tunnel && !bridge &&
+            // (A motorway's stage: after the road has widened.)
+            const Divided way = track.divided( stage );
+            long          limitAt = 40;
+            if ( way.m_road == RoadE::MOTORWAY && way.m_to > way.m_from )
+                limitAt = std::max( limitAt, static_cast<long>( ( way.m_from + DividedRamp ) / SegmentLength ) -
+                                                 track.stageSegment( stage ) + 8 );
+            const bool         sign = ( local == limitAt && place.m_country && !place.m_underwater && !tunnel && !bridge &&
                                         xc.m_type == CrossingE::NONE ) ||
                                       ( camera && j == static_cast<long>( ( cs - LimitAt ) / SegmentLength ) );
             if ( sign )
@@ -3171,7 +3180,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         // Christmas trees beside it. Not at a fork, from the first of its signs on (most stages end in one: not along
         // the whole stage).
         const bool forkNear = fork.m_exists && u > -800.0 && u < ForkMedian + ForkPeel;
-        const int  fest = tunnel || bridge || forkNear || xc.m_type != CrossingE::NONE ||
+        const int  fest = tunnel || bridge || forkNear || xc.m_type != CrossingE::NONE || seg.motorway() ||
                                   biomeDef( track.stageBiome( seg.m_stage ) ).m_park != ParkE::NONE
                              ? -1
                              : festivalAt( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ),
@@ -3430,7 +3439,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 w.m_seg = j;
                 w.m_side = side < 0.0f ? -1 : 1;
                 const float paveW = landRow( j ).m_pave[si];
-                // (Nobody strolls or cycles along the road of a national park.)
+                // (Nobody strolls or cycles along the road of a national park, or along a motorway.)
                 if ( paveW > 0.0f && rule.m_park == ParkE::NONE )
                 {
                     // On a waterfront the walk keeps to the road's side of the benches and trees.
@@ -3445,7 +3454,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     w.m_busy = static_cast<uint8_t>( clampf( rule.m_traffic / 1.6f, 0.0f, 1.0f ) * 255.0f );
                     c.m_walkways.push_back( w );
                 }
-                else if ( rule.m_country && rule.m_park == ParkE::NONE && !railed && !tunnel && !bridge && seg.m_gallery == 0 &&
+                else if ( rule.m_country && rule.m_park == ParkE::NONE && !seg.motorway() && !railed && !tunnel && !bridge && seg.m_gallery == 0 &&
                           !( seg.m_flags & SEG_FORK ) && seg.m_lanes <= 3 && seg.m_runway == 0.0f &&
                           ( side < 0.0f ? seg.m_reachL : seg.m_reachR ) <= 0.0f &&
                           ( side < 0.0f ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight ) < 0.5f &&
@@ -4861,7 +4870,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     // A seller behind a roadside stand; a stork's nest on a village house's roof in spring and summer.
                     const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
                     const long    shape = static_cast<long>( variant ) - compiledLandmarks();
-                    if ( kind == KindT::LANDMARK && shape >= 0 && shape < static_cast<long>( dataShapes().size() ) &&
+                    if ( kind == KindT::LANDMARK && !seg.motorway() && shape >= 0 &&
+                         shape < static_cast<long>( dataShapes().size() ) &&
                          lifeIsStand( dataShapes()[static_cast<size_t>( shape )].m_name ) && base.x <= 3.5f && base.z <= 6.0f )
                     {
                         const LifeContext ctx = lifeContext( j, side, ruleOfLife );

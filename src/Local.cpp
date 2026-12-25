@@ -17,6 +17,7 @@ extern "C" __declspec( dllimport ) int __stdcall GetUserDefaultLocaleName( wchar
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <cstring>
 #include <functional>
 #include <map>
 #include <string>
@@ -369,6 +370,12 @@ int customsRank( const char *key, const PlaceIs &place )
 
 int speedLimit( const Segment &seg, bool mph )
 {
+    if ( seg.motorway() )
+    {
+        const char *country = biomeDef( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ) ).m_country;
+        if ( !mph ) return 130;
+        return country && std::strcmp( country, "USA" ) == 0 ? 65 : 70;
+    }
     const bool town = seg.m_lanes >= 3;
     return mph ? ( town ? 30 : 60 ) : ( town ? 50 : 100 );
 }
@@ -929,6 +936,7 @@ bool potholeAt( const Track &track, long j, float &x, float &r )
     if ( hashFloat( seed * 6271 + 3, static_cast<uint64_t>( j ) ) >= 0.07f * ( d.m_wear - 0.2f ) ) return false;
     if ( gravelAt( track, static_cast<double>( j ) * SegmentLength ) > 0.0f ) return false;
     x = ( hashFloat( seed * 17 + 5, static_cast<uint64_t>( j ) ) * 2.0f - 1.0f ) * ( seg.m_halfWidth - 0.9f );
+    if ( seg.m_median != MedianE::NONE && std::abs( x ) < seg.medianClear( 0.9f ) ) return false;
     r = 0.35f + 0.4f * hashFloat( seed * 31 + 7, static_cast<uint64_t>( j ) );
     return true;
 }

@@ -109,6 +109,7 @@ struct Divided
     int     m_carriage = 0;              ///< lanes of each carriageway
     int     m_side = 1;                  ///< the side of the road the car's own carriageway is on: 1 right, -1 left
     MedianE m_median = MedianE::NONE;    ///< what stands between them
+    RoadE   m_road = RoadE::PLAIN;       ///< a motorway or an avenue
     float   m_half = 0.0f;               ///< half the strip it stands on (m)
 };
 
@@ -162,12 +163,30 @@ struct Segment
     int8_t  m_ownSide = 1;    ///< the side of the car's own carriageway there: 1 right, -1 left
     float   m_medianHalf = 0.0f;        ///< half the strip between them (m; 0 on one road)
     MedianE m_median = MedianE::NONE;   ///< what stands on it (none before the carriageways have parted)
+    RoadE   m_road = RoadE::PLAIN;      ///< the kind of a stretch of two carriageways, its ramps included
 
     /**
      * @brief Whether the road runs in two carriageways here, the other one for what comes the other way.
      * @return true if so
      */
     bool divided() const { return m_wide > 0.5f; }
+
+    /**
+     * @brief Whether this is a motorway, ramps included: nobody on foot, nothing slow.
+     * @return true if so
+     */
+    bool motorway() const { return m_road == RoadE::MOTORWAY; }
+
+    /**
+     * @brief The nearest a vehicle's middle comes to the road's centre line where something stands there.
+     * @param[in] halfCar  half the vehicle's width
+     * @return metres
+     */
+    float medianClear( float halfCar ) const
+    {
+        // (An avenue's island reaches to its kerb.)
+        return ( m_medianHalf > BarrierHalf ? m_medianHalf : 0.3f ) + halfCar;
+    }
 
     /**
      * @brief The lanes of the car's own carriageway, or all of an undivided road.
