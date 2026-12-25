@@ -3,119 +3,351 @@
 place ZION | ZION | USA | GOLDEN | UTAH
 park canyon
 parkname NATIONAL PARK
-    land B8805A AC7450 C49068
-    hills 14 4 4
-    drive 2 0.2 0.97 7
-    bends 0.5 0.45 0.4
+    lamps 0
+    land A8603C 9A5634 B87048
+    verge B86A48
+    road 8A5A50 E8E0D0
+    water 6A9A8A
+    hills 16 30 30
+    drive 2 0.25 0.97 7
+    bends 0.55 0.5 0.45
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
-    c 7A8450
-    p ROCK 0.08 3 80
+    ranges A84E34 E8D4C0 12
+    fog 0.0005 D8B8A0
+    cliffs left 24 250 strata A8432A E2CDB4 gap 0.12
+    p BROADLEAF 0.1 5 40 0.8 1.3
+    c 78A83C
+    p PINE 0.08 8 90 0.6 1
+    p SHRUB 0.25 2 70 0.5 1.1
+    c 6E8048
+    p PRICKLY_PEAR 0.04 3 30
+    p BOULDER 0.03 10 70 0.8 1.6
+    roam deer 2 5 14 45 graze 3
+    roam turkey 3 8 10 30 walk 2
+    roam bighorn 2 5 18 40 walk 2
+    roam fox 1 1 12 35 run 1
+    scatter WL_BIGHORN 0.012 12 22 1.1 1.3
+    scatter WL_CONDORS_ROCK 0.01 11 22 1.1 1.3
+    scatter WL_MINERAL_SPRING 0.008 11 22 1.1 1.3
+    landmark ZION_WHITE_THRONE 110 190
+    once 3
+    landmark ZION_PATRIARCHS 120 220
+    once 2
+    scatter ZION_WHITE_THRONE 0.004 130 240 0.9 1.1
+    scatter ZION_PATRIARCHS 0.003 150 260 0.9 1.1
 
 place BRYCE_CANYON | BRYCE CANYON | USA | MORNING | UTAH
 park canyon
 parkname NATIONAL PARK
-    land B8805A AC7450 C49068
-    hills 14 4 4
+    lamps 0
+    land C8855A BC7A50 D89C70
+    verge D07A50
+    road 7A605A E8E0D0
+    hills 12 4 4
     drive 2 0.2 0.97 7
     bends 0.5 0.45 0.4
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
+    ranges D87850 F4DCC4 8
+    fog 0.00045
+    gorge right 9 170 330 4 E8844C F6DCC0 D0582E F2B488
+    p PINE 0.24 7 120 0.8 1.3
+    p SHRUB 0.15 2 60 0.4 0.8
     c 7A8450
-    p ROCK 0.08 3 80
+    p ROCK 0.05 3 60
+    c D88458
+    roam prairiedog 3 7 9 24 run 3
+    roam pronghorn 3 6 18 55 graze 2
+    roam deer 2 4 16 50 graze 2
+    scatter WL_PRAIRIE_DOGS 0.012 10 24 1.1 1.3
+    scatter WL_PRONGHORNS 0.009 13 35 1.1 1.3
+    scatter WL_ELK 0.006 13 40 1.1 1.3
+    scatter HOODOOS 0.05 9 70 1 2.2
+    landmark BRYCE_AMPHITHEATRE 60 120
+    once 3
+    landmark BRYCE_THORS_HAMMER 30 60
+    once 2
+    scatter BRYCE_AMPHITHEATRE 0.008 55 130 0.8 1.2
+    scatter BRYCE_THORS_HAMMER 0.006 24 60 0.6 1.1
+    scatter BRYCE_HOODOO_CLUSTER 0.02 12 60 1 2
 
 place MONUMENT_VALLEY | MONUMENT VALLEY | USA | DUSK | ARIZONA
 park desert
 parkname TRIBAL PARK
-    land C8A070 BC9464 D0AC80
-    hills 14 4 4
+    land BC6438 B05A30 C87448
+    verge B8582E
+    road 6E5A54 E0D0C0
+    hills 7 1 1
     drive 2 0.12 0.97 6
     bends 0.35 0.3 0.3
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 80
+    ranges A04A32 C8704C 6
+    fog 0.00035 E8B090
+    p SHRUB 0.22 2 100 0.4 0.8
+    c 8A9060
+    p GRASS_TUFT 0.12 1 40
+    c C8A858
+    p ROCK 0.04 4 80
+    c A85030
+    p BUTTE 0.004 280 500 1.2 2
+    roam horse 2 5 16 55 graze 3
+    roam sheep 6 14 14 40 walk 2
+    roam coyote 1 1 12 45 run 1
+    roam rabbit 1 3 9 24 run 1
+    scatter MV_HORSES 0.008 14 45 1 1.2
+    scatter MV_FLOCK 0.007 13 35 1 1.2
+    scatter WL_PRAIRIE_DOGS 0.008 10 24 1.1 1.3
+    scatter WL_PRONGHORNS 0.006 16 40 1.1 1.3
+    scatter WL_BIGHORN 0.005 16 40 1.1 1.3
+    landmark MV_WEST_MITTEN 90 190
+    once 2
+    landmark MV_EAST_MITTEN 100 220
+    once 2
+    landmark MV_MERRICK_BUTTE 130 240
+    once 1
+    landmark MV_THREE_SISTERS 60 130
+    once 1
+    lamps 0
+    scatter MV_WEST_MITTEN 0.005 110 260 0.8 1.2
+    scatter MV_EAST_MITTEN 0.005 130 280 0.8 1.2
+    scatter MV_MERRICK_BUTTE 0.003 180 300 0.9 1.2
+    scatter MV_THREE_SISTERS 0.004 70 160 0.8 1.1
 
 place CANYONLANDS | CANYONLANDS | USA | GOLDEN | UTAH
 park canyon
 parkname NATIONAL PARK
-    land B8805A AC7450 C49068
-    hills 14 4 4
+    lamps 0
+    land B87048 AC6640 C4845A
+    verge B86840
+    road 6A5A56 E8E0D0
+    hills 8 2 2
     drive 2 0.2 0.97 7
     bends 0.5 0.45 0.4
     posts 0
+    ranges 8A5A52 B89088 7
+    fog 0.0004
+    gorge right 8 250 340 4 A0502E E8CCA8 7A3222 B86840 river 5A6A48
     p SHRUB 0.2 2 80 0.4 0.8
-    c 7A8450
-    p ROCK 0.08 3 80
+    c 7A7A50
+    p PINE 0.05 5 70 0.45 0.7
+    p ROCK 0.08 3 70
+    c B06840
+    p GRASS_TUFT 0.1 1 30
+    c C8AA60
+    roam bighorn 2 6 14 35 walk 3
+    roam deer 2 4 15 45 graze 2
+    roam coyote 1 1 12 40 run 1
+    roam rabbit 1 3 9 22 run 1
+    scatter WL_BIGHORN 0.013 10 30 1.1 1.3
+    scatter WL_CONDORS_ROCK 0.009 11 30 1.1 1.3
+    scatter WL_PRONGHORNS 0.006 13 35 1.1 1.3
+    landmark CL_MESA_ARCH 24 45
+    once 3
+    landmark CL_NEEDLES 60 160
+    once 3
+    landmark CL_TOWER 80 180
+    once 2
+    scatter CL_NEEDLES 0.006 70 180 0.8 1.2
+    scatter CL_TOWER 0.004 90 220 0.8 1.2
 
 place SEQUOIA | SEQUOIA | USA | MORNING | CALIFORNIA
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+    lamps 0
+    land 8A6440 7C5A3A 6A7A44
+    verge 8A5C3C
+    hills 24 10 10
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.6 0.55 0.5
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    ranges 8A8C90 D8DCE0 10
+    fog 0.0012
+    p REDWOOD 0.09 8 70 1.2 2.1
+    p SPRUCE 0.24 7 150 1 2
+    p PINE 0.12 9 150 1 1.7
+    p FERN 0.15 1 30
+    p BOULDER 0.02 8 60
+    c A8A49C
+    p SHRUB 0.08 2 20
+    c 4E7A38
+    roam blackbear 1 2 14 45 walk 2
+    roam deer 2 5 14 45 graze 3
+    roam marmot 1 2 9 22 run 1
+    scatter WL_BEARS_STREAM 0.01 10 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.012 10 30 1.1 1.3
+    scatter WL_MINERAL_SPRING 0.008 11 35 1.1 1.3
+    landmark SEQ_GENERAL 22 45
+    once 2
+    landmark SEQ_MORO_ROCK 90 180
+    once 2
 
 place OLYMPIC | OLYMPIC | USA | RAIN | WASHINGTON
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+    lamps 0
+    land 4E7A34 46702E 5A8438
+    verge 5A6A34
+    water 6A9A98
+    hills 20 10 10
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.55 0.5 0.4
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    fog 0.0016 AABCB0
+    ranges 4A6460 C8D4D8 8
+    p MOSS_TREE 0.3 4 40 1.4 2.4
+    p SPRUCE 0.34 7 150 1.3 2.4
+    p FERN 0.4 1 45 0.9 1.5
+    p BROADLEAF 0.08 8 100 1 1.6
+    c 5E8A34
+    p DEAD_TREE 0.015 7 40
+    roam elk 3 8 13 40 graze 4
+    roam blackbear 1 1 18 45 walk 1
+    roam deer 2 3 12 35 graze 2
+    scatter WL_ELK 0.014 10 30 1.1 1.3
+    scatter WL_BEARS_STREAM 0.008 10 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
+    landmark OLY_GIANT_SPRUCE 18 40
+    once 2
+    landmark OLY_MOUNT_OLYMPUS 180 260
+    once 2
+    scatter OLY_MOSS_MAPLE 0.02 7 30 1.2 2
+    scatter OLY_MOUNT_OLYMPUS 0.003 200 280 1 1.3
 
 place BIG_BEND | BIG BEND | USA | DESERT | TEXAS
 park desert
 parkname NATIONAL PARK
-    land C8A070 BC9464 D0AC80
-    hills 14 4 4
+    lamps 0
+    land A87850 9C6E4A B48A62
+    verge C09870
+    water 6A8A70
+    hills 16 6 6
     drive 2 0.12 0.97 6
-    bends 0.35 0.3 0.3
+    bends 0.4 0.35 0.3
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
+    ranges 6E4A44 9A7670 22
+    fog 0.0002
+    p SHRUB 0.22 2 80 0.4 0.9
     c 8A8A58
-    p ROCK 0.08 3 80
+    p AGAVE 0.06 3 50
+    p PRICKLY_PEAR 0.08 3 50
+    p GRASS_TUFT 0.2 1 40
+    c C8B068
+    p ROCK 0.05 3 60
+    c A8785A
+    p CACTUS 0.02 6 60 0.5 0.8
+    roam boar 3 7 10 30 walk 2
+    roam deer 2 4 15 45 graze 2
+    roam roadrunner 1 2 9 20 run 2
+    roam coyote 1 1 12 40 run 1
+    scatter BB_JAVELINAS 0.012 10 28 1 1.2
+    scatter WL_BIGHORN 0.007 12 35 1.1 1.3
+    scatter WL_PRONGHORNS 0.006 14 40 1.1 1.3
+    scatter WL_MINERAL_SPRING 0.005 12 35 1.1 1.3
+    landmark BB_SANTA_ELENA 100 180
+    once 3
+    landmark BB_CASA_GRANDE 130 240
+    once 2
+    landmark BB_BALANCED_ROCK 26 50
+    once 2
+    scatter BB_CASA_GRANDE 0.005 140 280 0.9 1.3
+    scatter BB_SANTA_ELENA 0.003 130 240 1 1.3
+    scatter BB_BALANCED_ROCK 0.004 30 80 0.8 1.2
+    scatter BB_YUCCA 0.02 6 60 1 1.7
 
 place EVERGLADES | EVERGLADES | USA | TROPICAL | FLORIDA
 park wetland
 parkname NATIONAL PARK
-    land 7A9A50 6E8E48 8A9A58
-    hills 3 0 0 0.3
+    lamps 0
+    land 9A9A48 8E8E40 A8A454
+    verge B8AA80
+    water 3A5A50
+    hills 2 0 0 0.75
     drive 2 0.2 0.95 4
     bends 0.3 0.3 0.1
     posts 0
-    p REEDS 0.25 2 60
-    p BROADLEAF 0.06 10 150
-    c 5E8A44
+    p REEDS 0.6 3 90 0.8 1.3
+    c B0A048
+    p GRASS_TUFT 0.6 1 45 1.2 2
+    c A8A040
+    p PALM 0.03 8 100
+    p BROADLEAF 0.07 14 150 0.8 1.3
+    roam alligator 1 2 9 16 walk 2
+    roam egret 1 3 9 30 walk 3
+    roam heron 1 1 9 25 walk 2
+    roam deer 1 3 20 60 graze 1
+    scatter EVG_GATORS 0.011 9 26 1 1.2
+    scatter EVG_WADERS 0.012 10 30 1 1.3
+    scatter WL_CROCODILES 0.006 12 35 1 1.2
+    scatter WL_NEST_TREE 0.006 14 45 1 1.2
+    landmark EVG_TOWER 45 100
+    once 2
+    landmark EVG_CYPRESS_DOME 45 130
+    once 3
+    scatter EVG_CYPRESS_DOME 0.006 60 220 0.8 1.2
+    scatter BALD_CYPRESS_SWAMP 0.012 12 60 1 1.4
 
 place ACADIA | ACADIA | USA | MORNING | MAINE
 park coast
 parkname NATIONAL PARK
-    land 7A9A58 6E8E50 8A9A68
-    hills 14 4 4
+    lamps 0
+    land 6A8A48 608040 7A8A5A
+    verge B08A7C
+    water 2A5878
+    sea 0 1 -3
+    hills 12 6 4
     drive 2 0.2 0.95 7
-    bends 0.45 0.4 0.35
+    bends 0.55 0.5 0.4
     posts 0
-    p SHRUB 0.2 2 80 0.5 1
+    ranges 6A7A80 B8C4CC 5
+    p SPRUCE 0.5 5 120 0.8 1.4
+    p BROADLEAF 0.1 7 90 0.8 1.2
+    p SHRUB 0.15 2 40 0.4 0.8
     c 5E7E48
-    p ROCK 0.08 3 60
+    p BOULDER 0.18 3 40 1 2.2
+    c D0907A
+    roam deer 2 4 12 35 graze 3
+    roam gull 2 5 9 22 walk 2
+    roam fox 1 1 12 30 run 1
+    scatter ACD_SEALS 0.01 14 60 1 1.2
+    scatter WL_MOOSE_POND 0.006 13 40 1 1.2
+    scatter WL_MINERAL_SPRING 0.006 11 35 1.1 1.3
+    landmark ACD_LIGHTHOUSE 30 60
+    once 2
+    landmark ACD_BUBBLES 140 240
+    once 2
+    scatter ACD_GRANITE 0.04 4 30 1 2
+    scatter ACD_BUBBLES 0.004 150 260 0.9 1.2
+    scatter ACD_LIGHTHOUSE 0.003 40 90 1 1.1
 
 place HAWAII_VOLCANOES | HAWAII VOLCANOES | USA | OVERCAST | HAWAII
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+    lamps 0
+    land 34302C 2C2826 4A5034
+    verge 2A2624
+    road 4A4644 E8D050
+    hills 14 10 10
     drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    bends 0.55 0.5 0.45
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    ranges 6A7080 9AA4B4 9
+    fog 0.0006 B8C0C4
+    p TREE_FERN 0.14 4 70 0.7 1.3
+    p FERN 0.12 1 30
+    p LAVA_ROCK 0.16 2 60 0.6 1.4
+    p BROADLEAF 0.07 10 100 0.6 1
+    c 3E6A34
+    roam canadagoose 2 4 9 22 walk 3
+    roam boar 1 3 14 35 walk 1
+    roam turtle 1 1 9 18 walk 1
+    scatter HI_NENE 0.012 10 25 1 1.2
+    scatter HI_STEAM_VENT 0.006 14 50 1 1.6
+    landmark HI_CRATER 70 140
+    once 3
+    landmark HI_PUU 130 250
+    once 2
+    landmark HI_LAVA_TUBE 20 40
+    once 2
+    scatter HI_OHIA 0.03 6 40 1 1.8
+    scatter HI_CRATER 0.004 90 180 1 1.3
+    scatter HI_PUU 0.003 160 280 1 1.3
+    scatter HI_STEAM_VENT 0.012 10 60 1.2 2.4
