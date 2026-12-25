@@ -79,15 +79,13 @@ place BATHSHEBA | BATHSHEBA | BARBADOS | TROPICAL
     pastel
 
 place PITONS | THE PITONS | SAINT LUCIA | TROPICAL
+    peak twin 8 18 12 37503C FFFFFF 1
     sea 0 1 -10
     water 1E8AB0
     land 3E8A32 38802C 3E7A3A
     hills 30 20 -6
     drive 2 0.3 0.95 16
     bends 0.7 0.6 0.65
-    p VOLCANO_CONE 0.0 220 320 1.0 1.0
-    c 2E6A2E 2E6A2E
-    once 2
     p BANANA 0.2 3 60
     p PALM 0.12 2 40
     p BOAT 0.02 40 150
@@ -234,6 +232,7 @@ place PANAMA_CANAL | PANAMA CANAL | PANAMA | HAZE
     p COTTAGE 0.01 8 60
 
 place OMETEPE | OMETEPE | NICARAGUA | TROPICAL
+    peak twin 6 26 12 3E524A FFFFFF 1 smoke
     sea 1 0 -3
     fresh
     silt 0.1
@@ -242,9 +241,6 @@ place OMETEPE | OMETEPE | NICARAGUA | TROPICAL
     hills 10 0 6
     drive 2 0.15 0.92 17
     bends 0.4 0.35 0.25
-    p VOLCANO_CONE 0.0 300 420 1.6 1.6
-    c 4A6A40 6A7A60
-    once 2
     p BANANA 0.15 3 60
     p HORSE 0.02 6 60
     p HUT 0.02 6 40
@@ -344,6 +340,7 @@ place OAXACA | HIERVE EL AGUA | MEXICO | NOON | OAXACA
     pastel
 
 place MEXICO_CITY | MEXICO CITY | MEXICO | HAZE | MEXICO CITY
+    peak cone 18 16 9 605C7C F4F6FA 0.70 smoke
     town
     pollution 80
     fog 0.0022
@@ -361,8 +358,6 @@ place MEXICO_CITY | MEXICO CITY | MEXICO | HAZE | MEXICO CITY
     c 6A8AA0
     p BROADLEAF 0.15 1.5 10
     c 8A6AC8
-    p VOLCANO_CONE 0.002 400 600 1.6 2.0
-    c 5A5A68 F4F6FA
     scatter CASITA 0.05 7 60
     c E8A040 2A6A9A
     pastel

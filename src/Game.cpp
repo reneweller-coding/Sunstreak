@@ -9,6 +9,7 @@
 #include "Achievements.h"
 #include "Climate.h"
 #include "Life.h"
+#include "Peaks.h"
 #include "Phrases.h"
 #include "Season.h"
 #include "UiCommon.h"
@@ -408,7 +409,8 @@ Environment Game::sceneEnvironment( double s ) const
     // monsoon and in the afternoon, where the data knows the place's air (the month counts with the seasons on, the hour
     // with the sky on the clock).
     const float phase = seasonClock().phaseAt( s );
-    e = withSmog( e, lerpf( smogAt( mix.m_from, phase, m_hour ), smogAt( mix.m_to, phase, m_hour ), mix.m_t ) );
+    const float smog = lerpf( smogAt( mix.m_from, phase, m_hour ), smogAt( mix.m_to, phase, m_hour ), mix.m_t );
+    e = withSmog( e, smog );
     // The region's own light and air (data/air.txt); on the sea floor the sea keeps its own.
     e = withAir( e, mixAir( mixAir( airOf( mix.m_from, phase ), airOf( mix.m_to, phase ), mix.m_t ), AirLook{},
                             e.m_underwater ) );
@@ -444,7 +446,11 @@ Environment Game::sceneEnvironment( double s ) const
                    ( 1.0f - e.m_rain ) * ( 1.0f - e.m_dust );
     WeatherE    type = WeatherE::NONE;
     const float k = frontAt( s, type );
-    if ( k <= 0.0f ) return e;
+    if ( k <= 0.0f )
+    {
+        placePeak( e, *m_track, s, smog );
+        return e;
+    }
     auto toward = [k]( Color a, Color b, float amount ) { return lerpColor( a, b, k * amount ); };
     e.m_heat *= 1.0f - k;
     switch ( type )
@@ -514,6 +520,8 @@ Environment Game::sceneEnvironment( double s ) const
     }
     default: break;
     }
+    // Last, so that the weather's fog and snow hide it.
+    placePeak( e, *m_track, s, smog );
     return e;
 }
 

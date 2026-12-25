@@ -2690,6 +2690,7 @@ void Game::crossingScene( SceneInput &in, CameraView &cam )
         e.m_sunElevation = 70.0f;
         e.m_cloudAmount = e.m_stars = e.m_rain = e.m_snow = e.m_dust = e.m_aurora = e.m_rainbow = e.m_lightning = 0.0f;
         e.m_mountainHeight = 0.0f;
+        e.m_peakShow = 0.0f;
         e.m_planetSize = 0.0f;
         e.m_underwater = 0.0f;
         e.m_bloom = std::max( e.m_bloom, 0.8f );

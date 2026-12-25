@@ -6,6 +6,7 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place KARAKORAM | KARAKORAM HIGHWAY | PAKISTAN | MORNING | GILGIT-BALTISTAN
+    peak massif -6 26 14 5A5A78 F6F8FC 0.38
     galleries 0.12
     local شاہراہ قراقرم
     legend UP TO 4693 M AT THE KHUNJERAB PASS
@@ -29,6 +30,7 @@ place KARAKORAM | KARAKORAM HIGHWAY | PAKISTAN | MORNING | GILGIT-BALTISTAN
     c B8A888 8A7A60
 
 place LADAKH | LADAKH | INDIA | ALPINE | LADAKH
+    peak massif -16 24 10 7E6458 F4F6FA 0.72
     local लद्दाख
     land B8A07C AC9472 A89880
     verge A89070
@@ -181,6 +183,7 @@ place MALDIVES | MALDIVES | MALDIVES | TROPICAL
     scatter UNDHOLI_SWINGS 0.003 6 12 1 1
 
 place DARJEELING | DARJEELING | INDIA | MIST | WEST BENGAL
+    peak massif -8 30 12 606890 F6F8FC 0.40
     local দার্জিলিং
     land 5EA046 56943F 5E8A4A
     ranges 6A7A8A F2F4F8 12
@@ -194,6 +197,7 @@ place DARJEELING | DARJEELING | INDIA | MIST | WEST BENGAL
     p PRAYER_FLAGS 0.01 4 30
 
 place HIMALAYA | HIMALAYA | NEPAL | ALPINE
+    peak horn -10 20 14 58587A F6F8FC 0.46
     local हिमालय
     land 7A9A58 6E8E50 8A8E70
     ranges 6A707A F6F8FA 18
@@ -214,6 +218,7 @@ place HIMALAYA | HIMALAYA | NEPAL | ALPINE
     p YAK 0.02 10 100
 
 place KATHMANDU_VALLEY | KATHMANDU VALLEY | NEPAL | HAZE
+    peak massif 12 30 8 6872A0 F6F8FC 0.46
     local काठमाडौं उपत्यका
     pollution 96
     land 7AA04E 6E9448 8A9A60
@@ -237,6 +242,7 @@ place KATHMANDU_VALLEY | KATHMANDU VALLEY | NEPAL | HAZE
     landmark KATHMANDU_STUPA 40 60
 
 place BHUTAN | PARO VALLEY | BHUTAN | MIST
+    peak horn 14 17 11 565E80 F6F8FC 0.52
     local སྤ་རོ
     land 5E9A46 56903E 5E8A4E
     ranges 4A5A5A C8D0DC 12

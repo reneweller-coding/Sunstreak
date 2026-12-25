@@ -166,6 +166,7 @@ roam tapir 1 2 18 40 walk 1
     p PALM 0.05 7 30
 
 place HUASCARAN | HUASCARAN | PERU | ALPINE | ANCASH
+    peak twin -6 28 14 56566E F8FAFF 0.45
 park mountain
 parkname NATIONAL PARK
 roam vicuna 3 8 14 55 graze 3
@@ -183,8 +184,6 @@ roam deer 1 3 18 55 walk 1
     p GRASS_TUFT 0.4 1 50
     p ROCK 0.08 3 60
     cliffs left 32 210 granite 8A8078 564E4A gap 0.25 falls 0.6
-    landmark HUASCARAN_SUMMITS 230 260 1.1
-    floating
     scatter HUASCARAN_SUMMITS 0.005 230 290 1.0 1.15
     floating
     scatter WL_CONDORS_ROCK 0.008 11 14
@@ -220,6 +219,7 @@ roam boar 3 7 12 40 walk 1
     scatter CEIBA_TREE 0.006 14 50 1 1.3
 
 place LAUCA | LAUCA | CHILE | ALPINE | ARICA
+    peak cone -8 17 12 62525E F6F8FC 0.56
 park steppe
 parkname NATIONAL PARK
 roam vicuna 4 10 13 55 graze 4
@@ -238,10 +238,6 @@ roam rhea 2 4 18 60 run 1
     p GRASS_TUFT 0.55 1 60
     c C8AA58
     p ROCK 0.04 3 60
-    p VOLCANO_CONE 0.003 450 650 0.9 1.3
-    c 6A5448 F4F6FA
-    landmark LAUCA_PARINACOTA 240 260 1.15
-    floating
     scatter LAUCA_PARINACOTA 0.005 240 290 1.05 1.2
     floating
     landmark LAUCA_POMERAPE 480 560 1.2

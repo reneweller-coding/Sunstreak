@@ -6,13 +6,12 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place KAMCHATKA | KAMCHATKA | RUSSIA | MIST | FAR EAST
+    peak cone -12 18 13 4A5068 F4F6FA 0.50 smoke
     local КАМЧАТКА
     land 6A9A50 608E48 6A8458
     road 6E6E72
     drive 2 0.1 0.9 3
     bends 0.5 0.45 0.5
-    p VOLCANO_CONE 0.008 300 600 1.3 1.7
-    c 4A4A50 F2F4F8
     p GEYSER 0.006 30 200
     p BIRCH 0.1 4 80
     p SHRUB 0.2 2 60
@@ -149,6 +148,7 @@ place JUTLAND | JUTLAND | DENMARK | OVERCAST
     scatter PEAT_STACK 0.004 8 40 1 1
 
 place RING_ROAD | RING ROAD | ICELAND | OVERCAST
+    peak ridge -14 24 7 484858 F4F6FA 0.55
     legend 1322 KM ROUND ICELAND
     land 6E8A50 647E4A 4A4A48
     verge 3A3A38

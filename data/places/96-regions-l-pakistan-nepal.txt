@@ -139,6 +139,7 @@ place BALOCHISTAN | BALOCHISTAN | PAKISTAN | GOLDEN | ZIARAT
 
 # Below Annapurna: steep terraced hillsides, stone villages with slate roofs, rhododendron, the Fishtail above it all.
 place ANNAPURNA | ANNAPURNA | NEPAL | ALPINE | GANDAKI
+    peak horn 6 16 14 4E567A F6F8FC 0.44
     local अन्नपूर्णा
     land 5A8C40 4E8038 7C944A
     verge 8A7458
@@ -188,6 +189,7 @@ place TERAI | TERAI | NEPAL | HAZE | JANAKPUR
 
 # Mustang: a dry wind-cut valley in the rain shadow, bare grey-ochre cliffs, white walled villages, chortens.
 place MUSTANG | MUSTANG | NEPAL | ALPINE | JOMSOM
+    peak massif -12 26 12 6A5E6C F6F8FC 0.48
     local मुस्ताङ
     land AE9474 A28868 B8A082
     verge 9C8A70

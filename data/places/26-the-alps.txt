@@ -47,6 +47,7 @@ place FURKA_PASS | FURKA PASS | SWITZERLAND | ALPINE
     scatter RG_WOODPILE 0.004 10 40 1 1
 
 place GROSSGLOCKNER | GROSSGLOCKNER | AUSTRIA | ALPINE
+    peak horn -6 18 14 4E5670 F6F8FC 0.50
     galleries 0.08
     snowwalls 5
     serpentine 36 KEHRE

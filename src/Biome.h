@@ -732,6 +732,34 @@ enum class BridgeE : uint8_t
     CAUSEWAY,       ///< low and long over the sea
 };
 
+/** @brief The shapes of a mountain on the horizon. */
+enum class PeakShapeE : uint8_t
+{
+    NONE,     ///< no mountain
+    CONE,     ///< a steep volcano: flanks curving in, a small flat top
+    BROAD,    ///< a wide low volcano with a flat top (Kilimanjaro)
+    TWIN,     ///< a large cone and a smaller one beside it (Ararat)
+    HORN,     ///< steep and leaning, with one shoulder (Matterhorn)
+    MASSIF,   ///< several jagged tops, the middle one highest
+    TABLE,    ///< a flat top and steep sides
+    DOME,     ///< round rock
+    RIDGE,    ///< a long wall, a little higher in the middle
+    COUNT     ///< number of shapes
+};
+
+/** @brief The mountain a place sees on its horizon (the "peak" step, data/README.txt). */
+struct HorizonPeak
+{
+    PeakShapeE m_shape = PeakShapeE::NONE;   ///< its outline
+    float      m_offset = 0.0f;       ///< degrees right of the direction the stage's road takes on the whole
+    float      m_halfWidth = 0.0f;    ///< half its breadth at the foot (degrees)
+    float      m_height = 0.0f;       ///< degrees above the horizon
+    Color      m_rock = {};           ///< its rock
+    Color      m_snow = {};           ///< its snow
+    float      m_snowLine = 1.0f;     ///< 0..1 of its height from where snow lies (1: none)
+    bool       m_smoke = false;       ///< a thin plume drifts from its top
+};
+
 /** @brief Light and air: everything the renderer blends between biomes. */
 struct Environment
 {
@@ -778,6 +806,9 @@ struct Environment
     float m_airHaze = 0.0f;      ///< the region's air (data/air.txt): added to the haze's factor 1
     float m_airContrast = 0.0f;  ///< harder (above 0) or softer light
     float m_airGlow = 0.0f;      ///< 0..1 glow round the sun in moist air
+    HorizonPeak m_peak;          ///< the mountain on the horizon (Peaks.h; none in a place's own light)
+    float m_peakAzimuth = 0.0f;  ///< where it stands (radians, atan(x, z) as the sky counts)
+    float m_peakShow = 0.0f;     ///< 0..1 how clearly it is seen (0: hidden or none)
 };
 
 /** @brief The vehicles a region adds to the everyday traffic. */
@@ -1005,6 +1036,7 @@ struct BiomeDef
     const char *m_island = nullptr;                       ///< an island of its own (none: the country's landmass)
     bool        m_underwater = false;                     ///< a glass tunnel on the sea floor
     std::vector<SwimRule> m_swim;                         ///< what swims round the tunnel
+    HorizonPeak           m_peak;                         ///< the mountain on its horizon ("peak")
     ParkE                 m_park = ParkE::NONE;           ///< a national park and its kind ("park")
     const char           *m_parkName = nullptr;           ///< the second line of its gate's board ("parkname")
     std::vector<RoamRule> m_roam;                         ///< the animals that move about beside its road ("roam")

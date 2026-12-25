@@ -95,6 +95,7 @@ place KASAI | KASAI | DR CONGO | GOLDEN | KANANGA
     once 4
 
 place KIVU | LAKE KIVU | DR CONGO | MORNING | BUKAVU
+    peak broad -10 24 8 46505A FFFFFF 1 smoke
     sea 0 1 -6
     fresh
     water 3A7A98

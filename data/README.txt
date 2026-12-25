@@ -39,6 +39,26 @@ the unit tests want no errors.
 
 A few files have words of their own beside these: festivals.txt "north N" (every place at least that far north).
 
+A mountain on the horizon (a step of a place block in data/places)
+------------------------------------------------------------------
+
+Beside "ranges" (the two ridges all round), a place may see its famous mountain on the horizon, all stage long and in
+the same direction; the road turns under it. A second line replaces the first (one mountain a place).
+
+  peak SHAPE OFFSET WIDTH HEIGHT ROCK SNOW SNOWLINE [smoke]
+
+  SHAPE     cone (steep volcano, small flat top), broad (wide low volcano), twin (a large cone and a smaller one to its
+            right), horn (steep, leaning, one shoulder), massif (jagged tops, the middle one highest), table (flat top,
+            steep sides), dome (round rock), ridge (a long wall)
+  OFFSET    degrees to the right (+) or left (-) of the direction the stage's road takes on the whole, -40..40
+  WIDTH     half its breadth at the foot in degrees, 4..40
+  HEIGHT    degrees above the horizon, 3..16
+  ROCK SNOW colours RRGGBB
+  SNOWLINE  0..1 of its height from where snow lies; 1: none
+  smoke     a thin plume drifts from the top
+
+Fog, falling snow and dirty air hide it. A landmark beside the road is not the place for a mountain that is here.
+
 National parks (words of a place block in data/places)
 ------------------------------------------------------
 

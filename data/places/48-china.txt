@@ -99,6 +99,7 @@ place GUIZHOU | HUANGGUOSHU | CHINA | MIST | GUIZHOU
     c B02020 3A3A40
 
 place YUNNAN | STONE FOREST | CHINA | GOLDEN | YUNNAN
+    peak massif -14 22 11 586078 F4F6FA 0.55
     local 石林
     land 9A9A60 8E8E58 9A9A70
     hills 14 4 4

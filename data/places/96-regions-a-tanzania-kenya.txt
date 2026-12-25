@@ -180,14 +180,13 @@ place KERICHO | KERICHO | KENYA | MORNING | KERICHO
     once 3
 
 place MOUNT_KENYA | MOUNT KENYA | KENYA | MORNING | NYERI
+    peak massif -8 30 11 56566E F4F6FA 0.72
     land 4E8A34 6A8A3A 8A5030
     verge A0462A
     hills 36 16 11
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
     fields 0.7
-    p PEAK 0.004 500 800 2.2 3.0
-    c 4A5A6A E8ECF4
     p EUCALYPTUS 0.05 10 140
     p BANANA 0.05 4 60
     p BROADLEAF 0.07 8 150

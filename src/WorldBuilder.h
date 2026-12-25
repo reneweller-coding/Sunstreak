@@ -315,6 +315,17 @@ public:
     }
 
     /**
+     * @brief Puts a mountain on the horizon; a second one replaces the first.
+     * @param[in] peak  the mountain
+     * @return this
+     */
+    W &peak( const HorizonPeak &peak )
+    {
+        m_d.m_peak = peak;
+        return *this;
+    }
+
+    /**
      * @brief Sets the colours of the sky.
      * @param[in] zenith   straight up
      * @param[in] horizon  at the horizon

@@ -207,6 +207,7 @@ place WEST_NILE | WEST NILE | UGANDA | GOLDEN | ARUA
     once 4
 
 place MULANJE | MULANJE | MALAWI | MORNING | MULANJE
+    peak massif -8 34 10 66686E FFFFFF 1
     land 4E9234 62A23A 9A5A34
     verge A8542E
     hills 14 5 4

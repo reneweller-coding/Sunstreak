@@ -6,6 +6,7 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place CAPPADOCIA | CAPPADOCIA | TURKEY | GOLDEN | CENTRAL ANATOLIA
+    peak cone -14 22 8 6E6076 F4F6FA 0.62
     sun 10 20
     land D8C0A0 CCB494 B8A890
     verge D0B898

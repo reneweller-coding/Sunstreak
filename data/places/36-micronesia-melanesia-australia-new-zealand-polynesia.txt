@@ -134,6 +134,7 @@ place MAROVO | MAROVO LAGOON | SOLOMON ISLANDS | TROPICAL
     p HUT 0.01 8 60
 
 place YASUR | MOUNT YASUR | VANUATU | DUSK
+    peak cone 14 16 6 4A4244 FFFFFF 1 smoke
     land 3A3634 34302E 2E2A28
     verge 2A2624
     road 4A4642 4A4642
@@ -142,9 +143,6 @@ place YASUR | MOUNT YASUR | VANUATU | DUSK
     bends 0.45 0.4 0.45
     lamps 0
     posts 0
-    p VOLCANO_CONE 0.0 250 350 1.4 1.4
-    c 2E2A28 3A3634
-    once
     p LAVA_ROCK 0.25 3 80
     p PALM 0.06 4 60
     p BROADLEAF 0.05 6 80 1.2 1.6

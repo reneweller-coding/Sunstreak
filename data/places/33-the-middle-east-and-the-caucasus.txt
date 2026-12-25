@@ -195,15 +195,13 @@ place ATHENS | ATHENS | GREECE | NOON
     c 2A5AA8
 
 place ARARAT | ARARAT PLAIN | ARMENIA | MORNING
+    peak twin 8 26 13 54546E F4F6FA 0.58
     local ԱՐԱՐԱՏՅԱՆ ԴԱՇՏ
     land 9AA458 909850 A09A66
     fields 0.4 C8B860 8AA050 A8905A
     hills 10 2 2
     drive 2 0.4 0.98 22
     bends 0.3 0.3 0.2
-    p PEAK 0.0 400 500 3.2 3.2
-    c 6A5A50 F4F6FA
-    once
     p CHURCH 0.004 30 150
     c C8A890 8A7A70
     p BROADLEAF 0.1 6 100

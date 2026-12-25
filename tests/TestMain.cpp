@@ -29,6 +29,7 @@
 #include "Pavement.h"
 #include "Park.h"
 #include "Passenger.h"
+#include "Peaks.h"
 #include "Pedestrians.h"
 #include "People.h"
 #include "Phrases.h"
@@ -789,6 +790,67 @@ int main( int argc, char **argv )
         check( dataErrors() == 0 && biomeCount() >= static_cast<int>( BiomeE::COUNT ) &&
                    biomeId( "TUSCANY" ) == static_cast<int>( BiomeE::TUSCANY ) && biomeKey( BiomeE::PARIS ) == "PARIS",
                "the data files read cleanly" );
+        {   // The mountains on the horizon: their numbers within their ranges, their outlines from the ground up and down
+            // again, and each stands where its place says beside the way the stage's road takes on the whole.
+            int  peaks = 0, veiled = 0;
+            bool fit = true, outlines = true;
+            for ( int i = 0; i < biomeCount(); ++i )
+            {
+                const HorizonPeak &p = biomeDef( static_cast<BiomeE>( i ) ).m_peak;
+                if ( p.m_shape == PeakShapeE::NONE ) continue;
+                ++peaks;
+                fit = fit && peakFits( p );
+                // A place whose own air already hides it would have it for nothing.
+                if ( peakShow( biomeDef( static_cast<BiomeE>( i ) ).m_env, 0.0f ) < 0.3f )
+                {
+                    ++veiled;
+                    std::printf( "      veiled by its own haze: %s\n", biomeKey( static_cast<BiomeE>( i ) ).c_str() );
+                }
+            }
+            for ( int k = 1; k < static_cast<int>( PeakShapeE::COUNT ); ++k )
+            {
+                const PeakKnots &knots = peakKnots( static_cast<PeakShapeE>( k ) );
+                float            high = 0.0f;
+                for ( size_t i = 0; i < knots.size(); ++i )
+                {
+                    high = std::max( high, knots[i].y );
+                    outlines = outlines && knots[i].y >= 0.0f && knots[i].y <= 1.0f && ( i == 0 || knots[i].x >= knots[i - 1].x );
+                }
+                outlines = outlines && high == 1.0f && knots.front().x == -1.0f && knots.front().y == 0.0f &&
+                           knots.back().x == 1.0f && knots.back().y == 0.0f;
+            }
+            std::printf( "      %d places with a mountain on the horizon, %d veiled by their own haze\n", peaks, veiled );
+            check( peaks >= 80 && fit && outlines, "the mountains on the horizon fit their ranges" );
+            bool stands = true;
+            for ( const char *id : { "MOUNT_FUJI", "KILIMANJARO", "CAPE_TOWN", "SAKURAJIMA" } )
+            {
+                TrackParams params;
+                params.m_biome = biomeId( id );
+                Track road( 4711, params ), twin( 4711, params );
+                for ( int stage = 0; stage < 3; ++stage )
+                {
+                    const long first = road.stageSegment( stage );
+                    twin.generateTo( static_cast<double>( first + 2000 ) * SegmentLength );
+                    float x = 0.0f, z = 0.0f;
+                    for ( long i = first; i < first + 2000; i += 10 )
+                    {
+                        x += -std::sin( twin.segment( i ).m_heading );
+                        z += std::cos( twin.segment( i ).m_heading );
+                    }
+                    Environment env = biomeDef( static_cast<BiomeE>( params.m_biome ) ).m_env;
+                    env.m_fogDensity = 0.001f;
+                    placePeak( env, road, road.stageStart( stage ) + 7000.0, 0.0f );
+                    const float off = std::remainder( env.m_peakAzimuth - std::atan2( x, z ), 2.0f * PI );
+                    stands = stands && env.m_peakShow > 0.9f &&
+                             std::abs( off + env.m_peak.m_offset * DEG2RAD ) < 0.01f;
+                    env.m_fogDensity = 0.006f;
+                    stands = stands && peakShow( env, 0.0f ) == 0.0f;
+                    placePeak( env, road, road.stageStart( stage + 1 ), 0.0f );
+                    stands = stands && env.m_peak.m_height == 0.0f;
+                }
+            }
+            check( stands, "a mountain stands beside the road's way, hides in fog and sinks at the stage's end" );
+        }
         int  shapeErrors = 0;
         bool shapesBuilt = true;
         for ( const DataShape &shape : dataShapes() )

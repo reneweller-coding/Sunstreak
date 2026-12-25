@@ -44,6 +44,7 @@ parkname NATIONAL PARK
     scatter WK_GRAVEL_BRAID 0.018 14 30 0.85 1.2
 
 place JASPER | JASPER | CANADA | ALPINE | ALBERTA
+    peak horn 12 18 11 66626C F4F6FA 0.62
 park mountain
 parkname NATIONAL PARK
     lamps 0

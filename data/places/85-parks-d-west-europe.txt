@@ -57,6 +57,7 @@ roam cow 2 4 14 40 graze 1
     scatter WL_FALLEN_GIANT 0.008 10 26
 
 place TEIDE | TEIDE | SPAIN | DESERT | CANARY ISLANDS
+    peak cone 6 22 14 7A5A50 F4F6FA 0.84
 park mountain
 parkname NATIONAL PARK
 roam rabbit 1 3 9 25 run 2
@@ -75,7 +76,6 @@ roam falcon 1 1 14 45 walk 0.5
     p SHRUB 0.14 2 60 0.4 0.8
     c 8A8A62
     p PINE 0.006 40 160 0.6 0.9
-    landmark TEIDE_PEAK 420 460 1.5
     landmark ROQUE_CINCHADO 50 70 1.1
     scatter TEIDE_PEAK 0.004 420 600 1.3 1.7
     scatter ROQUE_CINCHADO 0.003 90 200 0.6 1
@@ -169,6 +169,7 @@ roam ibex 2 4 18 45 walk 1
     scatter GERES_FALL 0.003 16 30 0.8 1
 
 place ECRINS | ECRINS | FRANCE | ALPINE | AUVERGNE-RHONE-ALPES
+    peak massif 8 26 13 56566C F6F8FC 0.55
 park mountain
 parkname NATIONAL PARK
 roam ibex 2 6 16 50 walk 3
@@ -187,13 +188,13 @@ roam vulture 1 1 20 50 walk 0.3
     p SPRUCE 0.08 8 110
     p ROCK 0.1 3 60
     cliffs left 30 180 granite 8A847E 5A5450 gap 0.35 falls 0.6
-    landmark ECRINS_BARRE 360 420 1.5
     scatter ECRINS_BARRE 0.004 380 560 1.3 1.7
     scatter ALPINE_IBEX 0.01 9 24
     scatter MARMOTS 0.01 8 20
     scatter WL_FALLEN_GIANT 0.003 12 30
 
 place BERCHTESGADEN | BERCHTESGADEN | GERMANY | ALPINE | BAVARIA
+    peak twin -8 24 14 6A6C78 F4F6FA 0.72
 park mountain
 parkname NATIONAL PARK
 roam deer 2 6 16 50 graze 3
@@ -214,8 +215,6 @@ roam browncow 2 5 12 30 graze 1
     c 4A7E34
     p ROCK 0.07 3 50
     cliffs left 26 260 limestone A8A49A 6E6A62 gap 0.2 falls 0.5
-    landmark WATZMANN 240 270 1.2
-    floating
     scatter WATZMANN 0.005 240 300 1.1 1.3
     floating
     landmark BARTHOLOMA 55 64 1.1
@@ -256,6 +255,7 @@ roam vulture 1 1 18 45 walk 0.3
     scatter MARMOTS 0.008 8 20
 
 place ETNA | MOUNT ETNA | ITALY | GOLDEN | SICILY
+    peak broad 6 30 13 40363C F4F6FA 0.74 smoke
 park mountain
 parkname REGIONAL PARK
 roam fox 1 1 12 35 walk 1
@@ -277,7 +277,6 @@ roam falcon 1 1 14 45 walk 0.5
     p SHRUB 0.06 2 50 0.4 0.8
     c 6A7A30
     p GEYSER 0.004 90 300 0.5 0.8
-    landmark ETNA_SUMMIT 400 440 1.6
     landmark ETNA_BURIED_HOUSE 14 24 1.2
     scatter ETNA_SUMMIT 0.004 420 580 1.3 1.7
     scatter ETNA_BURIED_HOUSE 0.004 12 40

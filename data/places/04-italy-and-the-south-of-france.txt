@@ -88,14 +88,13 @@ place AMALFI | AMALFI COAST | ITALY | NOON | CAMPANIA
     floating
 
 place SICILY | SICILY | ITALY | NOON | SICILY
+    peak broad -10 28 11 4A424C F4F6FA 0.72 smoke
     island SICILY
     land B0A060 A4945A 9A8E62
     hills 24 6 6
     drive 2 0.5 0.98 6
     bends 0.55 0.45 0.6
     bridges 0.1 VIADUCT C8C0B0
-    p VOLCANO_CONE 0.003 300 600 1.2 1.5
-    c 6A625E E8ECF0
     p PRICKLY_PEAR 0.1 3 40
     p OLIVE 0.12 5 60
     p BROADLEAF 0.05 4 60 0.6 0.8

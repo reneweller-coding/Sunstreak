@@ -100,6 +100,7 @@ place NASHVILLE | NASHVILLE | USA | NIGHT | TENNESSEE
     scatter STREET_CLOCK 0.004 4 8
 
 place VANCOUVER | VANCOUVER | CANADA | MORNING | BRITISH COLUMBIA
+    peak cone -24 12 6 66749C F8FAFF 0.30
     town
     pollution 20
     sea 0 1 -3
