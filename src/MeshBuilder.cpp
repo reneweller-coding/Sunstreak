@@ -1251,6 +1251,9 @@ int MeshBuilder::tagWheels()
     int found = 0;
     for ( const Wheel &w : wheels )
     {
+        // What turns with it reaches this far beyond the tyre's flank: a car's hub caps stand proud; on a wheel on the
+        // machine's middle line, a motorcycle's, the fork and the dampers pass close by and stand still.
+        const float proud = w.m_x1 < 0.2f ? 0.02f : 0.12f;
         // Round, on the ground, of a wheel's size, and near enough to the model's middle for the shader's code.
         const float r = ( w.m_z1 - w.m_z0 ) * 0.5f, cy = ( w.m_y0 + w.m_y1 ) * 0.5f, cz = ( w.m_z0 + w.m_z1 ) * 0.5f;
         if ( r < 0.12f || r > 1.2f || std::abs( ( w.m_y1 - w.m_y0 ) - 2.0f * r ) > 0.5f * r || w.m_y0 > 0.2f ||
@@ -1269,7 +1272,7 @@ int MeshBuilder::tagWheels()
             for ( size_t v = t * 3; v < t * 3 + 3 && inside; ++v )
             {
                 const float dy = m_pos[v * 3 + 1] - cy, dz = m_pos[v * 3 + 2] - cz, ax = m_pos[v * 3] * w.m_side;
-                inside = dy * dy + dz * dz <= ( r + 0.02f ) * ( r + 0.02f ) && ax >= w.m_x0 - 0.06f && ax <= w.m_x1 + 0.12f;
+                inside = dy * dy + dz * dz <= ( r + 0.02f ) * ( r + 0.02f ) && ax >= w.m_x0 - 0.06f && ax <= w.m_x1 + proud;
             }
             if ( inside )
                 for ( size_t v = t * 3; v < t * 3 + 3; ++v ) m_uv2[v * 2 + 1] = code;

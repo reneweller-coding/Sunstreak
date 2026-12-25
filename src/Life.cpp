@@ -3505,7 +3505,7 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
     PersonSpec spec = said;
     const float build = spec.m_statue.a ? 1.0f : 0.92f + 0.16f * hashFloat( spec.m_key, 31 );
     if ( !spec.m_statue.a ) spec.m_scale *= 0.94f + 0.11f * hashFloat( spec.m_key, 32 );
-    Look look = lookOf( spec );
+    Look look = spec.m_look ? *spec.m_look : lookOf( spec );
     if ( spec.m_helmet.a ) look.m_style = HairE::HELMET;
     FigurePose f = actPose( spec );
     f.m_lean += spec.m_lean;
@@ -3568,6 +3568,19 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
             thumb.box( Vector3Add( at, Vector3{ 0.0f, 0.065f, 0.0f } ), Vector3{ 0.014f, 0.035f, 0.014f },
                        look.m_skin );
             body.appendPosed( thumb, []( Vector3 v, int, float ) { return v; }, spec.m_pos, spec.m_yaw, spec.m_scale );
+        }
+        if ( spec.m_mug )
+        {   // Held upright by its side: the glass, what is in it and the froth on top.
+            MeshBuilder   mug;
+            const int     sides = how == FigureDetailE::FAR ? 5 : 8;
+            Vector3       at = handOf( f, 1 );
+            at.x = at.x * build;
+            at.z += 0.05f;
+            mug.cylinder( Vector3Add( at, Vector3{ 0.0f, -0.05f, 0.0f } ), 0.042f, 0.046f, 0.12f, sides,
+                          Color{ 214, 150, 40, 255 } );
+            mug.cylinder( Vector3Add( at, Vector3{ 0.0f, 0.07f, 0.0f } ), 0.048f, 0.04f, 0.035f, sides,
+                          Color{ 242, 238, 226, 255 } );
+            body.appendPosed( mug, []( Vector3 v, int, float ) { return v; }, spec.m_pos, spec.m_yaw, spec.m_scale );
         }
         return body;
     };

@@ -122,6 +122,16 @@
 # build of their own; and the others that the same words dress (a repeat, a ring, equal lines) wear other colours,
 # unless the line says uniform (monks, guards, bands, teams, dancers). Also: hat hardhat; carry camera|tool|pram|dog.
 #
+# Motorcycles and their riders (src/Riders.h) stand about as they are, not built from boxes either:
+#   moto x y z YAW KIND [COLOUR]       a parked motorcycle on its side stand, leaning to its rider's left. x y z is where
+#                                      its wheels touch the ground, YAW as for person. KIND as data/traffic.txt names the
+#                                      two-wheelers: scooter, moto, tourer, electric, chopper, enduro, naked, sport,
+#                                      adventure, supermoto, light, longfork, bobber, bagger
+#   rocker x y z YAW [N]               somebody who has ridden a chopper for years, standing: N says who, and how: arms
+#                                      crossed, thumbs in the belt or a mug in the hand (N, N+1, N+2 of three each)
+#   from COUNTRY                       whose people and machines the lines after it are (skin, hair, helmets), for a
+#                                      shape that a place puts there and that has no "home" line
+#
 # Animals are never built from boxes and balls either (stylised ornaments of sheet metal, paper or plastic may be):
 #   animal KIND x y z YAW POSE [words]                 one smooth body of data/animals.txt (the species and their words
 #                                                      are listed there). x y z and YAW as for person. POSE: stand graze

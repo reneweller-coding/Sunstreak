@@ -18,6 +18,8 @@
 #include "People.h"
 #include "Riders.h"
 #include "Rng.h"
+#include "Rockers.h"
+#include "Clubs.h"
 #include "Flora.h"
 #include "StreetBake.h"
 #include "Trees.h"
@@ -464,6 +466,45 @@ ModelSheet buildModelSheet( const std::string &name )
             }
         return layout( items, 3, 2.3f, 2.5f );
     }
+    if ( name == "rockers" || name == "rockers-back" || name == "rockers-front" || name == "patches" )
+    {   // The rockers: eight club members on their machines from behind or from the front; standing ones, plain and in
+        // their clubs' waistcoats; every club's patch.
+        const int n = std::max( 1, static_cast<int>( clubs().size() ) );
+        if ( name == "patches" )
+        {
+            for ( int c = 0; c < n; ++c )
+                items.push_back( { [c]( MeshBuilder &mb )
+                                   { buildClubMember( rockerLook( FleetE::EUROPE, 7 ), c, mb, FigureDetailE::NEAR ); },
+                                   PI } );
+            return layout( items, std::min( n, 9 ), 0.8f, 1.6f );
+        }
+        if ( name == "rockers" )
+        {
+            for ( int i = 0; i < 16; ++i )
+                items.push_back( { [i, n]( MeshBuilder &mb )
+                                   {
+                                       const Look look = rockerLook( FleetE::NORTH_AMERICA, static_cast<uint64_t>( i ) + 3 );
+                                       if ( i < 12 )
+                                           buildFigure( look, mb );
+                                       else
+                                           buildClubMember( look, i % n, mb, i == 15 ? FigureDetailE::FAR : FigureDetailE::NEAR );
+                                   },
+                                   i % 8 < 4 ? 0.15f : 0.7f } );
+            return layout( items, 8, 0.8f, 1.8f );
+        }
+        for ( int i = 0; i < ClubVariants; ++i )
+        {
+            const Ride ride = makeClubRide( ( i * 5 + 1 ) % n, i % 2 ? FleetE::EUROPE : FleetE::NORTH_AMERICA, i );
+            items.push_back( { [ride, i]( MeshBuilder &mb )
+                               {
+                                   Ride two = ride;
+                                   two.m_greets = i == 4 || i == 7;
+                                   buildRide( mb, two, CarDetailE::NEAR, true );
+                               },
+                               name == "rockers-back" ? PI + 0.12f : 0.4f } );
+        }
+        return layout( items, 4, 1.5f, 3.0f );
+    }
     if ( name == "riders" )
     {   // The everyday two-wheelers: each kind with riders of four parts of the world, then without and from afar.
         const std::pair<TwoE, FleetE> rows[] = { { TwoE::SCOOTER, FleetE::SOUTHEAST_ASIA },
@@ -481,12 +522,14 @@ ModelSheet buildModelSheet( const std::string &name )
         return layout( items, 6, 2.5f, 2.6f );
     }
     if ( name == "bikes" )
-    {   // The seven motorcycles: alone as the player's, put together from their pieces; ridden near, from the side and
+    {   // The motorcycles: alone as the player's, put together from their pieces; ridden near, from the side and
         // from behind; and from afar.
         const std::pair<TwoE, FleetE> bikes[] = {
             { TwoE::CHOPPER, FleetE::NORTH_AMERICA }, { TwoE::ENDURO, FleetE::EUROPE }, { TwoE::NAKED, FleetE::EUROPE },
             { TwoE::SPORT, FleetE::EAST_ASIA },       { TwoE::ADVENTURE, FleetE::EUROPE },
-            { TwoE::SUPERMOTO, FleetE::EUROPE },      { TwoE::LIGHT, FleetE::LATIN } };
+            { TwoE::SUPERMOTO, FleetE::EUROPE },      { TwoE::LIGHT, FleetE::LATIN },
+            { TwoE::LONGFORK, FleetE::NORTH_AMERICA }, { TwoE::BOBBER, FleetE::EUROPE },
+            { TwoE::BAGGER, FleetE::NORTH_AMERICA } };
         for ( int row = 0; row < 4; ++row )
             for ( const auto &[kind, fleet] : bikes )
             {
@@ -507,7 +550,20 @@ ModelSheet buildModelSheet( const std::string &name )
                                    },
                                    row == 2 ? PI + 0.35f : row == 1 ? PI * 0.5f : 0.75f } );
             }
-        return layout( items, 7, 2.5f, 3.0f );
+        return layout( items, 10, 2.5f, 3.0f );
+    }
+    if ( name == "choppers" )
+    {   // The four V-twins of the long road, close up: from the side, from behind, from ahead and ridden.
+        const TwoE kinds[] = { TwoE::CHOPPER, TwoE::LONGFORK, TwoE::BOBBER, TwoE::BAGGER };
+        const float turns[] = { PI * 0.5f, PI + 0.35f, 0.6f, PI * 0.75f };
+        for ( int row = 0; row < 4; ++row )
+            for ( int k = 0; k < 4; ++k )
+            {
+                const Ride ride = makeRide( kinds[k], FleetE::NORTH_AMERICA, k == 0 ? 1 : k );
+                items.push_back( { [ride, row]( MeshBuilder &mb ) { buildRide( mb, ride, CarDetailE::PLAYER, row == 3 ); },
+                                   turns[row] } );
+            }
+        return layout( items, 4, 2.7f, 2.6f );
     }
     // Data shapes beside the road, shrunk to their places: roadside1..N (vehicles of the new words), boats1..N, trains.
     if ( name.rfind( "roadside", 0 ) == 0 || name.rfind( "boats", 0 ) == 0 || name == "trains" )

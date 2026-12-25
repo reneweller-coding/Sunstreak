@@ -2,7 +2,7 @@
 
 ## 1.5.0
 
-Traffic comes the other way, motorways run beside the tour, and there are seven motorcycles to ride. Nearly every city of
+Traffic comes the other way, motorways run beside the tour, and there are ten motorcycles to ride. Nearly every city of
 more than a million people is on the tour now, large countries are divided into the regions they really have, and the oldest
 places of the game have got as much of their own as the newest.
 
@@ -17,10 +17,15 @@ places of the game have got as much of their own as the newest.
   keep to the outer lanes.
 - **Avenues:** the great streets of 250 cities have two carriageways with an island between them: palms, trees, lawns and
   flowers, painted kerbs or a railing.
-- **Motorcycles:** a 125, a naked twin, a V-twin chopper, an enduro, a supermoto, a touring enduro and a supersport
-  machine stand in the garage beside the cars, two of them from the start. They lean into the bends, lift the front
+- **Ten motorcycles:** a 125, a naked twin, an enduro, a supermoto, a touring enduro, a supersport machine and four big
+  V-twins stand in the garage beside the cars: a cruiser, a stripped bobber, a chopper with a long fork and high bars, and
+  a bagger with fairing and cases for a ride round the world. Three of them, the chopper among them, are there from the
+  start. They lean into the bends, lift the front
   wheel, and are thrown by a crash that a car would shrug off; the rider gets up and rides on. A hitchhiker sits on the
-  pillion. The same seven kinds ride in the traffic, each where it belongs.
+  pillion. The same kinds ride in the traffic, each where it belongs.
+- **Where the motorcyclists stop:** twelve bars, diners, kiosks and cafés with a row of machines before the door, from a
+  roadhouse in the desert of Arizona to a pub in the outback and a kiosk at a pass in the Black Forest, stand at 85
+  places.
 
 - **365 new cities, 809 towns in all:** nearly all cities of more than a million people, among them the holy cities of
   Mecca, Medina, Karbala, Najaf and Qom, the last four capitals that were missing (Cardiff, Belfast, Nuuk and

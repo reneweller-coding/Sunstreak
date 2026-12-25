@@ -45,6 +45,7 @@
 #include "Relief.h"
 #include "Regions.h"
 #include "Riders.h"
+#include "Rockers.h"
 #include "Rocks.h"
 #include "ScriptNames.h"
 #include "EndWall.h"
@@ -2823,6 +2824,43 @@ int main( int argc, char **argv )
             check( adults, "only grown-ups ride" );
             check( stands && nearMost <= 9000 && farMost <= 2500, "every two-wheeler stands on two wheels, in triangles" );
         }
+        {   // The motorcycle clubs: the file reads, every club rides somewhere, no two share a name, a member builds.
+            std::set<std::string> names;
+            std::vector<bool>     rides( clubs().size(), false );
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+                for ( int c : clubsAt( place ) ) rides[static_cast<size_t>( c )] = true;
+            }
+            bool everywhere = true, short_ = true;
+            for ( size_t c = 0; c < clubs().size(); ++c )
+            {
+                names.insert( clubs()[c].m_name );
+                short_ = short_ && clubs()[c].m_name.size() <= 14 && clubs()[c].m_from.size() <= 14;
+                if ( !rides[c] ) std::printf( "      %s rides nowhere\n", clubs()[c].m_name.c_str() );
+                everywhere = everywhere && rides[c];
+            }
+            check( clubErrors() == 0 && clubs().size() >= 26, "data/clubs.txt reads without errors" );
+            check( everywhere, "every club has a place where it rides" );
+            check( names.size() == clubs().size() && short_, "no two clubs share a name, and every name fits its patch" );
+            size_t nearMost = 0, farMost = 0, patchMost = 0;
+            for ( int c = 0; c < static_cast<int>( clubs().size() ); ++c )
+                for ( int v = 0; v < ClubVariants; ++v )
+                {
+                    const Ride ride = makeClubRide( c, FleetE::NORTH_AMERICA, v );
+                    MeshBuilder near, far, plain, member;
+                    buildRide( near, ride, CarDetailE::NEAR, true );
+                    buildRide( far, ride, CarDetailE::FAR, true );
+                    nearMost = std::max( nearMost, near.triangleCount() );
+                    farMost = std::max( farMost, far.triangleCount() );
+                    buildFigure( ride.m_look[0], plain );
+                    buildClubMember( ride.m_look[0], c, member, FigureDetailE::NEAR );
+                    patchMost = std::max( patchMost, member.triangleCount() - std::min( member.triangleCount(), plain.triangleCount() ) );
+                }
+            std::printf( "      club riders: near %zu far %zu triangles, waistcoat and patch up to %zu\n", nearMost, farMost,
+                         patchMost );
+            check( nearMost <= 10000 && farMost <= 2500, "a club member on the machine keeps to its triangles" );
+        }
         {   // The motorcycles: their shapes keep to their sizes, the pieces put together are the same machine, only the
             // wheels spin, and the rider holds the grips.
             auto box = []( std::initializer_list<const MeshBuilder *> meshes, Vector3 &lo, Vector3 &hi )
@@ -2846,13 +2884,21 @@ int main( int argc, char **argv )
             };
             bool sized = true, finite = true, same = true, centred = true, spin = true, held = true;
             for ( TwoE kind : { TwoE::MOTO, TwoE::TOURER, TwoE::CHOPPER, TwoE::ENDURO, TwoE::NAKED, TwoE::SPORT,
-                                TwoE::ADVENTURE, TwoE::SUPERMOTO, TwoE::LIGHT } )
+                                TwoE::ADVENTURE, TwoE::SUPERMOTO, TwoE::LIGHT, TwoE::LONGFORK, TwoE::BOBBER, TwoE::BAGGER } )
             {
                 const TwoShape &s = twoShape( kind );
                 const bool      own = kind >= TwoE::CHOPPER;
                 for ( int v = 0; v < RideVariants; ++v )
                 {
                     const Ride ride = makeRide( kind, v == 2 ? FleetE::NORTH_AMERICA : FleetE::EUROPE, v );
+                    if ( v == 0 )
+                    {
+                        MeshBuilder solo, mine;
+                        buildRide( solo, ride, CarDetailE::PLAYER, false );
+                        buildRide( mine, ride, CarDetailE::PLAYER, true );
+                        std::printf( "      kind %d player: %zu triangles, %zu ridden\n", static_cast<int>( kind ),
+                                     solo.triangleCount(), mine.triangleCount() );
+                    }
                     for ( CarDetailE detail : { CarDetailE::NEAR, CarDetailE::FAR } )
                     {
                         MeshBuilder alone, ridden;
@@ -2860,7 +2906,14 @@ int main( int argc, char **argv )
                         buildRide( ridden, ride, detail, true );
                         for ( float f : ridden.positions() ) finite = finite && std::isfinite( f );
                         Vector3 lo, hi;
-                        box( { &alone }, lo, hi );
+                        // Left alone it leans on its stand: its size is that of the upright machine.
+                        RideParts built;
+                        buildRideParts( built, ride, detail );
+                        MeshBuilder upright;
+                        upright.append( built.m_frame, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                        upright.append( built.m_front, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                        for ( int i = 0; i < 2; ++i ) upright.append( built.m_wheel[i], built.m_axle[i], 0.0f, 1.0f );
+                        box( { &upright }, lo, hi );
                         const bool fits = std::abs( hi.z - lo.z - s.m_length ) <= 0.06f &&
                                           std::abs( hi.x - lo.x - s.m_width ) <= 0.06f && std::abs( lo.y ) <= 0.03f;
                         if ( own && !fits && v == 0 )
@@ -2891,7 +2944,8 @@ int main( int argc, char **argv )
                         centred = centred && std::abs( a.y + b.y ) < 0.03f && std::abs( a.z + b.z ) < 0.03f;
                     }
                     box( { &put }, a, b );
-                    same = same && Vector3Distance( a, lo ) < 0.01f && Vector3Distance( b, hi ) < 0.01f;
+                    // The one left alone leans, so only its length and its wheels on the ground are the same.
+                    same = same && std::abs( a.z - lo.z ) < 0.01f && std::abs( b.z - hi.z ) < 0.01f && std::abs( lo.y - a.y ) < 0.04f;
                     // Only what is part of a wheel may turn with it: whatever else the shader's code catches would orbit
                     // the axle.
                     const size_t wheels = put.vertexCount();
@@ -7698,7 +7752,8 @@ int main( int argc, char **argv )
             { "LION_DANCE", "a costume" },                      { "ASADO_CROSS", "meat on the fire" },
             { "METAL_ART_STALL", "flat metal work" },           { "KINDERGARTEN_BUS", "a bus with a face" },
             { "TRAIN_SHINKANSEN", "a train" },                  { "STAND_SMOKED_FISH", "smoked fish" },
-            { "STAND_SPIT_ROAST", "meat on the spit" },         { "STAND_PACIFIC", "fish on a string" } };
+            { "STAND_SPIT_ROAST", "meat on the spit" },         { "STAND_PACIFIC", "fish on a string" },
+            { "RH_BRASS_LIZARD", "a neon sign; its blobs are cactus tips and lamps" } };
         std::string left;
         for ( const DataShape &sh : dataShapes() )
         {

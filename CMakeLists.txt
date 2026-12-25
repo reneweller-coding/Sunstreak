@@ -101,6 +101,7 @@ if( MSVC )
     target_link_options( SunstreakTests PRIVATE /STACK:16777216 )
 endif()
 add_test( NAME core COMMAND SunstreakTests )
+set_tests_properties( core PROPERTIES TIMEOUT 400 )   # (about 90 s; a loop without an end must not run for ever)
 
 # Every file, class, function and member documented after the CGVR template (docs/STYLE.md), where Doxygen is found.
 include( cmake/Doccheck.cmake )

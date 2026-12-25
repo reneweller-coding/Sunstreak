@@ -88,12 +88,15 @@ SETTINGS = [
     ('ERASE PROGRESS', 'forget everything driven: records, places, unlocks, postcards, ghosts (press twice)'),
 ]
 
-UNLOCKS = {'WREN 125': 'from the start', 'SHRIKE': 'from the start', 'RAVEN': 'after 60 km', 'SANDPIPER': 'after 15 countries',
+UNLOCKS = {'WREN 125': 'from the start', 'SHRIKE': 'from the start', 'RAVEN': 'after 60 km',
+           'MAGPIE': 'after 40 km', 'VULTURE': 'from the start', 'CONDOR': 'after 30 countries', 'SANDPIPER': 'after 15 countries',
            'WAGTAIL': 'after 2 km of drifts', 'ALBATROSS': 'after 60 countries', 'NEEDLETAIL': 'after 200 km or a title',
            'ARROW GT': 'from the start', 'SPARROW': 'after 30 km', 'VORTEX': 'after 100 km or a title',
            'KESTREL': 'after 40 countries'}
 CAR_TEXT = {'WREN 125': 'a light 125, easy on every road', 'SHRIKE': 'a naked twin, quick and handy',
-            'RAVEN': 'a long V-twin chopper that takes its time in the bends', 'SANDPIPER': 'an enduro, at home off the road',
+            'RAVEN': 'a V-twin cruiser that takes its time in the bends', 'MAGPIE': 'a V-twin bobber, stripped and low',
+            'VULTURE': 'a V-twin chopper with a long fork and high bars', 'CONDOR': 'a big V-twin for crossing continents',
+            'SANDPIPER': 'an enduro, at home off the road',
             'WAGTAIL': 'a supermoto that drifts', 'ALBATROSS': 'a touring enduro for every road of the world',
             'NEEDLETAIL': 'a supersport machine, the fastest of all',
             'ARROW GT': 'the all-rounder, a V8', 'SPARROW': 'light and revvy, a four-cylinder',

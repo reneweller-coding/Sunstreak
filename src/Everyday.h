@@ -65,6 +65,14 @@ enum class TwoE : uint8_t
 
 constexpr float TwoMostData = 45.0f;   ///< the greatest per cent a line of data/traffic.txt may say
 
+/**
+ * @brief The kind of two-wheeler a word names, as data/traffic.txt writes them.
+ * @param[in]  name  the word
+ * @param[out] kind  the kind (left as it is where there is none)
+ * @return false if the word names none
+ */
+bool twoNamed( const std::string &name, TwoE &kind );
+
 /** @brief A paint of the traffic: the body and the roof (the same where it is one colour). */
 struct EverydayPaint
 {
