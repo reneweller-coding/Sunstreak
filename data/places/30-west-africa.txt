@@ -47,6 +47,14 @@ place PINK_LAKE | LAC ROSE | SENEGAL | TROPICAL
     c E8D8B0
     landmark OW_PL_SALT_ROWS 60 100
     once 3
+    # --- Country (package 101)
+    fields 0.2 3A8A30 7A9A40 C8A868
+    p SHRUB 0.03 4 50 1.0 1.8 c 7A8A50
+    p GRASS_TUFT 0.04 2 50 0.7 1.3 c C0B468
+    p BROADLEAF 0.012 12 100
+    scatter CO_PINK_LAKE_ONION_BEDS 0.007 9 22 1 1
+    scatter CO_PINK_LAKE_CART_HORSE 0.004 8 14 1 1
+    # --- end of country
 
 place GAMBIA_RIVER | GAMBIA RIVER | GAMBIA | HAZE
     sea 0 1 -3
@@ -234,6 +242,15 @@ place ZUMA_ROCK | ZUMA ROCK | NIGERIA | HAZE | FEDERAL CAPITAL TERRITORY
     p ACACIA 0.04 8 120
     landmark OW_ZU_POTTERY 60 100
     once 2
+    # --- Country (package 101)
+    fields 0.3 5A8A30 9AA040 A85A34
+    p BROADLEAF 0.07 10 120
+    p GRASS_TUFT 0.09 2 50 1.3 2.2 c 7A9A3A
+    p PALM 0.02 12 90
+    p SHRUB 0.03 4 50 1.0 2 c 47752C
+    scatter CO_ZUMA_ROCK_YAM_STALL 0.005 8 12 1 1
+    scatter CO_ZUMA_ROCK_WHITE_CATTLE 0.005 10 30 1 1
+    # --- end of country
 
 place LAGOS | LAGOS | NIGERIA | HAZE | LAGOS
     town

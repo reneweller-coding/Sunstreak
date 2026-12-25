@@ -553,3 +553,17 @@ chamomile | place:LUBLIN, place:GREATER_POLAND | 5-8 | flowers_white | 0.2
 cornflowers | place:GREATER_POLAND | 6-8 | flowers_blue | 0.25
 dry thistle grass | place:BARAGAN | 6-10 | tuft_dry | 0.4
 thistle flowers | place:BARAGAN | 6-8 | flowers_purple | 0.15
+# --- Country (package 101, part 2)
+island lupins | place:PEI_SHORE | 6-7 | lupin_blue | 0.20
+pink lupins | place:PEI_SHORE | 6-7 | lupin_pink | 0.15
+prairie sunflowers | place:PRAIRIES | 7-9 | flowers_yellow | 0.20
+hedge gorse | place:CHILOE | 8-11 | gorse | 0.25
+cliff scabious and trefoil | place:CLIFFS | 6-8 | flowers_yellow | 0.15
+northern bracken | place:HADRIANS_WALL | 5-10 | fern | 0.20
+moor heather | place:PEAK_DISTRICT | 7-10 | heather | 0.35
+meadow buttercups | place:YORKSHIRE_DALES | 5-7 | flowers_yellow | 0.30
+spring poppies | place:METEORA | 4-6 | flowers_red | 0.20
+mountain poppies | place:ABRUZZO | 6-7 | flowers_red | 0.25
+wild lavender and thyme | place:ARAGON | 5-7 | lavender_wild | 0.20
+rockrose | place:EXTREMADURA | 4-5 | flowers_white | 0.25
+cornfield poppies | place:ORESUND | 6-7 | flowers_red | 0.20

@@ -41,6 +41,14 @@ place PEI_SHORE | RED SHORES | CANADA | GOLDEN | PRINCE EDWARD ISLAND
     once 2
     landmark OW_PEI_SHANTIES 28 70
     once 3
+    # --- Country (package 101)
+    p GRASS_TUFT 0.13 2 50 0.9 1.5 c 5E9A3C
+    p SPRUCE 0.04 14 120
+    p BUSH 0.03 4 60 1.0 2
+    p FLOWER_BUSH 0.02 4 30 0.6 0.9 c A868C8
+    p COW 0.008 14 90
+    scatter CO_PEI_RED_BLUFF 0.004 14 50 1 1
+    # --- end of country
 
 place MANITOBA_LAKES | MANITOBA LAKES | CANADA | MORNING | MANITOBA
     hills 4 1 1 0.5
@@ -60,6 +68,14 @@ place MANITOBA_LAKES | MANITOBA LAKES | CANADA | MORNING | MANITOBA
     once 3
     landmark OW_MB_UKR_CHURCH 50 130
     once 1
+    # --- Country (package 101)
+    p GRASS_TUFT 0.08 2 50 0.9 1.5 c 8A9A48
+    p SPRUCE 0.05 12 140
+    p BUSH 0.03 4 60 1.0 2
+    p REEDS 0.03 10 70
+    scatter CO_MANITOBA_PELICANS 0.005 12 40 1 1
+    scatter CO_MANITOBA_SPLIT_WOOD 0.005 9 25 1 1
+    # --- end of country
 
 place NUNAVUT_TUNDRA | HUDSON BAY | CANADA | ARCTIC | NUNAVUT
     sea 1 0 -4

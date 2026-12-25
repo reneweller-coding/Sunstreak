@@ -1,0 +1,2693 @@
+# Package 101 (the country between the villages), part 2: Africa, Europe, the Americas. Small things of the old
+# landscapes, each strewn by the place that names it.
+
+shape CO_MZAB_GOAT_FOLD
+    # A fold of dry stone at the edge of the palm gardens with black and brown goats.
+    box -1.8 0.18 -2.57 0.3 0.18 0.43 C8A878
+    box -1.78 0.5 -2.47 0.26 0.14 0.36 B89468
+    blob -1.8 0.72 -2.57 0.22 0.14 0.36 C8A878 0.5 plain
+    box -1.8 0.18 -1.83 0.3 0.18 0.31 C8A878
+    box -1.83 0.5 -1.73 0.26 0.14 0.26 B89468
+    blob -1.8 0.72 -1.83 0.22 0.14 0.26 B89468 0.5 plain
+    box -1.8 0.18 -1.17 0.3 0.18 0.36 C8A878
+    box -1.78 0.5 -1.07 0.26 0.14 0.3 B89468
+    blob -1.8 0.72 -1.17 0.22 0.14 0.3 C8A878 0.5 plain
+    box -1.8 0.18 -0.39 0.3 0.18 0.42 C8A878
+    box -1.81 0.5 -0.29 0.26 0.14 0.36 B89468
+    blob -1.8 0.72 -0.39 0.22 0.14 0.36 B89468 0.5 plain
+    box -1.8 0.18 0.45 0.3 0.18 0.41 C8A878
+    box -1.81 0.5 0.55 0.26 0.14 0.35 B89468
+    blob -1.8 0.72 0.45 0.22 0.14 0.35 B89468 0.5 plain
+    box -1.8 0.18 1.26 0.3 0.18 0.4 C8A878
+    box -1.82 0.5 1.36 0.26 0.14 0.34 B89468
+    blob -1.8 0.72 1.26 0.22 0.14 0.34 B89468 0.5 plain
+    box -1.8 0.18 2.1 0.3 0.18 0.43 C8A878
+    box -1.81 0.5 2.2 0.26 0.14 0.36 B89468
+    blob -1.8 0.72 2.1 0.22 0.14 0.36 B89468 0.5 plain
+    box -1.8 0.18 2.77 0.3 0.18 0.23 C8A878
+    box -1.78 0.5 2.87 0.26 0.14 0.2 B89468
+    blob -1.8 0.72 2.77 0.22 0.14 0.2 C8A878 0.5 plain
+    animal goat 0 0 -1.8 20 stand coat 2A2420
+    animal goat 0.3 0 0.2 -60 graze coat 8A5A38
+    animal goat -0.4 0 1.9 110 lie coat 2A2420 D8D0C0
+    box 0 0.3 0 0.45 0.3 1.6 8A8478
+    box 0 0.61 0 0.34 0.02 1.48 5A8AA8 water
+
+shape CO_KALANDULA_CASSAVA_DRYING
+    # Cassava root drying white on a low frame of sticks beside a sack and a woman sorting it.
+    box 0 0.55 0 0.8 0.04 1.6 8A6A48
+    cyl -0.7 0 -1.5 0.06 0.06 0.52 5 5A4030
+    cyl -0.7 0 1.5 0.06 0.06 0.52 5 5A4030
+    cyl 0.7 0 -1.5 0.06 0.06 0.52 5 5A4030
+    cyl 0.7 0 1.5 0.06 0.06 0.52 5 5A4030
+    tube -0.55 0.66 -1.4 -0.3 0.66 -1.15 0.07 5 EDE8DA
+    tube -0.22 0.66 -1.22 0.03 0.66 -0.97 0.07 5 EDE8DA
+    tube 0.11 0.66 -1.04 0.36 0.66 -0.79 0.07 5 EDE8DA
+    tube 0.44 0.66 -0.86 0.69 0.66 -0.61 0.07 5 EDE8DA
+    tube -0.55 0.66 -0.68 -0.3 0.66 -0.43 0.07 5 EDE8DA
+    tube -0.22 0.66 -0.5 0.03 0.66 -0.25 0.07 5 EDE8DA
+    tube 0.11 0.66 -0.32 0.36 0.66 -0.07 0.07 5 EDE8DA
+    tube 0.44 0.66 -0.14 0.69 0.66 0.11 0.07 5 EDE8DA
+    tube -0.55 0.66 0.04 -0.3 0.66 0.29 0.07 5 EDE8DA
+    tube -0.22 0.66 0.22 0.03 0.66 0.47 0.07 5 EDE8DA
+    tube 0.11 0.66 0.4 0.36 0.66 0.65 0.07 5 EDE8DA
+    tube 0.44 0.66 0.58 0.69 0.66 0.83 0.07 5 EDE8DA
+    tube -0.55 0.66 0.76 -0.3 0.66 1.01 0.07 5 EDE8DA
+    tube -0.22 0.66 0.94 0.03 0.66 1.19 0.07 5 EDE8DA
+    tube 0.11 0.66 1.12 0.36 0.66 1.37 0.07 5 EDE8DA
+    cyl 1.3 0 1.2 0.3 0.26 0.55 8 C8B890
+    blob 1.3 0.55 1.2 0.26 0.14 0.26 C8B890 0.3 plain
+    cyl 1.5 0 0.6 0.3 0.26 0.55 8 C8B890
+    blob 1.5 0.55 0.6 0.26 0.14 0.26 C8B890 0.3 plain
+    person 1.3 0 -0.8 0 bend woman top shirt C83A3A bottom wrap 2A5A9A hat scarf E8B030
+
+shape CO_KALANDULA_GUINEAFOWL
+    # Guineafowl picking in the long grass among flowering shrubs.
+    blob -1.6 0.5 -1.5 0.8 0.62 0.84 3E7A30 leafy
+    blob -1.16 0.36 -1.18 0.54 0.44 0.56 5A9038 leafy
+    blob -1.54 0.67 -0.74 0.1 0.08 0.1 E86A30 plain
+    blob -2.17 0.7 -1.05 0.1 0.08 0.1 E86A30 plain
+    blob -1.01 0.82 -1.22 0.1 0.08 0.1 E86A30 plain
+    blob -1.2 0.98 -1.73 0.1 0.08 0.1 E86A30 plain
+    blob -1.52 0.73 -2.23 0.1 0.08 0.1 E86A30 plain
+    blob -2.27 0.76 -1.67 0.1 0.08 0.1 E86A30 plain
+    blob -1.26 0.67 -0.82 0.1 0.08 0.1 E86A30 plain
+    blob -1.2 0.4 1.8 0.65 0.51 0.68 3E7A30 leafy
+    blob -0.84 0.29 2.06 0.44 0.36 0.45 5A9038 leafy
+    blob -1.13 0.83 2.12 0.08 0.07 0.08 E86A30 plain
+    blob -1.02 0.8 1.46 0.08 0.07 0.08 E86A30 plain
+    blob -1.01 0.58 1.23 0.08 0.07 0.08 E86A30 plain
+    blob -1.37 0.74 2.24 0.08 0.07 0.08 E86A30 plain
+    blob -1.24 0.81 1.43 0.08 0.07 0.08 E86A30 plain
+    blob -0.76 0.54 1.38 0.08 0.07 0.08 E86A30 plain
+    blob -1.53 0.76 1.52 0.08 0.07 0.08 E86A30 plain
+    animal guineafowl 0.3 0 -1 30 graze
+    animal guineafowl 0.6 0 0 -20 stand
+    animal guineafowl 0.1 0 0.9 80 graze
+    animal guineafowl 0.9 0 1.6 10 walk
+    fronds -0.84 0.08 0.23 7 0.68 -0.3 8AAA40
+    fronds 0.33 0.08 0.65 7 0.58 -0.3 8AAA40
+    fronds -1.56 0.08 1.75 7 0.64 -0.3 8AAA40
+    fronds -0.85 0.08 2.58 7 0.71 -0.3 8AAA40
+    fronds 1.08 0.08 -0.12 7 0.76 -0.3 8AAA40
+    fronds -1.12 0.08 0.7 7 0.83 -0.3 8AAA40
+    fronds 0.07 0.08 1.25 7 0.77 -0.3 8AAA40
+    fronds -1.4 0.08 1.34 7 0.75 -0.3 8AAA40
+    fronds -0.64 0.08 -2.44 7 0.83 -0.3 8AAA40
+
+shape CO_MOON_VIEWPOINT_RED_PINNACLES
+    # Little earth pinnacles of red and cream beds, the small brothers of the great gullies.
+    tbox 0.07 0 -2.01 0.69 0.76 0.11 0.38 -2.01 0.57 0.62 B86A48
+    tbox -0.05 0.38 -2 0.57 0.63 -0.08 0.77 -2 0.47 0.52 D8B890
+    tbox -0.07 0.77 -2.03 0.46 0.51 -0.1 1.19 -2.05 0.38 0.41 B86A48
+    tbox 0.03 1.19 -2.08 0.3 0.33 0.05 1.6 -2.12 0.24 0.27 D8B890
+    blob 0 1.6 -2 0.22 0.21 0.23 D8B890 0.6 plain
+    blob 0.94 0.11 -2.09 0.21 0.14 0.23 B86A48 0.6 plain
+    blob -0.53 0.09 -2.78 0.17 0.12 0.19 D8B890 0.6 plain
+    blob 0.52 0.06 -1.21 0.11 0.08 0.12 D8B890 0.6 plain
+    tbox -0.84 0 0.17 0.55 0.61 -0.86 0.25 0.15 0.45 0.5 B86A48
+    tbox -0.81 0.25 0.25 0.41 0.45 -0.81 0.54 0.27 0.34 0.37 D8B890
+    tbox -0.8 0.54 0.22 0.35 0.39 -0.8 0.85 0.23 0.29 0.32 B86A48
+    tbox -0.73 0.85 0.27 0.25 0.28 -0.7 1.12 0.3 0.21 0.23 D8B890
+    tbox -0.82 1.12 0.16 0.16 0.18 -0.84 1.44 0.15 0.13 0.15 B86A48
+    blob -0.8 1.44 0.2 0.22 0.17 0.23 D8B890 0.6 plain
+    blob -0.98 0.05 0.92 0.09 0.07 0.1 B86A48 0.6 plain
+    blob -0.71 0.07 -0.54 0.12 0.08 0.13 D8B890 0.6 plain
+    blob -0.37 0.06 -0.4 0.12 0.08 0.13 D8B890 0.6 plain
+    tbox 0.45 0 1.87 0.49 0.54 0.42 0.27 1.85 0.4 0.44 B86A48
+    tbox 0.55 0.27 1.89 0.4 0.44 0.58 0.51 1.88 0.33 0.36 D8B890
+    tbox 0.53 0.51 1.88 0.26 0.29 0.55 0.76 1.86 0.22 0.24 B86A48
+    blob 0.5 0.76 1.9 0.22 0.14 0.23 D8B890 0.6 plain
+    blob 1.02 0.05 2.22 0.09 0.07 0.1 B86A48 0.6 plain
+    blob 1.09 0.07 1.77 0.12 0.08 0.13 D8B890 0.6 plain
+    blob 0.95 0.05 2.31 0.09 0.06 0.1 D8B890 0.6 plain
+    fronds -0.84 0.08 0.27 7 0.48 -0.3 B8A060
+    fronds 0.33 0.08 0.75 7 0.41 -0.3 B8A060
+    fronds -1.56 0.08 2.02 7 0.46 -0.3 B8A060
+    fronds -0.85 0.08 2.97 7 0.51 -0.3 B8A060
+    fronds 1.08 0.08 -0.14 7 0.54 -0.3 B8A060
+    fronds -1.12 0.08 0.81 7 0.6 -0.3 B8A060
+
+shape CO_MOON_VIEWPOINT_GOATS
+    # Goats among grey-green bushes above the sea cliffs.
+    blob -1.2 0.5 -1.6 0.8 0.62 0.84 7A8A48 leafy
+    blob -0.76 0.36 -1.28 0.54 0.44 0.56 8A9452 leafy
+    blob -1.5 0.37 1.4 0.6 0.47 0.63 7A8A48 leafy
+    blob -1.17 0.27 1.64 0.41 0.33 0.42 8A9452 leafy
+    animal goat 0.3 0 -0.6 50 graze coat D8D0C0 6A4A30
+    animal goat 0 0 1 -30 stand coat 3A2A20
+    animal goat 0.6 0 2.2 130 graze coat B8906A
+
+shape CO_ABU_SIMBEL_SANDSTONE
+    # Ledges of warm Nubian sandstone breaking out of the sand.
+    tbox 0.04 0 -2.29 0.99 1.09 0.06 0.57 -2.33 0.82 0.9 C8905A
+    tbox -0.05 0.57 -2.13 0.74 0.81 -0.08 1.08 -2.09 0.61 0.67 B07848
+    blob 0 1.08 -2.2 0.49 0.3 0.52 B07848 0.6 plain
+    blob -0.48 0.13 -3.46 0.24 0.17 0.27 C8905A 0.6 plain
+    blob -1.26 0.14 -2.69 0.25 0.18 0.28 B07848 0.6 plain
+    blob 0.82 0.12 -1.13 0.22 0.16 0.24 B07848 0.6 plain
+    tbox -0.75 0 0.51 1.31 1.44 -0.82 0.86 0.56 1.07 1.17 C8905A
+    tbox -0.65 0.86 0.37 1.05 1.16 -0.68 1.66 0.35 0.86 0.95 B07848
+    tbox -0.75 1.66 0.54 0.96 1.05 -0.82 2.28 0.61 0.79 0.86 C8905A
+    blob -0.6 2.28 0.4 0.54 0.42 0.58 B07848 0.6 plain
+    blob -2.49 0.13 0.28 0.24 0.17 0.27 C8905A 0.6 plain
+    blob 1.29 0.23 0.28 0.41 0.29 0.45 B07848 0.6 plain
+    blob 0.83 0.17 1.63 0.31 0.21 0.34 B07848 0.6 plain
+    tbox 0.32 0 2.74 0.65 0.71 0.33 0.35 2.72 0.53 0.58 C8905A
+    tbox 0.24 0.35 2.85 0.6 0.66 0.22 0.67 2.88 0.49 0.54 B07848
+    blob 0.3 0.67 2.8 0.34 0.21 0.37 B07848 0.6 plain
+    blob -0.47 0.08 3.35 0.15 0.11 0.17 C8905A 0.6 plain
+    blob -0.47 0.09 2.26 0.16 0.11 0.17 B07848 0.6 plain
+    blob -0.41 0.06 3.42 0.11 0.08 0.13 B07848 0.6 plain
+
+shape CO_ABU_SIMBEL_LAKE_BIRDS
+    # Egyptian geese resting among tamarisk near the lake shore.
+    blob -1.4 0.56 -1.4 0.9 0.7 0.95 8AA47C leafy
+    blob -0.9 0.41 -1.04 0.61 0.5 0.63 9AB088 leafy
+    blob -1.6 0.43 1.2 0.7 0.55 0.73 8AA47C leafy
+    blob -1.22 0.32 1.48 0.48 0.39 0.49 9AB088 leafy
+    animal goose 0.2 0 -0.8 20 stand coat B89068 6A3A28
+    animal goose 0.4 0 0.2 -40 graze coat B89068 6A3A28
+    animal goose -0.1 0 1.4 90 lie coat B89068 6A3A28
+    fronds -0.73 0.08 0.21 7 0.58 -0.3 8A9A58
+    fronds 0.29 0.08 0.6 7 0.5 -0.3 8A9A58
+    fronds -1.36 0.08 1.62 7 0.55 -0.3 8A9A58
+    fronds -0.74 0.08 2.38 7 0.61 -0.3 8A9A58
+    fronds 0.94 0.08 -0.11 7 0.65 -0.3 8A9A58
+    fronds -0.98 0.08 0.65 7 0.71 -0.3 8A9A58
+    fronds 0.06 0.08 1.16 7 0.66 -0.3 8A9A58
+
+shape CO_GIZA_DONKEY_CLOVER
+    # A donkey cart piled with fresh green clover from the fields below the plateau.
+    box 0 0.85 -0.6 0.75 0.07 1.1 8A5A38
+    box -0.75 1.1 -0.6 0.05 0.2 1.1 8A5A38
+    box 0.75 1.1 -0.6 0.05 0.2 1.1 8A5A38
+    wheel -0.9 0.6 -0.7 0.6 4A3626
+    wheel 0.9 0.6 -0.7 0.6 4A3626
+    tube -0.45 0.85 0.4 -0.4 0.85 2.2 0.04 4 8A5A38
+    tube 0.45 0.85 0.4 0.4 0.85 2.2 0.04 4 8A5A38
+    blob -0.25 1.31 -1.5 0.28 0.22 0.28 4A8A30 0.3 plain
+    blob -0.34 1.26 -1.24 0.28 0.22 0.28 5A9A38 0.3 plain
+    blob -0.37 1.17 -0.98 0.28 0.22 0.28 4A8A30 0.3 plain
+    blob 0.45 1.16 -0.72 0.28 0.22 0.28 5A9A38 0.3 plain
+    blob 0.13 1.21 -0.46 0.28 0.22 0.28 4A8A30 0.3 plain
+    blob -0.04 1.22 -0.2 0.28 0.22 0.28 5A9A38 0.3 plain
+    blob -0.28 1.29 0.06 0.28 0.22 0.28 4A8A30 0.3 plain
+    blob -0.37 1.17 0.32 0.28 0.22 0.28 5A9A38 0.3 plain
+    animal donkey 0 0 1.9 90 stand
+    person -1.3 0 0.6 0 stand man full robe 8AA0B8 hat turban F0ECE0
+
+shape CO_SINAI_BLACK_GOATS
+    # Black goats searching the dry wadi under a thorn bush.
+    blob -1.4 0.5 0.4 0.8 0.62 0.84 8A9468 leafy
+    blob -0.96 0.36 0.72 0.54 0.44 0.56 7A8450 leafy
+    animal goat 0.3 0 -1.6 20 graze coat 22201E
+    animal goat 0 0 0.2 -80 stand coat 2A2624 B8A890
+    animal goat 0.5 0 1.8 140 graze coat 22201E
+    blob 1.43 0.15 -2.98 0.34 0.22 0.39 A87050 0.6 plain
+    blob 1.07 0.08 -1.69 0.17 0.11 0.19 A87050 0.6 plain
+    blob -0.61 0.13 -1.04 0.28 0.18 0.33 A87050 0.6 plain
+    blob 0.26 0.12 -0.65 0.27 0.18 0.31 A87050 0.6 plain
+    blob -0.34 0.11 0.55 0.24 0.15 0.27 A87050 0.6 plain
+    blob 1.44 0.16 1.16 0.35 0.23 0.4 A87050 0.6 plain
+    blob -0.74 0.11 1.5 0.24 0.16 0.27 A87050 0.6 plain
+    blob -0.11 0.07 2.48 0.16 0.1 0.18 A87050 0.6 plain
+
+shape CO_WHITE_DESERT_CAMEL_PAIR
+    # Two camels resting on the white floor, their saddles of striped wool.
+    animal camel 0 0 -1.8 30 lie
+    animal camel -0.6 0 1.8 150 stand
+    cyl 1.2 0 -0.4 0.3 0.26 0.55 8 A83A30
+    blob 1.2 0.55 -0.4 0.26 0.14 0.26 A83A30 0.3 plain
+    cyl 1.4 0 0.2 0.3 0.26 0.55 8 D8B060
+    blob 1.4 0.55 0.2 0.26 0.14 0.26 D8B060 0.3 plain
+    blob 1.61 0.18 -3.19 0.41 0.27 0.47 EDE8DC 0.6 plain
+    blob 1.21 0.09 -1.51 0.2 0.13 0.23 EDE8DC 0.6 plain
+    blob -0.69 0.15 -0.48 0.34 0.22 0.39 EDE8DC 0.6 plain
+    blob 0.29 0.15 0.29 0.33 0.21 0.37 EDE8DC 0.6 plain
+    blob -0.38 0.13 1.88 0.28 0.18 0.33 EDE8DC 0.6 plain
+    blob 1.62 0.19 2.87 0.42 0.27 0.48 EDE8DC 0.6 plain
+
+shape CO_LEPTIS_MAGNA_SHEEP
+    # Fat-tailed sheep grazing between fallen blocks and fennel.
+    animal awassi 0.4 0 -1.8 30 graze
+    animal awassi 0 0 0 -50 graze
+    animal awassi 0.5 0 1.7 100 stand
+    box -1.4 0.3 -0.8 0.4 0.3 0.7 D8C8A0
+    box -1.6 0.22 1.5 0.35 0.22 0.45 C8B890
+    fronds -1.2 0.24 0.5 9 0.64 -0.45 6A8A40
+    cyl -1.2 0 0.5 0.05 0.03 1.12 5 6A8A40
+    spire -1.2 1.06 0.5 0.14 0.48 7 E8D030
+    fronds -1.5 0.27 -2.4 9 0.72 -0.45 6A8A40
+    cyl -1.5 0 -2.4 0.05 0.04 1.26 5 6A8A40
+    spire -1.5 1.2 -2.4 0.15 0.54 7 E8D030
+
+shape CO_DANAKIL_SALT_SLABS
+    # Salt cut into flat slabs, stacked and roped, beside a kneeling camel and its drover.
+    box 0.9 0.06 -1.4 0.35 0.05 0.45 D8D0C0
+    box 0.9 0.17 -1.34 0.35 0.05 0.45 E8E4D8
+    box 0.9 0.28 -1.4 0.35 0.05 0.45 D8D0C0
+    box 0.9 0.39 -1.34 0.35 0.05 0.45 E8E4D8
+    box 0.9 0.5 -1.4 0.35 0.05 0.45 D8D0C0
+    box 0.9 0.61 -1.34 0.35 0.05 0.45 E8E4D8
+    box 0.8 0.06 -0.3 0.35 0.05 0.45 E0DACB
+    box 0.8 0.17 -0.3 0.35 0.05 0.45 E0DACB
+    box 0.8 0.28 -0.3 0.35 0.05 0.45 E0DACB
+    box 0.8 0.39 -0.3 0.35 0.05 0.45 E0DACB
+    animal camel -0.7 0 1.2 70 lie
+    person 1.1 0 0.8 10 squat man top shirt E8E0D0 bottom wrap 8A4A30 hat scarf 8A2A20
+
+shape CO_DANAKIL_SULPHUR_CRUSTS
+    # Small chimneys and rims of yellow, rust and green salt crust.
+    tbox 0.02 0 -1.36 0.48 0.52 0.03 0.29 -1.34 0.39 0.43 D8C030
+    tbox -0.04 0.29 -1.43 0.38 0.42 -0.06 0.53 -1.45 0.32 0.35 C8702A
+    blob 0 0.53 -1.4 0.24 0.15 0.26 C8702A 0.6 plain
+    blob -0.06 0.05 -2.07 0.09 0.06 0.1 D8C030 0.6 plain
+    blob -0.66 0.05 -1.54 0.09 0.07 0.1 C8702A 0.6 plain
+    blob -0.19 0.06 -0.75 0.11 0.08 0.12 C8702A 0.6 plain
+    tbox -0.58 0 0.86 0.75 0.82 -0.62 0.39 0.84 0.61 0.67 D8C030
+    tbox -0.45 0.39 0.95 0.53 0.59 -0.42 0.82 0.98 0.44 0.48 C8702A
+    blob -0.5 0.82 0.9 0.34 0.21 0.37 C8702A 0.6 plain
+    blob -0.05 0.1 0.07 0.18 0.13 0.2 D8C030 0.6 plain
+    blob 0.4 0.1 0.62 0.19 0.13 0.21 C8702A 0.6 plain
+    blob -0.54 0.11 1.84 0.2 0.14 0.21 C8702A 0.6 plain
+    blob 1.34 0.14 -2.58 0.3 0.2 0.35 A8C850 0.6 plain
+    blob 1.01 0.07 -1.3 0.15 0.1 0.17 A8C850 0.6 plain
+    blob -0.58 0.11 -0.66 0.25 0.16 0.29 A8C850 0.6 plain
+    blob 0.24 0.11 -0.27 0.24 0.16 0.27 A8C850 0.6 plain
+    blob -0.32 0.09 0.92 0.21 0.14 0.24 A8C850 0.6 plain
+    blob 1.35 0.14 1.52 0.31 0.2 0.35 A8C850 0.6 plain
+    blob -0.7 0.09 1.86 0.21 0.14 0.24 A8C850 0.6 plain
+    blob -1.26 0.07 -2.38 0.15 0.1 0.18 F0E8C0 0.6 plain
+    blob 0.13 0.05 -1.61 0.12 0.08 0.14 F0E8C0 0.6 plain
+    blob 0.03 0.05 -0.87 0.12 0.08 0.13 F0E8C0 0.6 plain
+    blob -1.55 0.08 0.17 0.17 0.11 0.2 F0E8C0 0.6 plain
+    blob 1.18 0.08 1.2 0.17 0.11 0.19 F0E8C0 0.6 plain
+    blob 0.46 0.06 2.86 0.14 0.09 0.16 F0E8C0 0.6 plain
+
+shape CO_ADRAR_DATE_HARVEST
+    # Baskets of new dates on a mat by the track, a goat looking on.
+    box 0.3 0.03 0 0.7 0.03 1.3 8A5A30
+    cyl 0.3 0.06 -0.8 0.22 0.3 0.3 9 C8A860
+    cyl 0.3 0.06 0 0.22 0.3 0.3 9 C8A860
+    cyl 0.3 0.06 0.8 0.22 0.3 0.3 9 C8A860
+    blob 0.3 0.37 -0.8 0.24 0.17 0.24 A8541C 0.3 plain
+    blob 0.3 0.37 0 0.24 0.17 0.24 C87820 0.3 plain
+    blob 0.3 0.37 0.8 0.24 0.17 0.24 8A3A18 0.3 plain
+    person -0.6 0 -0.4 0 squat man full widerobe 3A6AB0 hat turban F0F0F0
+    animal goat -0.6 0 1.7 -50 stand coat D8C8A8
+
+shape CO_RICHAT_DARK_LEDGES
+    # Low tilted ledges of dark quartzite, the rims of the great rings.
+    tbox 0.03 0 -2.9 0.83 0.91 0.05 0.52 -2.86 0.68 0.75 6A5A50
+    blob 0 0.52 -3 0.54 0.27 0.57 8A6A50 0.6 plain
+    blob -0.17 0.1 -1.8 0.18 0.12 0.19 6A5A50 0.6 plain
+    blob -0.11 0.12 -4.21 0.23 0.16 0.25 8A6A50 0.6 plain
+    blob -0.4 0.13 -1.85 0.23 0.16 0.25 8A6A50 0.6 plain
+    tbox -0.4 0 -1.07 1.08 1.18 -0.45 0.65 -1.11 0.88 0.97 6A5A50
+    tbox -0.36 0.65 -0.92 0.97 1.07 -0.39 1.21 -0.88 0.8 0.88 8A6A50
+    blob -0.3 1.21 -1 0.54 0.33 0.58 8A6A50 0.6 plain
+    blob -1.29 0.11 -2.1 0.2 0.14 0.22 6A5A50 0.6 plain
+    blob -1.7 0.15 -1.48 0.28 0.19 0.31 8A6A50 0.6 plain
+    blob 0.45 0.15 0.28 0.28 0.19 0.3 8A6A50 0.6 plain
+    tbox -0 0 1.13 0.92 1.02 -0.05 0.5 1.09 0.76 0.83 6A5A50
+    blob 0.1 0.5 1.2 0.59 0.3 0.64 8A6A50 0.6 plain
+    blob 1.44 0.12 1.04 0.22 0.15 0.24 6A5A50 0.6 plain
+    blob 1.45 0.12 1.14 0.22 0.15 0.24 8A6A50 0.6 plain
+    blob -0.94 0.16 0.34 0.28 0.2 0.31 8A6A50 0.6 plain
+    tbox -0.19 0 3.22 0.73 0.8 -0.18 0.32 3.23 0.6 0.65 6A5A50
+    tbox -0.14 0.32 3.2 0.54 0.59 -0.11 0.64 3.2 0.44 0.48 8A6A50
+    blob -0.2 0.64 3.2 0.34 0.21 0.37 8A6A50 0.6 plain
+    blob 0.12 0.09 4.09 0.16 0.11 0.17 6A5A50 0.6 plain
+    blob -0.02 0.1 4.13 0.19 0.13 0.21 8A6A50 0.6 plain
+    blob -1.14 0.07 3.19 0.12 0.09 0.13 8A6A50 0.6 plain
+
+shape CO_RICHAT_CAMELS
+    # Camels of a herder browsing the scant green of a wadi.
+    animal camel 0 0 -2 40 graze
+    animal camel -1 0 1.8 -30 stand
+    blob 0.9 0.34 0 0.55 0.43 0.58 6A7048 leafy
+    blob 1.2 0.25 0.22 0.37 0.3 0.39 7A8450 leafy
+
+shape CO_SAHARA_DUNES_DRINN
+    # Stiff straw-coloured drinn grass on a little hump of sand, a white camel browsing.
+    fronds -0.58 0.08 0.18 7 0.82 -0.3 D8B868
+    fronds 0.23 0.08 0.5 7 0.71 -0.3 D8B868
+    fronds -1.07 0.08 1.35 7 0.78 -0.3 D8B868
+    fronds -0.58 0.08 1.98 7 0.86 -0.3 D8B868
+    fronds 0.74 0.08 -0.09 7 0.92 -0.3 D8B868
+    fronds -0.77 0.08 0.54 7 1.01 -0.3 D8B868
+    fronds 0.05 0.08 0.97 7 0.94 -0.3 D8B868
+    fronds -0.96 0.08 1.03 7 0.91 -0.3 D8B868
+    fronds -0.44 0.08 -1.88 7 1.01 -0.3 D8B868
+    fronds -0.06 0.08 0.88 7 1.02 -0.3 D8B868
+    fronds 0.47 0.08 1.68 7 0.83 -0.3 D8B868
+    fronds 0.66 0.08 -0.22 7 1.04 -0.3 D8B868
+    fronds 0.83 0.08 -1.61 7 0.73 -0.3 D8B868
+    fronds -0.62 0.08 1.86 7 0.85 -0.3 D8B868
+    fronds 0.28 0.08 -0.8 7 0.87 -0.3 D8B868
+    fronds -0.25 0.08 -0.6 7 0.9 -0.3 D8B868
+    fronds 0.19 0.08 1.62 7 0.94 -0.3 D8B868
+    fronds 0.94 0.08 1.43 7 1.06 -0.3 D8B868
+    fronds 0.38 0.08 -1.35 7 1.01 -0.3 D8B868
+    fronds 1.02 0.08 1.62 7 0.9 -0.3 D8B868
+    fronds 0.47 0.08 -1.16 7 1 -0.3 D8B868
+    fronds 0.16 0.08 -0.86 7 0.7 -0.3 D8B868
+    animal camel -1.6 0 0.8 110 graze coat E8D8B8
+
+shape CO_SKELETON_COAST_WELWITSCHIA
+    # Welwitschia: two broad leaves torn into ribbons lying flat on the gravel.
+    fronds 0 0.22 -1.6 8 1.1 -0.2 5A6A40
+    fronds 0.1 0.16 -1.6 6 0.8 -0.15 8A7A48
+    blob 0 0.14 -1.6 0.22 0.16 0.22 6A4A30 0.4 plain
+    fronds -0.6 0.22 1.5 8 1.1 -0.2 5A6A40
+    fronds -0.5 0.16 1.5 6 0.8 -0.15 8A7A48
+    blob -0.6 0.14 1.5 0.22 0.16 0.22 6A4A30 0.4 plain
+    blob 1.61 0.1 -2.98 0.22 0.14 0.25 A89880 0.6 plain
+    blob 1.21 0.05 -1.69 0.11 0.07 0.12 A89880 0.6 plain
+    blob -0.69 0.08 -1.04 0.18 0.12 0.21 A89880 0.6 plain
+    blob 0.29 0.08 -0.65 0.17 0.11 0.2 A89880 0.6 plain
+    blob -0.38 0.07 0.55 0.15 0.1 0.17 A89880 0.6 plain
+    blob 1.62 0.1 1.16 0.22 0.15 0.26 A89880 0.6 plain
+    blob -0.83 0.07 1.5 0.15 0.1 0.18 A89880 0.6 plain
+    blob -0.13 0.04 2.48 0.1 0.06 0.11 A89880 0.6 plain
+
+shape CO_SKELETON_COAST_DRIFTWOOD
+    # Bleached ribs of a wooden boat and whale bone in the sand, a jackal nosing.
+    tube 0 0.1 -2.2 -0.5 0.7 -2.2 0.08 4 B8AC98
+    tube 0 0.1 -1.5 -0.5 0.8 -1.5 0.08 4 B8AC98
+    tube 0 0.1 -0.8 -0.5 0.9 -0.8 0.08 4 B8AC98
+    tube 0 0.1 -0.1 -0.5 1 -0.1 0.08 4 B8AC98
+    tube 0 0.1 0.6 -0.5 0.9 0.6 0.08 4 B8AC98
+    tube 0 0.1 1.3 -0.5 0.8 1.3 0.08 4 B8AC98
+    tube 0 0.1 2 -0.5 0.7 2 0.08 4 B8AC98
+    tube 0 0.14 -2.6 0 0.14 2.6 0.14 5 A89A84
+    tube 1.0 0.12 -1.2 1.6 0.2 1.0 0.11 5 E8E2D0
+    animal fox 1.2 0 2.2 60 stand coat B87840 2A2624
+
+shape CO_TENERE_SALT_CARAVAN
+    # Camels of a salt caravan at rest, their loads of salt cones wrapped in mats laid on the sand.
+    animal camel -0.6 0 -2.4 80 lie
+    animal camel -0.8 0 0.2 95 lie
+    animal camel -0.4 0 2.8 70 stand
+    blob 0.9 0.19 -1.6 0.35 0.24 0.35 C8B890 0.3 plain
+    blob 1.1 0.19 -0.9 0.35 0.24 0.35 A89058 0.3 plain
+    blob 0.9 0.19 1 0.35 0.24 0.35 C8B890 0.3 plain
+    blob 1.2 0.19 1.6 0.35 0.24 0.35 A89058 0.3 plain
+    person 1.4 0 0 0 sit man seat 0.15 full widerobe 2A3A7A hat turban 1E2A5A
+
+shape CO_TENERE_BLACK_ROCKS
+    # A few wind-polished dark stones standing out of the flat sand.
+    tbox 0.03 0 -1.25 0.6 0.66 0.05 0.24 -1.27 0.49 0.54 4A3E38
+    blob 0 0.24 -1.2 0.33 0.17 0.35 6A5448 0.6 plain
+    blob 0.74 0.05 -1.25 0.09 0.06 0.1 4A3E38 0.6 plain
+    blob 0.55 0.08 -1.7 0.14 0.1 0.15 6A5448 0.6 plain
+    blob 0.47 0.09 -1.77 0.16 0.12 0.18 6A5448 0.6 plain
+    tbox -0.36 0 0.86 0.76 0.83 -0.34 0.4 0.84 0.62 0.68 4A3E38
+    tbox -0.33 0.4 0.97 0.62 0.69 -0.3 0.79 1.01 0.51 0.56 6A5448
+    blob -0.4 0.79 0.9 0.39 0.24 0.42 6A5448 0.6 plain
+    blob -0.07 0.08 -0.13 0.15 0.11 0.17 4A3E38 0.6 plain
+    blob 0.57 0.1 0.42 0.19 0.13 0.2 6A5448 0.6 plain
+    blob -0.28 0.1 1.97 0.18 0.13 0.2 6A5448 0.6 plain
+
+shape CO_ZUMA_ROCK_YAM_STALL
+    # Yams laid in rows on a plank stall under a thatch roof, a seller and her basin.
+    cyl -0.9 0 -1.4 0.08 0.07 2.1 5 6A4A30
+    cyl -0.9 0 1.4 0.08 0.07 2.1 5 6A4A30
+    cyl 0.9 0 -1.4 0.08 0.07 2.1 5 6A4A30
+    cyl 0.9 0 1.4 0.08 0.07 2.1 5 6A4A30
+    gable 0 2.1 0 1.15 1.65 0.55 0.15 B89A50 B89A50:0.8
+    box 0.5 0.75 0 0.35 0.05 1.3 8A6A48
+    cyl 0.5 0 -1.1 0.06 0.06 0.72 5 6A4A30
+    cyl 0.5 0 1.1 0.06 0.06 0.72 5 6A4A30
+    blob 0.45 0.9 -1.15 0.13 0.12 0.13 4E3A28 plain
+    blob 0.4 0.9 -0.89 0.13 0.12 0.13 44321E plain
+    blob 0.55 0.9 -0.64 0.13 0.12 0.13 4E3A28 plain
+    blob 0.37 0.9 -0.38 0.13 0.12 0.13 44321E plain
+    blob 0.51 0.9 -0.13 0.13 0.12 0.13 4E3A28 plain
+    blob 0.46 0.9 0.12 0.13 0.12 0.13 44321E plain
+    blob 0.37 0.9 0.38 0.13 0.12 0.13 4E3A28 plain
+    blob 0.5 0.9 0.64 0.13 0.12 0.13 44321E plain
+    blob 0.36 0.9 0.89 0.13 0.12 0.13 4E3A28 plain
+    blob 0.48 0.9 1.15 0.13 0.12 0.13 44321E plain
+    person -0.35 0 0.2 0 sit woman seat 0.45 full dress E86A20 hat scarf 2A7A4A
+    tube 1.2 0.12 -0.9 1.75 0.12 -0.9 0.11 6 7A5432
+    tube 1.2 0.12 -0.6 1.75 0.12 -0.6 0.11 6 7A5432
+    tube 1.2 0.12 -0.3 1.75 0.12 -0.3 0.11 6 7A5432
+    tube 1.2 0.12 -0 1.75 0.12 -0 0.11 6 7A5432
+    tube 1.2 0.12 0.3 1.75 0.12 0.3 0.11 6 7A5432
+    tube 1.2 0.12 0.6 1.75 0.12 0.6 0.11 6 7A5432
+    tube 1.2 0.32 -0.75 1.75 0.32 -0.75 0.11 6 7A5432
+    tube 1.2 0.32 -0.45 1.75 0.32 -0.45 0.11 6 7A5432
+    tube 1.2 0.32 -0.15 1.75 0.32 -0.15 0.11 6 7A5432
+    tube 1.2 0.32 0.15 1.75 0.32 0.15 0.11 6 7A5432
+    tube 1.2 0.32 0.45 1.75 0.32 0.45 0.11 6 7A5432
+
+shape CO_ZUMA_ROCK_WHITE_CATTLE
+    # White long-horned cattle with their herder and his stick.
+    animal zebu 0 0 -2.4 30 graze coat EDE8DC
+    animal zebu -0.6 0 0 -20 walk coat E0D8C8
+    animal zebu 0.2 0 2.6 110 graze coat B88A60
+    person 1.5 0 1.2 90 stand man full robe 4A6A9A hat straw C8A860 carry stick
+
+shape CO_PINK_LAKE_ONION_BEDS
+    # The market gardens behind the dunes: green onion beds, sacks of red onions, a woman with a watering can.
+    box -1.4 0.07 0 0.28 0.07 2.6 8A6A4A
+    box -0.6 0.07 0 0.28 0.07 2.6 8A6A4A
+    box 0.2 0.07 0 0.28 0.07 2.6 8A6A4A
+    fronds -1.4 0.18 -2.3 5 0.3 -0.1 4A9A40
+    fronds -1.4 0.18 -1.73 5 0.3 -0.1 4A9A40
+    fronds -1.4 0.18 -1.16 5 0.3 -0.1 4A9A40
+    fronds -1.4 0.18 -0.59 5 0.3 -0.1 4A9A40
+    fronds -1.4 0.18 -0.02 5 0.3 -0.1 4A9A40
+    fronds -1.4 0.18 0.55 5 0.3 -0.1 4A9A40
+    fronds -1.4 0.18 1.12 5 0.3 -0.1 4A9A40
+    fronds -1.4 0.18 1.69 5 0.3 -0.1 4A9A40
+    fronds -1.4 0.18 2.26 5 0.3 -0.1 4A9A40
+    fronds -0.6 0.18 -2.3 5 0.3 -0.1 4A9A40
+    fronds -0.6 0.18 -1.73 5 0.3 -0.1 4A9A40
+    fronds -0.6 0.18 -1.16 5 0.3 -0.1 4A9A40
+    fronds -0.6 0.18 -0.59 5 0.3 -0.1 4A9A40
+    fronds -0.6 0.18 -0.02 5 0.3 -0.1 4A9A40
+    fronds -0.6 0.18 0.55 5 0.3 -0.1 4A9A40
+    fronds -0.6 0.18 1.12 5 0.3 -0.1 4A9A40
+    fronds -0.6 0.18 1.69 5 0.3 -0.1 4A9A40
+    fronds -0.6 0.18 2.26 5 0.3 -0.1 4A9A40
+    fronds 0.2 0.18 -2.3 5 0.3 -0.1 4A9A40
+    fronds 0.2 0.18 -1.73 5 0.3 -0.1 4A9A40
+    fronds 0.2 0.18 -1.16 5 0.3 -0.1 4A9A40
+    fronds 0.2 0.18 -0.59 5 0.3 -0.1 4A9A40
+    fronds 0.2 0.18 -0.02 5 0.3 -0.1 4A9A40
+    fronds 0.2 0.18 0.55 5 0.3 -0.1 4A9A40
+    fronds 0.2 0.18 1.12 5 0.3 -0.1 4A9A40
+    fronds 0.2 0.18 1.69 5 0.3 -0.1 4A9A40
+    fronds 0.2 0.18 2.26 5 0.3 -0.1 4A9A40
+    cyl 1.3 0 -1 0.3 0.26 0.55 8 C85A40
+    blob 1.3 0.55 -1 0.26 0.14 0.26 C85A40 0.3 plain
+    cyl 1.4 0 -0.35 0.3 0.26 0.55 8 C85A40
+    blob 1.4 0.55 -0.35 0.26 0.14 0.26 C85A40 0.3 plain
+    cyl 1.3 0 0.3 0.3 0.26 0.55 8 C85A40
+    blob 1.3 0.55 0.3 0.26 0.14 0.26 C85A40 0.3 plain
+    person 1.1 0 1.6 180 bend woman top shirt F0C030 bottom wrap 2A8A6A hat scarf E84A30
+
+shape CO_PINK_LAKE_CART_HORSE
+    # A horse cart loaded with white salt sacks.
+    box 0 0.85 -0.6 0.75 0.07 1.1 2A6AA8
+    box -0.75 1.1 -0.6 0.05 0.2 1.1 2A6AA8
+    box 0.75 1.1 -0.6 0.05 0.2 1.1 2A6AA8
+    wheel -0.9 0.6 -0.7 0.6 4A3626
+    wheel 0.9 0.6 -0.7 0.6 4A3626
+    tube -0.45 0.85 0.4 -0.4 0.85 2.2 0.04 4 2A6AA8
+    tube 0.45 0.85 0.4 0.4 0.85 2.2 0.04 4 2A6AA8
+    blob -0.25 1.31 -1.5 0.28 0.22 0.28 F0ECE4 0.3 plain
+    blob -0.34 1.26 -1.24 0.28 0.22 0.28 D8D4CC 0.3 plain
+    blob -0.37 1.17 -0.98 0.28 0.22 0.28 F0ECE4 0.3 plain
+    blob 0.45 1.16 -0.72 0.28 0.22 0.28 D8D4CC 0.3 plain
+    blob 0.13 1.21 -0.46 0.28 0.22 0.28 F0ECE4 0.3 plain
+    blob -0.04 1.22 -0.2 0.28 0.22 0.28 D8D4CC 0.3 plain
+    blob -0.28 1.29 0.06 0.28 0.22 0.28 F0ECE4 0.3 plain
+    blob -0.37 1.17 0.32 0.28 0.22 0.28 D8D4CC 0.3 plain
+    animal horse 0 0 1.9 90 stand
+    person -1.3 0 0.2 0 stand man top shirt 2A8A4A bottom trousers 2A2A38 hat cap E8E8E0
+
+shape CO_DRAKENSBERG_ALOES
+    # Red-flowering aloes and proteas on a rocky slope.
+    tbox -1.22 0 -1.01 0.78 0.86 -1.22 0.43 -1.02 0.64 0.7 8A7460
+    tbox -1.25 0.43 -0.97 0.64 0.71 -1.27 0.88 -0.96 0.53 0.58 A08870
+    blob -1.2 0.88 -1 0.39 0.24 0.42 A08870 0.6 plain
+    blob -0.12 0.09 -0.93 0.16 0.11 0.18 8A7460 0.6 plain
+    blob -1.76 0.08 -0.07 0.14 0.1 0.16 A08870 0.6 plain
+    blob -1.23 0.09 -2.08 0.16 0.11 0.18 A08870 0.6 plain
+    tbox -1.43 0 1.85 0.53 0.58 -1.44 0.31 1.87 0.43 0.48 8A7460
+    blob -1.4 0.31 1.8 0.3 0.15 0.32 A08870 0.6 plain
+    blob -1.15 0.07 1.17 0.13 0.09 0.14 8A7460 0.6 plain
+    blob -0.74 0.06 1.92 0.11 0.08 0.12 A08870 0.6 plain
+    blob -1.87 0.06 1.31 0.1 0.07 0.11 A08870 0.6 plain
+    fronds 0.2 0.3 -1.9 9 0.8 -0.45 6A8A60
+    cyl 0.2 0 -1.9 0.06 0.04 1.4 5 6A8A60
+    spire 0.2 1.33 -1.9 0.17 0.6 7 E8481C
+    fronds 0 0.38 0.4 9 1 -0.45 6A8A60
+    cyl 0 0 0.4 0.07 0.05 1.75 5 6A8A60
+    spire 0 1.66 0.4 0.21 0.75 7 E8481C
+    fronds 0.4 0.26 2.2 9 0.68 -0.45 6A8A60
+    cyl 0.4 0 2.2 0.05 0.03 1.19 5 6A8A60
+    spire 0.4 1.13 2.2 0.14 0.51 7 E8481C
+    blob -0.3 0.37 3.3 0.6 0.47 0.63 6A8C68 leafy
+    blob 0.03 0.27 3.54 0.41 0.33 0.42 7A9A70 leafy
+    blob -0.25 0.5 3.87 0.07 0.06 0.07 EE7494 plain
+    blob -0.73 0.52 3.64 0.07 0.06 0.07 EE7494 plain
+    blob 0.14 0.61 3.51 0.07 0.06 0.07 EE7494 plain
+    blob 0 0.73 3.13 0.07 0.06 0.07 EE7494 plain
+    blob -0.24 0.55 2.75 0.07 0.06 0.07 EE7494 plain
+    blob -0.8 0.57 3.17 0.07 0.06 0.07 EE7494 plain
+    blob -0.05 0.5 3.81 0.07 0.06 0.07 EE7494 plain
+
+shape CO_DRAKENSBERG_PONY_RIDER
+    # A Basotho pony and its rider wrapped in a bright blanket.
+    animal pony 0 0 0 90 walk coat 6A4A30
+    person 0 0 -0.1 90 ride man seat 1.15 top poncho B82A2A bottom trousers 2A2A30 hat conical C8B070
+    fronds -0.63 0.08 0.23 7 0.58 -0.3 A8A050
+    fronds 0.25 0.08 0.65 7 0.5 -0.3 A8A050
+    fronds -1.17 0.08 1.75 7 0.55 -0.3 A8A050
+    fronds -0.64 0.08 2.58 7 0.61 -0.3 A8A050
+    fronds 0.81 0.08 -0.12 7 0.65 -0.3 A8A050
+    fronds -0.84 0.08 0.7 7 0.71 -0.3 A8A050
+    fronds 0.06 0.08 1.25 7 0.66 -0.3 A8A050
+    fronds -1.05 0.08 1.34 7 0.64 -0.3 A8A050
+    fronds -0.48 0.08 -2.44 7 0.71 -0.3 A8A050
+    fronds -0.07 0.08 1.14 7 0.72 -0.3 A8A050
+
+shape CO_LIMPOPO_RED_SANDSTONE
+    # Blocks of red and cream sandstone with a rock fig clinging to them and vervet monkeys on top.
+    tbox 0.13 0 -1.66 1.21 1.33 0.2 0.71 -1.69 0.99 1.08 B8743C
+    tbox 0.05 0.71 -1.71 1.04 1.14 0.07 1.41 -1.77 0.85 0.93 D8A468
+    tbox 0.07 1.41 -1.67 0.7 0.76 0.11 2.02 -1.71 0.57 0.63 B8743C
+    blob 0 2.02 -1.6 0.46 0.36 0.49 D8A468 0.6 plain
+    blob -1.62 0.13 -1.63 0.25 0.17 0.27 B8743C 0.6 plain
+    blob 0.94 0.19 -2.92 0.35 0.25 0.39 D8A468 0.6 plain
+    blob -1.33 0.2 -0.67 0.36 0.25 0.4 D8A468 0.6 plain
+    tbox -0.32 0 0.72 0.82 0.9 -0.28 0.54 0.69 0.67 0.74 B8743C
+    tbox -0.3 0.54 0.74 0.77 0.85 -0.25 1.03 0.71 0.63 0.69 D8A468
+    blob -0.4 1.03 0.8 0.44 0.27 0.47 D8A468 0.6 plain
+    blob -1.57 0.14 0.49 0.26 0.18 0.28 B8743C 0.6 plain
+    blob -1.17 0.1 -0.14 0.18 0.13 0.2 D8A468 0.6 plain
+    blob 0.66 0.14 1.4 0.26 0.18 0.29 D8A468 0.6 plain
+    blob -1.6 0.56 0 0.9 0.7 0.95 4A7A34 leafy
+    blob -1.1 0.41 0.36 0.61 0.5 0.63 5A8A38 leafy
+    animal vervet 0.0 2.2 -1.6 0 sit
+    animal vervet 0.9 0 1.9 30 walk
+
+shape CO_LIMPOPO_HORNBILL_THORN
+    # A dry mopane bush in rust leaf with guineafowl beneath.
+    blob -0.8 0.62 -0.8 1 0.78 1.05 C47030 leafy
+    blob -0.25 0.45 -0.4 0.68 0.55 0.7 A88A34 leafy
+    blob -1.1 0.46 1.3 0.75 0.58 0.79 C47030 leafy
+    blob -0.69 0.34 1.6 0.51 0.41 0.52 A88A34 leafy
+    animal guineafowl 0.6 0 -1.4 40 graze
+    animal guineafowl 0.9 0 0.3 -30 walk
+    animal guineafowl 0.5 0 1.6 70 graze
+
+shape CO_NAMAQUALAND_DAISY_DRIFT
+    # A drift of orange and white daisies among small stones.
+    fronds 1.1 0.12 -3 6 0.28 -0.2 6A8A40
+    fronds -1.17 0.12 -2.7 6 0.28 -0.2 6A8A40
+    fronds 1.46 0.12 -2.4 6 0.28 -0.2 6A8A40
+    fronds -0.84 0.12 -2.1 6 0.28 -0.2 6A8A40
+    fronds -0.84 0.12 -1.8 6 0.28 -0.2 6A8A40
+    fronds 0.39 0.12 -1.5 6 0.28 -0.2 6A8A40
+    fronds 0.94 0.12 -1.2 6 0.28 -0.2 6A8A40
+    fronds -0.56 0.12 -0.9 6 0.28 -0.2 6A8A40
+    fronds -0.87 0.12 -0.6 6 0.28 -0.2 6A8A40
+    fronds -0.12 0.12 -0.3 6 0.28 -0.2 6A8A40
+    fronds 0.23 0.12 0 6 0.28 -0.2 6A8A40
+    fronds -0.15 0.12 0.3 6 0.28 -0.2 6A8A40
+    fronds -0.08 0.12 0.6 6 0.28 -0.2 6A8A40
+    fronds -0.77 0.12 0.9 6 0.28 -0.2 6A8A40
+    fronds -1.26 0.12 1.2 6 0.28 -0.2 6A8A40
+    fronds 1.49 0.12 1.5 6 0.28 -0.2 6A8A40
+    fronds -0.44 0.12 1.8 6 0.28 -0.2 6A8A40
+    fronds 0.07 0.12 2.1 6 0.28 -0.2 6A8A40
+    fronds -1.02 0.12 2.4 6 0.28 -0.2 6A8A40
+    fronds 0.57 0.12 2.7 6 0.28 -0.2 6A8A40
+    blob -1.2 0.14 -3.1 0.11 0.15 0.11 F89020 plain
+    blob 0.28 0.14 -2.99 0.11 0.15 0.11 F89020 plain
+    blob -1.2 0.14 -2.88 0.11 0.15 0.11 F4F2E8 plain
+    blob 1.63 0.14 -2.77 0.11 0.15 0.11 E86A10 plain
+    blob 1.56 0.14 -2.66 0.11 0.15 0.11 F8C820 plain
+    blob 1.29 0.14 -2.55 0.11 0.15 0.11 F89020 plain
+    blob 0.72 0.14 -2.44 0.11 0.15 0.11 F89020 plain
+    blob -0.86 0.14 -2.33 0.11 0.15 0.11 F4F2E8 plain
+    blob -1.26 0.14 -2.22 0.11 0.15 0.11 E86A10 plain
+    blob -0.75 0.14 -2.11 0.11 0.15 0.11 F8C820 plain
+    blob 1.48 0.14 -2 0.11 0.15 0.11 F89020 plain
+    blob 1.11 0.14 -1.89 0.11 0.15 0.11 F89020 plain
+    blob -0.06 0.14 -1.78 0.11 0.15 0.11 F4F2E8 plain
+    blob -1.6 0.14 -1.67 0.11 0.15 0.11 E86A10 plain
+    blob -0.88 0.14 -1.56 0.11 0.15 0.11 F8C820 plain
+    blob 1.35 0.14 -1.45 0.11 0.15 0.11 F89020 plain
+    blob 1.09 0.14 -1.34 0.11 0.15 0.11 F89020 plain
+    blob -0.88 0.14 -1.23 0.11 0.15 0.11 F4F2E8 plain
+    blob 0.72 0.14 -1.12 0.11 0.15 0.11 E86A10 plain
+    blob 1.45 0.14 -1.01 0.11 0.15 0.11 F8C820 plain
+    blob 0.05 0.14 -0.9 0.11 0.15 0.11 F89020 plain
+    blob -1.4 0.14 -0.79 0.11 0.15 0.11 F89020 plain
+    blob 0.03 0.14 -0.68 0.11 0.15 0.11 F4F2E8 plain
+    blob -1.52 0.14 -0.57 0.11 0.15 0.11 E86A10 plain
+    blob 1.57 0.14 -0.46 0.11 0.15 0.11 F8C820 plain
+    blob 1.36 0.14 -0.35 0.11 0.15 0.11 F89020 plain
+    blob 0.25 0.14 -0.24 0.11 0.15 0.11 F89020 plain
+    blob -1.55 0.14 -0.13 0.11 0.15 0.11 F4F2E8 plain
+    blob 1.5 0.14 -0.02 0.11 0.15 0.11 E86A10 plain
+    blob 0.29 0.14 0.09 0.11 0.15 0.11 F8C820 plain
+    blob 0.07 0.14 0.2 0.11 0.15 0.11 F89020 plain
+    blob -0.63 0.14 0.31 0.11 0.15 0.11 F89020 plain
+    blob -0.3 0.14 0.42 0.11 0.15 0.11 F4F2E8 plain
+    blob -0.02 0.14 0.53 0.11 0.15 0.11 E86A10 plain
+    blob -0.05 0.14 0.64 0.11 0.15 0.11 F8C820 plain
+    blob 0.58 0.14 0.75 0.11 0.15 0.11 F89020 plain
+    blob 0.26 0.14 0.86 0.11 0.15 0.11 F89020 plain
+    blob -1.45 0.14 0.97 0.11 0.15 0.11 F4F2E8 plain
+    blob -1.04 0.14 1.08 0.11 0.15 0.11 E86A10 plain
+    blob -1.69 0.14 1.19 0.11 0.15 0.11 F8C820 plain
+    blob 0.92 0.14 1.3 0.11 0.15 0.11 F89020 plain
+    blob 0.06 0.14 1.41 0.11 0.15 0.11 F89020 plain
+    blob 0.28 0.14 1.52 0.11 0.15 0.11 F4F2E8 plain
+    blob 1.38 0.14 1.63 0.11 0.15 0.11 E86A10 plain
+    blob -0.18 0.14 1.74 0.11 0.15 0.11 F8C820 plain
+    blob 1.26 0.14 1.85 0.11 0.15 0.11 F89020 plain
+    blob -1.25 0.14 1.96 0.11 0.15 0.11 F89020 plain
+    blob 0.36 0.14 2.07 0.11 0.15 0.11 F4F2E8 plain
+    blob -0.33 0.14 2.18 0.11 0.15 0.11 E86A10 plain
+    blob -1.46 0.14 2.29 0.11 0.15 0.11 F8C820 plain
+    blob 1.1 0.14 2.4 0.11 0.15 0.11 F89020 plain
+    blob 0.7 0.14 2.51 0.11 0.15 0.11 F89020 plain
+    blob 1.62 0.14 2.62 0.11 0.15 0.11 F4F2E8 plain
+    blob 1.68 0.14 2.73 0.11 0.15 0.11 E86A10 plain
+    blob -1.01 0.14 2.84 0.11 0.15 0.11 F8C820 plain
+    blob 0.28 0.14 2.95 0.11 0.15 0.11 F89020 plain
+
+shape CO_NAMAQUALAND_SPRINGBOK
+    # Springbok in the flowers by a weathered rock.
+    tbox -1.84 0 0.53 0.94 1.03 -1.86 0.57 0.49 0.77 0.84 B87850
+    tbox -1.8 0.57 0.59 0.82 0.9 -1.81 1.1 0.58 0.67 0.74 C89468
+    blob -1.8 1.1 0.6 0.49 0.3 0.52 C89468 0.6 plain
+    blob -1.93 0.11 1.94 0.2 0.14 0.22 B87850 0.6 plain
+    blob -2.27 0.11 -0.67 0.21 0.14 0.23 C89468 0.6 plain
+    blob -2.4 0.15 -0.61 0.27 0.19 0.3 C89468 0.6 plain
+    animal springbok 0.2 0 -2 20 graze
+    animal springbok 0 0 0 -30 stand
+    animal springbok 0.6 0 2.2 130 graze
+    blob 1.25 0.11 -2.85 0.25 0.16 0.28 A87858 0.6 plain
+    blob 0.94 0.05 -1.31 0.12 0.08 0.14 A87858 0.6 plain
+    blob -0.54 0.09 -0.42 0.2 0.13 0.24 A87858 0.6 plain
+    blob 0.23 0.09 0.23 0.2 0.13 0.22 A87858 0.6 plain
+    blob -0.3 0.08 1.68 0.17 0.11 0.2 A87858 0.6 plain
+    blob 1.26 0.11 2.54 0.25 0.16 0.29 A87858 0.6 plain
+
+shape CO_WILD_COAST_NGUNI
+    # Speckled Nguni cattle lying on the green hills above the sea.
+    animal cow 0 0 -2.4 40 lie coat F0ECE0 2A2420
+    animal cow -0.7 0 0.2 -30 graze coat B86A38 F0ECE0
+    animal cow 0.2 0 2.6 120 stand coat 1E1C1A E8E0D0
+
+shape CO_WILD_COAST_ALOE_HEDGE
+    # Tall tree aloes with orange candles beside a kraal of poles.
+    fronds -1.2 0.54 -2.2 9 1.44 -0.45 5A8A50
+    cyl -1.2 0 -2.2 0.11 0.07 2.52 5 5A8A50
+    spire -1.2 2.39 -2.2 0.31 1.08 7 F0701C
+    fronds -1.4 0.66 0.2 9 1.76 -0.45 5A8A50
+    cyl -1.4 0 0.2 0.13 0.09 3.08 5 5A8A50
+    spire -1.4 2.93 0.2 0.37 1.32 7 F0701C
+    fronds -1.1 0.45 2.4 9 1.2 -0.45 5A8A50
+    cyl -1.1 0 2.4 0.09 0.06 2.1 5 5A8A50
+    spire -1.1 1.99 2.4 0.26 0.9 7 F0701C
+    cyl 0.3 0 -3.4 0.08 0.06 1.1 5 7A5A3A
+    cyl 0.3 0 -1.13 0.08 0.06 1.14 5 7A5A3A
+    cyl 0.3 0 1.13 0.08 0.06 1.18 5 7A5A3A
+    cyl 0.3 0 3.4 0.08 0.06 1.1 5 7A5A3A
+    tube 0.3 0.5 -3.4 0.3 0.5 3.4 0.05 4 7A5A3A
+    tube 0.3 0.99 -3.4 0.3 0.99 3.4 0.05 4 7A5A3A
+
+shape CO_ZAMBEZI_DUGOUT
+    # A dugout canoe drawn up on trestles with its paddles and fish drying on a rack.
+    hull -0.8 0.3 0 0.25 2.2 -0.8 0.65 0 0.45 2.7 7A5434
+    box -0.8 0.18 -1.3 0.45 0.18 0.14 5A4030
+    box -0.8 0.18 1.3 0.45 0.18 0.14 5A4030
+    tube -0.1 0.05 -0.6 -0.35 1.6 -0.3 0.04 4 8A6A40
+    cyl 1 0 -1.4 0.09 0.07 1.5 5 6A4A30
+    cyl 1 0 1.4 0.09 0.07 1.5 5 6A4A30
+    tube 1 1.4 -1.4 0 1.4 1.4 0.05 4 6A4A30
+    box 1 1.14 -1.22 0.05 0.23 0.07 B8A888
+    box 1 1.14 -0.88 0.05 0.23 0.07 A89470
+    box 1 1.14 -0.52 0.05 0.23 0.07 B8A888
+    box 1 1.14 -0.18 0.05 0.23 0.07 A89470
+    box 1 1.14 0.18 0.05 0.23 0.07 B8A888
+    box 1 1.14 0.52 0.05 0.23 0.07 A89470
+    box 1 1.14 0.88 0.05 0.23 0.07 B8A888
+    box 1 1.14 1.23 0.05 0.23 0.07 A89470
+
+shape CO_ZAMBEZI_CRANES
+    # Marabou and egrets in the tall grass.
+    fronds -0.84 0.08 0.25 7 0.97 -0.3 B8B058
+    fronds 0.33 0.08 0.7 7 0.83 -0.3 B8B058
+    fronds -1.56 0.08 1.89 7 0.92 -0.3 B8B058
+    fronds -0.85 0.08 2.78 7 1.01 -0.3 B8B058
+    fronds 1.08 0.08 -0.13 7 1.09 -0.3 B8B058
+    fronds -1.12 0.08 0.76 7 1.19 -0.3 B8B058
+    fronds 0.07 0.08 1.35 7 1.1 -0.3 B8B058
+    fronds -1.4 0.08 1.45 7 1.07 -0.3 B8B058
+    fronds -0.64 0.08 -2.63 7 1.19 -0.3 B8B058
+    fronds -0.09 0.08 1.23 7 1.2 -0.3 B8B058
+    fronds 0.69 0.08 2.36 7 0.98 -0.3 B8B058
+    fronds 0.96 0.08 -0.31 7 1.22 -0.3 B8B058
+    fronds 1.21 0.08 -2.25 7 0.86 -0.3 B8B058
+    fronds -0.91 0.08 2.61 7 1 -0.3 B8B058
+    fronds 0.41 0.08 -1.11 7 1.03 -0.3 B8B058
+    fronds -0.37 0.08 -0.83 7 1.06 -0.3 B8B058
+    fronds 0.27 0.08 2.26 7 1.11 -0.3 B8B058
+    fronds 1.37 0.08 2 7 1.25 -0.3 B8B058
+    fronds 0.55 0.08 -1.89 7 1.19 -0.3 B8B058
+    fronds 1.49 0.08 2.27 7 1.06 -0.3 B8B058
+    fronds 0.68 0.08 -1.62 7 1.17 -0.3 B8B058
+    fronds 0.24 0.08 -1.2 7 0.83 -0.3 B8B058
+    fronds 1.13 0.08 2.74 7 0.84 -0.3 B8B058
+    fronds 0.96 0.08 -0.5 7 0.87 -0.3 B8B058
+    animal marabou 0.2 0 -1.3 20 stand
+    animal egret 0.8 0 0.2 -40 walk
+    animal egret 0.6 0 1.4 70 stand
+
+shape CO_CATAMARCA_APACHETA
+    # A traveller's cairn of flat stones with vicunas standing by.
+    box 0 0.12 0 0.75 0.11 0.8 8A7260
+    box 0 0.34 0 0.65 0.11 0.69 A88C74
+    box 0 0.56 0 0.55 0.11 0.58 75604E
+    box 0 0.78 0 0.45 0.11 0.47 8A7260
+    box 0 1 0 0.35 0.11 0.36 A88C74
+    box 0 1.22 0 0.25 0.11 0.25 75604E
+    blob 0 1.45 0 0.24 0.16 0.26 8A8884 0.5 plain
+    animal vicuna -1.6 0 -2.4 30 graze
+    animal vicuna -1.8 0 2.2 -30 stand
+    animal vicuna -2.4 0 0.2 80 graze
+    blob 1.34 0.12 -2.5 0.27 0.18 0.31 8A7260 0.6 plain
+    blob 1.01 0.06 -1.24 0.13 0.09 0.15 8A7260 0.6 plain
+    blob -0.58 0.1 -0.63 0.23 0.15 0.26 8A7260 0.6 plain
+    blob 0.24 0.1 -0.27 0.22 0.14 0.25 8A7260 0.6 plain
+    blob -0.32 0.09 0.89 0.19 0.12 0.22 8A7260 0.6 plain
+    blob 1.35 0.13 1.46 0.28 0.18 0.32 8A7260 0.6 plain
+    blob -0.7 0.09 1.77 0.19 0.12 0.22 8A7260 0.6 plain
+
+shape CO_CORDOBA_GRANITE_RHEAS
+    # Rounded granite boulders with rheas striding through the hill grass.
+    tbox -1.36 0 -1.81 1.03 1.13 -1.35 0.63 -1.81 0.84 0.92 A89488
+    tbox -1.32 0.63 -1.8 0.85 0.94 -1.28 1.28 -1.8 0.7 0.77 B8A498
+    blob -1.4 1.28 -1.8 0.54 0.33 0.58 B8A498 0.6 plain
+    blob -2.88 0.12 -1.86 0.21 0.15 0.23 A89488 0.6 plain
+    blob 0.08 0.13 -1.77 0.23 0.16 0.26 B8A498 0.6 plain
+    blob -2.67 0.1 -2.57 0.19 0.13 0.21 B8A498 0.6 plain
+    tbox -1.65 0 1.31 0.85 0.93 -1.68 0.39 1.27 0.69 0.76 A89488
+    blob -1.6 0.39 1.4 0.48 0.24 0.51 B8A498 0.6 plain
+    blob -0.52 0.12 1.4 0.21 0.15 0.23 A89488 0.6 plain
+    blob -0.82 0.11 0.65 0.2 0.14 0.22 B8A498 0.6 plain
+    blob -0.54 0.09 1.63 0.16 0.12 0.18 B8A498 0.6 plain
+    animal rhea 0.4 0 -0.8 20 graze
+    animal rhea 0.6 0 0.8 70 walk
+    animal rhea 0.1 0 2.6 -30 graze
+    fronds -0.84 0.08 0.27 7 0.77 -0.3 C8B058
+    fronds 0.33 0.08 0.75 7 0.66 -0.3 C8B058
+    fronds -1.56 0.08 2.02 7 0.73 -0.3 C8B058
+    fronds -0.85 0.08 2.97 7 0.81 -0.3 C8B058
+    fronds 1.08 0.08 -0.14 7 0.87 -0.3 C8B058
+    fronds -1.12 0.08 0.81 7 0.95 -0.3 C8B058
+    fronds 0.07 0.08 1.45 7 0.88 -0.3 C8B058
+    fronds -1.4 0.08 1.55 7 0.85 -0.3 C8B058
+    fronds -0.64 0.08 -2.81 7 0.95 -0.3 C8B058
+
+shape CO_ENTRE_RIOS_CAPYBARAS
+    # Capybaras and a heron at the edge of a marshy pool.
+    box -0.6 0.03 0 1.1 0.03 2.0 6A8A80 water
+    fronds 1.74 0.08 -2.01 7 0.65 -0.3 5A8A38
+    fronds 1.89 0.08 -1.77 7 0.68 -0.3 5A8A38
+    fronds 0.58 0.08 -0.86 7 0.96 -0.3 5A8A38
+    fronds -1.02 0.08 2.57 7 0.76 -0.3 5A8A38
+    fronds 0.38 0.08 2.42 7 0.89 -0.3 5A8A38
+    fronds 1.61 0.08 1.17 7 0.66 -0.3 5A8A38
+    fronds 1.45 0.08 0.5 7 0.75 -0.3 5A8A38
+    fronds -1.18 0.08 1.96 7 0.85 -0.3 5A8A38
+    fronds 1.66 0.08 1.53 7 0.99 -0.3 5A8A38
+    fronds 0.25 0.08 1.11 7 0.86 -0.3 5A8A38
+    fronds -0.92 0.08 2.56 7 0.75 -0.3 5A8A38
+    fronds 1.07 0.08 2.55 7 0.87 -0.3 5A8A38
+    fronds -1.36 0.08 1.82 7 0.88 -0.3 5A8A38
+    fronds -1.2 0.08 -2.52 7 0.83 -0.3 5A8A38
+    animal capybara 0.8 0 -1.4 40 sit
+    animal capybara 1.1 0 0 -20 graze
+    animal capybara 0.7 0 1.4 80 lie
+    animal heron -0.8 0.06 0.6 30 stand
+
+shape CO_LA_PAMPA_HORNEROS
+    # Old wire fence of quebracho posts with rheas behind it.
+    cyl 0.3 0 -4 0.08 0.06 1.15 5 6A4A34
+    cyl 0.3 0 -1.33 0.08 0.06 1.19 5 6A4A34
+    cyl 0.3 0 1.33 0.08 0.06 1.23 5 6A4A34
+    cyl 0.3 0 4 0.08 0.06 1.15 5 6A4A34
+    tube 0.3 0.52 -4 0.3 0.52 4 0.01 3 6A6460
+    tube 0.3 0.78 -4 0.3 0.78 4 0.01 3 6A6460
+    tube 0.3 1.03 -4 0.3 1.03 4 0.01 3 6A6460
+    animal rhea -1.4 0 -1.8 30 graze
+    animal rhea -1.7 0 1 -40 walk
+    fronds -0.94 0.08 0.35 7 0.68 -0.3 D0B060
+    fronds 0.37 0.08 1.01 7 0.58 -0.3 D0B060
+    fronds -1.75 0.08 2.7 7 0.64 -0.3 D0B060
+    fronds -0.96 0.08 3.97 7 0.71 -0.3 D0B060
+    fronds 1.21 0.08 -0.19 7 0.76 -0.3 D0B060
+    fronds -1.26 0.08 1.08 7 0.83 -0.3 D0B060
+    fronds 0.08 0.08 1.93 7 0.77 -0.3 D0B060
+    fronds -1.57 0.08 2.07 7 0.75 -0.3 D0B060
+    fronds -0.72 0.08 -3.75 7 0.83 -0.3 D0B060
+    fronds -0.1 0.08 1.75 7 0.84 -0.3 D0B060
+
+shape CO_NEUQUEN_SHEEP_POSTS
+    # Merino sheep by a weathered pole corral in the steppe below the volcano.
+    cyl -1.6 0 -3.6 0.08 0.06 1.2 5 8A7258
+    cyl -1.6 0 -1.2 0.08 0.06 1.24 5 8A7258
+    cyl -1.6 0 1.2 0.08 0.06 1.28 5 8A7258
+    cyl -1.6 0 3.6 0.08 0.06 1.2 5 8A7258
+    tube -1.6 0.54 -3.6 -1.6 0.54 3.6 0.05 4 8A7258
+    tube -1.6 0.81 -3.6 -1.6 0.81 3.6 0.05 4 8A7258
+    tube -1.6 1.08 -3.6 -1.6 1.08 3.6 0.05 4 8A7258
+    animal sheep 0.2 0 -2.2 20 graze
+    animal sheep -0.2 0 -0.6 -60 graze
+    animal sheep 0.4 0 1 100 stand
+    animal sheep -0.1 0 2.4 40 graze
+    animal collie 1.3 0 3.2 160 sit
+
+shape CO_SAN_JUAN_GUANACOS
+    # Guanacos among yellow-flowering jarilla bushes on the pale clay.
+    blob -1.4 0.46 -2 0.75 0.58 0.79 8A9A38 leafy
+    blob -0.99 0.34 -1.7 0.51 0.41 0.52 9AA848 leafy
+    blob -1.34 0.63 -1.28 0.09 0.08 0.09 F0D020 plain
+    blob -1.94 0.65 -1.57 0.09 0.08 0.09 F0D020 plain
+    blob -0.85 0.77 -1.74 0.09 0.08 0.09 F0D020 plain
+    blob -1.02 0.92 -2.22 0.09 0.08 0.09 F0D020 plain
+    blob -1.33 0.69 -2.69 0.09 0.08 0.09 F0D020 plain
+    blob -2.02 0.71 -2.16 0.09 0.08 0.09 F0D020 plain
+    blob -1.08 0.63 -1.36 0.09 0.08 0.09 F0D020 plain
+    blob -1 0.56 2 0.9 0.7 0.95 8A9A38 leafy
+    blob -0.5 0.41 2.36 0.61 0.5 0.63 9AA848 leafy
+    blob -0.9 1.15 2.45 0.11 0.09 0.11 F0D020 plain
+    blob -0.75 1.1 1.53 0.11 0.09 0.11 F0D020 plain
+    blob -0.74 0.81 1.21 0.11 0.09 0.11 F0D020 plain
+    blob -1.23 1.03 2.6 0.11 0.09 0.11 F0D020 plain
+    blob -1.05 1.12 1.49 0.11 0.09 0.11 F0D020 plain
+    blob -0.39 0.75 1.42 0.11 0.09 0.11 F0D020 plain
+    blob -1.46 1.05 1.61 0.11 0.09 0.11 F0D020 plain
+    animal guanaco 0.2 0 -0.6 30 stand
+    animal guanaco -0.1 0 1 -40 graze
+    blob 1.43 0.12 -2.85 0.27 0.18 0.31 C8B098 0.6 plain
+    blob 1.07 0.06 -1.31 0.13 0.09 0.15 C8B098 0.6 plain
+    blob -0.61 0.1 -0.42 0.23 0.15 0.26 C8B098 0.6 plain
+    blob 0.26 0.1 0.23 0.22 0.14 0.25 C8B098 0.6 plain
+    blob -0.34 0.09 1.68 0.19 0.12 0.22 C8B098 0.6 plain
+    blob 1.44 0.13 2.54 0.28 0.18 0.32 C8B098 0.6 plain
+
+shape CO_SALT_FLATS_FLAMINGOS
+    # Flamingos feeding in a shallow sheet of water left on the salt.
+    box 0 0.02 0 1.8 0.02 3.2 9AC8D8 water
+    animal flamingo -0.6 0 -2 20 graze
+    animal flamingo 0.4 0 -0.7 -50 stand
+    animal flamingo -0.2 0 0.8 110 graze
+    animal flamingo 0.7 0 2.1 40 stand
+
+shape CO_ESPIRITO_SANTO_COFFEE_YARD
+    # Red coffee drying on a brick yard, a farmer raking it, full sacks waiting.
+    box 0 0.05 0 1.3 0.05 2.4 A85A3A
+    blob 0.25 0.12 -2.1 0.3 0.07 0.35 8A2A20 plain
+    blob 0.59 0.12 -1.8 0.3 0.07 0.35 A83A28 plain
+    blob -0.35 0.12 -1.5 0.3 0.07 0.35 6A4A28 plain
+    blob -0.55 0.12 -1.2 0.3 0.07 0.35 8A2A20 plain
+    blob -0.07 0.12 -0.9 0.3 0.07 0.35 A83A28 plain
+    blob 0.14 0.12 -0.6 0.3 0.07 0.35 6A4A28 plain
+    blob -0.1 0.12 -0.3 0.3 0.07 0.35 8A2A20 plain
+    blob -0.05 0.12 0 0.3 0.07 0.35 A83A28 plain
+    blob -0.48 0.12 0.3 0.3 0.07 0.35 6A4A28 plain
+    blob -0.79 0.12 0.6 0.3 0.07 0.35 8A2A20 plain
+    blob 0.93 0.12 0.9 0.3 0.07 0.35 A83A28 plain
+    blob -0.28 0.12 1.2 0.3 0.07 0.35 6A4A28 plain
+    blob 0.04 0.12 1.5 0.3 0.07 0.35 8A2A20 plain
+    blob -0.64 0.12 1.8 0.3 0.07 0.35 A83A28 plain
+    blob 0.35 0.12 2.1 0.3 0.07 0.35 6A4A28 plain
+    cyl -1.6 0 1.4 0.3 0.26 0.55 8 C8B088
+    blob -1.6 0.55 1.4 0.26 0.14 0.26 C8B088 0.3 plain
+    cyl -1.6 0 2.1 0.3 0.26 0.55 8 C8B088
+    blob -1.6 0.55 2.1 0.26 0.14 0.26 C8B088 0.3 plain
+    person 0.9 0.1 -0.4 180 bend man top shirt D8D0B8 bottom trousers 4A5A7A hat straw C8A860
+    tube 0.5 0.75 -0.4 -0.3 0.18 -0.4 0.03 4 8A6A40
+
+shape CO_ESPIRITO_SANTO_HORTENSIAS
+    # Blue hydrangeas at a white farm fence, hens in the grass.
+    cyl -1 0 -3.4 0.08 0.06 1 5 F0ECE0
+    cyl -1 0 -1.13 0.08 0.06 1.04 5 F0ECE0
+    cyl -1 0 1.13 0.08 0.06 1.08 5 F0ECE0
+    cyl -1 0 3.4 0.08 0.06 1 5 F0ECE0
+    tube -1 0.45 -3.4 -1 0.45 3.4 0.05 4 F0ECE0
+    tube -1 0.9 -3.4 -1 0.9 3.4 0.05 4 F0ECE0
+    blob -0.2 0.46 -2.4 0.75 0.58 0.79 3A7A34 leafy
+    blob 0.21 0.34 -2.1 0.51 0.41 0.52 4A8A3A leafy
+    blob -0.14 0.63 -1.68 0.09 0.08 0.09 6A88E8 plain
+    blob -0.74 0.65 -1.97 0.09 0.08 0.09 6A88E8 plain
+    blob 0.35 0.77 -2.14 0.09 0.08 0.09 6A88E8 plain
+    blob 0.18 0.92 -2.62 0.09 0.08 0.09 6A88E8 plain
+    blob -0.13 0.69 -3.09 0.09 0.08 0.09 6A88E8 plain
+    blob -0.82 0.71 -2.56 0.09 0.08 0.09 6A88E8 plain
+    blob 0.12 0.63 -1.76 0.09 0.08 0.09 6A88E8 plain
+    blob -0.3 0.56 -0.4 0.9 0.7 0.95 3A7A34 leafy
+    blob 0.2 0.41 -0.04 0.61 0.5 0.63 4A8A3A leafy
+    blob -0.2 1.15 0.05 0.11 0.09 0.11 6A88E8 plain
+    blob -0.05 1.1 -0.87 0.11 0.09 0.11 6A88E8 plain
+    blob -0.04 0.81 -1.19 0.11 0.09 0.11 6A88E8 plain
+    blob -0.53 1.03 0.2 0.11 0.09 0.11 6A88E8 plain
+    blob -0.35 1.12 -0.91 0.11 0.09 0.11 6A88E8 plain
+    blob 0.31 0.75 -0.98 0.11 0.09 0.11 6A88E8 plain
+    blob -0.76 1.05 -0.79 0.11 0.09 0.11 6A88E8 plain
+    blob -0.2 0.43 1.8 0.7 0.55 0.73 3A7A34 leafy
+    blob 0.18 0.32 2.08 0.48 0.39 0.49 4A8A3A leafy
+    blob -0.82 0.62 1.77 0.08 0.07 0.08 6A88E8 plain
+    blob -0.83 0.58 1.91 0.08 0.07 0.08 6A88E8 plain
+    blob 0.14 0.88 1.65 0.08 0.07 0.08 6A88E8 plain
+    blob -0.76 0.68 1.61 0.08 0.07 0.08 6A88E8 plain
+    blob 0.23 0.78 1.52 0.08 0.07 0.08 6A88E8 plain
+    blob 0.08 0.87 1.54 0.08 0.07 0.08 6A88E8 plain
+    blob -0.76 0.72 1.76 0.08 0.07 0.08 6A88E8 plain
+    animal hen 1.1 0 -1 30 graze
+    animal hen 1.3 0 0.8 -40 stand
+    animal rooster 1.0 0 2.6 60 stand
+
+shape CO_JERICOACOARA_DONKEYS
+    # Grey donkeys wandering the sand by a wind-bent tree.
+    tube -1.2 0 0 -0.6 1.3 0.6 0.18 6 7A6048
+    tube -0.6 1.3 0.6 -0.3 1.9 2.0 0.12 5 7A6048
+    blob -0.3 2.0 2.4 1.0 0.5 1.6 4A7A34 leafy
+    blob -0.2 1.8 3.6 0.7 0.35 1.0 5A8A3A leafy
+    animal donkey 0.3 0 -1.6 30 stand coat 8A8480
+    animal donkey 0.6 0 0.6 -60 graze coat 6A5A50
+
+shape CO_JERICOACOARA_JANGADA
+    # A jangada on the sand: a flat raft of a boat with its tall triangle of sail furled.
+    box 0 0.3 0 0.8 0.1 2.4 9A7248
+    box 0 0.44 0 0.6 0.05 1.8 2A8AB8
+    box -0.6 0.12 0 0.1 0.12 1.6 6A4A30
+    box 0.6 0.12 0 0.1 0.12 1.6 6A4A30
+    tube 0 0.45 0.8 0 4.4 0.2 0.06 5 8A6A48
+    tri 0 4.3 0.22 0 1.0 0.6 0 1.1 -1.9 F4F0E4
+    tri 0 1.1 -1.9 0 1.0 0.6 0 4.3 0.22 F4F0E4
+    tube 0 1.0 0.7 0 1.1 -2.0 0.04 4 8A6A48
+
+shape CO_MATO_GROSSO_MACAWS
+    # A dead cerrado trunk with blue macaws on its arms.
+    cyl 0 0 0 0.28 0.18 3.0 7 6A5A48
+    tube 0 2.4 0 0.3 3.5 -1.1 0.11 5 6A5A48
+    tube 0 2.8 0 -0.2 4.0 1.0 0.09 5 6A5A48
+    animal bluemacaw 0.3 3.55 -1.1 10 perch
+    animal bluemacaw -0.2 4.05 1.0 -30 perch
+    blob -0.9 0.5 -1.8 0.8 0.62 0.84 5A7A30 leafy
+    blob -0.46 0.36 -1.48 0.54 0.44 0.56 7A8A38 leafy
+    blob -0.84 0.67 -1.04 0.1 0.08 0.1 F0C820 plain
+    blob -1.47 0.7 -1.35 0.1 0.08 0.1 F0C820 plain
+    blob -0.31 0.82 -1.52 0.1 0.08 0.1 F0C820 plain
+    blob -0.5 0.98 -2.03 0.1 0.08 0.1 F0C820 plain
+    blob -0.82 0.73 -2.53 0.1 0.08 0.1 F0C820 plain
+    blob -1.57 0.76 -1.97 0.1 0.08 0.1 F0C820 plain
+    blob -0.56 0.67 -1.12 0.1 0.08 0.1 F0C820 plain
+    blob -0.6 0.37 2 0.6 0.47 0.63 5A7A30 leafy
+    blob -0.27 0.27 2.24 0.41 0.33 0.42 7A8A38 leafy
+    blob -0.54 0.76 2.3 0.07 0.06 0.07 F0C820 plain
+    blob -0.43 0.74 1.69 0.07 0.06 0.07 F0C820 plain
+    blob -0.43 0.54 1.47 0.07 0.06 0.07 F0C820 plain
+    blob -0.75 0.69 2.4 0.07 0.06 0.07 F0C820 plain
+    blob -0.63 0.75 1.66 0.07 0.06 0.07 F0C820 plain
+    blob -0.19 0.5 1.61 0.07 0.06 0.07 F0C820 plain
+    blob -0.91 0.7 1.74 0.07 0.06 0.07 F0C820 plain
+
+shape CO_MATO_GROSSO_RHEAS
+    # Rheas and red termite earth in the open grass.
+    animal rhea 0 0 -1.8 30 graze
+    animal rhea -0.5 0 0.6 -30 walk
+    animal rhea 0.3 0 2.4 100 graze
+    tbox -1.55 0 -0.65 0.6 0.66 -1.52 0.34 -0.68 0.49 0.54 A85A30
+    tbox -1.6 0.34 -0.65 0.46 0.51 -1.59 0.63 -0.67 0.38 0.41 B86A38
+    blob -1.6 0.63 -0.6 0.27 0.17 0.29 B86A38 0.6 plain
+    blob -1.34 0.07 0.09 0.12 0.09 0.13 A85A30 0.6 plain
+    blob -1.47 0.07 0.13 0.12 0.09 0.14 B86A38 0.6 plain
+    blob -0.87 0.05 -0.48 0.09 0.07 0.1 B86A38 0.6 plain
+    fronds -0.94 0.08 0.27 7 0.77 -0.3 B89848
+    fronds 0.37 0.08 0.75 7 0.66 -0.3 B89848
+    fronds -1.75 0.08 2.02 7 0.73 -0.3 B89848
+    fronds -0.96 0.08 2.97 7 0.81 -0.3 B89848
+    fronds 1.21 0.08 -0.14 7 0.87 -0.3 B89848
+    fronds -1.26 0.08 0.81 7 0.95 -0.3 B89848
+    fronds 0.08 0.08 1.45 7 0.88 -0.3 B89848
+    fronds -1.57 0.08 1.55 7 0.85 -0.3 B89848
+    fronds -0.72 0.08 -2.81 7 0.95 -0.3 B89848
+    fronds -0.1 0.08 1.31 7 0.96 -0.3 B89848
+    fronds 0.77 0.08 2.53 7 0.78 -0.3 B89848
+    fronds 1.08 0.08 -0.33 7 0.98 -0.3 B89848
+    fronds 1.36 0.08 -2.42 7 0.69 -0.3 B89848
+    fronds -1.02 0.08 2.79 7 0.8 -0.3 B89848
+
+shape CO_NATAL_DUNES_COCONUT_CART
+    # A cart of green coconuts and its seller under a striped parasol.
+    box 0 0.7 0 0.55 0.25 1.0 E8E4D8
+    wheel -0.65 0.45 0 0.45 3A3A3A
+    wheel 0.65 0.45 0 0.45 3A3A3A
+    blob -0.25 1.07 -0.65 0.22 0.15 0.22 5A8A28 0.3 plain
+    blob -0.25 1.07 -0.22 0.22 0.15 0.22 6A9A30 0.3 plain
+    blob -0.25 1.07 0.21 0.22 0.15 0.22 4A7A20 0.3 plain
+    blob -0.25 1.07 0.64 0.22 0.15 0.22 5A8A28 0.3 plain
+    blob 0.25 1.07 -0.65 0.22 0.15 0.22 6A9A30 0.3 plain
+    blob 0.25 1.07 -0.22 0.22 0.15 0.22 4A7A20 0.3 plain
+    blob 0.25 1.07 0.21 0.22 0.15 0.22 5A8A28 0.3 plain
+    blob 0.25 1.07 0.64 0.22 0.15 0.22 6A9A30 0.3 plain
+    cyl -0.9 0 1.3 0.03 0.03 2.2 5 D8D0C0
+    spire -0.9 1.95 1.3 1.3 0.5 8 E84A30
+    person -1.0 0 0.7 0 stand man top tshirt F0C830 bottom shorts 2A6A9A hat cap F4F4F0
+
+shape CO_NATAL_DUNES_DUNE_SCRUB
+    # Sea grape and salt scrub holding the foot of a dune, an iguana sunning.
+    blob -1 0.62 -1.8 1 0.78 1.05 3A7434 leafy
+    blob -0.45 0.45 -1.4 0.68 0.55 0.7 5A8A38 leafy
+    blob -0.8 0.43 0.2 0.7 0.55 0.73 3A7434 leafy
+    blob -0.42 0.32 0.48 0.48 0.39 0.49 5A8A38 leafy
+    blob -1.2 0.53 2.2 0.85 0.66 0.89 3A7434 leafy
+    blob -0.73 0.38 2.54 0.58 0.47 0.59 5A8A38 leafy
+    box 0.6 0.18 0.6 0.35 0.18 0.5 A89878
+    animal iguana 0.6 0.36 0.6 40 stand scale 1.3
+
+shape CO_SAO_FRANCISCO_FIGUREHEAD_BOAT
+    # A painted river boat hauled up with a carved fierce figurehead at its prow.
+    hull 0 0.2 0 0.5 2.4 0 0.95 0.2 1.0 2.9 C8402A
+    box 0 0.95 -0.3 0.95 0.08 2.2 F0C828
+    box 0 1.35 -1.2 0.65 0.35 0.8 2A6AA8
+    gable 0 1.7 -1.2 0.75 0.95 0.35 0.1 E8E4D8 2A6AA8
+    tube 0 1.0 2.8 0 1.6 3.3 0.18 6 F0E8D0
+    blob 0 1.85 3.45 0.3 0.38 0.34 E86A20 plain
+    blob 0 2.1 3.3 0.34 0.22 0.3 1E1A18 plain
+    blob -0.16 1.92 3.72 0.08 0.08 0.05 F4F0E8 plain
+    blob 0.16 1.92 3.72 0.08 0.08 0.05 F4F0E8 plain
+    box 0 0.12 -1.4 0.55 0.12 0.2 5A4030
+    box 0 0.12 1.2 0.45 0.12 0.2 5A4030
+
+shape CO_SAO_FRANCISCO_RIVER_WASHING
+    # Washing on a line between two posts, white egrets in the grass.
+    cyl 0 0 -2.2 0.09 0.07 1.8 5 6A4A30
+    cyl 0 0 2.2 0.09 0.07 1.8 5 6A4A30
+    tube 0 1.7 -2.2 0 1.7 2.2 0.05 4 6A4A30
+    box 0 1.32 -1.93 0.05 0.35 0.2 F4F0E8
+    box 0 1.32 -1.38 0.05 0.35 0.2 E84A30
+    box 0 1.32 -0.83 0.05 0.35 0.2 2A8AB8
+    box 0 1.32 -0.27 0.05 0.35 0.2 F0C828
+    box 0 1.32 0.27 0.05 0.35 0.2 F4F0E8
+    box 0 1.32 0.83 0.05 0.35 0.2 E84A30
+    box 0 1.32 1.38 0.05 0.35 0.2 2A8AB8
+    box 0 1.32 1.92 0.05 0.35 0.2 F0C828
+    animal egret 1.1 0 -1.2 30 stand
+    animal egret 1.4 0 0.4 -50 graze
+    fronds -0.84 0.08 0.25 7 0.58 -0.3 7A9A38
+    fronds 0.33 0.08 0.7 7 0.5 -0.3 7A9A38
+    fronds -1.56 0.08 1.89 7 0.55 -0.3 7A9A38
+    fronds -0.85 0.08 2.78 7 0.61 -0.3 7A9A38
+    fronds 1.08 0.08 -0.13 7 0.65 -0.3 7A9A38
+    fronds -1.12 0.08 0.76 7 0.71 -0.3 7A9A38
+    fronds 0.07 0.08 1.35 7 0.66 -0.3 7A9A38
+    fronds -1.4 0.08 1.45 7 0.64 -0.3 7A9A38
+    fronds -0.64 0.08 -2.63 7 0.71 -0.3 7A9A38
+    fronds -0.09 0.08 1.23 7 0.72 -0.3 7A9A38
+
+shape CO_MANITOBA_PELICANS
+    # White pelicans on a gravel spit among the cattails.
+    box -0.4 0.04 0 1.4 0.04 2.6 A89C88
+    animal pelican 0.2 0 -1.4 20 stand
+    animal pelican -0.4 0 0.2 -60 lie
+    animal pelican 0.4 0 1.6 80 stand
+    fronds 0.81 0.08 2.17 7 0.88 -0.3 9A9A50
+    fronds 1.89 0.08 -1.96 7 1.1 -0.3 9A9A50
+    fronds -1.55 0.08 1.65 7 0.87 -0.3 9A9A50
+    fronds 0.78 0.08 1.44 7 1.14 -0.3 9A9A50
+    fronds -0.22 0.08 2.34 7 1.24 -0.3 9A9A50
+    fronds -1.46 0.08 0.11 7 1.23 -0.3 9A9A50
+    fronds 0.91 0.08 -0.36 7 0.94 -0.3 9A9A50
+    fronds 1.72 0.08 -2.66 7 1.14 -0.3 9A9A50
+    fronds 1.3 0.08 -2.19 7 0.95 -0.3 9A9A50
+    fronds -0.74 0.08 0.27 7 0.97 -0.3 9A9A50
+    fronds 1.5 0.08 2.72 7 0.94 -0.3 9A9A50
+    fronds 1.5 0.08 -2.75 7 0.84 -0.3 9A9A50
+    fronds 0.63 0.08 1.91 7 1.17 -0.3 9A9A50
+    fronds 1.87 0.08 2.3 7 0.92 -0.3 9A9A50
+    fronds 0.92 0.08 2.72 7 0.84 -0.3 9A9A50
+    fronds -0.02 0.08 -2.21 7 0.86 -0.3 9A9A50
+
+shape CO_MANITOBA_SPLIT_WOOD
+    # A stack of split birch and a canoe turned over on two logs.
+    tube -0.44 0.21 -1.3 -0.44 0.21 1.3 0.21 7 E4E0D4
+    tube -0.44 0.21 1.32 -0.44 0.21 1.38 0.16 7 C8A878
+    tube 0 0.21 -1.3 0 0.21 1.3 0.21 7 8A8478
+    tube 0 0.21 1.32 0 0.21 1.38 0.16 7 C8A878
+    tube 0.44 0.21 -1.3 0.44 0.21 1.3 0.21 7 E4E0D4
+    tube 0.44 0.21 1.32 0.44 0.21 1.38 0.16 7 C8A878
+    tube -0.22 0.58 -1.3 -0.22 0.58 1.3 0.21 7 8A8478
+    tube -0.22 0.58 1.32 -0.22 0.58 1.38 0.16 7 C8A878
+    tube 0.22 0.58 -1.3 0.22 0.58 1.3 0.21 7 E4E0D4
+    tube 0.22 0.58 1.32 0.22 0.58 1.38 0.16 7 C8A878
+    tube 0 0.95 -1.3 0 0.95 1.3 0.21 7 8A8478
+    tube 0 0.95 1.32 0 0.95 1.38 0.16 7 C8A878
+    tube 1.6 0.2 -1.6 1.6 0.2 1.6 0.2 6 5A4030
+    hull 1.6 0.4 0 0.42 2.2 1.6 0.72 0 0.15 1.8 A83A28
+
+shape CO_PEI_RED_BLUFF
+    # Ledges of red sandstone breaking through the turf, gulls on top.
+    tbox 0.08 0 -1.87 0.98 1.07 0.12 0.62 -1.9 0.8 0.88 B8502C
+    tbox -0.11 0.62 -1.69 0.88 0.97 -0.16 1.18 -1.64 0.72 0.79 C86438
+    blob 0 1.18 -1.8 0.49 0.3 0.52 C86438 0.6 plain
+    blob -0.05 0.11 -0.45 0.2 0.14 0.22 B8502C 0.6 plain
+    blob -1.2 0.13 -1.19 0.24 0.17 0.27 C86438 0.6 plain
+    blob 0.96 0.14 -0.85 0.26 0.18 0.28 C86438 0.6 plain
+    tbox -0.41 0 0.54 1.39 1.53 -0.36 0.7 0.56 1.14 1.25 B8502C
+    tbox -0.54 0.7 0.49 1.14 1.25 -0.57 1.32 0.49 0.93 1.02 C86438
+    blob -0.5 1.32 0.5 0.64 0.39 0.68 C86438 0.6 plain
+    blob 0.89 0.21 1.57 0.39 0.27 0.42 B8502C 0.6 plain
+    blob -1.64 0.12 -0.84 0.23 0.16 0.25 C86438 0.6 plain
+    blob -2.01 0.16 -0.39 0.28 0.2 0.31 C86438 0.6 plain
+    tbox 0.19 0 2.53 0.66 0.72 0.19 0.33 2.49 0.54 0.59 B8502C
+    blob 0.2 0.33 2.6 0.42 0.21 0.45 C86438 0.6 plain
+    blob -0.67 0.09 2.23 0.16 0.11 0.18 B8502C 0.6 plain
+    blob 0.86 0.11 3.28 0.2 0.14 0.22 C86438 0.6 plain
+    blob 1.11 0.07 2.84 0.13 0.09 0.14 C86438 0.6 plain
+    animal gull 0 1.25 -1.8 30 stand
+    animal gull -0.5 1.6 0.5 -20 stand
+
+shape CO_PRAIRIES_PRONGHORN
+    # Pronghorn by a leaning fence of old posts and wire.
+    cyl 0.5 0 -4 0.08 0.06 1 5 8A7A68
+    cyl 0.5 0 -1.33 0.08 0.06 1.04 5 8A7A68
+    cyl 0.5 0 1.33 0.08 0.06 1.08 5 8A7A68
+    cyl 0.5 0 4 0.08 0.06 1 5 8A7A68
+    tube 0.5 0.45 -4 0.5 0.45 4 0.01 3 6A6460
+    tube 0.5 0.9 -4 0.5 0.9 4 0.01 3 6A6460
+    animal pronghorn -1.6 0 -1.8 30 graze
+    animal pronghorn -2 0 0.8 -40 stand
+    fronds -0.84 0.08 0.35 7 0.68 -0.3 C8B458
+    fronds 0.33 0.08 1.01 7 0.58 -0.3 C8B458
+    fronds -1.56 0.08 2.7 7 0.64 -0.3 C8B458
+    fronds -0.85 0.08 3.97 7 0.71 -0.3 C8B458
+    fronds 1.08 0.08 -0.19 7 0.76 -0.3 C8B458
+    fronds -1.12 0.08 1.08 7 0.83 -0.3 C8B458
+    fronds 0.07 0.08 1.93 7 0.77 -0.3 C8B458
+    fronds -1.4 0.08 2.07 7 0.75 -0.3 C8B458
+
+shape CO_ATACAMA_VOLCANIC_BLOCKS
+    # Rust and black blocks thrown out by the volcano, crusted with salt.
+    tbox -0.06 0 -1.98 0.84 0.92 -0.08 0.38 -1.97 0.69 0.76 8A4A34
+    tbox 0.05 0.38 -2.09 0.6 0.66 0.08 0.85 -2.13 0.49 0.54 4A3A36
+    blob 0 0.85 -2 0.39 0.24 0.42 4A3A36 0.6 plain
+    blob -0.43 0.1 -2.99 0.18 0.13 0.2 8A4A34 0.6 plain
+    blob -0.7 0.13 -2.82 0.23 0.16 0.26 4A3A36 0.6 plain
+    blob 1.08 0.1 -2.07 0.17 0.12 0.19 4A3A36 0.6 plain
+    tbox -0.38 0 0.28 1.18 1.29 -0.31 0.65 0.21 0.96 1.06 8A4A34
+    blob -0.5 0.65 0.4 0.65 0.33 0.7 4A3A36 0.6 plain
+    blob 0.88 0.12 -0.14 0.21 0.15 0.23 8A4A34 0.6 plain
+    blob 0.52 0.15 1.48 0.27 0.19 0.29 4A3A36 0.6 plain
+    blob 0.3 0.18 -0.85 0.32 0.23 0.36 4A3A36 0.6 plain
+    tbox 0.33 0 2.47 0.58 0.64 0.3 0.36 2.5 0.48 0.53 8A4A34
+    tbox 0.35 0.36 2.33 0.47 0.52 0.32 0.69 2.3 0.39 0.42 4A3A36
+    blob 0.4 0.69 2.4 0.29 0.18 0.31 4A3A36 0.6 plain
+    blob 1.21 0.08 2.44 0.15 0.1 0.16 8A4A34 0.6 plain
+    blob -0.35 0.09 2.09 0.16 0.12 0.18 4A3A36 0.6 plain
+    blob 0.89 0.07 1.76 0.13 0.09 0.14 4A3A36 0.6 plain
+    blob 1.79 0.12 -3.55 0.27 0.18 0.31 EDE8DC 0.6 plain
+    blob 1.34 0.06 -2.21 0.13 0.09 0.15 EDE8DC 0.6 plain
+    blob -0.77 0.1 -1.52 0.23 0.15 0.26 EDE8DC 0.6 plain
+    blob 0.32 0.1 -1.07 0.22 0.14 0.25 EDE8DC 0.6 plain
+    blob -0.43 0.09 0.18 0.19 0.12 0.22 EDE8DC 0.6 plain
+    blob 1.8 0.13 0.84 0.28 0.18 0.32 EDE8DC 0.6 plain
+    blob -0.93 0.09 1.23 0.19 0.12 0.22 EDE8DC 0.6 plain
+    blob -0.14 0.06 2.25 0.12 0.08 0.14 EDE8DC 0.6 plain
+    blob 1.57 0.08 3.22 0.18 0.12 0.21 EDE8DC 0.6 plain
+
+shape CO_ATACAMA_VICUNAS
+    # Vicunas grazing the yellow straw grass.
+    fronds -0.94 0.08 0.27 7 0.53 -0.3 D8B850
+    fronds 0.37 0.08 0.75 7 0.46 -0.3 D8B850
+    fronds -1.75 0.08 2.02 7 0.5 -0.3 D8B850
+    fronds -0.96 0.08 2.97 7 0.56 -0.3 D8B850
+    fronds 1.21 0.08 -0.14 7 0.6 -0.3 D8B850
+    fronds -1.26 0.08 0.81 7 0.65 -0.3 D8B850
+    fronds 0.08 0.08 1.45 7 0.61 -0.3 D8B850
+    fronds -1.57 0.08 1.55 7 0.59 -0.3 D8B850
+    fronds -0.72 0.08 -2.81 7 0.65 -0.3 D8B850
+    fronds -0.1 0.08 1.31 7 0.66 -0.3 D8B850
+    fronds 0.77 0.08 2.53 7 0.54 -0.3 D8B850
+    fronds 1.08 0.08 -0.33 7 0.67 -0.3 D8B850
+    fronds 1.36 0.08 -2.42 7 0.47 -0.3 D8B850
+    fronds -1.02 0.08 2.79 7 0.55 -0.3 D8B850
+    fronds 0.46 0.08 -1.19 7 0.57 -0.3 D8B850
+    fronds -0.41 0.08 -0.89 7 0.58 -0.3 D8B850
+    animal vicuna 0 0 -1.8 20 graze
+    animal vicuna -0.6 0 0.4 -40 stand
+    animal vicuna 0.3 0 2.2 90 graze
+
+shape CO_CHILOE_SHINGLE_FENCE
+    # A grey split-wood fence with geese and black-necked swans in the wet meadow.
+    cyl -0.8 0 -4 0.08 0.06 1.1 5 7A766E
+    cyl -0.8 0 -1.33 0.08 0.06 1.14 5 7A766E
+    cyl -0.8 0 1.33 0.08 0.06 1.18 5 7A766E
+    cyl -0.8 0 4 0.08 0.06 1.1 5 7A766E
+    tube -0.8 0.5 -4 -0.8 0.5 4 0.05 4 7A766E
+    tube -0.8 0.74 -4 -0.8 0.74 4 0.05 4 7A766E
+    tube -0.8 0.99 -4 -0.8 0.99 4 0.05 4 7A766E
+    animal goose 0.6 0 -1.6 30 graze
+    animal goose 0.9 0 -0.3 -50 stand
+    box 0.7 0.03 2.0 0.9 0.03 1.3 6A8A90 water
+    animal blackwingstork 0.6 0 0.6 40 stand
+    animal swan 0.7 0.06 2.0 20 swim coat F0F0EC 1A1A1A
+
+shape CO_CHILOE_POTATO_HARVEST
+    # Sacks of native potatoes, purple and yellow, and a woman sorting them into a basket.
+    cyl -0.5 0 -1.2 0.3 0.26 0.55 8 B8A078
+    blob -0.5 0.55 -1.2 0.26 0.14 0.26 B8A078 0.3 plain
+    cyl -0.6 0 -0.5 0.3 0.26 0.55 8 B8A078
+    blob -0.6 0.55 -0.5 0.26 0.14 0.26 B8A078 0.3 plain
+    cyl -0.4 0 0.2 0.3 0.26 0.55 8 B8A078
+    blob -0.4 0.55 0.2 0.26 0.14 0.26 B8A078 0.3 plain
+    blob 0.5 0.07 -0.3 0.12 0.08 0.12 5A2A5A 0.3 plain
+    blob 0.5 0.07 -0.08 0.12 0.08 0.12 C8A040 0.3 plain
+    blob 0.5 0.07 0.14 0.12 0.08 0.12 8A3A38 0.3 plain
+    blob 0.5 0.07 0.36 0.12 0.08 0.12 5A2A5A 0.3 plain
+    blob 0.5 0.07 0.58 0.12 0.08 0.12 C8A040 0.3 plain
+    blob 0.5 0.07 0.8 0.12 0.08 0.12 8A3A38 0.3 plain
+    blob 0.5 0.07 1.02 0.12 0.08 0.12 5A2A5A 0.3 plain
+    blob 0.5 0.07 1.24 0.12 0.08 0.12 C8A040 0.3 plain
+    cyl 0.5 0 1.8 0.28 0.38 0.4 9 8A6A3A
+    person 1.2 0 0.8 180 squat woman top shirt 8A2A38 bottom longskirt 2A3A5A hat beanie D8C8A0
+
+shape CO_EASTER_ISLAND_STONE_GARDEN
+    # A round garden wall of black lava stones sheltering taro and banana leaves.
+    blob 1.5 0.3 0 0.36 0.34 0.38 5A4C48 0.6 plain
+    blob 1.39 0.3 0.77 0.36 0.34 0.38 4A4040 0.6 plain
+    blob 1.06 0.3 1.41 0.36 0.34 0.38 5A4C48 0.6 plain
+    blob 0.57 0.3 1.85 0.36 0.34 0.38 4A4040 0.6 plain
+    blob 0 0.3 2 0.36 0.34 0.38 5A4C48 0.6 plain
+    blob -0.57 0.3 1.85 0.36 0.34 0.38 4A4040 0.6 plain
+    blob -1.06 0.3 1.41 0.36 0.34 0.38 5A4C48 0.6 plain
+    blob -1.39 0.3 0.77 0.36 0.34 0.38 4A4040 0.6 plain
+    blob -1.5 0.3 0 0.36 0.34 0.38 5A4C48 0.6 plain
+    blob -1.39 0.3 -0.77 0.36 0.34 0.38 4A4040 0.6 plain
+    blob -1.06 0.3 -1.41 0.36 0.34 0.38 5A4C48 0.6 plain
+    blob -0.57 0.3 -1.85 0.36 0.34 0.38 4A4040 0.6 plain
+    blob -0 0.3 -2 0.36 0.34 0.38 5A4C48 0.6 plain
+    blob 0.57 0.3 -1.85 0.36 0.34 0.38 4A4040 0.6 plain
+    blob 1.06 0.3 -1.41 0.36 0.34 0.38 5A4C48 0.6 plain
+    blob 1.39 0.3 -0.77 0.36 0.34 0.38 4A4040 0.6 plain
+    blob 1.47 0.72 0.39 0.28 0.24 0.3 524644 0.6 plain
+    blob 1.25 0.72 1.11 0.28 0.24 0.3 524644 0.6 plain
+    blob 0.83 0.72 1.66 0.28 0.24 0.3 524644 0.6 plain
+    blob 0.29 0.72 1.96 0.28 0.24 0.3 524644 0.6 plain
+    blob -0.29 0.72 1.96 0.28 0.24 0.3 524644 0.6 plain
+    blob -0.83 0.72 1.66 0.28 0.24 0.3 524644 0.6 plain
+    blob -1.25 0.72 1.11 0.28 0.24 0.3 524644 0.6 plain
+    blob -1.47 0.72 0.39 0.28 0.24 0.3 524644 0.6 plain
+    blob -1.47 0.72 -0.39 0.28 0.24 0.3 524644 0.6 plain
+    blob -1.25 0.72 -1.11 0.28 0.24 0.3 524644 0.6 plain
+    blob -0.83 0.72 -1.66 0.28 0.24 0.3 524644 0.6 plain
+    blob -0.29 0.72 -1.96 0.28 0.24 0.3 524644 0.6 plain
+    blob 0.29 0.72 -1.96 0.28 0.24 0.3 524644 0.6 plain
+    blob 0.83 0.72 -1.66 0.28 0.24 0.3 524644 0.6 plain
+    blob 1.25 0.72 -1.11 0.28 0.24 0.3 524644 0.6 plain
+    blob 1.47 0.72 -0.39 0.28 0.24 0.3 524644 0.6 plain
+    fronds 0 0.8 -0.8 6 0.9 -0.2 4A9A30
+    fronds -0.3 0.8 0.6 6 0.9 -0.2 4A9A30
+    cyl 0 0 -0.8 0.08 0.05 0.8 5 5A7A30
+    cyl -0.3 0 0.6 0.08 0.05 0.8 5 5A7A30
+
+shape CO_EASTER_ISLAND_CARACARA
+    # A brown hawk on a block of red scoria, hens in the grass below.
+    tbox -0.3 0 -0.07 0.93 1.02 -0.25 0.52 -0.1 0.76 0.83 8A3A28
+    tbox -0.44 0.52 -0.03 0.67 0.74 -0.45 1.06 -0.04 0.55 0.61 A84A30
+    blob -0.4 1.06 0 0.44 0.27 0.47 A84A30 0.6 plain
+    blob 0.1 0.09 -1.11 0.17 0.12 0.18 8A3A28 0.6 plain
+    blob 0.63 0.11 -0.64 0.21 0.14 0.23 A84A30 0.6 plain
+    blob 0.69 0.14 0.53 0.26 0.18 0.29 A84A30 0.6 plain
+    animal falcon -0.4 1.25 0 20 stand scale 1.2
+    animal hen 1 0 -1.2 30 graze
+    animal hen 1.2 0 1 -40 graze
+    animal rooster 0.9 0 2.0 60 stand
+
+shape CO_CHALK_CLIFFS_GULLS
+    # Herring gulls on the short turf beside knobs of chalk.
+    tbox -0.42 0 -1.37 0.54 0.6 -0.42 0.28 -1.36 0.44 0.49 EDEBE2
+    blob -0.4 0.28 -1.4 0.36 0.18 0.38 DAD8CE 0.6 plain
+    blob 0.12 0.06 -0.78 0.11 0.07 0.12 EDEBE2 0.6 plain
+    blob -0.31 0.09 -0.59 0.16 0.11 0.18 DAD8CE 0.6 plain
+    blob 0.09 0.09 -0.75 0.16 0.11 0.17 DAD8CE 0.6 plain
+    tbox -0.8 0 1.19 0.46 0.51 -0.79 0.21 1.19 0.38 0.42 EDEBE2
+    blob -0.8 0.21 1.2 0.27 0.14 0.29 DAD8CE 0.6 plain
+    blob -1.32 0.07 1.51 0.13 0.09 0.15 EDEBE2 0.6 plain
+    blob -0.29 0.04 1.54 0.07 0.05 0.08 DAD8CE 0.6 plain
+    blob -0.23 0.05 0.98 0.1 0.07 0.11 DAD8CE 0.6 plain
+    animal gull 0.5 0 -0.8 20 stand
+    animal gull 0.9 0 0.2 -60 stand
+    animal gull 0.4 0 1 90 sit
+    animal gull 0.8 0 2.2 30 walk
+    fronds -0.73 0.08 0.25 7 0.39 -0.3 8AA050
+    fronds 0.29 0.08 0.7 7 0.33 -0.3 8AA050
+    fronds -1.36 0.08 1.89 7 0.37 -0.3 8AA050
+    fronds -0.74 0.08 2.78 7 0.4 -0.3 8AA050
+    fronds 0.94 0.08 -0.13 7 0.44 -0.3 8AA050
+    fronds -0.98 0.08 0.76 7 0.48 -0.3 8AA050
+    fronds 0.06 0.08 1.35 7 0.44 -0.3 8AA050
+    fronds -1.22 0.08 1.45 7 0.43 -0.3 8AA050
+
+shape CO_HADRIANS_WALL_SHEEPFOLD
+    # A round-ended drystone fold with black-faced sheep and a collie.
+    box -1.6 0.2 -2.93 0.3 0.2 0.27 8A8478
+    box -1.62 0.55 -2.83 0.26 0.16 0.22 9A948A
+    blob -1.6 0.8 -2.93 0.22 0.16 0.22 8A8478 0.5 plain
+    box -1.6 0.2 -2.21 0.3 0.2 0.45 8A8478
+    box -1.6 0.55 -2.11 0.26 0.16 0.38 9A948A
+    blob -1.6 0.8 -2.21 0.22 0.16 0.38 9A948A 0.5 plain
+    box -1.6 0.2 -1.49 0.3 0.2 0.27 8A8478
+    box -1.6 0.55 -1.39 0.26 0.16 0.23 9A948A
+    blob -1.6 0.8 -1.49 0.22 0.16 0.23 9A948A 0.5 plain
+    box -1.6 0.2 -0.85 0.3 0.2 0.37 8A8478
+    box -1.57 0.55 -0.75 0.26 0.16 0.31 9A948A
+    blob -1.6 0.8 -0.85 0.22 0.16 0.31 9A948A 0.5 plain
+    box -1.6 0.2 -0.15 0.3 0.2 0.33 8A8478
+    box -1.63 0.55 -0.05 0.26 0.16 0.28 9A948A
+    blob -1.6 0.8 -0.15 0.22 0.16 0.28 9A948A 0.5 plain
+    box -1.6 0.2 0.47 0.3 0.2 0.28 8A8478
+    box -1.63 0.55 0.57 0.26 0.16 0.23 9A948A
+    blob -1.6 0.8 0.47 0.22 0.16 0.23 9A948A 0.5 plain
+    box -1.6 0.2 1.18 0.3 0.2 0.44 8A8478
+    box -1.58 0.55 1.28 0.26 0.16 0.37 9A948A
+    blob -1.6 0.8 1.18 0.22 0.16 0.37 9A948A 0.5 plain
+    box -1.6 0.2 1.92 0.3 0.2 0.3 8A8478
+    box -1.63 0.55 2.02 0.26 0.16 0.25 9A948A
+    blob -1.6 0.8 1.92 0.22 0.16 0.25 8A8478 0.5 plain
+    box -1.6 0.2 2.68 0.3 0.2 0.47 8A8478
+    box -1.62 0.55 2.78 0.26 0.16 0.39 9A948A
+    blob -1.6 0.8 2.68 0.22 0.16 0.39 8A8478 0.5 plain
+    animal sheep 0 0 -1.8 20 graze coat D8D4C8 1E1C1A
+    animal sheep -0.5 0 -0.2 -70 stand coat D8D4C8 1E1C1A
+    animal sheep 0.3 0 1.4 100 lie coat D8D4C8 1E1C1A
+    animal collie 1.1 0 2.6 140 sit
+
+shape CO_HADRIANS_WALL_WIND_THORN
+    # A lone hawthorn bent hard by the wind over a few fallen stones.
+    tube 0 0 0 0.1 1.2 0.5 0.2 6 4A3C34
+    tube 0.1 1.2 0.5 0.2 1.9 1.7 0.13 5 4A3C34
+    blob 0.2 2.2 1.9 1.1 0.55 1.7 3E6A2E leafy
+    blob 0.1 2.0 3.0 0.8 0.4 1.0 4A7430 leafy
+    blob 0.3 2.5 1.0 0.7 0.4 0.9 4A7430 leafy
+    blob 1.16 0.18 -2.24 0.41 0.27 0.47 8A8478 0.6 plain
+    blob 0.87 0.09 -1.07 0.2 0.13 0.23 8A8478 0.6 plain
+    blob -0.5 0.15 -0.54 0.34 0.22 0.39 8A8478 0.6 plain
+    blob 0.21 0.15 -0.27 0.33 0.21 0.37 8A8478 0.6 plain
+    blob -0.28 0.13 0.81 0.28 0.18 0.33 8A8478 0.6 plain
+    blob 1.17 0.19 1.29 0.42 0.27 0.48 8A8478 0.6 plain
+    blob -0.6 0.13 1.51 0.29 0.19 0.33 8A8478 0.6 plain
+
+shape CO_PEAK_DISTRICT_GRITSTONE
+    # Dark rounded gritstone tors piled in beds, curlews of the moor before them.
+    tbox -1.09 0 -1.67 1.42 1.56 -1.04 0.79 -1.71 1.16 1.28 6A5E54
+    tbox -1.06 0.79 -1.71 1.18 1.3 -0.99 1.64 -1.76 0.97 1.06 7E7064
+    tbox -1.2 1.64 -1.44 0.92 1.02 -1.2 2.42 -1.37 0.76 0.83 6A5E54
+    blob -1.2 2.42 -1.6 0.54 0.42 0.58 7E7064 0.6 plain
+    blob -3.06 0.17 -1.95 0.31 0.22 0.34 6A5E54 0.6 plain
+    blob 0.58 0.19 -2.23 0.35 0.24 0.38 7E7064 0.6 plain
+    blob -1.81 0.16 0.19 0.28 0.2 0.31 7E7064 0.6 plain
+    tbox -1.57 0 1.46 1 1.1 -1.56 0.45 1.48 0.82 0.9 6A5E54
+    tbox -1.5 0.45 1.41 0.81 0.89 -1.45 1.05 1.42 0.66 0.73 7E7064
+    blob -1.6 1.05 1.4 0.49 0.3 0.52 7E7064 0.6 plain
+    blob -2.15 0.1 0.17 0.18 0.12 0.19 6A5E54 0.6 plain
+    blob -0.33 0.16 1.87 0.3 0.21 0.33 7E7064 0.6 plain
+    blob -1.9 0.1 2.72 0.19 0.13 0.21 7E7064 0.6 plain
+    tbox -0.45 0 2.97 0.65 0.71 -0.48 0.35 2.96 0.53 0.58 6A5E54
+    blob -0.4 0.35 3 0.36 0.18 0.38 7E7064 0.6 plain
+    blob -0.37 0.07 3.81 0.12 0.08 0.13 6A5E54 0.6 plain
+    blob 0.41 0.08 3.03 0.14 0.1 0.15 7E7064 0.6 plain
+    blob -0.68 0.07 3.76 0.13 0.09 0.14 7E7064 0.6 plain
+    fronds -0.94 0.08 0.32 7 0.43 -0.3 8A6A60
+    fronds 0.37 0.08 0.91 7 0.37 -0.3 8A6A60
+    fronds -1.75 0.08 2.43 7 0.41 -0.3 8A6A60
+    fronds -0.96 0.08 3.57 7 0.46 -0.3 8A6A60
+    fronds 1.21 0.08 -0.17 7 0.49 -0.3 8A6A60
+    fronds -1.26 0.08 0.97 7 0.54 -0.3 8A6A60
+    fronds 0.08 0.08 1.74 7 0.5 -0.3 8A6A60
+    fronds -1.57 0.08 1.86 7 0.48 -0.3 8A6A60
+    fronds -0.72 0.08 -3.38 7 0.54 -0.3 8A6A60
+    fronds -0.1 0.08 1.58 7 0.54 -0.3 8A6A60
+    fronds 0.77 0.08 3.03 7 0.44 -0.3 8A6A60
+    fronds 1.08 0.08 -0.4 7 0.55 -0.3 8A6A60
+
+shape CO_PEAK_DISTRICT_GROUSE
+    # Red grouse in the heather.
+    fronds -1.07 0.08 2.34 7 0.39 -0.3 7A4A6A
+    fronds 0.62 0.08 1.77 7 0.51 -0.3 7A4A6A
+    fronds -0.51 0.08 -0.77 7 0.51 -0.3 7A4A6A
+    fronds 1.21 0.08 0.85 7 0.47 -0.3 7A4A6A
+    fronds -0.29 0.08 -0.49 7 0.51 -0.3 7A4A6A
+    fronds -0.18 0.08 0.18 7 0.49 -0.3 7A4A6A
+    fronds 0.34 0.08 -2.39 7 0.41 -0.3 7A4A6A
+    fronds 0.53 0.08 0.37 7 0.53 -0.3 7A4A6A
+    fronds -1.16 0.08 -1.4 7 0.46 -0.3 7A4A6A
+    fronds 0.64 0.08 -1.59 7 0.51 -0.3 7A4A6A
+    fronds -0.23 0.08 -1.01 7 0.53 -0.3 7A4A6A
+    fronds -1.02 0.08 2.26 7 0.42 -0.3 7A4A6A
+    fronds -0.36 0.08 -1.54 7 0.45 -0.3 7A4A6A
+    fronds 0.89 0.08 -1.45 7 0.47 -0.3 7A4A6A
+    fronds -0.16 0.08 -1.03 7 0.39 -0.3 7A4A6A
+    fronds 0.51 0.08 -0.44 7 0.46 -0.3 7A4A6A
+    fronds 0.27 0.08 -2.04 7 0.53 -0.3 7A4A6A
+    fronds 1.02 0.08 -1.28 7 0.53 -0.3 7A4A6A
+    fronds 0.52 0.08 -1.05 7 0.41 -0.3 7A4A6A
+    fronds -1.08 0.08 -0.45 7 0.45 -0.3 7A4A6A
+    fronds -0.03 0.08 -0.1 7 0.47 -0.3 7A4A6A
+    fronds -0.98 0.08 -1.43 7 0.47 -0.3 7A4A6A
+    fronds -0.07 0.08 -1.69 7 0.42 -0.3 7A4A6A
+    fronds 1.25 0.08 1.55 7 0.51 -0.3 7A4A6A
+    fronds -0.38 0.08 -0.42 7 0.5 -0.3 7A4A6A
+    fronds 0.16 0.08 0.73 7 0.37 -0.3 7A4A6A
+    fronds 0.55 0.08 -1.56 7 0.43 -0.3 7A4A6A
+    fronds 0.08 0.08 2.34 7 0.44 -0.3 7A4A6A
+    fronds 0.38 0.08 -1.52 7 0.55 -0.3 7A4A6A
+    fronds -0.66 0.08 0.21 7 0.5 -0.3 7A4A6A
+    fronds 0.52 0.08 -0.28 7 0.49 -0.3 7A4A6A
+    fronds -1.27 0.08 2.52 7 0.47 -0.3 7A4A6A
+    fronds 0.25 0.08 -1.28 7 0.46 -0.3 7A4A6A
+    fronds 0.37 0.08 -0.46 7 0.38 -0.3 7A4A6A
+    animal pheasant 0.4 0 -0.8 30 stand coat 8A3A24 4A2418
+    animal pheasant 0.6 0 0.8 -40 graze coat 8A3A24 4A2418
+
+shape CO_YORKSHIRE_DALES_MILK_STAND
+    # A stone milk stand with its churns at the field gate.
+    box 0 0.4 0 0.45 0.4 1.1 9A948A
+    box 0 0.83 0 0.55 0.05 1.2 8A8478
+    cyl 0 0.88 -0.6 0.22 0.22 0.55 10 B8BCC4 shiny
+    cyl 0 1.43 -0.6 0.22 0.11 0.14 10 B8BCC4 shiny
+    cyl 0 1.57 -0.6 0.14 0.14 0.05 10 8A9098
+    cyl 0 0.88 0 0.22 0.22 0.55 10 B8BCC4 shiny
+    cyl 0 1.43 0 0.22 0.11 0.14 10 B8BCC4 shiny
+    cyl 0 1.57 0 0.14 0.14 0.05 10 8A9098
+    cyl 0 0.88 0.6 0.22 0.22 0.55 10 B8BCC4 shiny
+    cyl 0 1.43 0.6 0.22 0.11 0.14 10 B8BCC4 shiny
+    cyl 0 1.57 0.6 0.14 0.14 0.05 10 8A9098
+    cyl 0.1 0 -3 0.08 0.06 1 5 7A5A3A
+    cyl 0.1 0 -1.4 0.08 0.06 1.04 5 7A5A3A
+    tube 0.1 0.45 -3 0.1 0.45 -1.4 0.05 4 7A5A3A
+    tube 0.1 0.9 -3 0.1 0.9 -1.4 0.05 4 7A5A3A
+    cyl 0.1 0 1.4 0.08 0.06 1 5 7A5A3A
+    cyl 0.1 0 3 0.08 0.06 1.04 5 7A5A3A
+    tube 0.1 0.45 1.4 0.1 0.45 3 0.05 4 7A5A3A
+    tube 0.1 0.9 1.4 0.1 0.9 3 0.05 4 7A5A3A
+
+shape CO_YORKSHIRE_DALES_TUPS
+    # Swaledale sheep with their dark faces round a hay feeder.
+    cyl 0 0 0 0.12 0.1 0.6 5 6A4A30
+    cyl 0 0.6 0 0.3 0.65 0.6 9 7A5A3A
+    blob 0 1.2 0 0.55 0.28 0.55 C8B060 0.5 plain
+    animal sheep 0.9 0 -0.9 120 graze coat D8D4C8 2A2826
+    animal sheep -0.9 0 0.6 -40 graze coat D8D4C8 2A2826
+    animal sheep 0.7 0 1.3 -150 stand coat D8D4C8 2A2826
+    animal sheep -0.3 0 -1.6 70 graze coat D8D4C8 2A2826
+
+shape CO_MONT_SAINT_MICHEL_APPLE_CRATES
+    # Norman apple crates and cider barrels under a small tree.
+    cyl -1.4 0 -1.6 0.2 0.13 2.04 7 5A4636
+    blob -1.4 2.55 -1.6 1.4 0.77 1.4 4A7A30 leafy
+    blob -0.77 2.31 -1.11 0.91 0.56 0.91 5A8A38 leafy
+    blob -1.96 2.45 -2.23 0.84 0.53 0.84 5A8A38 leafy
+    box 0.3 0.2 -0.2 0.35 0.2 0.45 9A7A4A
+    box 0.3 0.62 -0.2 0.35 0.2 0.45 9A7A4A
+    box 0.3 0.2 0.8 0.35 0.2 0.45 9A7A4A
+    blob 0.3 0.86 -0.45 0.1 0.07 0.1 B82A20 0.3 plain
+    blob 0.3 0.86 -0.33 0.1 0.07 0.1 D8A020 0.3 plain
+    blob 0.3 0.86 -0.21 0.1 0.07 0.1 8AB030 0.3 plain
+    blob 0.3 0.86 -0.09 0.1 0.07 0.1 B82A20 0.3 plain
+    blob 0.3 0.86 0.03 0.1 0.07 0.1 D8A020 0.3 plain
+    tube 0.2 0.45 1.7 0.2 0.45 2.5 0.42 10 7A4A2A
+    box 0.2 0.08 1.85 0.45 0.08 0.1 4A3626
+    box 0.2 0.08 2.35 0.45 0.08 0.1 4A3626
+
+shape CO_MONT_SAINT_MICHEL_EGRETS
+    # Little egrets and shelducks in a tidal creek of the salt meadow.
+    box 0 0.02 0 0.6 0.02 3.2 8AA0A0 water
+    fronds 0.1 0.08 0.55 7 0.53 -0.3 8A9A68
+    fronds 1.36 0.08 2.45 7 0.43 -0.3 8A9A68
+    fronds 1.53 0.08 -0.49 7 0.42 -0.3 8A9A68
+    fronds -1.38 0.08 0.07 7 0.39 -0.3 8A9A68
+    fronds -0.77 0.08 0.71 7 0.52 -0.3 8A9A68
+    fronds 0.86 0.08 -2.65 7 0.37 -0.3 8A9A68
+    fronds -0.83 0.08 0.33 7 0.53 -0.3 8A9A68
+    fronds 1.02 0.08 2.78 7 0.48 -0.3 8A9A68
+    fronds 0.46 0.08 -1.33 7 0.42 -0.3 8A9A68
+    fronds -1 0.08 0.23 7 0.48 -0.3 8A9A68
+    fronds 0.25 0.08 -0.69 7 0.45 -0.3 8A9A68
+    fronds -0.86 0.08 2.02 7 0.48 -0.3 8A9A68
+    fronds 0.85 0.08 1.99 7 0.42 -0.3 8A9A68
+    fronds -1.3 0.08 -1.39 7 0.54 -0.3 8A9A68
+    fronds 0.99 0.08 -0.61 7 0.52 -0.3 8A9A68
+    fronds -0.54 0.08 2.34 7 0.38 -0.3 8A9A68
+    fronds 0.82 0.08 3.07 7 0.45 -0.3 8A9A68
+    fronds -0.13 0.08 -2.36 7 0.42 -0.3 8A9A68
+    fronds -0.9 0.08 -1.3 7 0.37 -0.3 8A9A68
+    fronds -0.68 0.08 -2.53 7 0.47 -0.3 8A9A68
+    animal egret 0.1 0 -1.4 30 graze
+    animal egret 0.2 0 0.8 -50 stand
+    animal duck 0.1 0.04 2.0 80 swim coat F0ECE0 8A4A20
+
+shape CO_OPAL_COAST_DUNE_PALING
+    # A dune fence of chestnut palings half sunk in pale sand, marram behind it.
+    blob -0.9 0 -2 0.9 0.45 1.5 E0D4B0 0.3 plain
+    blob -0.9 0 0.4 0.9 0.45 1.5 E0D4B0 0.3 plain
+    blob -0.9 0 2.6 0.9 0.45 1.5 E0D4B0 0.3 plain
+    cyl 0.1 0 -3.3 0.04 0.03 0.85 4 8A7458
+    cyl 0.1 0 -2.95 0.04 0.03 0.97 4 8A7458
+    cyl 0.1 0 -2.6 0.04 0.03 0.91 4 8A7458
+    cyl 0.1 0 -2.25 0.04 0.03 0.85 4 8A7458
+    cyl 0.1 0 -1.9 0.04 0.03 0.97 4 8A7458
+    cyl 0.1 0 -1.55 0.04 0.03 0.91 4 8A7458
+    cyl 0.1 0 -1.2 0.04 0.03 0.85 4 8A7458
+    cyl 0.1 0 -0.85 0.04 0.03 0.97 4 8A7458
+    cyl 0.1 0 -0.5 0.04 0.03 0.91 4 8A7458
+    cyl 0.1 0 -0.15 0.04 0.03 0.85 4 8A7458
+    cyl 0.1 0 0.2 0.04 0.03 0.97 4 8A7458
+    cyl 0.1 0 0.55 0.04 0.03 0.91 4 8A7458
+    cyl 0.1 0 0.9 0.04 0.03 0.85 4 8A7458
+    cyl 0.1 0 1.25 0.04 0.03 0.97 4 8A7458
+    cyl 0.1 0 1.6 0.04 0.03 0.91 4 8A7458
+    cyl 0.1 0 1.95 0.04 0.03 0.85 4 8A7458
+    cyl 0.1 0 2.3 0.04 0.03 0.97 4 8A7458
+    cyl 0.1 0 2.65 0.04 0.03 0.91 4 8A7458
+    cyl 0.1 0 3 0.04 0.03 0.85 4 8A7458
+    cyl 0.1 0 3.35 0.04 0.03 0.97 4 8A7458
+    tube 0.1 0.6 -3.3 0.1 0.6 3.35 0.012 3 6A6460
+    fronds 0.08 0.08 1.5 7 1.02 -0.3 B8B478
+    fronds 0.58 0.08 -1.28 7 1.11 -0.3 B8B478
+    fronds 0.11 0.08 1.48 7 1.03 -0.3 B8B478
+    fronds 0.69 0.08 -1.36 7 0.87 -0.3 B8B478
+    fronds 0.35 0.08 0.51 7 1.02 -0.3 B8B478
+    fronds -0.22 0.08 2.73 7 0.72 -0.3 B8B478
+    fronds 0.35 0.08 -0.75 7 0.73 -0.3 B8B478
+    fronds 0.28 0.08 -2.69 7 0.82 -0.3 B8B478
+    fronds -0.28 0.08 -2.06 7 0.79 -0.3 B8B478
+    fronds -0.68 0.08 2.08 7 0.75 -0.3 B8B478
+    fronds -0.54 0.08 -2.54 7 1.09 -0.3 B8B478
+    fronds 0.07 0.08 1.93 7 1.11 -0.3 B8B478
+    fronds -0.01 0.08 -0.63 7 0.88 -0.3 B8B478
+    fronds -0.38 0.08 0.57 7 1.11 -0.3 B8B478
+    fronds 0.01 0.08 1.54 7 1.08 -0.3 B8B478
+    fronds 0.53 0.08 1.02 7 0.94 -0.3 B8B478
+
+shape CO_OPAL_COAST_BEACH_HORSE
+    # A heavy Boulonnais horse, pale grey, at its trough.
+    animal horse -0.4 0 -0.4 80 graze coat D8D8D4 B8B8B4 scale 1.2
+    box 0.9 0.3 1.6 0.35 0.3 0.8 6A4A30
+    box 0.9 0.61 1.6 0.27 0.02 0.72 6A8AA0 water
+    cyl -1.8 0 -3 0.08 0.06 1.1 5 7A6A54
+    cyl -1.8 0 0 0.08 0.06 1.14 5 7A6A54
+    cyl -1.8 0 3 0.08 0.06 1.18 5 7A6A54
+    tube -1.8 0.5 -3 -1.8 0.5 3 0.05 4 7A6A54
+    tube -1.8 0.99 -3 -1.8 0.99 3 0.05 4 7A6A54
+
+shape CO_BAVARIA_WOODPILE
+    # A neat stack of split spruce under a little board roof, a red bench beside it.
+    tube -0.45 0.14 -1.5 0.25 0.14 -1.5 0.13 6 A87C48
+    tube -0.45 0.4 -1.4 0.25 0.4 -1.4 0.13 6 C8A066
+    tube -0.45 0.66 -1.5 0.25 0.66 -1.5 0.13 6 C8A066
+    tube -0.45 0.92 -1.4 0.25 0.92 -1.4 0.13 6 A87C48
+    tube -0.45 1.18 -1.5 0.25 1.18 -1.5 0.13 6 C8A066
+    tube -0.45 0.14 -1.23 0.25 0.14 -1.23 0.13 6 C8A066
+    tube -0.45 0.4 -1.13 0.25 0.4 -1.13 0.13 6 C8A066
+    tube -0.45 0.66 -1.23 0.25 0.66 -1.23 0.13 6 A87C48
+    tube -0.45 0.92 -1.13 0.25 0.92 -1.13 0.13 6 C8A066
+    tube -0.45 1.18 -1.23 0.25 1.18 -1.23 0.13 6 C8A066
+    tube -0.45 0.14 -0.96 0.25 0.14 -0.96 0.13 6 C8A066
+    tube -0.45 0.4 -0.86 0.25 0.4 -0.86 0.13 6 A87C48
+    tube -0.45 0.66 -0.96 0.25 0.66 -0.96 0.13 6 C8A066
+    tube -0.45 0.92 -0.86 0.25 0.92 -0.86 0.13 6 C8A066
+    tube -0.45 1.18 -0.96 0.25 1.18 -0.96 0.13 6 A87C48
+    tube -0.45 0.14 -0.69 0.25 0.14 -0.69 0.13 6 A87C48
+    tube -0.45 0.4 -0.59 0.25 0.4 -0.59 0.13 6 C8A066
+    tube -0.45 0.66 -0.69 0.25 0.66 -0.69 0.13 6 C8A066
+    tube -0.45 0.92 -0.59 0.25 0.92 -0.59 0.13 6 A87C48
+    tube -0.45 1.18 -0.69 0.25 1.18 -0.69 0.13 6 C8A066
+    tube -0.45 0.14 -0.42 0.25 0.14 -0.42 0.13 6 C8A066
+    tube -0.45 0.4 -0.32 0.25 0.4 -0.32 0.13 6 C8A066
+    tube -0.45 0.66 -0.42 0.25 0.66 -0.42 0.13 6 A87C48
+    tube -0.45 0.92 -0.32 0.25 0.92 -0.32 0.13 6 C8A066
+    tube -0.45 1.18 -0.42 0.25 1.18 -0.42 0.13 6 C8A066
+    tube -0.45 0.14 -0.15 0.25 0.14 -0.15 0.13 6 C8A066
+    tube -0.45 0.4 -0.05 0.25 0.4 -0.05 0.13 6 A87C48
+    tube -0.45 0.66 -0.15 0.25 0.66 -0.15 0.13 6 C8A066
+    tube -0.45 0.92 -0.05 0.25 0.92 -0.05 0.13 6 C8A066
+    tube -0.45 1.18 -0.15 0.25 1.18 -0.15 0.13 6 A87C48
+    tube -0.45 0.14 0.12 0.25 0.14 0.12 0.13 6 A87C48
+    tube -0.45 0.4 0.22 0.25 0.4 0.22 0.13 6 C8A066
+    tube -0.45 0.66 0.12 0.25 0.66 0.12 0.13 6 C8A066
+    tube -0.45 0.92 0.22 0.25 0.92 0.22 0.13 6 A87C48
+    tube -0.45 1.18 0.12 0.25 1.18 0.12 0.13 6 C8A066
+    tube -0.45 0.14 0.39 0.25 0.14 0.39 0.13 6 C8A066
+    tube -0.45 0.4 0.49 0.25 0.4 0.49 0.13 6 C8A066
+    tube -0.45 0.66 0.39 0.25 0.66 0.39 0.13 6 A87C48
+    tube -0.45 0.92 0.49 0.25 0.92 0.49 0.13 6 C8A066
+    tube -0.45 1.18 0.39 0.25 1.18 0.39 0.13 6 C8A066
+    tube -0.45 0.14 0.66 0.25 0.14 0.66 0.13 6 C8A066
+    tube -0.45 0.4 0.76 0.25 0.4 0.76 0.13 6 A87C48
+    tube -0.45 0.66 0.66 0.25 0.66 0.66 0.13 6 C8A066
+    tube -0.45 0.92 0.76 0.25 0.92 0.76 0.13 6 C8A066
+    tube -0.45 1.18 0.66 0.25 1.18 0.66 0.13 6 A87C48
+    tube -0.45 0.14 0.93 0.25 0.14 0.93 0.13 6 A87C48
+    tube -0.45 0.4 1.03 0.25 0.4 1.03 0.13 6 C8A066
+    tube -0.45 0.66 0.93 0.25 0.66 0.93 0.13 6 C8A066
+    tube -0.45 0.92 1.03 0.25 0.92 1.03 0.13 6 A87C48
+    tube -0.45 1.18 0.93 0.25 1.18 0.93 0.13 6 C8A066
+    tube -0.45 0.14 1.2 0.25 0.14 1.2 0.13 6 C8A066
+    tube -0.45 0.4 1.3 0.25 0.4 1.3 0.13 6 C8A066
+    tube -0.45 0.66 1.2 0.25 0.66 1.2 0.13 6 A87C48
+    tube -0.45 0.92 1.3 0.25 0.92 1.3 0.13 6 C8A066
+    tube -0.45 1.18 1.2 0.25 1.18 1.2 0.13 6 C8A066
+    box -0.1 1.38 -0.1 0.55 0.04 1.75 6A4A30
+    box 0 0.45 2.6 0.22 0.04 0.6 B03A28
+    box -0.22 0.75 2.6 0.03 0.22 0.6 B03A28
+    box 0 0.21 2.15 0.18 0.21 0.04 6A4A30
+    box 0 0.21 3.05 0.18 0.21 0.04 6A4A30
+
+shape CO_BAVARIA_HAY_HORSES
+    # Hay on wooden drying frames, heaped in shaggy manikins.
+    cyl 0 0 -2.4 0.6 0.71 0.52 9 B8A450
+    cyl 0 0.52 -2.4 0.71 0.08 0.9 9 C8B460
+    cyl 0 1.27 -2.4 0.05 0.04 0.45 4 5A4030
+    cyl -0.4 0 0 0.68 0.81 0.59 9 B8A450
+    cyl -0.4 0.59 0 0.81 0.09 1.02 9 C8B460
+    cyl -0.4 1.44 0 0.05 0.04 0.51 4 5A4030
+    cyl 0.2 0 2.4 0.56 0.66 0.49 9 B8A450
+    cyl 0.2 0.49 2.4 0.66 0.07 0.84 9 C8B460
+    cyl 0.2 1.19 2.4 0.05 0.04 0.42 4 5A4030
+
+shape CO_METEORA_BEEHIVES
+    # Painted beehives in rows under the rocks.
+    box 0 0.12 -2.4 0.22 0.12 0.2 7A6A54
+    box 0 0.46 -2.4 0.28 0.22 0.26 2A6AB8
+    box 0 0.72 -2.4 0.32 0.04 0.3 B8B4AA
+    box 0 0.12 -1.5 0.22 0.12 0.2 7A6A54
+    box 0 0.46 -1.5 0.28 0.22 0.26 F0ECE0
+    box 0 0.72 -1.5 0.32 0.04 0.3 B8B4AA
+    box 0 0.12 -0.6 0.22 0.12 0.2 7A6A54
+    box 0 0.46 -0.6 0.28 0.22 0.26 E8B830
+    box 0 0.72 -0.6 0.32 0.04 0.3 B8B4AA
+    box 0 0.12 0.3 0.22 0.12 0.2 7A6A54
+    box 0 0.46 0.3 0.28 0.22 0.26 2A8A6A
+    box 0 0.72 0.3 0.32 0.04 0.3 B8B4AA
+    box 0 0.12 1.2 0.22 0.12 0.2 7A6A54
+    box 0 0.46 1.2 0.28 0.22 0.26 2A6AB8
+    box 0 0.72 1.2 0.32 0.04 0.3 B8B4AA
+    box 0 0.12 2.1 0.22 0.12 0.2 7A6A54
+    box 0 0.46 2.1 0.28 0.22 0.26 F0ECE0
+    box 0 0.72 2.1 0.32 0.04 0.3 B8B4AA
+    blob -1.4 0.5 -1 0.8 0.62 0.84 5A7A38 leafy
+    blob -0.96 0.36 -0.68 0.54 0.44 0.56 6A8A40 leafy
+    blob -1.34 0.67 -0.24 0.1 0.08 0.1 F0D020 plain
+    blob -1.97 0.7 -0.55 0.1 0.08 0.1 F0D020 plain
+    blob -0.81 0.82 -0.72 0.1 0.08 0.1 F0D020 plain
+    blob -1 0.98 -1.23 0.1 0.08 0.1 F0D020 plain
+    blob -1.32 0.73 -1.73 0.1 0.08 0.1 F0D020 plain
+    blob -2.07 0.76 -1.17 0.1 0.08 0.1 F0D020 plain
+    blob -1.06 0.67 -0.32 0.1 0.08 0.1 F0D020 plain
+    blob -1.6 0.4 1.6 0.65 0.51 0.68 5A7A38 leafy
+    blob -1.24 0.29 1.86 0.44 0.36 0.45 6A8A40 leafy
+    blob -1.53 0.83 1.92 0.08 0.07 0.08 F0D020 plain
+    blob -1.42 0.8 1.26 0.08 0.07 0.08 F0D020 plain
+    blob -1.41 0.58 1.03 0.08 0.07 0.08 F0D020 plain
+    blob -1.77 0.74 2.04 0.08 0.07 0.08 F0D020 plain
+    blob -1.64 0.81 1.23 0.08 0.07 0.08 F0D020 plain
+    blob -1.16 0.54 1.18 0.08 0.07 0.08 F0D020 plain
+    blob -1.93 0.76 1.32 0.08 0.07 0.08 F0D020 plain
+
+shape CO_METEORA_GOATHERD
+    # A goatherd with their long-haired goats on a stony slope.
+    blob 1.74 0.16 -2.65 0.35 0.22 0.4 A89888 0.6 plain
+    blob 1.04 0.24 -1.97 0.53 0.35 0.61 A89888 0.6 plain
+    blob 0.46 0.11 -1.71 0.24 0.16 0.28 A89888 0.6 plain
+    blob -0.24 0.21 -0.71 0.47 0.31 0.54 A89888 0.6 plain
+    blob 0.27 0.19 0.26 0.41 0.27 0.48 A89888 0.6 plain
+    blob -0.56 0.25 1 0.55 0.36 0.64 A89888 0.6 plain
+    blob -0.39 0.24 1.21 0.52 0.34 0.6 A89888 0.6 plain
+    blob 0.95 0.18 2.29 0.4 0.26 0.46 A89888 0.6 plain
+    blob 0.74 0.13 2.88 0.3 0.19 0.34 A89888 0.6 plain
+    animal goat 0.4 0 -2 30 graze coat 2A2420
+    animal goat 0 0 -0.4 -50 stand coat D8D0C0 6A4A30
+    animal goat 0.6 0 1.6 100 graze coat 8A5A38
+    person 1.3 0 0.6 20 stand elder man top shirt 3A4A6A bottom trousers 2A2420 hat flatcap 2A2A2E carry stick
+
+shape CO_KOTOR_FIG_WALL
+    # A fig tree over a low wall of grey karst stone, a cat on top.
+    box 0 0.17 -2.2 0.3 0.17 0.4 B8B4A8
+    box -0.02 0.47 -2.1 0.26 0.14 0.34 A8A498
+    blob 0 0.68 -2.2 0.22 0.14 0.34 A8A498 0.5 plain
+    box 0 0.17 -1.35 0.3 0.17 0.44 B8B4A8
+    box 0.02 0.47 -1.25 0.26 0.14 0.37 A8A498
+    blob 0 0.68 -1.35 0.22 0.14 0.37 A8A498 0.5 plain
+    box 0 0.17 -0.52 0.3 0.17 0.39 B8B4A8
+    box -0.01 0.47 -0.42 0.26 0.14 0.33 A8A498
+    blob 0 0.68 -0.52 0.22 0.14 0.33 A8A498 0.5 plain
+    box 0 0.17 0.14 0.3 0.17 0.27 B8B4A8
+    box 0.01 0.47 0.24 0.26 0.14 0.23 A8A498
+    blob 0 0.68 0.14 0.22 0.14 0.23 A8A498 0.5 plain
+    box 0 0.17 0.73 0.3 0.17 0.31 B8B4A8
+    box -0.01 0.47 0.83 0.26 0.14 0.26 A8A498
+    blob 0 0.68 0.73 0.22 0.14 0.26 A8A498 0.5 plain
+    box 0 0.17 1.4 0.3 0.17 0.35 B8B4A8
+    box 0.03 0.47 1.5 0.26 0.14 0.29 A8A498
+    blob 0 0.68 1.4 0.22 0.14 0.29 A8A498 0.5 plain
+    box 0 0.17 2.17 0.3 0.17 0.43 B8B4A8
+    box -0.02 0.47 2.27 0.26 0.14 0.36 A8A498
+    blob 0 0.68 2.17 0.22 0.14 0.36 B8B4A8 0.5 plain
+    cyl -1.3 0 -0.4 0.2 0.13 1.92 7 8A8278
+    blob -1.3 2.4 -0.4 1.6 0.88 1.6 3E6A28 leafy
+    blob -0.58 2.18 0.16 1.04 0.64 1.04 4A7A30 leafy
+    blob -1.94 2.3 -1.12 0.96 0.61 0.96 4A7A30 leafy
+    animal gingercat 0 0.93 1.2 30 sit
+
+shape CO_KOTOR_NET_DRYING
+    # Fishing nets hung to dry and crates of the catch.
+    cyl 0 0 -2 0.09 0.07 1.7 5 6A5A48
+    cyl 0 0 2 0.09 0.07 1.7 5 6A5A48
+    tube 0 1.6 -2 0 1.6 2 0.05 4 6A5A48
+    box 0 1.02 -1.71 0.05 0.55 0.29 3A6A6A
+    box 0 1.02 -1.14 0.05 0.55 0.29 4A7A72
+    box 0 1.02 -0.57 0.05 0.55 0.29 2A5A62
+    box 0 1.02 0 0.05 0.55 0.29 3A6A6A
+    box 0 1.02 0.57 0.05 0.55 0.29 4A7A72
+    box 0 1.02 1.14 0.05 0.55 0.29 2A5A62
+    box 0 1.02 1.71 0.05 0.55 0.29 3A6A6A
+    box 1 0.16 -0.8 0.3 0.16 0.42 3A78B0
+    box 1 0.16 0.2 0.3 0.16 0.42 3A78B0
+    blob 1 0.35 -0.95 0.09 0.06 0.09 B8C0C8 0.3 plain
+    blob 1 0.35 -0.83 0.09 0.06 0.09 B8C0C8 0.3 plain
+    blob 1 0.35 -0.71 0.09 0.06 0.09 B8C0C8 0.3 plain
+    animal gull 1.0 0.32 0.2 40 stand
+
+shape CO_LAKE_OHRID_PEPPER_STRINGS
+    # Strings of red peppers drying on a wooden frame by a basket of them.
+    cyl 0 0 -2 0.09 0.07 1.9 5 6A4A30
+    cyl 0 0 2 0.09 0.07 1.9 5 6A4A30
+    tube 0 1.8 -2 0 1.8 2 0.05 4 6A4A30
+    box 0 1.27 -1.8 0.05 0.5 0.11 C8281E
+    box 0 1.27 -1.4 0.05 0.5 0.11 A81E18
+    box 0 1.27 -1 0.05 0.5 0.11 D84A20
+    box 0 1.27 -0.6 0.05 0.5 0.11 C8281E
+    box 0 1.27 -0.2 0.05 0.5 0.11 A81E18
+    box 0 1.27 0.2 0.05 0.5 0.11 D84A20
+    box 0 1.27 0.6 0.05 0.5 0.11 C8281E
+    box 0 1.27 1 0.05 0.5 0.11 A81E18
+    box 0 1.27 1.4 0.05 0.5 0.11 D84A20
+    box 0 1.27 1.8 0.05 0.5 0.11 C8281E
+    cyl 0.9 0 0.6 0.3 0.42 0.4 9 9A7A4A
+    blob 0.75 0.43 0.5 0.16 0.11 0.16 C8281E 0.3 plain
+    blob 1 0.43 0.55 0.16 0.11 0.16 D84A20 0.3 plain
+    blob 0.9 0.43 0.8 0.16 0.11 0.16 C8281E 0.3 plain
+
+shape CO_LAKE_OHRID_WHITE_DUCKS
+    # White ducks and a swan by a tarred lake boat drawn up in the reeds.
+    hull -0.8 0.1 0 0.45 2.2 -0.8 0.6 0 0.75 2.5 3A3430
+    box -0.8 0.6 -0.4 0.6 0.04 0.12 8A6A48
+    box -0.8 0.6 0.8 0.6 0.04 0.12 8A6A48
+    animal duck 0.6 0 -1.2 30 stand coat F0ECE4
+    animal duck 0.9 0 -0.3 -40 graze coat F0ECE4
+    animal duck 0.6 0 0.6 60 sit coat F0ECE4
+    animal swan 1.0 0 2.0 20 stand
+    fronds 0.5 0.08 -0.43 7 1.13 -0.3 8A9A48
+    fronds -1.56 0.08 1.19 7 0.97 -0.3 8A9A48
+    fronds 0.39 0.08 -1.98 7 0.96 -0.3 8A9A48
+    fronds -0.84 0.08 -1.02 7 1.13 -0.3 8A9A48
+    fronds -0.1 0.08 2.78 7 1.06 -0.3 8A9A48
+    fronds -1 0.08 0.68 7 1.04 -0.3 8A9A48
+    fronds -1.29 0.08 0.16 7 0.81 -0.3 8A9A48
+    fronds -0.45 0.08 0.22 7 1.11 -0.3 8A9A48
+    fronds 1.65 0.08 0.69 7 0.81 -0.3 8A9A48
+    fronds -0.09 0.08 -1.5 7 1.14 -0.3 8A9A48
+
+shape CO_ABRUZZO_SHEEPDOGS
+    # A flock with its big white Maremma dog below the peaks.
+    animal sheep 0 0 -2.4 30 graze
+    animal sheep -0.7 0 -1 -40 graze
+    animal sheep 0.2 0 0.4 100 graze
+    animal sheep -0.5 0 1.8 20 stand
+    animal husky 1.2 0 2.6 60 sit coat F2EEE4 F2EEE4 scale 1.2
+
+shape CO_ABRUZZO_SAFFRON_LENTILS
+    # Sacks of mountain lentils and strings of red garlic on a little table of boards.
+    cyl -0.9 0 -1.4 0.08 0.07 2.1 5 6A4A30
+    cyl -0.9 0 1.4 0.08 0.07 2.1 5 6A4A30
+    cyl 0.9 0 -1.4 0.08 0.07 2.1 5 6A4A30
+    cyl 0.9 0 1.4 0.08 0.07 2.1 5 6A4A30
+    gable 0 2.1 0 1.15 1.65 0.55 0.15 8A5A3A 8A5A3A:0.8
+    box 0.5 0.75 0 0.35 0.05 1.3 8A6A48
+    cyl 0.5 0 -1.1 0.06 0.06 0.72 5 6A4A30
+    cyl 0.5 0 1.1 0.06 0.06 0.72 5 6A4A30
+    blob 0.45 0.9 -1.15 0.13 0.12 0.13 8A3A58 plain
+    blob 0.4 0.9 -0.89 0.13 0.12 0.13 F0F0EC plain
+    blob 0.55 0.9 -0.64 0.13 0.12 0.13 B86A28 plain
+    blob 0.37 0.9 -0.38 0.13 0.12 0.13 8A3A58 plain
+    blob 0.51 0.9 -0.13 0.13 0.12 0.13 F0F0EC plain
+    blob 0.46 0.9 0.12 0.13 0.12 0.13 B86A28 plain
+    blob 0.37 0.9 0.38 0.13 0.12 0.13 8A3A58 plain
+    blob 0.5 0.9 0.64 0.13 0.12 0.13 F0F0EC plain
+    blob 0.36 0.9 0.89 0.13 0.12 0.13 B86A28 plain
+    blob 0.48 0.9 1.15 0.13 0.12 0.13 8A3A58 plain
+    person -0.35 0 0.2 0 sit elder woman seat 0.45 full dress 2A2A38 hat scarf 3A2A2A
+    cyl 1 0 -1 0.3 0.26 0.55 8 A89470
+    blob 1 0.55 -1 0.26 0.14 0.26 A89470 0.3 plain
+    cyl 1.1 0 -0.3 0.3 0.26 0.55 8 A89470
+    blob 1.1 0.55 -0.3 0.26 0.14 0.26 A89470 0.3 plain
+
+shape CO_AMALFI_LEMON_PERGOLA
+    # A lemon pergola of chestnut poles, the yellow fruit hanging under dark leaves.
+    cyl -1.2 0 -2.4 0.08 0.07 2.1 5 7A5A3A
+    cyl -1.2 0 0 0.08 0.07 2.1 5 7A5A3A
+    cyl -1.2 0 2.4 0.08 0.07 2.1 5 7A5A3A
+    cyl 0.6 0 -2.4 0.08 0.07 2.1 5 7A5A3A
+    cyl 0.6 0 0 0.08 0.07 2.1 5 7A5A3A
+    cyl 0.6 0 2.4 0.08 0.07 2.1 5 7A5A3A
+    tube -1.2 2.1 -2.6 -1.2 2.1 2.6 0.05 4 7A5A3A
+    tube 0.6 2.1 -2.6 0.6 2.1 2.6 0.05 4 7A5A3A
+    blob -0.9 2.35 -2.3 0.8 0.28 0.5 3A6A2A leafy
+    blob -0.3 2.35 -1.88 0.8 0.28 0.5 2E5A24 leafy
+    blob 0.3 2.35 -1.46 0.8 0.28 0.5 3A6A2A leafy
+    blob -0.6 2.35 -1.04 0.8 0.28 0.5 2E5A24 leafy
+    blob 0 2.35 -0.62 0.8 0.28 0.5 3A6A2A leafy
+    blob -0.9 2.35 -0.2 0.8 0.28 0.5 2E5A24 leafy
+    blob -0.3 2.35 0.22 0.8 0.28 0.5 3A6A2A leafy
+    blob 0.3 2.35 0.64 0.8 0.28 0.5 2E5A24 leafy
+    blob -0.6 2.35 1.06 0.8 0.28 0.5 3A6A2A leafy
+    blob 0 2.35 1.48 0.8 0.28 0.5 2E5A24 leafy
+    blob -0.9 2.35 1.9 0.8 0.28 0.5 3A6A2A leafy
+    blob -0.3 2.35 2.32 0.8 0.28 0.5 2E5A24 leafy
+    blob -0.9 1.92 -2.3 0.1 0.14 0.1 F8D820 plain
+    blob 0.06 1.92 -1.99 0.1 0.14 0.1 F8D820 plain
+    blob -0.66 1.92 -1.68 0.1 0.14 0.1 F8D820 plain
+    blob 0.3 1.92 -1.37 0.1 0.14 0.1 F8D820 plain
+    blob -0.42 1.92 -1.06 0.1 0.14 0.1 F8D820 plain
+    blob 0.54 1.92 -0.75 0.1 0.14 0.1 F8D820 plain
+    blob -0.18 1.92 -0.44 0.1 0.14 0.1 F8D820 plain
+    blob -0.9 1.92 -0.13 0.1 0.14 0.1 F8D820 plain
+    blob 0.06 1.92 0.18 0.1 0.14 0.1 F8D820 plain
+    blob -0.66 1.92 0.49 0.1 0.14 0.1 F8D820 plain
+    blob 0.3 1.92 0.8 0.1 0.14 0.1 F8D820 plain
+    blob -0.42 1.92 1.11 0.1 0.14 0.1 F8D820 plain
+    blob 0.54 1.92 1.42 0.1 0.14 0.1 F8D820 plain
+    blob -0.18 1.92 1.73 0.1 0.14 0.1 F8D820 plain
+    blob -0.9 1.92 2.04 0.1 0.14 0.1 F8D820 plain
+    blob 0.06 1.92 2.35 0.1 0.14 0.1 F8D820 plain
+    box 0.5 0.18 1.2 0.3 0.18 0.45 9A7A4A
+    blob 0.5 0.41 1 0.13 0.09 0.13 F8D820 0.3 plain
+    blob 0.5 0.41 1.2 0.13 0.09 0.13 F0C810 0.3 plain
+    blob 0.5 0.41 1.4 0.13 0.09 0.13 F8D820 0.3 plain
+
+shape CO_AMALFI_MULE_STEPS
+    # A pack mule with baskets at the foot of a stepped path.
+    box -1.2 0.12 0 0.25 0.12 0.8 C8B89A
+    box -1.2 0.12 0 0.23 0.12 0.8 BCAC8E
+    box -1.65 0.24 0 0.23 0.24 0.8 C8B89A
+    box -2.1 0.36 0 0.23 0.36 0.8 BCAC8E
+    box -2.55 0.48 0 0.23 0.48 0.8 C8B89A
+    box -3 0.6 0 0.23 0.6 0.8 BCAC8E
+    animal mule 0.2 0 0.2 90 stand
+    cyl 0.1 0 -1.4 0.3 0.26 0.55 8 B8904A
+    blob 0.1 0.55 -1.4 0.26 0.14 0.26 B8904A 0.3 plain
+    person 1.0 0 1.2 10 stand man top shirt F0ECE0 bottom trousers 4A3A2A hat flatcap 5A4A3A
+
+shape CO_MARCHE_OAK_AND_ROLLS
+    # A field oak beside round rolls of straw.
+    cyl -1.6 0 -1.4 0.2 0.13 3 7 5A4A36
+    blob -1.6 3.75 -1.4 2.4 1.32 2.4 46682A leafy
+    blob -0.52 3.4 -0.56 1.56 0.96 1.56 55782E leafy
+    blob -2.56 3.6 -2.48 1.44 0.91 1.44 55782E leafy
+    tube 0.2 0.62 0 0.2 0.62 1.2 0.66 9 D0AE58
+    tube 0.4 0.62 1.6 0.4 0.62 2.8 0.66 9 D0AE58
+    animal pheasant 1.2 0 -0.4 30 graze
+
+shape CO_MARCHE_WHITE_OXEN
+    # White Marchigiana cattle at a fence of poles.
+    cyl 0.8 0 -3.6 0.08 0.06 1 5 8A6A48
+    cyl 0.8 0 -1.2 0.08 0.06 1.04 5 8A6A48
+    cyl 0.8 0 1.2 0.08 0.06 1.08 5 8A6A48
+    cyl 0.8 0 3.6 0.08 0.06 1 5 8A6A48
+    tube 0.8 0.45 -3.6 0.8 0.45 3.6 0.05 4 8A6A48
+    tube 0.8 0.9 -3.6 0.8 0.9 3.6 0.05 4 8A6A48
+    animal cow -0.8 0 -1.6 30 stand coat EDE8DA
+    animal cow -1.2 0 1 -30 graze coat E4DCC8
+
+shape CO_MOLISE_PODOLICA
+    # Grey Podolica cows with wide horns on the old drove road.
+    animal cow 0 0 -2.4 20 walk coat A8A8A0 6A6A64
+    animal cow -0.8 0 0.2 -30 graze coat C0BCB0 7A7670
+    animal cow 0.2 0 2.6 10 walk coat A8A8A0 6A6A64
+    blob 1.43 0.15 -3.5 0.34 0.22 0.39 C8BCA0 0.6 plain
+    blob 1.07 0.08 -2.06 0.17 0.11 0.19 C8BCA0 0.6 plain
+    blob -0.61 0.13 -1.27 0.28 0.18 0.33 C8BCA0 0.6 plain
+    blob 0.26 0.12 -0.72 0.27 0.18 0.31 C8BCA0 0.6 plain
+    blob -0.34 0.11 0.63 0.24 0.15 0.27 C8BCA0 0.6 plain
+    blob 1.44 0.16 1.39 0.35 0.23 0.4 C8BCA0 0.6 plain
+    blob -0.74 0.11 1.88 0.24 0.16 0.27 C8BCA0 0.6 plain
+    blob -0.11 0.07 3 0.16 0.1 0.18 C8BCA0 0.6 plain
+
+shape CO_MOLISE_PIPER_CART
+    # A donkey cart of firewood with an old farmer beside it.
+    box 0 0.85 -0.6 0.75 0.07 1.1 6A4A30
+    box -0.75 1.1 -0.6 0.05 0.2 1.1 6A4A30
+    box 0.75 1.1 -0.6 0.05 0.2 1.1 6A4A30
+    wheel -0.9 0.6 -0.7 0.6 4A3626
+    wheel 0.9 0.6 -0.7 0.6 4A3626
+    tube -0.45 0.85 0.4 -0.4 0.85 2.2 0.04 4 6A4A30
+    tube 0.45 0.85 0.4 0.4 0.85 2.2 0.04 4 6A4A30
+    blob -0.25 1.31 -1.5 0.28 0.22 0.28 8A6A48 0.3 plain
+    blob -0.34 1.26 -1.24 0.28 0.22 0.28 6A5038 0.3 plain
+    blob -0.37 1.17 -0.98 0.28 0.22 0.28 8A6A48 0.3 plain
+    blob 0.45 1.16 -0.72 0.28 0.22 0.28 6A5038 0.3 plain
+    blob 0.13 1.21 -0.46 0.28 0.22 0.28 8A6A48 0.3 plain
+    blob -0.04 1.22 -0.2 0.28 0.22 0.28 6A5038 0.3 plain
+    blob -0.28 1.29 0.06 0.28 0.22 0.28 8A6A48 0.3 plain
+    blob -0.37 1.17 0.32 0.28 0.22 0.28 6A5038 0.3 plain
+    animal donkey 0 0 1.9 90 stand
+    person -1.3 0 0.3 0 stand elder man top jacket 3A3228 bottom trousers 2A2620 hat flatcap 3A3630 carry stick
+
+shape CO_ATLANTIC_ROAD_STOCKFISH
+    # Cod hung in pairs on a little pole rack in the sea wind.
+    cyl 0 0 -2.4 0.09 0.07 2 5 8A7A68
+    cyl 0 0 2.4 0.09 0.07 2 5 8A7A68
+    tube 0 1.9 -2.4 0 1.9 2.4 0.05 4 8A7A68
+    box 0 1.54 -2.18 0.05 0.33 0.09 D8CCA8
+    box 0 1.54 -1.75 0.05 0.33 0.09 C8BC98
+    box 0 1.54 -1.31 0.05 0.33 0.09 E0D4B4
+    box 0 1.54 -0.87 0.05 0.33 0.09 D8CCA8
+    box 0 1.54 -0.44 0.05 0.33 0.09 C8BC98
+    box 0 1.54 0 0.05 0.33 0.09 E0D4B4
+    box 0 1.54 0.44 0.05 0.33 0.09 D8CCA8
+    box 0 1.54 0.87 0.05 0.33 0.09 C8BC98
+    box 0 1.54 1.31 0.05 0.33 0.09 E0D4B4
+    box 0 1.54 1.75 0.05 0.33 0.09 D8CCA8
+    box 0 1.54 2.18 0.05 0.33 0.09 C8BC98
+    animal gull 1 0 -1.4 30 stand
+    animal gull 1.2 0 1.6 -60 stand
+
+shape CO_ATLANTIC_ROAD_SKERRY_BIRDS
+    # Eiders and a cormorant on low wet rock with orange lichen.
+    tbox -0.08 0 -1.23 1.04 1.14 -0.12 0.57 -1.24 0.85 0.93 5A5C60
+    blob 0 0.57 -1.2 0.65 0.33 0.7 6A6C6E 0.6 plain
+    blob -1.37 0.15 -1.78 0.28 0.19 0.3 5A5C60 0.6 plain
+    blob -0.05 0.13 0.28 0.23 0.16 0.25 6A6C6E 0.6 plain
+    blob 0.64 0.17 0.14 0.3 0.21 0.33 6A6C6E 0.6 plain
+    tbox -0.59 0 1.19 0.86 0.95 -0.64 0.55 1.14 0.71 0.78 5A5C60
+    blob -0.5 0.55 1.3 0.54 0.27 0.57 6A6C6E 0.6 plain
+    blob -1.58 0.11 1.85 0.2 0.14 0.22 5A5C60 0.6 plain
+    blob -0.47 0.14 0.09 0.25 0.18 0.28 6A6C6E 0.6 plain
+    blob -1.71 0.1 1.19 0.18 0.13 0.2 6A6C6E 0.6 plain
+    blob 0.3 0.62 -1.2 0.35 0.07 0.45 C88A28 plain
+    animal cormorant 0 0.8 -1.2 20 stand
+    animal duck -0.5 0.68 1.3 -30 sit coat 2A2826 F0ECE4
+
+shape CO_LOFOTEN_FISH_FLAKES
+    # The great wooden A frames of the stockfish with cod drying in rows.
+    tube -1.2 0 -3 0 3 -3 0.08 5 8A7A68
+    tube 1.2 0 -3 0 3 -3 0.08 5 8A7A68
+    tube -1.2 0 0 0 3 0 0.08 5 8A7A68
+    tube 1.2 0 0 0 3 0 0.08 5 8A7A68
+    tube -1.2 0 3 0 3 3 0.08 5 8A7A68
+    tube 1.2 0 3 0 3 3 0.08 5 8A7A68
+    tube -0.68 1.3 -3.2 -0.68 1.3 3.2 0.05 4 8A7A68
+    tube -0.32 2.2 -3.2 -0.32 2.2 3.2 0.05 4 8A7A68
+    tube 0.68 1.3 -3.2 0.68 1.3 3.2 0.05 4 8A7A68
+    tube 0.32 2.2 -3.2 0.32 2.2 3.2 0.05 4 8A7A68
+    tube 0 3.0 -3.2 0 3.0 3.2 0.06 4 8A7A68
+    box -0.68 1 -2.7 0.05 0.28 0.08 C4B890
+    box -0.68 1 -2.25 0.05 0.28 0.08 D8CCA4
+    box -0.68 1 -1.8 0.05 0.28 0.08 C4B890
+    box -0.68 1 -1.35 0.05 0.28 0.08 D8CCA4
+    box -0.68 1 -0.9 0.05 0.28 0.08 C4B890
+    box -0.68 1 -0.45 0.05 0.28 0.08 D8CCA4
+    box -0.68 1 0 0.05 0.28 0.08 C4B890
+    box -0.68 1 0.45 0.05 0.28 0.08 D8CCA4
+    box -0.68 1 0.9 0.05 0.28 0.08 C4B890
+    box -0.68 1 1.35 0.05 0.28 0.08 D8CCA4
+    box -0.68 1 1.8 0.05 0.28 0.08 C4B890
+    box -0.68 1 2.25 0.05 0.28 0.08 D8CCA4
+    box -0.68 1 2.7 0.05 0.28 0.08 C4B890
+    box -0.32 1.9 -2.7 0.05 0.28 0.08 C4B890
+    box -0.32 1.9 -2.25 0.05 0.28 0.08 D8CCA4
+    box -0.32 1.9 -1.8 0.05 0.28 0.08 C4B890
+    box -0.32 1.9 -1.35 0.05 0.28 0.08 D8CCA4
+    box -0.32 1.9 -0.9 0.05 0.28 0.08 C4B890
+    box -0.32 1.9 -0.45 0.05 0.28 0.08 D8CCA4
+    box -0.32 1.9 0 0.05 0.28 0.08 C4B890
+    box -0.32 1.9 0.45 0.05 0.28 0.08 D8CCA4
+    box -0.32 1.9 0.9 0.05 0.28 0.08 C4B890
+    box -0.32 1.9 1.35 0.05 0.28 0.08 D8CCA4
+    box -0.32 1.9 1.8 0.05 0.28 0.08 C4B890
+    box -0.32 1.9 2.25 0.05 0.28 0.08 D8CCA4
+    box -0.32 1.9 2.7 0.05 0.28 0.08 C4B890
+    box 0.68 1 -2.7 0.05 0.28 0.08 C4B890
+    box 0.68 1 -2.25 0.05 0.28 0.08 D8CCA4
+    box 0.68 1 -1.8 0.05 0.28 0.08 C4B890
+    box 0.68 1 -1.35 0.05 0.28 0.08 D8CCA4
+    box 0.68 1 -0.9 0.05 0.28 0.08 C4B890
+    box 0.68 1 -0.45 0.05 0.28 0.08 D8CCA4
+    box 0.68 1 0 0.05 0.28 0.08 C4B890
+    box 0.68 1 0.45 0.05 0.28 0.08 D8CCA4
+    box 0.68 1 0.9 0.05 0.28 0.08 C4B890
+    box 0.68 1 1.35 0.05 0.28 0.08 D8CCA4
+    box 0.68 1 1.8 0.05 0.28 0.08 C4B890
+    box 0.68 1 2.25 0.05 0.28 0.08 D8CCA4
+    box 0.68 1 2.7 0.05 0.28 0.08 C4B890
+    box 0.32 1.9 -2.7 0.05 0.28 0.08 C4B890
+    box 0.32 1.9 -2.25 0.05 0.28 0.08 D8CCA4
+    box 0.32 1.9 -1.8 0.05 0.28 0.08 C4B890
+    box 0.32 1.9 -1.35 0.05 0.28 0.08 D8CCA4
+    box 0.32 1.9 -0.9 0.05 0.28 0.08 C4B890
+    box 0.32 1.9 -0.45 0.05 0.28 0.08 D8CCA4
+    box 0.32 1.9 0 0.05 0.28 0.08 C4B890
+    box 0.32 1.9 0.45 0.05 0.28 0.08 D8CCA4
+    box 0.32 1.9 0.9 0.05 0.28 0.08 C4B890
+    box 0.32 1.9 1.35 0.05 0.28 0.08 D8CCA4
+    box 0.32 1.9 1.8 0.05 0.28 0.08 C4B890
+    box 0.32 1.9 2.25 0.05 0.28 0.08 D8CCA4
+    box 0.32 1.9 2.7 0.05 0.28 0.08 C4B890
+
+shape CO_LOFOTEN_OYSTERCATCHERS
+    # Gulls and ducks on the shore stones among buoys.
+    blob 1.13 0.2 -3 0.44 0.28 0.5 6A6C70 0.6 plain
+    blob 1.39 0.17 -1.74 0.37 0.24 0.43 6A6C70 0.6 plain
+    blob -0.45 0.14 -0.82 0.32 0.21 0.36 6A6C70 0.6 plain
+    blob -1.41 0.19 -0.06 0.43 0.28 0.49 6A6C70 0.6 plain
+    blob 0.42 0.14 0.47 0.32 0.21 0.36 6A6C70 0.6 plain
+    blob 1.39 0.2 0.87 0.44 0.28 0.5 6A6C70 0.6 plain
+    blob -1.16 0.22 2.25 0.49 0.32 0.56 6A6C70 0.6 plain
+    blob 0.04 0.14 2.89 0.32 0.21 0.37 6A6C70 0.6 plain
+    blob 0.9 0.28 -0.6 0.26 0.3 0.26 E85A20 plain
+    blob 1.2 0.24 0.0 0.22 0.26 0.22 E85A20 plain
+    blob 0.9 0.22 0.5 0.2 0.24 0.2 F0F0EC plain
+    animal gull 0.4 0 1.4 30 stand
+    animal gull -0.4 0 2.4 -40 sit
+
+shape CO_SVALBARD_TUNDRA_GEESE
+    # Barnacle geese on a patch of russet tundra moss.
+    blob -0.4 0.16 -1.8 0.8 0.36 0.88 7A6A34 0.25 plain
+    blob -0.8 0.2 0.2 1 0.45 1.1 8A4A2A 0.25 plain
+    blob -0.2 0.14 2 0.7 0.32 0.77 7A6A34 0.25 plain
+    animal canadagoose 0.6 0 -1.2 30 graze coat B8BCC0 1E1E22
+    animal canadagoose 0.8 0 0.4 -40 stand coat B8BCC0 1E1E22
+    animal canadagoose 0.5 0 1.6 100 graze coat B8BCC0 1E1E22
+
+shape CO_SPIS_PLUM_ORCHARD
+    # Old plum trees with blue fruit and a ladder.
+    cyl -1 0 -2.2 0.2 0.13 2.04 7 4A3A30
+    blob -1 2.55 -2.2 1.3 0.72 1.3 4A7430 leafy
+    blob -0.41 2.31 -1.75 0.85 0.52 0.85 5A8438 leafy
+    blob -1.52 2.45 -2.79 0.78 0.49 0.78 5A8438 leafy
+    cyl -1.2 0 1.6 0.2 0.13 2.28 7 4A3A30
+    blob -1.2 2.85 1.6 1.5 0.83 1.5 4A7430 leafy
+    blob -0.52 2.58 2.12 0.98 0.6 0.98 5A8438 leafy
+    blob -1.8 2.74 0.93 0.9 0.57 0.9 5A8438 leafy
+    blob 0.2 1.9 -2.6 0.09 0.11 0.09 3A2A6A plain
+    blob 0.3 2.1 -2.05 0.09 0.11 0.09 3A2A6A plain
+    blob 0.4 2.3 -1.5 0.09 0.11 0.09 3A2A6A plain
+    blob 0.2 2.5 -0.95 0.09 0.11 0.09 3A2A6A plain
+    blob 0.3 1.9 -0.4 0.09 0.11 0.09 3A2A6A plain
+    blob 0.4 2.1 0.15 0.09 0.11 0.09 3A2A6A plain
+    blob 0.2 2.3 0.7 0.09 0.11 0.09 3A2A6A plain
+    blob 0.3 2.5 1.25 0.09 0.11 0.09 3A2A6A plain
+    blob 0.4 1.9 1.8 0.09 0.11 0.09 3A2A6A plain
+    tube 0.4 0 -0.3 -0.6 2.5 -0.3 0.04 4 8A6A40
+    tube 0.4 0 0.2 -0.6 2.5 0.2 0.04 4 8A6A40
+    tube 0.21 0.47 -0.3 0.21 0.47 0.2 0.03 4 8A6A40
+    tube 0.02 0.94 -0.3 0.02 0.94 0.2 0.03 4 8A6A40
+    tube -0.17 1.41 -0.3 -0.17 1.41 0.2 0.03 4 8A6A40
+    tube -0.36 1.88 -0.3 -0.36 1.88 0.2 0.03 4 8A6A40
+    tube -0.55 2.35 -0.3 -0.55 2.35 0.2 0.03 4 8A6A40
+
+shape CO_SPIS_GOOSE_GIRL
+    # A flock of white geese driven along by a woman with a switch.
+    animal goose 0.2 0 -1.8 90 walk coat F2EEE4
+    animal goose -0.3 0 -1 80 walk coat F2EEE4
+    animal goose 0.3 0 -0.3 100 stand coat F2EEE4
+    animal goose -0.2 0 0.5 90 walk coat F2EEE4
+    person 0 0 1.8 -90 walk woman top shirt F0ECE0 bottom longskirt 8A2A30 hat scarf 2A5A3A carry stick
+
+shape CO_ARAGON_CONGLOMERATE_FALL
+    # Fallen blocks of the red pudding stone with rosemary between.
+    tbox -0.7 0 -1.48 1.17 1.29 -0.74 0.58 -1.42 0.96 1.05 B06A48
+    tbox -0.58 0.58 -1.63 1 1.1 -0.58 1.27 -1.65 0.82 0.9 C08058
+    blob -0.6 1.27 -1.6 0.59 0.36 0.63 C08058 0.6 plain
+    blob -0.77 0.16 -3.21 0.29 0.2 0.32 B06A48 0.6 plain
+    blob -0.26 0.17 -3.18 0.3 0.21 0.33 C08058 0.6 plain
+    blob 0.28 0.15 -2.96 0.27 0.19 0.29 C08058 0.6 plain
+    tbox -1.15 0 0.93 0.84 0.92 -1.13 0.42 0.89 0.69 0.75 B06A48
+    blob -1.2 0.42 1 0.54 0.27 0.57 C08058 0.6 plain
+    blob -1.87 0.12 -0.01 0.22 0.16 0.24 B06A48 0.6 plain
+    blob -0.07 0.13 1.44 0.24 0.17 0.27 C08058 0.6 plain
+    blob -0.01 0.14 1.25 0.25 0.18 0.28 C08058 0.6 plain
+    tbox 0.23 0 2.63 0.53 0.59 0.24 0.24 2.64 0.44 0.48 B06A48
+    blob 0.2 0.24 2.6 0.3 0.15 0.32 C08058 0.6 plain
+    blob 0.68 0.07 3.08 0.13 0.09 0.14 B06A48 0.6 plain
+    blob 0.68 0.08 3.07 0.14 0.1 0.16 C08058 0.6 plain
+    blob -0.05 0.08 1.97 0.15 0.1 0.16 C08058 0.6 plain
+    blob 0.4 0.34 0.2 0.55 0.43 0.58 5A7458 leafy
+    blob 0.7 0.25 0.42 0.37 0.3 0.39 6A8264 leafy
+    blob 0.44 0.46 0.72 0.07 0.06 0.07 8A78D0 plain
+    blob 0.01 0.48 0.51 0.07 0.06 0.07 8A78D0 plain
+    blob 0.8 0.56 0.39 0.07 0.06 0.07 8A78D0 plain
+    blob 0.68 0.67 0.04 0.07 0.06 0.07 8A78D0 plain
+    blob 0.45 0.5 -0.3 0.07 0.06 0.07 8A78D0 plain
+    blob -0.06 0.52 0.08 0.07 0.06 0.07 8A78D0 plain
+    blob 0.63 0.46 0.67 0.07 0.06 0.07 8A78D0 plain
+
+shape CO_ARAGON_VULTURES
+    # Griffon vultures resting on a pale knoll.
+    tbox -0.27 0 -0.09 1.34 1.47 -0.31 0.58 -0.13 1.1 1.2 B89878
+    tbox -0.08 0.58 -0.13 1.12 1.23 -0.02 1.32 -0.19 0.92 1 C8AA88
+    blob -0.2 1.32 0 0.64 0.39 0.68 C8AA88 0.6 plain
+    blob -1.75 0.12 0.82 0.21 0.15 0.23 B89878 0.6 plain
+    blob 0.14 0.16 1.72 0.3 0.21 0.33 C8AA88 0.6 plain
+    blob 1.53 0.13 0.29 0.24 0.17 0.27 C8AA88 0.6 plain
+    animal vulture -0.2 1.5 0 20 stand scale 1.1
+    animal vulture 1.6 0 1.6 -50 stand
+
+shape CO_EXTREMADURA_IBERIAN_PIGS
+    # Black Iberian pigs rooting for acorns.
+    animal iberianpig 0 0 -2 30 graze
+    animal iberianpig -0.6 0 -0.4 -40 graze
+    animal iberianpig 0.4 0 1 100 stand
+    animal iberianpig -0.2 0 2.4 60 graze
+    blob 1.43 0.14 -2.85 0.3 0.2 0.35 8A7A60 0.6 plain
+    blob 1.07 0.07 -1.31 0.15 0.1 0.17 8A7A60 0.6 plain
+    blob -0.61 0.11 -0.42 0.25 0.16 0.29 8A7A60 0.6 plain
+    blob 0.26 0.11 0.23 0.24 0.16 0.27 8A7A60 0.6 plain
+    blob -0.34 0.09 1.68 0.21 0.14 0.24 8A7A60 0.6 plain
+    blob 1.44 0.14 2.54 0.31 0.2 0.35 8A7A60 0.6 plain
+
+shape CO_EXTREMADURA_STORKS
+    # White storks stalking the stubble beside a granite trough.
+    box -0.8 0.3 0 0.4 0.3 1.2 A8A098
+    box -0.8 0.61 0 0.3 0.02 1.08 6A8AA0 water
+    animal stork 0.8 0 -1.6 30 graze
+    animal stork 0.6 0 0.8 -50 walk
+    fronds -0.84 0.08 0.27 7 0.58 -0.3 D8C070
+    fronds 0.33 0.08 0.75 7 0.5 -0.3 D8C070
+    fronds -1.56 0.08 2.02 7 0.55 -0.3 D8C070
+    fronds -0.85 0.08 2.97 7 0.61 -0.3 D8C070
+    fronds 1.08 0.08 -0.14 7 0.65 -0.3 D8C070
+    fronds -1.12 0.08 0.81 7 0.71 -0.3 D8C070
+    fronds 0.07 0.08 1.45 7 0.66 -0.3 D8C070
+    fronds -1.4 0.08 1.55 7 0.64 -0.3 D8C070
+    fronds -0.64 0.08 -2.81 7 0.71 -0.3 D8C070
+
+shape CO_MURCIA_MELON_CRATES
+    # Crates of melons and net sacks of lemons at the end of a field.
+    box 0 0.22 -1.5 0.45 0.22 0.6 A88A5A
+    box 0 0.22 -0.1 0.45 0.22 0.6 A88A5A
+    box 0 0.22 1.3 0.45 0.22 0.6 A88A5A
+    blob -0.2 0.5 -1.85 0.19 0.13 0.19 B0C848 0.3 plain
+    blob -0.2 0.5 -1.5 0.19 0.13 0.19 D8E060 0.3 plain
+    blob -0.2 0.5 -1.15 0.19 0.13 0.19 B0C848 0.3 plain
+    blob 0.2 0.5 -1.85 0.19 0.13 0.19 D8E060 0.3 plain
+    blob 0.2 0.5 -1.5 0.19 0.13 0.19 B0C848 0.3 plain
+    blob 0.2 0.5 -1.15 0.19 0.13 0.19 D8E060 0.3 plain
+    blob -0.2 0.48 -0.4 0.14 0.1 0.14 F8D820 0.3 plain
+    blob -0.2 0.48 -0.1 0.14 0.1 0.14 F8D820 0.3 plain
+    blob -0.2 0.48 0.2 0.14 0.1 0.14 F8D820 0.3 plain
+    blob 0.2 0.48 -0.4 0.14 0.1 0.14 F8D820 0.3 plain
+    blob 0.2 0.48 -0.1 0.14 0.1 0.14 F8D820 0.3 plain
+    blob 0.2 0.48 0.2 0.14 0.1 0.14 F8D820 0.3 plain
+    blob -0.2 0.5 0.95 0.19 0.13 0.19 5A8A30 0.3 plain
+    blob -0.2 0.5 1.3 0.19 0.13 0.19 8AA840 0.3 plain
+    blob -0.2 0.5 1.65 0.19 0.13 0.19 5A8A30 0.3 plain
+    blob 0.2 0.5 0.95 0.19 0.13 0.19 8AA840 0.3 plain
+    blob 0.2 0.5 1.3 0.19 0.13 0.19 5A8A30 0.3 plain
+    blob 0.2 0.5 1.65 0.19 0.13 0.19 8AA840 0.3 plain
+    person 1.0 0 0.5 0 stoop man top shirt 3A6AA8 bottom trousers 4A4A44 hat straw D8BC70
+
+shape CO_NAVARRA_BARDENAS_CASTELETTES
+    # Small clay towers with a harder cap, striped in cream and ochre.
+    tbox -0.07 0 -2.01 0.73 0.8 -0.1 0.46 -2.01 0.6 0.65 D0B488
+    tbox -0.01 0.46 -2 0.68 0.75 -0.01 0.93 -2 0.56 0.61 B89868
+    tbox -0.02 0.93 -1.93 0.46 0.51 -0.04 1.35 -1.9 0.38 0.42 D0B488
+    tbox -0.01 1.35 -2.06 0.37 0.41 -0.02 1.82 -2.09 0.3 0.33 B89868
+    blob 0 1.82 -2 0.22 0.24 0.24 B89868 0.6 plain
+    blob 0.65 0.12 -2.86 0.22 0.15 0.24 D0B488 0.6 plain
+    blob -0.77 0.08 -1.25 0.14 0.1 0.15 B89868 0.6 plain
+    blob -1.08 0.1 -2.09 0.18 0.13 0.2 B89868 0.6 plain
+    tbox -0.7 0 0.32 1.05 1.16 -0.7 0.55 0.33 0.86 0.95 D0B488
+    tbox -0.81 0.55 0.41 0.8 0.88 -0.86 1 0.46 0.66 0.72 B89868
+    tbox -0.61 1 0.31 0.68 0.75 -0.56 1.5 0.31 0.56 0.62 D0B488
+    tbox -0.68 1.5 0.4 0.42 0.47 -0.67 2.11 0.46 0.35 0.38 B89868
+    tbox -0.67 2.11 0.37 0.29 0.32 -0.66 2.56 0.4 0.24 0.26 D0B488
+    blob -0.7 2.56 0.3 0.22 0.3 0.23 B89868 0.6 plain
+    blob 0.4 0.11 -0.48 0.21 0.14 0.23 D0B488 0.6 plain
+    blob -2.03 0.14 0.04 0.26 0.18 0.28 B89868 0.6 plain
+    blob -0.03 0.15 1.47 0.28 0.2 0.31 B89868 0.6 plain
+    tbox 0.31 0 2.38 0.58 0.64 0.32 0.25 2.37 0.48 0.52 D0B488
+    tbox 0.36 0.25 2.41 0.42 0.46 0.39 0.55 2.41 0.35 0.38 B89868
+    tbox 0.34 0.55 2.46 0.32 0.36 0.36 0.85 2.49 0.27 0.29 D0B488
+    blob 0.3 0.85 2.4 0.22 0.17 0.23 B89868 0.6 plain
+    blob 0.15 0.05 1.67 0.09 0.06 0.1 D0B488 0.6 plain
+    blob 1.03 0.07 2.26 0.13 0.09 0.15 B89868 0.6 plain
+    blob 0.94 0.05 2.77 0.1 0.07 0.11 B89868 0.6 plain
+
+shape CO_NAVARRA_SHEPHERD_FLOCK
+    # A shepherd and their dun sheep crossing the bare clay.
+    animal sheep 0 0 -2 90 walk coat C8B89A 6A4A30
+    animal sheep -0.6 0 -0.8 80 graze coat C8B89A 6A4A30
+    animal sheep 0.2 0 0.4 100 walk coat C8B89A 6A4A30
+    animal sheep -0.4 0 1.4 90 walk coat C8B89A 6A4A30
+    person 0.3 0 2.8 -90 walk man top shirt 6A6A48 bottom trousers 4A3A2A hat beret 1E1E22 carry stick
+
+shape CO_ORESUND_WILLOW_ROW
+    # A row of pollarded willows, round bare heads full of new shoots.
+    cyl 0 0 -3 0.3 0.26 1.8 7 6A5A46
+    blob 0 2.3 -3 1 0.8 1 8AA050 leafy
+    blob 0 1.9 -3 0.42 0.28 0.42 6A5A46 0.3 plain
+    cyl 0 0 0 0.3 0.26 1.8 7 6A5A46
+    blob 0 2.3 0 1 0.8 1 8AA050 leafy
+    blob 0 1.9 0 0.42 0.28 0.42 6A5A46 0.3 plain
+    cyl 0 0 3 0.3 0.26 1.8 7 6A5A46
+    blob 0 2.3 3 1 0.8 1 8AA050 leafy
+    blob 0 1.9 3 0.42 0.28 0.42 6A5A46 0.3 plain
+
+shape CO_ORESUND_SKANE_GEESE
+    # The white geese of Skane on a green meadow.
+    animal goose 0.2 0 -1.6 30 graze coat F2EEE4
+    animal goose -0.4 0 -0.6 -60 stand coat F2EEE4
+    animal goose 0.4 0 0.6 90 graze coat F2EEE4
+    animal goose -0.2 0 1.6 10 walk coat F2EEE4
+    fronds -0.73 0.08 0.23 7 0.39 -0.3 7AA048
+    fronds 0.29 0.08 0.65 7 0.33 -0.3 7AA048
+    fronds -1.36 0.08 1.75 7 0.37 -0.3 7AA048
+    fronds -0.74 0.08 2.58 7 0.4 -0.3 7AA048
+    fronds 0.94 0.08 -0.12 7 0.44 -0.3 7AA048
+    fronds -0.98 0.08 0.7 7 0.48 -0.3 7AA048
+    fronds 0.06 0.08 1.25 7 0.44 -0.3 7AA048
+    fronds -1.22 0.08 1.34 7 0.43 -0.3 7AA048
+
+shape CO_COAHUILA_YUCCAS
+    # Tall yuccas of the Chihuahua desert with their white candles, a roadrunner below.
+    cyl -0.4 0 -1.8 0.2 0.15 2.6 7 7A6448
+    fronds -0.4 2.6 -1.8 12 0.9 -0.5 6A8A58
+    fronds -0.4 2.6 -1.8 9 0.8 0.3 7A9860
+    blob -0.4 3.5 -1.8 0.22 0.55 0.22 F4F0E0 0.4 plain
+    cyl -1 0 0.6 0.2 0.15 3.2 7 7A6448
+    fronds -1 3.2 0.6 12 0.9 -0.5 6A8A58
+    fronds -1 3.2 0.6 9 0.8 0.3 7A9860
+    blob -1 4.1 0.6 0.22 0.55 0.22 F4F0E0 0.4 plain
+    cyl -0.2 0 2.6 0.2 0.15 1.9 7 7A6448
+    fronds -0.2 1.9 2.6 12 0.9 -0.5 6A8A58
+    fronds -0.2 1.9 2.6 9 0.8 0.3 7A9860
+    blob -0.2 2.8 2.6 0.22 0.55 0.22 F4F0E0 0.4 plain
+    animal roadrunner 1.0 0 0 40 stand
+    blob 1.43 0.12 -2.85 0.27 0.18 0.31 B8A488 0.6 plain
+    blob 1.07 0.06 -1.31 0.13 0.09 0.15 B8A488 0.6 plain
+    blob -0.61 0.1 -0.42 0.23 0.15 0.26 B8A488 0.6 plain
+    blob 0.26 0.1 0.23 0.22 0.14 0.25 B8A488 0.6 plain
+    blob -0.34 0.09 1.68 0.19 0.12 0.22 B8A488 0.6 plain
+    blob 1.44 0.13 2.54 0.28 0.18 0.32 B8A488 0.6 plain
+
+shape CO_COLIMA_LIME_SACKS
+    # Green limes in a heap and in net sacks at the gate of a grove.
+    blob 0.3 0.08 -1.6 0.14 0.1 0.14 6AAA28 0.3 plain
+    blob 0.42 0.08 -1.47 0.14 0.1 0.14 8ABA30 0.3 plain
+    blob 0.54 0.08 -1.34 0.14 0.1 0.14 6AAA28 0.3 plain
+    blob 0.66 0.08 -1.21 0.14 0.1 0.14 8ABA30 0.3 plain
+    blob 0.3 0.08 -1.08 0.14 0.1 0.14 6AAA28 0.3 plain
+    blob 0.42 0.08 -0.95 0.14 0.1 0.14 8ABA30 0.3 plain
+    blob 0.54 0.08 -0.82 0.14 0.1 0.14 6AAA28 0.3 plain
+    blob 0.66 0.08 -0.69 0.14 0.1 0.14 8ABA30 0.3 plain
+    blob 0.3 0.08 -0.56 0.14 0.1 0.14 6AAA28 0.3 plain
+    blob 0.42 0.08 -0.43 0.14 0.1 0.14 8ABA30 0.3 plain
+    blob 0.54 0.08 -0.3 0.14 0.1 0.14 6AAA28 0.3 plain
+    blob 0.66 0.08 -0.17 0.14 0.1 0.14 8ABA30 0.3 plain
+    blob 0.3 0.08 -0.04 0.14 0.1 0.14 6AAA28 0.3 plain
+    blob 0.42 0.08 0.09 0.14 0.1 0.14 8ABA30 0.3 plain
+    blob 0.54 0.08 0.22 0.14 0.1 0.14 6AAA28 0.3 plain
+    blob 0.66 0.08 0.35 0.14 0.1 0.14 8ABA30 0.3 plain
+    cyl 0.2 0 0.9 0.3 0.26 0.55 8 8AA838
+    blob 0.2 0.55 0.9 0.26 0.14 0.26 8AA838 0.3 plain
+    cyl 0.4 0 1.5 0.3 0.26 0.55 8 8AA838
+    blob 0.4 0.55 1.5 0.26 0.14 0.26 8AA838 0.3 plain
+    person -0.5 0 0.3 20 squat man top shirt F0ECE0 bottom trousers 4A5A7A hat straw D8C078
+    blob -1.4 0.59 -0.8 0.95 0.74 1 2E5A24 leafy
+    blob -0.88 0.43 -0.42 0.65 0.52 0.66 3A6A2A leafy
+    blob -1.5 0.5 1.4 0.8 0.62 0.84 2E5A24 leafy
+    blob -1.06 0.36 1.72 0.54 0.44 0.56 3A6A2A leafy
+
+shape CO_DURANGO_HERD_HORSEMAN
+    # Red range cattle and a horseman on the grass.
+    animal redcow 0 0 -2.6 40 graze
+    animal redcow -0.8 0 -0.4 -30 walk
+    animal horse 0.2 0 2.4 90 stand coat 5A3A24
+    person 0.2 0 2.3 90 ride man seat 1.3 top shirt D8D0C0 bottom trousers 3A4A6A hat cowboy E8D8B0
+
+shape CO_MORELOS_GLADIOLI
+    # Rows of gladioli in red, white and yellow grown for the markets.
+    cyl -1.4 0 -2.6 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 -2.6 0.09 0.45 5 D8202A
+    cyl -1.4 0 -2.14 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 -2.14 0.09 0.45 5 D8202A
+    cyl -1.4 0 -1.68 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 -1.68 0.09 0.45 5 D8202A
+    cyl -1.4 0 -1.22 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 -1.22 0.09 0.45 5 D8202A
+    cyl -1.4 0 -0.76 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 -0.76 0.09 0.45 5 D8202A
+    cyl -1.4 0 -0.3 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 -0.3 0.09 0.45 5 D8202A
+    cyl -1.4 0 0.16 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 0.16 0.09 0.45 5 D8202A
+    cyl -1.4 0 0.62 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 0.62 0.09 0.45 5 D8202A
+    cyl -1.4 0 1.08 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 1.08 0.09 0.45 5 D8202A
+    cyl -1.4 0 1.54 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 1.54 0.09 0.45 5 D8202A
+    cyl -1.4 0 2 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 2 0.09 0.45 5 D8202A
+    cyl -1.4 0 2.46 0.03 0.02 0.75 4 4A8A30
+    spire -1.4 0.65 2.46 0.09 0.45 5 D8202A
+    cyl -0.6 0 -2.6 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 -2.6 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 -2.14 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 -2.14 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 -1.68 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 -1.68 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 -1.22 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 -1.22 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 -0.76 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 -0.76 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 -0.3 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 -0.3 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 0.16 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 0.16 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 0.62 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 0.62 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 1.08 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 1.08 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 1.54 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 1.54 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 2 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 2 0.09 0.45 5 F4F0E8
+    cyl -0.6 0 2.46 0.03 0.02 0.75 4 4A8A30
+    spire -0.6 0.65 2.46 0.09 0.45 5 F4F0E8
+    cyl 0.2 0 -2.6 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 -2.6 0.09 0.45 5 F8C820
+    cyl 0.2 0 -2.14 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 -2.14 0.09 0.45 5 F8C820
+    cyl 0.2 0 -1.68 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 -1.68 0.09 0.45 5 F8C820
+    cyl 0.2 0 -1.22 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 -1.22 0.09 0.45 5 F8C820
+    cyl 0.2 0 -0.76 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 -0.76 0.09 0.45 5 F8C820
+    cyl 0.2 0 -0.3 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 -0.3 0.09 0.45 5 F8C820
+    cyl 0.2 0 0.16 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 0.16 0.09 0.45 5 F8C820
+    cyl 0.2 0 0.62 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 0.62 0.09 0.45 5 F8C820
+    cyl 0.2 0 1.08 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 1.08 0.09 0.45 5 F8C820
+    cyl 0.2 0 1.54 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 1.54 0.09 0.45 5 F8C820
+    cyl 0.2 0 2 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 2 0.09 0.45 5 F8C820
+    cyl 0.2 0 2.46 0.03 0.02 0.75 4 4A8A30
+    spire 0.2 0.65 2.46 0.09 0.45 5 F8C820
+    person 0.9 0 1.0 180 bend woman top shirt 3A8AA0 bottom trousers 4A4A50 hat straw D8C078
+
+shape CO_SINALOA_TOMATO_PICKERS
+    # Tomato crates stacked high at the field edge and a picker in a broad hat.
+    box -0.2 0.18 -1.4 0.3 0.17 0.34 E8E4D8
+    box 0.5 0.18 -1.4 0.3 0.17 0.34 2A6AB8
+    box -0.2 0.18 -0.65 0.3 0.17 0.34 2A6AB8
+    box 0.5 0.18 -0.65 0.3 0.17 0.34 E8E4D8
+    box -0.2 0.56 -1.4 0.3 0.17 0.34 2A6AB8
+    box 0.5 0.56 -1.4 0.3 0.17 0.34 2A6AB8
+    box -0.2 0.56 -0.65 0.3 0.17 0.34 E8E4D8
+    box 0.5 0.56 -0.65 0.3 0.17 0.34 2A6AB8
+    blob -0.2 0.77 -1.54 0.13 0.09 0.13 D8281E 0.3 plain
+    blob -0.2 0.77 -1.26 0.13 0.09 0.13 E8401E 0.3 plain
+    blob 0.5 0.77 -1.54 0.13 0.09 0.13 C81E18 0.3 plain
+    blob 0.5 0.77 -1.26 0.13 0.09 0.13 D8281E 0.3 plain
+    blob -0.2 0.77 -0.79 0.13 0.09 0.13 E8401E 0.3 plain
+    blob -0.2 0.77 -0.51 0.13 0.09 0.13 C81E18 0.3 plain
+    blob 0.5 0.77 -0.79 0.13 0.09 0.13 D8281E 0.3 plain
+    blob 0.5 0.77 -0.51 0.13 0.09 0.13 E8401E 0.3 plain
+    person 0.4 0 1.0 -90 bend woman top shirt E8E4D8 bottom trousers 3A4A6A hat straw D8C078
+    cyl 0.6 0 1.7 0.22 0.3 0.4 9 2A6AB8
+
+shape CO_TEOTIHUACAN_PULQUE_DONKEY
+    # A donkey with wooden casks beside a great agave, the tlachiquero at work.
+    fronds -1.2 0.51 -1.2 9 1.36 -0.45 5A8A7A
+    cyl -1.2 0 -1.2 0.1 0.07 0.85 5 5A8A7A
+    spire -1.2 0.81 -1.2 0.29 1.02 7 B8A838
+    animal donkey 0.2 0 1.2 90 stand
+    tube -0.25 1.0 0.9 -0.25 1.0 1.5 0.24 8 8A6A40
+    tube 0.65 1.0 0.9 0.65 1.0 1.5 0.24 8 8A6A40
+    person 0.5 0 -0.9 180 bend man top shirt F0ECE0 bottom trousers D8D0C0 hat straw D8C078
+
+shape CO_TEOTIHUACAN_HAIRLESS_DOGS
+    # Black hairless dogs dozing by blocks of red volcanic stone under a pirul.
+    cyl -1.4 0 0 0.2 0.13 2.16 7 6A5444
+    blob -1.4 2.7 0 1.7 0.94 1.7 6A8A50 leafy
+    blob -0.63 2.45 0.59 1.1 0.68 1.1 7A9A58 leafy
+    blob -2.08 2.59 -0.77 1.02 0.65 1.02 7A9A58 leafy
+    tbox -0.15 0 2.16 0.54 0.59 -0.13 0.3 2.14 0.44 0.49 7A3A30
+    tbox -0.25 0.3 2.14 0.43 0.47 -0.28 0.54 2.1 0.35 0.38 5A3430
+    blob -0.2 0.54 2.2 0.27 0.17 0.29 5A3430 0.6 plain
+    blob 0.21 0.07 2.82 0.13 0.09 0.14 7A3A30 0.6 plain
+    blob 0.54 0.08 2.16 0.14 0.1 0.16 5A3430 0.6 plain
+    blob -0.74 0.07 2.71 0.12 0.08 0.13 5A3430 0.6 plain
+    animal dog 0.6 0 -1 30 lie coat 2A2628
+    animal dog 0.8 0 0.5 -60 sit coat 2A2628
+
+shape CO_NAZCA_HUARANGO
+    # A low spreading huarango tree on the stony pampa with a little desert fox.
+    tube 0 0 0 -0.3 1.3 -0.6 0.22 6 5A4434
+    tube -0.1 0.5 -0.2 0.2 1.4 0.9 0.14 5 5A4434
+    blob -0.4 1.8 -1.0 1.5 0.6 1.5 6A7A38 leafy
+    blob 0.2 1.8 1.1 1.2 0.5 1.4 7A8A40 leafy
+    blob -0.2 2.1 0.1 1.1 0.45 1.2 6A7A38 leafy
+    animal fox 1.2 0 1.6 40 stand coat C8A878 E8E0D0
+    blob 1.61 0.11 -3.38 0.25 0.16 0.28 8A5A40 0.6 plain
+    blob 1.21 0.05 -2.08 0.12 0.08 0.14 8A5A40 0.6 plain
+    blob -0.69 0.09 -1.43 0.2 0.13 0.24 8A5A40 0.6 plain
+    blob 0.29 0.09 -1.03 0.2 0.13 0.22 8A5A40 0.6 plain
+    blob -0.38 0.08 0.18 0.17 0.11 0.2 8A5A40 0.6 plain
+    blob 1.62 0.11 0.79 0.25 0.16 0.29 8A5A40 0.6 plain
+    blob -0.83 0.08 1.14 0.17 0.11 0.2 8A5A40 0.6 plain
+    blob -0.13 0.05 2.12 0.11 0.07 0.13 8A5A40 0.6 plain
+    blob 1.41 0.07 3.04 0.16 0.11 0.19 8A5A40 0.6 plain
+
+shape CO_RAINBOW_MOUNTAIN_ALPACAS
+    # Alpacas in brown, white and black on the puna grass.
+    animal alpaca 0 0 -2.2 30 graze coat F0ECE4
+    animal alpaca -0.7 0 -0.4 -40 stand coat 8A5A38
+    animal alpaca 0.3 0 1.2 80 graze coat 2A2420
+    animal alpaca -0.4 0 2.6 -10 stand coat F0ECE4
+    fronds -0.84 0.08 0.28 7 0.48 -0.3 C0A450
+    fronds 0.33 0.08 0.8 7 0.41 -0.3 C0A450
+    fronds -1.56 0.08 2.16 7 0.46 -0.3 C0A450
+    fronds -0.85 0.08 3.17 7 0.51 -0.3 C0A450
+    fronds 1.08 0.08 -0.15 7 0.54 -0.3 C0A450
+    fronds -1.12 0.08 0.86 7 0.6 -0.3 C0A450
+    fronds 0.07 0.08 1.54 7 0.55 -0.3 C0A450
+    fronds -1.4 0.08 1.65 7 0.53 -0.3 C0A450
+    fronds -0.64 0.08 -3 7 0.59 -0.3 C0A450
+    fronds -0.09 0.08 1.4 7 0.6 -0.3 C0A450
+
+shape CO_BLACK_CANYON_BIGHORN
+    # Desert bighorn sheep on a ledge of dark brown rock.
+    tbox -0.51 0 -1.29 1.33 1.46 -0.57 0.75 -1.24 1.09 1.2 6A4434
+    tbox -0.26 0.75 -1.43 1.09 1.19 -0.19 1.52 -1.45 0.89 0.98 8A5A40
+    blob -0.4 1.52 -1.4 0.69 0.42 0.73 8A5A40 0.6 plain
+    blob 1.46 0.2 -1.75 0.37 0.26 0.4 6A4434 0.6 plain
+    blob -2.2 0.19 -1.98 0.35 0.24 0.38 8A5A40 0.6 plain
+    blob -2.01 0.16 -2.39 0.29 0.21 0.32 8A5A40 0.6 plain
+    tbox -0.47 0 1.49 1.21 1.33 -0.41 0.57 1.54 0.99 1.09 6A4434
+    blob -0.6 0.57 1.4 0.65 0.33 0.7 8A5A40 0.6 plain
+    blob 0.86 0.12 1.66 0.22 0.15 0.24 6A4434 0.6 plain
+    blob -2.07 0.17 1.59 0.3 0.21 0.33 8A5A40 0.6 plain
+    blob 0.05 0.15 2.74 0.27 0.19 0.3 8A5A40 0.6 plain
+    animal bighorn -0.4 1.55 -1.4 20 stand
+    animal bighorn 1.6 0 1.0 -40 graze
+
+shape CO_BLUEGRASS_MARE_FOAL
+    # A bay mare and her foal at a black plank fence.
+    cyl 1 0 -3.8 0.08 0.06 1.2 5 24201E
+    cyl 1 0 -1.27 0.08 0.06 1.24 5 24201E
+    cyl 1 0 1.27 0.08 0.06 1.28 5 24201E
+    cyl 1 0 3.8 0.08 0.06 1.2 5 24201E
+    tube 1 0.54 -3.8 1 0.54 3.8 0.05 4 24201E
+    tube 1 0.81 -3.8 1 0.81 3.8 0.05 4 24201E
+    tube 1 1.08 -3.8 1 1.08 3.8 0.05 4 24201E
+    animal horse -0.8 0 -0.8 70 graze coat 6A3A22 1E1410
+    animal horse -0.6 0 1.4 100 stand coat 8A5030 F0ECE0 scale 0.62
+
+shape CO_BONNEVILLE_COURSE_MARKERS
+    # Old speed course markers, black and orange boards on posts, with salt ridges.
+    cyl 0 0 -2.4 0.05 0.05 1.1 5 6A6A6A
+    box 0 1.25 -2.4 0.05 0.28 0.45 E8701E
+    box 0.06 1.25 -2.4 0.01 0.1 0.45 1E1E1E
+    cyl 0 0 2.4 0.05 0.05 1.1 5 6A6A6A
+    box 0 1.25 2.4 0.05 0.28 0.45 E8701E
+    box 0.06 1.25 2.4 0.01 0.1 0.45 1E1E1E
+    blob 0.3 0 -3 0.18 0.09 0.4 FAFAF6 0.5 plain
+    blob 0.3 0 -2.25 0.18 0.09 0.4 FAFAF6 0.5 plain
+    blob 0.3 0 -1.5 0.18 0.09 0.4 FAFAF6 0.5 plain
+    blob 0.3 0 -0.75 0.18 0.09 0.4 FAFAF6 0.5 plain
+    blob 0.3 0 0 0.18 0.09 0.4 FAFAF6 0.5 plain
+    blob 0.3 0 0.75 0.18 0.09 0.4 FAFAF6 0.5 plain
+    blob 0.3 0 1.5 0.18 0.09 0.4 FAFAF6 0.5 plain
+    blob 0.3 0 2.25 0.18 0.09 0.4 FAFAF6 0.5 plain
+    blob 0.3 0 3 0.18 0.09 0.4 FAFAF6 0.5 plain
+
+shape CO_BONNEVILLE_RAVENS
+    # Ravens picking about a tumbleweed on the crust.
+    blob -0.3 0.28 0 0.45 0.35 0.47 A8A488 leafy
+    blob -0.05 0.2 0.18 0.31 0.25 0.32 B8B498 leafy
+    animal gull 0.8 0 -0.8 30 stand coat 1A1A1E 1A1A1E
+    animal gull 1.1 0 0.7 -40 stand coat 1A1A1E 1A1A1E
+
+shape CO_CORN_BELT_DEER
+    # White-tailed deer in the dry grass at the edge of the corn.
+    fronds -0.84 0.08 0.27 7 0.87 -0.3 C8B458
+    fronds 0.33 0.08 0.75 7 0.75 -0.3 C8B458
+    fronds -1.56 0.08 2.02 7 0.83 -0.3 C8B458
+    fronds -0.85 0.08 2.97 7 0.91 -0.3 C8B458
+    fronds 1.08 0.08 -0.14 7 0.98 -0.3 C8B458
+    fronds -1.12 0.08 0.81 7 1.07 -0.3 C8B458
+    fronds 0.07 0.08 1.45 7 0.99 -0.3 C8B458
+    fronds -1.4 0.08 1.55 7 0.96 -0.3 C8B458
+    fronds -0.64 0.08 -2.81 7 1.07 -0.3 C8B458
+    fronds -0.09 0.08 1.31 7 1.08 -0.3 C8B458
+    fronds 0.69 0.08 2.53 7 0.88 -0.3 C8B458
+    fronds 0.96 0.08 -0.33 7 1.1 -0.3 C8B458
+    fronds 1.21 0.08 -2.42 7 0.78 -0.3 C8B458
+    fronds -0.91 0.08 2.79 7 0.9 -0.3 C8B458
+    animal deer 0.2 0 -1.4 30 stand
+    animal deer -0.3 0 0.8 -50 graze
+
+shape CO_ENCHANTED_HIGHWAY_PRAIRIE_DOGS
+    # A prairie dog town: little mounds with their lookouts.
+    cyl 0 0 -2 0.55 0.14 0.24 9 A88A64
+    cyl -0.8 0 0 0.55 0.14 0.24 9 A88A64
+    cyl 0.4 0 1.8 0.55 0.14 0.24 9 A88A64
+    animal prairiedog 0 0.24 -2 20 rear
+    animal prairiedog -0.8 0.24 0 -30 stand
+    animal prairiedog 1.0 0 0.6 60 sit
+    animal prairiedog 0.4 0.24 1.8 0 rear
+    fronds -0.84 0.08 0.27 7 0.34 -0.3 C0A858
+    fronds 0.33 0.08 0.75 7 0.29 -0.3 C0A858
+    fronds -1.56 0.08 2.02 7 0.32 -0.3 C0A858
+    fronds -0.85 0.08 2.97 7 0.35 -0.3 C0A858
+    fronds 1.08 0.08 -0.14 7 0.38 -0.3 C0A858
+    fronds -1.12 0.08 0.81 7 0.42 -0.3 C0A858
+    fronds 0.07 0.08 1.45 7 0.39 -0.3 C0A858
+    fronds -1.4 0.08 1.55 7 0.37 -0.3 C0A858
+    fronds -0.64 0.08 -2.81 7 0.42 -0.3 C0A858
+    fronds -0.09 0.08 1.31 7 0.42 -0.3 C0A858
+
+shape CO_NEW_ORLEANS_GATOR_LOG
+    # An alligator on a half sunk log among cypress knees, a heron waiting.
+    box 0 0.02 0 1.3 0.02 2.8 4A5A40 water
+    tube -0.2 0.16 -2.0 -0.2 0.16 2.0 0.22 7 5A4434
+    animal alligator -0.2 0.36 0 90 lie scale 0.8
+    animal heron 0.7 0.02 1.8 -30 stand
+    cyl -0.9 0 -2.2 0.14 0.03 0.4 6 7A5A40
+    cyl -0.9 0 -1.5 0.14 0.03 0.52 6 7A5A40
+    cyl -0.9 0 -0.8 0.14 0.03 0.64 6 7A5A40
+    cyl -0.9 0 -0.1 0.14 0.03 0.76 6 7A5A40
+    cyl -0.9 0 0.6 0.14 0.03 0.4 6 7A5A40
+    cyl -0.9 0 1.3 0.14 0.03 0.52 6 7A5A40
+    cyl -0.9 0 2 0.14 0.03 0.64 6 7A5A40
+
+shape CO_OKLAHOMA_WILD_TURKEYS
+    # Wild turkeys along a fence of bodark posts, a kite on the wire post, a bank of red earth.
+    cyl 0.6 0 -3.8 0.08 0.06 1.15 5 8A5A30
+    cyl 0.6 0 -1.27 0.08 0.06 1.19 5 8A5A30
+    cyl 0.6 0 1.27 0.08 0.06 1.23 5 8A5A30
+    cyl 0.6 0 3.8 0.08 0.06 1.15 5 8A5A30
+    tube 0.6 0.52 -3.8 0.6 0.52 3.8 0.01 3 6A6460
+    tube 0.6 0.78 -3.8 0.6 0.78 3.8 0.01 3 6A6460
+    tube 0.6 1.03 -3.8 0.6 1.03 3.8 0.01 3 6A6460
+    animal kite 0.6 1.18 -1.6 30 perch
+    animal turkey -0.8 0 0.2 -20 graze
+    animal turkey -1.2 0 1.6 60 stand
+    tbox -1.96 0 -1.2 0.77 0.84 -1.94 0.32 -1.2 0.63 0.69 B05030
+    blob -2 0.32 -1.2 0.42 0.21 0.45 C06038 0.6 plain
+    blob -1.11 0.08 -1.52 0.15 0.11 0.17 B05030 0.6 plain
+    blob -1.17 0.07 -1.65 0.13 0.09 0.14 C06038 0.6 plain
+    blob -1.06 0.08 -1.22 0.15 0.11 0.17 C06038 0.6 plain
+
+shape CO_WHEAT_PHEASANTS
+    # Ring-necked pheasants and a patch of wild sunflowers at the field corner.
+    cyl -0.8 0 -2 0.04 0.03 1.2 4 5A8A30
+    blob -0.72 1.25 -2 0.08 0.2 0.2 F8C820 plain
+    cyl -0.3 0 -1.55 0.04 0.03 1.4 4 5A8A30
+    blob -0.22 1.45 -1.55 0.08 0.2 0.2 F8C820 plain
+    cyl -0.55 0 -1.1 0.04 0.03 1.6 4 5A8A30
+    blob -0.47 1.65 -1.1 0.08 0.2 0.2 F8C820 plain
+    cyl -0.8 0 -0.65 0.04 0.03 1.2 4 5A8A30
+    blob -0.72 1.25 -0.65 0.08 0.2 0.2 F8C820 plain
+    cyl -0.3 0 -0.2 0.04 0.03 1.4 4 5A8A30
+    blob -0.22 1.45 -0.2 0.08 0.2 0.2 F8C820 plain
+    cyl -0.55 0 0.25 0.04 0.03 1.6 4 5A8A30
+    blob -0.47 1.65 0.25 0.08 0.2 0.2 F8C820 plain
+    cyl -0.8 0 0.7 0.04 0.03 1.2 4 5A8A30
+    blob -0.72 1.25 0.7 0.08 0.2 0.2 F8C820 plain
+    cyl -0.3 0 1.15 0.04 0.03 1.4 4 5A8A30
+    blob -0.22 1.45 1.15 0.08 0.2 0.2 F8C820 plain
+    cyl -0.55 0 1.6 0.04 0.03 1.6 4 5A8A30
+    blob -0.47 1.65 1.6 0.08 0.2 0.2 F8C820 plain
+    animal pheasant 0.5 0 -0.8 30 graze
+    animal pheasant 0.8 0 0.8 -40 stand
+
+shape CO_PLATTE_RIVER_SANDHILL_CRANES
+    # Grey sandhill cranes standing in the shallows of the braided river.
+    box 0 0.02 0 1.6 0.02 3.2 8AA0A8 water
+    box -0.5 0.05 -1.0 0.6 0.04 1.0 C8B488
+    animal crane 0.3 0 -2 30 graze coat 9A968E 8A2A20
+    animal crane -0.4 0 -0.8 -40 stand coat 9A968E 8A2A20
+    animal crane 0.6 0 0.6 90 walk coat 9A968E 8A2A20
+    animal crane 0 0 2 10 graze coat 9A968E 8A2A20
+    fronds -1 0.08 0.28 7 0.68 -0.3 B8A458
+    fronds 0.39 0.08 0.8 7 0.58 -0.3 B8A458
+    fronds -1.85 0.08 2.16 7 0.64 -0.3 B8A458
+    fronds -1.01 0.08 3.17 7 0.71 -0.3 B8A458
+    fronds 1.28 0.08 -0.15 7 0.76 -0.3 B8A458
+    fronds -1.33 0.08 0.86 7 0.83 -0.3 B8A458
+    fronds 0.09 0.08 1.54 7 0.77 -0.3 B8A458
+    fronds -1.66 0.08 1.65 7 0.75 -0.3 B8A458
+
+shape CO_PLATTE_RIVER_OREGON_RUTS
+    # A broken wagon wheel and yucca where the emigrant trail ran.
+    wheel 0 0.6 -0.6 0.6 6A4A30
+    tube 0 0.3 0.4 0.3 0.1 1.8 0.06 4 6A4A30
+    fronds -0.6 0.3 1.6 9 0.8 -0.45 7A9060
+    cyl -0.6 0 1.6 0.06 0.04 1.4 5 7A9060
+    spire -0.6 1.33 1.6 0.17 0.6 7 F0ECD8
+    fronds -0.8 0.24 -2 9 0.64 -0.45 7A9060
+    cyl -0.8 0 -2 0.05 0.03 1.12 5 7A9060
+    spire -0.8 1.06 -2 0.14 0.48 7 F0ECD8
+    tbox -1.41 0 0.43 0.61 0.68 -1.41 0.37 0.45 0.5 0.55 C8B494
+    blob -1.4 0.37 0.4 0.36 0.18 0.38 B8A080 0.6 plain
+    blob -0.65 0.08 0.1 0.14 0.1 0.15 C8B494 0.6 plain
+    blob -1.47 0.09 -0.41 0.16 0.11 0.17 B8A080 0.6 plain
+    blob -0.88 0.05 -0.22 0.1 0.07 0.11 B8A080 0.6 plain
+
+shape CO_WHITE_MOUNTAINS_BROOK_BEAR
+    # A cold brook over rounded granite with a young black bear fishing.
+    box 0 0.03 0 0.7 0.03 3.4 6A98B0 water
+    tbox 1.11 0 -2 0.6 0.66 1.11 0.26 -2 0.49 0.54 9A9A9A
+    blob 1.1 0.26 -2 0.33 0.17 0.35 B0AEA8 0.6 plain
+    blob 1.82 0.06 -2.18 0.12 0.08 0.13 9A9A9A 0.6 plain
+    blob 0.4 0.07 -1.76 0.13 0.09 0.15 B0AEA8 0.6 plain
+    blob 0.55 0.09 -1.5 0.16 0.11 0.17 B0AEA8 0.6 plain
+    tbox -1.29 0 -0.31 0.86 0.95 -1.33 0.46 -0.26 0.71 0.77 9A9A9A
+    blob -1.2 0.46 -0.4 0.48 0.24 0.51 B0AEA8 0.6 plain
+    blob -2.23 0.11 -0.74 0.19 0.14 0.21 9A9A9A 0.6 plain
+    blob -2.24 0.1 -0.69 0.19 0.13 0.2 B0AEA8 0.6 plain
+    blob -0.21 0.09 -0.84 0.16 0.11 0.17 B0AEA8 0.6 plain
+    tbox 0.97 0 1.78 0.42 0.46 0.96 0.28 1.76 0.34 0.38 9A9A9A
+    blob 1 0.28 1.8 0.27 0.14 0.29 B0AEA8 0.6 plain
+    blob 0.44 0.07 2.03 0.13 0.09 0.14 9A9A9A 0.6 plain
+    blob 0.57 0.04 2.22 0.07 0.05 0.08 B0AEA8 0.6 plain
+    blob 0.94 0.05 2.4 0.09 0.06 0.1 B0AEA8 0.6 plain
+    animal blackbear -0.2 0.04 1.0 30 stand scale 0.8
+    blob -1.5 0.43 2.6 0.7 0.55 0.73 2E5A2A leafy
+    blob -1.11 0.32 2.88 0.48 0.39 0.49 3A6A30 leafy

@@ -64,6 +64,13 @@ place NEUQUEN | LANIN | ARGENTINA | MORNING | NEUQUEN
     scatter OW_MAPUCHE_LOOM 0.004 5 14 1 1
     scatter OW_ROSEHIP_BUSHES 0.006 3 25 1 1
     scatter OW_RIVER_ANGLERS 0.004 9 40 1 1
+    # --- Country (package 101)
+    p GRASS_TUFT 0.12 2 60 0.8 1.4 c B8A858
+    p SHRUB 0.04 4 60 1.0 1.8 c 5B6937
+    p ROCK 0.02 5 80
+    p FLOWER_BUSH 0.008 6 40 0.5 0.8 c F0C820
+    scatter CO_NEUQUEN_SHEEP_POSTS 0.006 9 30 1 1
+    # --- end of country
 
 place SAN_JUAN_AR | VALLE DE LA LUNA | ARGENTINA | DESERT | SAN JUAN
     land C8B898 BCAC8C B8A888
@@ -82,6 +89,13 @@ place SAN_JUAN_AR | VALLE DE LA LUNA | ARGENTINA | DESERT | SAN JUAN
     scatter OW_STONE_BALLS 0.006 7 28 1 1
     scatter OW_MELON_STALL 0.004 3 6 1 1
     scatter OW_DINOSAUR_MODEL 0.002 8 14 1 1
+    # --- Country (package 101)
+    p SHRUB 0.035 4 60 1.0 1.8 c 808049
+    p GRASS_TUFT 0.02 2 40 0.4 0.7 c B8A870
+    p CACTUS 0.006 14 80
+    p ROCK 0.01 5 60
+    scatter CO_SAN_JUAN_GUANACOS 0.005 9 35 1 1
+    # --- end of country
 
 place TALAMPAYA | TALAMPAYA | ARGENTINA | DESERT | LA RIOJA
 park canyon
@@ -129,6 +143,13 @@ place CATAMARCA | CATAMARCA PUNA | ARGENTINA | ALPINE | CATAMARCA
     scatter OW_PONCHO_WEAVER 0.004 4 12 1 1
     scatter OW_WALNUT_DRYING 0.004 6 18 1 1
     scatter OW_PUNA_LAGOON 0.004 14 50 1 1
+    # --- Country (package 101)
+    p GRASS_TUFT 0.06 2 50 0.5 0.9 c C8A848
+    p SHRUB 0.015 4 60 1.0 1.8 c 787345
+    p ROCK 0.015 5 80
+    p CACTUS 0.005 12 90
+    scatter CO_CATAMARCA_APACHETA 0.004 10 40 1 1
+    # --- end of country
 
 place TUCUMAN | TUCUMAN | ARGENTINA | MIST | TUCUMAN
     fog 0.0024
@@ -188,6 +209,14 @@ place CORDOBA_AR | SIERRAS DE CORDOBA | ARGENTINA | MORNING | CORDOBA
     scatter OW_PIRCA_PEN 0.005 9 30 1 1
     scatter OW_ALFAJOR_STALL 0.003 3 6 1 1
     scatter OW_SALAMI_STALL 0.003 3 6 1 1
+    # --- Country (package 101)
+    fields 0.3 6A8A30 B8A048 9A6A40
+    p GRASS_TUFT 0.07 2 60 0.9 1.6 c C8B058
+    p BROADLEAF 0.025 9 140
+    p ROCK 0.025 4 70
+    p PINE 0.004 20 140
+    scatter CO_CORDOBA_GRANITE_RHEAS 0.005 10 40 1 1
+    # --- end of country
 
 place SAN_LUIS_AR | SAN LUIS | ARGENTINA | GOLDEN | SAN LUIS
     land A8A060 9C9458 A89A6A
@@ -207,6 +236,12 @@ place SAN_LUIS_AR | SAN LUIS | ARGENTINA | GOLDEN | SAN LUIS
     scatter OW_GOLD_PANNERS 0.004 8 24 1 1
     scatter OW_GREEN_ONYX_STALL 0.004 3 6 1 1
     scatter OW_RED_STONE_GUANACOS 0.004 10 35 1 1
+    # --- Country (package 101)
+    fields 0.15 8A9A38 C0A848 A87048
+    p GRASS_TUFT 0.03 2 50 0.8 1.3 c C8AC50
+    p BROADLEAF 0.015 10 120
+    p DEAD_TREE 0.003 14 80
+    # --- end of country
 
 place LA_PAMPA | LA PAMPA | ARGENTINA | GOLDEN | LA PAMPA
     land B8A868 AC9C60 B8A870
@@ -227,6 +262,12 @@ place LA_PAMPA | LA PAMPA | ARGENTINA | GOLDEN | LA PAMPA
     scatter OW_RED_DEER_STAG 0.005 10 40 1 1
     scatter OW_PAMPA_WATER_TANK 0.004 10 35 1 1
     scatter OW_SALT_SCRAPE 0.002 14 40 1 1
+    # --- Country (package 101)
+    p GRASS_TUFT 0.2 2 90 0.9 1.6 c D0B060
+    p SHRUB 0.02 8 90 1.0 2 c 697933
+    p BROADLEAF 0.008 20 160
+    scatter CO_LA_PAMPA_HORNEROS 0.006 8 30 1 1
+    # --- end of country
 
 place SANTA_FE_AR | ROSARIO | ARGENTINA | MORNING | SANTA FE
     town
@@ -267,6 +308,14 @@ place ENTRE_RIOS | ENTRE RIOS | ARGENTINA | MORNING | ENTRE RIOS
     scatter OW_ORANGE_NETS 0.005 3 6 1 1
     scatter OW_POULTRY_SHEDS 0.003 25 60 1 1
     scatter OW_RIVER_CATCH_SELLER 0.004 4 9 1 1
+    # --- Country (package 101)
+    fields 0.35 7AA040 D8C060 6A8A30
+    p GRASS_TUFT 0.1 2 40 1.0 1.7 c 6A9A40
+    p EUCALYPTUS 0.025 14 130
+    p SHRUB 0.02 4 50 1.0 1.8 c 446A2D
+    p REEDS 0.006 14 90
+    scatter CO_ENTRE_RIOS_CAPYBARAS 0.005 10 30 1 1
+    # --- end of country
 
 place CORRIENTES | ESTEROS DEL IBERA | ARGENTINA | HAZE | CORRIENTES
     hills 2 0 0 0.7

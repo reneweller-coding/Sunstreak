@@ -1153,3 +1153,60 @@ p | BROADLEAF | place:SULAWESI, YOGYAKARTA | rain tree | 0.3
 p | BROADLEAF | place:SULAWESI, YOGYAKARTA | kapok | 0.1
 p | BROADLEAF | place:INLE_LAKE | rain tree | 0.5
 p | BROADLEAF | place:INLE_LAKE | mango | 0.5
+# --- Country (package 101, part 2)
+p | CACTUS | place:CATAMARCA | organ pipe | 1
+p | BROADLEAF | place:CORDOBA_AR | calden | 0.3
+p | BROADLEAF | place:CORDOBA_AR | quebracho | 0.4
+p | BROADLEAF | place:CORDOBA_AR | willow | 0.3
+p | PINE | place:CORDOBA_AR | aleppo pine | 1
+p | BROADLEAF | place:LA_PAMPA | calden | 1
+p | CACTUS | place:SAN_JUAN_AR | organ pipe | 1
+p | BROADLEAF | place:SAN_LUIS_AR | calden | 0.5
+p | BROADLEAF | place:SAN_LUIS_AR | quebracho | 0.5
+p | BROADLEAF | place:JERICOACOARA | cashew | 1
+p | BROADLEAF | place:MATO_GROSSO | quebracho | 0.5
+p | BROADLEAF | place:MATO_GROSSO | yellow ipe | 0.5
+p | PALM | place:MATO_GROSSO | buriti | 1
+p | BROADLEAF | place:NATAL_DUNES | cashew | 1
+p | CACTUS | place:NATAL_DUNES | organ pipe | 1
+p | BROADLEAF | place:SAO_FRANCISCO_RIVER | mango | 0.6
+p | BROADLEAF | place:SAO_FRANCISCO_RIVER | cashew | 0.4
+p | CACTUS | place:SAO_FRANCISCO_RIVER | organ pipe | 1
+p | BUSH | place:PEI_SHORE | elder | 1
+p | BROADLEAF | place:PRAIRIES | aspen | 1
+p | BUSH | place:PRAIRIES | hazel | 1
+p | CACTUS | place:ATACAMA | organ pipe | 1
+p | BROADLEAF | place:CHILOE | lenga | 1
+p | BUSH | place:CHILOE | hazel | 0.6
+p | BUSH | place:CHILOE | rhododendron | 0.2
+p | BUSH | place:CHILOE | elder | 0.2
+p | PALM | place:EASTER_ISLAND | coconut palm | 1
+p | FLOWER_BUSH | place:KOTOR | oleander | 0.6
+p | FLOWER_BUSH | place:KOTOR | bougainvillea | 0.4
+p | SHRUB | place:AMALFI | mastic | 0.6
+p | SHRUB | place:AMALFI | broom bush | 0.4
+p | SHRUB | place:ATLANTIC_ROAD | juniper | 1
+p | BUSH | place:SPIS | hazel | 0.4
+p | BUSH | place:SPIS | blackthorn | 0.3
+p | BUSH | place:SPIS | elder | 0.3
+p | SHRUB | place:EXTREMADURA | mastic | 0.6
+p | SHRUB | place:EXTREMADURA | broom bush | 0.4
+p | BROADLEAF | place:COLIMA | mango | 0.6
+p | BROADLEAF | place:COLIMA | ceiba | 0.2
+p | BROADLEAF | place:COLIMA | flame tree | 0.2
+p | PALM | place:COLIMA | coconut palm | 0.7
+p | PALM | place:COLIMA | royal palm | 0.3
+p | CACTUS | place:MORELOS | organ pipe | 1
+p | BROADLEAF | place:CORN_BELT | oak | 0.5
+p | BROADLEAF | place:CORN_BELT | ash | 0.3
+p | BROADLEAF | place:CORN_BELT | willow | 0.2
+p | BUSH | place:ENCHANTED_HIGHWAY | sagebrush | 1
+p | BROADLEAF | place:OKLAHOMA_PLAINS | oak | 0.6
+p | BROADLEAF | place:OKLAHOMA_PLAINS | willow | 0.2
+p | BROADLEAF | place:OKLAHOMA_PLAINS | ash | 0.2
+p | BROADLEAF | place:WHEAT | poplar | 0.5
+p | BROADLEAF | place:WHEAT | willow | 0.2
+p | BROADLEAF | place:WHEAT | ash | 0.3
+p | BROADLEAF | place:PLATTE_RIVER | poplar | 0.6
+p | BROADLEAF | place:PLATTE_RIVER | willow | 0.4
+p | BUSH | place:PLATTE_RIVER | dwarf willow | 1

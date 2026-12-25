@@ -90,6 +90,17 @@ place AMALFI | AMALFI COAST | ITALY | NOON | CAMPANIA
     floating
     p SAILBOAT 0.01 60 250
     floating
+    # --- Country (package 101)
+    fields 0.15 3A6A2A 6A8A3A A8785A
+    p GRASS_TUFT 0.05 2 30 0.6 1.0 c 8A9448
+    p SHRUB 0.035 4 50 1.0 2
+    p OLIVE 0.02 10 70
+    p PRICKLY_PEAR 0.012 6 50
+    p FLOWER_BUSH 0.03 3 20 0.6 1.0
+    p AGAVE 0.008 6 40
+    scatter CO_AMALFI_LEMON_PERGOLA 0.008 8 20 1 1
+    scatter CO_AMALFI_MULE_STEPS 0.004 8 14 1 1
+    # --- end of country
 
 place SICILY | SICILY | ITALY | NOON | SICILY
     peak broad -10 28 11 4A424C F4F6FA 0.72 smoke

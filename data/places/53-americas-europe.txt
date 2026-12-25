@@ -57,6 +57,16 @@ place CHILOE | CHILOE | CHILE | RAIN | LOS LAGOS
     c E8D8B8 6A6A70
     p HOUSEBOAT 0.01 10 60
     floating
+    # --- Country (package 101)
+    fields 0.3 5A8A38 8AA050 7A5A40
+    p GRASS_TUFT 0.14 2 40 0.9 1.6 c 4E8A38
+    p BROADLEAF 0.06 12 120
+    p BUSH 0.05 4 60 1.0 2
+    p SHEEP 0.02 10 90
+    p FERN 0.04 3 40
+    scatter CO_CHILOE_SHINGLE_FENCE 0.006 9 26 1 1
+    scatter CO_CHILOE_POTATO_HARVEST 0.005 8 18 1 1
+    # --- end of country
 
 place LAS_LAJAS | LAS LAJAS | COLOMBIA | MIST | NARINO
     fog 0.003

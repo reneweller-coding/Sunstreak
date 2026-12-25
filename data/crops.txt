@@ -1771,3 +1771,30 @@ potatoes | region:AFGHANISTAN/BAMIYAN | 6-9 | potatoes | 0.45
 rapeseed | region:CHINA/INNER MONGOLIA | 7-8 | rapeseed | 0.30
 peanuts | region:MYANMAR/MANDALAY | 7-11 | peanuts | 0.20
 cotton | region:TURKEY/AEGEAN | 9-10 | cotton | 0.25
+# --- Country (package 101, part 2)
+lakeside onions | place:PINK_LAKE | all | onions | 0.60
+homestead maize | place:WILD_COAST | 11-4 | maize | 0.70
+valley peanuts | place:CORDOBA_AR | 11-4 | peanuts | 0.30
+river rice | place:ENTRE_RIOS | 11-3 | rice | 0.25
+mountain coffee | place:ESPIRITO_SANTO | all | coffee_bushes | 0.70
+river sugar cane | place:SAO_FRANCISCO_RIVER | all | sugar_cane | 0.45
+flooded rice | place:SAO_FRANCISCO_RIVER | all | rice | 0.25
+island potatoes | place:PEI_SHORE | 6-9 | potatoes | 0.55
+native potatoes | place:CHILOE | 10-3 | potatoes | 0.60
+rough grazing | place:PEAK_DISTRICT | all | meadow | 1.0
+hay meadows | place:YORKSHIRE_DALES | all | meadow | 1.0
+polder maize | place:MONT_SAINT_MICHEL | 7-9 | maize | 0.35
+lakeside apples | place:LAKE_OHRID | 8-10 | apples | 0.35
+upland saffron | place:ABRUZZO | 10-11 | saffron | 0.30
+terrace lemons | place:AMALFI | all | lemons | 0.70
+hill almonds | place:ARAGON | all | almonds | 0.30
+vera tobacco | place:EXTREMADURA | 6-9 | tobacco | 0.30
+field lemons | place:MURCIA | all | lemons | 0.25
+field melons | place:MURCIA | 5-8 | melons | 0.25
+bardenas grain | place:NAVARRA | 3-6 | wheat_green | 1.0
+bardenas stubble | place:NAVARRA | 7-2 | stubble | 1.0
+lime groves | place:COLIMA | all | lemons | 0.40
+cane of the valley | place:COLIMA | all | sugar_cane | 0.30
+highland apples | place:DURANGO | 7-9 | apples | 0.25
+bean rows | place:DURANGO | 7-10 | potatoes | 0.25
+burley tobacco | place:BLUEGRASS | 6-9 | tobacco | 0.45
