@@ -3354,7 +3354,10 @@ CarInput Game::autopilot( bool assist ) const
             follow = std::min( follow, r.m_speed + static_cast<float>( gap ) * 0.4f - 1.0f );
     }
     if ( overtaker ) follow = std::min( follow, 18.0f );
-    const float want = std::min( vMax, std::max( 0.0f, follow ) );
+    // Testing a ride in a pack: its lane and its pace, neither braking for the machine ahead nor going past it.
+    const float pace = assist ? 0.0f : m_traffic.ridePace();
+    if ( pace > 0.0f ) targetX = seg.laneX( current );
+    const float want = std::min( vMax, pace > 0.0f ? pace : std::max( 0.0f, follow ) );
 
     CarInput in;
     in.m_throttle = m_car.m_speed < want ? 1.0f : 0.0f;
@@ -3362,7 +3365,7 @@ CarInput Game::autopilot( bool assist ) const
     const float steerMax = std::max( 1.0f, steerLimit( m_car.m_speed, m_car.m_spec.m_topSpeed ) * grip );
     const float feed = m_car.m_drift / steerMax;
     in.m_steer = clampf( feed + ( targetX - m_car.m_x ) * 0.22f - ( m_car.m_vx - m_car.m_drift ) * 0.04f, -1.0f, 1.0f );
-    in.m_boost = maxK < 0.0015f && m_car.m_boostTank > 0.35f && m_car.m_speed > 45.0f;
+    in.m_boost = pace <= 0.0f && maxK < 0.0015f && m_car.m_boostTank > 0.35f && m_car.m_speed > 45.0f;
     // Testing a collision: once it has happened the car stops, so that one sees what follows.
     if ( !assist && m_crashTest &&
          ( !m_traffic.m_riders.empty() ||
