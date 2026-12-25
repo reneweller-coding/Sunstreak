@@ -1104,3 +1104,18 @@ outfit region:IRAN/BAKHTIARI | traditional | 40 | m | coat trousers | kufi:0.9 |
 outfit region:IRAN/HORMOZGAN | traditional | 65 | f | longdress shawl | headscarf:1.0 | basket:0.1 | top=2A6A8A,8A2A5A,3A7A5A,C86A2A accent=A8202A,1E1E24 head=C8305A,1E1E24,2A5A9A
 outfit region:IRAN/HORMOZGAN | traditional | 35 | m | robe | kufi:0.6 turban:0.2 | - | top=ECE8DC,C8D0D8,B8A888 head=E8E4D8
 outfit region:IRAN/GILAN | traditional | 20 | f | shirt longskirt vest sash | headscarf:1.0 | basket:0.2 | top=C83A4A,2A7AA8,E8A030 bottom=A82A3A,2A6A4A,C86A2A accent=1E1E2A,E8E4D8 head=E8E4D8,C83A5A
+# --- Regions A
+outfit region:KENYA/LODWAR | traditional | 45 | f | longdress vest | - | stick:0.1 jerrycan:0.1 | top=7A2A2A,2A3A6A,A83A2A,3A3A3A accent=E8C040,C8302A,E8E4D8
+outfit region:KENYA/LODWAR | traditional | 35 | m | shuka | hat:0.3 | stick:0.6 | top=2A3A6A,6A2A2A,3A6A5A accent=C8302A,E8E4D8 head=3A2A1A
+outfit region:TANZANIA/LINDI | traditional | 40 | f | longdress | headscarf:0.9 | basket:0.1 bundle:0.06 | top=C83A2A,2A5AA8,3A8A5A,D8A030 accent=E8E4D8,1E1E24 head=C83A2A,2A5AA8,D8A030,1E1E24
+outfit region:TANZANIA/LINDI | traditional | 30 | m | robe | kufi:0.8 | - | top=ECE8DC,F2F0E8 accent=8A5A3A head=ECE8DC,F2F0E8
+outfit region:KENYA/KILIFI | traditional | 35 | f | shirt wrap | headscarf:0.7 | basket:0.1 jerrycan:0.08 | top=D8402A,E8A030,2A8AC8 bottom=C83A2A,2A5AA8,D8A030,E8E4D8 accent=D8A030 head=C83A2A,2A5AA8,D8A030
+outfit region:KENYA/KERICHO | farmer | 1 | any | shirt trousers apron | hat:0.4 headscarf:0.4 | basket:0.8 | top=3A8A5A,8A3A4A,2A5AA8 bottom=2A2A30,3A4A6A accent=4A6A4A,2E6A44
+
+# --- Regions B
+outfit region:MADAGASCAR/VAKINANKARATRA,FIANARANTSOA | traditional | 35 | any | shirt trousers shawl | straw:0.8 | basket:0.1 bundle:0.08 | top=E8E4D8,5A8AA8,8A3A4A bottom=3A4A6A,6A5A44 accent=E8E4D8,C83A2A,2A3A8A,E8C040 head=C8A860,B89850
+outfit region:MADAGASCAR/ANDROY | traditional | 45 | m | tunic wrap | turban:0.3 hat:0.3 | stick:0.7 | top=6A4A38,2A2A6A,8A2A2A bottom=2A2A6A,6A2A2A,E8E4D8 accent=E8E4D8 head=E8E4D8,2A3A8A
+outfit region:MADAGASCAR/DIANA | traditional | 40 | f | shirt wrap shawl | headscarf:0.4 | basket:0.1 | top=D8402A,E86AA0,2A8AC8,F0D040 bottom=D8402A,E86AA0,2A8AC8,3AA860 accent=F0D040,E8E4D8 head=D8402A,2A8AC8
+outfit region:UGANDA/MOROTO | traditional | 55 | m | shuka | hat:0.5 | stick:0.8 | top=2A3A8A,8A2A2A,3A6A4A,4A3A6A accent=C8302A,E8E4D8 head=2A2A2A,8A2A2A
+outfit region:UGANDA/MOROTO | traditional | 45 | f | sleeveless longskirt | - | jerrycan:0.1 basket:0.1 | top=8A2A2A,2A3A6A,3A3A3A bottom=8A2A2A,2A3A6A,3A6A4A accent=E8C040,C8302A,2A8AC8
+outfit region:UGANDA/MASAKA | traditional | 30 | f | longdress sash | - | bag:0.1 basket:0.06 | top=D8402A,E8A030,2A8AC8,3AA860,8A4AC8 accent=D8A030,E8E4D8,2A2A30

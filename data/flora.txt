@@ -817,3 +817,22 @@ bloom | country:SWITZERLAND, AUSTRIA | b890e8@4-4 | 0.3 | above=900
 bloom | country:SWITZERLAND, AUSTRIA | 2a48c8@6-7 | 0.2 | above=900
 bloom | country:KAZAKHSTAN | d83028@4-4 | 0.3
 bloom | country:KAZAKHSTAN | f0c820@4-4 | 0.2
+
+# --- Regions A
+p | ACACIA | place:NAIVASHA | fever tree | 1
+p | ACACIA | place:MAASAI_STEPPE, place:TURKANA | umbrella thorn | 1
+p | PALM | place:TURKANA | doum palm | 1
+p | PALM | place:KILWA_COAST, place:KILIFI_COAST | coconut palm | 1
+p | BROADLEAF | place:KILWA_COAST, place:KILIFI_COAST | cashew | 1
+
+# --- Regions B
+p | PALM | place:VANILLA_COAST | travellers palm | 0.6
+p | PALM | place:VANILLA_COAST | coconut palm | 0.4
+p | PALM | place:PANGALANES | raffia palm | 0.4
+p | PALM | place:PANGALANES | travellers palm | 0.4
+p | PALM | place:PANGALANES | coconut palm | 0.3
+p | BROADLEAF | place:WEST_NILE | mango | 0.7
+p | BROADLEAF | place:WEST_NILE | shea tree | 0.3
+p | BROADLEAF | place:NOSY_BE, place:BUGANDA | mango | 0.6
+p | BROADLEAF | place:NOSY_BE | frangipani | 0.2
+p | ACACIA | place:KARAMOJA | umbrella thorn | 1

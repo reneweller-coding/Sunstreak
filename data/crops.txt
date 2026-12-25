@@ -696,3 +696,47 @@ hazel gardens | place:SHEKI | all | hazel | 0.25
 sheki walnuts | place:SHEKI | all | walnuts | 0.15
 apricot orchards | place:SYUNIK | 5-7 | peaches | 0.10
 syunik wheat | place:SYUNIK | 6-8 | wheat | 0.35
+# --- Regions A
+potatoes | place:MBEYA_HIGHLANDS | 1-5 | potatoes | 0.9
+tea | place:MBEYA_HIGHLANDS | all | tea | 0.3
+young potatoes and beans | place:MBEYA_HIGHLANDS | 11-12 | potatoes | 0.6
+bananas | place:KAGERA | all | bananas | 1.0
+coffee | place:KAGERA | all | coffee_bushes | 0.5
+sunflowers | place:MAASAI_STEPPE | 3-5 | sunflowers | 1.0
+dry sunflowers | place:MAASAI_STEPPE | 6-7 | sunflowers_dry | 0.6
+millet | place:MAASAI_STEPPE | 2-5 | millet | 0.5
+vines | place:MAASAI_STEPPE | all | vines | 0.25
+sesame in flower | place:KILWA_COAST | 3-5 | flax | 0.8
+cassava | place:KILWA_COAST, place:KILIFI_COAST | all | cassava | 0.6
+young cotton | place:SUKUMALAND | 1-4 | soya | 0.9
+cotton | place:SUKUMALAND | 5-8 | cotton | 1.0
+rice | place:SUKUMALAND | 2-4 | rice | 0.35
+ripe rice | place:SUKUMALAND | 5-6 | rice_gold | 0.35
+tea | place:KERICHO | all | tea | 1.0
+coffee | place:MOUNT_KENYA | all | coffee_bushes | 0.8
+tea | place:MOUNT_KENYA | all | tea | 0.4
+cabbages | place:MOUNT_KENYA, place:NAIVASHA | all | cabbages | 0.35
+napier grass | place:MOUNT_KENYA | all | sugar_cane | 0.35
+sisal | place:KILIFI_COAST | all | sisal | 0.8
+roses | place:NAIVASHA | all | roses | 0.6
+alfalfa | place:NAIVASHA | all | alfalfa | 0.3
+
+# --- Regions B
+potatoes and vegetables | place:ANTSIRABE | 6-10 | potatoes | 0.3
+cabbages | place:ANTSIRABE | 6-10 | cabbages | 0.2
+vines | place:BETSILEO | all | vines | 0.15
+cassava | place:ANDROY | all | cassava | 0.8
+millet | place:ANDROY | 2-5 | millet | 0.5
+vanilla | place:VANILLA_COAST | all | coffee_bushes | 0.5
+coffee | place:NOSY_BE | all | coffee_bushes | 0.2
+cane | place:NOSY_BE | all | sugar_cane | 0.5
+bananas | place:VANILLA_COAST, place:NOSY_BE, place:PANGALANES | all | bananas | 0.3
+sorghum | place:KARAMOJA | 6-10 | sorghum | 1.0
+bananas | place:BUGANDA | all | bananas | 1.0
+coffee | place:BUGANDA | all | coffee_bushes | 0.5
+cassava | place:BUGANDA, place:WEST_NILE | all | cassava | 0.5
+tobacco | place:WEST_NILE | 6-9 | tobacco | 0.8
+millet | place:WEST_NILE | 7-10 | millet | 0.6
+simsim | place:WEST_NILE | 9-11 | flax | 0.4
+tea | place:MULANJE | all | tea | 1.0
+pineapples | place:MULANJE | all | pineapples | 0.2

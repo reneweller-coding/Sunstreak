@@ -280,3 +280,11 @@ IRRIGATION_CANAL | place:NILE_DELTA | all | any | 0.20 | edge
 
 # --- Regions J
 QVEVRI_JARS | place:KAKHETI | all | any | 0.03 | edge
+# --- Regions A
+VINYL_GREENHOUSES | place:NAIVASHA | all | any | 0.6 | cover
+MATS_MAIZE | place:MBEYA_HIGHLANDS, place:SUKUMALAND | 5-8 | any | 0.25 | edge
+HERD_ZEBU | place:MAASAI_STEPPE, place:SUKUMALAND | all | any | 0.3 | edge
+
+# --- Regions B
+HERD_ZEBU | place:ANDROY, place:KARAMOJA | all | any | 0.4 | edge
+HERD_ANKOLE | place:BUGANDA | all | any | 0.15 | edge

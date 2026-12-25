@@ -114,3 +114,12 @@ crop duster | region:USA/KANSAS, NEBRASKA, TEXAS, CALIFORNIA, country:ARGENTINA,
 field work | fleet:LATIN, fleet:ARABIA, fleet:AFRICA, fleet:ISLANDS | 2-5,9-11 | ploughed | 0.25 | old_tractor+plough
 field work | fleet:SOUTH_ASIA | 4-5,10-12 | ploughed, stubble | 0.3 | old_tractor+plough
 fetching | all | all | stubble, meadow, ploughed, pasture | 0.06 | old_tractor+trailer
+
+# --- Regions A
+tea picking | place:KERICHO | all | tea | 0.6 | pickers 4A6A4A
+ox plough | place:SUKUMALAND, place:MBEYA_HIGHLANDS | 10-12 | ploughed | 0.5 | ox_plough
+cotton by hand | place:SUKUMALAND | 6-8 | cotton | 0.5 | pickers D8CCA4
+
+# --- Regions B
+tea picking | place:MULANJE | all | tea | 0.5 | pickers 4A6A4A
+ox plough | place:ANTSIRABE, place:BETSILEO | 10-12 | rice_flooded, ploughed | 0.3 | ox_plough

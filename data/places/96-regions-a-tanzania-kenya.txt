@@ -1,101 +1,245 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-a.txt).
 
 place MBEYA_HIGHLANDS | MBEYA HIGHLANDS | TANZANIA | MORNING | MBEYA
-    land 6A9448 5E883E 8A8E50
+    land 588A3C 6A8A3E 7A5A38
+    verge 8A4A30
     hills 40 18 12
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
+    fields 0.65
+    p BANANA 0.04 5 60
     p EUCALYPTUS 0.05 8 140
+    p BROADLEAF 0.06 10 150
+    c 3E7434
+    p HUT 0.049 8 70
+    p HOUSE 0.015 8 50
+    p CHURCH 0.002 30 90
+    p VOLCANO_CONE 0.004 450 800 1.8 2.6
+    c 4A6A48 5E7A50
+    landmark RG_MBOZI 60 100
+    landmark RG_BRICK_KILN 12 40
+    once 4
+    landmark RG_MISSION_BRICK 40 90
+    once 2
+    landmark RG_POTATO_SACKS 8 12
+    once 3
 
 place KAGERA | KAGERA | TANZANIA | HAZE | BUKOBA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    sea 0 1 -10
+    fresh
+    water 5A8A9A
+    land 4E9038 5E9E40 44803A
+    verge 9A5A3A
+    hills 22 9 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.15
+    p BANANA 0.3 3 70
+    p BANANA 0.1 10 160
+    p BROADLEAF 0.07 8 150
+    c 3E7A34
+    p BANANA 0.22 3 22
+    p HUT 0.056 7 60
+    p HOUSE 0.012 8 50
+    p CHURCH 0.0015 30 90
+    p GRANITE_DOME 0.003 120 300
+    landmark RG_HAYA_PALACE 60 100
+    landmark RG_SENENE_TRAP 10 30
+    once 3
+    landmark RG_MSONGE 14 45
+    once 4
+    landmark RG_COFFEE_MATS 8 18
+    once 3
 
 place MAASAI_STEPPE | MAASAI STEPPE | TANZANIA | GOLDEN | DODOMA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land C0A060 B29052 CAB070
+    verge A8603A
+    hills 9 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
     fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    p ACACIA 0.05 8 180
+    p BAOBAB 0.012 14 180
+    p GRASS_TUFT 0.3 1 60
+    p KOPJE 0.004 60 250
+    p HUT 0.031 10 90
+    p CHURCH 0.001 40 100
+    landmark RG_BALANCED_ROCKS 90 160 0.7
+    once 3
+    landmark RG_TEMBE 14 40
+    once 4
+    landmark MAASAI_MANYATTA 30 80
+    once 3
 
 place KILWA_COAST | KILWA COAST | TANZANIA | TROPICAL | LINDI
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
+    water 28A8B8
+    land 6EA24C A89858 D8CCA0
+    verge D8C89C
     hills 4 1 0
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
+    fields 0.25
+    p PALM 0.16 4 90
+    p BROADLEAF 0.07 8 80
+    c 4C7C34
     p SHRUB 0.1 2 50 0.5 1
     c 5E8E48
+    p MANGROVE 0.015 40 160
+    p HUT 0.049 6 60
+    p MOSQUE 0.002 20 70
+    p SAILBOAT 0.012 60 250
+    c F0ECE0 8A6A4A
+    landmark RG_KILWA_MOSQUE 60 110
+    landmark RG_PILLAR_TOMB 60 90
+    once 2
+    landmark RG_SESAME_STACKS 10 35
+    once 4
+    landmark BEACHED_PIROGUES 8 30
+    once 3
 
 place SUKUMALAND | SUKUMALAND | TANZANIA | GOLDEN | MWANZA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land B8A064 A08C50 8A9A52
+    verge B48A5C
+    hills 5 1 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.6
+    p KOPJE 0.012 40 220
+    p GRANITE_DOME 0.003 120 300 0.4 0.7
+    p BOULDER 0.02 12 120
+    c 80746A
+    p BROADLEAF 0.025 8 120
+    c 3E6E30
+    p ACACIA 0.015 15 150
+    p HUT 0.049 8 70
+    p CHURCH 0.001 40 100
+    landmark RG_BALANCED_ROCKS 70 130
+    once 3
+    landmark RG_SUKUMA_GRANARY 10 30
+    once 4
+    landmark RG_COTTON_POST 9 18
+    once 3
 
 place TURKANA | TURKANA | KENYA | GOLDEN | LODWAR
-    land C8A874 BC9C68 D2B684
+    sea 0 1 -3
+    fresh
+    water 3A9A8A
+    land C8A874 AC8C5C D2B684
+    verge CCAE80
     hills 12 3 3
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
     fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    p SHRUB 0.1 3 90 0.4 0.8
     c 8A8A58
-    p ROCK 0.08 3 90
+    p PALM 0.035 10 150
+    p ACACIA 0.02 15 180
+    p ROCK 0.1 3 90
+    c 5A4A40
+    p HUT 0.039 8 80
+    p VOLCANO_CONE 0.004 300 600 0.6 1.1
+    c 5A4A44 7A6A58
+    landmark RG_KALOKOL_PILLARS 60 90
+    scatter RG_AKAI 0.02 7 60
+    landmark RG_GOAT_KRAAL 12 45
+    once 4
+    landmark RG_TURKANA_WATER 10 30
+    once 3
+    landmark RG_AKAI 14 50
+    once 4
 
 place KERICHO | KERICHO | KENYA | MORNING | KERICHO
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 4A8A30 5A9A38 3E7A30
+    verge A04E30
+    hills 34 14 10
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.9 3E8A2C 4A9A30 347A28
+    p TEA_ROW 0.14 6 60
+    p EUCALYPTUS 0.09 25 160
+    p BROADLEAF 0.02 10 120
+    c 3A7030
+    p HOUSE 0.02 10 60
+    p HUT 0.017 10 70
+    p CHURCH 0.001 40 100
+    landmark RG_TEA_FACTORY 70 130
+    once 2
+    landmark RG_KERICHO_CATHEDRAL 70 130
+    landmark RG_TEA_BUYING 9 20
+    once 4
+    landmark RG_TEA_LINES 20 60
+    once 3
 
 place MOUNT_KENYA | MOUNT KENYA | KENYA | MORNING | NYERI
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 4E8A34 6A8A3A 8A5030
+    verge A0462A
+    hills 36 16 11
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.7
+    p PEAK 0.004 500 800 2.2 3.0
+    c 4A5A6A E8ECF4
+    p EUCALYPTUS 0.05 10 140
+    p BANANA 0.05 4 60
+    p BROADLEAF 0.07 8 150
+    c 34682C
+    p HOUSE 0.03 8 70
+    p CHURCH 0.0015 30 90
+    p TERRACES 0.006 40 180
+    landmark RG_EQUATOR_SIGN 60 62
+    landmark RG_TEA_BUYING 9 20
+    once 3
+    landmark RG_MILK_STAND 8 12
+    once 4
+    landmark RG_MISSION_BRICK 40 90
+    once 2
 
 place KILIFI_COAST | KILIFI COAST | KENYA | TROPICAL | KILIFI
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    water 1EB0C0
+    land 5E9A40 B0603A E4D8B8
+    verge E6D8B4
+    hills 6 2 0
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
+    fields 0.35
+    p PALM 0.26 3 100
+    p BROADLEAF 0.06 8 90
+    c 3E7A34
+    p AGAVE 0.06 6 60
+    p SHRUB 0.08 2 50 0.5 1
     c 5E8E48
+    p HUT 0.049 6 60
+    p MOSQUE 0.0015 20 70
+    p CHURCH 0.001 25 80
+    landmark RG_PILLAR_TOMB 60 90
+    once 2
+    landmark RG_SISAL_FIBRE 10 40
+    once 4
+    landmark RG_CASHEW_STALL 8 12
+    once 3
 
 place NAIVASHA | RIFT VALLEY LAKES | KENYA | GOLDEN | NAKURU
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    sea 0 1 -4
+    fresh
+    water 5A8A8A
+    land A8A860 90A050 BCAC6C
+    verge A89878
+    hills 14 5 4
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.5
+    p ACACIA 0.09 8 150
+    p GRASS_TUFT 0.2 1 50
+    p HOUSE 0.02 8 60
+    p CHURCH 0.001 40 100
+    p VOLCANO_CONE 0.003 500 800 0.7 1.1
+    c 6A6A58 8A8468
+    landmark RG_GEOTHERMAL 70 120
+    once 3
+    landmark RG_FISCHERS_TOWER 60 120
+    landmark RG_FISH_STRING 8 10
+    once 3
+    landmark RG_ROSE_STALL 8 12
+    once 3
