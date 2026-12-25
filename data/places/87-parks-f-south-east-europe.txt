@@ -52,6 +52,7 @@ roam eagle 1 1 20 50 walk 1
     p ROCK 0.12 3 80
     c B4B2A8
     p FLOWER_BUSH 0.04 2 40 0.3 0.5
+    c D8C030
     p PEAK 0.006 180 420
     c 9A9A94
     landmark EU_BOBOTOV_KUK 190 230
@@ -81,6 +82,7 @@ roam cow 3 6 14 45 graze 1
     p ROCK 0.1 3 70
     c D0CEC4
     p FLOWER_BUSH 0.04 2 40 0.3 0.5
+    c D8C030
     p PEAK 0.006 200 440
     c B0B2AE
     landmark EU_TRIGLAV 195 235
