@@ -3740,20 +3740,22 @@ void Models::buildWorldProps()
             }
             continue;
         }
-        // The tall one: a hollow in the hillside, its wall of uneven buttresses lower to both sides, the water falling over
+        // The tall one: a scarp in the hillside, its wall of uneven buttresses lower to both sides, the water falling over
         // two ledges into a pool among fallen rocks.
-        constexpr float High = 90.0f;
-        constexpr int   Side = 6;
+        constexpr float High = 72.0f;
+        constexpr int   Side = 7;
         const Color     turf = rgb( 74, 112, 58 );
         const auto      wave = []( int i, float f ) { return std::sin( f * static_cast<float>( i + 9 ) ); };
-        m.blob( Vector3{ -32.0f, -6.0f, 0 }, Vector3{ 27.0f, High * 1.02f, 40.0f }, scaleColor( turf, 0.9f ), 2241, 0.18f );
+        m.blob( Vector3{ -46.0f, -8.0f, 0 }, Vector3{ 44.0f, High * 1.06f, 90.0f }, scaleColor( turf, 0.9f ), 2241, 0.14f );
+        for ( float end : { -1.0f, 1.0f } )   // Its shoulders run out into the slope beside it.
+            m.blob( Vector3{ -30.0f, -6.0f, end * 76.0f }, Vector3{ 36.0f, High * 0.44f, 34.0f }, scaleColor( turf, 0.96f ), 2243, 0.16f );
         for ( int i = -Side; i <= Side; ++i )
         {
             const float t = static_cast<float>( i ) / static_cast<float>( Side ), bay = std::abs( t );
-            const float z = 8.4f * static_cast<float>( i ) + 1.2f * wave( i, 2.3f );
-            const float x = -15.0f + 13.0f * bay * bay + 1.6f * wave( i, 3.7f );
-            const float top = High * ( 1.0f - 0.66f * std::pow( bay, 1.7f ) + ( i ? 0.045f * wave( i, 4.9f ) : -0.02f ) );
-            const float r = 7.4f + 1.3f * wave( i, 1.7f ), turn = 0.7f * static_cast<float>( i );
+            const float z = 11.0f * static_cast<float>( i ) + 1.6f * wave( i, 2.3f );
+            const float x = -16.0f + 9.0f * bay + 2.4f * wave( i, 3.7f );
+            const float top = High * ( 1.0f - 0.5f * std::pow( bay, 2.4f ) + ( i ? 0.05f * wave( i, 4.9f ) : -0.02f ) );
+            const float r = 9.6f + 1.4f * wave( i, 1.7f ), turn = 0.7f * static_cast<float>( i );
             const Color rock = keyA( 0.92f + 0.12f * wave( i, 5.3f ) );
             m.cylinder( Vector3{ x, -3.0f, z }, r * 1.3f, r * 1.12f, top * 0.42f + 3.0f, 7, rock, {}, turn );
             m.cylinder( Vector3{ x - 0.6f, top * 0.42f, z }, r * 1.14f, r * 1.14f, 1.3f, 7, keyA( 0.62f ), {}, turn );
@@ -3780,9 +3782,9 @@ void Models::buildWorldProps()
                 m.quad( a1, c1, Vector3{ x1, low, To[k] * widen }, Vector3{ x1, low, From[k] * widen }, keyB( k == 1 ? 1.0f : 0.9f ), wet );
             }
         };
-        fall( -6.6f, High * 0.97f, -3.6f, High * 0.55f, 1.05f );
-        m.cylinder( Vector3{ -6.4f, High * 0.5f, 0 }, 7.6f, 6.4f, High * 0.05f, 7, keyA( 0.78f ), {}, 0.4f );
-        fall( 0.2f, High * 0.555f, 3.8f, 1.0f, 1.35f );
+        fall( -5.4f, High * 0.97f, -2.6f, High * 0.55f, 1.05f );
+        m.cylinder( Vector3{ -6.0f, High * 0.5f, 0 }, 8.4f, 7.2f, High * 0.05f, 7, keyA( 0.78f ), {}, 0.4f );
+        fall( 1.4f, High * 0.555f, 4.6f, 1.0f, 1.35f );
         m.cylinder( Vector3{ 9.0f, -0.6f, 0 }, 13.0f, 13.0f, 0.9f, 12, rgb( 96, 150, 150 ), Mat{ 0.5f, 0.6f } );
         m.blob( Vector3{ -1.5f, High * 0.56f, 0 }, Vector3{ 3.2f, 3.4f, 5.5f }, keyB( 0.97f ), 2244, 0.35f, Mat{ 0.15f, 0.0f } );
         m.blob( Vector3{ 5.5f, 1.0f, 0 }, Vector3{ 5.2f, 6.5f, 8.0f }, keyB( 0.95f ), 2245, 0.4f, Mat{ 0.15f, 0.0f } );

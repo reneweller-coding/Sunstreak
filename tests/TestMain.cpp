@@ -61,6 +61,7 @@
 #include <thread>
 #include <tuple>
 #include <map>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cctype>
@@ -81,6 +82,12 @@ int g_failures = 0;   ///< failed checks
  */
 void check( bool ok, const char *what )
 {
+    // What took longer than a second and a half since the last check says so: where the tests' time goes.
+    static auto last = std::chrono::steady_clock::now();
+    const auto  now = std::chrono::steady_clock::now();
+    const float took = std::chrono::duration<float>( now - last ).count();
+    last = now;
+    if ( took > 1.5f ) std::printf( "      [%.1f s]\n", took );
     std::printf( "%s  %s\n", ok ? "ok  " : "FAIL", what );
     if ( !ok ) ++g_failures;
 }
