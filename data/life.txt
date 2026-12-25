@@ -324,3 +324,5 @@ anglers | place:ODESA, place:DNIPRO, place:ANTWERP | water | any | 0.06
 # --- Fill M44
 anglers | place:DONETSK | water | any | 0.06
 boat_launch | place:GAZA | water | any | 0.12
+# --- Fill M34
+anglers | place:SHENYANG, place:FUSHUN, place:JINZHOU, place:NANYANG, place:KAIFENG | water | any | 0.07

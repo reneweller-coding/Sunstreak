@@ -1195,3 +1195,19 @@ wires | place:DONETSK | tram
 wires | place:GAZA | loose
 tree | place:DONETSK | POPLAR LINDEN*2 MAPLE
 tree | place:GAZA | PALM*3 ORANGE FLAMETREE
+
+# --- Fill M34
+tree | place:SHENYANG | POPLAR*2 LINDEN
+tree | place:ANSHAN | LINDEN*2 MAPLE
+tree | place:FUSHUN | POPLAR
+tree | place:JINZHOU | LINDEN POPLAR
+tree | place:ZHENGZHOU | PLANE
+tree | place:LUOYANG | CHERRY PLANE
+tree | place:NANYANG | WILLOW*2 PLANE
+tree | place:XINXIANG | PLANE*2 POPLAR
+tree | place:KAIFENG | WILLOW
+tree | place:ANYANG | GINKGO LINDEN
+lamp | place:SHENYANG, place:ANSHAN, place:ZHENGZHOU | PLAIN
+lamp | place:FUSHUN, place:JINZHOU | LAMP_SOLAR | reach=1.35
+wires | place:FUSHUN, place:JINZHOU, place:ANYANG | loose
+wires | place:ANSHAN | tangle

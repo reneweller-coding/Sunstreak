@@ -297,3 +297,11 @@ place:DNIPRO | promenade | wall=A8A090 coping=C8C0AC rail=iron paint=2A4A3A tree
 # --- Fill M44
 place:DONETSK | riverside | wall=A89C88 coping=C4BAA4 rail=iron paint=26302C tree=linden
 place:GAZA | promenade | wall=D4C098 coping=E8D8B4 rail=painted paint=2A72B8 tree=palm boats=FL_GAZ_HASAKA,FL_GAZ_HASAKA,FISHING_GOZZO beach
+
+# --- Fill M34
+place:SHENYANG | riverside | tree=linden rail=balustrade
+place:FUSHUN | riverside | rail=iron tree=linden
+place:JINZHOU | riverside | rail=parapet tree=linden
+place:LUOYANG | riverside | rail=balustrade tree=cherry
+place:NANYANG | riverside | rail=balustrade tree=maple
+place:KAIFENG | promenade | rail=balustrade tree=maple
