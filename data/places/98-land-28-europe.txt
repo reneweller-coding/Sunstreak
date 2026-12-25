@@ -1,78 +1,285 @@
-# Regions of countries that had too few, skeletons of the tenth round.
+# Regions of countries that had too few: their places (the shapes are in data/landmarks/99zw-fill-R28.txt).
 
 place POLISSIA | POLISSIA | UKRAINE | MORNING | ZHYTOMYR
     local Полісся
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 587844 66824A 4C6C40
+    verge C6AE7A
+    water 2C2A1E
+    hills 5 2 1
+    ranges 33503A 6E8478 7
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.4 0.35 0.3
+    fields 0.35 8A9A50 B8A868 68804A
+    p PINE 0.5 14 70
+    p PINE 0.5 40 170
+    p BIRCH 0.22 9 40
+    p BIRCH 0.14 30 120
+    p SPRUCE 0.14 40 160
+    p FERN 0.14 1 16
+    p REEDS 0.05 3 30
+    p COTTAGE 0.022 11 45
+    p GRASS_TUFT 0.12 2 30
+    c 8A9A48
+    p COW 0.006 14 60
+    p HORSE 0.003 15 60
+    landmark FL_POL_WOOD_CHURCH 40 90
+    once 2
+    landmark FL_POL_LOG_HOUSE 12 20
+    c 7A5C40 8A7448
+    once 8
+    landmark FL_POL_STILT_HAY 18 45
+    once 4
+    landmark FL_POL_GRANITE_BANK 18 50
+    once 3
+    scatter FL_POL_BEE_PINE 0.0075 9 18 1 1
+    scatter FL_POL_BERRY_BASKETS 0.007 8 10 1 1
+    scatter FL_POL_AMBER_TABLE 0.005 8 10 1 1
+    scatter FL_POL_PEAT_POOL 0.007 9 22 1 1
+    scatter FL_POL_DUGOUT 0.005 9 18 1 1
+    scatter FL_POL_POT_FENCE 0.0075 8 11 1 1
 
 place BLACK_SEA_STEPPE | BLACK SEA STEPPE | UKRAINE | GOLDEN | KHERSON
     local Таврія
-    land 82A44E 769844 94AC58
-    hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    land BCA860 AC9A52 CAB86C
+    verge CCAC72
+    hills 0.5 0 0
+    drive 2 0.3 1.0 3
+    bends 0.15 0.15 0.1
+    fields 0.92 F4C418 E8C058 7E9438
+    p GRASS_TUFT 0.5 1 30
+    c D4C47C
+    p COTTAGE 0.012 14 60
+    p POPLAR 0.008 25 110
+    p SHEEP 0.008 14 60
+    p HORSE 0.002 20 80
+    landmark FL_BSS_LATTICE_LIGHT 90 170
+    once 3
+    landmark FL_BSS_PINK_LAKE 22 40
+    once 3
+    landmark FL_BSS_KURGAN 30 70
+    once 4
+    landmark FL_BSS_CLAY_HOUSE 13 24
+    c F4F2EA A8ACAC
+    once 8
+    scatter FL_BSS_SHELTERBELT 0.01 16 22 1 1
+    scatter FL_BSS_FEATHER_GRASS 0.008 8 16 1 1
+    scatter FL_BSS_MELON_STAND 0.0055 8 10 1 1
+    scatter FL_BSS_SHEEP_FLOCK 0.0055 10 22 1 1
+    scatter FL_BSS_TOMATO_CRATES 0.005 9 14 1 1
 
 place HIGH_COAST | HIGH COAST | SWEDEN | MORNING | VASTERNORRLAND
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    water 28506E
+    land 4E8844 427A40 62984E
+    verge 8E6A58
+    hills 34 16 7
+    ranges 36563E 5E7C86 13
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    bends 0.55 0.45 0.4
+    fields 0.22 7AA850 A8B060
+    p SPRUCE 0.2 9 50
+    p SPRUCE 0.45 12 80
+    p SPRUCE 0.45 45 190
+    p PINE 0.18 9 60
+    p BIRCH 0.08 9 45
+    p SHRUB 0.08 2 40
+    c 4E6E3C
+    p GRASS_TUFT 0.1 2 20
+    c 6A9A44
+    p COTTAGE 0.018 11 45
+    p BOAT 0.004 8 60
+    landmark FL_HIK_HOGA_KUSTEN_BRIDGE 80 110
+    once 2
+    landmark FL_HIK_SKULEBERGET 55 100
+    once 3
+    landmark FL_HIK_HOGBONDEN_LIGHT 35 70
+    once 2
+    landmark FL_HIK_FISHERS_CHAPEL 16 35
+    once 3
+    landmark FL_HIK_TALL_FARM 13 26
+    c 9A3226 33343A
+    once 8
+    scatter FL_HIK_RED_KNOLL 0.009 10 22 1 1
+    scatter FL_HIK_SHINGLE 0.007 9 16 1 1
+    scatter FL_HIK_BOATHOUSE 0.009 10 20 1 1
+    scatter FL_HIK_HERRING_SMOKEHOUSE 0.005 9 16 1 1
+    scatter FL_HIK_NET_POLES 0.005 8 14 1 1
+    scatter FL_HIK_HERRING_TABLE 0.004 8 10 1 1
 
 place KAINUU | KAINUU | FINLAND | OVERCAST | KAINUU
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4C6440 5C6C40 405838
+    verge 7E6C50
+    water 101C24
+    hills 14 7 3
+    ranges 223A30 4E6464 9
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.45 0.4 0.3
+    fields 0.18 8A9448 A89450
+    p SPRUCE 0.35 8 40
+    p BIRCH 0.1 7 40
+    p SPRUCE 0.55 10 60
+    p SPRUCE 0.5 45 180
+    p PINE 0.25 9 90
+    p BIRCH 0.07 9 60
+    p SHRUB 0.07 2 30
+    c 6A6A34
+    p GRASS_TUFT 0.14 2 25
+    c 9A8A4C
+    p COTTAGE 0.011 12 45
+    landmark FL_KAI_TAR_PIT 22 45
+    once 3
+    landmark FL_KAI_LOG_RAFTS 22 40
+    once 4
+    landmark FL_KAI_RED_CHURCH 45 90
+    once 2
+    landmark FL_KAI_GABLE_HOUSE 12 24
+    c D8B860 7A2E24
+    once 8
+    landmark FL_KAI_TAR_BOAT 10 18
+    once 3
+    scatter FL_KAI_REINDEER_HERD 0.0075 8 18 1 1
+    scatter FL_KAI_SCARECROWS 0.0055 9 16 1 1
+    scatter FL_KAI_SMOKE_SAUNA 0.0055 10 20 1 1
+    scatter FL_KAI_BOG_COTTON 0.009 8 16 1 1
+    scatter FL_KAI_LAKE_BOATS 0.0055 9 16 1 1
+    scatter FL_KAI_TAR_BOAT 0.004 9 16 1 1
 
 place NORTH_KARELIA | NORTH KARELIA | FINLAND | MORNING | NORTH KARELIA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    sea 0 1 -9
+    fresh
+    water 3A6A9A
+    land 6CA048 7CAA4C 5E9446
+    verge A8A498
+    hills 30 14 6
+    ranges 3A6248 7A96A8 14
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.55 0.45 0.45
+    fields 0.3 D4AC48 7AA848 2A241C
+    p SPRUCE 0.2 10 60
+    p BIRCH 0.45 8 35
+    p BIRCH 0.25 30 100
+    p SPRUCE 0.3 30 170
+    p PINE 0.2 16 90
+    p GRASS_TUFT 0.16 2 30
+    c 86B048
+    p COTTAGE 0.014 11 45
+    p HORSE 0.002 15 60
+    p COW 0.004 14 60
+    landmark FL_NKA_KOLI_ROCK 60 110
+    once 3
+    landmark FL_NKA_BIG_HOUSE 18 35
+    once 3
+    landmark FL_NKA_TSASOUNA 14 30
+    once 4
+    landmark FL_NKA_CARVED_HOUSE 12 22
+    c A8987E 5A5048
+    once 8
+    landmark FL_NKA_BIRCH_GROVE 9 20
+    once 10
+    scatter FL_NKA_POLE_FENCE 0.01 8 9 1 1
+    scatter FL_NKA_PIE_OVEN 0.0055 8 11 1 1
+    scatter FL_NKA_BURN_CLEARING 0.0055 10 18 1 1
+    scatter FL_NKA_HAY_POLES 0.008 9 18 1 1
+    scatter FL_NKA_QUARTZ_ROCKS 0.008 9 20 1 1
 
 place LUBLIN | LUBLIN FIELDS | POLAND | GOLDEN | LUBLIN
-    land 82A44E 769844 94AC58
-    hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    land A8A446 969A40 BCAE50
+    verge D2A95E
+    hills 16 8 3
+    ranges 5A7038 8A9878 6
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.95 D8B038 5E8A30 B89048 E8D060 8A5A34 9AB050
+    p BROADLEAF 0.07 24 80
+    p BROADLEAF 0.08 60 180
+    p BROADLEAF 0.03 9 16
+    p POPLAR 0.012 30 110
+    p SHRUB 0.06 8 24
+    p COTTAGE 0.022 11 45
+    p GRASS_TUFT 0.12 2 20
+    c B8AA50
+    p HORSE 0.002 15 60
+    landmark FL_LUB_ZAMOSC_SQUARE 60 120
+    once 2
+    landmark FL_LUB_HILL_TOWER 55 100
+    once 3
+    landmark FL_LUB_KAZIMIERZ_GRANARY 30 60
+    once 3
+    landmark FL_LUB_HOP_GARDEN 10 22
+    once 6
+    landmark FL_LUB_PAINTED_COTTAGE 12 22
+    c 3A72A8 8A8E92
+    once 8
+    scatter FL_LUB_RASPBERRY_ROWS 0.008 9 18 1 1
+    scatter FL_LUB_LOESS_BANK 0.009 9 14 1 1
+    scatter FL_LUB_COCKEREL_BREAD 0.0045 8 10 1 1
+    scatter FL_LUB_CRANK_WELL 0.006 8 12 1 1
+    scatter FL_LUB_HOP_GARDEN 0.008 12 22 1 1
 
 place GREATER_POLAND | GREATER POLAND | POLAND | MORNING | GREATER POLAND
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 5C9A36 6CA83C 4E8A34
+    verge 6E5238
+    hills 1 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.25 0.2 0.08
+    fields 0.85 D8BC58 4E8A40 8AB088 6A4A30
+    p BROADLEAF 0.09 22 70
+    p BROADLEAF 0.14 60 190
+    p BROADLEAF 0.02 9 16
+    p COTTAGE 0.018 11 45
+    p GRASS_TUFT 0.12 2 14
+    c 6AA838
+    p COW 0.008 14 45
+    p HORSE 0.005 14 45
+    landmark FL_WLK_MANOR 35 70
+    once 2
+    landmark FL_WLK_THREE_MILLS 40 80
+    once 3
+    landmark FL_WLK_DISTILLERY 45 90
+    once 2
+    landmark FL_WLK_ROGALIN_OAKS 20 45
+    once 3
+    landmark FL_WLK_LIME_AVENUE 7 8
+    once 6
+    landmark FL_WLK_STORK_GATE 12 20
+    once 4
+    landmark FL_WLK_BRICK_HOUSE 12 22
+    c A4482E 8A3A24
+    once 8
+    scatter FL_WLK_LIME_AVENUE 0.012 8 8 1 1
+    scatter FL_WLK_CABBAGE_CART 0.0065 9 16 1 1
+    scatter FL_WLK_CROISSANT_STALL 0.0045 8 10 1 1
+    scatter FL_WLK_BRICK_SHRINE 0.005 8 12 1 1
+    scatter FL_WLK_RYE_SHOCKS 0.009 9 22 1 1
 
 place BARAGAN | BARAGAN PLAIN | ROMANIA | GOLDEN | IALOMITA
-    land 82A44E 769844 94AC58
-    hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    land 7C7838 6C6830 8E8440
+    verge 30261C
+    hills 0 0 0
+    drive 2 0.3 1.0 3
+    bends 0.12 0.1 0.05
+    fields 0.96 2E241C D8B850 3A2E22 7A8A30
+    p GRASS_TUFT 0.2 2 20
+    c A8964C
+    p SHEEP 0.004 14 40
+    p COW 0.003 14 50
+    p POPLAR 0.008 30 120
+    p COTTAGE 0.016 11 40
+    p BROADLEAF 0.006 40 160
+    p SHEEP 0.003 20 80
+    landmark FL_BRG_GRAIN_STORE 70 140
+    once 3
+    landmark FL_BRG_AMARA_LAKE 22 40
+    once 3
+    landmark FL_BRG_WHITE_CHURCH 40 80
+    once 3
+    landmark FL_BRG_BLUE_HOUSE 12 22
+    c 4A86C0 8A4A34
+    once 8
+    landmark FL_BRG_SWEEP_WELL 10 30
+    once 8
+    scatter FL_BRG_SWEEP_WELL 0.008 9 16 1 1
+    scatter FL_BRG_MAIZE_CRIB 0.007 9 16 1 1
+    scatter FL_BRG_REED_FENCE 0.008 8 10 1 1
+    scatter FL_BRG_THISTLES 0.01 8 18 1 1
+    scatter FL_BRG_GEESE_WALK 0.005 8 11 1 1

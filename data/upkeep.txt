@@ -412,3 +412,7 @@ walls damp 0.2 | place:WENZHOU, place:TAIZHOU_ZHEJIANG
 walls peel 0.15 | place:SHAOXING
 fresh 85 | place:YIWU, place:CIXI
 fresh 75 | place:NINGBO, place:HUZHOU
+
+# --- Fill R28
+walls dust 0.2 | place:BLACK_SEA_STEPPE, place:BARAGAN
+fresh 85 | place:HIGH_COAST, place:NORTH_KARELIA, place:GREATER_POLAND

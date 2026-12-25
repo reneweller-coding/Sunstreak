@@ -757,7 +757,7 @@ p | PALM | country:BRAZIL | buriti | 0.3 | also
 # --- Avenues along the country road: avenue | WHERE | SPECIES | spacing (m) | share of the stretches
 avenue | place:CAMARGUE, place:VERDON | plane | 10 | 0.45
 avenue | region:FRANCE/OCCITANIE, region:FRANCE/PROVENCE | plane | 10 | 0.25
-avenue | region:GERMANY/BRANDENBURG, region:GERMANY/MECKLENBURG-VORPOMMERN, country:POLAND | lime | 10 | 0.2
+avenue | region:GERMANY/BRANDENBURG, region:GERMANY/MECKLENBURG-VORPOMMERN, country:POLAND, -place:LUBLIN | lime | 10 | 0.2
 avenue | country:ITALY | poplar | 10 | 0.1
 avenue | region:ITALY/TUSCANY | cypress | 10 | 0.15
 avenue | country:RUSSIA, BELARUS, LATVIA, LITHUANIA, ESTONIA | birch | 10 | 0.15
@@ -780,9 +780,9 @@ avenue | country:TAJIKISTAN, IRAN | plane | 10 | 0.1
 avenue | country:UZBEKISTAN | mulberry | 10 | 0.15
 avenue | country:AFGHANISTAN | poplar | 10 | 0.1
 avenue | region:TURKEY/CENTRAL ANATOLIA, EASTERN ANATOLIA | poplar | 10 | 0.12
-avenue | country:MOLDOVA, ROMANIA | walnut | 10 | 0.2
+avenue | country:MOLDOVA, ROMANIA, -place:BARAGAN | walnut | 10 | 0.2
 avenue | country:BULGARIA | walnut | 10 | 0.1
-avenue | country:UKRAINE | poplar | 10 | 0.15
+avenue | country:UKRAINE, -place:POLISSIA | poplar | 10 | 0.15
 avenue | country:HUNGARY | robinia | 10 | 0.15
 avenue | country:CZECHIA, SLOVAKIA | lime | 10 | 0.15
 avenue | country:NETHERLANDS | poplar | 10 | 0.2
@@ -1116,3 +1116,5 @@ p | BROADLEAF | region:ARGENTINA/MENDOZA, region:ARGENTINA/SAN JUAN | poplar | 0
 p | BROADLEAF | region:ARGENTINA/TIERRA DEL FUEGO, region:ARGENTINA/SANTA CRUZ | lenga | 0.6 | also
 p | BROADLEAF | region:SOUTH AFRICA/LIMPOPO, region:SOUTH AFRICA/NORTH WEST | marula | 0.3 | also
 p | PALM | region:TAIWAN/NANTOU | areca palm | 0.5 | also
+# --- Fill R28
+avenue | place:GREATER_POLAND | lime | 10 | 0.45

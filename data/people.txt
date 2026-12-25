@@ -1522,3 +1522,11 @@ outfit region:ARGENTINA/CORRIENTES | traditional | 6 | m | shirt trousers sash s
 outfit region:ARGENTINA/SALTA, region:ARGENTINA/JUJUY | traditional | 5 | m | poncho trousers | hat:0.8 | - | top=A81E1E,8A1A1A bottom=2A2A30,5A4A3A accent=1E1E22 head=2A2A2A,8A6A44
 outfit region:BRAZIL/RIO GRANDE DO SUL | traditional | 6 | m | shirt trousers sash scarf | hat:0.7 beret:0.2 | - | top=ECE8DC,3A4A5A,8AA0B8 bottom=3A3A30,5A4A3A,2A2A30 accent=C8302A,2A6A3A head=2A2A2A,5A4A3A
 outfit region:MEXICO/DURANGO, region:MEXICO/ZACATECAS, region:MEXICO/SINALOA, region:MEXICO/SONORA | traditional | 28 | m | shirt trousers | cowboy:0.95 | - | top=ECE8DC,8AA0B8,3A4A5A,8A2A2A bottom=3A4A6A,2A2A30 head=E8D8A8,D8C088,2A2A2A
+# --- Fill R28
+outfit region:UKRAINE/ZHYTOMYR | traditional | 7 | f | shirt longskirt apron vest | headscarf:1.0 | basket:0.4 | top=F4F2EA accent=A8202A,2A2A30 bottom=8A1E28,2A2A34 head=A8202A,E8E4D8
+outfit region:UKRAINE/KHERSON | farmer | 10 | any | shirt trousers | straw:0.8 | tool:0.2 | top=E8E4D8,E8A030 bottom=3A4A6A,6A5A44 head=D8C078
+outfit region:FINLAND/NORTH KARELIA | traditional | 5 | f | shirt longskirt apron | headscarf:0.9 | basket:0.2 | top=F4F2EA bottom=A82A28,6A1E2A accent=E8E0D0 head=E8E4D8,A82A28
+outfit region:POLAND/LUBLIN | traditional | 3 | f | shirt longskirt apron vest | headscarf:0.9 | basket:0.2 | top=F2F0E8 bottom=A82028,2A5A3A accent=1E2438,8A1E28 head=C82A2A,E8E4D8
+outfit region:POLAND/GREATER POLAND | traditional | 1.5 | f | longdress apron | headscarf:0.9 | basket:0.2 | top=2A2A4A,6A1E2A accent=F4F0E4 head=F4F0E4
+outfit region:ROMANIA/IALOMITA | traditional | 4 | f | shirt midiskirt apron vest | headscarf:1.0 | basket:0.2 | top=F2F0E8 bottom=2A2420,7A1E28 accent=1E1E24,A8202A head=2A2420,E8E4D8
+outfit region:ROMANIA/IALOMITA | farmer | 10 | any | shirt trousers vest | straw:0.6 | tool:0.2 | top=E8E4D8,5A6A7A bottom=3A3A36 accent=2A2420 head=C8B068

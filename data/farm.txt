@@ -87,14 +87,14 @@ STABBUR | country:ICELAND | all | any | 0.244 | yard
 FINNISH_LOG_BARN | country:FINLAND | all | any | 0.139 | yard
 ESTONIAN_BARN_DWELLING | country:ESTONIA | all | any | 0.217 | yard
 LATVIAN_LOG_BARN | country:LATVIA | all | any | 0.217 | yard
-POLISH_TIMBER_FARM | country:LITHUANIA, POLAND | all | any | 0.177 | yard
+POLISH_TIMBER_FARM | country:LITHUANIA, POLAND, -place:GREATER_POLAND | all | any | 0.177 | yard
 FRANCONIAN_COURT | country:CZECHIA, SLOVAKIA | all | any | 0.188 | yard
 HUNGARIAN_TANYA | country:HUNGARY | all | any | 0.418 | yard
 BALKAN_FARM | country:SLOVENIA, CROATIA | all | any | 0.043 | yard
 TYROL_DRYING_LOFT | country:SLOVENIA, CROATIA | all | any | 0.022 | yard
 UKRAINIAN_COTTAGE | country:ROMANIA, MOLDOVA | all | any | 0.010 | yard
 BALKAN_FARM | country:ROMANIA, MOLDOVA | all | any | 0.010 | yard
-UKRAINIAN_COTTAGE | country:UKRAINE, BELARUS | all | any | 0.303 | yard
+UKRAINIAN_COTTAGE | country:UKRAINE, BELARUS, -place:POLISSIA | all | any | 0.303 | yard
 BALKAN_FARM | country:SERBIA, BOSNIA, BULGARIA, MONTENEGRO, NORTH MACEDONIA, KOSOVO, ALBANIA | all | any | 0.051 | yard
 VOLGA_KOLKHOZ | region:RUSSIA/VOLGA, SOUTHERN RUSSIA, URALS | all | any | 0.190 | yard
 UKRAINIAN_COTTAGE | region:RUSSIA/VOLGA, SOUTHERN RUSSIA, URALS | all | any | 0.190 | yard
