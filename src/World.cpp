@@ -1710,6 +1710,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 side = -1.0f;
             else
                 continue;
+            if ( d.m_road == RoadE::MOTORWAY )
+            {
+                // (Its masts stand in the middle and light both carriageways: StreetBake.cpp.)
+                if ( side < 0.0f || seg.m_median == MedianE::NONE ) continue;
+                const float ds = ( static_cast<float>( j - m ) + t ) * SegmentLength, dl = std::abs( l ) - 3.5f;
+                light += std::exp( -( ds * ds / 90.0f + dl * dl / 45.0f ) );
+                continue;
+            }
             // Where the place's lamp has its light (Streetscape.h); a hung one over the middle, at one side's turn.
             const StreetStyle &street = streetStyle( d );
             if ( street.m_hung && side < 0.0f ) continue;
