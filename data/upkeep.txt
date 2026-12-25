@@ -240,3 +240,7 @@ walls dust 0.15 | place:HAURAN, place:HEJAZ, place:TABUK, place:HAIL
 fresh 85 | place:BATINAH, place:AL_AHSA
 cars 70 0.4 | place:WESTERN_DESERT_IRAQ, place:JAZIRA
 cars 15 0.15 | place:BATINAH, place:AL_AHSA
+# --- Fill M29
+walls damp 0.35 | place:HAIPHONG
+walls damp 0.4 | place:SEMARANG
+fresh 75 | place:BANDUNG, place:YOGYAKARTA_CITY, place:SURAKARTA

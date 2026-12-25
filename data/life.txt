@@ -36,6 +36,11 @@
 # fields), a town's tables stand on the outer part of the pavement and take their width off it for the walkers, and a
 # shore's people stand back from the water; nothing of them is solid.
 
+# --- Fill M29
+anglers | place:CHONBURI, place:CIREBON, place:SEMARANG | water | any | 0.10 | sea
+boat_launch | place:CHONBURI | water | any | 0.10
+paddy | place:KARAWANG | field | any | 0.20 | option=conical
+kites | place:KARAWANG | town | any | 0.06
 # --- A town's street ---
 # --- Fill R01
 anglers | place:HAOR_WETLANDS, place:BARISAL_DELTA, place:JAMUNA_CHARS | water | any | 0.14 | fresh

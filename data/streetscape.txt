@@ -1384,3 +1384,18 @@ tree      | place:PATNA | NEEM BANYAN PALM
 tree      | place:VISAKHAPATNAM | PALM*3 FLAMETREE
 tree      | place:VIJAYAWADA | PALM*2 NEEM*2 MANGO
 tree      | place:WARANGAL | NEEM*3 PALM
+# --- Fill M29
+tree | place:HAIPHONG | FLAMETREE*5 BANYAN
+wires | place:HAIPHONG | tangle
+furniture | place:HAIPHONG | PARKED_SCOOTERS*5 CAFE_TABLE_SET*2 BIN_POLE PLANTER_FLOWERS
+tree | place:CHONBURI | PALM*3 NEEM
+tree | place:BANDUNG | RAIN_TREE*3 BANYAN FLAMETREE
+tree | place:KARAWANG | PALM*3 none
+furniture | place:KARAWANG | DT_ID_POS_RONDA PARKED_SCOOTERS*3 BIN_POLE
+tree | place:CIREBON | FLAMETREE*2 NEEM PALM
+tree | place:SERANG | PALM*2 NEEM
+tree | place:MEDAN | PALM*2 RAIN_TREE*2
+tree | place:SEMARANG | NEEM*2 BANYAN
+tree | place:SURAKARTA | BANYAN*2 NEEM
+lamp | place:SURAKARTA, place:YOGYAKARTA_CITY | LAMP_GILDED | reach=0
+tree | place:YOGYAKARTA_CITY | RAIN_TREE*2 BANYAN PALM

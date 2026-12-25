@@ -603,3 +603,13 @@ TILES    | place:COIMBATORE, place:SALEM | B8705A 945444 | size=0.4
 BRICK    | place:TIRUPPUR, place:PATNA | A86048 844434 | size=0.25
 SLABS    | place:TIRUCHIRAPPALLI | C0AC8C 9A866A | size=0.6
 TILES    | place:VISAKHAPATNAM, place:VIJAYAWADA | C8B8A0 A4947C | size=0.45
+# --- Fill M29
+TILES    | place:HAIPHONG       | B8907A 8E6A58 | size=0.4
+CONCRETE | place:KARAWANG       | A8A498 86827A | size=1.5
+TILES    | place:BANDUNG        | B8B4AC 6E8A7A | size=0.35
+BRICK    | place:CIREBON        | B05A40 843C2C | size=0.25
+SLABS    | place:SEMARANG       | 9A968C 7A766C | size=0.6
+TILES    | place:MEDAN          | D8C070 A88A48 | size=0.4
+HEX      | place:SERANG         | 9CA89C 6E7E74 | size=0.3
+SETTS    | place:SURAKARTA      | 9A8C7C 6E6258 | size=0.35
+CHECKER  | place:YOGYAKARTA_CITY | C8B890 8A8476 | size=0.5
