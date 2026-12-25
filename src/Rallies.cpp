@@ -75,11 +75,16 @@ const std::vector<Journey> &journeys()
         } );
 }
 
+int routeStagesFrom( int pos, BiomeE to )
+{
+    const int b = routeIndex( to ), n = static_cast<int>( worldRoute().size() );
+    if ( pos < 0 || pos >= MotorwayPos || b < 0 || n == 0 ) return -1;
+    return ( b - pos % n + 2 * n - 1 ) % n + 1;
+}
+
 int routeStages( BiomeE from, BiomeE to )
 {
-    const int a = routeIndex( from ), b = routeIndex( to ), n = static_cast<int>( worldRoute().size() );
-    if ( a < 0 || b < 0 || n == 0 ) return -1;
-    return ( b - a + n - 1 ) % n + 1;
+    return routeStagesFrom( routeIndex( from ), to );
 }
 
 }   // namespace sunstreak

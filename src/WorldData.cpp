@@ -1280,6 +1280,9 @@ struct RouteData
     std::vector<std::pair<bool, GeoPoint>> m_where;   ///< by place number
     std::vector<int>                       m_index;   ///< place number -> route position (-1 off the route)
     std::vector<RouteFork>                 m_forks;   ///< by route position
+    std::vector<BiomeE>                    m_motorways;   ///< the motorways beside it (data/motorways.txt)
+    std::vector<std::vector<int>>          m_beside;      ///< by route position the motorways to drive on instead
+    std::vector<int>                       m_nearest;     ///< by motorway the route position nearest to it
 };
 
 /**
@@ -1364,6 +1367,60 @@ void findForks( RouteData &d )
 }
 
 /**
+ * @brief The landmass a place lies on.
+ * @param[in] biome  the place
+ * @return its island, or its country's landmass (empty off the map)
+ */
+std::string landmassOf( BiomeE biome )
+{
+    const BiomeDef &d = biomeDef( biome );
+    if ( d.m_island ) return d.m_island;
+    if ( !d.m_country ) return {};
+    return countryInfo( d.m_country ).m_land ? countryInfo( d.m_country ).m_land : d.m_country;
+}
+
+constexpr float  MotorwayReach = 500.0f;   ///< a motorway is offered instead of a place at most so far away (km)
+constexpr size_t MotorwayChoice = 3;       ///< and the nearest few of them
+
+/**
+ * @brief Finds which motorways run beside which places of the route: in the same country and on the same landmass.
+ * @param[in,out] d  the route and its motorways
+ */
+void findMotorways( RouteData &d )
+{
+    d.m_beside.assign( d.m_route.size(), {} );
+    d.m_nearest.assign( d.m_motorways.size(), 0 );
+    std::vector<float> nearest( d.m_motorways.size(), 1e9f );
+    for ( size_t i = 0; i < d.m_route.size(); ++i )
+    {
+        const BiomeE    place = d.m_route[i];
+        const BiomeDef &def = biomeDef( place );
+        if ( !def.m_country ) continue;
+        const std::string                  land = landmassOf( place );
+        std::vector<std::pair<float, int>> near;
+        for ( size_t m = 0; m < d.m_motorways.size(); ++m )
+        {
+            const BiomeE way = d.m_motorways[m];
+            const char  *country = biomeDef( way ).m_country;
+            if ( !country || std::strcmp( country, def.m_country ) != 0 || landmassOf( way ) != land ) continue;
+            const float km = greatCircle( d.m_where[static_cast<size_t>( place )].second,
+                                          d.m_where[static_cast<size_t>( way )].second );
+            if ( km < nearest[m] )
+            {
+                nearest[m] = km;
+                d.m_nearest[m] = static_cast<int>( i );
+            }
+            // A road that is a motorway itself needs none beside it.
+            if ( km <= MotorwayReach && def.m_road != RoadE::MOTORWAY )
+                near.emplace_back( km, MotorwayPos + static_cast<int>( m ) );
+        }
+        std::sort( near.begin(), near.end() );
+        if ( near.size() > MotorwayChoice ) near.resize( MotorwayChoice );
+        for ( const auto &[km, pos] : near ) d.m_beside[i].push_back( pos );
+    }
+}
+
+/**
  * @brief The route, read once.
  * @return it
  */
@@ -1391,7 +1448,21 @@ const RouteData &routeData()
                 d.m_where[static_cast<size_t>( id )] = { true, GeoPoint{ std::strtof( p[1].c_str(), nullptr ),
                                                                          std::strtof( p[2].c_str(), nullptr ) } };
             }
+            for ( const std::string &line : dataLines( dataText( "motorways.txt" ) ) )
+            {
+                const std::vector<std::string> p = splitLine( line, ' ' );
+                const int                      id = p.empty() ? -1 : biomeId( p[0] );
+                if ( id < 0 || p.size() < 3 || d.m_index[static_cast<size_t>( id )] >= 0 )
+                {
+                    ++g_errors;
+                    continue;
+                }
+                d.m_motorways.push_back( static_cast<BiomeE>( id ) );
+                d.m_where[static_cast<size_t>( id )] = { true, GeoPoint{ std::strtof( p[1].c_str(), nullptr ),
+                                                                         std::strtof( p[2].c_str(), nullptr ) } };
+            }
             findForks( d );
+            findMotorways( d );
             return d;
         } );
 }
@@ -2042,8 +2113,39 @@ const std::vector<BiomeE> &worldRoute()
     return routeData().m_route;
 }
 
+const std::vector<BiomeE> &motorways()
+{
+    return routeData().m_motorways;
+}
+
+bool besideRoute( BiomeE place )
+{
+    const auto &ways = motorways();
+    return std::find( ways.begin(), ways.end(), place ) != ways.end();
+}
+
+BiomeE routePlace( int pos )
+{
+    const RouteData &d = routeData();
+    if ( pos >= MotorwayPos && !d.m_motorways.empty() )
+        return d.m_motorways[static_cast<size_t>( pos - MotorwayPos ) % d.m_motorways.size()];
+    const int n = static_cast<int>( d.m_route.size() );
+    return n ? d.m_route[static_cast<size_t>( ( pos % n + n ) % n )] : BiomeE::MEADOW;
+}
+
+const std::vector<int> &motorwaysAt( int pos )
+{
+    static const std::vector<int> none;
+    const auto                   &beside = routeData().m_beside;
+    const int                     n = static_cast<int>( beside.size() );
+    return n && pos < MotorwayPos ? beside[static_cast<size_t>( ( pos % n + n ) % n )] : none;
+}
+
 RouteFork routeFork( int pos )
 {
+    const auto &nearest = routeData().m_nearest;
+    if ( pos >= MotorwayPos && !nearest.empty() )
+        pos = nearest[static_cast<size_t>( pos - MotorwayPos ) % nearest.size()];
     const auto &forks = routeData().m_forks;
     if ( forks.empty() ) return {};
     return forks[static_cast<size_t>( ( pos % static_cast<int>( forks.size() ) + static_cast<int>( forks.size() ) ) %
@@ -2056,11 +2158,10 @@ RouteFork randomFork( uint64_t seed, int step, int pos, const std::vector<std::s
     const int        n = static_cast<int>( d.m_route.size() );
     RouteFork        f;
     if ( n < 3 ) return f;
-    pos = ( pos % n + n ) % n;
-    auto where = [&]( int i ) { return d.m_where[static_cast<size_t>( d.m_route[static_cast<size_t>( i )] )].second; };
+    auto where = [&]( int i ) { return d.m_where[static_cast<size_t>( routePlace( i ) )].second; };
     auto country = [&]( int i )
     {
-        const char *c = biomeDef( d.m_route[static_cast<size_t>( i )] ).m_country;
+        const char *c = biomeDef( routePlace( i ) ).m_country;
         return std::string( c ? c : "" );
     };
     auto fleet = []( const std::string &c )
@@ -2069,8 +2170,9 @@ RouteFork randomFork( uint64_t seed, int step, int pos, const std::vector<std::s
     const std::string             here = country( pos );
     std::vector<std::string>      names;
     std::vector<std::vector<int>> placesOf;
-    for ( int j = 0; j < n; ++j )
+    for ( int k = 0; k < n + static_cast<int>( d.m_motorways.size() ); ++k )
     {
+        const int         j = k < n ? k : MotorwayPos + k - n;   // the motorways are places like the others here
         const std::string c = country( j );
         if ( c.empty() || c == here || std::find( done.begin(), done.end(), c ) != done.end() ) continue;
         const auto it = std::find( names.begin(), names.end(), c );
@@ -2140,19 +2242,6 @@ const std::vector<std::pair<int, GeoPoint>> &seaAnchors()
             }
             return out;
         } );
-}
-
-/**
- * @brief The landmass a place lies on.
- * @param[in] biome  the place
- * @return its island, or its country's landmass (empty off the map)
- */
-std::string landmassOf( BiomeE biome )
-{
-    const BiomeDef &d = biomeDef( biome );
-    if ( d.m_island ) return d.m_island;
-    if ( !d.m_country ) return {};
-    return countryInfo( d.m_country ).m_land ? countryInfo( d.m_country ).m_land : d.m_country;
 }
 
 /**
