@@ -544,3 +544,8 @@ frogs          | place:NANNING, place:LIUZHOU | town | dusk,night | 0.30 | 0.40 
 # --- Fill M28
 temple_bell    | place:MYSURU, place:GUWAHATI | town | dawn,day,dusk | 0.20 | 0.55 | 450
 tropical_birds | place:KOCHI, place:KOZHIKODE, place:DEHRADUN | town | dawn,day | 0.25 | 0.45 | 200
+
+# --- Fill M13
+church_bells   | place:AACHEN, place:HANNOVER, place:NUREMBERG, place:LILLE, place:TOULOUSE | town | dawn,day,dusk | 0.20 | 0.55 | 550
+tram_bell      | place:STUTTGART, place:MANNHEIM, place:HANNOVER, place:NUREMBERG, place:LEIPZIG | town | dawn,day,dusk,night | 0.40 | 0.50 | 250
+market         | place:NUREMBERG, place:LILLE, place:LEIPZIG | town | day | 0.20 | 0.35 | 180

@@ -1487,3 +1487,16 @@ tree      | place:SILIGURI | BANYAN PALM FLAMETREE
 tree      | place:HUBBALLI | NEEM*3 FLAMETREE
 tree      | place:MYSURU | FLAMETREE*2 JACARANDA*2 BANYAN
 tree      | place:DEHRADUN | MANGO*3 NEEM
+
+# --- Fill M13
+tree | place:AACHEN | LINDEN*2 MAPLE
+tree | place:STUTTGART | PLANE LINDEN
+tree | place:MANNHEIM | PLANE*3 LINDEN
+tree | place:HANNOVER | LINDEN*3 MAPLE
+tree | place:NUREMBERG | LINDEN
+tree | place:LEIPZIG | LINDEN*2 MAPLE CHERRY
+tree | place:LILLE | PLANE LINDEN
+tree | place:TOULOUSE | PLANE
+wires | place:STUTTGART, place:MANNHEIM, place:HANNOVER, place:NUREMBERG, place:LEIPZIG | tram
+lamp | place:AACHEN, place:NUREMBERG | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:LEIPZIG, place:MANNHEIM | LAMP_CANDELABRA | reach=0

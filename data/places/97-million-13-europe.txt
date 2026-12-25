@@ -2,104 +2,192 @@
 
 place AACHEN | AACHEN | GERMANY | MORNING | NORTH RHINE-WESTPHALIA
     town
-    land 7E9258 748850 88946A
+    land 668844 5A7A3C 7C8C78
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
     posts 0
+    lamps 30
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c 8E4030 4A525A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 5A8E3C
+    cobbles
+    ranges 466438 7E94A0 4
+    landmark FL_AAC_CATHEDRAL 30 46
+    once 5
+    landmark FL_AAC_TOWN_HALL 34 50
+    once 4
+    landmark FL_AAC_ELISEN_FOUNTAIN 20 30
+    once 3
+    scatter PLAZA_FOUNTAIN 0.003 4 10
+    scatter CAFE_TERRACE 0.01 2 4
+    scatter BIKE_RACK_ROW 0.006 1 4
 
-place STUTTGART | STUTTGART | GERMANY | RAIN | BADEN-WURTTEMBERG
+place STUTTGART | STUTTGART | GERMANY | GOLDEN | BADEN-WURTTEMBERG
     town
-    land 7E9258 748850 88946A
+    land 5E8A34 527C2E 6E8660
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    lamps 30
+    p ROW_HOUSES 0.19 4 40
+    c D8B878 A0483A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.09 3 40
+    c 5A8E3C
+    ranges 56802E 7A9A72 11
+    landmark FL_STR_STATION_TOWER 26 40
+    once 3
+    landmark FL_STR_NEW_PALACE 34 48
+    once 3
+    landmark FL_STR_TV_TOWER 120 170
+    once 5
+    landmark FL_STR_VINEYARD_STEPS 16 30
+    once 8
+    scatter CAFE_TERRACE 0.008 2 4
+    scatter ADVERTISING_COLUMN 0.005 1.5 3
+    scatter PLAZA_FOUNTAIN 0.002 5 12
+    scatter STAND_FLOWERS_DE 0.004 2 4
 
 place MANNHEIM | MANNHEIM | GERMANY | GOLDEN | BADEN-WURTTEMBERG
     town
-    land 7E9258 748850 88946A
+    land 728E48 68823E 88946A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    lamps 28
+    p ROW_HOUSES 0.22 4 40
+    c E8E0CC 4A525A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 5A8E3C
+    landmark FL_MNH_WATER_TOWER 24 36
+    once 5
+    landmark FL_MNH_PALACE 34 50
+    once 3
+    landmark FL_MNH_JESUIT_CHURCH 28 42
+    once 3
+    scatter PLAZA_FOUNTAIN 0.004 5 14
+    scatter ADVERTISING_COLUMN 0.005 1.5 3
+    scatter CAFE_TERRACE 0.008 2 4
+    scatter BIKE_RACK_ROW 0.008 1 4
 
 place HANNOVER | HANNOVER | GERMANY | OVERCAST | LOWER SAXONY
     town
-    land 7E9258 748850 88946A
+    land 668A48 5C7E40 788672
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    lamps 30
+    p ROW_HOUSES 0.19 4 40
+    c 9A4634 8A3E2E
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.11 3 40
+    c 5A8E3C
+    landmark FL_HNV_NEW_TOWN_HALL 26 40
+    once 4
+    landmark FL_HNV_MARKET_CHURCH 30 46
+    once 4
+    landmark FL_HNV_ANZEIGER_TOWER 30 44
+    once 3
+    scatter BIKE_RACK_ROW 0.014 1 4
+    scatter ADVERTISING_COLUMN 0.005 1.5 3
+    scatter STAND_FLOWERS_DE 0.005 2 4
+    scatter CAFE_TERRACE 0.006 2 4
 
 place NUREMBERG | NUREMBERG | GERMANY | MORNING | BAVARIA
     town
-    land 7E9258 748850 88946A
+    land 78904C 6E8442 8C9070
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
     posts 0
+    lamps 28
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c B87860 A8442E
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 40
+    c 5A8E3C
+    cobbles
+    ranges 50683E 8A9CA8 3
+    landmark FL_NUE_IMPERIAL_CASTLE 40 58
+    once 5
+    landmark FL_NUE_CITY_WALL 14 24
+    once 5
+    landmark FL_NUE_BEAUTIFUL_FOUNTAIN 9 14
+    once 4
+    scatter BRATWURST_STAND 0.005 2 6
+    scatter CAFE_TERRACE 0.008 2 4
+    scatter PLAZA_FOUNTAIN 0.002 5 10
 
-place LEIPZIG | LEIPZIG | GERMANY | RAIN | SAXONY
+place LEIPZIG | LEIPZIG | GERMANY | NOON | SAXONY
     town
-    land 7E9258 748850 88946A
+    land 6E8C4A 648042 848C74
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
     posts 0
+    lamps 30
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c D8B060 5A6066
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.08 3 40
+    c 5A8E3C
+    landmark FL_LEJ_OLD_TOWN_HALL 26 40
+    once 4
+    landmark FL_LEJ_UNIVERSITY_TOWER 60 90
+    once 5
+    landmark FL_LEJ_BATTLE_MONUMENT 70 100
+    once 3
+    scatter CAFE_TERRACE 0.012 2 4
+    scatter BIKE_RACK_ROW 0.012 1 4
+    scatter ADVERTISING_COLUMN 0.004 1.5 3
+    scatter PLAZA_FOUNTAIN 0.002 5 12
 
 place LILLE | LILLE | FRANCE | NOON | HAUTS-DE-FRANCE
     town
-    land 7E9258 748850 88946A
+    land 6A8C46 60803E 80886C
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    lamps 28
+    p ROW_HOUSES 0.22 4 40
+    c 9A3A2C 4A505A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.035 3 40
+    c 5A8E3C
+    cobbles
+    landmark FL_LIL_OLD_EXCHANGE 22 36
+    once 4
+    landmark FL_LIL_BELFRY 44 64
+    once 5
+    landmark FL_LIL_PARIS_GATE 20 32
+    once 3
+    scatter CAFE_TERRACE 0.014 2 4
+    scatter MORRIS_COLUMN 0.004 1.5 3
+    scatter CITY_KIOSK 0.003 3 6
 
 place TOULOUSE | TOULOUSE | FRANCE | DUSK | OCCITANIE
     town
-    land 7E9258 748850 88946A
+    land 808C48 767E3E 9A9474
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
     posts 0
+    lamps 28
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c C8745C B8603C
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 5A8E3C
+    sea 0 1 -5
+    fresh
+    water 56705A
+    landmark FL_TLS_CAPITOLE 30 44
+    once 3
+    landmark FL_TLS_SAINT_SERNIN 30 46
+    once 5
+    landmark FL_TLS_GRAVE_DOME 34 50
+    once 3
+    scatter CAFE_TERRACE 0.014 2 4
+    scatter MORRIS_COLUMN 0.004 1.5 3
+    scatter BIKE_RACK_ROW 0.006 1 4
+    scatter PLAZA_FOUNTAIN 0.002 5 10

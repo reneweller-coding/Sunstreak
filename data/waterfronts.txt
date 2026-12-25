@@ -425,3 +425,6 @@ place:KOCHI     | harbour   | wall=8A8478 coping=C8C0B0 tree=palm boats=FL_KOC_F
 place:KOZHIKODE | promenade | rail=painted paint=E8E4D8 tree=palm beach
 place:GUWAHATI  | riverside | wall=A89880 coping=D0C4AC tree=palm boats=NOUKA_BOAT,NOUKA_BOAT
 place:HUBBALLI  | riverside | wall=9A6A50 coping=C8A888 tree=neem boats=LAKE_ROWBOAT
+
+# --- Fill M13
+place:TOULOUSE | canal | rail=none tree=plane canal=22 wall=B8705A coping=D8C8B0 boats=CANAL_BARGE
