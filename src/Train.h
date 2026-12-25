@@ -96,6 +96,7 @@ bool viaductAt( const Track &track, double s, float &side );
 constexpr float  LineRailTop = 0.8f;       ///< a ground line's rails this high over the road's plane (its bed is ~1 m high)
 constexpr float  LineBend = 45.0f;         ///< towards its ends a ground line draws this much further from the road
 constexpr double LineBendLength = 400.0;   ///< over this distance
+constexpr double RailMeet = 150.0;         ///< the first train of a ground line sets out when the car is this close to its beginning
 constexpr double LineMound = 60.0;         ///< the grown-over mound over the tunnel mouth at either end, its length
 constexpr float  LineTrackGap = 3.8f;      ///< between the middles of two tracks
 

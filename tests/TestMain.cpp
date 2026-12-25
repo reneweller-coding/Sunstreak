@@ -1498,6 +1498,13 @@ int main( int argc, char **argv )
                            railLevel( line, line.m_to + LineMound + 130.0 ) <= 0.0f &&
                            railTakes( a, line, line.m_from + len * 0.5, railLateral( a, line, line.m_from + len * 0.5 ), 1.0f ) &&
                            !railTakes( a, line, line.m_from + len * 0.5, -line.m_side * 20.0f, 1.0f );
+                    // Whoever drives by meets the first train where the line begins, and another further on.
+                    RailTraffic trains;
+                    double      first = 0.0;
+                    int         met = 0;
+                    for ( double s = a.stageStart( 0 ) + 1.0; s < line.m_to; s += 3.0 )
+                        if ( trains.update( 0.05f, a, s, 60.0f ) && ++met == 1 ) first = s;
+                    good = good && met >= ( len > 6000.0 ? 2 : 1 ) && first > line.m_from && first < line.m_from + 900.0;
                     wrong += good ? 0 : 1;
                 }
             }

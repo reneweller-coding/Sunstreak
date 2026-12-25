@@ -290,7 +290,9 @@ bool RailTraffic::update( float dt, const Track &track, double s, float speed )
     if ( !m_on )
     {
         RailStretch line;
-        if ( !stageRail( track, track.stageAt( s ), line ) || s < line.m_from - 1000.0 || s > line.m_to ) return false;
+        // The first one comes when the car is nearly beside the line: sent out earlier it would be back in its tunnel
+        // before anybody saw it.
+        if ( !stageRail( track, track.stageAt( s ), line ) || s < line.m_from - RailMeet || s > line.m_to ) return false;
         m_line = line;
         m_wait -= dt;
         if ( m_wait > 0.0f ) return false;
