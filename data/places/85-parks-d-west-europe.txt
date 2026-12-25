@@ -28,6 +28,7 @@ roam highland 2 4 14 40 graze 1
     scatter CAIRNGORM_TOR 0.005 60 200 0.8 1.3
     scatter RED_DEER_STAGS 0.008 10 30 1.1 1.3
     scatter WL_REINDEER 0.008 10 30 1.1 1.3
+    landmark RH_RIDERS_CAFE 14 26
 
 place KILLARNEY | KILLARNEY | IRELAND | RAIN
 park forest
@@ -225,6 +226,7 @@ roam browncow 2 5 12 30 graze 1
     floating
     scatter ALPINE_IBEX 0.006 9 24
     scatter MARMOTS 0.006 8 14
+    landmark RH_ALPINE_HOTEL 20 34
 
 place SWISS_PARK | IL FUORN | SWITZERLAND | MORNING
 park mountain

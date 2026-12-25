@@ -376,6 +376,7 @@ place FURANO | FURANO FIELDS | JAPAN | MORNING | HOKKAIDO
     once 2
     landmark OW_RED_SILO_BARN 30 60
     once 3
+    landmark RH_MICHI_NO_EKI 18 30
 
 place TAROKO | TAROKO GORGE | TAIWAN | MIST
 park jungle
@@ -600,6 +601,7 @@ place HAKONE | HAKONE TURNPIKE | JAPAN | MORNING | KANTO
     landmark OW_LAKE_GALLEON 60 110
     landmark OW_OWAKUDANI 70 130
     once 2
+    landmark RH_MICHI_NO_EKI 18 30
 
 place IROHAZAKA | IROHAZAKA | JAPAN | GOLDEN | KANTO
     local いろは坂
@@ -621,6 +623,7 @@ place IROHAZAKA | IROHAZAKA | JAPAN | GOLDEN | KANTO
     c 6A4A32 3A3E44
     landmark OW_KEGON_FALLS 90 160
     landmark OW_CHUZENJI_SHORE 30 60
+    landmark RH_MICHI_NO_EKI 18 30
 
 place MIYAJIMA | MIYAJIMA | JAPAN | MORNING | CHUGOKU
     town
