@@ -1,0 +1,762 @@
+# Detail 2: what tells the countries of Africa and Arabia apart in their streets (data/streetscape.txt) and the village
+# houses of regions that had only their country's (data/architecture.txt). Street pieces stand at the kerb, their front
+# (+x) to the road, at most 0.9 m deep.
+
+# ---- Lamps (at most 260 triangles) ------------------------------------------------------------------------------------
+
+shape DT_LAMP_STEEL
+    # A slim galvanised mast with one short arm and a flat lamp head, as southern Africa and Rwanda set them.
+    cyl 0 0 0 0.16 0.08 7.6 6 A8ACB0
+    tube 0 7.6 0 0.5 8.0 0 0.05 4 A8ACB0
+    tube 0.5 8.0 0 1.5 8.05 0 0.045 4 A8ACB0
+    box 1.7 8.02 0 0.34 0.08 0.18 7A7E84
+    box 1.7 7.93 0 0.26 0.03 0.13 C glow
+    cyl 0 0 0 0.24 0.22 0.25 6 8A8A86
+
+shape DT_LAMP_CONCRETE
+    # A tapered concrete mast with a curved arm and a drooping head, grey with the dust of the road.
+    tbox 0 0 0 0.19 0.19 0 8.2 0 0.09 0.09 BCB4A4
+    tube 0 8.2 0 0.7 8.75 0 0.05 4 9A9690
+    tube 0.7 8.75 0 1.7 8.65 0 0.05 4 9A9690
+    tbox 1.95 8.4 0 0.36 0.16 1.9 8.68 0 0.24 0.1 8A8A88
+    box 1.95 8.38 0 0.3 0.03 0.12 C glow
+    box 0 8.2 0 0.12 0.06 0.12 9A9690
+
+shape DT_LAMP_OMAN
+    # A dark bronze post with a scrolled arm and a domed lantern, as the roads of Oman are lit.
+    cyl 0 0 0 0.24 0.16 0.8 6 4A3A28
+    cyl 0 0.8 0 0.11 0.08 5.0 6 5A4630
+    tube 0 5.4 0 0.55 6.3 0 0.045 4 5A4630
+    tube 0.55 6.3 0 1.35 6.15 0 0.045 4 5A4630
+    tube 0 4.9 0 0.6 5.9 0 0.025 3 8A6A3A
+    tbox 1.4 5.45 0 0.14 0.14 1.4 5.95 0 0.26 0.26 C glow
+    tbox 1.4 5.95 0 0.3 0.3 1.4 6.22 0 0.08 0.08 6A5236
+    spire 1.4 6.2 0 0.07 0.3 4 C8A048 shiny
+    box 1.4 5.42 0 0.17 0.04 0.17 4A3A28
+
+shape DT_LAMP_ISRAEL
+    # A slim dark post with a flat round head of light reaching a little over the road.
+    cyl 0 0 0 0.13 0.09 6.6 8 3A3E44
+    tube 0 6.3 0 1.0 6.75 0 0.05 4 3A3E44
+    cyl 1.25 6.66 0 0.42 0.3 0.18 10 4A4E56
+    cyl 1.25 6.62 0 0.3 0.3 0.04 8 C glow
+    box 0 6.65 0 0.11 0.08 0.11 2A2E34
+
+# ---- Street pieces (at most 440 triangles) ----------------------------------------------------------------------------
+
+shape DT_MOMO_BOOTH
+    # A mobile money agent's little wooden booth, painted, with a counter window and a roof of corrugated tin.
+    box -0.1 1.0 0 0.35 1.0 0.7 A
+    box 0.26 1.4 0 0.01 0.35 0.45 2A2018
+    box 0.34 1.02 0 0.1 0.04 0.55 8A6A48
+    box 0.27 1.88 0 0.01 0.14 0.6 F4F0E4
+    text 0.29 1.88 0 0.13 1E3A6A MOBILE MONEY
+    quad -0.55 2.2 -0.85 -0.55 2.2 0.85 0.45 2.05 0.85 0.45 2.05 -0.85 9AA0A8
+    box 0.26 0.55 0 0.01 0.4 0.55 F4F0E4
+
+shape DT_MOMO_UMBRELLA
+    # A phone credit and money agent: a small table and a bench under a big umbrella.
+    box 0 0.72 0 0.3 0.03 0.55 8A6A48
+    mirror
+    box 0 0.36 0.45 0.04 0.36 0.04 6A5038
+    box 0.12 0.86 0 0.02 0.12 0.3 F4F0E4
+    box 0 0.79 -0.3 0.12 0.04 0.1 2A2A30
+    tube -0.2 0 0.1 -0.2 2.25 0.1 0.03 4 C8C8CC
+    dome -0.2 2.15 0.1 1.05 0.35 A
+    box -0.3 0.42 -0.85 0.12 0.03 0.25 3A6AA8
+    box -0.3 0.2 -0.85 0.03 0.2 0.2 3A6AA8
+
+shape DT_SACHET_SELLER
+    # Water and cold drinks for sale: an insulated box on a stool and a basin of water bags.
+    box 0 0.25 -0.4 0.22 0.25 0.3 6A4A32
+    box 0 0.74 -0.4 0.3 0.24 0.42 2A6AC0
+    box 0 1.02 -0.4 0.32 0.04 0.44 E8E8E4
+    cyl 0 0 0.45 0.24 0.34 0.3 10 C8403A
+    repeat 3 0 0 0.16
+    blob 0.05 0.32 0.3 0.12 0.07 0.07 E4F0F8 0.3
+    repeat 2 0 0 0.18
+    blob -0.12 0.34 0.36 0.11 0.07 0.07 D8ECF8 0.3
+
+shape DT_FRYING_STAND
+    # Plantain and dough frying: a wide black pan on a charcoal stove, a table with a glass case, a low stool.
+    cyl 0 0 -0.45 0.2 0.26 0.45 8 3A3A3A
+    cyl 0 0.45 -0.45 0.24 0.38 0.14 10 1E1E1E
+    repeat 4 0.08 0 0.05
+    blob -0.12 0.6 -0.55 0.06 0.035 0.11 D89A2A
+    box 0 0.68 0.45 0.3 0.03 0.45 8A6A48
+    box 0 0.32 0.45 0.25 0.32 0.04 6A5038
+    box 0 0.9 0.45 0.24 0.18 0.38 C8E0E8 glass
+    repeat 3 0 0 0.22
+    blob 0 0.8 0.23 0.1 0.07 0.09 C88A34
+    box -0.3 0.28 -0.95 0.14 0.03 0.16 8A5A38
+
+shape DT_PEELED_ORANGES
+    # A wheelbarrow of peeled oranges stacked in a pale pyramid.
+    tbox 0 0.4 0 0.25 0.45 0 0.75 0 0.42 0.7 3A6A4A
+    tyre 0 0.2 0.75 0.2 0.08
+    tube -0.25 0.6 -0.5 -0.3 0.75 -1.15 0.025 3 4A4A4A
+    tube 0.25 0.6 -0.5 0.3 0.75 -1.15 0.025 3 4A4A4A
+    tube -0.22 0.45 -0.4 -0.22 0 -0.45 0.025 3 4A4A4A
+    tube 0.22 0.45 -0.4 0.22 0 -0.45 0.025 3 4A4A4A
+    repeat 4 0 0 0.3
+    blob 0.18 0.83 -0.45 0.14 0.12 0.14 F0D848
+    repeat 4 0 0 0.3
+    blob -0.18 0.83 -0.45 0.14 0.12 0.14 F4E050
+    repeat 3 0 0 0.3
+    blob 0 1.0 -0.3 0.14 0.12 0.14 ECC840
+
+shape DT_GENERATOR
+    # A small petrol generator in its tube frame in front of a shop, a jerrycan beside it.
+    box 0 0.34 0 0.26 0.2 0.36 C8A020
+    box 0 0.62 0 0.2 0.09 0.28 2A2A2E
+    box 0.27 0.34 0.1 0.01 0.1 0.18 1E1E1E
+    cyl -0.1 0.7 0.2 0.05 0.05 0.07 6 8A8A8A
+    mirror
+    tube 0.3 0 0.44 0.3 0.75 0.44 0.025 3 2A2A2E
+    mirror
+    tube -0.3 0 0.44 -0.3 0.75 0.44 0.025 3 2A2A2E
+    mirror
+    tube -0.3 0.75 0.44 0.3 0.75 0.44 0.025 3 2A2A2E
+    box 0 0.28 0.75 0.12 0.28 0.2 2A7A4A
+    box 0 0.6 0.75 0.04 0.04 0.1 2A7A4A
+
+shape DT_PETROL_BOTTLES
+    # Petrol sold by the litre: a wooden rack of glass bottles and, on top, the great round demijohns, amber in the sun.
+    box 0 0.55 0 0.28 0.03 0.85 8A6A48
+    box 0 1.0 0 0.28 0.03 0.85 8A6A48
+    mirror
+    box 0 0.5 0.82 0.26 0.5 0.035 6A5038
+    repeat 7 0 0 0.24
+    cyl 0.08 0.58 -0.72 0.075 0.075 0.24 6 D8A838 glass
+    repeat 7 0 0 0.24
+    cyl 0.08 0.82 -0.72 0.075 0.025 0.1 6 D8B858 glass
+    repeat 3 0 0 0.55
+    blob 0 1.3 -0.55 0.23 0.27 0.23 C89830 glass
+    repeat 3 0 0 0.55
+    cyl 0 1.55 -0.55 0.05 0.05 0.14 6 B89838 glass
+
+shape DT_TOUBA_CART
+    # A spiced coffee cart: a small painted box on two wheels, a steel urn and a row of little cups.
+    box 0 0.7 0 0.3 0.22 0.55 A
+    box 0 0.94 0 0.33 0.02 0.6 E8E4D8
+    cyl 0 0.96 -0.28 0.17 0.15 0.38 10 B8BCC0 shiny
+    repeat 3 0 0 0.14
+    cyl 0.18 0.96 0.1 0.035 0.04 0.09 6 F4F0E8
+        wheel 0.34 0.3 0.1 0.3 2A2A2A
+    tyre -0.34 0.3 0.1 0.3 0.07 8
+    tube 0.25 0.6 -0.55 0.25 0.85 -0.95 0.025 3 5A5A5E
+    tube -0.25 0.6 -0.55 -0.25 0.85 -0.95 0.025 3 5A5A5E
+
+shape DT_ATTAYA_SET
+    # Tea being brewed on the pavement: a little charcoal burner with its blue pot, a tray of small glasses, two low stools.
+    cyl 0 0 0 0.16 0.2 0.25 8 4A4440
+    blob 0 0.28 0 0.14 0.03 0.14 D85A20 glow
+    cyl 0 0.29 0 0.13 0.1 0.18 8 2A5A9A
+    tube 0.1 0.36 0 0.24 0.46 0 0.02 3 2A5A9A
+    cyl 0 0.47 0 0.06 0.02 0.07 6 2A5A9A
+    cyl 0.1 0.18 0.5 0.22 0.22 0.02 10 B8BCC0 shiny
+    box 0.1 0.09 0.5 0.1 0.09 0.1 6A5038
+    repeat 3 0 0 0.11
+    cyl 0.1 0.2 0.39 0.035 0.045 0.09 6 C88A40 glass
+    box -0.25 0.22 -0.6 0.16 0.03 0.18 8A5A38
+    box -0.25 0.1 -0.6 0.12 0.1 0.03 6A4A2A
+    box -0.3 0.22 0.95 0.16 0.03 0.18 3A7A5A
+    box -0.3 0.1 0.95 0.12 0.1 0.03 2A5A42
+
+shape DT_CANARI
+    # Great clay water jars on a low stand by the wall, lidded, a tin cup on each.
+    box 0 0.15 0 0.3 0.03 0.9 7A5A3A
+    mirror
+    box 0 0.07 0.75 0.28 0.07 0.06 5A4028
+    repeat 2 0 0 0.95
+    blob 0 0.55 -0.47 0.34 0.38 0.34 A85A32
+    repeat 2 0 0 0.95
+    cyl 0 0.88 -0.47 0.13 0.16 0.09 8 9A5030
+    repeat 2 0 0 0.95
+    cyl 0 0.97 -0.47 0.18 0.18 0.03 8 8A6A48
+    repeat 2 0 0 0.95
+    cyl 0.02 1.0 -0.45 0.05 0.055 0.09 6 B8BCC0 shiny
+
+shape DT_BASIN_STALL
+    # A market woman's table: wide enamel basins heaped with tomatoes, onions and greens.
+    box 0 0.5 0 0.35 0.03 0.8 8A6A48
+    mirror
+    box 0 0.25 0.7 0.3 0.25 0.035 6A5038
+    repeat 3 0 0 0.52
+    cyl 0 0.53 -0.52 0.18 0.25 0.12 10 D8DCE0
+    blob 0 0.68 -0.52 0.2 0.12 0.2 C83A2A 0.6
+    blob 0 0.68 0 0.2 0.12 0.2 8A4A6A 0.6
+    blob 0 0.68 0.52 0.2 0.13 0.2 4A8A3A 0.6
+    cyl 0.15 0 -1.1 0.22 0.3 0.2 10 2A6AB0
+    blob 0.15 0.24 -1.1 0.24 0.12 0.24 D8B030 0.6
+
+shape DT_BAGUETTE_STAND
+    # Bread for sale: long loaves upright in baskets and laid on a cloth under a little umbrella.
+    box 0 0.65 0 0.28 0.03 0.6 E8E4D8
+    box 0 0.32 0 0.24 0.32 0.5 7A5A3A
+    repeat 4 0 0 0.27
+    tube -0.2 0.73 -0.43 0.2 0.73 -0.43 0.045 5 C8903A
+    repeat 2 0 0 0.3
+    tube -0.2 0.83 -0.26 0.2 0.83 -0.26 0.045 5 D8A048
+    cyl 0 0 0.9 0.18 0.22 0.55 8 A8824A
+    repeat 2 0.08 0 0.09
+    tube -0.08 0.4 0.83 -0.14 1.15 0.8 0.04 5 C8903A
+    tube -0.25 0 -0.85 -0.25 2.0 -0.85 0.025 3 8A8A8A
+    hip -0.25 1.92 -0.85 0.65 0.65 0.25 0.05 C85A2A
+
+shape DT_CHUKUDU
+    # A chukudu: the long wooden scooter of the eastern Congo, its frame carrying sacks.
+    tyre 0 0.28 0.75 0.28 0.09
+    tyre 0 0.24 -0.75 0.24 0.09
+    box 0 0.42 -0.1 0.09 0.06 0.95 9A7A4A
+    tube 0 0.45 0.7 0 1.15 0.55 0.05 4 9A7A4A
+    tube -0.4 1.15 0.55 0.4 1.15 0.55 0.04 4 8A6A3A
+    tube 0 0.3 0.75 0 0.75 0.62 0.04 4 8A6A3A
+    tube 0 0.48 0.2 0 0.75 0.62 0.035 3 8A6A3A
+    blob 0 0.72 -0.1 0.24 0.26 0.34 D8D0B8 0.3
+    blob 0 0.7 -0.65 0.22 0.22 0.26 C8BC9C 0.3
+
+shape DT_OURIL
+    # A game of ouril: the long wooden board with its twelve hollows and seeds on a table, two stools.
+    box 0 0.6 0 0.3 0.03 0.6 9A7A52
+    box 0 0.3 0 0.06 0.3 0.4 6A5038
+    box 0 0.68 0 0.15 0.05 0.45 6A4428
+    repeat 6 0 0 0.14
+    cyl 0.07 0.73 -0.35 0.05 0.05 0.008 6 2A1A10
+    repeat 6 0 0 0.14
+    cyl -0.07 0.73 -0.35 0.05 0.05 0.008 6 2A1A10
+    repeat 3 0.04 0 0.24
+    blob 0.04 0.75 -0.3 0.025 0.02 0.025 C8C0A8
+    mirror
+    cyl -0.1 0 0.95 0.18 0.16 0.42 8 7A5A38
+
+shape DT_JIKO_MAIZE
+    # Maize roasting over charcoal: a tin stove on legs with cobs in a row, a sack of green cobs beside it.
+    box 0 0.55 -0.2 0.28 0.1 0.45 4A4038
+    box 0 0.66 -0.2 0.25 0.01 0.42 D85A20 glow
+    mirror
+    tube 0.2 0 0.18 0.2 0.46 0.18 0.02 3 3A3A3A
+    mirror
+    tube -0.2 0 0.18 -0.2 0.46 0.18 0.02 3 3A3A3A
+    repeat 5 0 0 0.17
+    tube -0.2 0.71 -0.54 0.2 0.71 -0.54 0.045 5 D8A830
+    blob 0 0.3 0.7 0.28 0.32 0.28 B8A070
+    repeat 3 0.1 0.03 0.06
+    blob -0.1 0.65 0.62 0.06 0.06 0.17 7A9A3A
+    box -0.3 0.25 -0.95 0.13 0.03 0.16 8A5A38
+
+shape DT_KAHAWA
+    # A coffee seller's rest: the tall brass pot on its charcoal tin, little cups in a bucket, a wooden bench.
+    cyl 0 0 -0.55 0.16 0.16 0.22 8 5A5048
+    cyl 0 0.22 -0.55 0.13 0.19 0.14 10 C89A38 shiny
+    cyl 0 0.36 -0.55 0.19 0.08 0.26 10 C89A38 shiny
+    cyl 0 0.62 -0.55 0.09 0.02 0.14 8 B8862C shiny
+    tube 0.14 0.34 -0.55 0.32 0.66 -0.55 0.025 4 C89A38
+    cyl 0.1 0 -0.1 0.13 0.16 0.26 8 2A6AB0
+    repeat 3 0 0 0.09
+    cyl 0.1 0.26 -0.19 0.035 0.04 0.06 6 F4F0E8
+    box -0.18 0.42 0.65 0.18 0.04 0.55 8A6A48
+    mirrorx
+    box 0 0.19 1.05 0.03 0.19 0.05 6A5038
+    box -0.18 0.19 0.25 0.15 0.19 0.05 6A5038
+
+shape DT_MKOKOTENI
+    # A long wooden handcart on two car wheels, parked with sacks and a few jerrycans.
+    box 0 0.62 0 0.4 0.05 0.95 8A6A48
+    mirrorx
+    box 0.38 0.75 0 0.025 0.09 0.95 6A5038
+    tyre 0.42 0.33 -0.1 0.33 0.12
+    tyre -0.42 0.33 -0.1 0.33 0.12
+    mirrorx
+    tube 0.3 0.62 0.9 0.3 0.85 1.55 0.035 4 6A5038
+    tube 0.3 0.85 1.55 -0.3 0.85 1.55 0.035 4 6A5038
+    tube 0 0.6 0.75 0 0 0.85 0.04 4 6A5038
+    blob 0 0.9 -0.5 0.33 0.25 0.33 C8B890 0.3
+    repeat 3 0 0 0.3
+    box 0 0.9 0.0 0.22 0.22 0.12 D8B020
+
+shape DT_HANDWASH
+    # A hand washing stand by a doorway: a lidded tank on a steel frame, its tap over a basin.
+    mirror
+    mirrorx
+    tube 0.25 0 0.25 0.25 1.0 0.25 0.02 3 5A5E66
+    cyl 0 1.0 0 0.27 0.27 0.6 12 2A6AB8
+    cyl 0 1.6 0 0.29 0.2 0.07 12 2A5A98
+    cyl 0.3 1.08 0 0.025 0.025 0.08 6 C8C8CC shiny
+    cyl 0.28 0.6 0 0.12 0.2 0.14 10 C8CCD0 shiny
+    cyl 0.2 0 0.45 0.1 0.13 0.25 8 E8E8E4
+
+shape DT_BUNA
+    # The coffee table of an Ethiopian street: a low box of tiny cups, the black round pot on its charcoal, cut grass
+    # strewn on the ground, low stools.
+    box 0 0.02 0 0.44 0.015 1.0 6A9A3A
+    box 0.05 0.3 -0.1 0.24 0.03 0.4 9A6A38
+    box 0.05 0.14 -0.1 0.2 0.14 0.34 7A5028
+    repeat 3 0 0 0.16
+    cyl 0.14 0.34 -0.26 0.04 0.05 0.07 6 F4F0E8
+    repeat 3 0 0 0.16
+    cyl -0.04 0.34 -0.26 0.04 0.05 0.07 6 F4F0E8
+    cyl 0 0.03 0.52 0.14 0.17 0.2 8 5A4A40
+    blob 0 0.33 0.52 0.15 0.12 0.15 1E1A18
+    cyl 0 0.4 0.52 0.06 0.035 0.22 6 1E1A18
+    cyl 0 0.6 0.52 0.035 0.05 0.04 6 1E1A18
+    box -0.28 0.22 0.9 0.14 0.03 0.14 8A5A38
+    box -0.28 0.12 0.9 0.03 0.1 0.1 6A4A2A
+    box -0.3 0.22 -0.75 0.14 0.03 0.14 8A5A38
+    box -0.3 0.12 -0.75 0.03 0.1 0.1 6A4A2A
+
+shape DT_TEA_LADY
+    # A tea seller's place: a metal table of jars of tea, sugar and spice, the kettle on charcoal, low woven stools.
+    box -0.1 0.55 -0.2 0.28 0.03 0.5 3A6A9A
+    mirrorx
+    box 0.14 0.27 -0.2 0.02 0.27 0.45 4A4A50
+    repeat 4 0 0 0.2
+    cyl -0.18 0.58 -0.55 0.07 0.07 0.16 8 D8D0B8 glass
+    repeat 4 0 0 0.2
+    cyl -0.18 0.74 -0.55 0.075 0.075 0.025 8 C83A2A
+    cyl 0 0 0.55 0.14 0.18 0.24 8 4A4440
+    cyl 0 0.24 0.55 0.16 0.11 0.18 8 B8BCC0 shiny
+    tube 0.12 0.3 0.55 0.27 0.42 0.55 0.022 3 B8BCC0
+    repeat 2 0 0 2.1
+    cyl 0.18 0 -0.9 0.19 0.17 0.28 8 C87A3A
+    cyl -0.22 0 0.95 0.19 0.17 0.28 8 3A8A8A
+
+shape DT_ZEER
+    # Water jars for whoever passes: porous pots in an iron stand under a little sheet roof, a cup on a chain.
+    repeat 2 0 0 0.85
+    blob 0 0.75 -0.42 0.3 0.42 0.3 B87048
+    repeat 2 0 0 0.85
+    cyl 0 1.1 -0.42 0.14 0.17 0.07 8 A86040
+    mirror
+    mirrorx
+    tube 0.33 0 0.85 0.33 1.6 0.85 0.025 3 4A4E58
+    mirrorx
+    tube 0.33 0.55 0.85 0.33 0.55 -0.85 0.02 3 4A4E58
+    quad -0.45 1.75 -1.0 -0.45 1.75 1.0 0.45 1.55 1.0 0.45 1.55 -1.0 7A8288
+    tube 0.33 1.3 0 0.35 0.95 0 0.008 3 6A6A6A
+    cyl 0.35 0.87 0 0.05 0.06 0.09 6 B8BCC0 shiny
+
+shape DT_JERRYCANS
+    # Yellow jerrycans in a row, waiting to be filled or sold full.
+    repeat 5 0 0 0.3
+    box 0 0.24 -0.6 0.14 0.24 0.12 E0B820
+    repeat 5 0 0 0.3
+    box 0.02 0.52 -0.6 0.08 0.04 0.035 C8A018
+    repeat 5 0 0 0.3
+    cyl -0.08 0.48 -0.6 0.03 0.03 0.07 6 3A6AB0
+    repeat 3 0 0 0.3
+    box -0.32 0.24 -0.45 0.12 0.24 0.12 D8B018
+
+shape DT_CONCRETE_BIN
+    # The round concrete litter bin of southern Africa's pavements, a dark liner in it and a lid on two posts.
+    cyl 0 0 0 0.3 0.34 0.75 10 B8AC98
+    cyl 0 0.75 0 0.36 0.36 0.08 10 A89C88
+    cyl 0 0.83 0 0.24 0.24 0.06 10 1E1E1E
+    mirror
+    box 0 1.05 0.27 0.035 0.2 0.035 4A4A4A
+    cyl 0 1.25 0 0.34 0.12 0.1 10 3A5A3A
+
+shape DT_KAPANA
+    # A kapana stand: beef strips on a wide grill over the fire, a board to cut on, an umbrella over it.
+    box 0 0.7 -0.15 0.32 0.09 0.65 2A2A2A
+    box 0 0.8 -0.15 0.29 0.01 0.6 D85A20 glow
+    mirror
+    mirrorx
+    tube 0.26 0 0.4 0.26 0.62 0.4 0.025 3 3A3A3A
+    repeat 4 0 0 0.3
+    box 0 0.83 -0.62 0.22 0.025 0.045 7A3018
+    box 0 0.7 0.85 0.28 0.03 0.28 A8804A
+    box 0 0.35 0.85 0.05 0.35 0.05 6A5038
+    repeat 3 0.08 0 0.07
+    blob -0.08 0.76 0.78 0.07 0.04 0.06 8A3A20
+    tube -0.35 0 -0.95 -0.35 2.3 -0.95 0.03 4 8A8A8A
+    dome -0.35 2.2 -0.95 1.0 0.35 2A8A5A
+
+shape DT_POUSSE_POUSSE
+    # A pousse-pousse of the Malagasy highlands: a painted two-wheeled chair with a hood, its shafts resting on the ground.
+    box 0 0.7 -0.2 0.34 0.08 0.38 A
+    box 0 1.05 -0.56 0.34 0.35 0.05 A
+    mirrorx
+    box 0.34 0.9 -0.25 0.025 0.14 0.32 A:0.85
+    box 0 0.82 -0.2 0.28 0.05 0.32 8A2A2A
+    tri -0.36 1.4 -0.58 0.36 1.4 -0.58 0.36 1.9 -0.2 2A2A30
+    tri -0.36 1.4 -0.58 0.36 1.9 -0.2 -0.36 1.9 -0.2 2A2A30
+    quad -0.36 1.9 -0.2 0.36 1.9 -0.2 0.36 1.82 0.2 -0.36 1.82 0.2 34343C
+    wheel 0.41 0.52 -0.2 0.52 8A2A20
+    wheel -0.41 0.52 -0.2 0.52 8A2A20
+    tube 0.28 0.65 0.15 0.28 0.05 1.35 0.035 4 B8904A
+    tube -0.28 0.65 0.15 -0.28 0.05 1.35 0.035 4 B8904A
+    tube -0.28 0.14 1.17 0.28 0.14 1.17 0.03 4 B8904A
+
+shape DT_DHOLL_BIKE
+    # A Mauritian pancake seller's motorbike: behind the saddle a glass cupboard, under a little umbrella.
+    tyre 0 0.3 0.75 0.3 0.08
+    tyre 0 0.3 -0.45 0.3 0.1
+    box 0 0.55 0.1 0.11 0.14 0.45 2A4A8A
+    box 0 0.74 -0.05 0.1 0.04 0.3 1E1E1E
+    tube 0 0.3 0.75 0 1.05 0.55 0.035 4 8A9096
+    tube -0.3 1.05 0.55 0.3 1.05 0.55 0.02 3 2A2A2E
+    box 0 1.15 -0.55 0.3 0.28 0.3 C8E0E8 glass
+    box 0 0.84 -0.55 0.32 0.04 0.32 E8E4D8
+    box 0 1.45 -0.55 0.33 0.04 0.33 E8E4D8
+    blob 0 0.95 -0.55 0.22 0.07 0.22 E0B030
+    tube -0.25 0.85 -0.85 -0.25 2.1 -0.7 0.02 3 8A8A8A
+    hip -0.15 2.02 -0.6 0.6 0.6 0.24 0.05 D83A30
+
+shape DT_FISH_STRING
+    # The morning's catch strung up for sale from a driftwood frame at the roadside.
+    mirror
+    tube 0 0 0.85 0 1.75 0.8 0.05 5 8A7458
+    tube 0 1.7 -0.9 0 1.7 0.9 0.04 4 8A7458
+    repeat 6 0 0 0.25
+    tube 0.02 1.68 -0.62 0.02 1.45 -0.62 0.008 3 4A4A3A
+    repeat 3 0 0 0.5
+    tbox 0.02 0.92 -0.62 0.015 0.03 0.02 1.45 -0.62 0.035 0.11 C84A3A
+    repeat 3 0 0 0.5
+    tbox 0.02 0.95 -0.37 0.015 0.03 0.02 1.45 -0.37 0.035 0.1 7A9AB0
+    repeat 6 0 0 0.25
+    tri 0.02 0.95 -0.62 0.02 0.8 -0.7 0.02 0.8 -0.54 6A6A70
+
+shape DT_EG_BREAD
+    # Round flat loaves cooling on racks of palm ribs, stacked two high on crossed legs.
+    box 0 0.7 0 0.34 0.02 0.7 B89A5A
+    box 0 1.02 0 0.34 0.02 0.7 B89A5A
+    mirror
+    mirrorx
+    tube 0.3 0 0.65 0.3 1.05 0.65 0.02 3 8A7040
+    mirror
+    tube -0.28 0 0.65 0.28 0.68 0.65 0.018 3 8A7040
+    repeat 4 0 0 0.36
+    cyl 0.14 0.72 -0.54 0.16 0.14 0.07 10 C89A50
+    repeat 4 0 0 0.36
+    cyl -0.15 0.72 -0.54 0.15 0.13 0.07 10 D8AC60
+    repeat 3 0 0 0.4
+    cyl 0 1.04 -0.4 0.16 0.14 0.07 10 D0A458
+
+shape DT_SHISHA_SET
+    # A café's pavement corner: two chairs, a small brass table with glasses and a water pipe.
+    cyl 0 0 0 0.05 0.05 0.55 6 8A7048
+    cyl 0 0.55 0 0.3 0.3 0.03 12 C8A050 shiny
+    cyl 0.1 0.58 0.1 0.035 0.045 0.09 6 A85A28 glass
+    cyl -0.08 0 0.4 0.12 0.06 0.25 8 2A8A8A glass
+    tube -0.08 0.25 0.4 -0.08 0.82 0.4 0.022 4 C8A050
+    cyl -0.08 0.82 0.4 0.03 0.07 0.07 8 8A4A30
+    tube -0.08 0.3 0.4 0.05 0.5 0.7 0.012 3 8A2A2A
+    mirror
+    box -0.05 0.44 0.75 0.2 0.02 0.2 A85A38
+    mirror
+    box -0.05 0.68 0.95 0.2 0.22 0.02 A85A38
+    mirror
+    box -0.05 0.22 0.75 0.17 0.22 0.03 5A3A28
+
+shape DT_KAAK_CART
+    # A cart of ring breads: purses of sesame bread hung on a frame over a small glazed counter.
+    box 0 0.65 0 0.32 0.2 0.6 6A8A9A
+    box 0 0.87 0 0.34 0.02 0.64 D8CCB0
+    wheel 0.36 0.32 0.2 0.32 2A2A2A
+    wheel -0.36 0.32 0.2 0.32 2A2A2A
+    tube 0 0.45 -0.5 0 0 -0.55 0.03 3 4A4A4A
+    mirror
+    tube 0 0.88 0.55 0 1.85 0.55 0.02 3 8A6A48
+    tube 0 1.82 -0.55 0 1.82 0.55 0.02 3 8A6A48
+    repeat 3 0 0 0.42
+    hoop 0.02 1.55 -0.4 0.13 0.045 6 C88A3A
+
+shape DT_COFFEE_CART
+    # A coffee seller's cart: a tall burnished urn with its spout, a second pot, stacked paper cups.
+    box 0 0.7 0 0.3 0.25 0.5 5A3A28
+    box 0 0.97 0 0.33 0.02 0.55 C8A050 shiny
+    cyl 0 0.99 -0.2 0.15 0.19 0.2 10 C89A38 shiny
+    cyl 0 1.19 -0.2 0.19 0.07 0.38 10 D8AC48 shiny
+    spire 0 1.57 -0.2 0.08 0.2 6 C89A38 shiny
+    tube 0.16 1.1 -0.2 0.36 1.4 -0.2 0.022 4 D8AC48
+    cyl 0.05 0.99 0.18 0.1 0.06 0.22 8 B8BCC0 shiny
+    repeat 2 0 0 0.11
+    cyl -0.1 0.99 0.28 0.04 0.045 0.24 6 F4F0E8
+    wheel 0.34 0.34 0 0.34 2A2A2A
+    wheel -0.34 0.34 0 0.34 2A2A2A
+
+shape DT_PRICKLY_PEAR
+    # A cart heaped with prickly pears, sold peeled on the spot.
+    box 0 0.62 0 0.36 0.1 0.62 8A6A48
+    wheel 0.4 0.34 0.1 0.34 3A3A3A
+    wheel -0.4 0.34 0.1 0.34 3A3A3A
+    tube 0.25 0.6 -0.6 0.25 0.8 -1.1 0.025 3 6A5038
+    tube -0.25 0.6 -0.6 -0.25 0.8 -1.1 0.025 3 6A5038
+    repeat 4 0 0 0.31
+    blob 0.18 0.82 -0.48 0.11 0.1 0.14 C8A030
+    repeat 4 0 0 0.31
+    blob -0.16 0.82 -0.48 0.11 0.1 0.14 B86A28
+    repeat 2 0 0 0.3
+    blob 0 0.97 -0.36 0.11 0.1 0.14 98A83A
+
+shape DT_TEA_URN
+    # A tea stall of Baghdad: pots stacked over the burner and little waisted glasses in rows on a tiled counter.
+    box 0 0.45 0 0.3 0.45 0.65 3A7A8A
+    box 0 0.92 0 0.33 0.02 0.7 E8E4D8
+    cyl 0 0.94 -0.35 0.19 0.17 0.3 10 B8BCC0 shiny
+    cyl 0 1.24 -0.35 0.1 0.13 0.14 8 D8D8D8 shiny
+    tube 0.1 1.28 -0.35 0.26 1.42 -0.35 0.02 3 D8D8D8
+    cyl 0 1.38 -0.35 0.1 0.03 0.06 8 B8BCC0 shiny
+    repeat 5 0 0 0.11
+    cyl 0.16 0.94 0.1 0.03 0.04 0.1 6 B86020 glass
+    repeat 5 0 0 0.11
+    cyl -0.02 0.94 0.1 0.03 0.04 0.1 6 B86020 glass
+
+shape DT_IL_POSTBOX
+    # A red letter box on its post, a slot under a little hood.
+    cyl 0 0 0 0.05 0.05 0.8 6 5A5E66
+    box 0 1.15 0 0.2 0.38 0.27 C8282A
+    box 0 1.55 0 0.23 0.04 0.29 A82022
+    box 0.21 1.3 0 0.01 0.03 0.18 1E1E1E
+    box 0.21 1.05 0 0.01 0.09 0.13 F4F0E4
+
+shape DT_BOTTLE_CAGE
+    # A great wire cage for empty plastic bottles.
+    box 0 0.08 0 0.4 0.05 0.55 6A6E74
+    mirror
+    mirrorx
+    tube 0.38 0.1 0.52 0.38 1.45 0.52 0.02 3 8A9096
+    repeat 4 0 0.33 0
+    mirrorx
+    tube 0.38 0.45 -0.52 0.38 0.45 0.52 0.012 3 8A9096
+    repeat 4 0 0.33 0
+    mirror
+    tube -0.38 0.45 0.52 0.38 0.45 0.52 0.012 3 8A9096
+    blob 0 0.45 -0.15 0.32 0.3 0.34 C8E4EC 0.7
+    blob 0 0.5 0.22 0.3 0.34 0.26 D8ECF0 0.7
+    box 0 1.48 0 0.42 0.03 0.57 E0A820
+
+shape DT_CHARITY_BOX
+    # A blue and yellow alms box on a post, as stands on every Iranian pavement.
+    cyl 0 0 0 0.04 0.04 0.9 6 4A4E58
+    box 0 1.18 0 0.18 0.3 0.22 2A5AB0
+    hip 0 1.48 0 0.2 0.24 0.14 0.03 E8C028
+    box 0.19 1.32 0 0.01 0.025 0.12 1E1E1E
+    box 0.19 1.08 0 0.01 0.11 0.14 E8C028
+
+shape DT_NUT_CART
+    # A barrow of nuts and dried fruit in heaped trays under a striped cloth roof.
+    box 0 0.65 0 0.34 0.12 0.7 7A5A3A
+    repeat 4 0 0 0.34
+    blob 0.14 0.8 -0.5 0.14 0.09 0.15 A8743A 0.5
+    repeat 4 0 0 0.34
+    blob -0.15 0.8 -0.5 0.14 0.09 0.15 5A3A2A 0.5
+    wheel 0.38 0.32 0 0.32 2A2A2A
+    wheel -0.38 0.32 0 0.32 2A2A2A
+    mirror
+    mirrorx
+    tube 0.32 0.75 0.66 0.32 1.75 0.66 0.02 3 6A5038
+    box 0 1.77 -0.48 0.4 0.02 0.24 C84A3A
+    box 0 1.77 0 0.4 0.02 0.24 E8E0C8
+    box 0 1.77 0.48 0.4 0.02 0.24 C84A3A
+
+shape DT_GULF_COOLER
+    # A free drinking water cooler by the pavement, tiled, with taps and a little shade over it.
+    box -0.12 0.75 0 0.24 0.75 0.6 D8CCB0
+    box -0.12 1.56 0 0.26 0.07 0.64 2A7A8A
+    box 0.13 1.05 0 0.01 0.28 0.45 B8BCC0 shiny
+    repeat 3 0 0 0.3
+    box 0.18 1.02 -0.3 0.04 0.025 0.02 D8D8D8
+    box 0.2 0.72 0 0.09 0.03 0.5 B8BCC0 shiny
+    repeat 5 0 0 0.24
+    box 0.13 1.45 -0.48 0.008 0.05 0.07 3A8A9A
+    quad -0.45 2.05 -0.8 -0.45 2.05 0.8 0.45 1.9 0.8 0.45 1.9 -0.8 C8A070
+    mirror
+    tube -0.38 1.6 0.55 -0.38 2.03 0.55 0.02 3 6A6A6A
+
+shape DT_DALLAH
+    # An ornament of the Gulf's squares and pavements: a great coffee pot of brass with its beak spout on a stone plinth.
+    box 0 0.25 0 0.4 0.25 0.4 D8CCB0
+    cyl 0 0.5 0 0.3 0.17 0.25 10 C89A38 shiny
+    cyl 0 0.75 0 0.17 0.32 0.4 10 D8AC48 shiny
+    cyl 0 1.15 0 0.32 0.13 0.28 10 D8AC48 shiny
+    cyl 0 1.43 0 0.13 0.2 0.2 10 C89A38 shiny
+    spire 0 1.63 0 0.2 0.45 10 D8AC48 shiny
+    tube 0 0.95 0.22 0 1.55 0.6 0.045 5 C89A38
+    tube 0 1.55 0.6 0 1.68 0.82 0.025 4 C89A38
+    tube 0 1.55 -0.14 0 1.45 -0.48 0.03 4 C89A38
+    tube 0 1.45 -0.48 0 0.95 -0.28 0.03 4 C89A38
+
+shape DT_INCENSE_BURNER
+    # A great incense burner of painted clay on a plinth, as Oman sets them at its roadsides: a square bowl with corner points.
+    box 0 0.2 0 0.42 0.2 0.42 E8E4DC
+    tbox 0 0.4 0 0.3 0.3 0 0.85 0 0.14 0.14 C8804A
+    tbox 0 0.85 0 0.14 0.14 0 1.35 0 0.36 0.36 C8804A
+    box 0 1.4 0 0.38 0.05 0.38 A8603A
+    mirror
+    mirrorx
+    spire 0.3 1.45 0.3 0.09 0.28 4 A8603A
+    repeat 3 0 0 0.2
+    tri 0.3 1.0 -0.25 0.34 1.22 -0.2 0.3 1.0 -0.15 F4F0E4
+    blob 0 1.5 0 0.22 0.08 0.22 3A3030
+
+shape DT_JASMINE_STAND
+    # A jasmine seller's tray: little white bouquets stuck in a cushion, on a folding stand with a stool behind.
+    mirrorx
+    tube 0.22 0 -0.2 -0.22 0.75 -0.2 0.02 3 3A6A9A
+    mirrorx
+    tube 0.22 0 0.2 -0.22 0.75 0.2 0.02 3 3A6A9A
+    box 0 0.77 0 0.28 0.025 0.38 2A6AA8
+    cyl 0 0.8 0 0.2 0.18 0.07 10 7A9A5A
+    repeat 4 0 0 0.11
+    blob 0.08 0.97 -0.17 0.045 0.05 0.045 FAF8F0
+    repeat 4 0 0 0.11
+    blob -0.08 0.95 -0.17 0.045 0.05 0.045 F4F2E8
+    repeat 3 0 0 0.11
+    blob 0 1.02 -0.11 0.045 0.05 0.045 FAF8F0
+    cyl -0.2 0 0.7 0.17 0.15 0.4 8 8A5A38
+
+shape DT_TILE_FOUNTAIN
+    # A small wall fountain of cut tiles: a pointed niche, a spout, a basin, a green tiled hood.
+    box -0.25 1.05 0 0.15 1.05 0.75 E8DCC0
+    box -0.09 0.95 0 0.01 0.55 0.5 2A6A8A
+    tri -0.08 1.5 -0.5 -0.08 1.5 0.5 -0.08 1.95 0 2A6A8A
+    repeat 4 0 0.26 0
+    box -0.075 0.55 0 0.005 0.06 0.5 D8B048
+    repeat 5 0 0 0.22
+    box -0.07 0.95 -0.44 0.005 0.5 0.03 E8E4D8
+    box 0.02 0.35 0 0.2 0.14 0.65 3A8A7A
+    box 0.02 0.5 0 0.14 0.01 0.55 5A9AB0 water
+    tube -0.08 0.9 0 0.04 0.86 0 0.022 4 C8A050
+    quad -0.4 2.3 -0.85 -0.4 2.3 0.85 0.15 2.1 0.85 0.15 2.1 -0.85 2A7A4A
+
+# ---- Village houses (60 to 350 triangles) -----------------------------------------------------------------------------
+
+shape DT_V_TONGA
+    # A homestead of the Zambezi's Tonga: a square house of mud brick under a hipped thatch, a shaded front, a round
+    # grain store on stilts beside it.
+    box 0 1.15 -1 2.0 1.15 2.4 A
+    hip 0 2.3 -1 2.6 3.0 1.6 0.2 B
+    box 0 0.06 -1 2.7 0.06 3.1 8A6A50
+    box 2.0 0.85 -1 0.02 0.85 0.45 3A2A1C
+    casements 2.0 0.8 -3.1 0 1 1.4 0.8 1 1 0.5 0.55 5A3A24 lit 0.3
+    casements 2.0 0.8 -0.3 0 1 1.4 0.8 1 1 0.5 0.55 5A3A24 lit 0.3
+    mirror
+    mirrorx
+    tube 0.6 0 3.4 0.6 0.9 3.4 0.07 4 6A5038
+    cyl 0 0.9 3.4 0.75 0.95 1.2 10 A8885A
+    spire 0 2.05 3.4 1.3 1.1 10 B:0.9
+
+shape DT_V_CAPE_FISHER
+    # A fisherman's cottage of the Cape Peninsula: whitewash, a sheet roof, a verandah on thin posts and painted
+    # shutters and door.
+    box 0 1.5 0 2.6 1.5 4.0 A
+    gable 0 3.0 0 2.6 4.0 1.2 0.2 B A
+    quad 3.9 2.3 4.0 3.9 2.3 -4.0 2.6 2.85 -4.0 2.6 2.85 4.0 B:0.85
+    repeat 4 0 0 2.6
+    tube 3.8 0 -3.9 3.8 2.33 -3.9 0.06 4 F4F2EA
+    box 3.3 0.08 0 0.7 0.08 4.0 9A8A78
+    box 2.62 1.1 0 0.03 1.0 0.5 2A5A8A
+    casements 2.6 0.9 -3.5 0 1 2.4 1.4 1 1 0.9 1.15 F4F2EA lit 0.4 shutters 2A5A8A bar
+    casements 2.6 0.9 1.1 0 1 2.4 1.4 1 1 0.9 1.15 F4F2EA lit 0.4 shutters 2A5A8A bar
+    box -1.0 4.0 -3.2 0.3 0.5 0.3 A
+
+shape DT_V_KNYSNA
+    # A timber house of the Garden Route: painted boards, a steep sheet roof, a deep stoep with a railing.
+    box 0 0.3 0 2.7 0.3 4.0 8A8A80
+    box 0 2.0 0 2.5 1.4 3.8 A
+    gable 0 3.4 0 2.5 3.8 1.7 0.35 B A
+    quad 4.2 2.6 3.8 4.2 2.6 -3.8 2.5 3.2 -3.8 2.5 3.2 3.8 B:0.9
+    box 3.4 0.55 0 0.9 0.07 3.8 8A6A48
+    repeat 4 0 0 2.5
+    box 4.15 1.6 -3.75 0.07 1.0 0.07 F4F2EA
+    repeat 4 0 0 2.5
+    box 4.15 0.3 -3.75 0.1 0.3 0.1 6A5038
+    railing 4.2 0.6 -3.75 0 1 7.5 0.8 F4F2EA
+    box 2.52 1.65 0 0.02 1.05 0.5 5A3A24
+    casements 2.5 1.3 -3.3 0 1 2.3 1.3 2 1 0.6 1.1 F4F2EA lit 0.4
+    casements 2.5 1.3 1.0 0 1 2.3 1.3 2 1 0.6 1.1 F4F2EA lit 0.4
+
+shape DT_V_NAMA
+    # A small house of Namaqualand: thick painted walls, a flat roof behind a low parapet, and beside it the round
+    # reed-mat hut of the Nama.
+    box 0 1.4 -1.5 2.2 1.4 3.0 A
+    box 0 2.9 -1.5 2.3 0.1 3.1 A:0.85
+    box 2.22 1.0 -1.5 0.02 1.0 0.45 B
+    casements 2.2 0.85 -4.1 0 1 1.9 1.1 1 1 0.75 0.85 F4F2EA lit 0.3
+    casements 2.2 0.85 -0.8 0 1 1.9 1.1 1 1 0.75 0.85 F4F2EA lit 0.3
+    dome 0 0 3.4 1.7 1.7 C8B888
+    hoop 1.62 0.75 3.4 0.45 0.07 8 8A7450
+    box 1.6 0.5 3.4 0.06 0.5 0.35 3A2A1C
+    cyl -1.6 2.9 0.5 0.45 0.45 0.9 8 3A3E44
+
+shape DT_V_NILE_COURT
+    # A house of the Sudanese Nile: a walled yard with a tall painted metal gate, flat-roofed rooms behind.
+    box 2.4 1.25 -2.6 0.18 1.25 1.9 A
+    box 2.4 1.25 2.6 0.18 1.25 1.9 A
+    box 2.4 2.55 -2.6 0.22 0.06 1.9 A:0.85
+    box 2.4 2.55 2.6 0.22 0.06 1.9 A:0.85
+    box 2.4 1.55 0 0.24 1.55 0.14 F0E8D8
+    box 2.4 1.2 -0.55 0.1 1.2 0.35 B
+    box 2.4 1.2 0.55 0.1 1.2 0.35 B
+    box 2.4 2.75 0 0.25 0.2 0.95 F0E8D8
+    tri 2.66 1.1 -0.55 2.66 1.45 -0.3 2.66 1.8 -0.55 E8C040
+    tri 2.66 1.1 0.55 2.66 1.8 0.55 2.66 1.45 0.3 E8C040
+    box -1.2 1.5 -1.8 1.6 1.5 2.6 A:1.05
+    box -1.2 3.05 -1.8 1.7 0.08 2.7 A:0.85
+    box -1.6 1.2 2.6 1.2 1.2 1.7 A:0.95
+    mirror
+    box -0.2 1.25 4.4 2.6 1.25 0.18 A
+
+shape DT_V_NUBIAN_VAULT
+    # A Nubian house of the south: a whitewashed or ochre front with a painted doorway under a stepped crest, barrel
+    # vaults behind, a dome on the corner room.
+    box 2.0 1.6 0 0.25 1.6 4.2 A
+    box 2.0 3.35 0 0.28 0.16 1.4 A
+    box 2.0 3.65 0 0.28 0.16 0.8 A
+    box 2.27 1.1 0 0.02 1.1 0.55 B
+    box 2.26 2.4 0 0.02 0.12 0.9 E8E4D8
+    tri 2.28 2.55 -0.9 2.28 2.55 0.9 2.28 3.2 0 B
+    repeat 7 0 0 1.25
+    tri 2.27 2.75 -4.1 2.27 2.75 -3.4 2.27 3.2 -3.75 F4F0E4
+    casements 2.25 1.1 -3.6 0 1 2.4 1.0 2 1 0.6 0.8 3A7AA8 lit 0.3
+    casements 2.25 1.1 1.2 0 1 2.4 1.0 2 1 0.6 0.8 3A7AA8 lit 0.3
+    box -0.8 1.1 -2.4 2.6 1.1 1.7 A:0.95
+    box -0.8 1.1 1.2 2.6 1.1 1.7 A:0.95
+    tube -3.4 2.0 -2.4 1.8 2.0 -2.4 1.2 8 A:1.1
+    tube -3.4 2.0 1.2 1.8 2.0 1.2 1.2 8 A:1.1
+    dome -1.2 2.2 3.6 1.0 0.9 F0ECE0
+
+shape DT_V_FARS
+    # A village house of Fars: a high yard wall of pale brick with an iron gate, the flat-roofed house with a
+    # columned porch rising behind it.
+    box 2.5 1.2 -2.7 0.18 1.2 2.0 A:0.95
+    box 2.5 1.2 2.7 0.18 1.2 2.0 A:0.95
+    box 2.5 2.45 -2.7 0.22 0.07 2.0 8A5A40
+    box 2.5 2.45 2.7 0.22 0.07 2.0 8A5A40
+    box 2.5 1.15 0 0.08 1.15 0.7 B
+    repeat 3 0 0 0.45
+    box 2.6 1.1 -0.45 0.015 0.9 0.04 D8D8D0
+    box -1.4 2.0 0 1.7 2.0 4.0 A
+    box -1.4 4.1 0 1.85 0.12 4.15 A:0.85
+    repeat 4 0 0 2.4
+    cyl 0.8 1.2 -3.6 0.13 0.13 2.8 6 E8E0CC
+    box 0.6 4.05 0 0.55 0.1 4.0 E8E0CC
+    casements 0.3 1.7 -3.6 0 1 7.2 1.6 3 1 0.9 1.4 6A4A32 lit 0.4
+
+shape DT_V_LIBYAN_COAST
+    # A house of the Libyan coast: a white flat-roofed cube with a parapet, a painted door and shuttered windows, a
+    # walled terrace beside it.
+    box 0 1.7 -1.0 2.4 1.7 3.0 A
+    box 2.3 3.6 -1.0 0.12 0.22 3.0 A
+    box -2.3 3.6 -1.0 0.12 0.22 3.0 A
+    box 0 3.6 -3.9 2.2 0.22 0.12 A
+    box 0 3.6 1.9 2.2 0.22 0.12 A
+    box 2.42 1.1 -1.0 0.02 1.1 0.5 B
+    hoop 2.45 2.2 -1.0 0.5 0.07 8 B
+    casements 2.4 1.1 -3.6 0 1 1.9 1.3 1 1 0.8 1.1 F4F2EA lit 0.3 shutters 2A6A5A
+    casements 2.4 1.1 -0.2 0 1 1.9 1.3 1 1 0.8 1.1 F4F2EA lit 0.3 shutters 2A6A5A
+    box 2.2 0.8 3.5 0.15 0.8 1.5 A
+    box 0 0.8 5.0 2.3 0.8 0.15 A
+
+shape DT_V_OBUDU
+    # A house of the Cross River hills: low mud walls under a long steep thatch that reaches far out over a shaded front.
+    box 0 1.1 0 2.0 1.1 3.6 A
+    box 0 0.15 0 3.1 0.15 4.4 8A6A50
+    gable 0 2.0 0 2.7 4.0 2.6 0.4 B A
+    box 2.02 0.95 0 0.02 0.9 0.45 3A2A1C
+    casements 2.0 0.8 -3.0 0 1 1.6 0.8 1 1 0.6 0.55 5A3A24 lit 0.3
+    casements 2.0 0.8 1.4 0 1 1.6 0.8 1 1 0.6 0.55 5A3A24 lit 0.3
+    repeat 3 0 0 3.6
+    tube 2.95 0.2 -3.6 2.95 2.15 -3.6 0.08 4 6A5038

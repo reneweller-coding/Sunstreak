@@ -167,3 +167,15 @@ forest ferns | place:ADJARA, GILAN_HILLS | 5-10 | fern | 0.30
 poppies | place:CRETE, place:CYCLADES, place:CORFU | 4-5 | flowers_red | 0.15
 Spanish broom | place:CRETE, place:HALKIDIKI | 5-6 | broom | 0.20
 chicory and poppies | place:VOJVODINA, place:DOBRUJA | 6-7 | flowers_blue | 0.10
+
+# --- Detail 2
+desert flowers | country:SAUDI ARABIA, country:KUWAIT, country:QATAR, country:BAHRAIN, country:UAE | 2-4 | desert_yellow | 0.10
+desert lavender | country:SAUDI ARABIA, country:KUWAIT, country:QATAR | 2-4 | desert_purple | 0.07
+desert gourds | country:OMAN, country:UAE, country:YEMEN, country:DJIBOUTI, country:MAURITANIA | all | desert_yellow | 0.05
+aloes in flower | country:YEMEN, country:DJIBOUTI, country:OMAN | 1-4 | desert_orange | 0.08
+spring flowers | country:LIBYA | 2-4 | flowers_yellow | 0.20
+sea grass | country:CAPE VERDE | all | tuft_dry | 0.20
+lantana | country:CAPE VERDE, country:COMOROS, country:MAURITIUS, country:SAO TOME AND PRINCIPE | all | flowers_orange | 0.12
+wild ginger | country:SEYCHELLES, country:MAURITIUS, country:COMOROS, country:SAO TOME AND PRINCIPE, country:EQUATORIAL GUINEA | all | ginger | 0.15
+tree ferns and fronds | country:SEYCHELLES, country:EQUATORIAL GUINEA, country:SAO TOME AND PRINCIPE | all | fern | 0.20
+elephant grass | country:GUINEA-BISSAU, country:EQUATORIAL GUINEA | all | pampas | 0.10
