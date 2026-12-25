@@ -151,3 +151,7 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Regions I
+paddy | place:NILE_DELTA | field | warm | 0.14 | wet
+grape_harvest | place:BEKAA | field | autumn | 0.16

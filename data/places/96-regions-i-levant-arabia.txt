@@ -2,109 +2,176 @@
 
 place JEBEL_NAFUSA | JEBEL NAFUSA | LIBYA | GOLDEN | NALUT
     local جبل نفوسة
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land A89064 9A8456 8E8A5C
+    hills 34 14 8
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    bends 0.6 0.55 0.55
+    verge 9C7E54
+    cliffs left 70 80 strata 9A7650 BC9C6C gap 0.45
+    fields 0.3
+    p TERRACES 0.012 25 140
+    p OLIVE 0.1 6 110
+    p SHRUB 0.1 2 60 0.4 0.8
+    c 7A7C4E
+    p ROCK 0.05 3 80
+    p PALM 0.008 10 90
+    p ADOBE 0.022 10 90
+    p MOSQUE 0.002 30 120
+    landmark RI_NAFUSA_QASR 75 120
 
 place NILE_DELTA | NILE DELTA | EGYPT | HAZE | TANTA
     local دلتا النيل
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 6E9A38 5E8C34 86A84A
+    hills 1 0 0 0.25
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    verge 8A7052
+    water 4A7A6A
+    fields 0.85
+    p PALM 0.06 6 120
+    p BROADLEAF 0.03 8 150
     c 4E8440
+    p REEDS 0.05 4 30
+    p COTTAGE 0.028 10 90
+    p MOSQUE 0.003 30 140
+    landmark RI_DELTA_PIGEON_TOWERS 60 100
 
 place HARAZ | HARAZ MOUNTAINS | YEMEN | GOLDEN | MANAKHAH
     local حراز
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
-    drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    land 8A7A4E 7E7048 6E7C46
+    hills 60 34 18
+    drive 2 0.15 0.95 5
+    bends 0.7 0.65 0.65
+    verge 8A6E4C
+    ranges 7A6E60 A89C8C 12
+    cliffs right 90 150 granite 8A7058 5A4838 gap 0.45
+    fields 0.6
+    p TERRACES 0.03 18 170
+    p SHRUB 0.1 2 60 0.4 0.8
+    c 6E7A40
+    p ROCK 0.05 3 80
+    p ADOBE 0.018 14 100
+    p MOSQUE 0.0015 30 120
+    landmark RI_HARAZ_PINNACLE 100 170
 
 place HADHRAMAUT | HADHRAMAUT | YEMEN | GOLDEN | SEIYUN
     local حضرموت
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land B8925E AC8654 C29C68
+    hills 3 1 0 0.25
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
-    c 8A8A58
+    cliffs both 80 110 strata 9A5E40 C08C60 gap 0.15
+    fields 0.35
+    p DATE_PALM 0.05 6 80
+    p PALM 0.1 6 110
+    p SHRUB 0.05 2 60 0.4 0.8
+    c 7E8252
+    p ADOBE 0.022 12 100
+    p MOSQUE 0.002 30 120
+    landmark RI_SHIBAM_BLOCK 100 160
 
 place DHOFAR | DHOFAR | OMAN | MIST | SALALAH
     local ظفار
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    fog 0.0011
+    land 5A9240 649C46 4C8438
+    hills 30 14 6
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
+    bends 0.5 0.45 0.4
+    verge 8A6A48
+    fields 0.25
+    p BROADLEAF 0.05 8 150
     c 4E8440
+    p SHRUB 0.14 2 80 0.5 1
+    c 5A8A38
+    p PALM 0.02 8 90
+    p BANANA 0.02 6 40
+    p CAMEL 0.012 6 90
+    p HOUSE 0.007 14 100
+    p MOSQUE 0.001 40 140
 
 place WAHIBA_SANDS | WAHIBA SANDS | OMAN | GOLDEN | SHARQIYAH
     local رمال وهيبة
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land C08448 B47840 CA9054
+    hills 9 6 3
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.3 0.3 0.35
+    verge B47A44
+    fields 0.02
+    p DUNE 0.03 25 220
+    c C08046
+    p ACACIA 0.025 10 120
+    c 6E7A44
+    p SHRUB 0.06 2 70 0.3 0.7
+    c 8A8456
+    p CAMEL 0.012 10 90
+    p HUT 0.008 16 110
 
 place MUSANDAM | MUSANDAM | OMAN | NOON | KHASAB
     local مسندم
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    water 1E7A82
+    land A89070 9C8466 B29A78
+    hills 6 2 1
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.55 0.5 0.25
+    cliffs right 22 230 limestone A8947A 6E6256 gap 0.15
+    fields 0.02
+    p ROCK 0.1 3 70
+    p BOULDER 0.02 6 60
+    p SHRUB 0.05 2 60 0.3 0.7
+    c 7E8050
+    p DATE_PALM 0.015 6 60
+    p HOUSE 0.012 10 80
+    p MOSQUE 0.0012 25 90
 
 place NAJD | NAJD | SAUDI ARABIA | GOLDEN | QASSIM
     local نجد
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
-    drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    land BC8E5A B08250 C89A66
+    hills 4 2 1
+    drive 2 0.2 0.97 5
+    bends 0.25 0.2 0.12
+    fields 0.4
+    p DATE_PALM 0.08 6 90
+    p PALM 0.08 8 130
+    p SHRUB 0.05 2 60 0.4 0.8
     c 8A8A58
+    p ADOBE 0.02 10 90
+    p MOSQUE 0.002 25 110
+    landmark RI_NAJD_TOWER 70 130
 
 place BEKAA | BEKAA VALLEY | LEBANON | GOLDEN | ZAHLE
     local البقاع
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 9A8A4E 8E7C44 9A9A52
+    hills 3 1 0 0.25
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
+    bends 0.35 0.3 0.2
+    verge A07A54
+    ranges 8A7E72 E4E2DE 16
+    fields 0.75
+    p POPLAR 0.04 8 140
+    p VINE_ROW 0.3 8 40 1 1
+    p OLIVE 0.03 8 90
+    p BROADLEAF 0.03 8 140
     c 5E8444
-    p OLIVE 0.06 5 90
+    p COTTAGE 0.014 12 100
+    p CHURCH 0.0012 40 160
+    p MOSQUE 0.001 40 160
+    landmark RI_BAALBEK_COLUMNS 100 170
 
 place IRAQI_KURDISTAN | IRAQI KURDISTAN | IRAQ | MORNING | RAWANDUZ
     local کوردستان
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land 8E8A50 82804A 7A8A48
+    hills 44 24 14
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    bends 0.65 0.6 0.55
+    ranges 7A7468 D8DCE0 14
+    cliffs both 55 170 limestone A89C84 6A6254 gap 0.35 falls 0.5
+    fields 0.3
+    p OAK 0.1 7 130 0.5 0.9
+    c 5E7A34
+    p SHRUB 0.12 2 70 0.5 1
+    c 748048
+    p POPLAR 0.015 6 60
+    p ROCK 0.05 3 80
+    p HOUSE 0.016 12 90
+    p MOSQUE 0.0012 30 120

@@ -1,0 +1,646 @@
+# Regions of the Levant and Arabia (data/places/96-regions-i-levant-arabia.txt).
+
+# --- Jebel Nafusa
+
+shape RI_NAFUSA_HOUSE
+    # A house of the Nafusa hills: rough pale stone, flat roof with a raised rim, a low door in a whitewashed frame.
+    box 0 1.6 0 2.7 1.6 3.4 A
+    box 0 3.3 0 2.8 0.12 3.5 A:0.85
+    box -1.6 4.0 -1.6 1.1 0.7 1.6 A:1.05
+    box 2.72 1.15 0.4 0.03 1.15 0.75 E4DECC
+    box 2.74 0.95 0.4 0.03 0.95 0.45 B
+    casements 2.7 1.8 -3.0 0 1 2.0 0.9 1 1 0.5 0.6 E4DECC
+    casements 2.7 1.8 1.6 0 1 1.6 0.9 1 1 0.5 0.6 E4DECC
+    box 2.9 0.3 -2.3 0.25 0.3 0.9 A:0.75
+    repeat 5 0 0 1.5
+    tube 2.6 2.95 -3.0 3.05 2.95 -3.0 0.07 4 6A4E32
+
+shape RI_NAFUSA_HOUSE_UP
+    # A two-storey house with an outside stair and an arched upper room.
+    box -0.4 1.6 0 2.4 1.6 3.2 A:0.92
+    box -0.8 4.4 -0.9 2.0 1.2 2.1 A
+    tube -2.8 5.6 -0.9 1.2 5.6 -0.9 1.0 8 A:1.05
+    box 2.03 1.0 1.2 0.03 1.0 0.5 B
+    box 1.23 4.2 -0.9 0.03 0.8 0.4 B
+    repeat 6 0 0.5 -0.45
+    box 2.55 0.25 2.8 0.55 0.25 0.28 A:0.8
+    casements 2.0 1.9 -2.8 0 1 2.6 0.8 2 1 0.45 0.55 E4DECC
+
+shape RI_NAFUSA_QASR
+    home place:JEBEL_NAFUSA | 0.0012 60 130 | country
+    # A qasr, the fortified granary of a village: a ring of store cells stacked in storeys, one gate, a tower within.
+    ring 16 8.5
+    tbox 0 -3 0 1.3 1.75 0 9.5 0 1.0 1.6 B89A68
+    ring 16 9.75 11
+    box 0 2.2 0 0.05 0.45 0.35 3A2818
+    ring 16 9.7
+    box 0 4.6 0 0.05 0.45 0.35 3A2818
+    ring 16 9.62 11
+    box 0 7.0 0 0.05 0.45 0.35 3A2818
+    ring 8 9.6 11
+    box 0 9.9 0 0.7 0.45 0.9 C4A878
+    box 9.9 1.3 0 0.3 1.3 0.9 6A4A2C
+    tbox 0 0 0 2.4 2.4 0 13.5 0 1.7 1.7 C4A878
+    box 0 13.8 0 1.9 0.3 1.9 A88C5C
+
+shape RI_NAFUSA_JARS
+    home place:JEBEL_NAFUSA | 0.008 1 9 | country
+    # Figs drying on a mat beside big oil jars.
+    box 0 0.06 0 1.1 0.06 1.5 9A7A48
+    repeat 5 0 0 0.55
+    repeat 4 0.45 0 0
+    blob -0.7 0.18 -1.1 0.14 0.08 0.14 6A3A3A plain
+    repeat 3 0 0 0.8
+    cyl -0.6 0 1.9 0.22 0.36 0.5 8 A85C38
+    repeat 3 0 0 0.8
+    cyl -0.6 0.5 1.9 0.36 0.14 0.4 8 A85C38
+
+shape RI_NAFUSA_GOATS
+    home place:JEBEL_NAFUSA | 0.008 6 50 | country free
+    # Black goats of the hill herds.
+    animal goat 0 0 0 20 graze coat 1E1A18
+    animal goat 1.4 0 1.6 140 stand coat 3A2C20
+    animal goat -1.2 0 -1.8 -60 graze coat 1E1A18 C8C0B0
+
+# --- Nile Delta
+
+shape RI_DELTA_HOUSE
+    # A house of the Delta villages: red brick in a concrete frame, reed bundles and a clay store on the flat roof.
+    box 0 2.9 0 2.8 2.9 3.6 A
+    box 0 3.0 0 2.86 0.14 3.66 C8C0AC
+    box 0 5.95 0 2.9 0.14 3.7 C8C0AC
+    repeat 3 0 0 3.55
+    box 2.8 2.9 -3.55 0.07 2.9 0.1 C8C0AC
+    box 2.83 1.1 0 0.03 1.1 0.6 B
+    casements 2.8 1.1 -3.2 0 1 2.4 1.1 1 1 0.8 1.0 E8E4D8 shutters B
+    casements 2.8 1.1 0.9 0 1 2.4 1.1 1 1 0.8 1.0 E8E4D8 shutters B
+    casements 2.8 4.0 -3.2 0 1 6.4 1.2 3 1 0.8 1.1 E8E4D8 shutters B lit 0.3
+    box -0.6 6.3 -1.6 1.4 0.25 1.4 B8A060
+    cyl 0.8 6.1 2.0 0.5 0.3 1.1 8 B89468
+    repeat 4 0 0 1.6
+    tube -2.6 6.1 -2.4 -2.6 7.2 -2.4 0.05 4 6A4A3A
+
+shape RI_DELTA_MUD_HOUSE
+    # A plastered mud-brick house, limewashed, a bench by the door and fuel cakes on the roof edge.
+    box 0 1.7 0 2.6 1.7 3.2 A
+    box 0 3.5 0 2.7 0.12 3.3 A:0.8
+    box 0.6 3.9 0 1.6 0.3 2.8 A89458
+    box 2.62 1.05 -0.4 0.03 1.05 0.6 B
+    casements 2.6 1.6 0.8 0 1 2.2 0.9 1 1 0.7 0.8 E8E4D8 shutters B
+    casements 2.6 1.6 -2.9 0 1 1.6 0.9 1 1 0.6 0.8 E8E4D8 shutters B
+    box 2.9 0.25 1.4 0.3 0.25 1.0 A:0.85
+    repeat 6 0 0 0.6
+    cyl 2.4 3.62 -2.0 0.24 0.2 0.14 6 6A5434
+
+shape RI_DELTA_PIGEON_TOWERS
+    # A pigeon house of the Delta: whitewashed mud cones on a square base, pierced with pots, sticks as perches.
+    box 0 1.5 0 2.4 3.0 4.6 C8B48C
+    box 2.43 1.2 0 0.03 1.1 0.6 4A6A78
+    repeat 3 0 0 3.0
+    cyl 0 4.5 -3.0 1.45 0.7 6.5 10 D8CCAC
+    repeat 3 0 0 3.0
+    dome 0 11.0 -3.0 0.7 0.9 D8CCAC
+    repeat 4 0 1.3 0
+    repeat 3 0 0 3.0
+    box 1.25 5.4 -3.0 0.06 0.14 0.14 3A2A1A
+    repeat 4 0 1.3 0
+    repeat 3 0 0 3.0
+    tube 0.9 5.9 -3.4 2.0 6.0 -3.4 0.035 3 6A4A2A
+    repeat 4 0 1.3 0
+    repeat 3 0 0 3.0
+    tube 0.9 6.3 -2.6 1.95 6.4 -2.6 0.035 3 6A4A2A
+    animal pigeon 0.3 11.9 -3.0 0 stand
+    animal pigeon 1.3 6.0 0.4 40 perch
+
+shape RI_DELTA_SAKIA
+    home place:NILE_DELTA | 0.004 6 40 | country free
+    # A water wheel at a canal: a buffalo walks blindfold round the gear, the wheel lifts water into a channel.
+    cyl 0 0 0 2.2 2.2 0.1 12 8A7450
+    cyl 0 0 0 0.14 0.14 1.3 6 6A4A2A
+    cyl 0 0.9 0 0.9 0.9 0.16 10 7A5A34
+    tube 0 1.2 0 2.0 1.1 0.6 0.08 5 6A4A2A
+    animal buffalo 1.9 0 0.9 200 walk
+    part turn 0 1.0 -3.2 1 0 0 3
+    tube 0 -0.2 -3.2 0 2.2 -3.2 0.07 4 5A4A38
+    tube 0 1.0 -4.4 0 1.0 -2.0 0.07 4 5A4A38
+    tube 0 0.15 -4.05 0 1.85 -2.35 0.07 4 5A4A38
+    tube 0 1.85 -4.05 0 0.15 -2.35 0.07 4 5A4A38
+    box 0 2.25 -3.2 0.16 0.16 0.22 8A5A38
+    box 0 -0.25 -3.2 0.16 0.16 0.22 8A5A38
+    box 0 1.0 -4.45 0.16 0.22 0.16 8A5A38
+    box 0 1.0 -1.95 0.16 0.22 0.16 8A5A38
+    end
+    box 1.6 0.1 -3.2 1.6 0.1 0.45 B89C74
+    box 1.6 0.19 -3.2 1.6 0.03 0.3 4A7A78 water
+    box -0.8 0.05 -3.2 0.9 0.05 1.6 4A7A78 water
+
+shape RI_DELTA_STRAW
+    home place:NILE_DELTA | 0.008 3 30 | country
+    # Stacks of rice straw and bundles of dry maize stalks by the field.
+    blob 0 0.9 0 1.5 1.2 2.0 C4A858 0.35 plain
+    blob 0 1.9 0.2 0.9 0.7 1.2 C8AC5C 0.35 plain
+    repeat 5 0 0 0.45
+    tube 1.9 0 1.6 1.5 2.0 1.7 0.14 5 A89048
+
+shape RI_DELTA_MAIZE
+    home place:NILE_DELTA | 0.008 1 8 | country stand summer autumn
+    # Maize roasted at the roadside over a little coal pan, a heap of cobs beside it.
+    box 0 0.25 0 0.35 0.25 0.55 4A4440
+    box 0 0.52 0 0.3 0.03 0.5 C84A20 glow
+    repeat 5 0 0 0.2
+    tube -0.2 0.6 -0.4 0.25 0.6 -0.4 0.05 5 D8B440
+    blob 0.1 0.2 1.3 0.55 0.3 0.6 9AA848 0.4 plain
+    person -0.8 0 -0.1 0 sit man full robe 8A9AB0
+
+# --- Haraz
+
+shape RI_HARAZ_TOWER
+    # A tower house of Haraz: brown hewn stone in courses, small windows below, white frames and fanlights above.
+    box 0 5.5 0 2.7 5.5 3.1 A
+    repeat 4 0 2.6 0
+    box 0 2.9 0 2.76 0.1 3.16 A:0.72
+    box 2.72 1.1 0 0.03 1.1 0.55 4A3018
+    box 2.73 2.4 0 0.03 0.25 0.7 E8E4D4
+    casements 2.7 3.6 -2.8 0 1 5.6 0.8 3 1 0.45 0.55 E8E4D4
+    casements 2.7 5.9 -2.8 0 1 5.6 1.3 3 1 0.75 1.0 E8E4D4 head E8E4D4
+    casements 2.7 8.5 -2.8 0 1 5.6 1.3 3 1 0.75 1.0 E8E4D4 head E8E4D4 lit 0.3
+    box 0 11.1 0 2.75 0.12 3.15 E8E4D4
+    repeat 5 0 0 1.4
+    box 2.6 11.45 -2.8 0.15 0.25 0.3 A
+
+shape RI_HARAZ_HOUSE
+    # A lower house of the same stone with a roof terrace wall.
+    box 0 3.2 0 2.5 3.2 3.4 A:0.9
+    box 0 3.0 0 2.56 0.1 3.46 A:0.68
+    box 2.52 1.0 -1.6 0.03 1.0 0.5 4A3018
+    casements 2.5 1.2 0.2 0 1 2.8 0.8 2 1 0.45 0.55 E8E4D4
+    casements 2.5 4.1 -3.0 0 1 6.0 1.2 3 1 0.7 0.9 E8E4D4 head E8E4D4 lit 0.3
+    box 0 6.6 -3.3 2.5 0.25 0.12 A
+    box 2.4 6.6 0 0.12 0.25 3.4 A
+
+shape RI_HARAZ_PINNACLE
+    home place:HARAZ | 0.0015 80 190 | country
+    # A walled village on a rock pinnacle: tower houses shoulder to shoulder on the very edge.
+    blob 0 4 0 14 12 17 7A6448 0.7 plain
+    blob 1 12 2 9 8 11 8A7050 0.6 plain
+    box 0 22 -6 2.6 4.5 2.8 9A744C
+    box 1.5 23.5 0 2.4 6 2.6 A8825A
+    box -0.5 21.5 5.8 2.8 4 3.0 94704A
+    box -4 22 0 2.4 3.5 4 8A6844
+    box 0 26.6 -6 2.65 0.12 2.85 E8E4D4
+    box 1.5 29.6 0 2.45 0.12 2.65 E8E4D4
+    box -0.5 25.6 5.8 2.85 0.12 3.05 E8E4D4
+    casements 4.0 24.5 -2.2 0 1 4.4 2.6 2 2 0.6 0.9 E8E4D4 lit 0.4
+    casements 2.62 23 -8.4 0 1 4.8 2 2 1 0.6 0.9 E8E4D4
+    casements 2.35 22 3.4 0 1 4.8 2 2 1 0.6 0.9 E8E4D4
+
+shape RI_HARAZ_COFFEE
+    home place:HARAZ | 0.008 1 12 | country
+    # Coffee cherries drying on mats in front of a stone wall, sacks beside them.
+    box -1.3 0.45 0 0.25 0.45 2.2 8A6C4A
+    box 0 0.03 -0.9 0.9 0.03 0.8 A89060
+    box 0 0.07 -0.9 0.75 0.02 0.65 8A2A22
+    box 0 0.03 0.9 0.9 0.03 0.8 A89060
+    box 0 0.07 0.9 0.75 0.02 0.65 6A3020
+    repeat 2 0 0 0.7
+    cyl -0.6 0 2.0 0.32 0.24 0.7 7 B8A878
+
+shape RI_HARAZ_CISTERN
+    home place:HARAZ | 0.004 6 40 | country
+    # A round stone cistern that catches the rain, steps down into it.
+    ring 14 3.0
+    box 0 0.3 0 0.3 0.45 0.68 9A8260
+    cyl 0 0.05 0 2.9 2.9 0.12 14 4A6A58 water
+    repeat 3 -0.4 -0.12 0
+    box 2.6 0.55 0 0.2 0.1 0.6 B09870
+
+# --- Hadhramaut
+
+shape RI_HADHRAMI_HOUSE
+    # A mud-brick house of the wadi: tapering walls in tan plaster, rows of small shuttered windows, a limewashed top.
+    tbox 0 0 0 2.9 3.4 0 8.4 0 2.55 3.05 A
+    tbox 0 8.4 0 2.56 3.06 0 9.5 0 2.5 3.0 E8E2D0
+    box 2.92 1.1 0 0.04 1.1 0.6 4A3420
+    casements 2.82 2.9 -2.7 0 1 5.4 0.9 3 1 0.55 0.7 8A6A42
+    casements 2.72 5.0 -2.6 0 1 5.2 1.0 3 1 0.6 0.9 B
+    casements 2.62 6.8 -2.6 0 1 5.2 1.0 3 1 0.6 0.9 B lit 0.3
+    repeat 4 0 2.0 0
+    box 0 2.6 0 2.92 0.06 3.42 A:0.82
+    repeat 2 0 0 4.6
+    spire 2.3 9.5 -2.3 0.35 0.7 4 E8E2D0
+
+shape RI_SHIBAM_BLOCK
+    home place:HADHRAMAUT | 0.0009 90 170 | country
+    # A walled town of mud towers standing wall to wall, five to nine storeys, the upper floors limewashed.
+    box 0 0.5 0 9 1.5 14 9A7448
+    tbox 2 2 -10 3.2 3.4 2 18 -10 2.8 3.0 AE8454
+    tbox 3 2 -3.2 3.0 3.2 3 22 -3.2 2.6 2.8 B88E5C
+    tbox 1.5 2 3.4 3.2 3.2 1.5 17 3.4 2.8 2.8 A67C4E
+    tbox 2.5 2 10 3.0 3.2 2.5 20 10 2.6 2.8 B28858
+    tbox -4.5 2 -7 3.2 3.6 -4.5 24 -7 2.7 3.1 A87E50
+    tbox -4.5 2 1 3.2 4.0 -4.5 21 1 2.7 3.5 B48A58
+    tbox -4.5 2 9 3.2 3.6 -4.5 25 9 2.7 3.1 AC8252
+    box 2 18.4 -10 2.85 0.7 3.05 E4DCC8
+    box 3 22.4 -3.2 2.65 0.8 2.85 E4DCC8
+    box 1.5 17.3 3.4 2.85 0.5 2.85 E4DCC8
+    box 2.5 20.4 10 2.65 0.8 2.85 E4DCC8
+    box -4.5 24.4 -7 2.75 0.7 3.15 E4DCC8
+    box -4.5 25.4 9 2.75 0.7 3.15 E4DCC8
+    casements 5.1 5 -12.6 0 1 5.2 12 2 4 0.7 1.1 4A3420
+    casements 5.9 5 -5.6 0 1 4.8 15 2 5 0.7 1.1 4A3420 lit 0.3
+    casements 4.6 5 1.0 0 1 4.8 11 2 4 0.7 1.1 4A3420
+    casements 5.4 5 7.6 0 1 4.8 13 2 4 0.7 1.1 4A3420 lit 0.3
+
+shape RI_HADHRAMI_PALACE
+    home place:HADHRAMAUT | 0.0006 70 140 | country
+    # A palace of mud plastered dazzling white: stepped storeys, round corner towers, rows of tall windows.
+    box 0 -0.5 0 6 2.5 13 A88458
+    box 0 5 0 5 3 11 ECE8DC
+    box -0.5 10 0 4 2 8.5 ECE8DC
+    box -1 13.5 0 3 1.5 4 ECE8DC
+    repeat 2 0 0 22
+    cyl 4.6 2 -11 2.0 1.6 11 10 ECE8DC
+    repeat 2 0 0 22
+    dome 4.6 13 -11 1.6 1.2 C8D0C8
+    casements 5.03 2.8 -8.6 0 1 17.2 4.4 9 2 0.8 1.4 6A8A98 head C8B890
+    casements 3.53 8.6 -7.6 0 1 15.2 2.6 8 1 0.8 1.4 6A8A98 lit 0.3
+    casements 2.03 12.4 -3.4 0 1 6.8 1.8 4 1 0.7 1.1 6A8A98
+    box 6.02 1.8 0 0.04 1.6 1.2 5A3A22
+
+shape RI_HADHRAMI_HIVES
+    home place:HADHRAMAUT | 0.008 3 25 | country
+    # Pipe hives of clay and boards stacked under a palm-frond shade: the honey of the wadi.
+    repeat 3 0 0.36 0
+    repeat 6 0 0 0.42
+    tube -0.7 0.3 -1.05 0.7 0.3 -1.05 0.17 6 B08C60
+    repeat 3 0 0.36 0
+    repeat 6 0 0 0.42
+    cyl 0.71 0.25 -1.05 0.05 0.05 0.1 5 2A1E14
+    repeat 2 0 0 2.8
+    tube 0.9 0 -1.4 0.9 1.7 -1.4 0.06 4 7A5A34
+    box 0 1.75 0 1.1 0.07 1.7 9A8448
+
+shape RI_HADHRAMI_HERDER
+    home place:HADHRAMAUT | 0.007 6 40 | country
+    # A woman with her goats, in black with the tall pointed straw hat of the wadi.
+    person 0 0 0 30 stand woman full longdress 1A1A20
+    cyl 0 1.52 0 0.34 0.34 0.04 10 D8B868
+    cyl 0 1.55 0 0.17 0.03 0.6 10 D8B868
+    animal goat 1.5 0 1.2 100 graze coat 2A2018
+    animal goat 1.1 0 -1.6 40 walk coat C8BCA8
+    animal goat -1.3 0 0.8 -30 graze coat 2A2018
+
+shape RI_HADHRAMI_BRICKS
+    home place:HADHRAMAUT | 0.005 3 20 | country
+    # Mud bricks drying in rows in the sun, a stack of dry ones.
+    repeat 5 0 0 0.7
+    repeat 6 0.55 0 0
+    box -1.4 0.07 -1.4 0.2 0.07 0.28 8A6A46
+    repeat 4 0 0.16 0
+    repeat 4 0 0 0.6
+    box 2.4 0.08 -0.9 0.3 0.07 0.27 B08C60
+
+# --- Dhofar
+
+shape RI_DHOFAR_HOUSE
+    # A house of the Dhofar hills: white render, arched windows, a flat roof with a crenel rim and a water tank.
+    box 0 2.4 0 2.8 2.4 3.6 A
+    box 0 4.95 0 2.9 0.16 3.7 B
+    repeat 8 0 0 0.95
+    box 2.75 5.3 -3.3 0.12 0.22 0.22 A
+    box 2.83 1.15 0 0.03 1.15 0.6 6A4228
+    repeat 2 0 0 4.4
+    box 2.83 1.6 -2.2 0.03 0.6 0.45 3A5460 glass
+    repeat 2 0 0 4.4
+    tri 2.85 2.2 -2.7 2.85 2.2 -1.7 2.85 2.7 -2.2 B
+    casements 2.8 3.1 -3.2 0 1 6.4 1.3 3 1 0.8 1.0 ECE8DC head B lit 0.3
+    cyl -1.2 5.1 -2.0 0.7 0.7 1.0 8 D8D4C8
+
+shape RI_DHOFAR_BYRE
+    home place:DHOFAR | 0.004 15 90 | country
+    # The round stone byres of the mountain herders, roofed with grass.
+    cyl 0 0 0 2.4 2.3 1.5 10 8A867A
+    cyl 0 1.5 0 2.6 0.2 1.5 10 8A8450
+    box 2.35 0.55 0 0.08 0.55 0.4 2A2018
+    cyl -2 0 4.5 1.7 1.6 1.2 9 827E72
+    cyl -2 1.2 4.5 1.9 0.2 1.1 9 8A8450
+    ring 9 3.2
+    box 0 0.35 0 0.25 0.35 1.0 8A867A
+
+shape RI_DHOFAR_COCONUTS
+    home place:DHOFAR | 0.010 1 7 | country stand
+    # A roadside stall: green coconuts heaped up, bananas hanging under a thatched roof.
+    repeat 2 0 0 3.0
+    tube -0.8 0 -1.5 -0.8 2.3 -1.5 0.07 5 7A5A34
+    repeat 2 0 0 3.0
+    tube 0.8 0 -1.5 0.8 2.1 -1.5 0.07 5 7A5A34
+    quad -1.1 2.5 -1.9 1.2 2.1 -1.9 1.2 2.1 1.9 -1.1 2.5 1.9 9A8448
+    box 0.5 0.4 0 0.4 0.4 1.4 8A6A3A
+    repeat 6 0 0 0.45
+    blob 0.55 0.98 -1.1 0.2 0.22 0.2 6A8A30 plain
+    repeat 5 0 0 0.45
+    blob 0.45 1.3 -0.9 0.19 0.2 0.19 6A8A30 plain
+    repeat 4 0 0 0.8
+    blob 0.8 1.75 -1.2 0.14 0.3 0.14 D8B830 plain
+    person -0.4 0 0.3 0 stand man full robe D8D4C8
+
+shape RI_DHOFAR_CATTLE
+    home place:DHOFAR | 0.010 4 45 | country free
+    # The small hill cattle grazing in the drizzle, and a camel among them.
+    animal cow 0 0 0 20 graze coat 6A4A32 scale 0.8
+    animal cow -2.5 0 2.8 150 graze coat 2A201A scale 0.75
+    animal camel 1.5 0 -3.5 -40 stand coat 9A7A54
+
+# --- Wahiba Sands
+
+shape RI_BARASTI
+    # A hut of palm fronds on posts, its mats laced to the frame, a shaded front.
+    box -0.4 1.2 0 1.9 1.2 2.8 A
+    gable -0.4 2.4 0 2.0 2.9 0.6 0.2 A:0.85 A
+    repeat 13 0 0 0.45
+    tube 1.52 0 -2.7 1.52 2.35 -2.7 0.04 3 7A5A34
+    box 1.53 0.9 0.3 0.03 0.9 0.5 2A2018
+    repeat 2 0 0 5.2
+    tube 3.1 0 -2.6 3.1 2.0 -2.6 0.07 5 6A4A2A
+    quad 1.5 2.35 -2.8 3.2 2.0 -2.8 3.2 2.0 2.8 1.5 2.35 2.8 8A7040
+
+shape RI_BEDOUIN_HOUSE
+    # A new low house among the ghaf trees: sand-coloured block, a walled yard with a coloured steel gate.
+    box -1.2 1.6 0 2.2 1.6 3.6 D8C8A8
+    box -1.2 3.3 0 2.3 0.12 3.7 B8A484
+    casements 1.0 1.2 -3.2 0 1 6.4 1.3 3 1 0.7 0.9 E8E4D8 lit 0.3
+    box 2.9 0.9 -2.4 0.12 0.9 1.6 D8C8A8
+    box 2.9 0.9 2.4 0.12 0.9 1.6 D8C8A8
+    box 2.9 0.95 0 0.08 0.95 0.8 B
+    cyl -1.6 3.4 -2.4 0.6 0.6 0.9 8 E4E0D4
+
+shape RI_CAMEL_PEN
+    home place:WAHIBA_SANDS | 0.006 8 70 | country
+    # A pen of pipe and netting with racing camels, a feed trough and a water tank.
+    repeat 6 0 0 2.4
+    tube 3 0 -6 3 1.4 -6 0.06 4 8A8A88
+    repeat 6 0 0 2.4
+    tube -3 0 -6 -3 1.4 -6 0.06 4 8A8A88
+    repeat 2 6 0 0
+    tube -3 1.3 -6 -3 1.3 6 0.04 4 8A8A88
+    repeat 2 0 0 12
+    tube -3 1.3 -6 3 1.3 -6 0.04 4 8A8A88
+    animal camel -0.8 0 -2.8 60 stand coat B08858
+    animal camel 0.6 0 1.0 -100 stand coat D8C8A8
+    animal camel -0.4 0 3.8 20 lie coat 8A6240
+    box 2.3 0.35 0 0.35 0.2 2.0 7A6A4A
+    cyl -4.2 0 3 0.8 0.8 1.3 10 3A6A9A
+
+shape RI_WAHIBA_CAMP
+    home place:WAHIBA_SANDS | 0.0015 50 150 | country
+    # A desert camp: a long black hair tent open at the front, two palm huts, carpets, a white pickup.
+    quad -2 2.6 -6 2 2.0 -6 2 2.0 6 -2 2.6 6 2A2220
+    quad -2 2.6 -6 -2 2.6 6 -4.5 0.2 6 -4.5 0.2 -6 36282A
+    repeat 4 0 0 4
+    tube 2 0 -6 2 2.0 -6 0.07 4 8A6A44
+    box 0 0.04 0 1.8 0.04 5 8A2A22
+    box -0.5 1.2 10 2 1.2 2 9A7C4C
+    gable -0.5 2.4 10 2.1 2.1 0.7 0.2 8A6C40 9A7C4C
+    box -0.5 1.1 -10 1.8 1.1 1.8 90724A
+    gable -0.5 2.2 -10 1.9 1.9 0.6 0.2 806238 90724A
+    car 4.5 0 5 20 pickup E8E8E4
+
+shape RI_WAHIBA_FENCE
+    home place:WAHIBA_SANDS | 0.008 2 14 | country free
+    # A fence of palm fronds set in the sand to hold the dune off the track.
+    repeat 16 0 0 0.45
+    tbox 0 0 -3.5 0.04 0.18 0 1.2 -3.5 0.03 0.05 8A7444
+    box 0 0.55 0 0.06 0.05 3.7 6A5230
+
+# --- Musandam
+
+shape RI_MUSANDAM_HOUSE
+    # A low house of rough limestone, flat roof of beams and gravel, a painted door.
+    box 0 1.5 0 2.5 1.5 3.3 A
+    box 0 3.1 0 2.65 0.12 3.45 8A7A64
+    repeat 6 0 0 1.2
+    tube 2.3 2.85 -3.0 2.6 2.85 -3.0 0.07 4 6A4E32
+    box 2.52 0.95 0 0.03 0.95 0.55 B
+    casements 2.5 1.3 -2.9 0 1 1.8 0.8 1 1 0.6 0.7 E8E4D8
+    casements 2.5 1.3 1.1 0 1 1.8 0.8 1 1 0.6 0.7 E8E4D8
+
+shape RI_BAIT_QUFL
+    home place:MUSANDAM | 0.004 20 80 | country
+    # Bait al-Qufl, the house of the lock: a sunken store of great red stones, a tiny door, an earth roof on acacia beams.
+    tbox 0 -0.5 0 2.8 4.6 0 2.0 0 2.4 4.2 8A5E48
+    box 0 2.15 0 2.55 0.18 4.35 9A8264
+    repeat 9 0 0 1.05
+    blob 2.45 2.35 -4.2 0.3 0.22 0.45 94684E 0.6 plain
+    repeat 9 0 0 1.05
+    blob 2.75 0.3 -4.2 0.35 0.4 0.5 7A523E 0.6 plain
+    box 2.68 0.85 0 0.08 0.6 0.4 3A2414
+    box 2.76 0.85 0 0.02 0.08 0.14 8A8A88
+    repeat 5 0 0 1.9
+    tube 2.2 1.95 -3.8 2.85 1.95 -3.8 0.09 4 5A3E26
+
+shape RI_QARGOOR
+    home place:MUSANDAM | 0.008 1 14 | country
+    # Dome-shaped wire fish traps and a heap of net on the quay side.
+    repeat 3 0 0 1.7
+    dome 0 0 -1.7 0.75 0.7 7A7E82
+    repeat 3 0 0 1.7
+    hoop 0.76 0.3 -1.7 0.22 0.04 8 4A4E52
+    dome 1.4 0 -0.8 0.6 0.55 6E7276
+    blob -1.2 0.2 1.4 0.7 0.3 0.9 3A6A6A 0.5 plain
+
+shape RI_MUSANDAM_DHOW
+    home place:MUSANDAM | 0.006 30 130 | water free
+    # A wooden dhow with a canvas awning, cushions along its deck.
+    hull 0 -0.3 0 1.4 5.5 0 1.3 0 2.0 6.8 7A4E2A
+    box 0 1.35 -0.5 1.7 0.06 4.2 8A6238
+    repeat 4 0 0 2.2
+    tube 1.6 1.4 -3.8 1.6 2.9 -3.8 0.05 4 5A3A20
+    repeat 4 0 0 2.2
+    tube -1.6 1.4 -3.8 -1.6 2.9 -3.8 0.05 4 5A3A20
+    box 0 2.95 -0.5 1.8 0.07 3.6 D8D0BC
+    box 1.2 1.55 -0.5 0.35 0.15 3.4 9A2A2A
+    box -1.2 1.55 -0.5 0.35 0.15 3.4 9A2A2A
+
+# --- Najd
+
+shape RI_NAJD_MOSQUE
+    # A village mosque of Najd: a low mud hall with stepped crenels, a tapering round minaret.
+    box -1 2.0 -1 3.5 2.0 5 B88A5C
+    repeat 8 0 0 1.25
+    tbox 2.3 4.0 -5.3 0.2 0.35 2.3 4.6 -5.3 0.1 0.1 C49868
+    repeat 5 0 0 1.8
+    tri 2.53 2.6 -5.2 2.53 2.6 -4.6 2.53 3.2 -4.9 3A2418
+    box 2.53 1.1 2.4 0.03 1.1 0.6 7A4A24
+    cyl 0.5 0 5.8 1.5 0.9 9.5 10 C09264
+    cyl 0.5 9.5 5.8 1.05 1.05 0.3 10 E0CCA8
+    cyl 0.5 9.8 5.8 0.7 0.55 1.4 8 C09264
+    spire 0.5 11.2 5.8 0.55 1.0 8 C09264
+
+shape RI_NAJD_TOWER
+    home place:NAJD | 0.0008 60 150 | country
+    # A round mud watchtower above the palm gardens, tapering, with loopholes and a toothed crown.
+    cyl 0 -3 0 4.2 4.0 4 12 8A7A68
+    cyl 0 1 0 4.0 2.3 16 12 B4865A
+    cyl 0 17 0 2.6 2.6 0.5 12 C49868
+    ring 10 2.4
+    spire 0 17.5 0 0.35 1.0 4 D8BC94
+    repeat 3 0 4.5 0
+    ring 6 3.45
+    box 0 4 0 0.3 0.3 0.18 3A2418
+
+shape RI_NAJD_DATES
+    home place:NAJD | 0.008 1 8 | country stand
+    # A pickup at the roadside with crates of fresh dates, the seller beside it.
+    car 0 0 0 180 pickup E4E4E0
+    repeat 3 0 0 0.6
+    box 1.35 0.45 -1.8 0.3 0.15 0.26 B04030
+    repeat 3 0 0 0.6
+    box 1.35 0.65 -1.8 0.26 0.05 0.22 8A5A1A
+    box 1.35 0.15 -1.2 0.35 0.15 1.0 8A6A3A
+    person 1.9 0 0.6 0 stand man full robe E8E6DE hat keffiyeh B83A30
+
+# --- Bekaa
+
+shape RI_BEKAA_HOUSE
+    # A Bekaa village house: cream limestone, three tall arched windows, a hipped roof of red tiles.
+    box 0 3.1 0 3.0 3.1 3.8 A
+    hip 0 6.2 0 3.0 3.8 1.9 0.35 B
+    box 0 3.1 0 3.05 0.1 3.85 A:0.85
+    box 3.02 1.15 0 0.03 1.15 0.65 5A4A38
+    repeat 3 0 0 1.05
+    box 3.02 4.3 -1.05 0.03 0.85 0.36 3A5460 glass
+    repeat 3 0 0 1.05
+    tri 3.04 5.15 -1.41 3.04 5.15 -0.69 3.04 5.65 -1.05 3A5460
+    casements 3.0 1.1 -3.5 0 1 2.2 1.4 1 1 0.8 1.2 A:0.8 shutters 4A6A5A
+    casements 3.0 1.1 1.3 0 1 2.2 1.4 1 1 0.8 1.2 A:0.8 shutters 4A6A5A
+    casements 3.0 3.8 -3.6 0 1 1.8 1.3 1 1 0.7 1.1 A:0.8 lit 0.3
+    casements 3.0 3.8 1.8 0 1 1.8 1.3 1 1 0.7 1.1 A:0.8
+    box 3.04 3.15 0 0.06 0.08 1.9 A:0.85
+    railing 3.08 3.2 -1.9 0 1 3.8 0.9 2A2A2E
+
+shape RI_BAALBEK_COLUMNS
+    home place:BEKAA | 0.0007 90 180 | country
+    # The six columns of the temple of Jupiter at Baalbek: about twenty metres of golden limestone on a high podium.
+    box 0 0.5 0 4.0 4.5 16.5 A88E66
+    box 0 5.1 0 3.6 0.3 16 B89C70
+    repeat 6 0 0 4.8
+    box 0 5.8 -12 1.5 0.4 1.5 C09C68
+    repeat 6 0 0 4.8
+    cyl 0 6.2 -12 1.15 1.0 17.4 10 C8A46C
+    repeat 6 0 0 4.8
+    tbox 0 23.6 -12 1.05 1.05 0 25.4 -12 1.65 1.65 BC9460
+    box 0 26.1 0 1.5 0.7 13.7 C8A46C
+    box 0 27.3 0 1.9 0.5 14.0 B89460
+    box -5.5 0.6 -9 1.1 1.0 2.4 B0946C
+    cyl -5.5 0 8 1.1 1.1 1.8 9 C09C68
+
+shape RI_BEKAA_GRAPES
+    home place:BEKAA | 0.009 1 7 | country stand summer autumn
+    # Grapes and apricots in crates under a striped parasol.
+    box 0 0.35 0 0.5 0.35 1.3 8A6A42
+    repeat 4 0 0 0.65
+    box 0.05 0.8 -0.98 0.42 0.1 0.28 A87A48
+    repeat 2 0 0 0.65
+    blob 0.05 0.95 -0.98 0.34 0.14 0.24 4A2A5A 0.6 plain
+    repeat 2 0 0 0.65
+    blob 0.05 0.95 0.32 0.34 0.14 0.24 9AB048 0.6 plain
+    tube -0.7 0 0 -0.7 2.3 0 0.04 4 8A8A88
+    spire -0.7 2.15 0 1.4 0.6 8 B84030
+    person -0.9 0 0.9 0 sit man top shirt 8AA0B8
+
+shape RI_BEKAA_POTATOES
+    home place:BEKAA | 0.008 3 25 | country summer autumn
+    # Sacks of potatoes standing filled at the field edge, waiting for the lorry.
+    repeat 5 0 0 0.75
+    cyl 0 0 -1.5 0.34 0.26 0.8 7 B8A074
+    repeat 5 0 0 0.75
+    blob 0 0.82 -1.5 0.22 0.12 0.22 A88A5A plain
+    repeat 3 0 0 0.75
+    cyl -0.8 0 -0.9 0.34 0.26 0.8 7 A89068
+    person 1.1 0 0.4 40 bend man top shirt 6A7A5A
+
+# --- Iraqi Kurdistan
+
+shape RI_KURD_HOUSE
+    # A Kurdish hill house: coursed stone, a flat roof of mud on poplar beams, a porch on wooden posts.
+    box -0.6 1.6 0 2.4 1.6 3.6 A
+    box -0.1 3.3 0 3.1 0.16 3.8 9A8464
+    repeat 9 0 0 0.9
+    tube 1.8 3.05 -3.6 2.93 3.05 -3.6 0.08 4 6A4A2C
+    repeat 4 0 0 2.4
+    tube 2.8 0 -3.6 2.8 3.1 -3.6 0.09 5 7A5A38
+    box 1.82 1.05 0 0.03 1.05 0.55 B
+    casements 1.8 1.2 -3.2 0 1 2.4 1.2 1 1 0.9 1.0 E8E4D8 lit 0.3
+    casements 1.8 1.2 0.8 0 1 2.4 1.2 1 1 0.9 1.0 E8E4D8
+    tube -1.8 3.6 -0.8 -1.8 3.6 1.4 0.2 6 7A6A50
+
+shape RI_KURD_HOUSE_UP
+    # Two storeys into the slope: the lower roof is the terrace of the upper room.
+    box 0 1.5 0 2.7 1.5 3.6 A:0.9
+    box 0 3.1 0 2.85 0.14 3.75 9A8464
+    box -1.2 4.6 -0.6 1.5 1.4 2.8 A
+    box -1.2 6.1 -0.6 1.7 0.13 3.0 9A8464
+    box 2.72 1.0 -1.4 0.03 1.0 0.5 B
+    casements 2.7 1.2 0.0 0 1 3.2 0.9 2 1 0.7 0.8 E8E4D8
+    casements 0.3 4.0 -3.0 0 1 4.8 1.1 3 1 0.7 0.9 E8E4D8 lit 0.3
+    railing 2.75 3.25 -3.6 0 1 7.2 0.8 4A4A4E
+
+shape RI_KURD_BRIDGE_FALLS
+    home place:IRAQI_KURDISTAN | 0.0008 60 120 | country
+    # A mountain waterfall over dark rock with teahouse platforms on stilts at its foot.
+    blob -5 3 -5 5 9 7 6A6254 0.6 plain
+    blob -5 4 5 5 10 7 74685A 0.6 plain
+    quad -1 13 -0.7 1.6 0 -1.8 1.6 0 1.8 -1 13 0.7 C8DCE0 water
+    quad -0.9 12.6 0 1.75 0 0.1 1.75 0 1.2 -0.9 12.6 0.4 F0F4F4 water
+    cyl 2 -0.5 0 4.5 4.5 0.75 12 5A8A90 water
+    repeat 2 0 0 10
+    box 6 1.0 -5 2.2 0.1 2.4 8A6A42
+    repeat 2 0 0 10
+    box 6 1.25 -5 1.7 0.12 1.8 9A2A2A
+    repeat 2 0 0 10
+    tube 7.8 -0.5 -6.8 7.8 1.0 -6.8 0.1 4 5A4A30
+    repeat 2 0 0 10
+    quad 4 3.3 -7.4 8.4 3.0 -7.4 8.4 3.0 -2.6 4 3.3 -2.6 3A6A4A
+    repeat 2 0 0 10
+    tube 4.2 1.0 -7.2 4.2 3.3 -7.2 0.06 4 5A4A30
+    repeat 2 0 0 10
+    tube 8.2 1.0 -2.8 8.2 3.0 -2.8 0.06 4 5A4A30
+    person 6 1.35 -5 0 cross man top jacket 5A5A44 bottom trousers 5A5A44
+
+shape RI_KURD_POMEGRANATES
+    home place:IRAQI_KURDISTAN | 0.009 1 7 | country stand
+    # A stall of pomegranates, honey jars and bottles of their syrup.
+    box 0 0.4 0 0.45 0.4 1.4 8A6238
+    repeat 6 0 0 0.24
+    blob 0.2 0.93 -1.25 0.11 0.11 0.11 9A2028 plain
+    repeat 5 0 0 0.24
+    blob 0.2 1.1 -1.13 0.11 0.11 0.11 A82830 plain
+    repeat 4 0 0 0.22
+    cyl 0.1 0.8 0.35 0.09 0.09 0.24 7 C8901C
+    repeat 3 0 0 0.2
+    cyl -0.2 0.8 0.5 0.07 0.04 0.34 6 4A1418
+    repeat 2 0 0 2.8
+    tube -0.6 0 -1.4 -0.6 2.2 -1.4 0.05 4 6A4A2C
+    quad -0.9 2.3 -1.6 0.8 2.0 -1.6 0.8 2.0 1.6 -0.9 2.3 1.6 3A6A8A
+    person -0.8 0 0.2 0 stand man top jacket 6A6048 bottom trousers 6A6048
+
+shape RI_KURD_TAKHT
+    home place:IRAQI_KURDISTAN | 0.005 3 18 | country
+    # A carpeted platform by a spring, a samovar and two men over tea.
+    box 0 0.4 0 1.2 0.07 1.6 7A5A34
+    box 0 0.5 0 1.1 0.03 1.5 8A2420
+    repeat 2 2.2 0 0
+    repeat 2 0 0 3.0
+    box -1.1 0.18 -1.5 0.07 0.18 0.07 5A3E22
+    cyl -0.6 0.53 0 0.18 0.14 0.4 8 C8A040
+    person 0.3 0.53 -0.8 40 cross man top jacket 5A5440 bottom trousers 5A5440 sash C8B890
+    person 0.3 0.53 0.8 -40 cross elder man top jacket 3A3A3E bottom trousers 3A3A3E sash B04030
+
+shape RI_KURD_PICKUP
+    drives 6 country pace 0.75 in place:IRAQI_KURDISTAN
+    home place:IRAQI_KURDISTAN
+    # A small pickup loaded high with crates of fruit.
+    carbody pickup 3A5A8A
+    box 0 1.15 -1.55 0.75 0.2 0.75 A87A48
+    box 0 1.55 -1.55 0.65 0.18 0.65 9A6A3A
+    box 0 1.82 -1.55 0.55 0.08 0.55 9A2028

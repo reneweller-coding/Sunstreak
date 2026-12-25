@@ -1065,3 +1065,9 @@ style country:MAURITIUS | m | moustache:0.18 shortbeard:0.16 beard:0.08 glasses:
 style country:MAURITIUS | f | glasses:0.14 sunglasses:0.14 straight:0.28 plaits:0.12 bun:0.26 curls:0.18 braids:0.06 parasol:0.12
 style country:EAST TIMOR | f | glasses:0.06 straight:0.22 bun:0.3 curls:0.3 plaits:0.08 parasol:0.1
 style country:EAST TIMOR | m | moustache:0.08 goatee:0.06 glasses:0.06 sunglasses:0.08 curls:0.3 bald:0.04
+
+# --- Regions I
+outfit region:IRAQ/RAWANDUZ | everyday | 20 | m | shirt trousers | - | bag:0.05 | top=F2F0E8,8AA8C8,C8B890,3A3A44 bottom=1E1E24,3A4A6A,8A7A5A
+outfit region:IRAQ/RAWANDUZ | everyday | 16 | f | longdress | headscarf:0.6 | bag:0.2 | top=5A3A6A,2A5A6A,8A2A3A,3A3A44,2A6A4A head=1E1E24,E8E4D8,6A3A4A
+outfit region:IRAQ/RAWANDUZ | traditional | 30 | m | jacket trousers sash | turban:0.45 | - | top=6A6048,5A5440,3A3A3E,7A6A50 bottom=6A6048,5A5440,3A3A3E accent=C8B890,B04030,8A8A70 head=2A2A30,E8E4D8,8A2A2A
+outfit region:IRAQ/RAWANDUZ | traditional | 25 | f | longdress vest | headscarf:0.5 | bag:0.1 | top=C83A6A,2A8AA8,7A3AA8,D89030,2A8A5A accent=1E1E3A,8A1A3A,D8B040 head=1E1E24,D8B040,E8E4D8
