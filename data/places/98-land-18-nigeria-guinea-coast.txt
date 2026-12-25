@@ -1,91 +1,225 @@
-# Regions of countries that had too few, skeletons of the tenth round.
+# Regions of countries that had too few: Nigeria, Ghana and Ivory Coast, on the Guinea coast and behind it.
 
 place YORUBALAND | YORUBALAND | NIGERIA | HAZE | OSUN
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4E8A34 649638 8A6A3A
+    verge A85A34
+    hills 18 8 4
+    ranges 4A6A48 98A8A0 8
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p BROADLEAF 0.1 7 150
+    c 3E7A2C
+    p PALM 0.03 8 100
+    p BANANA 0.02 7 40
+    p BOULDER 0.004 12 90
+    c 8E867C
+    p HUT 0.045 10 70
+    landmark FL_YO_IDANRE_DOMES 60 120
+    once 3
+    landmark FL_YO_OLUMO_ROCK 24 45
+    once 2
+    landmark FL_YO_PALACE_COURT 16 30
+    once 3
+    landmark FL_YO_ADIRE 8 12
+    once 3
+    landmark FL_YO_ROCK 10 20
+    once 4
 
 place IGBOLAND | IGBOLAND | NIGERIA | TROPICAL | IMO
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    land 3E7E34 8E4A2C 4A863C
+    verge B44C2A
+    hills 14 5 4
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    fields 0.3
+    p PALM 0.16 7 110
+    p JUNGLE_TREE 0.08 14 160
+    p BANANA 0.04 7 40
+    p FERN 0.05 2 20
+    p HUT 0.05 10 60
+    landmark FL_IG_OBI 12 22
+    once 3
+    landmark FL_IG_MBARI 14 28
+    once 2
+    landmark FL_IG_CHURCH 40 90
+    once 2
+    landmark FL_IG_GATE 8 11
+    once 4
 
 place MAMBILLA | MAMBILLA PLATEAU | NIGERIA | MIST | TARABA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 6E9A40 7CA446 96924E
+    verge 9A4A2E
+    hills 46 24 14
+    ranges 56705A A8B8B4 15
+    fog 0.0009 C4D2D4
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.45
+    p EUCALYPTUS 0.025 14 150
+    p BROADLEAF 0.02 14 140
+    c 3E6E3A
+    p GRASS_TUFT 0.2 1 50
+    c 7A9A48
+    p HUT 0.03 10 70
+    landmark FL_MAM_ESCARPMENT 40 90
+    once 3
+    landmark FL_MAM_TEA_FACTORY 30 60
+    once 2
+    landmark FL_MAM_COMPOUND 18 35
+    once 4
+    landmark FL_MAM_TEA 8 12
+    once 5
+    landmark FL_MAM_CATTLE 10 18
+    once 4
 
 place BENUE | BENUE VALLEY | NIGERIA | GOLDEN | BENUE
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    sea 0 1 -2
+    fresh
+    water 6E4622 1
+    land A8A452 98983E BCAA66
+    verge A0764A
+    hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.5
+    p BROADLEAF 0.07 9 140
+    c 4A7A2E
+    p PALM 0.035 9 120
+    p BANANA 0.02 7 40
+    p GRASS_TUFT 0.18 1 50
+    c B0A850
+    p REEDS 0.1 6 60
+    p HUT 0.03 10 60
+    scatter FL_BEN_YAMS 0.006 9 30
+    scatter FL_BEN_ORANGES 0.004 9 26
+    scatter FL_BEN_BENNISEED 0.006 10 40
+    landmark FL_BEN_ATE 14 26
+    once 3
+    landmark FL_BEN_RIVER_FERRY 20 30
+    once 2
+    landmark FL_BEN_YAM_MARKET 12 24
+    once 3
+    landmark FL_BEN_YAMS 8 12
+    once 6
+    landmark FL_BEN_ORANGES 8 11
+    once 5
 
 place BORNO | BORNO | NIGERIA | DESERT | BORNO
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
+    land D2B478 C8A868 DCC28A
+    verge D0AE72
+    hills 2 0 0
     drive 2 0.2 0.95 5
-    bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
+    bends 0.2 0.15 0.08
+    fields 0.25
+    p ACACIA 0.035 10 160
+    p SHRUB 0.05 6 80 0.5 0.9
     c 8A8A50
+    p HUT 0.03 10 60
+    landmark FL_BOR_LAKE_BOATS 20 35
+    once 3
+    landmark FL_BOR_PALACE_GATE 22 45
+    once 2
+    landmark FL_BOR_DURBAR 9 16
+    once 3
+    landmark FL_BOR_BAOBAB_MARKET 12 24
+    once 3
 
 place VOLTA | VOLTA REGION | GHANA | MORNING | VOLTA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4E9038 5C9C40 3E7A34
+    verge 8E5A36
+    hills 22 10 6
+    ranges 3A6A40 8AA8A0 11
+    peak ridge 18 34 8 3A6238 3A6238 1
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.5 0.45 0.4
+    fields 0.4
+    p BROADLEAF 0.13 7 150
+    c 3E8434
+    p PALM 0.03 8 100
+    p BANANA 0.025 7 40
+    p HUT 0.04 10 70
+    landmark FL_VR_WATERFALL 45 90
+    once 2
+    landmark FL_VR_FERRY 24 40
+    once 2
+    landmark FL_VR_WEAVERS 10 18
+    once 3
+    landmark FL_VR_LOOM 8 12
+    once 3
 
 place MAN_MOUNTAINS | MAN MOUNTAINS | IVORY COAST | MIST | MONTAGNES
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    land 2E6A2C 367430 28602A
+    verge 9A542E
+    hills 34 20 10
+    ranges 30583A 80A090 14
+    peak horn -16 9 12 5A6058 3A5238 1
+    fog 0.0009 C0D0CC
     drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    bends 0.6 0.55 0.5
+    fields 0.25
+    p JUNGLE_TREE 0.2 9 150
+    p BANANA 0.04 7 40
+    p FERN 0.1 2 20
+    p BOULDER 0.005 10 70
+    c 6A665E
+    p HUT 0.035 10 60
+    landmark FL_MAN_DENT 90 150
+    once 3
+    landmark FL_MAN_LIANA_BRIDGE 12 20
+    once 3
+    landmark FL_MAN_CASCADE 18 36
+    once 2
+    landmark FL_MAN_HOUSE 9 14
+    once 3
 
 place LAGOON_COAST | LAGOON COAST | IVORY COAST | TROPICAL | GRAND-BASSAM
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    land D8C28A 6E9E48 E4D4A4
+    verge D4BC86
+    hills 2 0 0
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.15
+    bends 0.35 0.3 0.1
     fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
+    p PALM 0.25 6 90
+    p BANANA 0.02 7 40
+    p SHRUB 0.06 4 50 0.5 1
     c 5E8E48
+    p HUT 0.035 10 60
+    scatter FL_LAG_COCONUTS 0.012 10 45
+    landmark FL_LAG_COLONIAL_HOUSE 14 28
+    once 3
+    landmark FL_LAG_LIGHTHOUSE 26 55
+    once 2
+    landmark FL_LAG_STILTS 14 22
+    once 3
+    landmark FL_LAG_COCONUTS 8 12
+    once 7
+    landmark FL_LAG_PINEAPPLES 8 12
+    once 3
 
 place BAOULE | BAOULE COUNTRY | IVORY COAST | GOLDEN | BOUAKE
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land BCA64E AA9844 8E9440
+    verge B0643A
+    hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.45
+    p PALM 0.09 8 160
+    p BROADLEAF 0.025 12 140
+    c 4E7A2E
+    p GRASS_TUFT 0.28 1 50
+    c C4AC4C
+    p TERMITE_MOUND 0.004 9 70
+    p HUT 0.035 10 60
+    scatter FL_BAO_PALMYRAS 0.008 12 60
+    landmark FL_BAO_PALMYRA_GROVE 14 40
+    once 5
+    landmark FL_BAO_PALAVER_TREE 12 24
+    once 3
+    landmark FL_BAO_BASILICA 150 230
+    once 1
+    landmark FL_BAO_WEAVER 8 12
+    once 4
+    landmark FL_BAO_PALMYRAS 9 14
+    once 5

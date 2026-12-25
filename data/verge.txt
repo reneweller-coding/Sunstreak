@@ -291,3 +291,15 @@ wormwood | place:KHAKASSIA | all | tuft_dry | 0.25
 meadow flowers | place:BURYATIA | 6-8 | flowers_purple | 0.2
 meadow lilies | place:AMUR | 6-8 | flowers_orange | 0.2
 taiga ferns | place:SIKHOTE_ALIN | 5-9 | fern | 0.5
+
+# --- Fill R18
+yoruba wild ginger | place:YORUBALAND | all | ginger | 0.2
+igbo ferns | place:IGBOLAND | all | fern | 0.3
+mambilla pasture flowers | place:MAMBILLA | all | flowers_white | 0.2
+mambilla daisies | place:MAMBILLA | all | flowers_yellow | 0.15
+benue tall grass | place:BENUE | all | pampas | 0.08
+borno dry tufts | place:BORNO | all | tuft_dry | 0.2
+volta lantana | place:VOLTA | all | flowers_orange | 0.2
+man broad leaves | place:MAN_MOUNTAINS | all | broadleaf | 0.3
+lagoon creepers | place:LAGOON_COAST | all | flowers_purple | 0.1
+baoule elephant grass | place:BAOULE | all | grass_gold | 0.3

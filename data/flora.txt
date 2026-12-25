@@ -886,3 +886,30 @@ p | BROADLEAF | place:CUERNAVACA | ceiba | 0.2
 # --- Own L15
 p | CACTUS | place:ELQUI | organ pipe | 1
 p | PALM | place:VEADEIROS, JALAPAO, CANO_CRISTALES | buriti | 1
+
+# --- Fill R18
+p | BROADLEAF | place:YORUBALAND | mango | 0.3
+p | BROADLEAF | place:YORUBALAND | silk cotton | 0.3
+p | BROADLEAF | place:YORUBALAND | teak | 0.4
+p | PALM | place:YORUBALAND, place:IGBOLAND, place:BENUE | oil palm | 0.9
+p | PALM | place:IGBOLAND | raffia palm | 0.1
+p | JUNGLE_TREE | place:IGBOLAND | kapok | 0.4
+p | JUNGLE_TREE | place:IGBOLAND | ceiba | 0.6
+p | EUCALYPTUS | place:MAMBILLA | blue gum | 1
+p | BROADLEAF | place:MAMBILLA | yellowwood | 1
+p | BROADLEAF | place:BENUE | mango | 0.5
+p | BROADLEAF | place:BENUE | shea tree | 0.5
+p | ACACIA | place:BORNO | umbrella thorn | 1
+p | SHRUB | place:BORNO | thornbush | 1
+p | BROADLEAF | place:VOLTA | teak | 0.4
+p | BROADLEAF | place:VOLTA | mango | 0.3
+p | BROADLEAF | place:VOLTA | silk cotton | 0.3
+p | PALM | place:VOLTA | oil palm | 1
+p | JUNGLE_TREE | place:MAN_MOUNTAINS | kapok | 0.5
+p | JUNGLE_TREE | place:MAN_MOUNTAINS | dipterocarp | 0.5
+p | PALM | place:LAGOON_COAST | coconut palm | 0.95
+p | PALM | place:LAGOON_COAST | oil palm | 0.05
+p | PALM | place:BAOULE | palmyra | 1
+p | BROADLEAF | place:BAOULE | shea tree | 0.4
+p | BROADLEAF | place:BAOULE | cashew | 0.3
+p | BROADLEAF | place:BAOULE | mango | 0.3

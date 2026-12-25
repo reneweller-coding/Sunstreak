@@ -552,3 +552,14 @@ place:LORESTAN                     | patchwork | 40-90   | 50-120  | 0.45 | none
 place:MINAB                        | oasis     | 20-45   | 25-50   | 0.55 | wall
 place:AJLOUN                       | terraces  | 20-60   | 14-35   | 0.55 | wall
 place:LANKARAN                     | patchwork | 25-55   | 30-70   | 0.75 | trees
+
+# --- Fill R18
+place:YORUBALAND    | patchwork | 50-100  | 60-120  | 0.55 | trees
+place:IGBOLAND      | patchwork | 30-60   | 40-80   | 0.35 | trees
+place:MAMBILLA      | patchwork | 60-120  | 60-140  | 0.50 | fence
+place:BENUE         | patchwork | 60-130  | 80-180  | 0.55 | none
+place:BORNO         | open      | 150-300 | 150-300 | 0.25 | none
+place:VOLTA         | patchwork | 50-100  | 60-120  | 0.45 | trees
+place:MAN_MOUNTAINS | patchwork | 30-70   | 40-80   | 0.30 | trees
+place:LAGOON_COAST  | patchwork | 80-160  | 80-160  | 0.40 | track
+place:BAOULE        | patchwork | 70-150  | 80-180  | 0.50 | trees

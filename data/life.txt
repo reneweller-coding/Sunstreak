@@ -386,3 +386,17 @@ anglers | place:SHANGQIU, place:XINYANG, place:JINAN, place:LINYI, place:JINING,
 tea_picking | place:XINYANG | field | spring, summer | 0.2
 # --- Fill M08
 anglers | place:BARRANQUILLA, place:MARACAIBO | water | any | 0.12
+
+# --- Fill R18
+chickens | place:YORUBALAND, place:IGBOLAND, place:BAOULE, place:VOLTA | village | any | 0.06
+washing_line | place:YORUBALAND, place:IGBOLAND, place:MAN_MOUNTAINS | village | any | 0.05
+tea_picking | place:MAMBILLA | field | any | 0.10
+shepherd | place:MAMBILLA | field | any | 0.10 | animal=cow
+shepherd | place:BORNO | field | any | 0.08 | animal=camel
+shepherd | place:BORNO | field | any | 0.05 | animal=goat
+anglers | place:BENUE, place:VOLTA | water | any | 0.12 | fresh
+washing | place:BENUE, place:VOLTA | water | any | 0.08 | fresh
+boat_launch | place:BENUE, place:VOLTA | water | any | 0.08 | fresh
+anglers | place:LAGOON_COAST | water | any | 0.08
+boat_launch | place:LAGOON_COAST | water | any | 0.08
+cotton_picking | place:BAOULE | field | any | 0.08
