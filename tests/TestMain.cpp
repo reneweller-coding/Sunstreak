@@ -1941,14 +1941,14 @@ int main( int argc, char **argv )
                 places.push_back( static_cast<BiomeE>( i ) );
             }
             // The traffic's draws at a place, as the models' numbers.
-            auto draws = []( const Models &m, BiomeE id )
+            auto draws = []( const Models &m, BiomeE id, int rounds )
             {
                 std::vector<int> out;
                 const BiomeDef  &place = biomeDef( id );
                 if ( !place.m_country ) return out;
                 const EverydayMix *here = everydayMix( everydayData(), place.m_is );
                 Rng                rng( 11 );
-                for ( int k = 0; k < 4000; ++k )
+                for ( int k = 0; k < rounds; ++k )
                 {
                     const DrivePlace at = drivePlace( place, id, k % 2 == 0 );
                     out.push_back( signaturePick( m, at, rng, k % 4 < 2 ) );
@@ -1969,14 +1969,25 @@ int main( int argc, char **argv )
             for ( BiomeE id : places )
             {
                 const std::vector<int> slots = models.trafficSlots( id );
-                const std::vector<int> got = draws( models, id );
+                const std::vector<int> got = draws( models, id, 4000 );
                 for ( int m : got )
                 {
                     if ( m < 0 ) continue;
                     ++picked;
                     asked = asked && std::binary_search( slots.begin(), slots.end(), m );
                 }
-                alike = alike && got == draws( other, id );
+                alike = alike && got == draws( other, id, 4000 );
+            }
+            for ( int i = 0; i < biomeCount(); ++i )   // and a few draws at every place of the tour
+            {
+                const BiomeE           id = static_cast<BiomeE>( i );
+                const std::vector<int> slots = models.trafficSlots( id );
+                for ( int m : draws( models, id, 40 ) )
+                    if ( m >= 0 && !std::binary_search( slots.begin(), slots.end(), m ) )
+                    {
+                        asked = false;
+                        std::printf( "      %s picks vehicle %d without asking for it\n", biomeKey( id ).c_str(), m );
+                    }
             }
             check( asked && picked > 100000, "a place asks for every vehicle its traffic can pick" );
             check( alike, "what a place picks does not depend on what else is loaded" );

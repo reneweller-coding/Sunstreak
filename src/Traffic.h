@@ -326,6 +326,7 @@ public:
     std::vector<Obstacle>   m_obstacles;        ///< cones and boards
     float                   m_density = 1.0f;   ///< the track's traffic factor (0: none)
     bool                    m_ownOnly = false;  ///< testing: every vehicle is one of the place's own, where it has any
+    bool                    m_onlyReady = false;   ///< the menu's drive: take only vehicles that are built already (Models::ready())
     int                     m_oncoming = 0;   ///< traffic the other way on roads of two directions: 0 off, 1 light,
                                               ///< 2 normal, 3 dense (the setting)
 

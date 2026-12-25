@@ -1112,11 +1112,13 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     const EverydayMix *here = spawnPlace.m_country
                                   ? everydayMix( everydayData(), spawnPlace.m_is )
                                   : nullptr;
+    // The menu's drive takes what is built; a race has waited for all of the place, and what comes must not depend on it.
+    auto there = [&]( int model ) { return model >= 0 && ( !m_onlyReady || models.ready( model ) ); };
     auto twoWheeler = [&]( Rng &rng ) -> int
     {
         const TwoE kind = pickTwo( *here, rng );
         const int  model = models.rideModel( kind, spawnLand.m_fleet, rng.rangeInt( 0, RideVariants - 1 ) );
-        return model >= 0 && models.ready( model ) ? model : -1;
+        return there( model ) ? model : -1;
     };
     auto vehicle = [&]( Rng &rng, bool city, int &swarm, bool flocks ) -> int
     {
@@ -1167,12 +1169,12 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         {
             const auto [body, paint] = pickEveryday( *mix, rng );
             const int own = models.m_everydayModel[static_cast<size_t>( body )][static_cast<size_t>( paint )];
-            if ( own >= 0 && models.ready( own ) ) model = own;
+            if ( there( own ) ) model = own;
         }
         // A lorry of the place's own (data shapes with "lorry") in the place of the one that is the same everywhere.
         if ( truck && spawnPlace.m_country && !models.m_signatureModel.empty() )
             if ( const int own = lorryPick( models, drivePlace( spawnPlace, spawnId, city ), rng );
-                 own >= 0 && models.ready( own ) )
+                 there( own ) )
                 model = own;
         // The country's way of driving: tractors on its country roads, road trains in the outback.
         // Which tractor: the one answer the fields ask too (Tractors.h).
@@ -1195,7 +1197,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         if ( spawnPlace.m_country && !models.m_signatureModel.empty() )
         {
             const int own = signaturePick( models, drivePlace( spawnPlace, spawnId, city ), rng, m_ownOnly );
-            if ( own >= 0 && models.ready( own ) ) model = own;
+            if ( there( own ) ) model = own;
         }
         return model;
     };

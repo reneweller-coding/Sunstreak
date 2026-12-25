@@ -2422,6 +2422,7 @@ void Game::step( float h, const CarInput &in )
     }
     // Its vehicles are there before the first is spawned, so that a seed brings the same traffic on every computer.
     if ( !m_demo ) needTrafficAt( m_car.m_s + 900.0 );
+    m_traffic.m_onlyReady = m_demo;
     m_traffic.update( h, track, m_car, m_models, m_ev );
     for ( TrafficCar &c : m_traffic.m_cars )
         if ( !m_models.ready( c.m_model ) )
