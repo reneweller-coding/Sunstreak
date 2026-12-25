@@ -124,6 +124,16 @@ constexpr float TrailBreak = 3.0f;   ///< a vehicle farther than this from its m
  */
 bool trailNext( TrailMark &last, double s, float x, float yaw, float piece, TrailMark &from );
 
+/**
+ * @brief Whether a lane is closed somewhere ahead.
+ * @param[in] track     the road
+ * @param[in] s         from here
+ * @param[in] lane      the lane
+ * @param[in] distance  how far to look
+ * @return true if roadworks close it
+ */
+bool laneClosedAhead( const Track &track, double s, int lane, double distance );
+
 /** @brief One traffic vehicle. */
 struct TrafficCar
 {
@@ -185,6 +195,12 @@ struct TrafficCar
     bool   m_blind = false;            ///< testing: it neither sees the player nor makes way
     uint32_t m_trail = 0;              ///< the number its marks on the road go by (0: none yet)
 
+    int   m_pack = 0;              ///< one of a motorcycle club's pack: its number (0: none)
+    int   m_place = 0;             ///< and its place in the formation, 0 the road captain
+    int   m_greetFrom = -1;        ///< greeting: the model it had before (-1: it is not greeting)
+    float m_greetTime = 0.0f;      ///< seconds it still greets
+    bool  m_greeted = false;       ///< it has greeted the player already
+
     /**
      * @brief Its speed along the road.
      * @return m/s, negative for what comes the other way
@@ -214,6 +230,42 @@ struct Obstacle
     float   m_groundY = 0;       ///< height to bounce on, relative to m_pos at launch
 };
 
+constexpr float PackFile = 0.8f;       ///< metres left and right of the lane's middle a pack's two files ride
+constexpr float PackStagger = 4.5f;    ///< and from one machine to the next, along the road (a rank is two of them)
+constexpr float PackAnnounce = 300.0f; ///< a pack ahead is announced from so near
+constexpr float PackNear = 25.0f;      ///< riding with them: so near to one of their machines
+constexpr float PackMatch = 6.0f;      ///< and no faster or slower than it by more (m/s)
+constexpr float PackJoinTime = 12.0f;  ///< for so many seconds
+constexpr float PackStandMost = 90.0f; ///< the clock stands so long at most
+constexpr float PackAngry = 20.0f;     ///< seconds they stay level after one of theirs was knocked down
+constexpr float GreetWithin = 60.0f;   ///< another motorcyclist greets from so near
+
+/** @brief A motorcycle club's pack on the road, and how the player stands with it. */
+struct Pack
+{
+    int    m_id = 0;              ///< its number (TrafficCar::m_pack)
+    int    m_club = 0;            ///< the club: its number in clubs()
+    int    m_size = 0;            ///< how many set out
+    int    m_fromKerb = 0;        ///< the lane they all ride in, counted from the kerb of their half (that stays where
+                                  ///< the road gains or loses lanes, its number does not)
+    bool   m_oncoming = false;    ///< it comes the other way
+    double m_s = 0.0;             ///< where the road captain's place is
+    float  m_speed = 0.0f;        ///< the pace of them all (m/s)
+    float  m_cruise = 0.0f;       ///< and the one they like
+    bool   m_announced = false;   ///< it has been announced
+    bool   m_joined = false;      ///< the player has ridden with them
+    bool   m_wronged = false;     ///< the player has knocked one of theirs down
+    bool   m_touched = false;     ///< or only touched one
+    bool   m_behind = false;      ///< the player has been behind the whole pack
+    bool   m_respected = false;   ///< and has passed it cleanly
+    float  m_together = 0.0f;     ///< seconds the player has kept with them
+    float  m_stood = 0.0f;        ///< seconds the clock has stood for them
+    double m_metres = 0.0;        ///< metres ridden with them towards the next kilometre
+    float  m_angry = 0.0f;        ///< seconds they still draw level
+    float  m_honk = 0.0f;         ///< seconds until the next horn while angry
+    bool   m_ride = false;        ///< testing: they keep their place around the player
+};
+
 /** @brief What happened between the player and the others this step. */
 struct TrafficEvents
 {
@@ -234,6 +286,13 @@ struct TrafficEvents
     int   m_headOn = 0;           ///< crashes into what came the other way
     float m_gust = 0.0f;          ///< 0..1 the blast of a lorry or a bus going by the other way
     std::vector<CrashEvent> m_crashes;   ///< the collisions of this step, for what one sees
+    int   m_packAhead = -1;       ///< a club's pack comes into reach ahead: the club (-1: none)
+    int   m_packSize = 0;         ///< and how many machines it has
+    int   m_packJoined = -1;      ///< the player rides with a club now: the club (-1: none)
+    int   m_packKilometres = 0;   ///< kilometres more ridden with a pack
+    int   m_packRespect = -1;     ///< a car passed a whole pack cleanly: the club (-1: none)
+    int   m_packWronged = -1;     ///< one of a pack was knocked down: the club (-1: none)
+    int   m_greetings = 0;        ///< motorcyclists that began to greet the player
 };
 
 /** @brief Traffic and roadworks. */
@@ -286,6 +345,33 @@ public:
      * @return how many (0: a road of one direction, or oncoming traffic is off; a divided road always has it)
      */
     int oncomingLanes( const Track &track, const Segment &seg, int &first, int &last ) const;
+
+    /**
+     * @brief A club's pack comes at once (testing).
+     * @param[in] club      its number in clubs() (-1: one of the place's, or the first of all)
+     * @param[in] ahead     how far ahead of the player its road captain is (m)
+     * @param[in] oncoming  it comes the other way
+     * @param[in] ride      it keeps its place around the player, who rides in the middle of it
+     */
+    void packNow( int club, double ahead, bool oncoming = false, bool ride = false )
+    {
+        m_forced = { true, club, ahead, oncoming, ride };
+    }
+
+    /**
+     * @brief How the pack nearest to the player is heard: one voice for all of it.
+     * @param[in]  player    the player's car
+     * @param[out] strength  0..1, swelling as it comes near
+     * @param[out] pan       -1 left .. 1 right
+     * @param[out] pitch     its Doppler shift
+     */
+    void packHeard( const PlayerCar &player, float &strength, float &pan, float &pitch ) const;
+
+    /**
+     * @brief The pack the player is about to ride with, or rides with.
+     * @return how full the ring of the PackJoinTime seconds is (0: nothing to show, 1: riding with them)
+     */
+    float packJoining() const;
 
     /** @brief An ambulance or a fire engine comes along at once, close ahead or behind (testing). */
     void sirenNow()
@@ -340,6 +426,10 @@ public:
     float                   m_density = 1.0f;   ///< the track's traffic factor (0: none)
     bool                    m_ownOnly = false;  ///< testing: every vehicle is one of the place's own, where it has any
     bool                    m_onlyReady = false;   ///< the menu's drive: take only vehicles that are built already (Models::ready())
+    std::vector<Pack>       m_packs;            ///< the clubs' packs on the road
+    float                   m_packChance = 1.0f;  ///< how likely a due pack comes: less at night, 0 in snow and heavy rain
+    bool                    m_standing = false;   ///< riding with a pack: the clock stands
+    std::vector<int>        m_wanted;           ///< models soon needed (Models::wantModel(), then emptied by the game)
     int                     m_oncoming = 0;   ///< traffic the other way on roads of two directions: 0 off, 1 light,
                                               ///< 2 normal, 3 dense (the setting)
 
@@ -433,6 +523,99 @@ private:
      * @return true if it is
      */
     bool twoWay( const Track &track, double from, double to ) const;
+
+    /** @brief A pack that is to come at once (packNow()). */
+    struct ForcedPack
+    {
+        bool   m_on = false;         ///< one is asked for
+        int    m_club = -1;          ///< packNow()'s club
+        double m_ahead = 0.0;        ///< and how far ahead
+        bool   m_oncoming = false;   ///< the other way
+        bool   m_ride = false;       ///< around the player
+    };
+
+    /**
+     * @brief Brings the next pack when its way is due (packsAt()), and has its models built beforehand.
+     * @param[in]     dt      the step
+     * @param[in]     track   the road
+     * @param[in,out] player  the player's car (moved into the pack's lane only for the test that rides in it)
+     * @param[in]     models  the clubs' machines
+     */
+    void packSpawn( float dt, const Track &track, PlayerCar &player, const Models &models );
+
+    /**
+     * @brief Puts a pack on the road, if there is room for all of it.
+     * @param[in] club      which
+     * @param[in] at        where its road captain is
+     * @param[in] oncoming  it comes the other way
+     * @param[in] force     testing: whatever is in its way goes
+     * @param[in] track     the road
+     * @param[in] player    the player's car
+     * @param[in] models    the clubs' machines
+     * @return true if it is there
+     */
+    bool placePack( int club, double at, bool oncoming, bool force, const Track &track, const PlayerCar &player,
+                    const Models &models );
+
+    /**
+     * @brief The lane a pack rides in on a stretch.
+     * @param[in] track     the road
+     * @param[in] seg       the stretch
+     * @param[in] oncoming  it comes the other way
+     * @param[in] fromKerb  Pack::m_fromKerb
+     * @return the lane's number there, within its half
+     */
+    int packLane( const Track &track, const Segment &seg, bool oncoming, int fromKerb ) const;
+
+    /**
+     * @brief Drives the packs: each as one, its machines in their places.
+     * @param[in]     dt      the step
+     * @param[in]     track   the road
+     * @param[in]     player  the player's car
+     * @param[in,out] ev      what happened
+     */
+    void packsStep( float dt, const Track &track, const PlayerCar &player, TrafficEvents &ev );
+
+    /**
+     * @brief Drives one machine of a pack towards its place.
+     * @param[in,out] c       the machine
+     * @param[in]     pack    its pack
+     * @param[in]     dt      the step
+     * @param[in]     track   the road
+     * @param[in]     player  the player's car
+     */
+    void packMember( TrafficCar &c, const Pack &pack, float dt, const Track &track, const PlayerCar &player );
+
+    /**
+     * @brief The player and the packs: announced, ridden with, passed with respect.
+     * @param[in]     dt      the step
+     * @param[in]     player  the player's car
+     * @param[in,out] ev      what happened
+     */
+    void meetPacks( float dt, const PlayerCar &player, TrafficEvents &ev );
+
+    /**
+     * @brief The player touched one of a pack; knocked down, the whole pack will not forget it.
+     * @param[in]     c   whom
+     * @param[in,out] ev  what happened
+     */
+    void packTouched( const TrafficCar &c, TrafficEvents &ev );
+
+    /**
+     * @brief Other motorcyclists greet a player on a motorcycle who meets or passes them.
+     * @param[in]     dt      the step
+     * @param[in]     player  the player's car
+     * @param[in]     models  their greeting models
+     * @param[in,out] ev      what happened
+     */
+    void greetStep( float dt, const PlayerCar &player, const Models &models, TrafficEvents &ev );
+
+    float      m_packDue = 1.0f;    ///< the way until the next pack, as a share of the mean way between two
+    int        m_packNext = -1;     ///< its club, once drawn (-1: not yet)
+    bool       m_packNextOncoming = false;   ///< and whether it comes the other way
+    int        m_packCount = 0;     ///< packs so far (their numbers)
+    ForcedPack m_forced;            ///< testing
+    Rng        m_rngPack;           ///< the packs (their own, so the rest of the traffic stays as it is)
 
     Rng    m_rng;                  ///< spawning
     double m_spawnS = 0.0;         ///< the next spawn point

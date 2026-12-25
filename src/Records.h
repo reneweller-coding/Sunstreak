@@ -76,6 +76,7 @@ struct Records
     int                      m_escapes = 0;        ///< patrol cars got away from
     int                      m_caught = 0;         ///< times caught by one
     std::vector<std::string> m_escapedFrom;        ///< the police liveries got away from (shape names)
+    std::vector<std::string> m_patches;            ///< the motorcycle clubs ridden with (their names)
     int                      m_delivered = 0;      ///< hitchhikers taken where they wanted to go
     std::vector<std::string> m_hitchFrom;          ///< the countries they came from
     int                      m_gaveWay = 0;        ///< ambulances and fire engines let through
@@ -129,6 +130,13 @@ struct Records
      * @return true if unlocked
      */
     bool carUnlocked( int car ) const;
+
+    /**
+     * @brief The player has ridden with a club: its patch is theirs.
+     * @param[in] name  the club's name
+     * @return true if it is new
+     */
+    bool addPatch( const std::string &name );
 
     /**
      * @brief Whether a paint may be used.

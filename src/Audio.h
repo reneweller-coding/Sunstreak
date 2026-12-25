@@ -82,6 +82,9 @@ struct EngineState
     float m_bright = 1.0f;       ///< tone brightness
     bool  m_bike = false;        ///< a motorcycle's engine: 1 single, 2 V-twin, 3 even twin, 4 in line
     float m_wind = 1.0f;         ///< factor on the wind of the speed (from a motorcycle's saddle more)
+    bool  m_vtwin = false;       ///< the big V-twin of a chopper: a thump and a dry bark with every firing
+    float m_depth = 1.0f;        ///< its pitch of voice: below 1 deeper (the bagger)
+    float m_loud = 1.0f;         ///< its loudness (the long-fork chopper's open pipes)
 };
 
 /** @brief The sounds of the place around the car (set once per frame; the synthesis glides between them). */
@@ -104,6 +107,9 @@ struct Ambience
     int   m_sirenKind = 0;       ///< 0 the long wail, 1 the two tones of Europe
     float m_sirenPitch = 1.0f;   ///< its Doppler shift: above 1 coming nearer, below going away
     float m_scrape = 0.0f;       ///< 0..1 metal scraping along the road (a fallen two-wheeler)
+    float m_pack = 0.0f;         ///< 0..1 a motorcycle club's pack near: one low many-voiced rumble
+    float m_packPan = 0.0f;      ///< -1 left .. 1 right: where it is
+    float m_packPitch = 1.0f;    ///< its Doppler shift
 };
 
 /** @brief The sound system. */
@@ -216,6 +222,14 @@ public:
      * @return mono at 48 kHz, after the first second in which it starts up
      */
     static std::vector<float> renderEngineAlone( const EngineState &state, float seconds );
+
+    /**
+     * @brief Renders a pack's rumble alone, offline (its level is checked there).
+     * @param[in] ambience  m_pack, m_packPan and m_packPitch of it
+     * @param[in] seconds   the length
+     * @return mono at 48 kHz, after the first second in which it swells
+     */
+    static std::vector<float> renderPackAlone( const Ambience &ambience, float seconds );
 
     /**
      * @brief The command line's --sound-test: writes one sound (or "mix", three at once) as a WAV file without opening a

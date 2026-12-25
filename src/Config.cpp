@@ -8,6 +8,7 @@
 #include "Biome.h"
 #include "Festival.h"
 #include "Local.h"
+#include "Models.h"
 #include "Music.h"
 
 #include <algorithm>
@@ -30,6 +31,11 @@ namespace
  */
 void setFind( LaunchOptions &o, std::string what )
 {
+    if ( what == "pack" )
+    {
+        o.m_pack = "any:400";   // any club of the place, 400 m ahead
+        return;
+    }
     if ( what.rfind( "railway", 0 ) == 0 )
     {
         // railway[:METRES] or railway-end[:METRES]: that much after the usual spot
@@ -205,6 +211,8 @@ bool loadSettings( Settings &settings )
                 settings.m_decalColor = std::max( 0, std::stoi( val ) );
             else if ( key == "home_country" )
                 settings.m_homeCountry = val;
+            else if ( key == "patch" )
+                settings.m_patch = val;
             else if ( key == "plate_text" )
                 settings.m_plateText = val.substr( 0, PlateLength );
             else if ( key == "best_score" )
@@ -264,6 +272,7 @@ bool saveSettings( const Settings &settings )
     out << "decal_color=" << settings.m_decalColor << "\n";
     out << "home_country=" << settings.m_homeCountry << "\n";
     out << "plate_text=" << settings.m_plateText << "\n";
+    out << "patch=" << settings.m_patch << "\n";
     out << "best_score=" << settings.m_bestScore << "\n";
     out << "best_distance=" << settings.m_bestDistance << "\n";
     return static_cast<bool>( out );
@@ -344,6 +353,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_soundTest = next();
             if ( o.m_soundTest != "list" ) o.m_soundTestFile = next();
         }
+        else if ( a == "--pack" )
+            o.m_pack = next();
         else if ( a == "--find" )
             setFind( o, next() );
         else if ( a == "--place-tour" )
@@ -353,7 +364,7 @@ LaunchOptions parseCommandLine( int argc, char **argv )
                 if ( !one.empty() ) o.m_placeTour.push_back( one );
         }
         else if ( a == "--car" )
-            o.m_car = std::clamp( std::atoi( next().c_str() ), 0, 10 );
+            o.m_car = std::clamp( std::atoi( next().c_str() ), 0, DriveCount - 1 );
         else if ( a == "--camera" )
             o.m_camera = std::clamp( std::atoi( next().c_str() ), 0, 4 );
         else if ( a == "--code" )

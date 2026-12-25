@@ -73,6 +73,7 @@ struct Livery
     int m_rims = 0;         ///< rim finish
     int m_decal = 0;        ///< decal
     int m_decalColor = 1;   ///< the decal's colour (a paint)
+    int m_patch = -1;       ///< a chopper's rider wears this club's patch (its number in clubs(), -1 none)
 
     /**
      * @brief Compares two liveries.
@@ -89,6 +90,7 @@ struct BikeMeshes
     Mesh    m_front{};     ///< what steers
     Mesh    m_wheel[2]{};  ///< front and rear wheel, each about its own middle
     Mesh    m_rider{};     ///< the rider
+    Mesh    m_greeting{};  ///< and the same greeting another motorcyclist
     Mesh    m_pillion{};   ///< the passenger
     Vector3 m_axle[2]{};   ///< the wheels' middles
     Vector3 m_steerAt{};   ///< a point on the steering axis
@@ -297,6 +299,7 @@ struct VehicleModel
     bool      m_signature = false;    ///< a data shape that drives: spawned by its "drives" share only
     bool      m_everyday = false;     ///< a region's everyday car: spawned by data/traffic.txt's mix only
     bool      m_ridden = false;       ///< an everyday two-wheeler: spawned by the mix's "two" only
+    int       m_greetModel = -1;      ///< a motorcycle's twin whose rider greets (-1: none, a scooter or a car)
     Look      m_rides[2];             ///< who sits on it (the second a passenger), for when they come off
     Mesh      m_bare{};               ///< a two-wheeler without its rider
     Mesh      m_bareFar{};   ///< the same from afar
@@ -521,6 +524,21 @@ public:
     int rideModel( TwoE kind, FleetE fleet, int variant ) const;
 
     /**
+     * @brief The model of a motorcycle club's member.
+     * @param[in] club     its number in clubs()
+     * @param[in] fleet    the part of the world it rides in
+     * @param[in] variant  0..ClubVariants-1, 0 the road captain (any number)
+     * @return its index in m_traffic, -1 where the club does not ride there
+     */
+    int clubModel( int club, FleetE fleet, int variant ) const;
+
+    /**
+     * @brief Has a model built off the main thread: it will be needed soon (nothing to do when ready()).
+     * @param[in] model  its index in m_traffic
+     */
+    void wantModel( int model );
+
+    /**
      * @brief A prop's triangles.
      * @param[in] kind     which prop
      * @param[in] variant  any number; picks one of the kind's variants
@@ -703,6 +721,7 @@ public:
     std::map<std::string, int> m_roamModel;          ///< per species of a "roam" line: its traffic model when it crosses
     std::vector<std::vector<int>> m_everydayModel;   ///< per BodyE and paint (data/traffic.txt): its model, or -1
     std::vector<std::vector<int>> m_rideModel;       ///< per TwoE and fleet: the everyday two-wheelers' models
+    std::vector<std::vector<int>> m_clubModel;       ///< per club and fleet: its members' models
     size_t                        m_rideFirst = 0;   ///< the first slot built late (the everyday two-wheelers begin them)
     size_t                    m_creatureFirst = 0;   ///< the first creature in m_traffic (they come last)
     std::vector<int>

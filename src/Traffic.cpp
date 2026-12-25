@@ -17,9 +17,6 @@
 namespace sunstreak
 {
 
-namespace
-{
-
 /**
  * @brief Whether a lane is closed somewhere ahead.
  * @param[in] track     the road
@@ -36,6 +33,9 @@ bool laneClosedAhead( const Track &track, double s, int lane, double distance )
         if ( track.segment( i ).m_blockedLanes & ( 1u << lane ) ) return true;
     return false;
 }
+
+namespace
+{
 
 /**
  * @brief Whether a motorway runs anywhere along a stretch.
@@ -283,6 +283,14 @@ void Traffic::reset( uint64_t seed, double startS )
     m_riders.clear();
     m_debris.clear();
     m_rngCrash = Rng( seed ^ 0xC4A54ull );
+    m_packs.clear();
+    m_wanted.clear();
+    m_forced = ForcedPack{};
+    m_standing = false;
+    m_packCount = 0;
+    m_packNext = -1;
+    m_rngPack = Rng( seed ^ 0xC1B5ull );
+    m_packDue = m_rngPack.range( 0.15f, 1.0f );
 }
 
 CrashBody Traffic::body( const TrafficCar &c, const Models &models ) const
@@ -1467,6 +1475,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             }
         }
     }
+    packSpawn( dt, track, player, models );
     scanRoadworks( track, player.m_s + 900.0 );
 
     // Now and then an ambulance or a fire engine on a run: from behind when the player is slower than it, else ahead.
@@ -1542,6 +1551,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     for ( const Rider &r : m_riders ) hazards.push_back( { r.m_s, r.m_x, 0.9f, 0.45f } );
 
     // Drive.
+    packsStep( dt, track, player, ev );
     for ( TrafficCar &c : m_cars )
     {
         if ( c.m_swim && c.m_orbit > 0.0f )
@@ -1588,6 +1598,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             wreckStep( c, dt, track );
             continue;
         }
+        if ( c.m_pack != 0 ) continue;   // packsStep() has driven it
         // The road gained or lost lanes (a fork widening or narrowing it): the lane is where the car is, not its number.
         if ( c.m_lanes != lanes )
         {
@@ -1941,6 +1952,17 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 }
             }
         }
+        // A pack is not changed lanes into nor run into: whoever cannot pass the whole of it stays behind, in time.
+        for ( const TrafficCar &o : m_cars )
+        {
+            if ( o.m_pack == 0 || o.m_oncoming != c.m_oncoming || std::abs( o.m_x - c.m_x ) > 0.5f * ( o.m_width + c.m_width ) + 0.3f )
+                continue;
+            const double gap = ( o.m_s - c.m_s ) * dir;
+            if ( gap <= 0.0 || gap > 20.0 + c.m_speed * 2.0 ) continue;
+            const float free = static_cast<float>( gap ) - 0.5f * ( c.m_length + o.m_length ) - 2.0f;
+            want = std::min( want, o.m_speed + free * 0.3f );
+            if ( want < c.m_speed - 2.0f ) braking = std::max( braking, 6.0f );
+        }
         c.m_braking = want < c.m_speed - 1.5f;
         c.m_speed = approach( c.m_speed, std::max( 0.0f, want ), want < c.m_speed ? braking : 0.5f, dt );
         // Before it changes lanes a car indicates for a moment and only then moves over (where the lines are a
@@ -2003,6 +2025,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
 
     collide( dt, track, models, ev );
     ridersStep( dt, track, player );
+    meetPacks( dt, player, ev );
+    greetStep( dt, player, models, ev );
 
     // Contact with the player, overtakes, near misses.
     const float pl = player.m_spec.m_length, pw = player.m_spec.m_width;
@@ -2041,6 +2065,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             const bool wasDown = c.m_down;
             struck( c, other, hit.m_dvs, hit.m_dvx, track, models );
             c.m_hitTimer = 1.5f;
+            packTouched( c, ev );
             if ( hit.m_change > 0.4f )
             {
                 const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
@@ -2152,7 +2177,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             const Crossing xc = c.m_swim ? Crossing() : track.crossingAt( c.m_s );
             const bool aboard = xc.m_type != CrossingE::NONE && c.m_s > xc.m_board - 25.0 && c.m_s < xc.m_land - 20.0;
             return across || aboard || c.m_gone || ( c.m_swim && std::abs( c.m_x ) > 160.0f ) ||
-                   c.m_s < player.m_s - ( c.m_siren ? 400.0 : 140.0 ) || c.m_s > player.m_s + 1700.0;
+                   c.m_s < player.m_s - ( c.m_siren || c.m_pack ? 400.0 : 140.0 ) || c.m_s > player.m_s + 1700.0;
         } );
 
     // Cones and boards.

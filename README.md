@@ -611,11 +611,14 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --own-traffic                 testing: every vehicle is one of the place's own, where it has any
     --car 0..13                   the vehicle: 0 to 3 the cars, 4 to 13 the motorcycles
     --camera 0..4                 chase, far, bumper or cockpit camera; 4 from above (screenshots)
-    --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway|village|mark:NAME:METRES
+    --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway|village|pack|mark:NAME:METRES
                                   (or railway, railway-end, each with :METRES if wanted)
                                  start just before the first tunnel, bridge, landmark (or the second), fork, undersea
                                  portal (or inside, or before its far portal), ferry or crest, or so many metres before
                                  the first stage's landmark of that name
+    --pack CLUB[:METRES|:oncoming|:ride]
+                                  testing: a motorcycle club's pack at the start (name with _ for a space), so far
+                                  ahead, coming the other way, or riding round the player; --find pack: any, 400 m on
     --season spring|summer|autumn|winter   that season (testing)
     --date MM-DD                  that date, for the seasons and the festivals (testing)
     --weather clear|rain|storm|fog|snow|sand|monsoon   that weather all the way (testing)
