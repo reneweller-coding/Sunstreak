@@ -316,22 +316,19 @@ shape OW_KYRGYZ_SHEEPFOLD
 
 shape OW_DANXIA_PLATFORM
     # A viewing platform on a striped hill: bands of red, ochre and grey, a long wooden stair and people at the rail.
-    tbox 0 0 0 14 22 0 2.5 0 12 19 B84A36
-    tbox 0 2.5 0 12 19 0 4.5 0 10.4 16.5 E0A850
-    tbox 0 4.5 0 10.4 16.5 0 6 0 9 14.5 C8C0A8
-    tbox 0 6 0 9 14.5 0 8.5 0 7 11 C06040
-    tbox 0 8.5 0 7 11 0 10 0 5.5 8.5 E8C070
-    tbox 0 10 0 5.5 8.5 0 11 0 4.5 7 A85A4A
+    # Red, ochre and grey beds of the Danxia country, worn into ribbed slopes.
+    rock 0 0 0 22 11.3 44 B84A36 strata 6 c2 E4AC54 table 0.85
+    rock -3 0 -19 14 8 20 C8C0A8 strata 4 c2 C06040 table 0.4 rough 1.4
     box 0 11.15 0 4.5 0.15 6 9A7048
     railing 4.5 11.3 -6 0 1 12 1.1 6A4A30 12
     railing -4.5 11.3 -6 1 0 9 1.1 6A4A30 9
     railing -4.5 11.3 6 1 0 9 1.1 6A4A30 9
-    quad 5 11.2 -7.5 5 11.2 -5.5 14.6 0.2 14 14.6 0.2 12 9A7048
-    tube 5 12.2 -7.5 14.6 1.2 12 0.06 5 6A4A30
+    quad 5 11.2 -7.5 5 11.2 -5.5 11.6 0.1 14 11.6 0.1 12 9A7048
+    tube 5 12.2 -7.5 11.6 1.1 12 0.06 5 6A4A30
     person 4 11.3 -3 0 stand woman long top jacket D02A3A hat hat F0E8D8
     person 4 11.3 -1 0 armup man top tshirt F0C030 carry camera
     person 3.8 11.3 2.4 0 watch man top jacket 2A5AA0 carry backpack
-    person 9.8 5.7 2.2 -40 walk woman top coat E86A2A
+    person 8 5.7 2.2 -40 walk woman top coat E86A2A
 
 shape OW_HEXI_BEACON
     # A beacon tower of rammed earth, worn round at the corners, its layers showing, the stump of the old wall by it.
@@ -470,29 +467,33 @@ shape OW_SKIN_RAFT_STACK
 
 shape OW_SEVEN_COLOUR_FALLS
     # The many-stepped fall over red sandstone, bamboo crowding its lip.
-    box -4 9 0 3 9 13 A8503A
-    box -0.8 6 0 1.2 6 12 B45C42
-    box 1.6 3 0 1.4 3 11 A04832
-    box -0.95 12.1 0 1.35 0.15 12 7A8A4A
-    quad -0.95 18 -2 -0.95 18 2 0.45 12.2 2.4 0.45 12.2 -2.4 E4F2F4 water
-    quad 0.45 12.2 -2.4 0.45 12.2 2.4 0.5 6 3.0 0.5 6 -3.0 D8ECF0 water
-    quad 0.5 6 -3 0.5 6 3 3.1 5.9 3.4 3.1 5.9 -3.4 E4F2F4 water
-    quad 3.1 6 -3.4 3.1 6 3.4 3.4 0.1 4.4 3.4 0.1 -4.4 D8ECF0 water
+    # Three steps of red sandstone, the water going down them.
+    cliff -4 0 0 6 18.5 32 A0503A strata 4 c2 8A4030
+    cliff -0.8 0 0 2.4 12.5 30 B45C42 strata 3 rough 0.6
+    cliff 1.6 0 0 2.8 6.5 27 A04832 strata 2 rough 0.6
     quad 9 0.08 -8 3 0.08 -8 3 0.08 8 9 0.08 8 4A8A7A water
     blob 4 0.6 -6 1.8 1.2 1.8 8A4A38 0.7
     blob 4.5 0.5 6.5 1.6 1.0 1.6 8A4A38 0.7
-    repeat 7 0 0 4
-    blob -4 20 -12 2.4 3 2.2 6AA040 0.5 leafy
-    repeat 5 0 0 5.5
-    blob -2 14 -12 1.4 2 1.6 7AB048 0.5 leafy
+    repeat 2 0 0 4
+    blob -5 17 -11 2.4 3 2.2 6AA040 0.5 leafy
+    repeat 2 0 0 4
+    blob -5 17 7 2 2.6 2 7AB048 0.5 leafy
+    quad 0.298174 11 -2.97 0.298174 11 2.97 -2.40868 12.6667 2.71333 -2.40868 12.6667 -2.71333 E4F2F4 water
+    quad -2.40868 12.6667 -2.71333 -2.40868 12.6667 2.71333 -3.26627 14.3333 2.45667 -3.26627 14.3333 -2.45667 D8ECF0 water
+    quad -3.26627 14.3333 -2.45667 -3.26627 14.3333 2.45667 -3.39013 16 2.2 -3.39013 16 -2.2 E4F2F4 water
+    quad 2.51276 5.5 -3.48 2.51276 5.5 4.08 0.167446 7.66667 3.75333 0.167446 7.66667 -3.15333 E4F2F4 water
+    quad 0.167446 7.66667 -3.15333 0.167446 7.66667 3.75333 0.327413 9.83333 3.42667 0.327413 9.83333 -2.82667 D8ECF0 water
+    quad 0.327413 9.83333 -2.82667 0.327413 9.83333 3.42667 -2.44564 12 3.1 -2.44564 12 -2.5 E4F2F4 water
+    quad 2.8175 0.1 -5.13 2.8175 0.1 5.13 2.7062 2.06667 4.68667 2.7062 2.06667 -4.68667 E4F2F4 water
+    quad 2.7062 2.06667 -4.68667 2.7062 2.06667 4.68667 2.54851 4.03333 4.24333 2.54851 4.03333 -4.24333 D8ECF0 water
+    quad 2.54851 4.03333 -4.24333 2.54851 4.03333 4.24333 2.52433 6 3.8 2.52433 6 -3.8 E4F2F4 water
 
 shape OW_FAIRY_CAVE_TEMPLE
     # A temple built into the long hollow of a red cliff, its halls under the overhang.
-    box -5 8 0 2.5 8 16 A85038
-    box -2 14.5 0 3.5 2.5 16 B05A40
+    cliff -4 0 0 8 22 36 A85038 notch 0 24 11.5
     box -1.5 1.2 0 3 1.2 16 9A4630
-    blob -3 17 -9 4 2.5 5 5A9038 0.5 leafy
-    blob -3 17.5 3 4 2.8 6 66A040 0.5 leafy
+    blob -3 18.75 -9 4 2.5 5 5A9038 0.5 leafy
+    blob -3 21.12 3 4 2.8 6 66A040 0.5 leafy
     box -1.6 4.4 0 0.8 2.0 9 C8A070
     gable -0.6 6.4 0 1.6 9.5 1.0 0.5 3A3E3A A8332A
     box -1.4 8.6 0 0.7 1.2 5 C8A070
@@ -1050,9 +1051,10 @@ shape OW_WILLOW_BENCH
 
 shape OW_NANTIAN_GATE
     # The South Gate of Heaven: a red gatehouse with a golden-tiled roof at the head of the steep stair between two shoulders of rock.
-    tbox -8 0 -13 7 7 -8 22 -12 4 5 8A8A80
-    tbox -8 0 13 7 7 -8 22 12 4 5 929286
-    box -7 7 0 6 7 6 7A7A70
+    # Two shoulders of weathered granite and the ledge the gate stands on.
+    rock -8 0 -13 14 26 15 8A8A80 table 0.55 rough 1.1
+    rock -8 0 13 14 25 15 929286 table 0.5 rough 1.1
+    rock -7.4 0 0 13.4 14.5 13 7A7A70 table 1 rough 0.6
     quad 14 0 -3 14 0 3 -1 14 3 -1 14 -3 B8B4A6
     repeat 13 -1.15 1.08 0
     box 13.3 0.7 0 0.2 0.12 3.0 D4D0C2
@@ -1065,7 +1067,7 @@ shape OW_NANTIAN_GATE
     box -4 22.2 0 2.0 1.0 4.2 A8322A
     hip -4 23.2 0 2.8 5.2 2.2 0.7 D8A028
     mirror
-    blob -8 23 13 4 3 5 3A5A30 0.5 leafy
+    blob -8 24.66 13 4 3 5 3A5A30 0.5 leafy
     person 9 4.3 -1 0 walk man elder top jacket 3A4A5A carry stick
     person 4 8.9 1 0 walk woman top jacket D83A3A carry backpack
 
@@ -1242,13 +1244,9 @@ shape OW_CHESTNUT_ROASTER
 
 shape OW_CHANGBAI_FALLS
     # The white mountain's great fall: a dark lava cliff under snow, the water pouring from a notch, steam at its foot.
-    tbox -8 0 -13 8 9 -8 30 -11 5 6 5A5A60
-    tbox -8 0 13 8 9 -8 27 11 5 6 626268
-    box -12 11 0 4 11 5 52525A
-    blob -9 30.5 -11 5.5 1.6 6 EEF2F8 0.4 plain
-    blob -9 27.5 11 5.5 1.6 6 E8ECF4 0.4 plain
-    quad -7.9 22 -1.6 -7.9 22 1.6 -5 11 2.2 -5 11 -2.2 E8F4FA water
-    quad -5 11 -2.2 -5 11 2.2 -2 0.1 3.4 -2 0.1 -3.4 D8ECF6 water
+    # Dark lava and ash under snow, cut through where the water comes out.
+    cliff -9 0 0 10 31 40 5E5A58 strata 3 c2 6C645C top EEF2F8 notch 0 6 31
+    rock -7 0 0 7.5 11 9 52525A table 0.85 rough 0.8
     quad 10 0.08 -4 -2 0.08 -4 -2 0.08 4 10 0.08 4 6A9AB0 water
     blob -1 1.2 -2.5 2.0 1.4 1.8 F4F6FA 0.6 plain
     blob -0.5 1.0 2.4 1.8 1.2 1.6 F4F6FA 0.6 plain
@@ -1256,6 +1254,16 @@ shape OW_CHANGBAI_FALLS
     blob 5 0.5 6.5 2.2 1.0 2.0 4A4A50 0.7
     blob 4 1.3 -6 1.8 0.35 1.7 F0F4FA 0.4 plain
     blob 5 1.3 6.5 1.7 0.35 1.6 F0F4FA 0.4 plain
+    quad -4.55831 10.6 -2.295 -4.55831 10.6 2.295 -9.97059 13.3333 2.19583 -9.97059 13.3333 -2.19583 E8F4FA water
+    quad -9.97059 13.3333 -2.19583 -9.97059 13.3333 2.19583 -9.82889 16.0667 2.09667 -9.82889 16.0667 -2.09667 D8ECF0 water
+    quad -9.82889 16.0667 -2.09667 -9.82889 16.0667 2.09667 -9.8369 18.8 1.9975 -9.8369 18.8 -1.9975 E8F4FA water
+    quad -9.8369 18.8 -1.9975 -9.8369 18.8 1.9975 -9.77893 21.5333 1.89833 -9.77893 21.5333 -1.89833 D8ECF0 water
+    quad -9.77893 21.5333 -1.89833 -9.77893 21.5333 1.89833 -9.84853 24.2667 1.79917 -9.84853 24.2667 -1.79917 E8F4FA water
+    quad -9.84853 24.2667 -1.79917 -9.84853 24.2667 1.79917 -9.8697 27 1.7 -9.8697 27 -1.7 D8ECF0 water
+    quad -3.67582 0.1 -2.97 -3.67582 0.1 2.97 -3.94116 2.725 2.7775 -3.94116 2.725 -2.7775 D8ECF6 water
+    quad -3.94116 2.725 -2.7775 -3.94116 2.725 2.7775 -4.19866 5.35 2.585 -4.19866 5.35 -2.585 D8ECF0 water
+    quad -4.19866 5.35 -2.585 -4.19866 5.35 2.585 -4.18677 7.975 2.3925 -4.18677 7.975 -2.3925 D8ECF6 water
+    quad -4.18677 7.975 -2.3925 -4.18677 7.975 2.3925 -4.49232 10.6 2.2 -4.49232 10.6 -2.2 D8ECF0 water
 
 shape OW_STEAM_EGG_SPRING
     # The hot spring field: steaming orange-stained pools, eggs and maize boiled in baskets, a stall beside.
@@ -1968,10 +1976,9 @@ shape OW_NASHI_STALL
 
 shape OW_SEIGANTOJI_PAGODA
     # The three-storey vermilion pagoda with the great fall behind it, as the postcard has them.
-    tbox -16 0 6 8 12 -16 36 6 4 9 5A5E58
-    quad -9 34 4.6 -9 34 7.4 -11.6 0.2 8 -11.6 0.2 4 F0F8FA water
-    blob -12 36 -2 5 3 6 2E5A2E 0.5 leafy
-    blob -12 36 14 5 3 6 366630 0.5 leafy
+    cliff -15 0 5 10 37 28 5A5E58 top 34502E rough 1.1
+    blob -12 9.83 -2 5 3 6 2E5A2E 0.5 leafy
+    blob -12 24.33 14 5 3 6 366630 0.5 leafy
     blob -10 10 -8 5 8 5 2E5A2E 0.5 leafy
     box 0 0.8 -4 4.5 0.8 4.5 B8B4A8
     box 0 3.4 -4 2.8 1.8 2.8 C8382A
@@ -1986,6 +1993,13 @@ shape OW_SEIGANTOJI_PAGODA
     repeat 5 0 0.55 0
     halo 0 14.6 -4 0.55 0.09 9 C8A040
     box 2.83 2.8 -4 0.03 1.1 0.55 4A1A12
+    quad -11.0557 0.2 -0.89 -11.0557 0.2 2.89 -11.4697 4.77857 2.82 -11.4697 4.77857 -0.82 F0F8FA water
+    quad -11.4697 4.77857 -0.82 -11.4697 4.77857 2.82 -11.9964 9.35714 2.75 -11.9964 9.35714 -0.75 D8ECF0 water
+    quad -11.9964 9.35714 -0.75 -11.9964 9.35714 2.75 -12.9185 13.9357 2.68 -12.9185 13.9357 -0.68 F0F8FA water
+    quad -12.9185 13.9357 -0.68 -12.9185 13.9357 2.68 -12.8748 18.5143 2.61 -12.8748 18.5143 -0.61 D8ECF0 water
+    quad -12.8748 18.5143 -0.61 -12.8748 18.5143 2.61 -12.6493 23.0929 2.54 -12.6493 23.0929 -0.54 F0F8FA water
+    quad -12.6493 23.0929 -0.54 -12.6493 23.0929 2.54 -12.8375 27.6714 2.47 -12.8375 27.6714 -0.47 D8ECF0 water
+    quad -12.8375 27.6714 -0.47 -12.8375 27.6714 2.47 -13.2314 32.25 2.4 -13.2314 32.25 -0.4 F0F8FA water
 
 shape OW_DAIMONZAKA
     # The great slope: moss on the old stone steps climbing between two rows of cedars thicker than a man can span.
@@ -2353,19 +2367,15 @@ shape OW_DOBUROKU_TUBS
 
 shape OW_GUOLIANG_CLIFF_ROAD
     # The road the villagers cut by hand through the red cliff: rough windows in the rock, a lorry-high gallery from mouth to mouth.
-    box -6 7 0 3 7 30 A8503A
-    box -2 1.95 0 1.2 2.05 30.15 9A4632
-    repeat 7 0 0 9
+    # The red cliff over the gallery and the sill under it.
+    cliff -5 0 0 8 17 66 A8503A strata 4 c2 B86044 rough 0.8 notch 0 46 8
+    cliff -1.9 0 0 2.4 4.3 58 9A4632 strata 2 rough 0.5
     tbox -1.6 3.9 -27 1.4 1.1 -1.8 8 -27 1.2 0.8 A04C36
-    box -2 9.8 0 1.4 1.9 30.3 B05A40
     repeat 6 0 0 9
     box -2.95 6.05 -22.5 0.02 2 3.4 3A1E18
-    box -4 14.5 0 4 0.7 30.45 8A5A44
-    mirror
-    tbox -4 -0.3 34 5 5 -5 11 32 3 3 9A4A36
-    blob -5 16 -20 4 2.2 7 4A7A34 0.55 leafy
-    blob -6 16.5 4 4.5 2.6 8 568438 0.55 leafy
-    blob -5 15.8 22 3.5 2 6 467030 0.55 leafy
+    blob -5 14.51 -20 4 2.2 7 4A7A34 0.55 leafy
+    blob -6 13.43 4 4.5 2.6 8 568438 0.55 leafy
+    blob -5 14.09 22 3.5 2 6 467030 0.55 leafy
     blob 1 1 -18 1.6 1.4 2.4 8A4434 0.8
     blob 1 0.8 21 1.4 1.2 2 8A4434 0.8
 

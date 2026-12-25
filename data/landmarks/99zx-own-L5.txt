@@ -3423,11 +3423,9 @@ shape OW_STONE_CIRCLES
 
 shape OW_GREAT_DUNE
     # The great dune of Erg Chebbi: high orange crests with sharp ridges, a camel string climbing.
-    tbox 0 -2 -26 20 22 -6 19 -23 0.3 7.7 E08A48
-    tbox -6 -2 0 20 28 -12 30 3 0.3 9.8 E49250
-    tbox 2 -2 28 20 20 -4 16 31 0.3 7 D88244
-    tbox 11 -1 -14 11 16 6 9 -16 0.3 4 D07A3C
-    tbox 13 -1 14 11 16 8 11 12 0.3 4 D07A3C
+    dune -12 0 4 46 27 62 E49250 c2 BC6C34
+    dune -2 0 -26 40 18 46 E08A48 c2 B46430
+    dune 0 0 30 38 15 42 D88244 c2 AC5E2E
     animal camel 21 0 -8 90 walk
     animal camel 21 0 -4 90 walk
     animal camel 21 0 0 90 walk
@@ -3854,10 +3852,11 @@ shape OW_OLIVEWOOD_STALL
 
 shape OW_RED_STAR_DUNE
     # A tall dune of the Empty Quarter, deep orange, its arms meeting in a sharp summit over a white flat.
-    tbox 0 -1.5 0 22 7 3 22 2 0.3 0.3 D87A38
-    tbox -3 -1.5 0 7 30 3 22 2 0.3 0.3 E08C46
-    tbox 6 -1.5 14 9 14 6 9 16 0.3 0.3 C86C30
-    tbox -5 -1.5 -22 12 12 -5 11 -20 0.3 0.3 D47836
+    # A star dune: crests of different height crossing into one summit.
+    dune -2 0 0 40 30 54 E08C46 c2 AC5E2A seed 4
+    dune 5 0 14 26 15 42 C86C30 c2 9E5020
+    dune -4 0 -19 30 19 46 D47836 c2 A45824
+    dune 3 0 -2 46 9 34 D87A38 c2 A85A28
     quad 20 0.05 -24 20 0.05 24 34 0.05 24 34 0.05 -24 E4D6C0
 
 shape OW_GHAF

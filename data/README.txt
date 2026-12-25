@@ -75,3 +75,15 @@ and no scooters or tractors come, no feast is dressed for and no overhead line r
 shapes of data/landmarks tagged "park" or "parkonly", and those whose "home" line names the place itself; two thirds
 of its traffic are the vehicles with a "drives ... park" line. A gate stands where the stage begins, and a lay-by with
 a view every 600 to 900 m (data/landmarks/99z-park.txt).
+
+
+ROCKS, CLIFFS AND DUNES (data/landmarks)
+----------------------------------------
+Three words of the shape language build grown stone and sand (all their words: data/landmarks/00-language.txt).
+x y z is the middle of the foot, then the width along x (towards the road), the height and the length along z.
+Each is one closed mesh and the same every time: without "seed K" the seed comes from the line's numbers.
+
+  rock 0 0 0 14 22 12 9A6A4A strata 5 c2 B08060 top 4E7034 table 0.6 rough 1.2
+  cliff -6 0 0 10 24 48 A8603A strata 4 notch 0 8 7
+  dune 0 0 0 36 9 70 D8A660 c2 A87844
+

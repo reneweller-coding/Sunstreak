@@ -80,10 +80,8 @@ shape OW_MU_MACAQUES
 
 shape OW_BZ_GREAT_DUNE
     # The high dunes of the island with a freshwater lake at their foot, crocodiles on its bank and palms behind.
-    blob -24 0 0 22 22 46 E8C890 0.12
-    blob -20 0 -34 15 13 22 E0BC80 0.15
-    blob -30 0 36 16 16 24 ECD09C 0.12
-    cyl 6 0 0 13 13 0.12 18 4A8A78 water
+    dune -24 0 0 44 22 120 E8C890 c2 C49C64
+    cyl 6 0 0 13 13 0.12 17 4A8A78 water
     cyl 8 0 14 8 8 0.11 14 4A8A78 water
     animal crocodile 15 0 -9 30 lie scale 1.5
     animal crocodile 4 0.02 3 100 swim scale 1.3

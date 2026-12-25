@@ -1156,7 +1156,7 @@ shape FL_JPA_SAO_FRANCISCO
 
 shape FL_JPA_CABO_BRANCO
     # The lighthouse of Cabo Branco on its red cliff: a white three-sided shaft gripped by three great fins in the shape of sisal leaves, a glazed lantern on top.
-    blob 0 0 0 14 8 18 B86A44 0.45 plain
+    cliff 0 0 0 24 7.2 36 B86A44 strata 2 c2 D8A878 top 4A7A32 rough 0.5
     blob 2 6.6 0 10 2.2 13 4A7A30 0.4 leafy
     cyl 0 7 0 1.8 1.5 17 6 F2F0EA
     quad 2 7 0.18 8.5 8.5 0 4.2 16 0 1.7 19 0.18 F8F6F0

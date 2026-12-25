@@ -42,6 +42,7 @@
 #include "Relief.h"
 #include "Regions.h"
 #include "Riders.h"
+#include "Rocks.h"
 #include "ScriptNames.h"
 #include "EndWall.h"
 #include "Homes.h"
@@ -872,6 +873,55 @@ int main( int argc, char **argv )
         std::printf( "      %d landmarks from the data, %d broken lines\n", static_cast<int>( dataShapes().size() ),
                      shapeErrors );
         check( shapeErrors == 0 && shapesBuilt, "the landmarks of the data build" );
+        {   // Rocks, cliffs and dunes: the same twice, sunk, inside their box, within their triangles; no unknown words.
+            const struct
+            {
+                const char *m_line;   ///< a shape's line, its box 20 by 30 by 40 at 5 1 -3
+                size_t      m_least;  ///< fewest triangles
+                size_t      m_most;   ///< most triangles
+            } lines[] = {
+                { "rock 5 1 -3 20 30 40 A08060", 250, 500 },
+                { "rock 5 1 -3 20 30 40 A08060 strata 7 c2 806040 top 507030 table 1 rough 1.5 seed 4", 250, 500 },
+                { "rock 5 1 -3 20 30 40 A08060 strata 2 table 0.5", 250, 500 },
+                { "cliff 5 1 -3 20 30 40 A08060", 300, 700 },
+                { "cliff 5 1 -3 20 30 40 A08060 strata 8 top 507030 notch 4 6 9", 300, 700 },
+                { "cliff 5 1 -3 20 30 40 A08060 strata 3 notch -5 3 40", 300, 700 },
+                { "dune 5 1 -3 20 30 40 D8A860 c2 A87040 seed 9", 120, 250 },
+            };
+            bool good = true;
+            for ( const auto &l : lines )
+            {
+                DataShape shape;
+                shape.m_lines = { l.m_line };
+                MeshBuilder a, b;
+                const int   broken = buildDataShape( a, shape ) + buildDataShape( b, shape );
+                bool        sound = broken == 0 && a.positions() == b.positions() && a.colors() == b.colors() &&
+                             a.triangleCount() >= l.m_least && a.triangleCount() <= l.m_most;
+                float low = 1e9f;
+                for ( size_t i = 0; i + 2 < a.positions().size(); i += 3 )
+                {
+                    const float x = a.positions()[i] - 5.0f, y = a.positions()[i + 1] - 1.0f, z = a.positions()[i + 2] + 3.0f;
+                    low = std::min( low, y );
+                    sound = sound && std::abs( x ) <= 10.01f && y <= 30.01f && std::abs( z ) <= 20.01f &&
+                            std::isfinite( x + y + z );
+                }
+                sound = sound && std::abs( low + RockSink ) < 0.001f;
+                if ( !sound ) std::printf( "      %s: %zu triangles, foot %.2f\n", l.m_line, a.triangleCount(), low );
+                good = good && sound;
+            }
+            check( good, "rocks, cliffs and dunes are sound" );
+            bool refused = true;
+            for ( const char *line : { "rock 0 0 0 4 4 4 A08060 lumpy 0.3", "rock 0 0 0 4 4 4 A08060 notch 0 2 2",
+                                       "dune 0 0 0 4 4 4 D8A860 strata 3", "cliff 0 0 0 4 4 4 nocolour",
+                                       "cliff 0 0 0 4 4 4 A08060 notch 1", "rock 0 0 0 4 4" } )
+            {
+                DataShape shape;
+                shape.m_lines = { line };
+                MeshBuilder built;
+                refused = refused && buildDataShape( built, shape ) == 1;
+            }
+            check( refused, "an unknown word on a rock is a data error" );
+        }
         {   // Festivals on their dates: Diwali in India in early November, the Christmas markets in Germany, none in summer.
             const int diwali = festivalAt( static_cast<BiomeE>( biomeId( "AGRA" ) ), dateFromText( "11-02" ) );
             const int market = festivalAt( BiomeE::BAVARIA, dateFromText( "12-10" ) );

@@ -2500,9 +2500,7 @@ shape FL_GHY_CANE_HOUSE
 
 shape FL_GHY_KAMAKHYA
     # Guwahati: the Kamakhya temple on Nilachal hill: a ribbed beehive dome of deep red over a cream base with niches, lower domed halls before it, all on a wooded rocky hill.
-    tbox -5.467 0 0.282 19 29 -5.734 4.333 0.141 17.48 26.68 7A6A50
-    tbox -6.51 4.333 -1.182 17.1 26.1 -6.255 8.667 -0.591 15.58 23.78 6E6048
-    tbox -6.111 8.667 -0.907 15.2 23.2 -6.055 13 -0.454 13.68 20.88 857456
+    rock -6 0 0 37 13.1 57 7A6A50 strata 3 c2 6E6048 table 0.85 rough 0.7 top 5A7A3A
     blob 11 5.574 0 4.899 3.408 4.379 3E7A34 leafy
     blob 10.506 3.622 6.462 4.95 3.976 4.398 4A8A3A leafy
     blob 9.053 5.066 12.548 3.853 4.411 4.228 356A2E leafy

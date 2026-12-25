@@ -109,11 +109,10 @@ shape OW_HAGGHIER_PEAKS
     # The granite pinnacles of the Hajhir mountains, grey over dark green slopes.
     blob 0 -1 -12 20 11 22 6A7256 0.45 plain
     blob -2 -1 16 18 9 20 74785C 0.45 plain
-    tbox -2 6 -18 6 7 -3 30 -19 1.2 1.6 8A8682
-    tbox -4 6 -8 5 5 -4 24 -6 0.8 1.2 9C9690
-    tbox 0 5 -26 5 4 1 19 -27 1.4 1.0 827E7A
-    tbox -1 4 8 5 6 -2 23 10 0.9 2.0 94908A
-    tbox 1 3 17 4 4 2 18 17 1.0 1.0 86827C
+    rock -2 5 -22 9 27 10 8A8682 strata 0 table 0.3 rough 1.6
+    rock -4 6 -8 8 19 9 9C9690 strata 0 table 0.35 rough 1.6
+    rock -1 4 9 8 22 10 94908A strata 0 table 0.25 rough 1.6
+    rock 1 3 17 7 15 7 86827C strata 0 table 0.3 rough 1.6
     blob -3 9 1 6 7 6 7E7A74 0.6 plain
 
 shape OW_BOTTLE_TREE
@@ -161,26 +160,12 @@ shape OW_FRANKINCENSE
 
 shape OW_MOON_SPIRES
     # The cliffs of the lookout: fluted towers of earth banded in cream, ochre and rust, no two alike.
-    box -6 1.5 0 3 3.5 19 B07850
-    box -6 5.2 0 3.2 0.25 19.2 8A4A30
-    cyl -1 -2 -16 3.8 2.6 5 7 9A5034
-    cyl -1 3 -16 2.6 1.6 3 7 C89060
-    spire -1 6 -16 1.6 3.5 7 D8BC94
-    cyl 1 -2 -8 3.0 2.3 7 8 A85C38
-    cyl 1 5 -8 2.3 1.5 4 8 D0A478
-    cyl 1 9 -8 1.5 0.9 1.6 8 9A4A2E
-    cyl -0.5 -2 1 4.4 3.1 4.5 7 B06C40
-    cyl -0.5 2.5 1 3.1 2.2 2.5 7 E0C8A0
-    spire -0.5 5 1 2.2 3 7 A8582F
-    cyl 0.5 -2 9.5 2.6 1.8 8 6 A45636
-    cyl 0.5 6 9.5 1.8 1.1 3.4 6 D8B488
-    spire 0.5 9.4 9.5 1.1 2.6 6 B06840
-    cyl -1.5 -2 16 3.4 2.2 4.6 8 9C5234
-    spire -1.5 2.6 16 2.2 4.2 8 C89868
-    spire 2.8 -1 -12 1.6 6 5 B87648
-    spire 3.4 -1 -3.5 2.0 4.4 6 C08858
-    spire 2.6 -1 5.5 1.2 7.2 5 AC6438
-    spire 3.8 -1 13 1.7 3.6 6 C4986C
+    # Fluted towers of earth banded in cream, ochre and rust.
+    cliff -6.5 0 0 6 6 40 B07850 strata 3 c2 8A4A30
+    rock -1 0 -15 7.6 11.5 7.6 9A5034 strata 4 c2 D8BC94 table 0.35 rough 1.7
+    rock 1 0 -7 6 13 6 A85C38 strata 5 c2 D0A478 table 0.4 rough 1.7
+    rock -0.5 0 2 8.8 9 8.4 B06C40 strata 3 c2 E0C8A0 table 0.3 rough 1.8
+    rock 0 0 12.5 6.4 14 6.6 A45636 strata 5 c2 D8B488 table 0.4 rough 1.6
 
 shape OW_MOON_LOOKOUT
     # The lookout itself: a wooden rail, a board on two posts, people against the view.
@@ -388,29 +373,24 @@ shape OW_DELTA_TENT_CAMP
 
 shape OW_TSWAPONG_CLIFF
     # A gorge in the red sandstone: sheer walls, a thread of water, the vultures' white streaks under the ledges.
-    box -3 7 -13 4 9 10 8A5C44
-    box -2 9 12 4.5 11 9 7E5440
-    box -7 5 0 2 7 4 5E3C2E
-    repeat 4 0 3.6 0
-    box -2.6 2 -13 4.1 0.25 10.2 704A38
-    repeat 4 0 3.6 0
-    box -1.6 3 12 4.6 0.25 9.2 684434
-    box 1.05 11 -16 0.03 2.6 0.5 E8E0D0
-    box 2.55 14 9 0.03 2.4 0.7 E8E0D0
-    box 1.05 9 -9 0.03 1.6 0.35 DCD4C4
-    quad -4.9 12 -1 -4.9 12 1 -4.9 0 1.6 -4.9 0 -1.6 CFE4EC water
+    cliff -4 0 0 8 19 46 8A5C44 strata 4 c2 744A38 rough 1.2 notch 0 4.6 19
+    box -2.88 11 -16 0.03 2.6 0.5 E8E0D0
+    box -2.2 14 9 0.03 2.4 0.7 E8E0D0
+    box -4.41 9 -9 0.03 1.6 0.35 DCD4C4
     box 0 0.1 0 4 0.1 4 5A8A90 water
     repeat 4 0 0 6
     blob 3 0.8 -9 3 2.4 3 5A7030 0.6 leafy
-    blob -1 6.6 -20 3 2.6 3 8A5C44 0.8 plain
     blob -1 0.5 -4 1.4 1.2 1.8 7E5440 0.9 plain
     blob 1 0.5 3.5 2 1.4 1.8 8A5C44 0.9 plain
-    blob -4 18 -8 3.4 2 3 8A5C44 0.8 plain
-    blob -2 20 8 3 1.8 3.4 7E5440 0.8 plain
-    blob -3 17 -15 3 1.8 3 6A7A38 0.6 leafy
-    blob -2 21 13 3 2 3.5 62743A 0.6 leafy
+    blob -3 15.24 -15 3 1.8 3 6A7A38 0.6 leafy
+    blob -2 7.05 13 3 2 3.5 62743A 0.6 leafy
     animal vulture 0 20 -6 40 fly coat 8A7058 D8CCB8 scale 1.6
     animal vulture 4 23 6 -70 fly coat 8A7058 D8CCB8 scale 1.6
+    quad -6.23951 0 -2.025 -6.23951 0 2.025 -6.4345 2.8 1.92 -6.4345 2.8 -1.92 CFE4EC water
+    quad -6.4345 2.8 -1.92 -6.4345 2.8 1.92 -6.5529 5.6 1.815 -6.5529 5.6 -1.815 D8ECF0 water
+    quad -6.5529 5.6 -1.815 -6.5529 5.6 1.815 -6.45267 8.4 1.71 -6.45267 8.4 -1.71 CFE4EC water
+    quad -6.45267 8.4 -1.71 -6.45267 8.4 1.71 -6.35244 11.2 1.605 -6.35244 11.2 -1.605 D8ECF0 water
+    quad -6.35244 11.2 -1.605 -6.35244 11.2 1.605 -6.33917 14 1.5 -6.33917 14 -1.5 CFE4EC water
 
 shape OW_OLD_PALAPYE
     # The red brick walls of the church of Old Palapye, left standing in the bush since the town moved.

@@ -2401,22 +2401,26 @@ shape OW_JASPER_RED_OUTCROP
 
 shape OW_ANGEL_FALLS_CLIFF
     # The falls themselves: a sheer brown table mountain and one thread of water dropping from its top into mist.
-    box -14 55 -34 10 55 22 7A5040
-    box -16 56 0 9 56 12 6A4436
-    box -13 54 34 10 54 22 82584A
-    box -15 112 0 12 1.6 58 3E5A34
-    repeat 6 0 0 17
-    box -3.6 58 -44 0.5 50 1.6 5A3A30
-    repeat 4 0 0 9
-    blob -5 40 14 2 26 2.4 9A7464 0.3
-    box -6.6 70 1 0.25 42 0.9 F4F8FA
-    tbox -6.2 6 1 0.25 4.5 -6.5 40 1 0.2 1.1 E8F0F4
+    # The sheer wall of the table mountain, forest on its flat head.
+    cliff -16 0 0 20 114 122 7A5040 strata 3 c2 8C6450 top 3E5A34 rough 1.3
     blob -5 8 1 5 9 9 F4F8F8 0.5 plain
     blob -4 3 -6 6 5 8 E8F0F0 0.5 plain
     repeat 9 0 0 13
     blob -4 3 -52 11 11 9 2E5A28 0.45
     repeat 8 0 0 14
     blob 6 1 -48 8 7 8 3A6A2E 0.45
+    quad -13.6538 8 -0.215 -13.6538 8 2.215 -13.9268 16 2.18875 -13.9268 16 -0.18875 F4F8FA water
+    quad -13.9268 16 -0.18875 -13.9268 16 2.18875 -11.5986 24 2.1625 -11.5986 24 -0.1625 D8ECF0 water
+    quad -11.5986 24 -0.1625 -11.5986 24 2.1625 -12.8148 32 2.13625 -12.8148 32 -0.13625 F4F8FA water
+    quad -12.8148 32 -0.13625 -12.8148 32 2.13625 -12.6852 40 2.11 -12.6852 40 -0.11 D8ECF0 water
+    quad -12.6852 40 -0.11 -12.6852 40 2.11 -12.5465 48 2.08375 -12.5465 48 -0.08375 F4F8FA water
+    quad -12.5465 48 -0.08375 -12.5465 48 2.08375 -14.4577 56 2.0575 -14.4577 56 -0.0575 D8ECF0 water
+    quad -14.4577 56 -0.0575 -14.4577 56 2.0575 -14.3148 64 2.03125 -14.3148 64 -0.03125 F4F8FA water
+    quad -14.3148 64 -0.03125 -14.3148 64 2.03125 -11.8964 72 2.005 -11.8964 72 -0.005 D8ECF0 water
+    quad -11.8964 72 -0.005 -11.8964 72 2.005 -10.7515 80 1.97875 -10.7515 80 0.02125 F4F8FA water
+    quad -10.7515 80 0.02125 -10.7515 80 1.97875 -10.4661 88 1.9525 -10.4661 88 0.0475 D8ECF0 water
+    quad -10.4661 88 0.0475 -10.4661 88 1.9525 -10.5626 96 1.92625 -10.5626 96 0.07375 F4F8FA water
+    quad -10.5626 96 0.07375 -10.5626 96 1.92625 -10.6401 104 1.9 -10.6401 104 0.1 D8ECF0 water
 
 shape OW_LAGOON_CURTAIN_FALLS
     # The falls of Canaima lagoon: a broad curtain of tea-coloured water over a low ledge into a dark pool.

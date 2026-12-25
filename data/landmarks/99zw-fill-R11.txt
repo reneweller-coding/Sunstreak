@@ -981,13 +981,8 @@ shape FL_TAB_ROCK_ART
 
 shape FL_TAB_HISMA_BUTTE
     # A red sandstone tower of the Hisma: broken into ledges and clefts, rubble fanned round its foot.
-    tbox -16 -2 0 9 14  -16 7 0 7.5 12 9A4A30
-    box -16.5 9.5 -4 6.5 3 7 B4603C
-    box -15 8.6 8 5 2 4.2 A85436
-    box -17 15 -5 5 2.8 5 A0502F
-    box -16 14 4 4 2 3.4 B86842
-    box -18 19.4 -6 3.2 1.8 3.2 AC5A3A
-    box -14.6 12.8 -0.5 3 0.4 9 C87850
+    rock -16 0 0 17 17 26 9A4A30 strata 4 c2 B4603C table 1 rough 1.4
+    rock -17.5 12 -3 10 10.5 13 A85436 strata 3 c2 B86842 table 0.75 rough 1.5
     blob -8 0.5 -10 4 3 5 A85A3C lumpy 0.6 plain
     blob -7 0 3 3.2 2.4 4 B86A48 lumpy 0.65 plain
     blob -9 0.5 13 3.6 2.8 4 9C4E34 lumpy 0.6 plain

@@ -541,17 +541,13 @@ shape OW_TURAIDA
 
 shape OW_GAUJA_CLIFF
     # A Devonian sandstone cliff of the Gauja: red layered rock with a shallow grotto and a spring, pines on top.
-    tbox 0 -2 0 5 18 -0.5 5 0 4 17 B85A38
-    tbox -0.5 5 0 4 17 -1 11 0 3 15 C87448
-    repeat 4 -0.2 2.4 0
-    box 4.3 2 0 0.35 0.22 16.5 E0A878
-    box 4.5 1.6 -2 0.25 1.6 2.6 4A2418
-    arch 4.8 0 -2 5.6 4.2 0.45 8 A04A30
-    tube 4.9 1.4 2 5.2 0 2 0.06 4 B8D8E8
+    cliff -0.5 0 0 10 11.6 38 B85A38 strata 5 c2 CC7C4C notch -2 5 4
+    arch -0.88 0 -2 5.6 4.2 0.45 8 A04A30
+    tube 3.2 1.4 2 3.5 0 2 0.06 4 B8D8E8
     repeat 5 0 0 6.4
-    cyl -1.5 10.8 -13 0.25 0.2 3 5 6A4A30
+    cyl -1.5 8.61 -13 0.25 0.2 3 5 6A4A30
     repeat 5 0 0 6.4
-    spire -1.5 12.6 -13 2.0 5.4 7 2E5A34
+    spire -1.5 10.41 -13 2.0 5.4 7 2E5A34
 
 shape OW_STICK_STALL
     home place:GAUJA | 0.010 5 14 | country spring summer autumn
@@ -744,15 +740,10 @@ shape OW_LIMESTONE_WALL
 
 shape OW_FLAMING_CLIFF
     # Bayanzag, the Flaming Cliffs: a broken wall of orange red sandstone, gullied and flat topped.
-    tbox 0 -2 0 8 26 -1 6 0 6 24 C8602E
-    tbox -2 6 -8 5 12 -2.5 11 -8 3.5 10 D87838
-    tbox -1 6 12 4 7 -1.5 9 12 3 6 C86830
-    repeat 7 0 0 7
-    tbox 6.5 -2 -21 2.6 2.0 4.5 5 -21 0.7 0.7 D87038
-    repeat 6 0 0 7.5
-    tbox 8 -2 -18 2.4 1.6 7 2.2 -18 0.8 0.6 E89050
-    repeat 2 0 2.4 0
-    box 1 2 0 5.2 0.18 23 E8A868
+    cliff -2 0 0 10 11.5 54 C8602E strata 4 c2 DA7A3A rough 1.6
+    rock 3.5 0 -17 4.6 6.6 4.6 D87038 strata 2 c2 E89050 table 0.2 rough 1.8
+    rock 4 0 -2 4 5 5.6 E89050 table 0.2 rough 1.8
+    rock 3.4 0 14 5 8 5 D87038 strata 3 c2 E89050 table 0.3 rough 1.8
 
 shape OW_SAXAUL
     home place:GOBI | 0.018 4 45 | country

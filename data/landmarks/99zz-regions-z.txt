@@ -452,15 +452,7 @@ shape RG_HOODOO_GROUP
 shape RG_STRIPED_BUTTE
     # A bare bluff of the badlands: bands of buff, rust, grey and coal-dark beds stepping back to a rounded top, gullies
     # down its face.
-    cyl 0 -2 0 20 17 6 12 B89C70
-    cyl 0 4 0 16.5 14.5 2 12 5A4E44
-    cyl 0 6 0 14.5 12.5 4 12 C8AC80
-    cyl 0 10 0 12.5 11.5 1.4 12 A86A48
-    cyl 0 11.4 0 11 8 4.6 12 BCA880
-    cyl 0 16 0 8 6.5 1.2 12 6A5E52
-    cyl 0 17.2 0 6.5 3 3 12 C8B48C
-    ring 9 18 8
-    tube 0 0 0 -7 13 0 0.9 5 9A845E
+    rock 0 0 0 40 20 40 C4A87C strata 7 c2 8A745C table 0.5 rough 1.2
 
 shape RG_PUMPJACK_PAIR
     # A pumpjack at work beside its tank, fenced off in the field.

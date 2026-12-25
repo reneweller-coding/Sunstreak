@@ -1061,27 +1061,22 @@ shape FL_CBI_NA_JA_SHRINE
 
 shape FL_CBI_KHAO_SAM_MUK
     # Chonburi: Khao Sam Muk, the small wooded hill by the sea, with a red-roofed shrine pavilion on top and its monkeys at the foot.
-    blob -4 0 0 13 11 20 5E6C42 0.6 plain
-    blob -5 4 -7 9 9 10 6A7848 0.6 plain
-    blob -3 3 10 10 8 9 54623C 0.6 plain
-    blob 2 0 -15 7 5 8 5E6C42 0.6 plain
-    blob 1 0 17 6 4.5 7 6A7848 0.6 plain
-    blob 5 0 4 5 3 6 8A806A 0.6 plain
-    blob 5 4.5 -4 3.2 2.4 3.2 4E8A38
-    blob 3 7 -11 3.4 2.55 3.4 3E7A32
-    blob -1 11.5 -8 3.6 2.7 3.6 4E8A38
-    blob 4 6 9 3 2.25 3 3E7A32
-    blob 0 9.5 12 3.4 2.55 3.4 3E7A32
-    blob -9 8 4 4 3 4 4E8A38
-    blob 6 3 -12 2.6 1.95 2.6 3E7A32
-    blob 7 2.5 13 2.4 1.8 2.4 4E8A38
-    blob -2 12 6 3 2.25 3 3E7A32
-    blob -8 11.5 -4 3.4 2.55 3.4 3E7A32
-    blob 3 5 19 2.6 1.95 2.6 3E7A32
-    blob 2 4 -19 2.4 1.8 2.4 4E8A38
-    blob 8 2 -1 2.2 1.65 2.2 3E7A32
-    blob 5 7 2 2.6 1.95 2.6 3E7A32
-    blob -6 8 13 3 2.25 3 3E7A32
+    rock -3 0 0 22 10 38 6A7848 strata 2 c2 8A806A table 0.6 rough 1.2 top 4E6E36
+    blob 5 5.31 -4 3.2 2.4 3.2 4E8A38
+    blob 3 2.86 -11 3.4 2.55 3.4 3E7A32
+    blob -1 9.7 -8 3.6 2.7 3.6 4E8A38
+    blob 4 0.13 9 3 2.25 3 3E7A32
+    blob 0 2.69 12 3.4 2.55 3.4 3E7A32
+    blob -9 7.83 4 4 3 4 4E8A38
+    blob 3.73 1.1 -8.99 2.6 1.95 2.6 3E7A32
+    blob 3.98 -0.05 9.11 2.4 1.8 2.4 4E8A38
+    blob -2 9.83 6 3 2.25 3 3E7A32
+    blob -8 9.52 -4 3.4 2.55 3.4 3E7A32
+    blob 0.57 1.76 11.42 2.6 1.95 2.6 3E7A32
+    blob 0.48 2.45 -13.29 2.4 1.8 2.4 4E8A38
+    blob 4.68 2.22 -0.69 2.2 1.65 2.2 3E7A32
+    blob 4.19 0.98 1.8 2.6 1.95 2.6 3E7A32
+    blob -6 1.67 13 3 2.25 3 3E7A32
     box -4 12.2 -2 3.2 3.2 3.6 C8C0B0
     box -4 17 -2 2.2 1.6 2.8 E8E0D0
     cyl -1.4 15.4 -4.4 0.18 0.18 3.2 6 B82A1E

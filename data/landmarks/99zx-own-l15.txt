@@ -512,15 +512,10 @@ shape OW_EASTERNMOST_MARKER
 
 shape OW_RED_SEA_CLIFF
     # The layered cliffs of red and yellow earth that give way to the sea, green on top.
-    tbox 0 0 -14 4 7 -1 11 -14 2.5 6.5 C8683C
-    tbox -1 0 0 4.5 7.5 -2 13 0 3 7 D88A48
-    tbox 0 0 14 4 7 -1 10 14 2.5 6.5 B85434
-    box -0.6 4 -14 3.8 0.5 6.9 ECC070
-    box -1.4 6 0 4.2 0.5 7.4 E8B868
-    box -0.6 3.4 14 3.8 0.45 6.9 F0D088
-    blob -2 13.4 0 4 1.5 7 4A8A34 0.6 leafy
-    blob -1 11.4 -14 3.5 1.3 6 56963A 0.6 leafy
-    blob -1 10.4 14 3.5 1.3 6 4A8A34 0.6 leafy
+    cliff -2 0 0 9 12.8 48 C8683C strata 4 c2 E8BC78 top 4A8A34 rough 1.3
+    blob -2 11.05 0 4 1.5 7 4A8A34 0.6 leafy
+    blob -1 9.9 -14 3.5 1.3 6 56963A 0.6 leafy
+    blob -1 12.1 14 3.5 1.3 6 4A8A34 0.6 leafy
     blob 4 0.6 -7 1.8 1.2 2.4 D88A48 0.5 plain
 
 shape OW_TAPIOCA_STAND
@@ -983,14 +978,24 @@ shape OW_GAUCHO_AND_DOGS
 
 shape OW_HANGING_GLACIER_WALL
     # The hanging glacier of Queulat: blue ice at the lip of a dark cliff, waterfalls threading down into forest.
-    tbox -8 0 0 10 30 -12 30 0 6 24 4A524C
-    tbox -11 28 0 7 17 -13 37 0 5 14 9AD8EC
-    tbox -13 36 0 6 13 -15 42 0 3 8 F0F8FC
-    box -3.6 14 -4 0.3 13 0.8 E8F4F8 water
-    box -2.6 10 7 0.3 10 0.45 DCF0F6 water
+    cliff -9 0 0 14 31 60 4A524C strata 3 c2 424A46 rough 1.2
+    rock -11 27 0 11 14 34 9AD8EC table 0.9 rough 1.4 top F4FAFF
     blob 3 3 -18 7 6 11 2E5A2C 0.5 leafy
     blob 4 3 0 7 5 10 366430 0.5 leafy
     blob 3 3 18 7 6.5 11 2A5228 0.5 leafy
+    quad -6.24374 0.3 -5.215 -6.24374 0.3 -2.785 -6.49912 4.11429 -2.83 -6.49912 4.11429 -5.17 E8F4F8 water
+    quad -6.49912 4.11429 -5.17 -6.49912 4.11429 -2.83 -6.38096 7.92857 -2.875 -6.38096 7.92857 -5.125 D8ECF0 water
+    quad -6.38096 7.92857 -5.125 -6.38096 7.92857 -2.875 -6.67842 11.7429 -2.92 -6.67842 11.7429 -5.08 E8F4F8 water
+    quad -6.67842 11.7429 -5.08 -6.67842 11.7429 -2.92 -7.736 15.5571 -2.965 -7.736 15.5571 -5.035 D8ECF0 water
+    quad -7.736 15.5571 -5.035 -7.736 15.5571 -2.965 -7.21355 19.3714 -3.01 -7.21355 19.3714 -4.99 E8F4F8 water
+    quad -7.21355 19.3714 -4.99 -7.21355 19.3714 -3.01 -6.54961 23.1857 -3.055 -6.54961 23.1857 -4.945 D8ECF0 water
+    quad -6.54961 23.1857 -4.945 -6.54961 23.1857 -3.055 -6.24839 27 -3.1 -6.24839 27 -4.9 E8F4F8 water
+    quad -4.46583 0.3 6.325 -4.46583 0.3 7.675 -4.32573 3.58333 7.64583 -4.32573 3.58333 6.35417 DCF0F6 water
+    quad -4.32573 3.58333 6.35417 -4.32573 3.58333 7.64583 -4.14223 6.86667 7.61667 -4.14223 6.86667 6.38333 D8ECF0 water
+    quad -4.14223 6.86667 6.38333 -4.14223 6.86667 7.61667 -3.67409 10.15 7.5875 -3.67409 10.15 6.4125 DCF0F6 water
+    quad -3.67409 10.15 6.4125 -3.67409 10.15 7.5875 -3.60579 13.4333 7.55833 -3.60579 13.4333 6.44167 D8ECF0 water
+    quad -3.60579 13.4333 6.44167 -3.60579 13.4333 7.55833 -4.40687 16.7167 7.52917 -4.40687 16.7167 6.47083 DCF0F6 water
+    quad -4.40687 16.7167 6.47083 -4.40687 16.7167 7.52917 -4.91527 20 7.5 -4.91527 20 6.5 D8ECF0 water
 
 shape OW_GIANT_NALCA
     home place:CARRETERA_AUSTRAL | 0.018 7 24
