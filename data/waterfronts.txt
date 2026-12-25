@@ -308,3 +308,15 @@ place:QINGYUAN | riverside | boats=HARBOUR_SAMPAN,JUNK_MOORED
 place:ZHAOQING | promenade | rail=balustrade tree=banyan
 place:SHANTOU | harbour | boats=HARBOUR_SAMPAN,JUNK_MOORED,SQUID_BOAT
 place:ZHANJIANG | promenade | rail=painted tree=palm boats=HARBOUR_SAMPAN
+
+# --- Fill M04 / M06
+place:AUSTIN | riverside | rail=none tree=plane boats=LAKE_ROWBOAT
+place:MEMPHIS | riverside | rail=iron tree=plane boats=CANAL_SLOOP
+place:GREENVILLE | riverside | rail=iron tree=maple
+place:SAN_JUAN | malecon | boats=PANGA_BOAT
+place:INDIANAPOLIS | canal | rail=iron tree=linden
+place:VIRGINIA_BEACH | promenade | rail=painted paint=E8E8E4 tree=none beach
+place:RICHMOND | riverside | rail=iron tree=plane
+place:HARTFORD | riverside | rail=iron tree=maple
+place:MILWAUKEE | promenade | rail=painted paint=404A52 tree=linden
+place:LOUISVILLE | riverside | rail=iron tree=plane boats=CANAL_SLOOP

@@ -1495,3 +1495,6 @@ code place:BASRA | 14:900 11:100
 code place:KARBALA | 19:850 11:100 28:50
 code place:ERBIL | 22:900 21:100
 code place:NAJAF | 28:850 19:100 11:50
+
+# --- Fill M04
+plate place:SAN_JUAN | $/AAA-999 | wide | face F2F2EC ink 141414 | band top F2F2EC PUERTO RICO ink 1A3A8A; sticker corner C8302A; nofront

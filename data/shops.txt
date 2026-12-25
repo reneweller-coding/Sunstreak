@@ -679,3 +679,6 @@ look | place:NASSAU | lang=en signs=PAINTED*2,GILT colours=F4F2EA/C8506A,1E8A8A/
 # Capitals T
 look | place:GEORGETOWN | lang=en signs=PAINTED*2,ENAMEL colours=F4F2EA/8A2A1E,24543C/EDE4C8,1C2C5A/EDE4C8,F4F2EA/2A5A3A awning=0.5 shade=TIN,PLAIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FRUIT,DRINKS,FABRIC
 look | place:PARAMARIBO | lang=nl signs=PAINTED*2,GILT,ENAMEL colours=F8F6F0/1E4A34,24543C/EDE4C8,F8F6F0/8A2A1E awning=0.3 shade=PLAIN,STRIPE door=WOOD,GLASS shutter=0.08 goods=0.55 extra=CAFE,FRUIT,FLOWERS
+
+# --- Fill M04: the signs of San Juan are Spanish
+speak | place:SAN_JUAN | lang=es
