@@ -224,18 +224,40 @@ void cable( MeshBuilder &m, Vector3 a, Vector3 b, float wide )
 }
 
 /**
- * @brief Whether a segment's side has a tall piece of furniture or a tree-less spot for one.
- * @param[in] site   the side
- * @param[in] style  the place's look
- * @param[in] j      the segment
+ * @brief How much of a group of furniture a driver sees.
+ * @param[in] group   the group
+ * @param[in] models  the props
+ * @return its height times its breadth, all pieces together (square metres)
+ */
+float furnitureSeen( const FurnitureGroup &group, const Models &models )
+{
+    float seen = 0.0f;
+    for ( int shape : group.m_shapes )
+    {
+        Vector3 lo, hi;
+        if ( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( shape ) ).bounds( lo, hi ) )
+            seen += std::max( hi.y, 0.0f ) * 0.5f * ( hi.x - lo.x + hi.z - lo.z );
+    }
+    return seen;
+}
+
+/**
+ * @brief Which group of furniture stands on a segment's side. What a place has of its own (a stall, a kiosk) would be lost
+ *        among bins and posts at speed: of two drawn, the clearly larger one mostly stands there.
+ * @param[in] site    the side
+ * @param[in] style   the place's look
+ * @param[in] models  the props
+ * @param[in] j       the segment
  * @return the group that stands there, or nullptr
  */
-const FurnitureGroup *groupAt( const StreetSite &site, const StreetStyle &style, long j )
+const FurnitureGroup *groupAt( const StreetSite &site, const StreetStyle &style, const Models &models, long j )
 {
     if ( style.m_furniture.empty() || j % FurnitureStep != ( site.m_side > 0.0f ? 2 : 1 ) ) return nullptr;
     const uint64_t h = hash64( site.m_seed + 911 + static_cast<uint64_t>( j ) * 2 + ( site.m_side > 0.0f ) );
     if ( h % 100 >= 85 ) return nullptr;
-    return &style.furniture( h >> 8 );
+    const FurnitureGroup *one = &style.furniture( h >> 8 ), *other = &style.furniture( h >> 24 );
+    if ( one == other || ( h >> 44 ) % 100 >= 65 ) return one;
+    return furnitureSeen( *other, models ) > 1.3f * furnitureSeen( *one, models ) ? other : one;
 }
 
 /**
@@ -354,7 +376,7 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
     {
         if ( site.m_crossingAt( j + d ) ) return;
         // Not through a bus shelter, a column or a kiosk next to it.
-        if ( const FurnitureGroup *g = groupAt( site, style, j + d ) )
+        if ( const FurnitureGroup *g = groupAt( site, style, models, j + d ) )
             for ( int shape : g->m_shapes )
             {
                 Vector3 lo, hi;
@@ -400,7 +422,7 @@ void bakeFurniture( const StreetSite &site, const StreetStyle &style, const Mode
                     std::vector<Collider> &colliders )
 {
     const long            j = site.m_j;
-    const FurnitureGroup *g = groupAt( site, style, j );
+    const FurnitureGroup *g = groupAt( site, style, models, j );
     if ( !g || site.m_pave <= 0.0f || site.m_reserved || site.m_crossingAt( j ) ) return;
     const uint64_t h = hash64( site.m_seed + 1319 + static_cast<uint64_t>( j ) * 2 + ( site.m_side > 0.0f ) );
     float          length = 0.0f;

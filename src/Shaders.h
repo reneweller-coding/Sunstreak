@@ -501,6 +501,9 @@ void main()
     }
 
     float fog = 1.0 - exp(-pow(dist * fogDensity * airThick(dist), 1.6));
+    // Haze lies low: a peak stands clear above it, its foot in the blue. (Not in fog or snowfall, less in thick air.)
+    float high = smoothstep(camPos.y + 25.0, camPos.y + 150.0, vPos.y) * (1.0 - smoothstep(0.0022, 0.0045, fogDensity));
+    fog *= 1.0 - 0.6 * high * (1.0 - 0.6 * clamp(airHaze, 0.0, 1.0));
     fog = max(fog, smoothstep(viewDist * 0.7, viewDist, dist));
     fog *= 1.0 - 0.55 * clamp(emissive, 0.0, 1.0) * (1.0 - smoothstep(viewDist * 0.5, viewDist, dist));
     col = mix(col, fogColor, clamp(fog, 0.0, 1.0));
