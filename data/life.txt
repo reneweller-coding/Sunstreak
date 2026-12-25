@@ -156,3 +156,7 @@ shepherd | place:LHASA | field | any | 0.10 | animal=yak
 # --- Regions S
 shepherd | place:RHODOPE, place:HERZEGOVINA | field | warm | 0.04 | animal=sheep
 chickens | place:VOJVODINA, place:SLAVONIA, place:DOBRUJA | village | any | 0.05
+
+# --- Regions T
+shepherd | place:ZEELAND | field | warm | 0.03 | animal=sheep
+washing_line | place:GIETHOORN | village | warm | 0.05

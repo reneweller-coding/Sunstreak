@@ -1,105 +1,239 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-t.txt).
 
 place ENGADIN | ENGADIN | SWITZERLAND | ALPINE | GRAUBUNDEN
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 6C9C50 608E46 7AA85A
+    hills 46 24 14
+    ranges 77808A E4E8EE 18
+    verge 8A7A62
+    water 2E8A9A
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.55 0.5 0.5
+    fields 0.45
+    p PINE 0.22 12 150 0.8 1.3
+    p FENCE 0.2 5 6
+    p SPRUCE 0.04 30 190
+    p ROCK 0.035 6 80
+    p COTTAGE 0.016 10 90
+    p CHURCH 0.0008 30 130
+    p COW 0.01 8 70
+    landmark RG_ENGADIN_CASTLE 110 190
+    landmark V_ALPINE_CHURCH 30 90
+    once 2
+    landmark RG_ENGADIN_HAY 10 40
+    once 4
+    landmark RG_LARCH_STAND 14 60
+    once 4
 
 place EMMENTAL | EMMENTAL | SWITZERLAND | MORNING | BERN
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 5A9E3A 68AC44 4E9234
+    hills 26 12 7
+    verge 7A5E42
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
+    bends 0.55 0.5 0.45
+    fields 0.7
+    p BROADLEAF 0.07 14 170
     c 4E8440
+    p SPRUCE 0.07 40 200
+    p COW 0.018 8 90
+    p COTTAGE 0.016 12 120
+    p CHURCH 0.0006 40 160
+    p FENCE 0.12 5 6
+    landmark RG_EMMENTAL_FARM 20 70
+    once 4
+    landmark RG_EMMENTAL_SPEICHER 14 50
+    once 4
+    landmark RG_EMMENTAL_STOECKLI 14 60
+    once 3
+    landmark V_ALPINE_CHURCH 50 130
+    once 2
 
 place TICINO | TICINO | SWITZERLAND | NOON | TICINO
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 5C8A3C 508034 6A9646
+    hills 48 26 14
+    ranges 5E6E64 98A49C 17
+    verge 8A7458
+    water 2A9A80
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.65 0.6 0.55
+    fields 0.2
+    cliffs right 60 110 granite 9A968C 6A665E gap 0.6
+    p BROADLEAF 0.35 6 120
+    c 3E7A2E
+    p CYPRESS 0.012 12 90
+    p ROCK 0.07 4 80
+    p BOULDER 0.02 8 70
+    p VINE_ROW 0.02 8 40
+    p COTTAGE 0.016 10 90
+    p CHURCH 0.0008 30 130
+    landmark RG_TICINO_BRIDGE 26 70
+    once 2
+    landmark RG_GRANITE_PERGOLA 10 30
+    once 4
+    landmark V_ITALIAN_CHURCH 30 100
+    once 2
+    landmark RG_TICINO_RUSTICO 16 50
+    once 4
 
 place STYRIA | STYRIA | AUSTRIA | GOLDEN | LEIBNITZ
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 5E9238 87A048 4E8630
+    hills 30 14 7
+    verge 8A6440
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    bends 0.65 0.6 0.55
+    fields 0.75
+    p VINE_ROW 0.45 6 50
+    p BROADLEAF 0.1 12 170
+    c 487A30
+    p POPLAR 0.006 20 120
+    p COTTAGE 0.015 12 110
+    p CHURCH 0.0007 40 160
+    landmark RG_KLAPOTETZ 16 60
+    once 4
+    landmark RG_STYRIA_WINE_HOUSE 20 60
+    once 3
+    landmark RG_STYRIA_SHRINE 8 20
+    once 3
+    landmark BAROQUE_VILLAGE_CHURCH 70 150
+    once 2
 
 place ARDENNES | ARDENNES | BELGIUM | MORNING | WALLONIA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4E8436 447A30 5C9240
+    hills 34 18 9
+    ranges 2E4A3A 5A7464 10
+    verge 6A5844
+    water 4A5E58
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.65 0.6 0.55
+    fields 0.25
+    p SPRUCE 0.34 12 190 0.9 1.4
+    p BROADLEAF 0.12 8 160
+    c 3A6A2C
+    p FERN 0.04 3 30
+    p ROCK 0.025 5 60
+    p COTTAGE 0.014 10 90
+    p CHURCH 0.0006 30 130
+    landmark RG_ARDENNES_CASTLE 110 190
+    landmark RG_TIMBER_PILE 8 24
+    once 4
+    landmark RG_ARDENNES_KAYAKS 10 30
+    once 2
+    landmark RG_ARDENNES_CHURCH 30 100
+    once 2
 
 place ZEELAND | ZEELAND | NETHERLANDS | OVERCAST | ZEELAND
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 5E9A44 70A04A 8A9A52
+    hills 1 0 0 0.2
+    verge 7A6A50
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
+    bends 0.3 0.25 0.1
+    fields 0.75
+    p POPLAR 0.07 10 90
+    p BROADLEAF 0.015 20 150
     c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    p REEDS 0.05 4 40
+    p SHEEP 0.02 6 60
+    p COTTAGE 0.012 12 100
+    p CHURCH 0.0006 40 160
+    landmark RG_STORM_BARRIER 70 130
+    landmark RG_WESTKAPELLE_LIGHT 80 150
+    landmark RG_ZEELAND_BARN 24 80
+    once 4
+    landmark RG_DIKE_SHEEP 12 30
+    once 4
+    landmark WIND_TURBINE 90 200
+    once 3
 
 place GIETHOORN | GIETHOORN | NETHERLANDS | MORNING | OVERIJSSEL
-    land 66A448 5A9640 76AE52
+    land 5A9C40 4C8E36 68A848
     hills 1 0 0 0.45
-    water 4A6A6A
+    water 3E5E54
+    verge 5E6A3E
     drive 2 0.25 0.95 5
-    bends 0.25 0.2 0.05
-    fields 0.5
-    p BROADLEAF 0.1 6 150
+    bends 0.3 0.25 0.1
+    fields 0.3
+    p BROADLEAF 0.3 8 120
     c 4E8440
-    p REEDS 0.2 3 50
+    p REEDS 0.6 3 40
+    p FENCE 0.1 5 6
+    p FLOWER_BUSH 0.04 3 30
+    c 7A88D0
+    p COTTAGE 0.03 9 60
+    p CHURCH 0.0004 40 160
+    landmark RG_GIETHOORN_BRIDGE 9 30
+    once 4
+    landmark RG_GIETHOORN_FARM 16 50
+    once 4
+    landmark RG_REED_SHEAVES 10 40
+    once 4
+    landmark WHITE_DRAWBRIDGE 20 60
+    once 2
 
 place DUTCH_LIMBURG | SOUTH LIMBURG | NETHERLANDS | GOLDEN | LIMBURG
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 639E3C 78A844 8E9A48
+    hills 20 9 5
+    verge 9A7A4A
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
+    bends 0.5 0.45 0.4
+    fields 0.65
+    p BROADLEAF 0.2 9 120 0.7 0.9
     c 4E8440
+    p HEDGE 0.1 5 8
+    p SHEEP 0.008 8 60
+    p COTTAGE 0.018 10 90
+    p CHURCH 0.0007 30 140
+    landmark RG_CARRE_FARM 34 90
+    once 3
+    landmark RG_HIGH_ORCHARD 12 40
+    once 4
+    landmark RG_VAKWERK_HOUSE 14 40
+    once 3
+    landmark V_LOW_COUNTRY_CHURCH 50 130
+    once 2
 
 place SKAGEN | SKAGEN | DENMARK | OVERCAST | NORTH JUTLAND
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land A8A064 B8A878 8A9456
+    hills 8 4 3
+    verge C0AC80
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    bends 0.4 0.35 0.3
+    fields 0.1
+    p GRASS_TUFT 0.8 2 50
+    c A0A258
+    p SHRUB 0.08 3 60 0.4 0.9
+    c 5E7048
+    p PINE 0.02 30 150 0.5 0.8
+    p DUNE 0.06 16 90 0.3 0.6
+    p COTTAGE 0.018 10 90
+    landmark RG_SAND_CHURCH 50 110
+    landmark RG_SKAGEN_LIGHT 80 150
+    landmark RG_BEACH_CUTTER 10 40
+    once 3
+    landmark RG_DUNE_FENCE 8 20
+    once 4
+    landmark RG_SKAGEN_HOUSE 14 50
+    once 4
 
 place BORNHOLM | BORNHOLM | DENMARK | NOON | BORNHOLM
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 6A9C44 5E9040 90A050
+    hills 16 8 4
+    verge 8A6E58
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
+    bends 0.55 0.5 0.45
+    fields 0.5
+    p BROADLEAF 0.08 12 150
     c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
+    p BOULDER 0.09 5 60
+    p SHRUB 0.08 2 60 0.5 1
     c 5E7E48
+    p COTTAGE 0.018 10 90
+    landmark RG_ROUND_CHURCH 30 90
+    once 3
+    landmark RG_SMOKEHOUSE 14 50
+    once 4
+    landmark RG_GRANITE_ROCKS 12 40
+    once 4
+    landmark POST_MILL 60 130
+    once 2

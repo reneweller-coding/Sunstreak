@@ -551,3 +551,14 @@ olive groves | place:ISTRIA | all | olives | 0.20
 olive groves | place:CRETE, place:CORFU | all | olives | 0.60
 Herzegovina tobacco | place:HERZEGOVINA | 6-8 | tobacco | 0.20
 island potatoes | place:CYCLADES | 3-5 | potatoes | 0.30
+
+# --- Regions T
+Alpine hay meadow | place:ENGADIN | 5-9 | alpine | 0.60
+hay meadow | place:EMMENTAL | 4-10 | meadow | 0.50
+oil pumpkins | place:STYRIA | 8-10 | pumpkins | 0.40
+vineyard | place:STYRIA | 4-9 | vines | 0.35
+vineyard in autumn | place:STYRIA | 10 | vines_autumn | 0.35
+polder wheat | place:ZEELAND | 6-7 | wheat | 0.30
+Zeeland onions | place:ZEELAND | 6-8 | onions | 0.20
+standard orchard | place:DUTCH_LIMBURG | 6-7 | cherries | 0.20
+apple orchard | place:DUTCH_LIMBURG | 8-10 | apples | 0.25
