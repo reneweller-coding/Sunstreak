@@ -415,6 +415,13 @@ place MATSUSHIMA | MATSUSHIMA BAY | JAPAN | MORNING | TOHOKU
     p BOAT 0.01 30 150
     floating
     p HOUSE 0.01 8 60
+    landmark OW_GODAIDO 30 60
+    floating
+    landmark OW_FUKUURA_BRIDGE 55 100
+    floating
+    landmark OW_PINE_ISLET 60 220
+    once 7
+    floating
 
 place AOMORI | AOMORI | JAPAN | WINTER | TOHOKU
     snowwalls 7
@@ -432,3 +439,7 @@ place AOMORI | AOMORI | JAPAN | WINTER | TOHOKU
     landmark SEATED_BUDDHA 40 70
     scatter MACHIYA 0.035 7 50
     c 6A4A32 3A3E44
+    landmark OW_NEBUTA_FLOAT 18 35
+    once 2
+    landmark OW_ASPAM_TRIANGLE 80 160
+    landmark OW_SANNAI_PILLARS 40 80
