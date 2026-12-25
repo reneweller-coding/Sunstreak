@@ -2,8 +2,20 @@
 
 ## 1.4.0
 
-Every town now has a face of its own, and the country between the towns looks like the country it is.
+Every town now has a face of its own, the country between the towns looks like the country it is, and nearly every country
+has a national park to drive through.
 
+- **National parks:** 132 new ones, and the old ones done anew: elephants and giraffes in the Serengeti, Amboseli and
+  Etosha, granite walls in Yosemite, the rim road of the Grand Canyon, geysers in Yellowstone, jungle that closes over
+  the road in Tai and Yasuni, limestone towers, glaciers, salt pans and coral coasts. Parks have their own gates, signs,
+  rangers' huts and animals, and no fields, fences or fast trains.
+- **260 new regions:** large countries are no longer one place. Madagascar has eleven, Tanzania and Iran have thirteen,
+  and Ethiopia, Nigeria, Indonesia, Peru, Colombia, Poland and many more have new ones as well, each with its own land,
+  houses, fields, trees, animals and landmarks. The tour has 1,434 places.
+- **Something of its own in every town:** besides its houses each town has a thing that stands at its kerbs: the blue
+  pretzel carts of Krakow, the cabmen's shelters of London, flower bicycles in Hanoi, kite stalls in Kabul, drums in
+  Bamako, painted umbrellas in Chiang Mai, zebra crossing guards in La Paz. Street lamps, benches, bins, kiosks and end
+  walls differ by country.
 - **Every town individual:** all 444 towns have a house shape and a landmark that stand nowhere else. Many places with the
   names of towns were open country until now; they are towns, among them Dubai, Doha, Luxor, Kathmandu, Canberra and Kyoto.
   Old towns have their lanes and gates: Rothenburg, San Marino, Chefchaouen, Agadez, Djenne, Mardin, Zanzibar, Lalibela
@@ -16,10 +28,14 @@ Every town now has a face of its own, and the country between the towns looks li
 - **A hundred and sixty more:** the capitals that were still missing, from Bern and Tunis to Suva and Paramaribo, and sixty
   big cities, among them Manchester, Turin, Izmir, Nanjing, Chennai, Fukuoka, Surabaya, Abidjan, Kano, Mombasa, Durban,
   Perth, Calgary, San Antonio, Cali and Manaus. Every country now has its capital on the tour, except Nauru and Tuvalu,
-  which are one place each. The tour has 1,032 places, and a journey right across it takes more stages than before, so its
-  old best times do not compare.
+  which are one place each. A journey right across the tour takes more stages than before, so its old best times do not
+  compare.
 - **Villages of the land:** farmhouses, cottages, cabins and huts in the country are built as their own country or region
-  builds them, not merely as their part of the world does.
+  builds them, not merely as their part of the world does: Saxon gates in Transylvania, dark larch in the Valais, thatch
+  tied with ropes in Connemara, rondavels in Lesotho, stilt houses on the coast of Guyana.
+- **Fast trains only where they run:** the viaduct beside the road stands in regions a fast line really passes, no longer
+  in Lapland, the Himalaya or Chukotka.
+- **Clear mountains:** haze lies low, so that peaks stand out against the sky.
 - **Trees with leaves:** 177 kinds of trees, palms and shrubs grow where they belong, with bark, blossom, fruit, autumn
   colours and bare crowns by the month. Avenues line the roads that have them, ferns and moss cover the ground of the
   woods, grass is finer, and flowers cover the land in their weeks, from bluebells to the desert of Namaqualand.
