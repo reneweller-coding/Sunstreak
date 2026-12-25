@@ -87,6 +87,9 @@ place PISA | PISA | ITALY | NOON | TUSCANY
     bridges 0.08 ARCH C8B494
     landmark LEANING_TOWER 60 100
     landmark PISA_BAPTISTERY_DOME 45 75
+    landmark OW_PISA_CATHEDRAL 60 95
+    landmark OW_PISA_SPINA 18 28
+    landmark OW_PISA_CAROVANA 28 44
     p ROW_HOUSES 0.08 6 40
     c E0B880 A8583A
     pastel
@@ -108,6 +111,9 @@ place ROME | ROME | ITALY | GOLDEN | LAZIO
     landmark COLOSSEUM 50 90
     landmark ROME_DRUM_CASTLE 50 80
     landmark BASILICA 120 200 1.2
+    landmark OW_ROME_PANTHEON 36 55
+    landmark OW_ROME_TREVI 22 34
+    landmark OW_ROME_ALTAR 80 120
     p ROW_HOUSES 0.14 4 30
     c E0A070 9A5A3A
     pastel

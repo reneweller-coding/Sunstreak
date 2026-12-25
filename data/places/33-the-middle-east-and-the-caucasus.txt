@@ -183,6 +183,9 @@ place ATHENS | ATHENS | GREECE | NOON
     posts 0
     landmark ACROPOLIS 160 260
     landmark ATHENS_WIND_TOWER 22 40
+    landmark OW_ATHENS_ZEUS_COLUMNS 36 55
+    landmark OW_ATHENS_ACADEMY 30 45
+    landmark OW_ATHENS_PARLIAMENT 36 55
     p FLAT_HOUSE 0.15 4 40
     c F0EADC D8D0C0
     p OLIVE 0.06 4 60
