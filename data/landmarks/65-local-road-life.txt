@@ -320,7 +320,7 @@ shape CALESA
     animal horse 0 0 1.9 90 walk back 1.52 coat 8A5A3A
 
 shape SUGAR_TRAIN
-    home FIJI, SAINT KITTS AND NEVIS, CUBA, region:INDONESIA/EAST JAVA, region:INDONESIA/CENTRAL JAVA, region:AUSTRALIA/QUEENSLAND | 0.003 4 25 | country
+    home FIJI, SAINT KITTS AND NEVIS, CUBA, region:INDONESIA/EAST JAVA, region:INDONESIA/CENTRAL JAVA, region:AUSTRALIA/QUEENSLAND, -place:CAPE_YORK, -place:DARLING_DOWNS, -place:DAINTREE | 0.003 4 25 | country
     # A narrow-gauge cane train in the harvest: a little yellow diesel pulling a line of wagons heaped with cut sugar cane.
     box 0 0.05 0 0.6 0.05 30 6A6A6A
     busbody 0 1.0 -20 0.7 0.7 2.0 E8C02A

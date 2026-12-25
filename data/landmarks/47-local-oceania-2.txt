@@ -255,7 +255,7 @@ shape RUSTED_WARPLANE
     blob -2 0.4 -2 1.2 0.5 1.5 4A7A2A 0.6
 
 shape SILO_ART
-    home region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/QUEENSLAND, region:USA/MINNESOTA, region:USA/IOWA, region:USA/ILLINOIS | 0.003 15 90 | country
+    home region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/QUEENSLAND, region:USA/MINNESOTA, region:USA/IOWA, region:USA/ILLINOIS, -place:MARGARET_RIVER, -place:CAPE_YORK, -place:CANE_COAST, -place:KIMBERLEY, -place:KARIJINI, -place:GIPPSLAND | 0.003 15 90 | country
     # Painted grain silos: a row of tall concrete silos turned into a giant mural of farmers, birds and wheat glowing over the paddocks.
     repeat 4 0 0 6.2
     cyl 0 0 -9.3 3 3 22 16 D8D0C0

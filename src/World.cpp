@@ -3822,9 +3822,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 const float n = valueNoise( static_cast<double>( jj ) * 0.06, side * 3.1, seed + 79 );
                 const BiomeDef &woods = ruling( seg, 0.5f );
-                // (A rainforest comes nearer still: a wall of green on both sides.)
-                const float near = woods.m_park == ParkE::JUNGLE ? 15.0f + 7.0f * n : 25.0f + 9.0f * n;
-                return lerpf( 62.0f + 26.0f * n, near, woodClose( woods, seed, jj, side < 0.0f ? -1 : 1 ) );
+                // (A rainforest comes nearer still: a wall of green on both sides, and even its clearings are small.)
+                const bool  jungle = woods.m_park == ParkE::JUNGLE;
+                const float near = jungle ? 15.0f + 7.0f * n : 25.0f + 9.0f * n;
+                const float far = jungle ? 32.0f + 14.0f * n : woods.m_park == ParkE::FOREST ? 46.0f + 20.0f * n : 62.0f + 26.0f * n;
+                return lerpf( far, near, woodClose( woods, seed, jj, side < 0.0f ? -1 : 1 ) );
             };
             // How much of a place's scattered props are trees, and how much of those conifers.
             auto treesOf = [&]( const BiomeDef &d, float &conifers )
@@ -3851,6 +3853,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 // Where it comes to the roadside (Fields.h) it stands dense.
                 close = woodClose( ruling( seg, 0.5f ), seed, j, side < 0.0f ? -1 : 1 );
                 forest = std::max( forest, close );
+                // A park that is a wood has one all along its road, only thinner here and there.
+                if ( const ParkE park = ruling( seg, 0.5f ).m_park; park == ParkE::JUNGLE || park == ParkE::FOREST )
+                    forest = std::max( forest, park == ParkE::JUNGLE ? 0.8f : 0.55f );
                 // Towards the tree line the forest thins out.
                 forest *= 1.0f - smoothstepf( landRow( j ).m_treeLine - 400.0f, landRow( j ).m_treeLine - 100.0f,
                                               static_cast<float>( c.m_origin.m_y ) + A.m_center.y );
