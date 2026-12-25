@@ -1,0 +1,20 @@
+# The motorcycle clubs that ride in packs (src/Clubs.h). All of them are invented; none may carry the name, the picture or
+# the colours of a club that exists.
+#
+#   packs N | WHERE
+#       so many packs meet a driver on 100 km of road, both directions together (0: none); the most particular line of a
+#       place counts
+#   club NAME | FROM | WHERE | EMBLEM VEST GROUND INK | WEIGHT LEAST MOST
+#       a club: its name (over the picture on the waistcoat), the word under it, where it rides (the clubs of a place are
+#       those of its most particular lines), the picture, the colours of the waistcoat, of the patch's ground and of its
+#       letters (RRGGBB), its weight against the others, and how many ride together (3 to 14)
+#
+# WHERE is written as data/README.txt says. EMBLEM is WINGS, SKULL, COMPASS, ANCHOR, BOLT, BIRD, WOLF, PISTONS, CROWN, FLAME,
+# HORNS or SUN.
+
+packs 6 | country:USA
+packs 3 | country:CANADA, country:AUSTRALIA, country:GERMANY
+
+club DUST HERONS | OPEN ROAD | country:USA, country:CANADA | BIRD 1C1A1A 1C1A1A E8DCC0 | 1 6 12
+club TAR PHANTOMS | OUTBACK | country:AUSTRALIA | SKULL 1C1A1A 1C1A1A F0F0EC | 1 5 10
+club IRON BADGERS | HIGH ROADS | country:GERMANY | PISTONS 1C1A1A 7A1A1A F0F0EC | 1 5 10

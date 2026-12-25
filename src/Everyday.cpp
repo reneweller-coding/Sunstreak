@@ -25,7 +25,8 @@ constexpr const char *BodyNames[] = { "hatch",   "saloon", "estate",    "suv",  
                                       "coupe",   "oldsaloon", "pickup", "fullsize", "flatbed", "van" };   ///< BodyE
 
 constexpr const char *TwoNames[] = { "scooter", "moto",  "tourer",    "electric",  "chopper", "enduro",
-                                     "naked",   "sport", "adventure", "supermoto", "light" };   ///< TwoE
+                                     "naked",   "sport", "adventure", "supermoto", "light",   "longfork",
+                                     "bobber",  "bagger" };   ///< TwoE
 static_assert( std::size( TwoNames ) == static_cast<size_t>( TwoE::COUNT ) );
 
 const Color Dark{ 34, 34, 38, 255 };      ///< bumpers, beds, undersides

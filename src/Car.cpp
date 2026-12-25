@@ -60,6 +60,9 @@ const BikeTrait &bikeTrait( TwoE kind )
     static const BikeTrait naked{ 42.0f, 1.0f, 1.0f, 0.3f, 0.4f, 1.35f, 0.5f };
     static const BikeTrait light{ 42.0f, 0.0f, 1.0f, 0.3f, 0.35f, 1.35f, 0.5f };
     static const BikeTrait chopper{ 30.0f, 0.0f, 0.5f, 1.0f, 0.45f, 1.35f, 0.5f };
+    static const BikeTrait longfork{ 27.0f, 0.0f, 0.4f, 1.0f, 0.5f, 1.45f, 0.45f };
+    static const BikeTrait bobber{ 32.0f, 0.2f, 0.7f, 0.8f, 0.45f, 1.4f, 0.6f };
+    static const BikeTrait bagger{ 31.0f, 0.0f, 0.4f, 0.7f, 0.4f, 1.0f, 0.4f };
     static const BikeTrait enduro{ 38.0f, 0.8f, 1.0f, 0.0f, 0.15f, 0.7f, 0.5f };
     static const BikeTrait adventure{ 38.0f, 0.7f, 1.0f, 0.0f, 0.15f, 0.7f, 0.5f };
     static const BikeTrait supermoto{ 48.0f, 1.0f, 1.0f, 0.3f, 0.3f, 1.2f, 1.0f };
@@ -68,6 +71,9 @@ const BikeTrait &bikeTrait( TwoE kind )
     {
     case TwoE::LIGHT: return light;
     case TwoE::CHOPPER: return chopper;
+    case TwoE::LONGFORK: return longfork;
+    case TwoE::BOBBER: return bobber;
+    case TwoE::BAGGER: return bagger;
     case TwoE::ENDURO: return enduro;
     case TwoE::ADVENTURE: return adventure;
     case TwoE::SUPERMOTO: return supermoto;

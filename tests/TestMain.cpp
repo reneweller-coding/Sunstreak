@@ -304,7 +304,7 @@ void motorcycleTests()
         const bool thrown = traffic.m_riders.size() == 1 && traffic.m_riders[0].m_player;
         traffic.removePlayerRiders();
         check( thrown && traffic.m_riders.empty(), "the player's rider is thrown and fetched back" );
-        CarSpec quick = carSpec( 0 ), slow = carSpec( CarCount + 6 );
+        CarSpec quick = carSpec( 0 ), slow = carSpec( DriveCount - 1 );
         for ( int i = CarCount; i < DriveCount; ++i )
             if ( carSpec( i ).m_topSpeed < slow.m_topSpeed ) slow = carSpec( i );
         check( stageTimeFactor( quick ) == 1.0f && stageTimeFactor( slow ) > 1.0f && stageTimeFactor( slow ) <= 1.25f,

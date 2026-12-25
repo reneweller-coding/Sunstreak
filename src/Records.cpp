@@ -551,12 +551,14 @@ bool Records::carUnlocked( int car ) const
     if ( car == 1 ) return m_totalKm >= 30.0;
     if ( car == 2 ) return m_totalKm >= 100.0 || m_titles > 0;
     if ( car == 3 ) return countriesSeen() >= 40;
-    // The motorcycles: the 125 and the naked one are there from the start.
+    // The motorcycles: the 125, the naked one and the chopper are there from the start.
     if ( car == CarCount + 2 ) return m_totalKm >= 60.0;
-    if ( car == CarCount + 3 ) return countriesSeen() >= 15;
-    if ( car == CarCount + 4 ) return m_driftMetres >= 2000;
-    if ( car == CarCount + 5 ) return countriesSeen() >= 60;
-    if ( car == CarCount + 6 ) return m_totalKm >= 200.0 || m_titles > 0;
+    if ( car == CarCount + 3 ) return m_totalKm >= 40.0;
+    if ( car == CarCount + 5 ) return countriesSeen() >= 30;
+    if ( car == CarCount + 6 ) return countriesSeen() >= 15;
+    if ( car == CarCount + 7 ) return m_driftMetres >= 2000;
+    if ( car == CarCount + 8 ) return countriesSeen() >= 60;
+    if ( car == CarCount + 9 ) return m_totalKm >= 200.0 || m_titles > 0;
     return true;
 }
 
@@ -583,7 +585,8 @@ bool Records::decalUnlocked( int decal ) const
 std::string Records::carRequirement( int car )
 {
     static const char *const needs[DriveCount] = { "",      "30 KM",        "100 KM OR A TITLE", "40 COUNTRIES",
-                                                   "",      "",             "60 KM",             "15 COUNTRIES",
+                                                   "",      "",             "60 KM",             "40 KM",
+                                                   "",      "30 COUNTRIES", "15 COUNTRIES",
                                                    "2 KM OF DRIFTS", "60 COUNTRIES", "200 KM OR A TITLE" };
     return needs[std::clamp( car, 0, DriveCount - 1 )];
 }

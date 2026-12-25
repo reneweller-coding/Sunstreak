@@ -59,7 +59,7 @@ inline int flashMesh( uint8_t lamps, int phase )
 }
 
 constexpr int CarCount = 4;      ///< cars the player can choose (and rivals and local heroes drive)
-constexpr int BikeCount = 7;     ///< motorcycles the player can choose, after the cars
+constexpr int BikeCount = 10;    ///< motorcycles the player can choose, after the cars
 constexpr int DriveCount = CarCount + BikeCount;   ///< everything the player can choose
 constexpr int PaintCount = 14;   ///< paints per car
 constexpr int RimCount = 7;      ///< rim finishes
