@@ -1,0 +1,1783 @@
+# Things of their own for the landscapes of package L3: Sweden, Switzerland, Turkey, England, Ireland,
+# Scotland and Azerbaijan. +x faces the road.
+
+shape OW_GLASSWORKS
+    # A glassworks of the crystal kingdom: a long red brick hall with tall arched windows, the furnace house and its chimney.
+    box 0 -1.2 0 6.4 1.4 17.4 6A5A52
+    gable 0 0.2 0 6 17 3.2 0.6 3A3A40 9A4432
+    casements 6.02 0.9 -16 0 1 32 4.6 8 1 1.9 3.2 E8E4D8 head C8B8A0 bar
+    box 6.05 5.4 0 0.12 0.22 17 C8B8A0
+    gable -1 3.4 0 2.6 9 1.6 0.4 3A3A40 7A3628
+    box -3 3.2 -20 4 3.4 4 8A3C2C
+    hip -3 6.6 -20 4.6 4.6 2.4 0.3 3A3A40
+    casements 1.02 1.2 -23 0 1 6 3 2 1 1.4 2.2 E8E4D8 head C8B8A0
+    tbox -6 0 -20 1.6 1.6 -6 24 -20 0.9 0.9 A0503C
+    box -6 22.4 -20 1.1 0.35 1.1 C8B8A0
+    box -6 24.3 -20 1.0 0.25 1.0 3A3430
+    box 6.1 1.4 0 0.1 1.4 1.5 4A2E22
+    box 6.15 3.9 0 0.08 0.45 3.4 F0ECE0
+    text 6.26 3.9 0 0.6 3A2A20 GLASBRUK
+
+shape OW_CLEARANCE_CAIRN
+    # A clearance cairn: the stones the fields gave, heaped by generations, moss on top and a young birch beside.
+    home place:SMALAND | 0.018 8 30 | country
+    blob 0 0.35 0 2.2 0.7 2.6 8A8A84 0.9
+    blob 0.3 0.9 -0.4 1.3 0.6 1.4 9A968C 0.9
+    blob -0.5 0.85 0.9 1.1 0.55 1.0 7E807A 0.9
+    blob 0.1 1.45 0.1 0.7 0.4 0.8 8F8C84 0.9
+    blob -0.4 1.5 -0.5 0.7 0.18 0.6 5A7A34 plain
+    tube -1.8 0 -1.8 -1.9 3.4 -1.9 0.09 5 E8E4DA
+    blob -1.9 3.6 -1.9 0.9 1.2 0.9 6A9A40 0.5
+
+shape OW_MILK_STAND
+    # A milk stand at the farm track: a red platform of planks with galvanised churns and a mailbox on a post.
+    home place:SMALAND | 0.0133 7 14 | country
+    box -0.6 0.45 -0.8 0.08 0.45 0.08 6A2A20
+    box 0.6 0.45 -0.8 0.08 0.45 0.08 6A2A20
+    box -0.6 0.45 0.8 0.08 0.45 0.08 6A2A20
+    box 0.6 0.45 0.8 0.08 0.45 0.08 6A2A20
+    box 0 0.96 0 0.8 0.08 1.05 9A2E22
+    repeat 3 0 0 0.62
+    cyl 0 1.04 -0.62 0.24 0.22 0.55 8 B8BCC0 shiny
+    repeat 3 0 0 0.62
+    cyl 0 1.59 -0.62 0.14 0.14 0.14 8 A8ACB0 shiny
+    box 0.2 0.55 1.7 0.05 0.55 0.05 5A4634
+    box 0.2 1.25 1.7 0.18 0.16 0.26 2E4A66
+
+shape OW_GLASS_STALL
+    # A glass stall before a red shed: shelves of blue, green, amber and red glass that catch the light.
+    home place:SMALAND | 0.0114 7 14 | country
+    box -0.9 1.2 0 0.08 1.2 1.6 9A2E22
+    box -0.82 2.45 0 0.3 0.08 1.75 3A3A40
+    box -0.4 0.8 0 0.45 0.05 1.45 C8B490
+    box -0.4 0.4 -1.3 0.05 0.4 0.05 6A5238
+    box -0.4 0.4 1.3 0.05 0.4 0.05 6A5238
+    box -0.55 1.45 0 0.25 0.04 1.45 C8B490
+    repeat 4 0 0 0.66
+    cyl -0.25 0.85 -1.05 0.12 0.18 0.34 8 2A5AA8 glass
+    repeat 3 0 0 0.66
+    cyl -0.3 0.85 -0.72 0.16 0.08 0.28 8 2E8A5A glass
+    repeat 4 0 0 0.66
+    cyl -0.55 1.49 -1.0 0.09 0.13 0.42 8 D89028 glass
+    repeat 3 0 0 0.66
+    blob -0.55 1.62 -0.66 0.13 0.13 0.13 B02A30 glass
+    person 0.3 0 1.9 20 stand woman top shirt 2E4A66
+
+shape OW_STAUBBACH
+    # A cliff of the Lauterbrunnen kind: a high grey wall with woods at its foot and a thin fall that turns to spray.
+    tbox -6 -3 0 8 30 -8 46 0 5 24 7A7872
+    tbox -5 -3 -22 7 10 -7 34 -22 4 7 86827A
+    tbox -5 -3 24 7 12 -7 29 23 4 8 6E6C66
+    box 1.4 20 -10 0.3 0.5 9 6A6862
+    box 1.0 31 8 0.3 0.4 11 66645E
+    quad 2.6 2 -3 2.6 2 3 -1.0 46 1.2 -1.0 46 -0.2 E8F0F4 water
+    quad 2.8 2 -1.6 2.8 2 1.2 -0.6 40 0.6 -0.6 40 0 F6F8FA water
+    blob 3 3 0 2.4 3.2 4.5 E4ECF0 0.7 plain
+    blob -6 46 -14 4 3 6 3A5A30 0.6
+    blob -7 46 12 4 3.5 8 33542C 0.6
+    repeat 5 0 0 9
+    spire 6 0 -20 2.6 9 7 2E4E28
+    repeat 4 0 0 11
+    spire 9 0 -16 2.0 7 6 36582E
+
+shape OW_ALPHORN
+    # An alphorn player on the meadow: the long wooden horn resting its upturned bell on the grass.
+    home place:SWISS_ALPS | 0.0114 8 22 | country
+    person -1.4 0 0 0 stand man top shirt F0ECE0 bottom trousers 3A342E hat hat 3A2A20 shawl 9A2A22 hand 0.0 1.25 0.05 hand 0.1 1.2 -0.05
+    tube -1.15 1.55 0 0.2 1.05 0 0.035 6 A8743C
+    tube 0.2 1.05 0 1.6 0.2 0 0.065 8 A8743C
+    tube 1.6 0.2 0 2.1 0.16 0 0.12 8 9A6834
+    tube 2.1 0.16 0 2.3 0.42 0 0.17 8 9A6834
+    cyl 0.9 0.56 0 0.11 0.11 0.1 8 3A2A20
+
+shape OW_ALPABZUG_COW
+    # The drive down from the alp: a cow dressed with a crown of flowers and a great bell, a herder in an embroidered jacket beside her.
+    home place:SWISS_ALPS | 0.0133 8 24 | country
+    animal browncow 0 0 0 90 walk scale 1.02
+    blob 0 1.78 1.15 0.34 0.2 0.14 D03A40 plain
+    blob -0.18 1.9 1.15 0.16 0.2 0.1 F0E050 plain
+    blob 0.18 1.9 1.15 0.16 0.2 0.1 F4F0EA plain
+    spire 0 1.85 1.15 0.1 0.45 6 2E5A28
+    box 0 0.95 1.05 0.3 0.05 0.04 6A3A20
+    cyl 0 0.6 1.1 0.19 0.12 0.3 8 B08A38 shiny
+    person 0.9 0 0.6 90 walk man top jacket 6A1E1E bottom trousers 2E2A26 hat hat 2A2420 carry stick
+
+shape OW_CHEESE_RACK
+    # Alp cheese set out: an open shed with round wheels of cheese on its boards.
+    home place:SWISS_ALPS | 0.0095 8 18 | country
+    box -0.8 1.15 -1.5 0.1 1.15 0.1 5A3A24
+    box -0.8 1.15 1.5 0.1 1.15 0.1 5A3A24
+    box 0.8 1.0 -1.5 0.1 1.0 0.1 5A3A24
+    box 0.8 1.0 1.5 0.1 1.0 0.1 5A3A24
+    gable 0 2.1 0 1.2 1.8 0.6 0.25 7A7A76 6A4A30
+    box -0.55 1.15 0 0.06 1.0 1.5 6A4A30
+    box 0 0.75 0 0.55 0.04 1.45 9A744C
+    box 0 1.35 0 0.45 0.03 1.45 9A744C
+    repeat 4 0 0 0.72
+    cyl 0 0.79 -1.08 0.32 0.32 0.17 10 E0B048
+    repeat 4 0 0 0.66
+    cyl -0.05 1.38 -1.0 0.27 0.27 0.14 10 CC9638
+    box 0.95 1.75 0 0.03 0.18 0.8 F0ECE0
+    text 1.0 1.75 0 0.24 8A2A20 ALPKAESE
+
+shape OW_BELVEDERE
+    # The old hotel in the crook of a hairpin high on the pass: many windows, red and white shutters, a steep dark roof.
+    box 0 -1.5 0 6.6 1.8 12.6 7A766C
+    box 0 6.6 0 5.5 6.4 11 D8CCB0
+    casements 5.52 1.2 -10 0 1 20 12 8 4 1.0 1.6 5A4A3A shutters A82A24 sill 8A8478
+    hip 0 13 0 6.2 11.8 4.2 0.2 45454C
+    box 3.4 14.6 -5 1.2 0.9 1.1 D8CCB0
+    box 3.4 14.6 5 1.2 0.9 1.1 D8CCB0
+    hip 3.4 15.5 -5 1.5 1.4 0.8 0 45454C
+    hip 3.4 15.5 5 1.5 1.4 0.8 0 45454C
+    box 0 4.5 16 4.5 4.4 5 CCC0A4
+    casements 4.52 1.4 12 0 1 8 7 3 2 1.0 1.6 5A4A3A shutters A82A24
+    hip 0 8.9 16 5 5.4 2.6 0.1 45454C
+    box 6.2 1.0 0 0.6 0.12 11 8A867A
+    railing 6.75 1.1 -11 0 1 22 1.0 3A3A40
+    text 5.62 13 0 0.9 4A3A2A BELVEDERE
+
+shape OW_ICE_GROTTO
+    # The end of the glacier with its pale blankets against the sun and the blue mouth of the ice grotto.
+    blob -6 2 0 10 9 22 A8CCD8 0.8 plain
+    blob -10 5 -14 8 8 12 B8D4DE 0.8 plain
+    blob -9 4 15 8 7 12 9CC0D0 0.8 plain
+    quad 4.6 0 -19 4.6 0 -5 -2 9.5 -6 -2 9 -17 E4E2DA
+    quad 4.8 0 5 4.8 0 20 -2 8 18 -2 9.6 6 D8D8D0
+    quad 1.2 9 -6 1.2 9 4 -6 12 3 -6 12.4 -7 E8E6DE
+    box 3.6 1.6 0 0.5 1.6 2.2 2A6A9A
+    dome 3.6 3.2 0 2.2 1.4 3A84B8 glass
+    box 4.12 1.5 0 0.04 1.5 1.5 16445E
+    box 5.6 0.1 0 1.8 0.12 1.2 7A5A3A
+    railing 7.3 0.2 -1.2 0 1 2.4 0.9 4A3A2A
+    blob 6 0.5 -9 1.4 0.8 1.8 7A7870 0.9
+    blob 7 0.4 11 1.2 0.7 1.4 6A6862 0.9
+
+shape OW_GUARD_STONES
+    # The old granite guard stones at the edge of the drop and a red and white snow pole.
+    home place:FURKA_PASS | 0.018 6 9 | country
+    repeat 6 0 0 1.9
+    tbox 0 0 -4.75 0.26 0.36 0 0.75 -4.75 0.18 0.28 9A968E
+    tube -0.6 0 5.8 -0.6 2.8 5.8 0.05 5 E8E4DC
+    tube -0.6 1.6 5.8 -0.6 2.1 5.8 0.058 5 C02A24
+    tube -0.6 2.5 5.8 -0.6 2.8 5.8 0.058 5 C02A24
+
+shape OW_MARMOT_ROCK
+    # Marmots on a warm rock, one sitting up to whistle.
+    home place:FURKA_PASS | 0.0152 7 24 | country
+    blob 0 0.35 0 1.4 0.7 1.9 8A8880 0.95
+    blob -0.8 0.25 1.4 0.8 0.45 0.8 76746C 0.95
+    animal marmot 0.1 1.0 -0.4 0 sit scale 1.15
+    animal marmot -0.2 0.9 0.8 60 stand
+
+shape OW_ICE_BLOCKS
+    # Meltwater and blocks of old ice and moraine grit lying by the road.
+    home place:FURKA_PASS | 0.0171 8 30 | country
+    blob 0 0.3 0 1.8 0.6 2.4 8E8A82 0.95
+    blob 0.5 0.7 -0.6 0.9 0.8 1.1 B4D6E2 0.8 plain
+    blob -0.4 0.55 1.0 0.7 0.55 0.8 C8E0E8 0.8 plain
+    blob 0.9 0.3 1.6 0.45 0.35 0.5 9EC8D8 0.8 plain
+    quad 1.2 0.05 -2 2.6 0.05 -1.2 2.4 0.05 1.6 1.2 0.05 2.2 6A94A8 water
+
+shape OW_PASS_HOSPICE
+    # A hospice on the pass: a broad stone house of thick walls with red and white shutters, a chapel end and a little bell turret.
+    box 0 -1.5 0 7.6 1.8 16.6 6E6A62
+    box 0 5.2 -2 6 5 12 B8B0A0
+    casements 6.02 1.2 -13 0 1 22 8.4 8 3 0.8 1.3 4A4038 shutters A8302A sill 8A8478
+    gable 0 10.2 -2 6 12 4 0.7 505058 B8B0A0
+    box 0 4.5 13 4.6 4.3 3 C8C0B0
+    casements 4.62 1.4 10.6 0 1 4.8 5 2 1 1.0 2.4 4A4038 head 8A8478
+    gable 0 8.8 13 4.6 3 3.2 0.4 505058 C8C0B0
+    cyl 0 12 13 0.9 0.9 2.2 8 C8C0B0
+    spire 0 14.2 13 1.2 2.6 8 505058
+    box 6.1 1.2 -2 0.12 1.2 0.8 4A2A1A
+
+shape OW_ST_BERNARD
+    # A great red and white mountain dog with its keeper.
+    animal dog 0 0 0 90 stand scale 1.55 coat F0ECE4 9A4A24
+    cyl 0 0.62 0.62 0.09 0.09 0.16 8 8A5A30
+    person 0.2 0 -1.1 70 stand man top jacket 9A2A22 bottom trousers 3A3A3A hat beanie 2A3A50
+
+shape OW_ANTHILL
+    # A dome of needles as high as a child, built by the wood ants at the foot of a stump.
+    dome 0 0 0 1.25 1.15 8A5A30
+    dome 0.3 0 0.5 0.8 0.7 7A4E2A
+    cyl -0.8 0 -0.9 0.4 0.32 0.9 8 6A4A30
+    cyl -0.8 0.9 -0.9 0.3 0.3 0.04 8 C8A46C
+    blob -0.6 0.25 1.3 0.6 0.4 0.6 3E6A2A 0.5
+
+shape OW_CABLE_YARDER
+    # Timber brought down by cable: a red mast on its carriage, the taut ropes and a stack of peeled trunks.
+    box -1.5 1.0 0 1.1 0.5 2.2 B83A28
+    tyre -0.3 0.6 -1.4 0.6 0.4
+    tyre -0.3 0.6 1.4 0.6 0.4
+    tube -1.8 1.5 0 -1.8 8.5 0 0.18 6 C8402C
+    tube -1.8 8.4 0 -12 14 0 0.03 4 3A3A3A
+    tube -1.8 8.4 0 2.5 0 2.6 0.025 4 3A3A3A
+    tube -1.8 8.4 0 2.5 0 -2.6 0.025 4 3A3A3A
+    repeat 4 0.55 0 0
+    tube 0.4 0.3 -4.6 0.4 0.3 4.6 0.27 7 C09060
+    repeat 3 0.55 0 0
+    tube 0.68 0.77 -4.4 0.68 0.77 4.4 0.26 7 B08454
+    repeat 2 0.55 0 0
+    tube 0.95 1.23 -4.2 0.95 1.23 4.2 0.25 7 C8986A
+
+shape OW_PASS_STONE
+    # A granite stone with the height of the pass, a striped snow pole beside it.
+    blob 0 0.55 0 0.55 0.9 1.0 8A8880 0.7
+    text 0.62 0.7 0 0.3 F0ECE0 1980 M
+    tube 0 0 1.6 0 1.1 1.6 0.05 6 E8A020
+    tube 0 1.1 1.6 0 1.7 1.6 0.05 6 1E1E20
+    tube 0 1.7 1.6 0 2.8 1.6 0.05 6 E8A020
+    blob 0.3 0.15 -1.3 0.4 0.3 0.5 76746C 0.9
+
+shape OW_MARSENS_TOWER
+    # The square stone tower that stands alone among the terraces above the lake.
+    box 0 -0.5 0 8 1.2 9 8A8070
+    box 0 1.6 0 6 1.0 7 9A9080
+    tbox 0 2.4 0 3.4 3.4 0 17 0 3.1 3.1 B0A48C
+    casements 3.32 6 -2 0 1 4 9 1 3 0.6 1.0 3A3028 head 8A8070
+    box 3.4 3.8 0 0.12 1.3 0.6 3A2A1E
+    merlons 3 17 -3 3 17 3 0.3 A89C84
+    merlons -3 17 -3 -3 17 3 0.3 A89C84
+    merlons -3 17 3 3 17 3 0.3 A89C84
+    merlons -3 17 -3 3 17 -3 0.3 A89C84
+    repeat 6 0 0 2.4
+    box 6.6 1.0 -6 0.1 0.45 1.0 5A8A34
+    repeat 6 0 0 2.4
+    box 7.6 0.4 -6 0.1 0.45 1.0 6A9A3A
+
+shape OW_LEMAN_STEAMER
+    # A white paddle steamer of the lake: a long low hull, a rounded paddle box, two decks under awnings, a red flag astern.
+    home place:LAVAUX | 0.0016 90 220 | water free
+    hull 0 -0.4 0 3.2 17 0 2.4 0 3.8 19 F4F2EA
+    box 0 0.3 0 3.45 0.2 17.5 8A2A24
+    box 3.9 1.3 0 0.7 1.1 3.4 F0ECE0
+    dome 3.9 2.2 0 1.5 1.3 F0ECE0
+    box 0 3.3 -2 2.8 0.9 11 F4F2EA
+    boxwindows 0 2.6 -2 2.82 11.02 1.4
+    box 0 4.35 -2 3.3 0.1 12.5 E8E4D8
+    railing 3.25 4.45 -14 0 1 25 0.8 C8A860
+    box 0 5.0 4 1.4 0.7 2 F4F2EA
+    boxwindows 0 4.5 4 1.42 2.02 1.0
+    cyl 0 4.4 -2 0.75 0.7 4.4 12 E0B040
+    cyl 0 8.4 -2 0.74 0.74 0.6 12 2A2A2E
+    tube 0 2.4 -17 0 6 -18 0.08 5 C8A860
+    box 0 5.2 -18.9 0.04 0.6 0.9 C8201C
+
+shape OW_CAPITE
+    # A vintner's hut between the walls: a little stone house under tiles, shutters chevroned in the colours of its owner.
+    home place:LAVAUX | 0.0114 8 30 | country
+    box 0 -0.3 0 1.8 0.6 2.1 7A7266
+    gable 0 0.2 0 1.6 1.9 0.9 0.25 9A4A32 D8C49C
+    box 0 1.3 0 1.62 1.1 1.9 D8C49C
+    gable 0 2.4 0 1.6 1.9 1.0 0.3 9A4A32 D8C49C
+    box 1.64 1.0 0.9 0.03 0.9 0.45 5A3A24
+    box 1.64 1.6 -0.7 0.03 0.45 0.4 2E2A28
+    repeat 3 0 0.3 0
+    quad 1.7 1.15 -1.55 1.7 1.3 -1.55 1.7 1.55 -1.15 1.7 1.4 -1.15 B8302A
+    repeat 3 0 0.3 0
+    quad 1.7 1.15 0.15 1.7 1.3 0.15 1.7 1.55 -0.25 1.7 1.4 -0.25 F0ECE0
+
+shape OW_TASTING_BARREL
+    # A cask stood on end as a table before the cellar, bottles, glasses and a basket of grapes.
+    home place:LAVAUX | 0.0095 8 18 | country
+    cyl 0 0 0 0.45 0.55 0.5 12 8A5A34
+    cyl 0 0.5 0 0.55 0.45 0.5 12 8A5A34
+    cyl 0 0.18 0 0.54 0.54 0.06 12 3A3430
+    cyl 0 0.78 0 0.54 0.54 0.06 12 3A3430
+    cyl 0 1.0 0 0.68 0.68 0.06 12 A87A4C
+    cyl -0.15 1.06 -0.25 0.07 0.07 0.34 8 2E4A2A glass
+    cyl -0.15 1.4 -0.25 0.03 0.025 0.12 6 2E4A2A glass
+    cyl 0.25 1.06 0.1 0.04 0.07 0.18 8 E8E4C0 glass
+    cyl 0.1 1.06 0.35 0.04 0.07 0.18 8 E8E4C0 glass
+    blob -0.25 1.16 0.2 0.2 0.13 0.2 5A2A5A plain
+    person -0.2 0 -1.0 60 stand man top shirt D8D8D0 apron 2E5A3A bottom trousers 3A3A40
+
+shape OW_VINE_STAIR
+    # A high terrace wall with its steep stone stair and an iron gate, vines spilling over the top.
+    home place:LAVAUX | 0.018 7 24 | country
+    box -0.5 1.1 0 0.4 1.1 4 A89878
+    box -0.45 2.25 0 0.48 0.08 4.05 8A8070
+    repeat 8 0 0.26 0.34
+    box 0.15 0.13 -1.4 0.28 0.13 0.2 B8AC94
+    railing 0.45 0.3 -1.5 0 1 0.3 1.0 3A3A40
+    tube 0.42 1.1 -1.4 0.42 3.1 1.3 0.03 4 3A3A40
+    repeat 7 0 0 1.15
+    blob -0.7 2.55 -3.5 0.5 0.4 0.55 6A9438 0.6
+    repeat 3 0 0 2.3
+    blob -0.1 2.2 -2.6 0.3 0.45 0.45 7AA040 0.7
+
+shape OW_AHLAT_KUMBET
+    # A Seljuk tomb of Ahlat: a many-sided drum of red-brown tuff on a square plinth under a pointed stone cone.
+    box 0 0.9 0 4.4 1.4 4.4 8A5A48
+    tbox 0 2.2 0 4.2 4.2 0 3.4 0 3.5 3.5 9A6450
+    cyl 0 3.4 0 3.7 3.7 7.4 12 A86C52
+    cyl 0 9.6 0 3.95 3.95 0.55 12 B88066
+    cyl 0 10.8 0 3.9 3.9 0.45 12 8A5040
+    spire 0 11.2 0 4.0 6.4 12 9A5E48
+    box 3.72 5.2 0 0.14 1.9 1.0 6A3A2C
+    box 3.8 4.8 0 0.1 1.4 0.6 2A1C18
+    box 3.78 7.4 0 0.18 0.25 1.4 C08A70
+    cyl 0 8.6 0 3.76 3.76 0.2 12 B88066
+
+shape OW_VAN_ROCK
+    # The long rock of the old fortress at Van: a sheer tan ridge with walls of stone and mud brick along its crest.
+    tbox 0 -3 0 9 40 -1 13 -2 4 33 A08662
+    tbox -1 9 -18 4 12 -2 19 -18 2.6 8 AC926C
+    tbox -1 9 14 4 11 -2 16 14 2.6 8 947C5C
+    blob 6 2 -26 5 5 9 9A8260 0.95
+    blob 6 1 12 5 4 11 8E7858 0.95
+    box -1 14 -2 2.4 1.2 12 C0A478
+    merlons 1.4 15.2 -14 1.4 15.2 10 0.25 C0A478
+    box -2 20 -18 2 1.2 7 C8AC80
+    merlons 0 21.2 -25 0 21.2 -11 0.25 C8AC80
+    box -2 17 15 2 1.2 7 B89C74
+    merlons 0 18.2 8 0 18.2 22 0.25 B89C74
+    cyl -2 19 2 2.2 2.0 5 10 C8AC80
+    merlons -2 24 0 -2 24 4 0.3 C8AC80
+    box 5.2 7 -6 0.1 1.4 0.9 3A2E24
+
+shape OW_AHLAT_STONES
+    # Tall old gravestones of red-brown tuff, carved all over, leaning among the grass.
+    home place:LAKE_VAN | 0.0133 8 28 | country
+    box 0 1.3 -1.6 0.18 1.3 0.42 9A6450
+    tbox 0 2.6 -1.6 0.18 0.42 0 3.0 -1.6 0.12 0.16 9A6450
+    box 0.2 1.3 -1.6 0.02 1.0 0.28 B07860
+    box -0.2 1.0 0 0.16 1.0 0.36 8A5848
+    tbox -0.2 2.0 0 0.16 0.36 -0.2 2.35 0 0.1 0.12 8A5848
+    box 0.1 1.5 1.5 0.18 1.5 0.45 A87058
+    tbox 0.1 3.0 1.5 0.18 0.45 0.1 3.45 1.5 0.12 0.15 A87058
+    box 0.3 1.6 1.5 0.02 1.1 0.3 8A5444
+    box 0.8 0.2 0 0.7 0.2 2.3 8A6254
+
+shape OW_VAN_CATS
+    # The white cats of Van on a garden wall.
+    home place:LAKE_VAN | 0.0152 7 16 | country
+    box 0 0.45 0 0.25 0.45 1.8 A8947A
+    box 0 0.95 0 0.3 0.06 1.85 8A7862
+    animal whitecat 0 1.01 -0.8 0 sit scale 1.35
+    animal whitecat 0 1.01 0.5 40 lie scale 1.3
+    animal whitecat 0.7 0 1.6 -30 walk scale 1.25
+
+shape OW_DUNG_STACK
+    # The winter's fuel and fodder: a neat dome of dried dung cakes beside a heap of hay.
+    home place:LAKE_VAN | 0.0152 9 30 | country
+    dome 0 0 -0.8 1.2 1.7 5A4632
+    repeat 5 0 0 0.45
+    cyl 1.3 0 -1.6 0.22 0.22 0.12 7 6A5238
+    repeat 4 0 0 0.45
+    cyl 1.25 0.12 -1.35 0.22 0.22 0.12 7 5A4430
+    dome -0.3 0 1.9 1.6 2.3 C0A458
+    tube -0.3 2.2 1.9 -0.3 2.9 1.9 0.05 4 6A5238
+    person 1.4 0 0.9 -20 bend woman full longdress 7A3A50 hat scarf E8E0D0
+
+shape OW_UCHISAR
+    # The castle rock of Uchisar: a great cone of pale tuff riddled with the windows and doors of rooms cut into it.
+    tbox 0 -3 0 13 16 -1 12 0 9 11 C8AC88
+    tbox -1 12 -1 9 11 -2 24 -2 5 6 D2B692
+    tbox -2 24 -2 5 6 -3 33 -2 2.4 3 C4A886
+    tbox -2 6 14 5 5 -3 22 13 1.6 2 BCA07C
+    tbox 2 2 -15 5 5 1 18 -15 1.8 2 CCB08C
+    blob -3 33 -3 2.6 2.2 3 B89C7A 0.9
+    casements 11.9 2 -10 0 1 20 7 7 2 0.9 1.2 4A3628
+    casements 8.9 11 -6 0 1 12 8 4 3 0.8 1.1 4A3628
+    casements 4.9 24 -5 0 1 7 6 3 2 0.7 1.0 4A3628
+    box 12.6 1.2 4 0.3 1.3 1.1 3A2A1E
+    blob 9 1 12 4 3 6 BEA27E 0.9
+    blob 10 0.5 -9 3 2.4 5 C4A882 0.9
+
+shape OW_PIGEON_TOWER
+    # A cone of tuff with dovecotes cut high into it, their little doorways painted round with white and red signs.
+    home place:CAPPADOCIA | 0.018 10 38 | country
+    tbox 0 -0.3 0 2.2 2.6 -0.3 5.2 0 1.0 1.2 CCB08C
+    spire -0.3 5.2 0 1.5 2.6 8 BCA07A
+    box 1.66 2.7 -0.8 0.06 0.5 0.55 F0E8D8
+    box 1.73 2.7 -0.8 0.02 0.3 0.12 3A2A1E
+    box 1.73 2.7 -1.05 0.02 0.22 0.07 3A2A1E
+    box 1.5 3.5 0.7 0.08 0.45 0.5 F0E8D8
+    box 1.59 3.5 0.7 0.02 0.25 0.1 3A2A1E
+    box 1.53 3.05 0.7 0.07 0.07 0.55 A8402C
+    box 1.9 1.0 0.3 0.1 0.9 0.45 3A2A1E
+    animal pigeon 1.9 3.25 -0.8 0 perch scale 1.4
+    animal pigeon -0.3 7.9 0 90 fly scale 1.4
+
+shape OW_POT_TREE
+    # A dead tree hung with the red pots of the potters of Avanos, more of them standing round its foot.
+    home place:CAPPADOCIA | 0.0133 7 20 | country
+    tube 0 0 0 0 2.6 0 0.14 6 7A6450
+    tube 0 1.8 0 0.2 3.3 -1.1 0.07 5 7A6450
+    tube 0 2.2 0 -0.1 3.6 0.9 0.07 5 7A6450
+    tube 0 1.4 0 0.4 2.2 1.1 0.06 5 7A6450
+    blob 0.2 2.9 -1.1 0.2 0.26 0.2 B8603C plain
+    blob -0.1 3.2 0.9 0.18 0.24 0.18 A85434 plain
+    blob 0.4 1.8 1.1 0.22 0.28 0.22 C06C44 plain
+    blob 0.15 2.3 -0.55 0.16 0.2 0.16 B8603C plain
+    repeat 4 0 0 0.6
+    cyl 0.8 0 -1.0 0.24 0.13 0.5 8 B8603C
+    repeat 3 0 0 0.6
+    cyl 0.45 0 -0.7 0.1 0.2 0.28 8 A85434
+
+shape OW_PUMPKIN_SEEDS
+    # Pumpkins split in the field, the white seeds spread on a cloth to dry.
+    home place:CAPPADOCIA | 0.0152 9 26 | country
+    box -0.4 0.03 0 1.4 0.03 2.2 3A6A9A
+    box -0.4 0.08 0 1.15 0.03 1.95 E8E0C0
+    repeat 5 0 0 0.8
+    blob 1.6 0.22 -1.6 0.3 0.24 0.3 D8B838 plain
+    repeat 4 0 0 0.85
+    blob 2.2 0.2 -1.1 0.26 0.2 0.26 C8A428 plain
+    blob -2.1 0.2 0.6 0.28 0.22 0.28 9AA038 plain
+    person -1.2 0 1.6 0 squat woman full longdress 4A5A6A hat scarf E8E0D0
+
+shape OW_BALLOON_TRAILER
+    # A crew's pickup with the great wicker basket on its trailer and the envelope rolled beside it.
+    home place:CAPPADOCIA | 0.0057 7 14 | country
+    carbody pickup E8E8E4
+    box 0 0.55 -4.3 0.9 0.1 1.5 4A4A4E
+    tyre -0.95 0.4 -4.3 0.4 0.3
+    tyre 0.95 0.4 -4.3 0.4 0.3
+    box 0 1.28 -4.3 0.75 0.6 1.2 A8743C
+    box 0 1.9 -4.3 0.8 0.08 1.25 6A3A24
+    tube 0 0.55 -2.8 0 0.65 -2.3 0.05 4 3A3A3A
+    tube 1.9 0.35 -1.5 1.9 0.35 1.2 0.35 8 C83A30
+
+shape OW_HIERA_THEATRE
+    # The theatre of Hierapolis on its hillside: tiers of pale seats in a half round and the columns of the stage front.
+    repeat 6 -2.2 1.4 0
+    box 2 0.2 0 1.2 0.9 11 D8CCB0
+    repeat 6 -2.0 1.4 -0.6
+    box 3 0.2 14 1.1 0.9 4.2 CCC0A4
+    repeat 6 -2.0 1.4 0.6
+    box 3 0.2 -14 1.1 0.9 4.2 CCC0A4
+    tbox -13 -2 0 3 20 -14 9 0 2 17 B8AC90
+    box 13 0.2 0 2 0.6 12 C8BCA0
+    repeat 8 0 0 3
+    cyl 13 0.8 -10.5 0.34 0.3 4.6 8 E4DAC4
+    box 13 5.7 -6 0.6 0.35 5.4 E4DAC4
+    box 13 5.7 7.5 0.6 0.35 3.6 E4DAC4
+    box 13.4 2.2 -13.4 0.9 2.6 1.2 C8BCA0
+    box 13.4 1.7 13.4 0.9 2.1 1.2 C8BCA0
+
+shape OW_DOMITIAN_GATE
+    # The Roman gate of Hierapolis: three arches of travertine between two round towers.
+    cyl 0 -0.5 -10 3.2 3.0 9.5 14 C8B898
+    cyl 0 -0.5 10 3.2 3.0 9.5 14 C8B898
+    box 0 2.6 -6.5 1.4 3.0 0.7 D4C4A4
+    box 0 2.6 -2.2 1.4 3.0 0.8 D4C4A4
+    box 0 2.6 2.2 1.4 3.0 0.8 D4C4A4
+    box 0 2.6 6.5 1.4 3.0 0.7 D4C4A4
+    box 0 6.7 0 1.45 1.1 7.2 D4C4A4
+    repeat 3 0 0 4.35
+    dome 1.3 4.2 -4.35 1.45 1.5 5A4A38
+    box 0 8.0 0 1.6 0.25 7.3 B8A888
+    box -0.2 8.6 -4 1.1 0.4 2 CCBC9C
+    merlons 0 9 -11 0 9 -9 1.6 C8B898
+    merlons 0 9 9 0 9 11 1.6 C8B898
+
+shape OW_SARCOPHAGUS_HIERA
+    # A stone coffin of the old city of the dead on its plinth, the heavy lid pushed askew.
+    home place:PAMUKKALE | 0.0152 9 30 | country
+    box 0 0.3 0 1.0 0.3 1.8 B8AC90
+    box 0 1.05 0 0.75 0.45 1.45 CCBEA0
+    box 0.77 1.05 0 0.02 0.25 0.9 B0A284
+    gable 0.15 1.5 0.1 0.85 1.55 0.45 0.05 C4B696 C4B696
+    box 0.15 1.55 0.1 0.86 0.08 1.56 C4B696
+    box 1.4 0.2 1.9 0.45 0.2 0.55 CCBEA0
+    cyl -0.4 0 -2.4 0.3 0.3 0.8 8 D4C6A8
+
+shape OW_DENIZLI_ROOSTER
+    # The long-crowing rooster of Denizli as a painted statue on a plinth, two live ones at its foot.
+    home place:PAMUKKALE | 0.0076 7 14 | country
+    box 0 0.6 0 0.7 0.6 0.8 E8E4D8
+    box 0.72 0.7 0 0.02 0.25 0.55 3A6A8A
+    animal rooster 0 1.2 0 90 stand scale 4.2
+    animal rooster 1.3 0 1.2 30 stand scale 1.2
+    animal hen 1.1 0 -1.2 -60 graze scale 1.2
+
+shape OW_TOWEL_STALL
+    # A stall of the towel weavers: striped cloths in red, blue, sand and green hung from poles.
+    home place:PAMUKKALE | 0.0133 7 16 | country
+    tube 0 0 -2 0 2.5 -2 0.05 5 6A5238
+    tube 0 0 2 0 2.5 2 0.05 5 6A5238
+    tube 0 2.45 -2 0 2.45 2 0.04 5 6A5238
+    box 0.04 1.6 -1.5 0.03 0.8 0.36 C84A38
+    box 0.04 1.55 -0.7 0.03 0.85 0.36 E8DCC0
+    box 0.04 1.65 0.1 0.03 0.75 0.36 3A7A9A
+    box 0.04 1.55 0.9 0.03 0.85 0.36 6A8A50
+    box 0.04 1.62 1.65 0.03 0.78 0.3 D8A040
+    repeat 5 0 0 0.8
+    box 0.08 1.1 -1.5 0.01 0.08 0.36 F4F0E8
+    box 0.9 0.45 0 0.45 0.45 1.4 9A744C
+    box 0.9 0.98 -0.7 0.35 0.08 0.45 3A7A9A
+    box 0.9 1.02 0.5 0.35 0.12 0.45 C84A38
+    person -0.7 0 1.3 0 stand man top shirt E0DCD0 bottom trousers 3A3A40
+
+shape OW_LYCIAN_CLIFF
+    # A cliff of honey-coloured rock with the temple fronts of Lycian tombs cut into it, columns and pediments high above the road.
+    tbox -4 -3 0 6 18 -5 24 0 4 14 B08E64
+    tbox -4 -3 -20 5 8 -5 17 -19 3 5 A68660
+    tbox -4 -3 21 5 9 -5 19 20 3 6 BC9A6E
+    box 1.3 12.5 -6 0.2 3.4 2.8 4A3828
+    repeat 2 0 0 3.2
+    cyl 1.9 9.4 -7.6 0.35 0.3 5.6 8 D0B084
+    box 1.9 15.3 -6 0.55 0.3 3.1 D0B084
+    gable 1.6 15.6 -6 0.7 3.2 1.4 0.1 D0B084 D0B084
+    box 1.6 9.2 -6 0.7 0.25 3.1 C4A478
+    box 1.2 10 5 0.2 2.6 2.2 4A3828
+    repeat 2 0 0 2.4
+    cyl 1.7 7.6 3.8 0.28 0.24 4.4 8 D0B084
+    box 1.7 12.2 5 0.45 0.25 2.5 D0B084
+    gable 1.4 12.45 5 0.6 2.6 1.1 0.1 D0B084 D0B084
+    box 1.7 4.5 13 0.15 1.3 0.9 4A3828
+    box 2.0 6 13 0.35 0.2 1.3 D0B084
+    box 1.7 4 -15 0.15 1.2 0.8 4A3828
+    blob -3 24 -8 4 2.5 6 4A6A34 0.7
+    blob -4 23 10 4 2.2 7 56723A 0.7
+    blob 4 1 10 3 2.6 5 5A7A38 0.6
+    blob 4 1 -13 3 2.2 4 4A6A30 0.6
+
+shape OW_LYCIAN_SARCOPHAGUS
+    # A Lycian tomb chest standing free: a tall base, the coffin and its lid like an upturned boat with a ridge.
+    home place:LYCIAN_COAST | 0.0152 9 30 | country
+    box 0 0.5 0 1.2 0.6 1.8 A89470
+    box 0 1.6 0 0.95 0.5 1.5 B8A47E
+    box 0 2.2 0 1.1 0.12 1.65 A8946E
+    tbox 0 2.3 0 1.0 1.55 0 3.1 0 0.8 1.55 BCA882
+    tbox 0 3.1 0 0.8 1.55 0 3.6 0 0.15 1.55 BCA882
+    box 0 3.7 0 0.1 0.15 1.6 A8946E
+    box 0 2.7 1.58 0.45 0.3 0.04 7A6648
+    blob 1.2 0.3 -2.2 0.6 0.45 0.7 8A7A5A 0.9
+
+shape OW_ORANGE_STALL
+    # A juice stall under an umbrella: a mound of oranges and pomegranates and the hand press.
+    home place:LYCIAN_COAST | 0.0133 7 15 | country
+    box 0 0.45 0 0.55 0.45 1.3 3A6A9A
+    box 0 0.93 0 0.6 0.04 1.35 E8E4D8
+    blob 0 1.15 -0.7 0.4 0.3 0.5 E8881C plain
+    blob 0.1 1.1 0.1 0.3 0.22 0.35 B02A28 plain
+    box 0 1.15 0.8 0.15 0.2 0.15 B8BCC0 shiny
+    tube -0.1 1.35 0.8 0.3 1.6 0.8 0.03 4 6A6A70 shiny
+    tube -0.7 0 0 -0.7 2.5 0 0.04 5 D8D8D8
+    spire -0.7 2.3 0 1.7 0.6 10 E86A28
+    box 1.0 0.25 -1.7 0.3 0.25 0.35 9A744C
+    blob 1.0 0.58 -1.7 0.26 0.14 0.3 E8881C plain
+    person -0.8 0 0.7 0 stand man top tshirt F0ECE0 apron 2A4A6A
+
+shape OW_TURTLE_BOARD
+    # A painted board for the loggerhead turtles that nest on these beaches, a great turtle of sheet metal above it.
+    home place:LYCIAN_COAST | 0.0076 7 12 | country
+    box 0 0.9 -0.9 0.06 0.9 0.06 6A5238
+    box 0 0.9 0.9 0.06 0.9 0.06 6A5238
+    box 0 1.45 0 0.05 0.55 1.3 2A6A8A
+    text 0.08 1.6 0 0.24 F4F0E0 CARETTA
+    text 0.08 1.22 0 0.17 F4F0E0 SLOW - TURTLES
+    quad 0.06 2.1 -0.3 0.06 2.1 0.3 0.06 2.45 0.55 0.06 2.45 -0.55 9A6A38
+    quad 0.06 2.45 -0.55 0.06 2.45 0.55 0.06 2.85 0.3 0.06 2.85 -0.3 AE7A40
+    quad 0.07 2.45 0.6 0.07 2.45 0.95 0.07 2.75 0.9 0.07 2.75 0.6 C8A060
+    tube 0 2.6 0.35 0 2.95 0.85 0.08 5 C8A060
+    tube 0 2.25 0.35 0 1.98 0.8 0.08 5 C8A060
+    tube 0 2.6 -0.4 0 2.8 -0.75 0.07 5 C8A060
+
+shape OW_CAROB_GOATS
+    # Black goats under a carob, one up on the rock for the leaves.
+    home place:LYCIAN_COAST | 0.0133 10 34 | country
+    tube 0 0 0 0.1 1.8 0.2 0.3 6 6A5440
+    blob 0 3.0 0 2.2 1.5 2.4 3A5A28 0.7
+    blob 0.8 0.4 1.6 1.0 0.8 1.1 A09478 0.95
+    animal goat 0.8 1.1 1.6 30 stand coat 2A2422
+    animal goat 1.4 0 -1.2 -40 graze coat 3A2E28
+    animal goat -0.4 0 -2.2 90 stand coat 241E1C
+
+shape OW_ARTEMIS_COLUMN
+    # The one column that stands of the temple of Artemis, pieced from old drums, a stork's nest on its head.
+    box 0 0 0 5 0.7 7 B8AC90
+    box 0.5 0.9 0 2.4 0.3 2.6 C4B898
+    cyl 0 1.2 0 1.35 1.15 0.7 14 D0C4A4
+    cyl 0 1.9 0 1.05 0.98 4.5 14 D8CCAC
+    cyl 0 6.4 0 0.97 0.92 4.5 14 C8BC9C
+    cyl 0 10.9 0 0.91 0.85 4.5 14 D4C8A8
+    box 0 15.7 0 1.2 0.3 1.2 C4B898
+    cyl 0 16 0 1.4 1.7 0.5 10 6A5238
+    animal stork 0 16.5 0.2 90 stand scale 1.6
+    cyl 2.5 0.7 4 1.0 1.0 1.0 12 CCC0A0
+    cyl -1.5 0.7 -4.5 1.05 1.05 0.8 12 C4B898
+    box 3 1.0 -3 0.8 0.4 1.3 C8BC9C
+    blob 4 0.6 2 0.9 0.5 1.4 7A9A48 0.6
+
+shape OW_SHOW_CAMEL
+    # A wrestling camel of the Aegean in its finery: a saddle cloth sewn with colour, tassels and bells, led by its owner.
+    home place:EPHESUS | 0.0095 9 24 | country
+    animal camel 0 0 0 90 stand
+    box 0 1.75 -0.15 0.46 0.3 0.6 B82A30
+    box 0 1.55 -0.15 0.48 0.06 0.62 E8C040
+    box 0 2.08 -0.15 0.3 0.05 0.4 2A6A4A
+    blob 0.47 1.3 -0.6 0.07 0.16 0.07 2A5AA8 plain
+    blob 0.47 1.3 -0.15 0.07 0.16 0.07 D83A30 plain
+    blob 0.47 1.3 0.3 0.07 0.16 0.07 E8C040 plain
+    blob 0 2.45 1.35 0.12 0.18 0.12 D83A30 plain
+    person 0.8 0 1.6 90 stand man top jacket 3A3228 bottom trousers 2A2A2A hat flatcap 4A4238 neckscarf C83028 carry stick
+
+shape OW_PEACH_STALL
+    # Peaches and figs sold from crates under a reed shade by the road.
+    home place:EPHESUS | 0.0133 7 15 | country
+    tube -0.8 0 -1.5 -0.8 2.1 -1.5 0.05 5 6A5238
+    tube -0.8 0 1.5 -0.8 2.1 1.5 0.05 5 6A5238
+    tube 0.8 0 -1.5 0.8 1.9 -1.5 0.05 5 6A5238
+    tube 0.8 0 1.5 0.8 1.9 1.5 0.05 5 6A5238
+    quad -1.0 2.15 -1.75 1.1 1.9 -1.75 1.1 1.9 1.75 -1.0 2.15 1.75 C0A464
+    repeat 4 0 0 0.75
+    box 0.3 0.55 -1.1 0.45 0.16 0.32 9A744C
+    repeat 2 0 0 0.75
+    blob 0.3 0.78 -1.1 0.38 0.14 0.27 E88A48 plain
+    repeat 2 0 0 0.75
+    blob 0.3 0.78 0.4 0.38 0.14 0.27 5A3A5A plain
+    box 0.3 0.2 0 0.4 0.2 1.4 7A5A3A
+    person -0.5 0 0 0 sit woman full longdress 3A5A4A hat scarf D8C8A0
+
+shape OW_CAPITAL_CAT
+    # A fallen marble capital and drums in the grass with a cat asleep on top.
+    home place:EPHESUS | 0.0171 8 28 | country
+    box 0 0.35 0 0.8 0.35 0.8 D8D0BC
+    box 0 0.82 0 0.95 0.12 0.95 E0D8C4
+    cyl 0.92 0.72 -0.75 0.22 0.22 0.3 8 D8D0BC
+    cyl 0.92 0.72 0.75 0.22 0.22 0.3 8 D8D0BC
+    cyl -0.3 0 1.9 0.6 0.6 0.55 12 D0C8B4
+    tube 0.2 0.45 -2.8 0.6 0.45 -1.4 0.45 10 D4CCB8
+    animal gingercat -0.1 0.94 0 40 lie scale 1.35
+    blob 0.9 0.25 1.0 0.4 0.35 0.45 8A9A48 0.6
+
+shape OW_MILECASTLE
+    # A milecastle against the Wall: a square of low grey walls with a gate to the north and the Wall running off on either side to its broken ends.
+    box -4 0.6 0 0.9 1.6 17 9A9484
+    box -4 2.3 0 1.0 0.12 17 7A7468
+    box 5 0.3 -7 0.7 1.2 0.8 8A8476
+    box 0.5 0.6 -7.5 4.8 1.5 0.8 9A9484
+    box 0.5 0.6 7.5 4.8 1.5 0.8 9A9484
+    box 5 0.6 -4.5 0.8 1.5 3.4 9A9484
+    box 5 0.6 4.5 0.8 1.5 3.4 9A9484
+    box -4 2.6 -2.2 1.0 1.0 0.7 A8A290
+    box -4 2.6 2.2 1.0 1.0 0.7 A8A290
+    box 0 0.2 -3 2.5 0.35 0.3 8A8476
+    box 0 0.2 3 2.5 0.35 0.3 8A8476
+    tbox -4 -0.5 -19 0.9 2 -4 0.6 -19 0.6 0.7 8A8476
+    tbox -4 -0.5 19 0.9 2 -4 0.8 19 0.6 0.7 8A8476
+    blob -3.6 2.4 8 0.9 0.2 2 6A8A3C plain
+    blob 1 0.1 0 2 0.3 3 6A8A40 plain
+
+shape OW_STELL
+    # A stell: a round drystone ring on the open hill where the sheep stand out of the weather.
+    home place:HADRIANS_WALL | 0.0114 12 36 | country
+    ring 18 2.6
+    box 0 0.6 0 0.3 0.75 0.5 8A8478
+    ring 18 2.6
+    box 0 1.42 0 0.36 0.1 0.5 6E6A60
+    animal sheep 0.3 0 -0.6 30 stand
+    animal sheep -0.7 0 0.8 200 lie
+
+shape OW_ROMAN_STONE
+    # A weathered Roman milestone and a small altar stone beside it.
+    home place:HADRIANS_WALL | 0.0114 8 20 | country
+    cyl 0 0 -0.6 0.34 0.28 1.75 10 A89C84
+    dome 0 1.75 -0.6 0.28 0.14 A89C84
+    box 0.32 1.2 -0.6 0.02 0.35 0.16 8A7E68
+    box 0 0.12 0.8 0.35 0.12 0.35 8A8070
+    box 0 0.62 0.8 0.24 0.4 0.24 A09478
+    box 0 1.1 0.8 0.34 0.1 0.34 B0A488
+    cyl 0 1.2 0.8 0.13 0.13 0.08 8 8A7E68
+
+shape OW_CHILLINGHAM
+    # The wild white cattle of the northern parks, horned and shaggy.
+    home place:HADRIANS_WALL | 0.0133 14 40 | country
+    animal highland 0 0 -1.2 40 graze scale 0.82 coat EEEAE0 D8CCB8 horns 3A3430
+    animal highland -1.0 0 1.6 -70 stand scale 0.78 coat F0ECE4 E0D8C8 horns 3A3430
+
+shape OW_WALL_WALKERS
+    # Two walkers of the Wall path with their packs beside a waymark with its acorn.
+    home place:HADRIANS_WALL | 0.0114 6 12 | country
+    box 0 0.6 0 0.08 0.6 0.08 7A5A38
+    box 0.1 1.05 0 0.02 0.1 0.08 F0ECE0
+    person -0.2 0 1.0 80 walk man top jacket C83A28 bottom trousers 3A3A3A hat beanie 2A2A2A carry backpack
+    person 0.3 0 1.9 90 walk woman top jacket 2A6A8A bottom trousers 4A4438 long hair 6A4A2A carry backpack
+
+shape OW_CASTLERIGG
+    # The stone circle on its level field among the fells: thirty odd grey stones, some as tall as a child, some as a man.
+    ring 16 11
+    tbox 0 -0.3 0 0.45 0.7 0 1.4 0 0.25 0.4 7A7A74
+    ring 9 11.2 13
+    tbox 0 -0.3 0 0.5 0.55 0.1 2.2 0.1 0.2 0.3 6E7068
+    ring 5 7 40
+    blob 0 0.3 0 0.5 0.6 0.7 84847C 0.9
+    tbox 11 -0.3 -1.8 0.45 0.55 11 2.5 -1.8 0.25 0.3 70706A
+    tbox 11 -0.3 1.8 0.45 0.55 11 2.4 1.8 0.25 0.3 787872
+
+shape OW_BRIDGE_HOUSE
+    # The tiny slate house built on a stone arch over the beck, one room above another.
+    box 0 0.02 0 9 0.05 1.8 4A6A7A water
+    box 0 0.9 -2.7 2.2 1.3 1.1 7A766C
+    box 0 0.9 2.7 2.2 1.3 1.1 7A766C
+    tube 2.15 0.6 -1.8 2.15 2.0 -0.7 0.3 5 8A867A
+    tube 2.15 2.0 -0.7 2.15 2.0 0.7 0.3 5 8A867A
+    tube 2.15 2.0 0.7 2.15 0.6 1.8 0.3 5 8A867A
+    box 0 2.45 0 2.2 0.3 3.8 7E7A70
+    box 0 4.6 0 1.9 1.9 3.0 8A867C
+    casements 1.92 3.0 -2.6 0 1 5.2 3.3 2 2 0.7 0.8 E8E4D8 sill 6A665E
+    gable 0 6.5 0 1.9 3.0 1.6 0.3 4A4E58 8A867C
+    box -0.6 8.0 2.4 0.3 0.6 0.35 7A766C
+    repeat 6 0 0.4 -0.3
+    box 2.6 0.15 6 0.45 0.15 0.3 8A867A
+    blob 3 0.6 -6 1.0 0.8 1.4 4A7A34 0.6
+    blob -3 1.4 7 1.6 1.6 1.8 3E6A2E 0.6
+
+shape OW_HERDWICKS
+    # Herdwick sheep of the fells: grey fleeces and white faces.
+    home place:LAKE_DISTRICT | 0.018 8 30 | country
+    animal sheep -0.4 0 -1.4 30 stand coat 96979E E8E4DC
+    animal sheep 0.6 0 0.4 -80 graze coat 84848C E4E0D8
+    animal sheep -1.2 0 1.8 160 lie coat A0A0A8 ECE8E0
+
+shape OW_SLATE_FENCE
+    # A fence of upright slate slabs set edge to edge, as the quarry villages make them.
+    home place:LAKE_DISTRICT | 0.018 7 18 | country
+    repeat 8 0 0 1.04
+    tbox 0 -0.1 -3.64 0.07 0.34 0 1.25 -3.64 0.05 0.3 4A525C
+    repeat 7 0 0 1.04
+    tbox 0 -0.1 -3.12 0.06 0.2 0 1.05 -3.12 0.04 0.16 5A626A
+    blob 0.4 0.15 3.2 0.45 0.3 0.6 4A6A30 0.5
+
+shape OW_SUMMIT_CAIRN
+    # A fell walkers' cairn of slate and a walker with a map resting by it.
+    home place:LAKE_DISTRICT | 0.0114 9 30 | country
+    blob 0 0.25 0 1.0 0.5 1.0 6A6E70 0.9
+    blob 0 0.75 0 0.7 0.35 0.7 767A7C 0.9
+    blob 0 1.15 0 0.45 0.3 0.45 62666A 0.9
+    blob 0 1.5 0 0.26 0.22 0.26 7E8284 0.9
+    person 1.1 0 1.0 0 sit woman top jacket D8562A bottom trousers 2E3440 hat beanie 2A5A4A
+
+shape OW_MALHAM_COVE
+    # Malham Cove: a great curving wall of pale limestone streaked dark where the water once fell.
+    tbox -5 -3 0 6 14 -6 30 0 4 13 B4B2A8
+    tbox -1 -3 -18 5 7 -2.5 29 -18 4 6 AAA89E
+    tbox -1 -3 18 5 7 -2.5 29 18 4 6 BEBCB2
+    tbox 3 -3 -29 4 6 2 24 -29 3 5 A4A298
+    tbox 3 -3 29 4 6 2 22 29 3 5 B0AEA4
+    quad 1.0 4 -3 1.0 4 -0.5 -1.8 30 -1 -1.8 30 -2.2 6E6C64
+    quad 1.0 8 4 1.0 8 5.4 -1.7 30 6 -1.7 30 5 7A7870
+    box -0.6 14 0 0.2 0.3 12 8A887E
+    blob -6 31 -8 5 1.4 9 5A8A3A plain
+    blob -6 31 10 5 1.4 9 6A9444 plain
+    blob -3 30 -22 4 1.6 5 4A7A30 0.6
+    blob 5 1 -12 3 2.6 4 3E6A2C 0.6
+    blob 5 0.8 10 2.6 2.0 4 4A7632 0.6
+
+shape OW_SWALEDALES
+    # Swaledale sheep: black faces with pale muzzles, curled horns, long off-white fleece.
+    home place:YORKSHIRE_DALES | 0.018 8 30 | country
+    animal sheep -0.3 0 -1.3 50 graze coat E4E0D4 2A2624 horns 8A7A5A
+    animal sheep 0.5 0 0.5 -40 stand coat DCD8CC 241E1C horns 8A7A5A
+    animal lamb 1.1 0 1.2 -70 stand coat ECE8DC 2A2624
+
+shape OW_SQUEEZE_STILE
+    # A drystone wall with a narrow squeeze stile and its stone steps, a walker edging through.
+    home place:YORKSHIRE_DALES | 0.0133 7 20 | country
+    box 0 0.6 -2.6 0.35 0.65 2.2 9A968A
+    box 0 0.6 2.6 0.35 0.65 2.2 9A968A
+    box 0 1.32 -2.6 0.42 0.09 2.2 7E7A70
+    box 0 1.32 2.6 0.42 0.09 2.2 7E7A70
+    box 0 0.75 -0.3 0.2 0.8 0.09 B0AC9E
+    box 0 0.75 0.3 0.2 0.8 0.09 B0AC9E
+    box 0.45 0.12 0 0.3 0.12 0.45 8A867A
+    person -0.3 0 0 0 walk man top jacket 2A5A8A bottom trousers 4A4A3A hat cap 3A3A3A carry backpack
+
+shape OW_LIMESTONE_PAVEMENT
+    # Limestone pavement: flat pale blocks split by deep cracks with ferns in them and a bent thorn.
+    home place:YORKSHIRE_DALES | 0.0152 9 34 | country
+    box -1.1 0.12 -2.0 0.9 0.22 1.2 BAB8AE
+    box 0.9 0.1 -1.8 0.85 0.2 1.4 C2C0B6
+    box -1.0 0.14 0.6 1.0 0.24 1.1 B2B0A6
+    box 1.0 0.11 0.9 0.8 0.21 1.0 BCBAB0
+    box -0.6 0.1 2.8 1.2 0.2 0.8 C4C2B8
+    box 1.4 0.09 2.7 0.55 0.19 0.75 B6B4AA
+    blob -0.05 0.25 -0.5 0.12 0.18 0.5 4A7A30 plain
+    tube -1.6 0.3 -0.7 -1.3 1.5 -0.3 0.09 5 5A4A38
+    blob -0.8 1.9 0.3 0.6 0.45 1.1 4E6E30 0.7
+
+shape OW_PEVERIL_KEEP
+    # A Norman keep on its knoll: a square roofless tower of grey stone with a stretch of ward wall ending in ruin.
+    tbox 0 -3 0 13 17 0 6 0 7 10 6E7E46
+    box -1 12 0 4.2 6.2 4.6 A49C88
+    tbox -1 18.2 -2.8 4.2 1.8 -1 20.4 -3.2 3.6 0.8 A49C88
+    box -1 18.8 3 4.2 0.7 1.6 9A927E
+    box 3.25 12 -1.8 0.06 1.2 0.45 2E2A26
+    box 3.25 15.5 1.6 0.06 0.9 0.4 2E2A26
+    box 3.25 7.6 1.2 0.06 1.3 0.7 2E2A26
+    box 3.3 11.9 3.9 0.12 6 0.35 B4AC98
+    box 3.3 11.9 -3.9 0.12 6 0.35 B4AC98
+    tbox 2 5 9 0.7 3.4 2 8.4 8 0.5 2.4 948C78
+    tbox 3 3.5 -10 0.7 3 3 6 -10.5 0.5 1.6 948C78
+    blob 4 2 -13 3 2.4 4 4A6A2E 0.6
+
+shape OW_MAGPIE_MINE
+    # The old lead mine on the moor: a tall engine house of grey stone, its round chimney, and the steel headframe over the shaft.
+    box 0 -1.3 0 7 1.5 10 6E6658
+    box 0 5.2 -2 3.4 5 4 9A9280
+    gable 0 10.2 -2 3.4 4 2.4 0.2 5A5A60 9A9280
+    box 3.45 3 -2 0.06 1.6 0.8 3A3028
+    box 3.45 7.6 -3.6 0.06 1.0 0.55 2E2A26
+    box 3.45 7.6 -0.4 0.06 1.0 0.55 2E2A26
+    cyl -2 0 -9 1.5 1.0 13 10 8E8674
+    cyl -2 13 -9 1.15 1.15 0.4 10 6A6256
+    tube -1.6 0 5 0 10 7 0.18 5 4A4A50
+    tube 1.6 0 5 0 10 7 0.18 5 4A4A50
+    tube -1.6 0 9 0 10 7 0.18 5 4A4A50
+    tube 1.6 0 9 0 10 7 0.18 5 4A4A50
+    hoop 0 10.6 7 1.1 0.1 10 3A3A40
+    tube 0 0 -12 0 0 0 0.1 3 6E6658
+    box 1 1.2 12 0.3 1.2 3 8A8270
+
+shape OW_MILLSTONES
+    # Millstones of gritstone left where they were cut, leaning against one another in the bracken.
+    home place:PEAK_DISTRICT | 0.0152 8 26 | country
+    tube -0.25 0.85 -0.9 0.1 0.9 -0.9 0.9 14 A89878
+    tube 0.11 0.9 -0.9 0.14 0.9 -0.9 0.2 8 4A4034
+    tube -0.55 0.7 0.5 -0.25 0.75 0.5 0.75 14 988868
+    tube -0.24 0.75 0.5 -0.21 0.75 0.5 0.16 8 4A4034
+    cyl 0.6 0 1.6 0.8 0.8 0.3 14 A09070
+    cyl 0.6 0.3 1.6 0.18 0.18 0.03 8 4A4034
+    blob -0.9 0.3 -2.0 0.8 0.6 0.9 9A6A32 0.6
+    blob -0.8 0.3 2.6 0.7 0.5 0.8 A87838 0.6
+
+shape OW_WELL_DRESSING
+    # A dressed well: a tall board in a wooden frame with a picture made of petals, over a stone trough.
+    home place:PEAK_DISTRICT | 0.0076 7 14 | country
+    box -0.2 1.5 0 0.08 1.2 1.15 6A4A30
+    box -0.1 1.55 0 0.03 1.0 0.95 2A4A8A
+    box -0.06 1.0 0 0.02 0.42 0.95 3A7A38
+    blob -0.04 1.95 0 0.04 0.45 0.45 E8D050 plain
+    blob -0.02 1.95 0 0.04 0.2 0.2 C8303A plain
+    blob -0.03 1.25 -0.55 0.04 0.25 0.25 D84A8A plain
+    blob -0.03 1.25 0.55 0.04 0.25 0.25 E8E4DC plain
+    gable -0.2 2.7 0 0.25 1.2 0.4 0.08 4A3424 6A4A30
+    box 0.4 0.3 0 0.45 0.3 1.3 8A8478
+    box 0.4 0.58 0 0.3 0.05 1.1 4A6A7A water
+
+shape OW_GRIT_TOR
+    # Weathered blocks of gritstone piled like loaves on the moor edge.
+    home place:PEAK_DISTRICT | 0.0133 12 45 | country
+    blob 0 0.7 0 1.8 0.9 2.3 7A6A58 0.7
+    blob -0.2 1.9 -0.4 1.5 0.55 1.7 86745E 0.7
+    blob 0.1 2.75 0 1.1 0.42 1.4 72624E 0.7
+    blob 0.6 0.5 2.6 1.0 0.75 1.0 7E6E5A 0.7
+    blob -0.6 0.3 -2.8 0.8 0.5 0.9 6E6050 0.7
+    blob 1.4 0.25 -1.6 0.7 0.45 0.8 7A4A7A 0.6 plain
+
+shape OW_BOTTLE_KILN
+    # Bottle ovens of the china works by the Severn: brick bellies drawing up into narrow necks, a low brick workshop beside.
+    cyl 0 -0.5 -6 4.6 4.8 5 16 A04E36
+    cyl 0 4.5 -6 4.8 2.2 7 16 AA563C
+    cyl 0 11.5 -6 2.2 1.7 3.6 16 9A4A34
+    cyl 0 14.9 -6 1.9 1.9 0.35 16 6E3628
+    cyl 0 2.4 -6 4.85 4.85 0.22 16 3A3430
+    cyl 0 4.4 -6 4.9 4.9 0.22 16 3A3430
+    box 4.7 1.2 -6 0.15 1.3 0.8 2A1E18
+    cyl -3 -0.5 7 3.4 3.6 4 14 964832
+    cyl -3 3.5 7 3.6 1.6 5 14 A0503A
+    cyl -3 8.5 7 1.6 1.3 2.6 14 8A4230
+    box 0 2.4 15 3.6 2.6 4 A4523A
+    casements 3.62 0.9 11.5 0 1 7 3 3 1 1.3 1.8 E8E4D8 head 7A3A2A
+    gable 0 5 15 3.6 4 2 0.3 4A4A52 A4523A
+
+shape OW_BEDLAM_FURNACES
+    # The old blast furnaces by the river: blocks of dark red brick and sandstone with their black arched mouths, roofless.
+    box 0 -1 0 5 1.2 15 7A5A48
+    tbox -1 0 -7 3.4 4.6 -1 8.6 -7 2.8 4 8A4636
+    tbox -1 0 3 3 3.8 -1 7 3 2.6 3.4 7E4032
+    tbox -2 0 11 2.4 3 -2 5 11 2 2.6 94604C
+    box 2.45 2 -7 0.2 2 1.7 1E1412
+    dome 2.45 4 -7 1.7 0.9 2A1A16
+    box 2.05 1.8 3 0.2 1.8 1.4 1E1412
+    dome 2.05 3.6 3 1.4 0.8 2A1A16
+    box 2.6 4.9 -7 0.25 0.3 2.2 B08A68
+    tbox -2 8.6 -8.5 1.2 1.2 -2 10.4 -9 0.9 0.6 8A4636
+    box -1 7.2 3 2.7 0.2 3.5 B08A68
+    blob 1 0.6 9 1.6 1.0 1.8 4A6A30 0.6
+    blob -3 9 -4 1.0 0.7 1.4 3E5E28 0.6
+
+shape OW_CORACLE
+    # A coracle of the Severn stood to dry, its maker carrying another on his back.
+    home place:IRONBRIDGE | 0.0114 7 20 | country
+    tube -0.5 0.75 -1.0 0.05 0.85 -1.0 0.75 12 2E2A28
+    tube 0.05 0.85 -1.0 0.1 0.86 -1.0 0.6 12 8A6A44
+    tube 0.11 0.86 -1.55 0.11 0.86 -0.45 0.035 4 5A4028
+    tube 0.11 0.3 -1.0 0.11 1.4 -1.0 0.035 4 5A4028
+    dome 0 0.05 1.4 0.75 0.45 33302C
+    tube 0.5 0.1 0.4 0.7 1.3 0.4 0.03 4 9A744C
+    box 0.7 1.45 0.4 0.03 0.22 0.1 9A744C
+    person -0.2 0 2.7 0 stand man top shirt D8D0C0 braces 3A2A20 bottom trousers 4A443A hat flatcap 3A3A38
+
+shape OW_IRON_STACK
+    # A stack of pig iron and a great cast wheel set up as a monument to the foundry.
+    home place:IRONBRIDGE | 0.0114 7 18 | country
+    box 0 0.15 0 0.7 0.15 1.6 7A5A48
+    repeat 5 0 0 0.55
+    box -1.1 0.45 -1.1 0.35 0.08 0.22 4A3A36
+    repeat 5 0 0 0.55
+    box -1.1 0.63 -1.05 0.32 0.08 0.2 5A4038
+    hoop 0 1.85 0 1.25 0.1 16 2E2C2E
+    tube 0 0.6 0 0 3.1 0 0.06 4 2E2C2E
+    tube 0 1.85 -1.25 0 1.85 1.25 0.06 4 2E2C2E
+    tube 0 0.97 -0.88 0 2.73 0.88 0.05 4 2E2C2E
+    tube 0 0.97 0.88 0 2.73 -0.88 0.05 4 2E2C2E
+    box 0 0.3 0 0.3 0.32 0.6 6A5A4A
+    box 0.02 1.85 0 0.14 0.18 0.18 8A3A28
+
+shape OW_TILE_STACKS
+    # Red roof tiles and bricks from the valley's works stacked on pallets.
+    home place:IRONBRIDGE | 0.0133 8 22 | country
+    box 0 0.08 -1.2 0.6 0.08 0.7 9A744C
+    box 0 0.6 -1.2 0.5 0.45 0.6 A8462C
+    box 0 1.12 -1.2 0.55 0.07 0.65 8A3824
+    box 0 0.08 0.4 0.6 0.08 0.7 9A744C
+    box 0 0.5 0.4 0.5 0.35 0.6 B45438
+    box 0 0.08 2.0 0.6 0.08 0.7 9A744C
+    repeat 4 0 0.2 0
+    box 0 0.26 2.0 0.52 0.08 0.62 9C3E28
+    repeat 6 0 0 0.19
+    tbox 0.85 0 -0.3 0.3 0.03 0.7 0.6 -0.3 0.28 0.03 A8462C
+
+shape OW_BROADWAY_TOWER
+    # Broadway Tower on the edge of the hill: a tall honey stone folly of three round corner turrets with battlements.
+    box 0 -1 0 7 1.2 7 B89C64
+    cyl 0 0 0 4.6 4.6 16 6 D0AC6C
+    cyl 2.6 0 -4 1.6 1.6 18.5 10 C8A262
+    cyl 2.6 0 4 1.6 1.6 18.5 10 C8A262
+    cyl -4.4 0 0 1.6 1.6 18.5 10 C8A262
+    merlons 2.8 18.5 -5.4 2.8 18.5 -2.6 0.2 D8B878
+    merlons 2.8 18.5 2.6 2.8 18.5 5.4 0.2 D8B878
+    merlons -4.4 18.5 -1.4 -4.4 18.5 1.4 0.2 D8B878
+    merlons 3.8 16 -1.8 3.8 16 1.8 0.2 D8B878
+    casements 4.02 3 -1.4 0 1 2.8 12 1 3 1.3 2.0 4A3A28 head E0C484 sill E0C484
+    repeat 3 0 5.6 0
+    box 4.22 4 -4 0.05 0.8 0.3 2E2418
+    repeat 3 0 5.6 0
+    box 4.22 4 4 0.05 0.8 0.3 2E2418
+    box 4.1 1.3 0 0.15 1.3 0.8 4A2E1C
+
+shape OW_COTSWOLD_LION
+    # The long-woolled Cotswold sheep, the golden forelock over its eyes.
+    home place:COTSWOLDS | 0.0171 8 30 | country
+    animal sheep -0.3 0 -1.0 40 stand scale 1.18 coat E4D4AC F0ECE0
+    blob -0.3 0.82 -1.0 0.42 0.36 0.6 D8C490 0.6 plain
+    animal sheep 0.6 0 1.2 -100 graze scale 1.12 coat DCC898 ECE8DC
+    blob 0.6 0.76 1.2 0.6 0.34 0.4 D0BA84 0.6 plain
+
+shape OW_DOVECOTE
+    # A round stone dovecote with a stone-tiled cone and a little lantern.
+    home place:COTSWOLDS | 0.0095 10 34 | country
+    cyl 0 -0.2 0 2.0 1.9 3.6 12 CCA865
+    spire 0 3.4 0 2.4 2.2 12 7A725E
+    cyl 0 4.9 0 0.45 0.45 0.8 8 D0AC6C
+    spire 0 5.7 0 0.6 0.6 8 7A725E
+    box 1.92 0.9 0.4 0.06 0.9 0.45 5A3A24
+    ring 7 1.93 20
+    box 0 2.6 0 0.05 0.16 0.14 3A2E1E
+    animal pigeon 2.1 2.85 -0.6 0 perch scale 1.3
+    animal pigeon 0 6.3 0 60 stand scale 1.3
+
+shape OW_MARKET_CROSS
+    # A village cross on its round of steps: a weathered shaft of honey stone with a sundial block on top.
+    home place:COTSWOLDS | 0.0057 7 14 | country
+    cyl 0 0 0 1.7 1.7 0.28 8 B89C68
+    cyl 0 0.28 0 1.25 1.25 0.28 8 C4A870
+    cyl 0 0.56 0 0.8 0.8 0.28 8 CCB078
+    box 0 1.1 0 0.3 0.26 0.3 C0A26C
+    tbox 0 1.3 0 0.18 0.18 0 3.6 0 0.12 0.12 D0B47C
+    box 0 3.85 0 0.28 0.28 0.28 D8BC84
+    box 0.3 3.85 0 0.02 0.18 0.18 5A6A7A
+    spire 0 4.12 0 0.2 0.45 6 B89C68
+
+shape OW_STONE_PUMP
+    # A green painted village pump by a stone trough planted with flowers.
+    home place:COTSWOLDS | 0.0114 7 14 | country
+    cyl 0 0 -0.4 0.2 0.16 1.6 10 2E5A40
+    dome 0 1.6 -0.4 0.18 0.16 2E5A40
+    tube 0 1.2 -0.4 0.5 1.05 -0.4 0.05 5 2E5A40
+    tube 0 1.45 -0.4 -0.1 1.0 -0.9 0.035 4 1E3A2A
+    box 0.3 0.3 0.9 0.4 0.3 0.8 C8A86C
+    blob 0.3 0.7 0.6 0.28 0.2 0.3 C83A6A plain
+    blob 0.3 0.72 1.15 0.3 0.22 0.32 E8C040 plain
+    blob 0.3 0.66 0.9 0.38 0.14 0.75 4A7A34 plain
+
+shape OW_ST_MICHAELS
+    # St Michael's Mount: a granite island rising from the bay, woods on its flanks and the castle with its tower on the summit.
+    tbox 0 -4 0 18 22 -1 10 0 10 13 6A6660
+    tbox -1 10 0 10 13 -2 19 0 5 7 76706A
+    blob 4 8 -9 6 4.5 7 3A5A2E 0.6
+    blob 2 9 10 6 4 7 44642E 0.6
+    blob 8 3 0 5 3 9 4A6A32 0.6
+    box -2 22 -1 3.6 3.2 6 9A948A
+    casements 1.62 20 -6 0 1 10 4.6 5 2 0.7 1.0 3A3430
+    gable -2 25.2 -1 3.6 6 1.8 0.1 4A4A52 9A948A
+    box -1 25 6.4 2.2 5.4 2.2 A8A298
+    merlons 1.2 30.4 4.4 1.2 30.4 8.4 0.3 A8A298
+    merlons -3.2 30.4 4.4 -3.2 30.4 8.4 0.3 A8A298
+    box 1.25 27.5 6.4 0.06 1.0 0.45 3A3430
+    box -2 21 -9 3 2.2 2.4 8A847A
+    box 13 1.2 4 1.2 1.6 5 8A8278
+    box 15 -0.4 12 1.6 1.2 4 7A7268
+
+shape OW_CLAY_TIP
+    # The white cone of a china clay tip with its turquoise pool at the foot.
+    tbox -4 -3 0 16 18 -5 20 -1 1.4 2 D4D2C8
+    tbox -2 -3 17 9 10 -3 9 16 2.5 3 C8C6BC
+    tbox -3 -3 -18 8 9 -3 6 -18 3 4 CCCAC0
+    blob 6 1 9 4 2.4 5 6A7A3A 0.7
+    blob 3 1 -11 4 2.0 6 5A6A34 0.7
+    box 16 0.1 -2 6 0.15 10 3AAAB0 water
+    blob 14 0.3 9 3 0.8 2 B8B6AC 0.8
+
+shape OW_CORNISH_HEDGE
+    # A Cornish hedge: a bank faced with stones laid in herringbone, turf and flowers along its top.
+    home place:CORNWALL | 0.018 6 14 | country
+    tbox 0 -0.1 0 0.7 4 0 1.35 0 0.42 4 7A766A
+    repeat 10 0 0 0.8
+    quad 0.66 0.25 -3.8 0.55 0.85 -3.45 0.55 0.85 -3.25 0.66 0.25 -3.6 5A564C
+    repeat 10 0 0 0.8
+    quad 0.66 0.25 -3.2 0.55 0.85 -3.55 0.56 0.85 -3.72 0.68 0.25 -3.37 9A968A
+    blob 0 1.45 -2.4 0.55 0.3 1.7 4E7A32 plain
+    blob 0 1.45 1.6 0.55 0.32 2.3 5A8A38 plain
+    blob 0.35 1.55 -1.2 0.2 0.2 0.4 D870A0 plain
+    blob 0.3 1.6 2.4 0.2 0.18 0.5 E8E4DC plain
+
+shape OW_CORDYLINE
+    # A cabbage palm as Cornish gardens grow it, over a whitewashed wall.
+    home place:CORNWALL | 0.0152 9 26 | country
+    box 0.9 0.4 0 0.18 0.45 1.8 F0EEE6
+    tube 0 0 0 -0.1 3.0 0 0.2 7 8A7A62
+    tube -0.1 2.6 0 -0.3 3.7 0.6 0.12 6 8A7A62
+    fronds -0.1 3.3 0 14 1.3 0.55 5A7A3A
+    fronds -0.3 3.9 0.6 12 1.1 0.5 68884A
+
+shape OW_POTS_AND_FLOATS
+    # Lobster pots stacked on the slip with coils of rope and orange floats.
+    home place:CORNWALL | 0.0114 7 18 | country
+    repeat 3 0 0 1.0
+    dome 0 0 -1.0 0.46 0.55 6A5A40
+    repeat 2 0 0 1.0
+    dome -0.1 0.52 -0.5 0.44 0.5 7A6A4C
+    repeat 3 0 0 1.0
+    cyl 0 0.5 -1.0 0.12 0.1 0.1 8 2A2A2A
+    blob 0.8 0.25 1.8 0.25 0.25 0.25 E87020 plain
+    blob 0.65 0.22 2.4 0.22 0.22 0.22 E85A20 plain
+    cyl 0.8 0 -2.0 0.35 0.35 0.18 12 3A6A9A
+    person -0.7 0 1.6 20 bend man top jacket D8A020 bottom trousers 2A3A4A hat beanie 2A2A30
+
+shape OW_WHITE_HORSE
+    # A white horse cut into the chalk of a down's steep face.
+    tbox -8 -3 0 12 34 -10 18 0 4 22 7A9A48
+    tbox -7 -3 -30 9 12 -9 12 -30 3 6 729244
+    quad 3.3 3 -12 3.3 3 -10.8 0.9 9 -10.5 0.9 9 -11.7 F0EEE4
+    quad 3.3 3 -7 3.3 3 -5.8 0.9 9 -7.6 0.9 9 -8.8 F0EEE4
+    quad 3.3 3 6 3.3 3 7.2 0.9 9 6.2 0.9 9 5 F0EEE4
+    quad 3.3 3 10.4 3.3 3 11.6 0.9 9 9 0.9 9 7.8 F0EEE4
+    quad 1.0 8.6 -11.8 1.0 8.6 9 -0.8 13 8 -0.8 13 -9 F4F2E8
+    quad -0.3 11.8 -13.5 0.2 10.6 -8 -1.9 16 -9.5 -1.9 16 -12 F4F2E8
+    quad -1.8 15.6 -16.5 -0.9 13.4 -15.5 -0.9 13.4 -11 -2.2 16.6 -12 F4F2E8
+    quad -0.5 12.2 8 0.7 9.2 9 0.9 8.7 14.5 0 11 13 F0EEE4
+
+shape OW_SARUM_SPIRE
+    # The tall thin spire of a cathedral over the trees, seen across the plain.
+    box 0 6 -8 5 6.5 14 BCB4A0
+    casements 5.02 2 -20 0 1 24 9 8 2 1.1 2.8 4A4A58
+    gable 0 12.5 -8 5 14 5 0.3 6A6A70 BCB4A0
+    box 0 12 9 5.4 12.5 5.4 C4BCA8
+    casements 5.42 16 5 0 1 8 7 3 1 1.3 4.5 3A3A48
+    tbox 0 24.5 9 4 4 0 27 9 2.8 2.8 B4AC98
+    spire 0 27 9 3.6 34 8 BCB4A0
+    spire 4 24.5 5 0.9 6 6 B4AC98
+    spire 4 24.5 13 0.9 6 6 B4AC98
+    spire -4 24.5 5 0.9 6 6 B4AC98
+    spire -4 24.5 13 0.9 6 6 B4AC98
+    blob 8 3 -20 5 4 7 3E6A2E 0.6
+    blob 9 3 2 5 4.5 8 4A7634 0.6
+    blob 8 3 18 5 4 6 386028 0.6
+
+shape OW_ROUND_BARROW
+    # A round barrow of the old people: a low grassed mound in the field with a few sheep on it.
+    home place:STONEHENGE | 0.0152 14 50 | country
+    dome 0 -0.2 0 5.5 2.2 7A9246
+    animal sheep 0.5 1.95 -0.6 40 stand
+    animal sheep 3.0 1.1 1.8 -60 graze
+
+shape OW_BUSTARDS
+    # Great bustards, back on the plain: heavy birds with grey heads and barred chestnut backs.
+    home place:STONEHENGE | 0.0114 12 36 | country
+    animal turkey 0 0 -0.8 40 stand scale 1.25 coat B07A40 E0DCD0
+    animal turkey -0.6 0 1.2 -60 graze scale 1.1 coat A87038 D8D4C8
+    animal crane 1.0 0 0.3 90 stand scale 0.01
+
+shape OW_PIG_ARKS
+    # Outdoor pigs on the chalk: curved tin arks in rows and the sows rooting round them.
+    home place:STONEHENGE | 0.0152 12 40 | country
+    tube 0 0 -3.2 0 0 -1.2 1.0 10 A8ACB0 shiny
+    box 0.02 0.3 -1.19 0.4 0.3 0.02 2A2420
+    tube -2.4 0 1.4 -2.4 0 3.4 1.0 10 989CA0 shiny
+    box -2.38 0.3 3.41 0.4 0.3 0.02 2A2420
+    animal pig 1.4 0 0.3 40 graze
+    animal pig -0.6 0 1.0 -80 stand
+    animal piglet 1.8 0 1.6 10 walk
+
+shape OW_SARSEN
+    # Grey sarsen stones lying as they were left on the down.
+    home place:STONEHENGE | 0.018 8 34 | country
+    blob 0 0.35 0 1.3 0.6 2.0 96928A 0.7
+    blob -1.6 0.25 2.4 0.8 0.4 1.0 8A867E 0.7
+    blob 1.0 0.2 -2.6 0.6 0.35 0.8 A09C92 0.7
+    blob 0.2 0.85 0.4 0.5 0.12 0.8 A8A060 plain
+
+shape OW_BELLE_TOUT
+    # The squat granite lighthouse on the cliff top with its keepers' house.
+    box 0 -0.6 0 8 1.0 11 8A8A7A
+    box 0 3.0 2 4.2 2.8 6 C8C0AC
+    casements 4.22 1.4 -3 0 1 10 3.4 4 1 1.0 1.6 4A4A50 head A8A090
+    hip 0 5.8 2 4.6 6.4 2 0.2 5A5A60
+    cyl 0 0 -7 3.4 3.0 9.5 16 BCB4A0
+    cyl 0 9.5 -7 3.6 3.6 0.5 16 9A9280
+    hoop 0 10.1 -7 3.3 0.05 14 3A3A40
+    cyl 0 10 -7 1.9 1.9 2.4 12 E8F0F4 glass
+    dome 0 12.4 -7 2.1 1.5 F0EEE8
+    casements 3.3 2 -8.2 0 1 2.4 6 1 2 0.8 1.2 4A4A50
+
+shape OW_BEACHY_LIGHT
+    # The lighthouse standing in the sea below the chalk, banded red and white.
+    cyl 0 -3 0 6 5.4 6 16 8A8478
+    cyl 0 3 0 4.4 3.9 8 16 F0EEE8
+    cyl 0 11 0 3.9 3.4 8 16 C82A24
+    cyl 0 19 0 3.4 3.0 8 16 F0EEE8
+    cyl 0 27 0 3.9 3.9 0.8 16 D8D4CC
+    cyl 0 27.8 0 2.4 2.4 3 12 E8F0F4 glass
+    cyl 0 30.8 0 2.9 2.9 0.4 12 C82A24
+    dome 0 31.2 0 2.4 1.8 C82A24
+    box 4.45 7 0 0.05 0.7 0.5 3A3A40
+    box 3.95 15 0 0.05 0.7 0.5 F0EEE8
+
+shape OW_FLINT_WALL
+    # A wall of knapped flint with a brick coping and quoins.
+    box 0 0.6 0 0.25 0.65 3.6 6A6A6E
+    repeat 8 0 0 0.95
+    blob 0.24 0.75 -3.3 0.06 0.2 0.26 3A3C42 0.8 plain
+    repeat 8 0 0 0.9
+    blob 0.24 0.35 -3.0 0.06 0.18 0.22 A8A8A4 0.8 plain
+    box 0 1.33 0 0.3 0.09 3.65 9A4A34
+    box 0 0.62 -3.75 0.3 0.7 0.18 A8523A
+    box 0 0.62 3.75 0.3 0.7 0.18 A8523A
+    blob 0.5 0.2 2 0.4 0.3 0.8 D8B830 0.6 plain
+
+shape OW_DEW_POND
+    # A round dew pond on the down with sheep come to drink.
+    cyl 0 -0.05 0 3.6 3.6 0.1 16 C8C4B4
+    cyl 0 0.02 0 3.1 3.1 0.06 16 4A7A8A water
+    animal sheep 3.6 0 -0.8 180 drink
+    animal sheep -1.4 0 3.6 -90 graze
+    animal sheep 2.6 0 3.0 210 stand
+
+shape OW_CLIFF_SIGN
+    # A warning at the crumbling edge: a low post and rail with its board.
+    repeat 4 0 0 1.5
+    box 0 0.45 -2.25 0.07 0.5 0.07 8A7254
+    tube 0 0.85 -2.25 0 0.85 2.25 0.04 4 8A7254
+    box 0.02 1.35 0 0.04 0.35 0.75 E8C030
+    text 0.09 1.45 0 0.2 1A1A1A DANGER
+    text 0.09 1.15 0 0.15 1A1A1A CLIFF EDGE
+    box 0 0.6 0 0.06 0.6 0.06 8A7254
+
+shape OW_CHALK_BLOCKS
+    # Fallen lumps of white chalk with their flint bands in the turf and sea pinks.
+    blob 0 0.4 0 1.1 0.7 1.4 E4E2D8 0.95
+    blob -0.6 0.3 1.8 0.7 0.5 0.7 D8D6CC 0.95
+    blob 0.7 0.2 -1.7 0.5 0.35 0.6 ECEAE0 0.95
+    blob 0.9 0.3 0.4 0.12 0.1 0.5 4A4C50 plain
+    blob 1.1 0.18 1.0 0.3 0.2 0.3 D87AA8 plain
+    blob -0.9 0.15 -1.2 0.35 0.2 0.4 D87AA8 plain
+
+shape OW_TOWER_HOUSE
+    # An Irish tower house: a tall narrow castle of grey limestone with slit windows and stepped battlements.
+    box 0 -0.8 0 6 1.2 7 5A7A3A
+    tbox 0 0 0 4.4 5.4 0 3 0 4 5 8E8E84
+    box 0 10 0 4 7 5 96968C
+    casements 4.02 6 -3.6 0 1 7.2 10 2 3 0.5 1.3 2E2C2A head B0B0A4
+    box 4.45 1.6 1 0.1 1.6 0.8 3A2A1E
+    dome 4.45 3.2 1 0.8 0.5 3A2A1E
+    box 0 17.2 0 4.25 0.25 5.25 7A7A72
+    merlons 4 17.45 -5 4 17.45 5 0.35 96968C
+    merlons -4 17.45 -5 -4 17.45 5 0.35 96968C
+    box 2.5 18.4 -3.6 1.5 1.2 1.4 8E8E84
+    merlons 4 19.6 -5 4 19.6 -2.2 0.3 8E8E84
+    blob 3 6 -5.2 1.4 3.5 0.8 3A6A2A 0.6
+    tbox -1 0 9 0.6 3 -1 3 8.6 0.5 2 86867C
+
+shape OW_GREEN_POSTBOX
+    # The green pillar box at a country crossing with a milestone beside it.
+    cyl 0 0 0 0.33 0.33 1.35 12 1E6A3C
+    cyl 0 1.35 0 0.38 0.38 0.12 12 1A5A32
+    dome 0 1.47 0 0.36 0.2 1E6A3C
+    box 0.32 1.1 0 0.03 0.05 0.18 101010
+    box 0.33 0.75 0 0.02 0.18 0.14 E8E4D8
+    cyl 0 0 0 0.36 0.36 0.2 12 222222
+    box 0 0.35 1.3 0.14 0.35 0.3 C8C4B8
+    text 0.17 0.4 1.3 0.16 2A2A2A 5 KM
+
+shape OW_TURF_DONKEY
+    # A donkey with creels of turf and the man who leads it.
+    animal donkey 0 0 0 90 walk
+    cyl 0.45 0.75 -0.1 0.24 0.3 0.45 8 9A7A44
+    cyl -0.45 0.75 -0.1 0.24 0.3 0.45 8 9A7A44
+    box 0.45 1.26 -0.1 0.22 0.1 0.22 3A2A20
+    box -0.45 1.26 -0.1 0.22 0.1 0.22 3A2A20
+    person 0.6 0 1.3 90 walk man top jacket 4A4A3A bottom trousers 3A3430 hat flatcap 5A5248
+
+shape OW_OGHAM_STONE
+    # An ogham stone: a tall grey pillar with strokes cut along its edge.
+    tbox 0 -0.2 0 0.3 0.4 0.05 2.3 0.05 0.2 0.28 7E7E76
+    repeat 9 0 0.15 0
+    box 0.26 0.7 0.3 0.03 0.02 0.1 3A3A36
+    blob 0 0.15 0 0.8 0.3 0.9 6A8A38 0.6 plain
+    blob -0.1 1.9 -0.15 0.12 0.2 0.15 A8AC70 plain
+
+shape OW_IRISH_GATE
+    # A farm gate between two round whitewashed piers with their pointed caps, a red painted iron gate.
+    cyl 0 0 -2 0.55 0.48 1.55 10 F0EEE6
+    spire 0 1.55 -2 0.58 0.6 10 F0EEE6
+    cyl 0 0 2 0.55 0.48 1.55 10 F0EEE6
+    spire 0 1.55 2 0.58 0.6 10 F0EEE6
+    railing 0 0.25 -1.45 0 1 2.9 1.05 B0342A
+    tube 0 0.3 -1.45 0 1.3 1.45 0.035 4 B0342A
+    box 0 0.5 -3.4 0.3 0.55 0.9 8A867A
+    box 0 0.5 3.4 0.3 0.55 0.9 8A867A
+
+shape OW_KYLEMORE
+    # Kylemore by its lake under the hill: a long grey castle of towers and battlements, the water before it.
+    box 0 -0.6 0 8 1.2 24 6A7A4A
+    box 0 6 0 4.6 5.4 16 A8A69C
+    casements 4.62 2 -15 0 1 30 8.4 12 3 0.9 1.6 4A4A58 head C4C2B8 sill C4C2B8
+    merlons 4.6 11.4 -16 4.6 11.4 16 0.3 B4B2A8
+    gable -1 11.4 0 3 14 2.6 0.1 4A4E58 A8A69C
+    cyl 3.4 0 -16 2.6 2.6 15 8 9E9C92
+    merlons 5.8 15 -17.6 5.8 15 -14.4 0.4 B4B2A8
+    cyl 3.4 0 16 2.6 2.6 13 8 9E9C92
+    spire 3.4 13 16 3.0 5 8 4A4E58
+    box 4 8 -4 2 8 2.6 B0AEA4
+    merlons 6 16 -6.6 6 16 -1.4 0.4 B8B6AC
+    box 6.05 2 -4 0.06 1.8 0.9 3A2E28
+    box 0 4 22 3.6 3.4 5 A8A69C
+    casements 3.62 2 18 0 1 8 4.6 3 2 0.9 1.4 4A4A58
+    merlons 3.6 7.4 17 3.6 7.4 27 0.3 B4B2A8
+    box 15 0.1 0 6 0.15 28 3A5A6A water
+    blob -12 6 -14 8 8 12 2E4E28 0.6
+    blob -13 8 6 9 10 14 36582C 0.6
+    blob -11 5 22 7 7 9 3E602E 0.6
+
+shape OW_CONNEMARA_PONIES
+    # Grey Connemara ponies on the rough ground.
+    home place:CONNEMARA | 0.0152 10 36 | country
+    animal pony -0.3 0 -1.6 40 graze coat B8B8B4 7A7A78
+    animal pony 0.6 0 1.4 -70 stand coat D4D2CC 8A8884
+
+shape OW_CURRACH_UPTURNED
+    # A tarred currach turned keel up on two stones to dry, the oars beside it.
+    home place:CONNEMARA | 0.0133 7 24 | country
+    blob 0 0.15 -2 0.5 0.3 0.45 8A867A 0.9
+    blob 0 0.15 1.8 0.5 0.3 0.45 8A867A 0.9
+    tbox 0 0.3 0 0.75 2.6 0 0.75 0 0.5 2.4 1E1C1E
+    tbox 0 0.75 0 0.5 2.4 0 0.95 0 0.12 2.0 262426
+    tbox 0 0.4 2.9 0.3 0.45 0 0.9 2.65 0.08 0.2 1E1C1E
+    tube 1.0 0.12 -2.4 1.1 0.12 1.6 0.04 5 A8845C
+    tube 1.3 0.12 -2.0 1.25 0.12 2.0 0.04 5 A8845C
+
+shape OW_MARBLE_STALL
+    # A stall of green Connemara marble: polished blocks, eggs and slabs on a whitewashed bench.
+    home place:CONNEMARA | 0.0076 7 14 | country
+    box 0 0.4 0 0.45 0.4 1.3 E8E6DE
+    box 0 0.84 0 0.55 0.05 1.4 6A4A30
+    box 0 1.05 -0.9 0.2 0.16 0.25 2E6A4A shiny
+    blob 0 1.02 -0.3 0.14 0.19 0.14 4A8A60 shiny
+    blob 0.15 0.98 0.1 0.12 0.15 0.12 6AA078 shiny
+    box -0.1 1.25 0.65 0.05 0.35 0.45 3A7A54 shiny
+    text 0.0 1.3 0.65 0.14 F0ECE0 MARBLE
+    blob 0.6 0.4 2.0 0.55 0.55 0.6 4A7A58 0.9 shiny
+    person -0.8 0 0.3 0 stand woman top jacket 5A4A6A bottom trousers 3A3A40 long hair A8502C
+
+shape OW_WRACK_STACK
+    # Seaweed gathered from the shore and heaped on a stone stand, brown and olive.
+    home place:CONNEMARA | 0.0133 8 24 | country
+    box 0 0.2 0 0.8 0.2 1.3 8A867A
+    blob 0 0.8 0 0.9 0.65 1.4 4A3A18 0.8 plain
+    blob 0.2 1.15 -0.4 0.6 0.4 0.7 5A4A1E 0.8 plain
+    blob 0.7 0.35 0.9 0.35 0.45 0.45 6A5A22 0.8 plain
+    tube -0.3 0 1.9 0.2 1.6 1.4 0.03 4 7A5A38
+
+shape OW_MOHER
+    # The sheer cliffs of Moher, banded dark, with O'Brien's round tower on the headland.
+    tbox -6 -4 0 8 16 -6 26 0 7 15 4E4A42
+    tbox -3 -4 -26 7 10 -4 22 -26 6 9 46423C
+    tbox -8 -4 27 7 11 -8 30 27 6 10 56524A
+    box 1.45 3 0 0.35 0.5 15.6 7C7466
+    box 1.3 6.5 0 0.35 0.35 15.5 6E675A
+    box 1.15 10 0 0.35 0.7 15.4 857C6C
+    box 0.95 14 0 0.35 0.4 15.3 746C5E
+    box 0.75 18 0 0.35 0.8 15.1 8A8272
+    box 0.6 22.5 0 0.35 0.5 15 7A7264
+    box 4.2 4 -26 0.35 0.5 9.6 7C7466
+    box 4 9 -26 0.35 0.7 9.5 857C6C
+    box 3.7 15 -26 0.35 0.45 9.3 746C5E
+    box -1.2 5 27 0.35 0.6 10.7 7C7466
+    box -1.45 12 27 0.35 0.7 10.5 857C6C
+    box -1.7 19 27 0.35 0.45 10.3 746C5E
+    box -1.95 25 27 0.35 0.8 10.2 8A8272
+    box -6 26.3 0 7.2 0.4 15 4A8A34
+    box -4 22.3 -26 6 0.4 9 528E38
+    box -8 30.3 27 6.2 0.4 10 46842F
+    cyl -6 26.5 -5 3 2.8 8 12 8A867C
+    merlons -3.2 34.5 -7 -3.2 34.5 -3 0.4 96928A
+    box -3.15 29 -5 0.06 1.1 0.5 2A2824
+    box 2.5 -1 0 2.5 0.5 40 2E5C6E water
+    blob 4 0 -12 2 1.2 3 E4ECF0 0.8 plain
+    blob 4 0 14 2 1.0 4 E4ECF0 0.8 plain
+
+shape OW_POULNABRONE
+    # A portal dolmen of the Burren on its bare limestone: two tall stones and the great tilted capstone.
+    box 0 0.1 0 7 0.25 8 A8A69C
+    box -3 0.3 3 2 0.15 2 B8B6AC
+    box 2 0.3 -4 2.4 0.15 1.8 9A988E
+    tbox 1.0 0.2 -1.3 0.2 0.7 1.0 3.0 -1.3 0.15 0.55 7E7C74
+    tbox 1.0 0.2 1.3 0.2 0.7 1.0 3.1 1.3 0.15 0.55 86847A
+    tbox -1.6 0.2 0 0.2 1.1 -1.6 2.2 0 0.15 0.9 74726A
+    tbox -0.6 2.1 0 1.9 2.1 -0.4 2.55 0 1.8 2.0 8E8C82
+    quad 1.4 3.15 -2.4 1.4 3.15 2.4 -2.5 2.45 1.8 -2.5 2.45 -1.8 9A988E
+    quad 1.4 3.5 -2.4 -2.5 2.75 -1.8 -2.5 2.75 1.8 1.4 3.5 2.4 A29E94
+    quad 1.4 3.15 -2.4 1.4 3.15 2.4 1.4 3.5 2.4 1.4 3.5 -2.4 8E8C82
+    blob 3.5 0.4 3 0.6 0.35 0.8 D8A0B8 0.6 plain
+    blob -4 0.4 -3 0.9 0.4 1.0 5A7A38 0.6 plain
+
+shape OW_FUCHSIA_HEDGE
+    # A hedge of wild fuchsia hung with red along a stone bank.
+    home place:WILD_ATLANTIC | 0.018 7 18 | country
+    box 0 0.3 0 0.4 0.35 3.6 7A766A
+    repeat 6 0 0 1.2
+    blob 0 1.2 -3 0.6 0.75 0.8 2E5E2A 0.6
+    repeat 7 0 0 1.0
+    blob 0.55 1.45 -3.2 0.09 0.14 0.09 D0204A plain
+    repeat 7 0 0 1.0
+    blob 0.6 1.0 -2.7 0.09 0.14 0.09 C02858 plain
+    repeat 5 0 0 1.4
+    blob 0.4 1.8 -2.5 0.09 0.13 0.09 E03050 plain
+
+shape OW_SURF_RACK
+    # Surfboards in their rack outside a tin shed by the strand, a surfer in a black wetsuit.
+    home place:WILD_ATLANTIC | 0.0076 8 18 | country
+    box -1 1.2 0 0.08 1.2 1.8 2A7A8A
+    box -1 2.45 0 0.5 0.07 2.0 8A8E92
+    box 0 1.0 -1.5 0.05 1.0 0.05 6A5238
+    box 0 1.0 1.5 0.05 1.0 0.05 6A5238
+    tube 0 1.5 -1.5 0 1.5 1.5 0.035 4 6A5238
+    blob 0.12 1.2 -1.1 0.06 1.15 0.28 F0ECE0 plain
+    blob 0.12 1.15 -0.35 0.06 1.1 0.28 E8C030 plain
+    blob 0.12 1.25 0.4 0.06 1.2 0.28 D84A30 plain
+    blob 0.12 1.1 1.15 0.06 1.05 0.28 2A8AB0 plain
+    person 0.8 0 2.2 0 stand man full robe 17181C
+
+shape OW_CLOCHAN
+    # A beehive hut of dry stone, corbelled ring upon ring, with its low doorway.
+    home place:WILD_ATLANTIC | 0.0095 10 36 | country
+    cyl 0 0 0 2.3 2.15 0.9 14 76726A
+    cyl 0 0.9 0 2.15 1.75 0.75 14 7E7A72
+    cyl 0 1.65 0 1.75 1.05 0.7 14 726E66
+    cyl 0 2.35 0 1.05 0.25 0.5 14 7A766E
+    box 2.15 0.55 0 0.12 0.6 0.45 1E1C1A
+    box 2.3 1.2 0 0.15 0.12 0.65 8A867E
+    blob -1 0.3 2.2 0.7 0.45 0.8 5A7A36 0.6
+
+shape OW_EILEAN_DONAN
+    # Eilean Donan on its islet at the meeting of the lochs: the keep, the walls and the arched stone bridge to the shore.
+    box 6 -0.4 6 16 0.5 36 3A5662 water
+    blob -2 0 -8 9 2.2 13 5A6448 0.9
+    box -2 3.4 -8 4.4 1.6 8 8A8478
+    box -4 9 -10 3.6 6 4.4 9A9284
+    casements -0.38 5 -13 0 1 6 9 2 3 0.7 1.1 3A3430
+    gable -4 15 -10 3.6 4.4 3 0.1 4A4E58 9A9284
+    box -1 6.6 -3 3 3 3.4 948C7E
+    casements 2.02 5 -5.6 0 1 5.2 4 3 2 0.6 0.9 3A3430
+    gable -1 9.6 -3 3 3.4 2.2 0.1 4A4E58 948C7E
+    cyl -2 3 -15 1.6 1.6 6 10 8E8678
+    merlons 2.4 5 -15 2.4 5 -1 0.25 8A8478
+    box 0 1.6 2 1.3 0.35 3 8A8478
+    box 0 1.7 26 4 1.2 2.5 5A6448
+    repeat 4 0 0 6
+    box 0 0.5 5 1.1 1.2 0.7 7E786C
+    box 0 2.0 15 1.25 0.3 10.5 90887A
+    box 1.15 2.55 15 0.15 0.35 10.5 9A9284
+    box -1.15 2.55 15 0.15 0.35 10.5 9A9284
+
+shape OW_DISTILLERY
+    # A whisky distillery of white walls: the long still house, the pagoda caps of the malt kilns and a chimney.
+    box 0 -1 0 6 1.4 18 6A665E
+    box 0 3.4 4 4.6 3.2 12 ECEAE2
+    casements 4.62 1.0 -6.5 0 1 21 4.6 9 2 1.0 1.4 2E2C2A sill 3A3A40
+    gable 0 6.6 4 4.6 12 2.8 0.4 45454E ECEAE2
+    box 0 4.2 -13 4.4 4 4.4 E8E6DE
+    casements 4.42 1.2 -16.5 0 1 7 6 2 2 0.9 1.3 2E2C2A
+    hip 0 8.2 -13 4.8 4.8 3.6 0.2 45454E
+    box 0 12.2 -13 1.0 0.7 1.0 3A3A40
+    tbox 0 12.9 -13 1.9 1.9 0 13.4 -13 1.1 1.1 5A6A60
+    spire 0 13.4 -13 1.1 1.8 4 5A6A60
+    tbox -5 0 17 1.1 1.1 -5 16 17 0.7 0.7 9A5A44
+    box 4.7 2.4 10 0.08 0.6 3 2A2A30
+    text 4.8 2.4 10 0.55 F0ECE0 DISTILLERY
+
+shape OW_RED_DEER
+    # A stag with his antlers against the hill and two hinds.
+    home place:GLENCOE, APPLECROSS, ISLE_OF_SKYE | 0.0114 14 50 | country
+    animal stag 0 0 0 30 stand
+    animal deer -1.6 0 2.6 -40 graze
+    animal deer -2.4 0 -2.2 80 stand
+
+shape OW_WHISKY_CASKS
+    # Empty casks from the distillery stacked three high at the roadside.
+    repeat 4 0 0 1.0
+    tube -1.5 0.45 -0.6 -1.5 0.45 0.6 0.46 10 8A6038
+    repeat 3 0 0 1.0
+    tube -1.0 1.22 -0.6 -1.0 1.22 0.6 0.46 10 7A5230
+    repeat 2 0 0 1.0
+    tube -0.5 1.99 -0.6 -0.5 1.99 0.6 0.46 10 92683C
+    repeat 4 0 0 1.0
+    tube -1.5 0.45 0.62 -1.5 0.45 0.63 0.34 10 A88050
+    repeat 4 0 0 1.0
+    tube -1.5 0.45 0.3 -1.5 0.45 0.34 0.49 10 3A3430
+
+shape OW_PHONE_BOX
+    # A red telephone box alone by the single track road.
+    box 0 1.25 0 0.45 1.25 0.45 C0261E
+    box 0.46 1.3 0 0.02 0.9 0.34 A8C0CC glass
+    box 0.47 1.3 0 0.02 0.9 0.02 C0261E
+    box 0.47 1.6 0 0.02 0.02 0.34 C0261E
+    box 0.47 1.0 0 0.02 0.02 0.34 C0261E
+    box 0.47 2.32 0 0.02 0.11 0.36 F0ECE0
+    text 0.51 2.32 0 0.13 1A1A1A TELEPHONE
+    dome 0 2.5 0 0.55 0.28 C0261E
+    box 0 0.06 0 0.6 0.07 0.6 7A766A
+
+shape OW_LAGANGARBH
+    # The lone white cottage with its red roof under the great dark cliffs of the glen.
+    box 0 -0.3 0 4 0.6 8 6A6658
+    box 0 1.6 0 2.6 1.6 6.4 F2F0EA
+    casements 2.62 0.6 -5.5 0 1 11 2 4 1 0.9 1.1 3A3A40 sill 9A968A
+    gable 0 3.2 0 2.6 6.4 2.2 0.3 A82E24 F2F0EA
+    box 0 5.5 -5.8 0.45 0.9 0.6 E8E6DE
+    box 0 5.5 5.8 0.45 0.9 0.6 E8E6DE
+    box 2.65 1.0 1.0 0.05 1.0 0.5 A82E24
+    box 0 1.3 9.5 2 1.3 2.4 ECEAE4
+    gable 0 2.6 9.5 2 2.4 1.4 0.2 A82E24 ECEAE4
+    blob -8 3 -10 5 5 8 4A4E46 0.95
+    blob -10 5 8 7 8 9 565A50 0.95
+
+shape OW_PIPER_LAYBY
+    # A piper in kilt and plaid playing at the lay-by.
+    home place:GLENCOE | 0.0047 6 10 | country
+    person 0 0 0 0 stand man top jacket 1E2A3A bottom kilt 2E5A3A hat beret 1E2A3A sash 8A2A28 hand 0.3 1.3 0.08 hand 0.34 1.1 -0.02
+    blob -0.05 1.2 -0.3 0.18 0.2 0.22 2E4A3A plain
+    tube -0.05 1.3 -0.3 -0.25 2.1 -0.34 0.02 4 1A1614
+    tube -0.05 1.3 -0.25 -0.2 2.02 -0.15 0.018 4 1A1614
+    tube -0.05 1.3 -0.34 -0.3 1.98 -0.52 0.018 4 1A1614
+    tube 0.05 1.45 0.0 0.34 1.05 0.02 0.02 4 1A1614
+    box -0.2 0.12 1.4 0.3 0.12 0.4 5A3A24
+
+shape OW_CLIMBERS_CAMP
+    # A climbers' tent by the river, rope and packs beside it.
+    home place:GLENCOE | 0.0114 10 30 | country
+    gable 0 0 0 1.0 1.5 1.1 0 D86A28 C85A20
+    box 1.02 0.3 0 0.02 0.3 0.35 3A2A20
+    cyl 1.3 0.02 1.8 0.3 0.3 0.12 10 2A6AB0
+    blob 1.0 0.3 2.6 0.25 0.35 0.2 9A2A30 plain
+    person 1.8 0 -1.4 30 squat man top jacket 2A7A5A bottom trousers 2A2A30 hat hardhat E8E4DC
+
+shape OW_RIVER_BOULDERS
+    # The dark peaty river among great water-worn boulders.
+    home place:GLENCOE | 0.0152 10 36 | country
+    box 0 0.04 0 1.6 0.05 5 3A4A50 water
+    blob -1.6 0.4 -2.2 1.1 0.8 1.4 6A6A62 0.8
+    blob 1.7 0.3 -0.4 0.9 0.6 1.0 72726A 0.8
+    blob -1.4 0.25 1.8 0.7 0.5 0.9 5E5E56 0.8
+    blob 0.2 0.2 3.0 0.5 0.35 0.6 7A7A72 0.8
+    blob 1.5 0.5 3.6 1.0 0.9 1.2 66665E 0.8
+    blob 0.3 0.1 -1.0 0.5 0.08 0.7 E8ECEE plain
+
+shape OW_APPLECROSS_ROW
+    # The row of white houses along the bay at the foot of the pass, boats drawn up before them.
+    box 0 -0.3 0 6 0.6 22 7A766A
+    repeat 3 0 0 14
+    box -1 1.7 -14 2.8 1.6 4.6 F2F0EA
+    repeat 3 0 0 14
+    gable -1 3.3 -14 2.8 4.6 2.2 0.25 3E434C F2F0EA
+    repeat 3 0 0 14
+    casements 1.82 0.6 -18 0 1 8 2.2 3 1 0.9 1.1 2E3440 sill 8A867A
+    repeat 3 0 0 14
+    box 1.85 1.0 -14.9 0.04 1.0 0.45 2A4A6A
+    repeat 3 0 0 14
+    box -1 5.2 -18 0.45 0.8 0.55 E4E2DA
+    box -1 1.3 6.8 2.2 1.3 1.6 E8E6DE
+    gable -1 2.6 6.8 2.2 1.6 1.4 0.2 3E434C E8E6DE
+    box 4 0.45 -7 0.2 0.5 6 8A867A
+    hull 5.6 0.05 6 0.6 1.6 5.6 0.8 6 0.9 1.9 2A5A8A
+
+shape OW_PASSING_PLACE
+    # The white diamond sign of a passing place on its black and white post.
+    home place:APPLECROSS | 0.018 5 7 | country
+    tube 0 0 0 0 2.2 0 0.06 6 E8E8E4
+    tube 0 0.4 0 0 0.8 0 0.068 6 1A1A1A
+    tube 0 1.2 0 0 1.6 0 0.068 6 1A1A1A
+    quad 0.08 2.1 0 0.08 2.5 -0.4 0.08 2.9 0 0.08 2.5 0.4 F4F4F0
+    box -0.3 0.04 0 0.9 0.04 3 7A766E
+
+shape OW_SNOW_GATE
+    # The snow gate at the foot of the climb: a red and white barrier swung open and its warning board.
+    home place:APPLECROSS | 0.0047 6 9 | country
+    box 0 0.7 -3 0.12 0.7 0.12 3A3A40
+    tube 0 1.2 -3 -2.8 1.2 -2.2 0.07 6 E8E4DC
+    tube -0.7 1.2 -2.8 -1.4 1.2 -2.6 0.08 6 C0261E
+    tube -2.1 1.2 -2.4 -2.8 1.2 -2.2 0.08 6 C0261E
+    box 0 1.0 0 0.08 1.0 0.08 8A8E92
+    box 0 1.0 2 0.08 1.0 0.08 8A8E92
+    box 0.04 2.4 1 0.05 0.75 1.45 E8C030
+    text 0.12 2.8 1 0.26 1A1A1A NOT ADVISED
+    text 0.12 2.4 1 0.22 1A1A1A FOR LEARNERS
+    text 0.12 2.02 1 0.22 1A1A1A STEEP BENDS
+
+shape OW_CREELS
+    # Prawn creels stacked on the grass with their blue rope and buoys.
+    home place:APPLECROSS | 0.0152 7 20 | country
+    repeat 4 0 0 1.05
+    box 0 0.25 -1.6 0.4 0.25 0.45 2A3A3A
+    repeat 3 0 0 1.05
+    box 0 0.78 -1.07 0.38 0.24 0.43 34464A
+    repeat 4 0 0 1.05
+    tube 0.41 0.05 -1.95 0.41 0.5 -1.25 0.025 4 2A70B0
+    repeat 3 0 0 1.05
+    tube 0.39 0.56 -1.42 0.39 0.98 -0.72 0.025 4 2A70B0
+    blob 0.7 0.3 2.4 0.3 0.3 0.3 E85A20 plain
+    blob 0.9 0.25 -2.4 0.25 0.25 0.25 E8E4DC plain
+
+shape OW_OLD_MAN_STORR
+    # The Old Man of Storr: a leaning black pinnacle and its lesser needles under the long cliff of the Storr.
+    tbox 0 -4 0 16 26 -2 10 0 8 20 66784A
+    tbox 3 8 4 4.6 4.6 4 22 3 3.0 3.2 5E5A52
+    tbox 4 22 3 3.0 3.2 3 34 3.6 2.2 2.4 66625A
+    tbox 3 34 3.6 2.2 2.4 4 40 3 0.6 0.9 54504A
+    tbox 4 7 -10 2.6 3 5 22 -10.5 0.6 0.9 625E56
+    tbox 1 8 13 2.4 2.8 0 18 14 0.8 1.0 5E5A52
+    tbox -14 4 -2 6 24 -15 36 -2 4 20 6A665E
+    tbox -14 4 -22 5 8 -15 28 -22 3 5 726E66
+    blob 9 3 -14 3 2.4 4 5A564E 0.9
+    blob 10 2 9 3 2 3 4E4A44 0.9
+
+shape OW_KILT_ROCK
+    # Kilt Rock: a sea cliff pleated in upright columns of basalt and a waterfall leaping from its top to the sea.
+    tbox -7 -4 0 6 24 -7 20 0 5 23 57504A
+    repeat 16 0 0 2.8
+    box -1.2 9 -21 0.5 11 0.8 6A625A
+    repeat 15 0 0 2.8
+    box -1.6 10 -19.6 0.3 10 0.5 46403C
+    box -0.8 3 0 0.6 0.6 23 8A7A62
+    box -7 21.3 0 5.6 0.4 23 5A8A3C
+    quad 0 -1 1.6 0 -1 4.4 -0.5 21 3.2 -0.5 21 2.2 EEF4F6 water
+    blob 1 0 3 1.4 1.6 2.6 E4ECF0 0.7 plain
+    box 2 -1 0 3 0.5 30 2E4E62 water
+    blob 1 1 -16 2.4 1.6 4 5A564E 0.9
+
+shape OW_SHEEP_FANK
+    # A fank: the stone and timber pens where the sheep are gathered for dipping and clipping.
+    home place:ISLE_OF_SKYE | 0.0114 10 30 | country
+    box 0 0.45 -3.2 2.6 0.5 0.3 76726A
+    box -2.3 0.45 0 0.3 0.5 3.4 76726A
+    railing 2.4 0.2 -2.9 0 1 5.8 0.9 8A7254
+    box 0 0.5 3.2 2.6 0.04 0.05 8A7254
+    box 0 0.85 3.2 2.6 0.04 0.05 8A7254
+    repeat 4 1.6 0 0
+    box -2.4 0.5 3.2 0.07 0.55 0.07 7A6248
+    animal sheep -0.6 0 -1.4 20 stand coat E8E4D8 2A2624
+    animal sheep 0.7 0 0.2 -110 stand coat E4E0D4 2A2624
+    animal sheep -0.8 0 1.6 80 lie coat DCD8CC 2A2624
+
+shape OW_PUFFINS
+    # Puffins on a tussocky rock above the sea.
+    home place:ISLE_OF_SKYE | 0.0133 8 24 | country
+    blob 0 0.5 0 1.4 0.9 1.7 5A564E 0.9
+    blob -0.3 1.3 0.3 0.9 0.3 1.0 5A8A38 0.6 plain
+    animal puffin 0.8 1.25 -0.6 0 stand scale 1.5
+    animal puffin 0.3 1.55 0.4 60 stand scale 1.5
+    animal puffin 0.9 1.15 1.0 -40 stand scale 1.5
+    blob 0.9 0.3 2.2 0.6 0.4 0.7 4E4A44 0.9
+    blob 0.6 0.25 -2.0 0.45 0.35 0.5 D87AA8 0.6 plain
+
+shape OW_SEA_EAGLE
+    # A white-tailed eagle on a crag post by the loch, broad pale head and hooked yellow bill.
+    home place:ISLE_OF_SKYE | 0.0114 10 34 | country
+    blob 0 0.8 0 1.0 1.4 1.2 4A4642 0.95
+    blob -0.7 0.4 1.3 0.6 0.6 0.7 58544E 0.95
+    animal eagle 0 2.15 0 0 perch scale 1.7 coat 5A4630 C8B898
+
+shape OW_SKYE_CAIRN
+    # A cairn and a walker looking up at the pinnacles through glasses.
+    home place:ISLE_OF_SKYE | 0.0095 9 28 | country
+    blob 0 0.3 0 0.9 0.55 0.9 56524C 0.9
+    blob 0 0.85 0 0.6 0.35 0.6 605C54 0.9
+    blob 0 1.25 0 0.35 0.28 0.35 4E4A44 0.9
+    person 0.3 0 1.2 180 watch woman top jacket E8C020 bottom trousers 2A2E38 hat beanie 8A2A30 carry backpack
+
+shape OW_MUD_VOLCANOES
+    # The mud volcanoes of Gobustan: low grey cones on a bare cracked flat, wet mud welling in their craters and running down their sides.
+    box 0 0.05 0 14 0.1 24 9A948A
+    cyl 0 0 -10 6.5 0.9 6 12 8E887E
+    cyl 0 6 -10 0.9 1.05 0.25 12 6E6A64
+    cyl 0 6.1 -10 0.7 0.7 0.18 10 4E4A46 water
+    cyl 2 0 6 4.6 0.7 3.6 12 989288
+    cyl 2 3.6 6 0.55 0.55 0.2 8 4E4A46 water
+    cyl -5 0 3 3.4 0.5 2.4 10 847E76
+    cyl 4 0 15 3.0 0.5 2.0 10 908A80
+    cyl 5 0 -1 1.6 0.3 1.0 8 78726A
+    quad 0.95 6 -10.4 0.95 6 -9.6 6.4 0.15 -8.4 6.4 0.15 -10 6A665E water
+    quad 2.6 3.65 5.7 2.6 3.65 6.3 6.6 0.15 7.6 6.6 0.15 6.2 6A665E water
+    cyl 7 0.1 -14 2.2 2.2 0.08 12 5E5A54 water
+
+shape OW_GOBUSTAN_ROCKS
+    # The great tumbled boulders of Gobustan with their carved bulls, hunters and boats.
+    box -2 3 -4 3.4 3.2 4 A89270
+    box -3 8 -2 3 2 3 9E886A
+    box -1 2 5 3 2.2 3 B49E7A
+    box -3 5.4 6 2.4 1.4 2.4 A28C6C
+    blob -2 2 -12 4 3 4 9A8464 0.9
+    blob -3 2 13 4 3.4 4 A8926E 0.9
+    blob -4 11 -3 2.6 1.6 3 92805F 0.9
+    tube 1.45 3.2 -6 1.45 3.2 -3.4 0.09 4 5A4630
+    tube 1.45 3.2 -5.6 1.45 2.0 -5.8 0.07 4 5A4630
+    tube 1.45 3.2 -3.8 1.45 2.0 -3.6 0.07 4 5A4630
+    tube 1.45 3.3 -3.4 1.45 4.0 -2.6 0.08 4 5A4630
+    tube 1.45 4.0 -2.6 1.45 4.6 -2.9 0.05 4 5A4630
+    tube 2.05 1.6 3.4 2.05 1.3 6.6 0.07 4 5A4630
+    tube 2.05 1.3 6.6 2.05 2.0 7.2 0.07 4 5A4630
+    repeat 6 0 0 0.45
+    tube 2.05 1.6 3.8 2.05 2.2 3.8 0.05 3 5A4630
+    tube 2.05 2.6 4.4 2.05 3.6 4.4 0.06 4 5A4630
+    tube 2.05 3.2 4.0 2.05 3.0 4.8 0.05 3 5A4630
+    blob 4 0.3 -1 1.0 0.6 1.4 9A8864 0.9
+    blob 3 0.5 10 1.4 0.9 1.6 8A7A58 0.9
+
+shape OW_CASPIAN_SEALS
+    # Caspian seals, small and spotted, hauled out on the flat rocks.
+    home place:CASPIAN | 0.006 8 30 | country water
+    blob 0 0.12 0 1.4 0.35 2.4 8A8272 0.9
+    animal seal 0.1 0.4 -0.9 40 lie scale 0.85 coat 8E8A80 4A463E
+    animal seal -0.4 0.4 0.9 -60 rear scale 0.75 coat 9A968C 4E4A42
+    blob 1.4 0.1 1.6 0.6 0.25 0.8 7A7264 0.9
+
+shape OW_SAMOVAR_TABLE
+    # Tea by the road: a tall samovar, pear-shaped glasses and a man on a low stool.
+    home place:CASPIAN | 0.0114 7 15 | country
+    box 0 0.35 0 0.45 0.35 0.7 7A3A28
+    box 0 0.73 0 0.55 0.04 0.8 E8DCC0
+    cyl 0 0.77 -0.3 0.12 0.09 0.1 8 C89838 shiny
+    cyl 0 0.87 -0.3 0.17 0.2 0.45 12 D8A840 shiny
+    dome 0 1.32 -0.3 0.2 0.12 C89838 shiny
+    cyl 0 1.44 -0.3 0.07 0.1 0.12 8 F0ECE4
+    cyl 0.15 0.77 0.25 0.05 0.04 0.1 8 A83A20 glass
+    cyl -0.15 0.77 0.45 0.05 0.04 0.1 8 A83A20 glass
+    person -0.9 0 0.4 0 sit man top shirt D8D8D0 bottom trousers 2A2A2E hat flatcap 3A3A3A seat 0.4
+    box -0.9 0.2 0.4 0.22 0.2 0.22 6A4A30
+
+shape OW_POMEGRANATE_STALL
+    # A roadside table heaped with pomegranates and bottles of their dark syrup.
+    home place:CASPIAN | 0.0133 7 15 | country
+    box 0 0.4 0 0.45 0.4 1.4 8A6A48
+    box 0 0.83 0 0.55 0.04 1.5 3A6A8A
+    blob 0.05 1.05 -0.75 0.4 0.26 0.55 A81E28 plain
+    blob 0.1 1.02 0.15 0.35 0.2 0.4 C0303A plain
+    repeat 4 0 0 0.22
+    cyl -0.15 0.87 0.65 0.08 0.08 0.34 8 4A0E18 glass
+    repeat 4 0 0 0.22
+    cyl -0.15 1.21 0.65 0.035 0.03 0.1 6 C8A030
+    box 0.9 0.2 -1.9 0.3 0.2 0.4 9A744C
+    blob 0.9 0.48 -1.9 0.26 0.14 0.34 A81E28 plain
+    person -0.8 0 -0.2 0 stand woman full longdress 5A2A40 hat scarf 2A5A5A
+
+shape OW_FISH_RACK
+    # Fish of the Caspian hung by their gills on a rack to dry and be sold.
+    home place:CASPIAN | 0.0095 7 16 | country
+    tube 0 0 -1.6 0 2.0 -1.6 0.05 5 6A5238
+    tube 0 0 1.6 0 2.0 1.6 0.05 5 6A5238
+    tube 0 1.95 -1.6 0 1.95 1.6 0.035 4 6A5238
+    tube 0 1.35 -1.6 0 1.35 1.6 0.035 4 6A5238
+    repeat 9 0 0 0.34
+    tbox 0.02 1.37 -1.36 0.02 0.03 0.02 1.87 -1.36 0.04 0.1 B89A5A
+    repeat 8 0 0 0.36
+    tbox 0.02 0.77 -1.26 0.02 0.03 0.02 1.27 -1.26 0.04 0.1 A8884A
+    person -0.6 0 2.2 20 stand man top jacket 3A4A3A bottom trousers 2A2A2A hat cap 2A2A2A
+
+shape OW_KALLBADHUS
+    # The cold bath house off the Malmo shore: a low white wooden house on piles round its bathing decks, with its own landing.
+    home place:ORESUND | 0.0022 40 120 | water free
+    repeat 6 0 0 3.6
+    cyl -4 -2 -9 0.2 0.2 3 6 5A4634
+    repeat 6 0 0 3.6
+    cyl 4 -2 -9 0.2 0.2 3 6 5A4634
+    box 0 1.1 0 5 0.2 11 9A7C58
+    box -3 2.6 0 1.8 1.3 10 ECEAE2
+    casements -1.18 1.8 -9 0 1 18 1.4 8 1 1.1 1.0 3A4A5A
+    gable -3 3.9 0 1.8 10 1.0 0.25 3A4A58 ECEAE2
+    box 2 2.2 -9.5 2.8 0.9 1.2 ECEAE2
+    gable 2 3.1 -9.5 2.8 1.2 0.7 0.2 3A4A58 ECEAE2
+    box 2 2.2 9.5 2.8 0.9 1.2 ECEAE2
+    gable 2 3.1 9.5 2.8 1.2 0.7 0.2 3A4A58 ECEAE2
+    railing 5 1.3 -11 0 1 22 1.0 E8E4DC
+    box 8 1.0 0 3 0.12 0.9 9A7C58
+    repeat 3 2.4 0 0
+    cyl 6 -2 0 0.16 0.16 3 6 5A4634
+
+shape OW_SOUND_FORT
+    # An old sea fort of the Sound: a low ring of granite and grass rising from the water with its harbour light.
+    home place:ORESUND | 0.0012 150 260 | water free
+    tbox 0 -3 0 14 34 0 3.5 0 12 32 7A766C
+    tbox 0 3.5 0 10 28 0 5.5 0 7 25 5A7A3A
+    box 3 4.6 -10 3 1.2 4 9A948A
+    box 3 4.6 12 3 1.2 4 9A948A
+    box 12.1 1.6 -6 0.05 1.0 1.0 2A2824
+    box 12.1 1.6 6 0.05 1.0 1.0 2A2824
+    cyl 0 5.5 0 1.2 0.9 6 10 F0EEE8
+    cyl 0 11.5 0 1.2 1.2 1.2 10 C0261E
+
+shape OW_SOUND_LIGHT
+    # A lighthouse on its own round foot in the shipping lane: a white keeper's block with a red lantern.
+    home place:ORESUND | 0.0016 110 220 | water free
+    cyl 0 -3 0 7 6.4 5.5 16 8A8478
+    box 0 4.6 0 3.4 2.2 3.4 F0EEE8
+    casements 3.42 3.4 -2.6 0 1 5.2 2.4 3 1 0.9 1.2 3A4450
+    cyl 0 6.8 0 2.0 1.8 7 12 F0EEE8
+    cyl 0 13.8 0 2.3 2.3 0.4 12 3A3A40
+    cyl 0 14.2 0 1.4 1.4 1.8 10 E8F0F4 glass
+    dome 0 16 0 1.6 1.1 C0261E
+
+shape OW_SOUND_SWANS
+    # Mute swans, the bird of Skane, riding the grey water in a small party.
+    home place:ORESUND | 0.009 8 40 | water free
+    animal swan 0 0.05 -1.4 20 swim scale 1.3
+    animal swan 0.9 0.05 0.3 -30 swim scale 1.3
+    animal swan -0.8 0.05 1.8 60 swim scale 1.15
+
+shape OW_EEL_STAKES
+    # The stake nets of the eel fishers: rows of tarred poles with the nets hung between and a gull on top.
+    home place:ORESUND | 0.006 25 80 | water free
+    repeat 6 0 0 3
+    tube 0 -2 -7.5 0 2.4 -7.5 0.09 5 2E2620
+    tube 0 1.7 -7.5 0 1.7 7.5 0.025 4 4A4438
+    tube 0 0.6 -7.5 0 0.6 7.5 0.025 4 4A4438
+    repeat 14 0 0 1.07
+    tube 0 0.6 -7.4 0 1.7 -6.9 0.012 3 4A4438
+    animal gull 0 2.4 -1.5 40 stand scale 1.4
