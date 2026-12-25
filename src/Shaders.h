@@ -322,6 +322,9 @@ void main()
     // colour's alpha how far below the top. It does not glow and it is not see-through.
     bool worn = vMat.x > 99.0;
     if (worn) base = wornWall(base, n);
+    // The ground carries the light of the street lamps in its colour's alpha (World.cpp, underLamp): warm on the road from
+    // dusk on, nothing of it by day.
+    float lampLight = writeMirror > 0.5 ? (1.0 - vColor.a) * windowGlow : 0.0;
     // Leaves (MeshBuilder::leaves): dapples of leaf size, a rim that dissolves leaf by leaf so that no edge of a triangle
     // shows, a frond cut into leaflets. Both sizes of pattern fade out as they come down to pixels, so nothing shimmers.
     bool leaf = vMat.x < -0.01 && vMat.x > -0.49;
@@ -358,6 +361,11 @@ void main()
     float cobbles = step(vMat.x, -1.5) * (1.0 - paved);
     float ground = step(vMat.x, -0.5) * (1.0 - cobbles) * (1.0 - paved);
     float emissive = worn ? 0.0 : max(vMat.x, 0.0);
+    if (lampLight > 0.0 && paved < 0.5)
+    {
+        base = pow(mix(vColor.rgb, vec3(1.0, 0.84, 0.63), lampLight * 0.6), vec3(2.2));
+        if (cobbles < 0.5) emissive += lampLight * 0.264;
+    }
     // A window pane (MeshBuilder::pane): its material holds the point on the window and which room lies behind.
     bool pane = vMat.y < -0.5;
     bool paneLit = pane && vMat.x > 0.5;
@@ -386,9 +394,8 @@ void main()
     if (paved > 0.5)
     {
         // Its pattern, and the lamp light that fell on it (in the colour's alpha).
-        float lamp = 1.0 - vColor.a;
-        base = mix(paving(base, vMat, vPave, paveWidth), pow(vec3(1.0, 0.84, 0.63), vec3(2.2)), lamp * 0.4);
-        emissive = lamp * 0.15;
+        base = mix(paving(base, vMat, vPave, paveWidth), pow(vec3(1.0, 0.84, 0.63), vec3(2.2)), lampLight * 0.4);
+        emissive = lampLight * 0.15;
         gloss = 0.05;
     }
     float glitter = 0.0;

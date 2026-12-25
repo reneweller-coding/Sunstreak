@@ -1,25 +1,39 @@
 # Karst cones on the far bank of a river: the land side of these towns is full of houses, across the water the hills stand free.
 
 shape KARST_BANK_WIDE
-    home place:GUILIN_CITY, LIUZHOU, NINH_BINH | 0.016 150 260 | water stand
-    # Steep green cones with bare grey faces, on a low wooded bank.
-    blob 0 -1 0 24 5 60 4A7636 0.3 plain
-    blob 0 16.6 -44 15 29.4 15.75 4C7A3A 0.3 plain
-    blob 6.3 19.3 -40.2 9.9 20.2 9.9 B4B0A0 0.5 plain
-    blob 6 26.6 -16 17 47.4 17.85 557F42 0.3 plain
-    blob -1.1 31.1 -11.8 11.2 32.6 11.2 A4A090 0.5 plain
-    blob -4 18.7 14 16 33.3 16.8 446E36 0.3 plain
-    blob -10.7 21.8 10.0 10.6 22.9 10.6 C0BBA8 0.5 plain
-    blob 5 23.8 42 16 42.2 16.8 4C7A3A 0.3 plain
-    blob -1.7 27.7 38.0 10.6 29.0 10.6 B4B0A0 0.5 plain
+    home place:GUILIN_CITY, LIUZHOU, NINH_BINH | 0.016 130 230 | water stand
+    # Steep green cones with narrow bare grey faces, on a low wooded bank.
+    blob 0 -1 0 22 5 60 3C6A2E 0.2 plain
+    blob 0 13.8 -44 14.56 19.3 14.95 3E6E30 0.18 plain
+    blob 0 25.8 -44 10.4 20.2 10.66 477836 0.18 plain
+    blob 8.1 16.6 -39.5 5.5 13.8 5.2 948F7C 0.35 plain
+    blob -6.5 27.6 -47.9 3.9 11.0 4.4 8A8674 0.35 plain
+    blob 6 22.2 -16 16.8 31.1 17.25 477836 0.18 plain
+    blob 6 41.4 -16 12 32.6 12.3 386428 0.18 plain
+    blob -3.3 26.6 -10.8 6.3 22.2 6.0 8A8674 0.35 plain
+    blob -1.5 44.4 -20.5 4.5 17.8 5.1 9C9682 0.35 plain
+    blob -4 15.6 14 15.68 21.8 16.1 386428 0.18 plain
+    blob -4 29.1 14 11.2 22.9 11.48 3E6E30 0.18 plain
+    blob -12.7 18.7 9.1 5.9 15.6 5.6 9C9682 0.35 plain
+    blob -11.0 31.2 18.2 4.2 12.5 4.8 948F7C 0.35 plain
+    blob 5 19.8 42 15.68 27.7 16.1 3E6E30 0.18 plain
+    blob 5 37.0 42 11.2 29.0 11.48 477836 0.18 plain
+    blob -3.7 23.8 37.1 5.9 19.8 5.6 948F7C 0.35 plain
+    blob -2.0 39.6 46.2 4.2 15.8 4.8 8A8674 0.35 plain
 
 shape KARST_BANK_PAIR
-    home place:GUILIN_CITY, LIUZHOU, NINH_BINH | 0.014 150 260 | water stand
+    home place:GUILIN_CITY, LIUZHOU, NINH_BINH | 0.014 130 230 | water stand
     # One great cone and two lower ones.
-    blob 0 -1 0 24 5 60 4A7636 0.3 plain
-    blob 0 29.5 -22 19 52.5 19.95 4C7A3A 0.3 plain
-    blob 8.0 34.4 -17.2 12.5 36.1 12.5 B4B0A0 0.5 plain
-    blob 4 17.3 18 17 30.7 17.85 557F42 0.3 plain
-    blob -3.1 20.2 22.2 11.2 21.1 11.2 A4A090 0.5 plain
-    blob -6 12.2 42 14 21.8 14.7 446E36 0.3 plain
-    blob -11.9 14.3 38.5 9.2 15.0 9.2 C0BBA8 0.5 plain
+    blob 0 -1 0 22 5 60 3C6A2E 0.2 plain
+    blob 0 24.6 -22 19.04 34.4 19.55 3E6E30 0.18 plain
+    blob 0 45.9 -22 13.6 36.1 13.94 477836 0.18 plain
+    blob 10.5 29.5 -16.1 7.1 24.6 6.8 948F7C 0.35 plain
+    blob -8.5 49.2 -27.1 5.1 19.7 5.8 8A8674 0.35 plain
+    blob 4 14.4 18 16.8 20.2 17.25 477836 0.18 plain
+    blob 4 26.9 18 12 21.1 12.3 386428 0.18 plain
+    blob -5.3 17.3 23.2 6.3 14.4 6.0 8A8674 0.35 plain
+    blob -3.5 28.8 13.5 4.5 11.5 5.1 9C9682 0.35 plain
+    blob -6 10.2 42 13.44 14.3 13.8 386428 0.18 plain
+    blob -6 19.0 42 9.6 15.0 9.84 3E6E30 0.18 plain
+    blob -13.4 12.2 37.8 5.0 10.2 4.8 9C9682 0.35 plain
+    blob -12.0 20.4 45.6 3.6 8.2 4.1 948F7C 0.35 plain

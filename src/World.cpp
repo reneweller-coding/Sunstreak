@@ -88,7 +88,21 @@ enum class StripE
     DASH,   ///< lane divider, dashed
 };
 
-constexpr Color WarmLight = { 255, 214, 160, 255 };   ///< street lamp light
+constexpr float LampLightMost = 1.2f;   ///< the most lamp light a point of the ground gets
+
+/**
+ * @brief Lays the light of the street lamps on a colour of the ground: it travels in the colour's alpha (the ground pass
+ *        writes its own), and the shader lets it shine from dusk on only.
+ * @param[in] col    the colour
+ * @param[in] light  the light, 0..LampLightMost
+ * @return the colour with its light
+ */
+Color underLamp( Color col, float light )
+{
+    col.a = static_cast<unsigned char>( 255.0f * ( 1.0f - clampf( light / LampLightMost, 0.0f, 1.0f ) ) + 0.5f );
+    return col;
+}
+
 constexpr Mat   GroundMat = { -1.0f, 0.0f };          ///< marks land for the shader's neon grid
 
 constexpr int   LandRows = static_cast<int>( std::size( LandOffsets ) );   ///< how many
@@ -1672,7 +1686,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const float dl = l - headL;
             light += std::exp( -( ds * ds / 55.0f + dl * dl / 40.0f ) );
         }
-        return std::min( light, 1.2f );
+        return std::min( light, LampLightMost );
     };
 
     // Flotsam on water: a few small pieces, pale and coloured, riding the swell between two lateral offsets of a segment.
@@ -2285,9 +2299,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             for ( int v = 0; v < 4; ++v )
             {
                 const float g = v < 2 ? gA : gB;
-                col[v] = lerpColor( lerpColor( base, dirt, g ), WarmLight, ls[v] * 0.5f );
+                col[v] = underLamp( lerpColor( base, dirt, g ), ls[v] );
                 mat[v] = cobbled ? Mat{ -2.0f, 0.12f }
-                                 : Mat{ glow * ( 1.0f - g ) + ls[v] * 0.22f, lerpf( gloss, 0.04f, g ) };
+                                 : Mat{ glow * ( 1.0f - g ), lerpf( gloss, 0.04f, g ) };
             }
             ground.quadV( p, col, mat );
         }
@@ -2381,8 +2395,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 Mat           mat[4];
                 for ( int v = 0; v < 4; ++v )
                 {
-                    col[v] = lerpColor( scaleColor( roadCol, 1.05f ), WarmLight, ls[v] * 0.5f );
-                    mat[v] = Mat{ ls[v] * 0.22f, 0.16f };
+                    col[v] = underLamp( scaleColor( roadCol, 1.05f ), ls[v] );
+                    mat[v] = Mat{ 0.0f, 0.16f };
                 }
                 ground.quadV( lane, col, mat );
                 ground.quad( along( 0.0f, l1a, 0.02f ), along( 0.0f, l2a, 0.02f ), along( 0.025f, l2a, 0.02f ),
@@ -2439,8 +2453,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 Mat           mat[4];
                 for ( int v = 0; v < 4; ++v )
                 {
-                    col[v] = lerpColor( sf.m_shoulder, WarmLight, ls[v] * 0.4f );
-                    mat[v] = Mat{ ls[v] * 0.15f, 0.0f };
+                    col[v] = underLamp( sf.m_shoulder, ls[v] * 0.75f );
+                    mat[v] = Mat{ 0.0f, 0.0f };
                 }
                 ground.quadV( p, col, mat );
             }
