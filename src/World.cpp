@@ -32,6 +32,7 @@
 #include "Everyday.h"
 #include "Life.h"
 #include "Median.h"
+#include "Motorway.h"
 #include "Local.h"
 #include "Park.h"
 #include "Pedestrians.h"
@@ -92,7 +93,6 @@ enum class StripE
 };
 
 constexpr float LampLightMost = 1.2f;   ///< the most lamp light a point of the ground gets
-constexpr float MotorwayGantries = 900.0f;   ///< m between a motorway's sign gantries, where its place names none
 
 /**
  * @brief Lays the light of the street lamps on a colour of the ground: it travels in the colour's alpha (the ground pass
@@ -837,6 +837,9 @@ float World::plainHeight( const Track &track, long index, float lateral, const T
         h -= metres * valley * ( under ? 1.0f : smoothstepf( 0.0f, 12.0f, a ) ) *
              ( 1.0f - smoothstepf( 80.0f, 200.0f, a ) );
     }
+    // A motorway's shallow cutting or its bank (Motorway.h): the land beside it, not the water, rises or falls.
+    if ( water <= 0.0f && a > 1.0f )
+        h += motorwayLand( track, index ) * smoothstepf( 2.5f, 8.0f, a ) * ( 1.0f - smoothstepf( 45.0f, 120.0f, a ) );
     // The cutting to an undersea tunnel: the land stays up behind its walls while the road sinks.
     h += track.segment( index ).m_trench * smoothstepf( 2.0f, 3.0f, a );
     return h;
@@ -1123,7 +1126,8 @@ void World::collidersNear( double s, double range, std::vector<const Collider *>
 void World::buildChunk( Track &track, BakedChunk &c ) const
 {
     const long i0 = c.m_index * ChunkSegments;
-    track.generateTo( static_cast<double>( i0 + ChunkSegments + GroundPad + 12 ) * SegmentLength );
+    // (A motorway asks further ahead: what stands on it keeps clear of signs, exits and bridges to come.)
+    track.generateTo( static_cast<double>( i0 + ChunkSegments + GroundPad + 80 ) * SegmentLength );
     // A canyon or a rock wall is laid along a smoothed line, so more of the road ahead must be known there.
     for ( long j = std::max( 0L, i0 - GroundPad ); j <= i0 + ChunkSegments + GroundPad; j += 4 )
     {
@@ -1681,16 +1685,6 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             if ( i > 0 ) decals.tri3( c0, prev, p, Color{ 0, 0, 0, alpha }, Color{ 0, 0, 0, 0 }, Color{ 0, 0, 0, 0 } );
             prev = p;
         }
-    };
-
-    // Every how many segments a sign gantry stands there (0: none). A motorway has them even where its place names none.
-    auto gantryEvery = [&]( long jj ) -> long
-    {
-        const Segment  &s = track.segment( jj );
-        const BiomeDef &d = ruling( s, 0.5f );
-        float           spacing = d.m_gantrySpacing;
-        if ( spacing <= 0.0f && s.m_median != MedianE::NONE && d.m_road == RoadE::MOTORWAY ) spacing = MotorwayGantries;
-        return spacing > 0.0f ? std::max( 4L, static_cast<long>( spacing / SegmentLength + 0.5f ) ) : 0;
     };
 
     // Light pools of the street lamps: lamps stand every k segments, right side at j % k == 0, left at k/2.
@@ -3067,7 +3061,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         // Guard rails, or tall sound walls.
         for ( float side : { -1.0f, 1.0f } )
         {
-            if ( !( seg.m_flags & ( side < 0 ? SEG_RAIL_L : SEG_RAIL_R ) ) ) continue;
+            // (A noise barrier has its rail in front, whatever the place says.)
+            if ( !( seg.m_flags & ( side < 0 ? SEG_RAIL_L : SEG_RAIL_R ) ) &&
+                 ( !seg.motorway() || motorwayWall( track, j, side ).m_kind == SoundWallE::NONE ) )
+                continue;
             const float   la = side * ( A.m_hw + RumbleWidth + 0.55f ), lb = side * ( B.m_hw + RumbleWidth + 0.55f );
             const BridgeE kind = bridge ? bridgeBiome( seg ).m_bridge : BridgeE::BEAM;
             if ( bridge && kind == BridgeE::COVERED ) continue;
@@ -3225,13 +3222,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             int                limit = 0;
             bool               mph = false;
             const bool         camera = local < stageSegs / 2 && stageCamera( track, stage, cs, limit, mph );
-            // (A motorway's stage: after the road has widened.)
-            const Divided way = track.divided( stage );
-            long          limitAt = 40;
-            if ( way.m_road == RoadE::MOTORWAY && way.m_to > way.m_from )
-                limitAt = std::max( limitAt, static_cast<long>( ( way.m_from + DividedRamp ) / SegmentLength ) -
-                                                 track.stageSegment( stage ) + 8 );
-            const bool         sign = ( local == limitAt && place.m_country && !place.m_underwater && !tunnel && !bridge &&
+            const bool         sign = ( local == limitSignSegment( track, stage ) && place.m_country && !place.m_underwater && !tunnel && !bridge &&
                                         xc.m_type == CrossingE::NONE ) ||
                                       ( camera && j == static_cast<long>( ( cs - LimitAt ) / SegmentLength ) );
             if ( sign )
@@ -3487,7 +3478,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             site.m_open = !stands( j );
             site.m_begins = !stands( j - 1 );
             site.m_ends = !stands( j + 1 );
-            const long every = gantryEvery( j );
+            const long every = gantryEvery( track, j );
             site.m_trees = every == 0 || std::abs( j % every - every / 3 ) > 6;
             site.m_snow = A.m_season.m_winter > 0.4f || landRow( j ).m_snowCover > 0.5f;
             const RoadCustoms &custom = roadCustoms( here );
@@ -3501,6 +3492,25 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             site.m_place = &here;
             site.m_at = [&]( float t, float l, float h ) { return Vector3Lerp( at( A, l, h ), at( B, l, h ), t ); };
             bakeMedian( site, models, props, scenery, sceneryFar );
+        }
+
+        // What stands beside and over a motorway (Motorway.h).
+        if ( seg.motorway() )
+        {
+            MotorwaySite site;
+            site.m_track = &track;
+            site.m_j = j;
+            site.m_green = greenSigns( here.m_country );
+            site.m_snow = A.m_season.m_winter > 0.4f || landRow( j ).m_snowCover > 0.5f;
+            site.m_models = &models;
+            site.m_at = [&]( float t, float l, float h ) { return Vector3Lerp( at( A, l, h ), at( B, l, h ), t ); };
+            site.m_ground = [&]( float t, float l, float along ) { return onGround( j, t, l, along, 0.0f ).y; };
+            site.m_road = &ground;
+            site.m_props = &props;
+            site.m_glass = &glass;
+            site.m_decals = &decals;
+            site.m_solid = [&]( double s, float x, float r ) { c.m_colliders.push_back( { s, x, r, true } ); };
+            bakeMotorway( site );
         }
 
         // A national park (Park.h): its gate where the stage begins, a lay-by with a view now and then.
@@ -4503,6 +4513,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         return false;
                     }
                     if ( railed && d < 2.0f ) return false;
+                    if ( motorwayTakes( track, j, side, d ) ) return false;   // a barrier's bank, a slip road, a bridge
                     // Nothing in the air over a canyon or inside a rock wall (Relief.h).
                     if ( reliefTakes( track, j, side * ( A.m_edge + d ), A.m_edge, 1.0f ) ) return false;
                     if ( ( tunnel && d < 7.0f ) || ( bridge && d < 4.0f ) ) return false;
@@ -5560,7 +5571,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
 
         // Overhead sign gantries. On a divided road the signs hang over the car's own carriageway, over the other one
         // the backs of those for what comes the other way.
-        if ( const long k = gantryEvery( j ); k > 0 && !tunnel )
+        if ( const long k = gantryEvery( track, j ); k > 0 && !tunnel )
         {
             if ( j % k == k / 3 && !( seg.m_flags & ( SEG_CHECKPOINT | SEG_START ) ) )
             {
