@@ -3,116 +3,329 @@
 place KENAI_FJORDS | KENAI FJORDS | USA | ARCTIC | ALASKA
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+    lamps 0
+    land 5A7A48 506E40 7A7C70
+    verge 8A8880
+    water 3A8090
+    sea 1 0 -4
+    hills 26 4 45
     drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    bends 0.6 0.55 0.5
     posts 0
-    p SPRUCE 0.15 6 150
+    ranges 5A6470 EEF4FA 16
+    p SPRUCE 0.3 5 120 0.7 1.3
+    p SHRUB 0.15 2 40 0.5 1
+    c 4E7040
     p ROCK 0.08 3 60
+    c 6A6C6E
+    p PEAK 0.012 150 380 1.1 1.7
+    c 505660 F4F8FC
+    p ICEBERG 0.03 30 200 0.4 1.2
+    floating
+    roam blackbear 1 2 14 40 walk 2
+    roam mountaingoat 2 4 20 50 walk 2
+    roam moose 1 1 16 45 graze 1
+    scatter WL_SEALIONS 0.01 14 50 1 1.2
+    scatter WL_GOATS 0.01 11 35 1.1 1.3
+    scatter WL_BEARS_STREAM 0.009 10 30 1.1 1.3
+    scatter WL_SEALS_ICE 0.006 20 60 1 1.2
+    scatter KENAI_SHORE 0.009 14 45 1 1.2
+    landmark KENAI_GLACIER 90 170
+    once 3
+    landmark KENAI_ARCH 80 180
+    once 2
+    fog 0.0002
+    scatter KENAI_GLACIER 0.008 80 170 1 1.3
 
 place JASPER | JASPER | CANADA | ALPINE | ALBERTA
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+    lamps 0
+    land 5E8448 56783E 7A8660
+    verge 8A8478
+    water 2AB4B8
+    sea 1 0 -4
+    hills 26 4 35
     drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    bends 0.55 0.5 0.5
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    ranges 6A707C F0F4F8 16
+    p SPRUCE 0.32 6 120 0.8 1.4
+    p PINE 0.16 8 120 0.7 1.2
+    p ROCK 0.05 3 60
+    p LUPIN 0.05 2 20
+    p PEAK 0.014 140 380 1.1 1.7
+    c 6E6C72 F4F8FC
+    roam elk 3 7 14 45 graze 3
+    roam bighorn 2 6 10 28 walk 2
+    roam moose 1 1 18 45 graze 1
+    roam blackbear 1 1 20 45 walk 1
+    scatter WL_ELK 0.012 10 30 1.1 1.3
+    scatter WL_BIGHORN 0.01 11 30 1.1 1.3
+    scatter WL_BEARS_STREAM 0.008 10 30 1.1 1.3
+    scatter WL_GOATS 0.007 11 30 1.1 1.3
+    scatter WL_MOOSE_POND 0.007 13 40 1 1.2
+    landmark JAS_EDITH_CAVELL 140 240
+    once 3
+    landmark JAS_GLACIER 80 150
+    once 2
+    fog 0.0002
+    scatter JAS_EDITH_CAVELL 0.005 150 260 1 1.3
+    scatter JAS_GLACIER 0.003 100 180 1 1.2
 
 place GROS_MORNE | GROS MORNE | CANADA | OVERCAST | NEWFOUNDLAND AND LABRADOR
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+    lamps 0
+    land 5E7E46 56743E 7A7A58
+    verge 8A8070
+    water 2A4A5A
+    sea 0 1 -4
+    hills 16 14 6
     drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    bends 0.6 0.55 0.5
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    ranges 5A6468 A8B0B0 9
+    fog 0.0009 C0C8CC
+    cliffs left 70 260 granite 6E706A 46524A gap 0.4 falls 0.6
+    p SPRUCE 0.34 4 60 0.4 0.9
+    p SHRUB 0.2 2 40 0.4 0.8
+    c 5A7040
+    p BIRCH 0.05 6 60 0.6 0.9
+    p ROCK 0.06 3 50
+    roam moose 1 2 13 40 graze 3
+    roam reindeer 3 7 18 55 walk 2
+    roam fox 1 1 11 30 run 1
+    scatter WL_MOOSE_POND 0.012 10 35 1.1 1.3
+    scatter WL_REINDEER 0.008 12 40 1.1 1.3
+    scatter WL_BEARS_STREAM 0.006 10 30 1.1 1.3
+    landmark GM_TABLELANDS 100 200
+    once 3
+    landmark GM_LIGHTHOUSE 28 60
+    once 2
+    scatter GM_TABLELANDS 0.003 110 220 0.9 1.2
 
 place MONARCH_FOREST | MONARCH FOREST | MEXICO | MORNING | MICHOACAN
 park forest
 parkname BIOSPHERE RESERVE
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+    lamps 0
+    land 6A7A40 5E6E38 8A7A4A
+    verge 8A6A48
+    hills 24 12 12
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.65 0.6 0.55
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    ranges 3A5A48 7A94A0 8
+    fog 0.0011 C8D0C0
+    p SPRUCE 0.4 5 110 1.1 1.9
+    p PINE 0.1 8 100 1 1.5
+    p SHRUB 0.1 2 25
+    c 5E7E3C
+    p GRASS_TUFT 0.2 1 30
+    p FLOWER_BUSH 0.03 3 20
+    roam horse 2 4 11 30 walk 3
+    roam deer 1 3 14 40 graze 1
+    roam rabbit 1 2 9 20 run 1
+    landmark MON_SANCTUARY 24 50
+    once 3
+    landmark MON_CERRO 130 240
+    once 2
+    scatter MON_SANCTUARY 0.006 24 70 0.7 1.1
+    scatter MON_CLUSTER_FIR 0.03 6 30 0.9 1.5
+    scatter MON_SWARM 0.04 3 14 1 1.8
+    scatter MON_CERRO 0.003 150 260 1 1.2
 
 place ZAPATA | ZAPATA SWAMP | CUBA | TROPICAL
 park wetland
 parkname NATIONAL PARK
-    land 7A9A50 6E8E48 8A9A58
-    hills 3 0 0 0.3
+    lamps 0
+    land 8A9A50 7E8E46 9AA060
+    verge C8BC98
+    water 3A6A60
+    hills 2 0 0 0.7
     drive 2 0.2 0.95 4
     bends 0.3 0.3 0.1
     posts 0
-    p REEDS 0.25 2 60
-    p BROADLEAF 0.06 10 150
-    c 5E8A44
+    p REEDS 0.35 2 60
+    c 9AA048
+    p PALM 0.12 6 120 0.8 1.3
+    p MANGROVE 0.18 2 30
+    p BROADLEAF 0.04 12 150
+    c 4E8A3A
+    roam crocodile 1 2 9 18 walk 2
+    roam flamingo 4 9 12 35 walk 2
+    roam egret 1 3 9 25 walk 2
+    roam pelican 1 2 10 25 walk 1
+    scatter ZAP_CROCS 0.011 9 26 1 1.2
+    scatter ZAP_FLAMINGOS 0.01 12 40 1 1.2
+    scatter WL_NEST_TREE 0.006 14 45 1 1.2
+    landmark ZAP_STILT_HUTS 30 70
+    once 3
+    landmark ZAP_LOOKOUT 16 35
+    once 2
+    scatter ZAP_FLAMINGOS 0.012 12 50 1 1.3
+    scatter ZAP_STILT_HUTS 0.006 35 90 1 1.1
 
 place JOHN_CROW | JOHN CROW MOUNTAINS | JAMAICA | MIST
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+    lamps 0
+    land 3A6A34 34602E 4A7040
+    verge 8A6A4A
+    hills 34 34 -16
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.75 0.7 0.6
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    ranges 3A5A78 8AA4C0 14
+    fog 0.0009 B8CAD4
+    p TREE_FERN 0.34 3 60 1 1.8
+    p JUNGLE_TREE 0.28 6 140 0.7 1.2
+    p BAMBOO 0.06 3 30
+    p PINE 0.06 8 100 1 1.5
+    p FERN 0.3 1 25
+    roam parrot 2 5 9 22 walk 2
+    roam boar 1 3 14 35 walk 1
+    scatter JC_SWALLOWTAILS 0.014 9 20 1 1.3
+    scatter JC_PARROTS 0.01 10 28 1 1.2
+    scatter JC_HOGS 0.008 11 30 1 1.2
+    landmark JC_RIDGES 160 260
+    once 3
+    landmark JC_FALLS 40 80
+    once 2
+    scatter JC_RIDGES 0.006 170 300 0.9 1.3
 
 place LOS_HAITISES | LOS HAITISES | DOMINICAN REPUBLIC | TROPICAL
 park jungle
 parkname NATIONAL PARK
+    lamps 0
     land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+    verge B8AC84
+    water 3A9484
+    sea 0 1 -3
+    hills 12 14 4
     drive 2 0.2 0.92 6
-    bends 0.5 0.45 0.4
+    bends 0.55 0.5 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
+    p JUNGLE_TREE 0.34 5 140
+    p PALM 0.1 3 60
+    p MANGROVE 0.12 3 40
     p FERN 0.2 1 20
+    p KARST 0.02 80 350 0.5 0.9
+    c A8A088 2E6A2C
+    roam pelican 1 3 10 28 walk 2
+    roam egret 1 3 9 25 walk 2
+    roam marmot 1 2 9 18 run 1
+    scatter HAI_WADERS 0.011 10 30 1 1.2
+    scatter HAI_HUTIA 0.009 10 28 1 1.2
+    scatter WL_NEST_TREE 0.005 14 45 1 1.2
+    landmark HAI_MOGOTES 70 170
+    once 3
+    landmark HAI_CAVE 36 70
+    once 2
+    landmark HAI_OLD_PIER 40 90
+    once 2
+    scatter HAI_MOGOTES 0.01 70 220 0.8 1.3
+    scatter HAI_LITTLE_MOGOTE 0.012 18 70 1.2 2.4
 
 place COCKSCOMB | COCKSCOMB BASIN | BELIZE | TROPICAL
 park jungle
 parkname JAGUAR RESERVE
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
-    drive 2 0.2 0.92 6
+    lamps 0
+    land 3A7630 346C2A 42683A
+    verge 9A5E3E
+    road 9A6244 9A6244
+    hills 14 8 8
+    drive 2 0.04 0.9 8
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    ranges 2E5A48 6A90A0 12
+    fog 0.0009 C0D4CC
+    p JUNGLE_TREE 0.46 4 140
+    p PALM 0.1 3 50
+    p FERN 0.3 1 25
+    p BANANA 0.02 4 30
+    p TREE_FERN 0.05 4 40
+    roam tapir 1 2 11 28 walk 2
+    roam howler 2 5 10 25 walk 2
+    roam jaguar 1 1 14 35 walk 1
+    scatter WL_JAGUAR_LOG 0.008 10 28 1.1 1.3
+    scatter WL_TAPIRS 0.009 10 30 1.1 1.3
+    scatter WL_MACAW_CLAY 0.008 11 30 1 1.2
+    landmark CB_VICTORIA_PEAK 150 260
+    once 3
+    landmark CB_FALLS 24 55
+    once 2
+    landmark CB_CEIBA 22 55
+    once 2
+    scatter CB_VICTORIA_PEAK 0.004 160 300 1 1.3
 
 place EL_IMPOSIBLE | EL IMPOSIBLE | EL SALVADOR | HAZE
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+    lamps 0
+    land 6A7A38 5E6E32 8A7A48
+    verge A07048
+    water 5A9A8A
+    hills 26 14 14
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.75 0.7 0.6
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    ranges 5A6A60 9AA8A8 9
+    fog 0.0007
+    gorge right 9 180 280 4 8A7A58 4A6A2E 7A6A4A 6A7A38 river 5A9A8A
+    p BROADLEAF 0.5 4 120 1 1.7
+    c 5E7E30
+    p JUNGLE_TREE 0.08 8 100
+    p SHRUB 0.15 2 25
+    c 7A7A3A
+    p BOULDER 0.04 4 40
+    p FERN 0.08 1 18
+    roam deer 2 4 13 35 graze 3
+    roam raccoon 2 5 9 22 walk 2
+    roam armadillo 1 1 9 18 walk 1
+    roam anteater 1 1 12 30 walk 1
+    scatter IMP_FOREST_FOLK 0.012 10 28 1 1.2
+    scatter WL_ANTEATER 0.007 10 30 1.1 1.3
+    scatter WL_MINERAL_SPRING 0.007 11 30 1.1 1.3
+    landmark IMP_PASS 45 90
+    once 3
+    landmark IMP_PINNACLE 50 130
+    once 2
+    landmark IMP_CEIBA 22 50
+    once 2
+    scatter IMP_PINNACLE 0.005 60 160 0.8 1.2
+    scatter IMP_CEIBA 0.005 20 70 0.9 1.2
 
 place PICO_BONITO | PICO BONITO | HONDURAS | TROPICAL
 park jungle
 parkname NATIONAL PARK
+    lamps 0
     land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+    verge B0A890
+    water 3AAAA0
+    hills 12 10 10
     drive 2 0.2 0.92 6
-    bends 0.5 0.45 0.4
+    bends 0.55 0.5 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    ranges 2A5448 6A8EA0 16
+    fog 0.0008
+    p JUNGLE_TREE 0.4 5 140
+    p PALM 0.08 3 60
+    p BANANA 0.05 3 30
+    p FERN 0.25 1 20
+    p BOULDER 0.05 3 30 0.6 1.4
+    c D8D8CC
+    roam toucan 1 3 9 20 walk 1
+    roam tapir 1 2 13 30 walk 1
+    roam howler 2 4 10 25 walk 2
+    scatter WL_JAGUAR_LOG 0.008 10 28 1.1 1.3
+    scatter WL_TAPIRS 0.008 10 30 1.1 1.3
+    scatter WL_MACAW_CLAY 0.008 11 30 1 1.2
+    landmark PB_PICO 150 260
+    once 3
+    landmark PB_RIVER 20 45
+    once 2
+    landmark PB_BRIDGE 35 70
+    once 2
+    scatter PB_PICO 0.008 160 300 1 1.4
+    scatter PB_RIVER 0.005 18 45 1 1.1
