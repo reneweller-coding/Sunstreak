@@ -61,6 +61,9 @@ place ISTANBUL | ISTANBUL | TURKEY | GOLDEN | MARMARA
     v 1
     floating
     landmark HAGIA_SOPHIA 90 150 0.9
+    landmark OW_ISTANBUL_GALATA 55 85
+    landmark OW_ISTANBUL_MAIDEN 90 130
+    landmark OW_ISTANBUL_DOLMABAHCE 24 36
 
 place SANTORINI | SANTORINI | GREECE | NOON
     town
