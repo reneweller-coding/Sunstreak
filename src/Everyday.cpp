@@ -305,17 +305,15 @@ const EverydayLine *wideLine( const EverydayData &data, const PlaceIs &place )
 int resolve( EverydayData &data, const PlaceIs &place, std::map<std::array<const EverydayLine *, 7>, int> &seen )
 {
     std::array<const EverydayLine *, 7> from{};   // the wide line, then who says each part over it
-    from[0] = wideLine( data, place );
-    if ( !from[0] ) return -1;
-    for ( size_t part = 0; part < 6; ++part )
+    std::array<int, 7>                  best{ 0, 3, 3, 3, 3, 3, 3 };
+    for ( const EverydayLine &line : data.m_lines )
     {
-        int best = 3;
-        for ( const EverydayLine &line : data.m_lines )
-        {
-            const int rank = whereRank( line.m_where, place );
-            if ( rank > best && ( line.m_said & ( 1u << part ) ) ) best = rank, from[part + 1] = &line;
-        }
+        const int rank = whereRank( line.m_where, place );
+        if ( rank <= 3 && rank > best[0] ) best[0] = rank, from[0] = &line;
+        for ( size_t part = 0; part < 6; ++part )
+            if ( rank > best[part + 1] && ( line.m_said & ( 1u << part ) ) ) best[part + 1] = rank, from[part + 1] = &line;
     }
+    if ( !from[0] ) return -1;
     const auto [it, fresh] = seen.emplace( from, static_cast<int>( data.m_mixes.size() ) );
     if ( !fresh ) return it->second;
     EverydayResolved out;
