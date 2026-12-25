@@ -615,6 +615,9 @@ place HOI_AN | HOI AN | VIETNAM | DUSK | QUANG NAM
     c 6A4A2A 3A6A3A
     floating
     landmark HA_COVERED_BRIDGE 12 16
+    landmark OW_HOIAN_PHUC_KIEN 16 26
+    landmark OW_HOIAN_BA_MU 20 32
+    landmark OW_HOIAN_MARKET 18 28
 
 place LAHORE | LAHORE | PAKISTAN | HAZE | PUNJAB
     town

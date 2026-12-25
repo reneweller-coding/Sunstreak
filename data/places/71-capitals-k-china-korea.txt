@@ -26,6 +26,8 @@ place NANJING | NANJING | CHINA | HAZE | JIANGSU
     scatter STREET_MAHJONG 0.003 3 10
     landmark NJ_CITY_GATE 34 40
     landmark NJ_RIVER_BRIDGE 55 70
+    landmark OW_NJ_JIMING 30 48
+    landmark OW_NJ_DRUM 28 44
 
 place HANGZHOU | HANGZHOU | CHINA | MIST | ZHEJIANG
     local 杭州
@@ -59,6 +61,8 @@ place HANGZHOU | HANGZHOU | CHINA | MIST | ZHEJIANG
     scatter TAIHU_ROCK 0.003 4 14
     landmark HZ_STONE_BRIDGE 22 28
     landmark HZ_LEIFENG_PAGODA 55 75
+    landmark OW_HZ_LIUHE 60 100
+    landmark OW_HZ_CHENGHUANG 80 130
 
 place QINGDAO | QINGDAO | CHINA | MORNING | SHANDONG
     local 青岛
@@ -88,6 +92,8 @@ place QINGDAO | QINGDAO | CHINA | MORNING | SHANDONG
     scatter SKEWER_GRILL 0.005 2 8
     landmark QD_GRANITE_CHURCH 42 52
     landmark QD_PIER_PAVILION 40 48
+    landmark OW_QD_PROTESTANT 30 50
+    landmark OW_QD_GOVERNOR 30 48
 
 place XIAMEN | XIAMEN | CHINA | TROPICAL | FUJIAN
     local 厦门
@@ -210,6 +216,8 @@ place CHANGSHA | CHANGSHA | CHINA | NIGHT | HUNAN
     scatter NIGHT_MARKET_ROW 0.004 4 14
     landmark CS_RIVER_PAVILION 34 42
     landmark CS_TWIN_TOWERS 110 130 0.35
+    landmark OW_CS_TIANXIN 30 48
+    landmark OW_CS_YUELU_GATE 20 30
 
 place KAOHSIUNG | KAOHSIUNG | TAIWAN | DUSK
     local 高雄

@@ -58,6 +58,9 @@ place FUKUOKA | FUKUOKA | JAPAN | DUSK | KYUSHU
     scatter VENDING_MACHINES 0.006 2 8
     landmark FUK_FESTIVAL_FLOAT 14 18
     landmark FUK_MIRROR_TOWER 100 125 0.6
+    landmark OW_FUK_TOCHOJI 22 36
+    landmark OW_FUK_PORT_TOWER 80 130
+    landmark OW_FUK_AKARENGA 24 36
 
 place SENDAI | SENDAI | JAPAN | MORNING | TOHOKU
     local 仙台

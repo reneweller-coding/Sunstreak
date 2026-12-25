@@ -38,6 +38,9 @@ place GUANGDONG | GUANGZHOU | CHINA | NIGHT | GUANGDONG
     scatter HUTONG_HOUSE 0.03 7 60
     c B02020 3A3A40
     p ROW_HOUSES 0.12 4 34
+    landmark OW_GZ_CHEN_HALL 26 40
+    landmark OW_GZ_STONE_CATHEDRAL 36 60
+    landmark OW_GZ_ZHENHAI 40 65
 
 place HAINAN | SANYA | CHINA | TROPICAL | HAINAN
     town
@@ -55,6 +58,8 @@ place HAINAN | SANYA | CHINA | TROPICAL | HAINAN
     pastel
     p ROW_HOUSES 0.1 4 30
     landmark SY_TREE_HOTEL 90 130 0.8
+    landmark OW_SY_TIANYA 24 40
+    landmark OW_SY_YAZHOU_GATE 26 42
 
 place FUJIAN | HAKKA TULOU | CHINA | MIST | FUJIAN
     local 福建土楼
@@ -191,6 +196,8 @@ place CHONGQING | CHONGQING | CHINA | NIGHT | CHONGQING
     landmark CQ_TRAIN_BLOCK 16 20
     landmark CQ_GREAT_HALL 45 60
     p ROW_HOUSES 0.12 4 34
+    landmark OW_CQ_HONGYA 40 70
+    landmark OW_CQ_HUGUANG 24 38
 
 place HUBEI | WUHAN | CHINA | HAZE | HUBEI
     town
@@ -210,6 +217,8 @@ place HUBEI | WUHAN | CHINA | HAZE | HUBEI
     scatter HUTONG_HOUSE 0.03 7 60
     c B02020 3A3A40
     landmark WH_CUSTOMS_HOUSE 24 30
+    landmark OW_WH_UNIVERSITY 45 75
+    landmark OW_WH_QINGCHUAN 24 38
 
 place ZHEJIANG | WEST LAKE | CHINA | MIST | ZHEJIANG
     local 西湖
@@ -250,6 +259,9 @@ place JIANGSU | SUZHOU | CHINA | MORNING | JIANGSU
     c B02020 3A3A40
     p ROW_HOUSES 0.12 4 30
     landmark SZ_LEANING_PAGODA 40 60
+    landmark OW_SZ_BEISI 50 90
+    landmark OW_SZ_PANMEN 28 45
+    landmark OW_SZ_XUANMIAO 24 38
 
 place SHANDONG | MOUNT TAI | CHINA | MORNING | SHANDONG
     local 泰山
@@ -277,6 +289,9 @@ place SHAANXI | XIAN | CHINA | HAZE | SHAANXI
     landmark TERRACOTTA_ARMY 60 100
     scatter HUTONG_HOUSE 0.03 7 60
     c B02020 3A3A40
+    landmark OW_XA_BELL_TOWER 26 44
+    landmark OW_XA_WILD_GOOSE 60 100
+    landmark OW_XA_SOUTH_GATE 30 50
 
 place SHANXI | PINGYAO | CHINA | GOLDEN | SHANXI
     town
@@ -293,6 +308,8 @@ place SHANXI | PINGYAO | CHINA | GOLDEN | SHANXI
     c 8E8C86 55585E
     landmark RA_PINGYAO_MARKET_TOWER 9 12
     landmark RA_PINGYAO_CITY_WALL 24 34
+    landmark OW_PY_YAMEN 16 24
+    landmark OW_PY_CITY_GOD 16 26
 
 place TIANJIN | TIANJIN | CHINA | DUSK | TIANJIN
     town
