@@ -2519,10 +2519,14 @@ shape OW_RANCH_WINDPUMP_TANK
     tube 1.3 1.5 1.3 0.8 5.5 -0.8 0.04 3 6A6E72
     cyl 0 9 0 0.4 0.4 0.4 6 6A6E72
     part turn 0.55 9.3 0 1 0 0 14 wind
+    at 0.55 9.3 0
     vring 14 1.2
-    box 0.55 9.3 0 0.04 0.55 0.2 C8CCD0
+    box 0 0 0 0.04 0.55 0.2 C8CCD0
+    at 0 0 0
+    at 0.55 9.3 0
     vring 7 0
-    tube 0.55 9.3 0 0.55 11 0 0.035 3 8A8E92
+    tube 0 0 0 0 1.7 0 0.035 3 8A8E92
+    at 0 0 0
     hoop 0.55 9.3 0 1.75 0.06 16 8A8E92
     end
     box -1.4 9.3 0 0.9 0.55 0.04 C8402A

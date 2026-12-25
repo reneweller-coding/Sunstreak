@@ -178,7 +178,7 @@ shape CAUCASUS_TOWER
     box 2.25 4 0 0.05 0.5 0.25 1E1E1E
 
 shape SANATORIUM
-    home region:RUSSIA/SOUTHERN RUSSIA, country:GEORGIA, AZERBAIJAN, UKRAINE | 0.002 15 100
+    home region:RUSSIA/SOUTHERN RUSSIA, country:GEORGIA, AZERBAIJAN, UKRAINE | 0.002 15 100 | coast
     # A Soviet sanatorium by the sea: a long white block, a colonnade before its entrance, palms in the garden.
     box 0 6 0 5 6 14 F2EEE4
     windows 5.02 0.5 -13.5 0 1 27 11 0.5 3

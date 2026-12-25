@@ -35,8 +35,7 @@ place DON_STEPPE | DON STEPPE | RUSSIA | GOLDEN | SOUTHERN RUSSIA
     local Донская степь
     land B4A45C A6964E C8B872
     verge 8A7648
-    hills 24 8 6
-    ranges 7A7A80 E4E8EE 14
+    hills 10 8 6
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.3
     fields 0.1
