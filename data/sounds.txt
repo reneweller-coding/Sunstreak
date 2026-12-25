@@ -415,3 +415,10 @@ frogs | place:PALM_BAY | town | dusk,night | 0.30 | 0.40 | 200
 wind_chimes | place:CAPE_CORAL | town | day,dusk | 0.15 | 0.40 | 130
 church_bells | place:RALEIGH, place:CHARLOTTE | town | day | 0.08 | 0.40 | 500
 parrots | place:ORLANDO | town | dawn,day | 0.10 | 0.35 | 200
+# --- Own L16
+sheep_bells | place:CHIAPAS, COLCA | field,village | day,dawn | 0.30 | 0.45 | 220
+parrots | place:HUASTECA, TABASCO, CHIAPAS, LOS_LLANOS | field,lake | day,dawn | 0.25 | 0.45 | 220
+frogs | place:TABASCO, LOS_LLANOS | field,lake | dusk,night | 0.50 | 0.55 | 250
+desert_wind | place:COAHUILA, SONORA, NAZCA, HUACACHINA | field | any | 0.25 | 0.40 | 300
+seagulls | place:TAMAULIPAS | coast | day,dawn | 0.30 | 0.45 | 250
+ship_horn | place:PANAMA_CANAL | any | any | 0.15 | 0.60 | 700

@@ -853,3 +853,10 @@ p | BROADLEAF | place:CHARLEVOIX, MUSKOKA | birch | 0.3
 p | SPRUCE | place:HAIDA_GWAII | douglas fir | 1
 p | PALM | place:BAY_ISLANDS, COCKPIT_COUNTRY, MOSQUITO_COAST | coconut palm | 1
 p | PINE | place:MOSQUITO_COAST | aleppo pine | 1
+# --- Own L16
+p | PALM | place:LOS_LLANOS, GRAN_SABANA, ANGEL_FALLS | buriti | 1
+p | PALM | place:COLIMA, TABASCO, NAYARIT | coconut palm | 0.8
+p | PALM | place:COLIMA, TABASCO, NAYARIT | royal palm | 0.2
+p | BROADLEAF | place:SONORA, COAHUILA, TAMAULIPAS, DURANGO, MEXICAN_HIGHLANDS, AGAVE_FIELDS | mesquite | 1
+p | BROADLEAF | place:HUASTECA, TABASCO | ceiba | 0.4
+p | BROADLEAF | place:HUASTECA, TABASCO | mango | 0.6

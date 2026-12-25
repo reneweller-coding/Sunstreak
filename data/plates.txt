@@ -1505,3 +1505,5 @@ code place:JABALPUR | MP20:900 MP09:100
 code place:GWALIOR | MP07:900 MP09:100
 code place:KANPUR | UP78:900 UP32:100
 code place:MEERUT | UP15:900 UP32:100
+# --- Own L16
+plate place:OMETEPE | \R\I_99-999:4 M_999-999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0067C6 NICARAGUA; emboss  # unconfirmed

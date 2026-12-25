@@ -1200,3 +1200,38 @@ tuberose | place:GADKHALI | all | cotton | 0.8
 tobacco | place:RANGPUR_PLAIN | all | tobacco | 1.0
 potatoes | place:RANGPUR_PLAIN | all | potatoes | 0.9
 maize | place:RANGPUR_PLAIN | all | maize | 0.7
+# --- Own L16
+oranges | place:YUCATAN | all | oranges | 0.15
+cacao | place:TABASCO | all | cocoa | 0.40
+bananas | place:TABASCO | all | bananas | 0.20
+bananas | place:CHIAPAS | all | bananas | 0.10
+maguey | place:OAXACA | all | agave | 0.20
+rice | place:MORELOS | 6-11 | rice | 0.25
+roses | place:MORELOS | all | roses | 0.10
+barley | place:TLAXCALA | 7-11 | barley | 0.30
+barley | place:HIDALGO | all | barley | 0.35
+lime groves | place:COLIMA | all | lemons | 0.30
+coconut groves | place:COLIMA | all | coconuts | 0.20
+tobacco | place:NAYARIT | all | tobacco | 0.25
+mango orchards | place:NAYARIT | all | mangoes | 0.25
+beans | place:MEXICAN_HIGHLANDS | 6-11 | peas | 0.20
+oats | place:MEXICAN_HIGHLANDS | all | oats | 0.10
+orange groves | place:HUASTECA | all | oranges | 0.30
+sorghum | place:TAMAULIPAS | all | sorghum | 0.50
+orange groves | place:TAMAULIPAS | all | oranges | 0.10
+pecan orchards | place:COAHUILA | all | walnuts | 0.25
+vineyards | place:COAHUILA | all | vines | 0.20
+oats | place:DURANGO | all | oats | 0.25
+apple orchards | place:DURANGO | all | apples | 0.20
+tomatoes | place:SINALOA | all | tomatoes | 0.35
+mango orchards | place:SINALOA | all | mangoes | 0.12
+wheat | place:SONORA | 1-2 | wheat_green | 0.40
+cotton | place:SONORA | 6-10 | cotton | 0.20
+table grapes | place:SONORA | all | vines | 0.12
+plantains | place:OMETEPE | all | bananas | 0.40
+rice | place:OMETEPE | all | rice | 0.15
+rice | place:LOS_LLANOS | all | rice | 0.20
+cotton | place:NAZCA | all | cotton | 0.25
+maize | place:KUELAP | all | maize | 0.20
+barley | place:COLCA | 3-7 | barley | 0.25
+alfalfa | place:COLCA | all | alfalfa | 0.20
