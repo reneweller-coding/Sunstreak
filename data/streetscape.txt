@@ -40,9 +40,8 @@ lamp | country:ITALY, country:SPAIN, country:PORTUGAL, country:GREECE, country:M
 lamp | country:NETHERLANDS | LAMP_CROWN_NL | reach=0
 lamp | country:SWEDEN, country:NORWAY, country:DENMARK, country:FINLAND, place:BERLIN, place:HAMBURG | HUNG
 lamp | country:JAPAN | LAMP_SHOTENGAI
-lamp | country:CHINA, country:TAIWAN | LAMP_RED_LANTERN | reach=0.7
-lamp | country:THAILAND, country:CAMBODIA, country:LAOS, country:MYANMAR | LAMP_GILDED | reach=0
-lamp | country:PHILIPPINES, country:VIETNAM, country:INDONESIA, country:MALAYSIA | LAMP_GLOBES | reach=0
+lamp | country:TAIWAN | LAMP_RED_LANTERN | reach=0.7
+lamp | country:CAMBODIA, country:LAOS, country:MYANMAR | LAMP_GILDED | reach=0
 lamp | place:NEW_YORK | LAMP_CROOK_NY | reach=1.6
 lamp | place:PARIS | LAMP_CANDELABRA | reach=0
 lamp | place:BEIJING, place:SHANGHAI, place:CHONGQING | LAMP_LOTUS | reach=0
@@ -1066,7 +1065,7 @@ furniture | country:SAN MARINO | DT_SM_FLAG ITALIAN_POST_BOX BENCH_STONE*2 BOLLA
 furniture | country:VATICAN | VATICAN_POST_BOX ROMAN_DRINKING_FOUNTAIN BOLLARDS_STONE*3 BENCH_STONE PLANTER_FLOWERS*0.5
 # --- Detail 3
 lamp | country:BULGARIA, country:ROMANIA, country:UKRAINE, country:MOLDOVA, country:BELARUS, country:ESTONIA, country:LATVIA, country:LITHUANIA, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN, country:UZBEKISTAN, country:TURKMENISTAN, country:TAJIKISTAN, country:KAZAKHSTAN, country:KYRGYZSTAN, country:MONGOLIA, country:RUSSIA | LAMP_EAST_TWIN | reach=2.8
-lamp | country:INDIA, country:PAKISTAN, country:BANGLADESH, country:SRI LANKA, country:NEPAL, country:BHUTAN, country:AFGHANISTAN, country:MALDIVES | LAMP_TUBE_INDIA | reach=2.4
+lamp | country:INDIA, country:BANGLADESH, country:SRI LANKA, country:NEPAL, country:BHUTAN, country:AFGHANISTAN, country:MALDIVES | LAMP_TUBE_INDIA | reach=2.4
 lamp | country:SOUTH KOREA, country:NORTH KOREA, country:SINGAPORE | PLAIN
 lamp | country:BRUNEI | LAMP_GLOBES | reach=0
 lamp | country:EAST TIMOR | LAMP_SOLAR | reach=1.35
@@ -1649,3 +1648,27 @@ tree | place:BAODING | CYPRESS LINDEN*2
 tree | place:QINHUANGDAO | PLANE CHERRY
 lamp | place:ZAOZHUANG | LAMP_RED_LANTERN | reach=0
 lamp | place:RIZHAO | LAMP_GLOBES | reach=0
+
+# --- Skylines Asia: lamps of their own (data/landmarks/97-street-lamps-asia.txt) ------------------------------
+# China by province; red lanterns only in Shanxi, Shaanxi, Beijing and old capitals, the white lotus on the lower Yangtze.
+lamp | country:CHINA | LAMP_CN_DOUBLE | reach=2.85
+lamp | region:CHINA/HEILONGJIANG, JILIN, LIAONING | LAMP_CN_ICE | reach=0
+lamp | region:CHINA/SHANXI, SHAANXI, BEIJING | LAMP_RED_LANTERN | reach=0.7
+lamp | place:KAIFENG, LUOYANG | LAMP_RED_LANTERN | reach=0.7
+lamp | region:CHINA/SHANGHAI, JIANGSU, ZHEJIANG | LAMP_LOTUS | reach=0
+lamp | region:CHINA/HENAN, HUNAN, FUJIAN, YUNNAN | LAMP_CN_GLOBES | reach=0
+lamp | region:CHINA/SICHUAN, JIANGXI, GUANGXI | LAMP_CN_BAMBOO | reach=1.45
+lamp | region:CHINA/SHANDONG, HUBEI, GUANGDONG, HAINAN | LAMP_CN_WING | reach=2.15
+lamp | region:CHINA/GANSU, QINGHAI, NINGXIA, XINJIANG, TIBET | LAMP_CN_SOLAR | reach=2.05
+lamp | region:INDIA/RAJASTHAN, PUNJAB, HARYANA, DELHI, CHANDIGARH | LAMP_IN_SWAN | reach=2.45
+lamp | region:INDIA/WEST BENGAL, ODISHA, JHARKHAND, ASSAM, TRIPURA, MEGHALAYA, NAGALAND, MANIPUR, MIZORAM, ARUNACHAL PRADESH | LAMP_IN_TRIDENT | reach=0
+lamp | region:INDIA/TAMIL NADU, KERALA, KARNATAKA, ANDHRA PRADESH, TELANGANA, PUDUCHERRY | LAMP_IN_CROSS | reach=1.95
+lamp | country:INDONESIA | LAMP_ID_FRONDS | reach=1.25
+lamp | country:VIETNAM | LAMP_VN_BELLS | reach=1.35
+lamp | country:THAILAND | LAMP_TH_PAVILION | reach=0
+lamp | country:PHILIPPINES | LAMP_PH_CAPIZ | reach=0
+lamp | country:MALAYSIA | LAMP_MY_FLOWER | reach=1.95
+lamp | country:PAKISTAN | LAMP_PK_PAIR | reach=0.85
+lamp | country:IRAN | LAMP_IR_LANTERN | reach=0
+lamp | country:TURKEY | LAMP_TR_TULIP | reach=0
+lamp | country:SAUDI ARABIA | LAMP_SA_PALM | reach=1.85

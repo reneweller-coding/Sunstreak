@@ -14,6 +14,8 @@ place CHENNAI | CHENNAI | INDIA | TROPICAL | TAMIL NADU
     p ROW_HOUSES 0.19 4 36
     c B8503C 8A4A34
     pastel
+    p PANEL_BLOCK 0.006 60 220
+    c D8CCB4
     p FLAT_HOUSE 0.04 16 60
     c E8E0CC 8A6A50
     pastel
@@ -96,6 +98,8 @@ place LUCKNOW | LUCKNOW | INDIA | HAZE | UTTAR PRADESH
     p ROW_HOUSES 0.2 4 38
     c F0E0B8 A8583A
     pastel
+    p PANEL_BLOCK 0.006 60 220
+    c D8CCB4
     p FLAT_HOUSE 0.04 18 60
     c E8D8B8 9A5A3A
     pastel
