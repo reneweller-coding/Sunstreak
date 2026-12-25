@@ -26,6 +26,12 @@ roam elk 3 6 18 60 walk 1
     scatter WL_BEARS_STREAM 0.011 11 35 1.1 1.3
     scatter WL_FALLEN_GIANT 0.008 13 40 1.1 1.3
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
+    scatter OW_CL_WIZARD 0.0012 220 420
+    floating
+    scatter OW_CL_PHANTOM 0.0015 140 300
+    floating
+    landmark OW_CL_LODGE 45 110
+    once 1
 
 place SAWTOOTH | SAWTOOTH MOUNTAINS | USA | ALPINE | IDAHO
     land 7A9A58 6E8E50 6A8A58
@@ -43,6 +49,12 @@ place SAWTOOTH | SAWTOOTH MOUNTAINS | USA | ALPINE | IDAHO
     p CABIN 0.008 10 60
     scatter WL_ELK 0.012 12 40 1.1 1.3
     scatter WL_GOATS 0.008 14 45 1.1 1.3
+    landmark OW_SW_ANTLER_GATE 9 16
+    once 3
+    landmark OW_SW_LAKE_LODGE 45 100
+    once 1
+    landmark OW_SW_STANLEY_CHURCH 30 70
+    once 1
 
 place BEAR_LODGE | DEVILS TOWER | USA | GOLDEN | WYOMING
 park steppe
@@ -61,6 +73,10 @@ roam deer 2 5 16 50 graze 2
     scatter WL_PRAIRIE_DOGS 0.014 10 30 1.1 1.3
     scatter WL_BISON 0.012 11 35 1.1 1.3
     scatter WL_PRONGHORNS 0.01 13 40 1.1 1.3
+    landmark OW_BL_RED_BLUFF 60 150
+    once 3
+    landmark OW_BL_VISITOR_CABIN 25 60
+    once 1
 
 place BLACK_CANYON | HOOVER DAM | USA | DESERT | NEVADA
     land C09A70 B48E66 A88A6A

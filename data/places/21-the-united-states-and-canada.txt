@@ -22,6 +22,12 @@ place ROUTE_66 | ROUTE 66 | USA | GOLDEN | ARIZONA
     p WATER_TOWER 0.003 40 120
     c D8D8D8
     p COTTAGE 0.01 8 60
+    landmark OW_66_WIGWAMS 20 45
+    once 1
+    landmark OW_66_GENERAL_STORE 20 45
+    once 1
+    landmark OW_66_JACKRABBIT 10 22
+    once 1
 
 place LAS_VEGAS | LAS VEGAS | USA | NIGHT | NEVADA
     town
@@ -68,6 +74,12 @@ roam coyote 1 2 15 50 run 2
     scatter WL_PRONGHORNS 0.008 11 35 1.1 1.3
     scatter WL_CONDORS_ROCK 0.007 13 40 1.1 1.3
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
+    landmark OW_DV_MULE_TEAM 20 45
+    once 1
+    landmark OW_DV_KILNS 35 90
+    once 1
+    landmark OW_DV_BADLANDS 150 220
+    once 2
 
 place JOSHUA_TREE | JOSHUA TREE | USA | GOLDEN | CALIFORNIA
 park desert
@@ -88,6 +100,10 @@ roam roadrunner 1 2 14 30 run 1
     scatter WL_PRAIRIE_DOGS 0.01 11 35 1.1 1.3
     scatter WL_CONDORS_ROCK 0.007 13 40 1.1 1.3
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
+    landmark OW_JT_SKULL_ROCK 18 45
+    once 2
+    landmark OW_JT_KEYS_RANCH 35 90
+    once 1
 
 place BIG_SUR | BIG SUR | USA | MORNING | CALIFORNIA
     legend HIGHWAY 1 ON THE CLIFFS OF BIG SUR
@@ -107,6 +123,10 @@ place BIG_SUR | BIG SUR | USA | MORNING | CALIFORNIA
     p SEA_STACK 0.01 40 200
     c 8A8076
     floating
+    scatter OW_BS_POINT_ROCK 0.0015 150 320
+    floating
+    landmark OW_BS_FALLS 60 140
+    once 2
 
 place YOSEMITE | YOSEMITE | USA | ALPINE | CALIFORNIA
     peak dome -8 16 12 8C8884 FFFFFF 1
@@ -130,6 +150,12 @@ roam blackbear 1 2 25 60 walk 1
     scatter WL_MINERAL_SPRING 0.008 13 40 1.1 1.3
     scatter WL_FALLEN_GIANT 0.01 10 30 1.1 1.3
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
+    landmark OW_YO_EL_CAP 170 240
+    once 1
+    landmark OW_YO_CHAPEL 30 70
+    once 1
+    landmark OW_YO_SEQUOIA 14 40
+    once 3
 
 place REDWOODS | REDWOODS | USA | MIST | CALIFORNIA
 park forest
@@ -148,6 +174,8 @@ roam deer 2 4 15 35 walk 1
     scatter WL_BEARS_STREAM 0.011 11 35 1.1 1.3
     scatter WL_FALLEN_GIANT 0.014 13 40 1.1 1.3
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
+    landmark OW_RW_TUNNEL_TREE 14 30
+    once 2
 
 place CASCADES | CASCADES | USA | RAIN | WASHINGTON
     peak cone -8 19 12 505A78 F8FAFF 0.42
@@ -160,6 +188,10 @@ place CASCADES | CASCADES | USA | RAIN | WASHINGTON
     bridges 0.15 TRUSS 4A6A5A
     p SPRUCE 0.55 3 150
     p CABIN 0.01 8 60
+    landmark OW_CA_LIBERTY 180 240
+    once 1
+    landmark OW_CA_LOOKOUT 40 110
+    once 2
 
 place YELLOWSTONE | YELLOWSTONE | USA | MORNING | WYOMING
 park forest
@@ -185,6 +217,12 @@ roam pronghorn 3 7 18 65 run 1
     scatter WL_MINERAL_SPRING 0.008 11 35 1.1 1.3
     scatter WL_MOOSE_POND 0.007 13 40 1.1 1.3
     scatter WL_PRONGHORNS 0.007 10 30 1.1 1.3
+    landmark OW_YW_INN 60 130
+    once 1
+    landmark OW_YW_ARCH 18 35
+    once 1
+    landmark OW_YW_TERRACES 60 140
+    once 2
 
 place GRAND_CANYON | GRAND CANYON | USA | GOLDEN | ARIZONA
 park canyon
@@ -208,6 +246,10 @@ roam bighorn 3 6 15 40 walk 1
     scatter WL_ELK 0.01 13 40 1.1 1.3
     scatter WL_BISON 0.007 10 30 1.1 1.3
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
+    landmark OW_GC_WATCHTOWER 35 90
+    once 1
+    landmark OW_GC_HOPI_HOUSE 28 70
+    once 1
 
 place ARCHES | ARCHES | USA | NOON | UTAH
 park desert
@@ -231,6 +273,14 @@ roam pronghorn 3 7 18 70 run 1
     scatter WL_PRAIRIE_DOGS 0.01 11 35 1.1 1.3
     scatter WL_PRONGHORNS 0.01 13 40 1.1 1.3
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
+    landmark OW_AR_DELICATE 60 120
+    once 1
+    landmark OW_AR_BALANCED 40 100
+    once 1
+    landmark OW_AR_FINS 70 160
+    once 2
+    landmark OW_AR_WOLFE_CABIN 25 60
+    once 1
 
 place BADLANDS | BADLANDS | USA | GOLDEN | SOUTH DAKOTA
 park steppe
@@ -403,6 +453,10 @@ place PRAIRIES | PRAIRIES | CANADA | MORNING | SASKATCHEWAN
     c F2F0EA 4A4A50
     scatter CLAPBOARD_HOUSE 0.03 8 80
     c F2F2EE 3A3A40
+    landmark OW_SK_POTASH 150 220
+    once 1
+    landmark OW_SK_HOMESTEAD 30 80
+    once 3
 
 place BANFF | BANFF | CANADA | ALPINE | ALBERTA
     peak massif -10 24 12 6A666E F4F6FA 0.72
@@ -429,6 +483,10 @@ roam bear 1 2 25 60 walk 1
     scatter WL_BEARS_STREAM 0.01 13 40 1.1 1.3
     scatter WL_GOATS 0.01 10 30 1.1 1.3
     scatter WL_BIGHORN 0.008 11 35 1.1 1.3
+    landmark OW_BF_CASTLE_MOUNTAIN 200 260
+    once 1
+    landmark OW_BF_BOATHOUSE 30 80
+    once 2
 
 place DENALI | DENALI | USA | ARCTIC | ALASKA
     peak massif -8 32 14 56607E F8FAFF 0.34
@@ -502,6 +560,10 @@ place NAPA | NAPA VALLEY | USA | GOLDEN | CALIFORNIA
     p OAK 0.05 40 150
     p ADOBE 0.008 30 120
     c E8DCC0 C85A3A
+    landmark OW_NP_WINERY 45 110
+    once 3
+    landmark OW_NP_BALLOON 70 170
+    once 2
 
 place SAN_FRANCISCO | SAN FRANCISCO | USA | MIST | CALIFORNIA
     town
@@ -546,6 +608,10 @@ place OREGON_COAST | OREGON COAST | USA | OVERCAST | OREGON
     p LIGHTHOUSE 0.004 20 100
     p COTTAGE 0.01 8 60
     c C8B898 4A4A50
+    scatter OW_OR_HAYSTACK 0.002 110 260
+    floating
+    landmark OW_OR_CAPE_LIGHT 70 150
+    once 1
 
 place SEATTLE | SEATTLE | USA | RAIN | WASHINGTON
     peak broad -16 18 9 5A668C F8FAFF 0.34
@@ -594,6 +660,10 @@ roam elk 3 7 18 60 graze 1
     scatter WL_BIGHORN 0.011 11 35 1.1 1.3
     scatter WL_BEARS_STREAM 0.01 13 40 1.1 1.3
     scatter WL_ELK 0.008 10 30 1.1 1.3
+    landmark OW_GS_CHALET 55 120
+    once 1
+    landmark OW_GS_GOOSE_ISLAND 70 150
+    once 1
 
 place TETONS | GRAND TETON | USA | MORNING | WYOMING
     peak massif -10 26 13 58586E F4F6FA 0.72
@@ -617,6 +687,10 @@ roam pronghorn 3 7 18 70 run 2
     p SPRUCE 0.08 20 150
     p RANCH_FENCE 0.2 6 6 1 1
     p CABIN 0.01 8 60
+    landmark OW_TT_MOULTON 35 80
+    once 1
+    landmark OW_TT_LOG_CHAPEL 28 70
+    once 1
 
 place BONNEVILLE | BONNEVILLE SALT FLATS | USA | NOON | UTAH
     land F4F2EC EAE8E2 E8E6E0
@@ -629,6 +703,12 @@ place BONNEVILLE | BONNEVILLE SALT FLATS | USA | NOON | UTAH
     posts 100
     p MAILBOX 0.002 3 6
     p ROCK 0.004 20 200
+    landmark OW_BV_STREAMLINER 18 45
+    once 2
+    landmark OW_BV_TIMING_STAND 30 80
+    once 1
+    landmark OW_BV_FLOATING_ISLAND 220 300
+    once 2
 
 place SEDONA | SEDONA | USA | GOLDEN | ARIZONA
     land B8704A AC6844 A8704E
@@ -890,6 +970,12 @@ roam moose 1 2 20 55 walk 1
     scatter WL_BIGHORN 0.011 11 35 1.1 1.3
     scatter WL_ELK 0.011 13 40 1.1 1.3
     scatter WL_BEARS_STREAM 0.008 10 30 1.1 1.3
+    landmark OW_IF_GLACIER 170 240
+    once 1
+    landmark OW_IF_LODGE 40 100
+    once 1
+    landmark OW_IF_WEEPING_WALL 90 150
+    once 2
 
 place SEA_TO_SKY | SEA TO SKY HIGHWAY | CANADA | MIST | BRITISH COLUMBIA
     peak massif -12 24 10 505A70 F6F8FC 0.56
@@ -910,6 +996,14 @@ place SEA_TO_SKY | SEA TO SKY HIGHWAY | CANADA | MIST | BRITISH COLUMBIA
     p SHIP 0.002 100 300 0.6 0.8
     floating
     p CABIN 0.01 8 60
+    landmark OW_SS_CHIEF 180 240
+    once 1
+    landmark OW_SS_MINE_MILL 90 160
+    once 1
+    scatter OW_SS_LOG_BOOM 0.004 40 160
+    floating
+    scatter OW_SS_FLOATPLANE 0.003 30 120
+    floating
 
 place NIAGARA | NIAGARA FALLS | CANADA | MORNING | ONTARIO
     town
