@@ -1779,3 +1779,8 @@ tree | place:CARDIFF | PLANE*2 LINDEN*2 CHERRY
 tree | place:BELFAST | LINDEN*2 CHERRY MAPLE
 tree | place:NUUK | none
 tree | place:PAPEETE | PALM*3 FLAMETREE*3
+
+# ---- Lands that wore the same colours (package 125) --------------------------------------------------------------------
+tree       | place:COSTA_DEL_SOL | PALM*3 ORANGE
+tree       | place:LANZAROTE | PALM
+tree       | place:MURCIA | ORANGE*3 PALM

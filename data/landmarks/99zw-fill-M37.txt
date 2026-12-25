@@ -59,7 +59,7 @@ shape FL_XINGTAI_REDSTONE_HOUSE
 
 shape FL_XINGTAI_WARE_SHOP
     # A shop of the Xing kiln city, home of early white porcelain: white washed walls on a blue grey brick foot, black timber, a tile eave and white vases in the upper niches.
-    box 0 4.1 0 5 4.1 5 EEEDE6
+    box 0 4.1 0 5 4.1 5 C0846A
     box 5.01 0.6 0 0.01 0.6 5 68707A
     box 5.08 4.35 0 0.1 0.12 5 26282A
     box 5.05 6.2 -4.85 0.06 1.75 0.13 26282A
@@ -100,10 +100,10 @@ shape FL_XINGTAI_WARE_SHOP
     cyl 5.22 5.76 3.95 0.09 0.15 0.2 6 F8F8F2 shiny
     box 5.2 4.95 3.25 0.22 0.07 1.25 26282A
     box 5.12 8.15 0 0.3 0.14 5 3A3E42
-    gable 0 8.2 0 5 4.7 2.1 0.3 30343A EEEDE6
-    box 0 8.9 4.86 5 0.7 0.14 EEEDE6
+    gable 0 8.2 0 5 4.7 2.1 0.3 30343A C0846A
+    box 0 8.9 4.86 5 0.7 0.14 C0846A
     box 0 9.68 4.86 5.15 0.1 0.18 30343A
-    box 0 8.9 -4.86 5 0.7 0.14 EEEDE6
+    box 0 8.9 -4.86 5 0.7 0.14 C0846A
     box 0 9.68 -4.86 5.15 0.1 0.18 30343A
     casements 3.4 1 4.99 -1 0 5.6 6 2 2 0.9 1.2 2E3236
     casements -2.2 1 -4.99 1 0 5.6 6 2 2 0.9 1.2 2E3236

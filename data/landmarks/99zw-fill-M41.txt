@@ -4235,7 +4235,7 @@ shape FL_SHANGRAO_HUI_HOUSE
 
 shape FL_SHANGRAO_TIMBER_LOFT_HOUSE
     # A Wuyuan shop house with an open timber loft: carved brown window panels, a tile skirt, strings of red chillies and trays of the harvest under the deep eave.
-    box 0 3.9 0 5 3.9 5 E8E2D2
+    box 0 3.9 0 5 3.9 5 96948A
     box 4.9 5.6 0 0.14 1.2 5 8A5A32
     box 5.06 5.75 -3.75 0.03 0.8 0.95 C89A5A
     box 5.1 5.75 -4.35 0.02 0.8 0.04 5A3418
@@ -4290,7 +4290,7 @@ shape FL_SHANGRAO_TIMBER_LOFT_HOUSE
     box 5.25 7.97 4.5 0.07 0.09 0.07 C82418
     box 5.25 7.78 4.52 0.07 0.09 0.07 C82418
     box 5.25 7.59 4.5 0.07 0.09 0.07 C82418
-    gable 0 8.6 0 5 4.2 1.8 0.8 2A2C30 E8E2D2
+    gable 0 8.6 0 5 4.2 1.8 0.8 2A2C30 96948A
     casements 3.4 1.2 4.99 -1 0 5.6 5.6 2 2 0.9 1.2 8A5A32
     casements -2.2 1.2 -4.99 1 0 5.6 5.6 2 2 0.9 1.2 8A5A32
     tube -4.2 0 4.93 -4.2 6.8 4.93 0.06 5 6A6A66
