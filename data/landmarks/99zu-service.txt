@@ -1,0 +1,1182 @@
+# Package 127: the working vehicles of every land. They only drive (00-language.txt, "drives"): post vans, refuse
+# lorries, sweepers, ice cream, bread and shop vans, mobile libraries, water, kvass and vacuum tankers, gas bottle
+# deliveries, tippers, cement mixers and tow trucks. No emblems; lettering is only the plain word of the trade.
+# Front towards +z; the vehicle's right-hand side is -x.
+
+shape SV_POST_DE
+    home GERMANY, AUSTRIA
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A tall yellow parcel van with a black rubbing strip.
+    vehicle
+    carbody van F8CC10
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 26262A
+
+shape SV_POST_GB
+    home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A red post van, all one red.
+    vehicle
+    carbody van C81414
+
+shape SV_POST_IE
+    home IRELAND
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A green post van with a pale stripe.
+    vehicle
+    carbody van 14783C
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 E8E8E0
+
+shape SV_POST_CN
+    home CHINA, TAIWAN
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A dark green post van with a yellow stripe.
+    vehicle
+    carbody van 0E5A34
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 E8C828
+
+shape SV_POST_IN
+    home INDIA
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A red mail van with a yellow stripe.
+    vehicle
+    carbody van B81818
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 E8C030
+
+shape SV_POST_BR
+    home BRAZIL
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A yellow post van with deep blue along its sides.
+    vehicle
+    carbody van F8C808
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 1848A8
+    mirrorx
+    box 0.93 0.7 -0.3 0.006 0.05 1.3 1848A8
+
+shape SV_POST_RU
+    home RUSSIA, KAZAKHSTAN, BELARUS
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A white post van with a blue roof and a broad blue band.
+    vehicle
+    carbody van E8E8E4 2458B0
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 2458B0
+    mirrorx
+    box 0.93 0.7 -0.3 0.006 0.05 1.3 2458B0
+
+shape SV_POST_TR
+    home TURKEY, GREECE
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A yellow post van with a dark blue stripe.
+    vehicle
+    carbody van F8CC10
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 1A2A6A
+
+shape SV_POST_ORANGE
+    home NETHERLANDS, FINLAND, INDONESIA
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # An orange post van with a white stripe.
+    vehicle
+    carbody van F07010
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 F0F0EC
+
+shape SV_POST_RED
+    home PORTUGAL, POLAND, NORWAY, DENMARK, AUSTRALIA, NEW ZEALAND, THAILAND, MALAYSIA
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A red delivery van with a white roof.
+    vehicle
+    carbody van D02020 E8E8E4
+
+shape SV_POST_WHITE_RED
+    home CANADA, SOUTH KOREA
+    drives 1 city pace 0.8
+    drives 0.4 country pace 0.85
+    # A white post van with a red roof and a red band.
+    vehicle
+    carbody van EEEEEA C81C1C
+    mirrorx
+    box 0.93 0.9 -0.3 0.006 0.09 1.3 C81C1C
+
+shape SV_POST_JP
+    home JAPAN
+    drives 1.2 city pace 0.8
+    drives 0.6 country pace 0.85
+    # A small red post van, tall and narrow.
+    vehicle
+cabfront 0 1.075 1.05 0.72 0.625 0.65 D81818
+headlamps 0 0.59 1.712 0.518
+box 0 0.35 1.62 0.73 0.13 0.1 2A2A2E
+mirrorx
+box 0.8 1.15 1.4 0.035 0.18 0.06 1E1E1E
+busbody 0 1.2 -0.63 0.74 0.75 1.05 D81818 D81818
+box 0 0.4 -0.2 0.47 0.1 1.4 2A2A2E
+box 0 1.2 -1.705 0.012 0.63 0.006 6A6A6A
+taillamps 0 0.67 -1.715 0.58
+mirrorx
+tyre 0.61 0.28 0.95 0.28 0.24
+mirrorx
+tyre 0.61 0.28 -1 0.28 0.24
+mirrorx
+box 0.756 1.15 -0.55 0.006 0.11 1 F0F0EC
+
+shape SV_POST_US
+    home USA, HAWAII, ALASKA
+    drives 1 city pace 0.7
+    drives 0.6 country pace 0.75
+    # A square white mail truck with a red and a blue stripe, its door open to the right.
+    vehicle
+box 0 1.55 -0.55 0.98 0.95 1.55 EEEEEA
+box 0 2.54 -0.55 0.96 0.05 1.53 C8C8C4
+cabfront 0 1 1.15 0.9 0.4 0.75 EEEEEA 0
+box 0 1.95 1.02 0.96 0.55 0.03 EEEEEA
+box 0 1.95 1.06 0.82 0.4 0.012 2A3A4A glass
+headlamps 0 0.82 1.91 0.65
+box 0 0.55 1.85 0.92 0.12 0.1 2A2A2E
+mirrorx
+box 0.998 1.25 -0.55 0.006 0.08 1.55 C82828
+mirrorx
+box 0.998 1.06 -0.55 0.006 0.08 1.55 1C4890
+box -1.024 1.65 0.45 0.008 0.72 0.42 30343C
+box 0.996 1.95 0.55 0.008 0.38 0.34 2A3A4A glass
+box 0 0.55 -0.2 0.6 0.12 1.8 2A2A2E
+mirrorx
+box 1.05 1.9 1.15 0.035 0.2 0.06 1E1E1E
+taillamps 0 1 -2.115 0.8
+mirrorx
+tyre 0.85 0.36 1.25 0.36 0.24
+mirrorx
+tyre 0.85 0.36 -1.45 0.36 0.24
+
+shape SV_REFUSE_ORANGE
+    home GERMANY, AUSTRIA, SWITZERLAND, CZECHIA, POLAND, HUNGARY
+    drives 1 city truck pace 0.55
+    drives 0.3 country truck pace 0.75
+    # An orange refuse lorry with a white stripe.
+    vehicle
+cabfront 0 1.825 2.8 1.14 0.975 0.8 F06808
+headlamps 0 0.99 3.612 0.821
+box 0 0.75 3.52 1.15 0.13 0.1 2A2A2E
+mirrorx
+box 1.22 2.25 3.3 0.035 0.18 0.06 1E1E1E
+box 0 0.85 0.1 0.55 0.12 2.9 2A2A2E
+busbody 0 2.125 -0.475 1.16 1.125 2.325 F06808
+tbox 0 0.85 -3.415 1.14 0.6 0 3 -3.115 1.14 0.3 D85800
+box 0 1.4 -4.019 0.94 0.3 0.012 2A2A2E
+mirrorx
+box 1.176 1.6 -0.475 0.006 0.14 2.175 F0F0EC
+mirrorx
+box 0.74 2.86 2.7 0.14 0.07 0.09 F8A818 glow
+taillamps 0 0.8 -4.035 0.98
+mirrorx
+tyre 1 0.5 2.7 0.5 0.3
+mirrorx
+tyre 1 0.5 -2.3 0.5 0.3
+
+shape SV_REFUSE_GREEN
+    home FRANCE, BELGIUM, LUXEMBOURG, SPAIN, PORTUGAL
+    drives 1 city truck pace 0.55
+    drives 0.3 country truck pace 0.75
+    # A refuse lorry: white cab, green body.
+    vehicle
+cabfront 0 1.825 2.8 1.14 0.975 0.8 F0F0EC
+headlamps 0 0.99 3.612 0.821
+box 0 0.75 3.52 1.15 0.13 0.1 2A2A2E
+mirrorx
+box 1.22 2.25 3.3 0.035 0.18 0.06 1E1E1E
+box 0 0.85 0.1 0.55 0.12 2.9 2A2A2E
+busbody 0 2.125 -0.475 1.16 1.125 2.325 1C8A48
+tbox 0 0.85 -3.415 1.14 0.6 0 3 -3.115 1.14 0.3 156E38
+box 0 1.4 -4.019 0.94 0.3 0.012 2A2A2E
+mirrorx
+box 0.74 2.86 2.7 0.14 0.07 0.09 F8A818 glow
+taillamps 0 0.8 -4.035 0.98
+mirrorx
+tyre 1 0.5 2.7 0.5 0.3
+mirrorx
+tyre 1 0.5 -2.3 0.5 0.3
+
+shape SV_REFUSE_GB
+    home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND, IRELAND, AUSTRALIA, NEW ZEALAND
+    drives 1 city truck pace 0.55
+    drives 0.3 country truck pace 0.75
+    # A white dustcart with a green stripe and a yellow tail.
+    vehicle
+cabfront 0 1.825 2.8 1.14 0.975 0.8 E8E8E4
+headlamps 0 0.99 3.612 0.821
+box 0 0.75 3.52 1.15 0.13 0.1 2A2A2E
+mirrorx
+box 1.22 2.25 3.3 0.035 0.18 0.06 1E1E1E
+box 0 0.85 0.1 0.55 0.12 2.9 2A2A2E
+busbody 0 2.125 -0.475 1.16 1.125 2.325 E8E8E4
+tbox 0 0.85 -3.415 1.14 0.6 0 3 -3.115 1.14 0.3 F0C010
+box 0 1.4 -4.019 0.94 0.3 0.012 2A2A2E
+mirrorx
+box 1.176 1.6 -0.475 0.006 0.14 2.175 2A8A50
+mirrorx
+box 0.74 2.86 2.7 0.14 0.07 0.09 F8A818 glow
+taillamps 0 0.8 -4.035 0.98
+mirrorx
+tyre 1 0.5 2.7 0.5 0.3
+mirrorx
+tyre 1 0.5 -2.3 0.5 0.3
+
+shape SV_REFUSE_RU
+    home RUSSIA, KAZAKHSTAN, BELARUS, UKRAINE
+    drives 1 city truck pace 0.55
+    drives 0.3 country truck pace 0.75
+    # A refuse lorry with an orange cab and a white body.
+    vehicle
+cabfront 0 1.825 2.8 1.14 0.975 0.8 F07818
+headlamps 0 0.99 3.612 0.821
+box 0 0.75 3.52 1.15 0.13 0.1 2A2A2E
+mirrorx
+box 1.22 2.25 3.3 0.035 0.18 0.06 1E1E1E
+box 0 0.85 0.1 0.55 0.12 2.9 2A2A2E
+busbody 0 2.125 -0.475 1.16 1.125 2.325 E8E8E4
+tbox 0 0.85 -3.415 1.14 0.6 0 3 -3.115 1.14 0.3 F07818
+box 0 1.4 -4.019 0.94 0.3 0.012 2A2A2E
+mirrorx
+box 1.176 1.6 -0.475 0.006 0.14 2.175 F07818
+mirrorx
+box 0.74 2.86 2.7 0.14 0.07 0.09 F8A818 glow
+taillamps 0 0.8 -4.035 0.98
+mirrorx
+tyre 1 0.5 2.7 0.5 0.3
+mirrorx
+tyre 1 0.5 -2.3 0.5 0.3
+
+shape SV_REFUSE_JP
+    home JAPAN
+    drives 1.2 city truck pace 0.55
+    drives 0.3 country truck pace 0.75
+    # A small blue and white packer for narrow streets.
+    vehicle
+cabfront 0 1.3 1.85 0.86 0.75 0.65 F0F0EC
+headlamps 0 0.69 2.512 0.619
+box 0 0.45 2.42 0.87 0.13 0.1 2A2A2E
+mirrorx
+box 0.94 1.5 2.2 0.035 0.18 0.06 1E1E1E
+box 0 0.55 -0.05 0.55 0.12 1.95 2A2A2E
+busbody 0 1.475 -0.425 0.88 0.775 1.575 2060B0
+tbox 0 0.55 -2.435 0.86 0.42 0 2 -2.225 0.86 0.21 184C90
+box 0 1.1 -2.859 0.66 0.3 0.012 2A2A2E
+mirrorx
+box 0.896 1.3 -0.425 0.006 0.14 1.425 F0F0EC
+mirrorx
+box 0.46 2.11 1.6 0.14 0.07 0.09 F8A818 glow
+taillamps 0 0.5 -2.875 0.7
+mirrorx
+tyre 0.72 0.34 1.6 0.34 0.3
+mirrorx
+tyre 0.72 0.34 -1.5 0.34 0.3
+
+shape SV_REFUSE_BR
+    home BRAZIL
+    drives 1.2 city truck pace 0.5
+    drives 0.3 country truck pace 0.75
+    # A white and orange compactor, two collectors in orange riding on its step.
+    vehicle
+cabfront 0 1.825 2.8 1.14 0.975 0.8 F0F0EC
+headlamps 0 0.99 3.612 0.821
+box 0 0.75 3.52 1.15 0.13 0.1 2A2A2E
+mirrorx
+box 1.22 2.25 3.3 0.035 0.18 0.06 1E1E1E
+box 0 0.85 0.1 0.55 0.12 2.9 2A2A2E
+busbody 0 2.125 -0.475 1.16 1.125 2.325 F0F0EC
+tbox 0 0.85 -3.415 1.14 0.6 0 3 -3.115 1.14 0.3 E87010
+box 0 1.4 -4.019 0.94 0.3 0.012 2A2A2E
+mirrorx
+box 1.176 1.6 -0.475 0.006 0.14 2.175 E87010
+mirrorx
+box 0.74 2.86 2.7 0.14 0.07 0.09 F8A818 glow
+taillamps 0 0.8 -4.035 0.98
+mirrorx
+tyre 1 0.5 2.7 0.5 0.3
+mirrorx
+tyre 1 0.5 -2.3 0.5 0.3
+box 0 0.6 -4.155 1.05 0.05 0.16 8A8A8A
+person -0.65 0.64 -4.155 90 stand man top shirt F07010 bottom trousers F07010 hat cap F07010 uniform hand -0.8 1.9 -3.995 hand -0.5 1.9 -3.995
+person 0.65 0.64 -4.155 90 stand man top shirt F07010 bottom trousers F07010 hat cap F07010 uniform hand 0.5 1.9 -3.995 hand 0.8 1.9 -3.995
+
+shape SV_REFUSE_US
+    home USA, CANADA
+    drives 1 city truck pace 0.6
+    drives 0.3 country truck pace 0.75
+    # A front loader: white cab, green body, yellow arms over the roof.
+    vehicle
+cabfront 0 1.7 3.1 1.15 0.85 0.8 F0F0EC
+headlamps 0 0.99 3.912 0.828
+box 0 0.75 3.82 1.16 0.13 0.1 2A2A2E
+mirrorx
+box 1.23 2 3.6 0.035 0.18 0.06 1E1E1E
+box 0 0.85 -0.1 0.55 0.12 3.3 2A2A2E
+busbody 0 2.25 -0.75 1.18 1.25 2.6 2A6A3A
+box 0 2.05 -3.575 1.14 1.05 0.2 1E5230
+mirrorx
+tube 1.05 2.4 1.6 1.05 3.15 2.8 0.1 5 E8B820
+mirrorx
+tube 0.75 3.15 2.8 0.75 3.15 4.05 0.09 5 E8B820
+tube -1.1 3.15 2.8 1.1 3.15 2.8 0.1 5 E8B820
+mirrorx
+box 1.216 1.7 -0.75 0.006 0.12 2.3 F0F0EC
+taillamps 0 0.9 -3.76 0.9
+mirrorx
+tyre 1 0.52 2.7 0.52 0.32
+mirrorx
+tyre 1 0.52 -1.6 0.52 0.32
+mirrorx
+tyre 1 0.52 -2.75 0.52 0.32
+
+shape SV_REFUSE_IN
+    home INDIA
+    drives 1.4 city pace 0.55
+    drives 0.3 country pace 0.6
+    # A small white collection tipper with a green and a blue bin.
+    vehicle
+cabfront 0 1.2 1.35 0.74 0.65 0.55 F0F0EC
+headlamps 0 0.69 1.912 0.533
+box 0 0.45 1.82 0.75 0.13 0.1 2A2A2E
+mirrorx
+box 0.82 1.3 1.6 0.035 0.18 0.06 1E1E1E
+box 0 0.5 -0.15 0.45 0.12 1.65 2A2A2E
+tbox 0 0.68 0.15 0.68 0.6 0 1.78 0.15 0.8 0.66 189040
+box 0 1.83 0.15 0.82 0.05 0.68 107030
+tbox 0 0.68 -1.2 0.68 0.6 0 1.78 -1.2 0.8 0.66 1C60C0
+box 0 1.83 -1.2 0.82 0.05 0.68 144C9C
+taillamps 0 0.6 -1.9 0.55
+mirrorx
+tyre 0.68 0.28 1.25 0.28 0.2
+mirrorx
+tyre 0.68 0.28 -1.2 0.28 0.2
+
+shape SV_WASHER_CN
+    home CHINA
+    drives 0.7 city truck pace 0.5
+    # A light green road washing lorry with a round water tank.
+    vehicle
+cabfront 0 1.7 2.45 1.05 0.9 0.75 48B868
+headlamps 0 0.94 3.212 0.756
+box 0 0.7 3.12 1.06 0.13 0.1 2A2A2E
+mirrorx
+box 1.13 2.05 2.9 0.035 0.18 0.06 1E1E1E
+box 0 0.8 -0.1 0.55 0.12 2.7 2A2A2E
+tube 0 1.9 -2.7 0 1.9 1.4 0.95 14 58C878
+blob 0 1.9 1.4 0.93 0.93 0.25 48B868 0 plain
+blob 0 1.9 -2.7 0.93 0.93 0.25 48B868 0 plain
+box 0 0.55 -3.1 1 0.07 0.07 8A8A8A
+mirrorx
+box 0.97 1.9 -0.65 0.006 0.14 1.9 F0F0EC
+mirrorx
+box 0.4 2.66 2.4 0.14 0.07 0.09 F8A818 glow
+taillamps 0 0.95 -3.05 0.8
+mirrorx
+tyre 0.91 0.48 2.4 0.48 0.3
+mirrorx
+tyre 0.91 0.48 -1.9 0.48 0.3
+
+shape SV_SWEEPER
+    home fleet:EUROPE, fleet:BRITISH, country:SINGAPORE, SOUTH KOREA
+    drives 0.4 city truck pace 0.35
+    # A compact street sweeper, orange and white, its brushes under the nose.
+    vehicle
+cabfront 0 1.35 0.9 0.66 0.75 0.6 F08010
+headlamps 0 0.74 1.512 0.475
+box 0 0.5 1.42 0.67 0.13 0.1 2A2A2E
+mirrorx
+box 0.74 1.55 1.2 0.035 0.18 0.06 1E1E1E
+busbody 0 1.25 -0.615 0.7 0.6 0.89 F0F0EC
+box 0 0.5 -0.1 0.5 0.12 1.3 2A2A2E
+mirrorx
+cyl 0.42 0.04 1.75 0.34 0.12 0.2 10 3A3A3E
+mirrorx
+tube 0.42 0.24 1.75 0.42 0.55 1.35 0.05 4 8A8A8A
+mirrorx
+box 0.2 2.16 0.95 0.14 0.07 0.09 F8A818 glow
+taillamps 0 0.75 -1.52 0.55
+mirrorx
+tyre 0.62 0.32 0.95 0.32 0.24
+mirrorx
+tyre 0.62 0.32 -0.95 0.32 0.24
+
+shape SV_ICE_GB
+    home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND, IRELAND
+    drives 0.6 city truck pace 0.6
+    drives 0.2 country truck pace 0.7
+    # A pink and cream ice cream van with a great cone on its roof.
+    vehicle
+cabfront 0 1.35 1.7 0.95 0.8 0.65 F0A0B8
+headlamps 0 0.69 2.362 0.684
+box 0 0.45 2.27 0.96 0.13 0.1 2A2A2E
+mirrorx
+box 1.03 1.6 2.05 0.035 0.18 0.06 1E1E1E
+busbody 0 1.475 -0.63 0.97 0.925 1.7 F0A0B8 F8F0D8
+box 0 0.5 -0.2 0.7 0.1 2.05 2A2A2E
+box 0 1.475 -2.355 0.012 0.805 0.006 6A6A6A
+taillamps 0 0.77 -2.365 0.81
+mirrorx
+tyre 0.84 0.34 1.6 0.34 0.24
+mirrorx
+tyre 0.84 0.34 -1.65 0.34 0.24
+mirrorx
+box 0.986 1 -0.6 0.006 0.35 1.5 F8F0D8
+box 0.99 1.78 -0.5 0.006 0.34 0.8 2A3A4A glass
+cyl 0 2.4 0.2 0.06 0.26 0.55 8 D8A050
+blob 0 3.12 0.2 0.3 0.28 0.3 F8F0D8 0 plain
+
+shape SV_ICE_US
+    home USA, CANADA
+    drives 0.5 city truck pace 0.55
+    # A tall white ice cream truck hung with pictures of its wares.
+    vehicle
+cabfront 0 1.475 1.75 0.98 0.925 0.65 F4F4F0
+headlamps 0 0.69 2.412 0.706
+box 0 0.45 2.32 0.99 0.13 0.1 2A2A2E
+mirrorx
+box 1.06 1.85 2.1 0.035 0.18 0.06 1E1E1E
+busbody 0 1.6 -0.63 1 1.05 1.75 F4F4F0 F4F4F0
+box 0 0.5 -0.2 0.73 0.1 2.1 2A2A2E
+box 0 1.6 -2.405 0.012 0.93 0.006 6A6A6A
+taillamps 0 0.77 -2.415 0.84
+mirrorx
+tyre 0.87 0.34 1.65 0.34 0.24
+mirrorx
+tyre 0.87 0.34 -1.7 0.34 0.24
+mirrorx
+box 1.016 1.05 -0.7 0.006 0.09 1.55 2A78D0
+mirrorx
+box 1.016 2.2 -0.7 0.006 0.09 1.55 E84878
+box 1.02 1.55 -1.7 0.006 0.24 0.22 F0C030
+box 1.02 1.55 -1.1 0.006 0.24 0.22 E84878
+box 1.02 1.55 -0.5 0.006 0.24 0.22 50B8E0
+box 1.02 1.55 0.1 0.006 0.24 0.22 8AC850
+cyl 0 2.66 -1 0.06 0.26 0.55 8 D8A050
+blob 0 3.38 -1 0.3 0.28 0.3 E84878 0 plain
+box 0 2.72 0.7 0.4 0.07 0.1 F8A818 glow
+
+shape SV_BREAD_FR
+    home FRANCE
+    drives 0.4 city truck pace 0.75
+    drives 0.8 country truck pace 0.75
+    # A country baker's van, cream with a brown roof.
+    vehicle
+cabfront 0 1.325 1.65 0.92 0.775 0.65 E8D8B0
+headlamps 0 0.69 2.312 0.662
+box 0 0.45 2.22 0.93 0.13 0.1 2A2A2E
+mirrorx
+box 1 1.55 2 0.035 0.18 0.06 1E1E1E
+busbody 0 1.45 -0.63 0.94 0.9 1.65 E8D8B0 8A4A28
+box 0 0.5 -0.2 0.67 0.1 2 2A2A2E
+box 0 1.45 -2.305 0.012 0.78 0.006 6A6A6A
+taillamps 0 0.77 -2.315 0.78
+mirrorx
+tyre 0.81 0.34 1.55 0.34 0.24
+mirrorx
+tyre 0.81 0.34 -1.6 0.34 0.24
+box 0.958 1.55 -0.65 0.006 0.42 1.05 5A3420
+text 0.976 1.48 -0.65 0.2 F8E8C0 BOULANGERIE
+box 0.99 2.1 -0.65 0.07 0.04 1.1 B03028
+
+shape SV_BREAD_DE
+    home GERMANY
+    drives 0.3 city truck pace 0.7
+    drives 0.6 country truck pace 0.7
+    # A German sales van that brings bread to the villages.
+    vehicle
+cabfront 0 1.525 2.05 1 0.975 0.65 F4F4F0
+headlamps 0 0.69 2.712 0.72
+box 0 0.45 2.62 1.01 0.13 0.1 2A2A2E
+mirrorx
+box 1.08 1.95 2.4 0.035 0.18 0.06 1E1E1E
+busbody 0 1.65 -0.63 1.02 1.1 2.05 F4F4F0 F4F4F0
+box 0 0.5 -0.2 0.75 0.1 2.4 2A2A2E
+box 0 1.65 -2.705 0.012 0.98 0.006 6A6A6A
+taillamps 0 0.77 -2.715 0.86
+mirrorx
+tyre 0.89 0.34 1.95 0.34 0.24
+mirrorx
+tyre 0.89 0.34 -2 0.34 0.24
+box 1.037 1.75 -0.9 0.006 0.5 1.3 7A4A22
+text 1.056 1.65 -0.9 0.32 F8E8C0 BROT
+box 1.07 2.34 -0.9 0.04 0.05 1.35 E8B030
+
+shape SV_SHOP_JP
+    home JAPAN
+    drives 0.3 city pace 0.65
+    drives 0.8 country pace 0.65
+    # A mobile greengrocer on a kei truck.
+    vehicle
+cabfront 0 1.15 1.15 0.72 0.7 0.55 F0F0EC
+headlamps 0 0.59 1.712 0.518
+box 0 0.35 1.62 0.73 0.13 0.1 2A2A2E
+mirrorx
+box 0.8 1.3 1.4 0.035 0.18 0.06 1E1E1E
+box 0 0.42 -0.25 0.45 0.12 1.45 2A2A2E
+busbody 0 1.37 -0.5 0.74 0.8 1.2 48A890 F0F0EC
+box 0.775 1.95 -1.4 0.05 0.09 0.18 E86030
+box 0.775 1.95 -1.04 0.05 0.09 0.18 F0F0EC
+box 0.775 1.95 -0.68 0.05 0.09 0.18 E86030
+box 0.775 1.95 -0.32 0.05 0.09 0.18 F0F0EC
+box 0.775 1.95 0.04 0.05 0.09 0.18 E86030
+box 0.775 1.95 0.4 0.05 0.09 0.18 F0F0EC
+box 0.776 1.35 -0.5 0.006 0.38 0.95 2A3A4A glass
+taillamps 0 0.6 -1.72 0.55
+mirrorx
+tyre 0.64 0.28 1.1 0.28 0.2
+mirrorx
+tyre 0.64 0.28 -1.15 0.28 0.2
+
+shape SV_LIBRARY_NO
+    home NORWAY, DENMARK
+    drives 0.3 city truck pace 0.7
+    drives 0.6 country truck pace 0.75
+    # A mobile library with books painted along its side.
+    vehicle
+cabfront 0 1.8 3.05 1.12 1.05 0.65 B03038
+headlamps 0 0.89 3.712 0.806
+box 0 0.65 3.62 1.13 0.13 0.1 2A2A2E
+mirrorx
+box 1.2 2.3 3.4 0.035 0.18 0.06 1E1E1E
+busbody 0 1.925 -0.63 1.14 1.175 3.05 B03038 F0F0EC
+box 0 0.7 -0.2 0.87 0.1 3.4 2A2A2E
+box 0 1.925 -3.705 0.012 1.055 0.006 6A6A6A
+taillamps 0 0.97 -3.715 0.98
+mirrorx
+tyre 1.01 0.48 2.95 0.48 0.24
+mirrorx
+tyre 1.01 0.48 -3 0.48 0.24
+box 1.156 1.75 -0.9 0.006 0.62 2.3 F0E8D0
+box 1.182 1.45 -3 0.006 0.26 0.09 B83028
+box 1.182 1.49 -2.76 0.006 0.23 0.09 D86A20
+box 1.182 1.53 -2.52 0.006 0.2 0.09 7A3A8A
+box 1.182 1.45 -2.28 0.006 0.17 0.09 2A7A48
+box 1.182 1.49 -2.04 0.006 0.26 0.09 E0A020
+box 1.182 1.53 -1.8 0.006 0.23 0.09 2A5AA8
+box 1.182 1.45 -1.56 0.006 0.2 0.09 B83028
+box 1.182 1.49 -1.32 0.006 0.17 0.09 D86A20
+box 1.182 1.53 -1.08 0.006 0.26 0.09 7A3A8A
+box 1.182 1.45 -0.84 0.006 0.23 0.09 2A7A48
+box 1.182 1.49 -0.6 0.006 0.2 0.09 E0A020
+box 1.182 1.53 -0.36 0.006 0.17 0.09 2A5AA8
+box 1.182 1.45 -0.12 0.006 0.26 0.09 B83028
+box 1.182 1.49 0.12 0.006 0.23 0.09 D86A20
+box 1.182 1.53 0.36 0.006 0.2 0.09 7A3A8A
+box 1.182 1.45 0.6 0.006 0.17 0.09 2A7A48
+box 1.182 1.49 0.84 0.006 0.26 0.09 E0A020
+box 1.182 1.53 1.08 0.006 0.23 0.09 2A5AA8
+text 1.2 1.98 -0.9 0.3 222A44 BIBLIOTEK
+
+shape SV_LIBRARY_SE
+    home SWEDEN
+    drives 0.3 city truck pace 0.7
+    drives 0.6 country truck pace 0.75
+    # A mobile library with books painted along its side.
+    vehicle
+cabfront 0 1.8 3.05 1.12 1.05 0.65 1C6A9A
+headlamps 0 0.89 3.712 0.806
+box 0 0.65 3.62 1.13 0.13 0.1 2A2A2E
+mirrorx
+box 1.2 2.3 3.4 0.035 0.18 0.06 1E1E1E
+busbody 0 1.925 -0.63 1.14 1.175 3.05 1C6A9A F0F0EC
+box 0 0.7 -0.2 0.87 0.1 3.4 2A2A2E
+box 0 1.925 -3.705 0.012 1.055 0.006 6A6A6A
+taillamps 0 0.97 -3.715 0.98
+mirrorx
+tyre 1.01 0.48 2.95 0.48 0.24
+mirrorx
+tyre 1.01 0.48 -3 0.48 0.24
+box 1.156 1.75 -0.9 0.006 0.62 2.3 F0E8D0
+box 1.182 1.45 -3 0.006 0.26 0.09 B83028
+box 1.182 1.49 -2.76 0.006 0.23 0.09 D86A20
+box 1.182 1.53 -2.52 0.006 0.2 0.09 7A3A8A
+box 1.182 1.45 -2.28 0.006 0.17 0.09 2A7A48
+box 1.182 1.49 -2.04 0.006 0.26 0.09 E0A020
+box 1.182 1.53 -1.8 0.006 0.23 0.09 2A5AA8
+box 1.182 1.45 -1.56 0.006 0.2 0.09 B83028
+box 1.182 1.49 -1.32 0.006 0.17 0.09 D86A20
+box 1.182 1.53 -1.08 0.006 0.26 0.09 7A3A8A
+box 1.182 1.45 -0.84 0.006 0.23 0.09 2A7A48
+box 1.182 1.49 -0.6 0.006 0.2 0.09 E0A020
+box 1.182 1.53 -0.36 0.006 0.17 0.09 2A5AA8
+box 1.182 1.45 -0.12 0.006 0.26 0.09 B83028
+box 1.182 1.49 0.12 0.006 0.23 0.09 D86A20
+box 1.182 1.53 0.36 0.006 0.2 0.09 7A3A8A
+box 1.182 1.45 0.6 0.006 0.17 0.09 2A7A48
+box 1.182 1.49 0.84 0.006 0.26 0.09 E0A020
+box 1.182 1.53 1.08 0.006 0.23 0.09 2A5AA8
+text 1.2 1.98 -0.9 0.3 222A44 BIBLIOTEK
+
+shape SV_LIBRARY_GB
+    home SCOTLAND, WALES, IRELAND
+    drives 0.3 city truck pace 0.7
+    drives 0.6 country truck pace 0.75
+    # A mobile library with books painted along its side.
+    vehicle
+cabfront 0 1.8 3.05 1.12 1.05 0.65 2A6A4A
+headlamps 0 0.89 3.712 0.806
+box 0 0.65 3.62 1.13 0.13 0.1 2A2A2E
+mirrorx
+box 1.2 2.3 3.4 0.035 0.18 0.06 1E1E1E
+busbody 0 1.925 -0.63 1.14 1.175 3.05 2A6A4A F0E8D0
+box 0 0.7 -0.2 0.87 0.1 3.4 2A2A2E
+box 0 1.925 -3.705 0.012 1.055 0.006 6A6A6A
+taillamps 0 0.97 -3.715 0.98
+mirrorx
+tyre 1.01 0.48 2.95 0.48 0.24
+mirrorx
+tyre 1.01 0.48 -3 0.48 0.24
+box 1.156 1.75 -0.9 0.006 0.62 2.3 F0E8D0
+box 1.182 1.45 -3 0.006 0.26 0.09 B83028
+box 1.182 1.49 -2.76 0.006 0.23 0.09 D86A20
+box 1.182 1.53 -2.52 0.006 0.2 0.09 7A3A8A
+box 1.182 1.45 -2.28 0.006 0.17 0.09 2A7A48
+box 1.182 1.49 -2.04 0.006 0.26 0.09 E0A020
+box 1.182 1.53 -1.8 0.006 0.23 0.09 2A5AA8
+box 1.182 1.45 -1.56 0.006 0.2 0.09 B83028
+box 1.182 1.49 -1.32 0.006 0.17 0.09 D86A20
+box 1.182 1.53 -1.08 0.006 0.26 0.09 7A3A8A
+box 1.182 1.45 -0.84 0.006 0.23 0.09 2A7A48
+box 1.182 1.49 -0.6 0.006 0.2 0.09 E0A020
+box 1.182 1.53 -0.36 0.006 0.17 0.09 2A5AA8
+box 1.182 1.45 -0.12 0.006 0.26 0.09 B83028
+box 1.182 1.49 0.12 0.006 0.23 0.09 D86A20
+box 1.182 1.53 0.36 0.006 0.2 0.09 7A3A8A
+box 1.182 1.45 0.6 0.006 0.17 0.09 2A7A48
+box 1.182 1.49 0.84 0.006 0.26 0.09 E0A020
+box 1.182 1.53 1.08 0.006 0.23 0.09 2A5AA8
+text 1.2 1.98 -0.9 0.3 222A44 LIBRARY
+
+shape SV_WATER_PH
+    home PHILIPPINES
+    drives 3 lorry pace 0.7
+    # A blue water tanker.
+    vehicle
+cabfront 0 1.775 2.75 1.12 0.925 0.75 2868C0
+headlamps 0 0.99 3.512 0.806
+box 0 0.75 3.42 1.13 0.13 0.1 2A2A2E
+mirrorx
+box 1.2 2.15 3.2 0.035 0.18 0.06 1E1E1E
+box 0 0.85 -0.2 0.55 0.12 3.1 2A2A2E
+tube 0 2 -3.2 0 2 1.6 0.98 14 3888D8
+blob 0 2 1.6 0.96 0.96 0.25 3888D8 0 plain
+blob 0 2 -3.2 0.96 0.96 0.25 3888D8 0 plain
+box 0 2.98 -0.8 0.28 0.07 1.9 8A8A8A
+mirrorx
+box 1 2 -0.8 0.006 0.13 2.2 F0F0EC
+box 0 0.75 -3.5 1.05 0.08 0.06 C82A2A
+taillamps 0 0.75 -3.58 0.8
+mirrorx
+tyre 0.97 0.5 2.6 0.5 0.32
+mirrorx
+tyre 0.97 0.5 -1.7 0.5 0.32
+mirrorx
+tyre 0.97 0.5 -2.85 0.5 0.32
+text 1.02 1.45 -0.8 0.28 F0F0EC TUBIG
+
+shape SV_WATER_IN
+    home INDIA, BANGLADESH
+    drives 3 lorry pace 0.65
+    # A town water tanker, teal with a yellow band.
+    vehicle
+cabfront 0 1.775 2.75 1.12 0.925 0.75 F0F0EC
+headlamps 0 0.99 3.512 0.806
+box 0 0.75 3.42 1.13 0.13 0.1 2A2A2E
+mirrorx
+box 1.2 2.15 3.2 0.035 0.18 0.06 1E1E1E
+box 0 0.85 -0.2 0.55 0.12 3.1 2A2A2E
+tube 0 2 -3.2 0 2 1.6 0.98 14 18A0A8
+blob 0 2 1.6 0.96 0.96 0.25 18A0A8 0 plain
+blob 0 2 -3.2 0.96 0.96 0.25 18A0A8 0 plain
+box 0 2.98 -0.8 0.28 0.07 1.9 8A8A8A
+mirrorx
+box 1 2 -0.8 0.006 0.13 2.2 E8C030
+box 0 0.75 -3.5 1.05 0.08 0.06 C82A2A
+taillamps 0 0.75 -3.58 0.8
+mirrorx
+tyre 0.97 0.5 2.6 0.5 0.32
+mirrorx
+tyre 0.97 0.5 -1.7 0.5 0.32
+mirrorx
+tyre 0.97 0.5 -2.85 0.5 0.32
+text 1.02 1.45 -0.8 0.28 F0F0EC WATER
+
+shape SV_EXHAUSTER
+    home KENYA, UGANDA, TANZANIA, RWANDA
+    drives 0.8 city truck pace 0.65
+    drives 0.3 country truck pace 0.65
+    # An exhauster: a yellow cab, a green vacuum tank, its thick hose slung along the side.
+    vehicle
+cabfront 0 1.775 2.75 1.12 0.925 0.75 D8A018
+headlamps 0 0.99 3.512 0.806
+box 0 0.75 3.42 1.13 0.13 0.1 2A2A2E
+mirrorx
+box 1.2 2.15 3.2 0.035 0.18 0.06 1E1E1E
+box 0 0.85 -0.2 0.55 0.12 3.1 2A2A2E
+tube 0 2 -3.2 0 2 1.6 0.9 14 3A6A40
+blob 0 2 1.6 0.88 0.88 0.25 3A6A40 0 plain
+blob 0 2 -3.2 0.88 0.88 0.25 3A6A40 0 plain
+box 0 2.9 -0.8 0.28 0.07 1.9 8A8A8A
+box 0 0.75 -3.5 1.05 0.08 0.06 C82A2A
+taillamps 0 0.75 -3.58 0.8
+mirrorx
+tyre 0.97 0.5 2.6 0.5 0.32
+mirrorx
+tyre 0.97 0.5 -1.7 0.5 0.32
+mirrorx
+tyre 0.97 0.5 -2.85 0.5 0.32
+hoop 0.98 1.95 -2.4 0.42 0.07 10 1E1E1E
+hoop 0.98 1.95 -2.35 0.34 0.07 10 1E1E1E
+hoop 0.98 1.95 -2.3 0.26 0.07 10 1E1E1E
+tube 1 2.55 -3.2 1 2.55 1.4 0.09 6 1E1E1E
+
+shape SV_KVASS
+    home RUSSIA, BELARUS, UKRAINE
+    drives 0.5 city truck pace 0.6
+    drives 0.2 country truck pace 0.65
+    # A grey van pulling a yellow kvass barrel.
+    vehicle
+at 0 0 1.6
+cabfront 0 1.25 1.35 0.9 0.7 0.65 D8D8D0
+headlamps 0 0.69 2.012 0.648
+box 0 0.45 1.92 0.91 0.13 0.1 2A2A2E
+mirrorx
+box 0.98 1.4 1.7 0.035 0.18 0.06 1E1E1E
+busbody 0 1.375 -0.63 0.92 0.825 1.35 D8D8D0 D8D8D0
+box 0 0.5 -0.2 0.65 0.1 1.7 2A2A2E
+box 0 1.375 -2.005 0.012 0.705 0.006 6A6A6A
+taillamps 0 0.77 -2.015 0.76
+mirrorx
+tyre 0.79 0.34 1.25 0.34 0.24
+mirrorx
+tyre 0.79 0.34 -1.3 0.34 0.24
+at 0 0 0
+tube 0 0.55 -0.45 0 0.6 -1.5 0.05 4 2A2A2E
+tube 0 1.25 -3.1 0 1.25 -1.5 0.66 14 F4C010
+blob 0 1.25 -1.5 0.64 0.64 0.2 E8B008 0 plain
+blob 0 1.25 -3.1 0.64 0.64 0.2 E8B008 0 plain
+box 0 1.94 -2.3 0.2 0.08 0.2 8A8A8A
+box 0 0.6 -2.3 0.45 0.08 0.7 3A3A3E
+text 0.675 1.15 -2.3 0.34 B02018 KVAS
+mirrorx
+tyre 0.69 0.34 -2.3 0.34 0.18
+taillamps 0 0.6 -3.05 0.4
+
+shape SV_GAS_ID
+    home INDONESIA
+    drives 0.9 city truck pace 0.75
+    drives 0.6 country truck pace 0.75
+    # A black pickup piled with small green gas bottles.
+    vehicle
+cabfront 0 1.225 1.35 0.76 0.675 0.6 1C1C20
+headlamps 0 0.69 1.962 0.547
+box 0 0.45 1.87 0.77 0.13 0.1 2A2A2E
+mirrorx
+box 0.84 1.35 1.65 0.035 0.18 0.06 1E1E1E
+box 0 0.5 -0.25 0.45 0.12 1.75 2A2A2E
+box 0 0.72 -0.775 0.78 0.06 1.325 1C1C20
+mirrorx
+box 0.78 0.9 -0.775 0.03 0.14 1.325 1C1C20
+box 0 0.9 -2.1 0.78 0.14 0.03 1C1C20
+cyl -0.48 0.78 -1.85 0.2 0.16 0.3 6 48B830
+box -0.48 1.115 -1.85 0.07 0.035 0.07 6A6A6A
+cyl 0 0.78 -1.85 0.2 0.16 0.3 6 48B830
+box 0 1.115 -1.85 0.07 0.035 0.07 6A6A6A
+cyl 0.48 0.78 -1.85 0.2 0.16 0.3 6 48B830
+box 0.48 1.115 -1.85 0.07 0.035 0.07 6A6A6A
+cyl -0.24 1.2 -1.65 0.2 0.16 0.28 6 48B830
+box -0.24 1.515 -1.65 0.07 0.035 0.07 6A6A6A
+cyl 0.24 1.2 -1.65 0.2 0.16 0.28 6 48B830
+box 0.24 1.515 -1.65 0.07 0.035 0.07 6A6A6A
+cyl -0.48 0.78 -1.4 0.2 0.16 0.3 6 48B830
+box -0.48 1.115 -1.4 0.07 0.035 0.07 6A6A6A
+cyl 0 0.78 -1.4 0.2 0.16 0.3 6 48B830
+box 0 1.115 -1.4 0.07 0.035 0.07 6A6A6A
+cyl 0.48 0.78 -1.4 0.2 0.16 0.3 6 48B830
+box 0.48 1.115 -1.4 0.07 0.035 0.07 6A6A6A
+cyl -0.24 1.2 -1.2 0.2 0.16 0.28 6 48B830
+box -0.24 1.515 -1.2 0.07 0.035 0.07 6A6A6A
+cyl 0.24 1.2 -1.2 0.2 0.16 0.28 6 48B830
+box 0.24 1.515 -1.2 0.07 0.035 0.07 6A6A6A
+cyl -0.48 0.78 -0.95 0.2 0.16 0.3 6 48B830
+box -0.48 1.115 -0.95 0.07 0.035 0.07 6A6A6A
+cyl 0 0.78 -0.95 0.2 0.16 0.3 6 48B830
+box 0 1.115 -0.95 0.07 0.035 0.07 6A6A6A
+cyl 0.48 0.78 -0.95 0.2 0.16 0.3 6 48B830
+box 0.48 1.115 -0.95 0.07 0.035 0.07 6A6A6A
+cyl -0.24 1.2 -0.75 0.2 0.16 0.28 6 48B830
+box -0.24 1.515 -0.75 0.07 0.035 0.07 6A6A6A
+cyl 0.24 1.2 -0.75 0.2 0.16 0.28 6 48B830
+box 0.24 1.515 -0.75 0.07 0.035 0.07 6A6A6A
+cyl -0.48 0.78 -0.5 0.2 0.16 0.3 6 48B830
+box -0.48 1.115 -0.5 0.07 0.035 0.07 6A6A6A
+cyl 0 0.78 -0.5 0.2 0.16 0.3 6 48B830
+box 0 1.115 -0.5 0.07 0.035 0.07 6A6A6A
+cyl 0.48 0.78 -0.5 0.2 0.16 0.3 6 48B830
+box 0.48 1.115 -0.5 0.07 0.035 0.07 6A6A6A
+cyl -0.24 1.2 -0.3 0.2 0.16 0.28 6 48B830
+box -0.24 1.515 -0.3 0.07 0.035 0.07 6A6A6A
+cyl 0.24 1.2 -0.3 0.2 0.16 0.28 6 48B830
+box 0.24 1.515 -0.3 0.07 0.035 0.07 6A6A6A
+cyl -0.48 0.78 -0.05 0.2 0.16 0.3 6 48B830
+box -0.48 1.115 -0.05 0.07 0.035 0.07 6A6A6A
+cyl 0 0.78 -0.05 0.2 0.16 0.3 6 48B830
+box 0 1.115 -0.05 0.07 0.035 0.07 6A6A6A
+cyl 0.48 0.78 -0.05 0.2 0.16 0.3 6 48B830
+box 0.48 1.115 -0.05 0.07 0.035 0.07 6A6A6A
+cyl -0.48 0.78 0.3 0.2 0.16 0.3 6 48B830
+box -0.48 1.115 0.3 0.07 0.035 0.07 6A6A6A
+cyl 0 0.78 0.3 0.2 0.16 0.3 6 48B830
+box 0 1.115 0.3 0.07 0.035 0.07 6A6A6A
+cyl 0.48 0.78 0.3 0.2 0.16 0.3 6 48B830
+box 0.48 1.115 0.3 0.07 0.035 0.07 6A6A6A
+taillamps 0 0.6 -2.18 0.6
+mirrorx
+tyre 0.68 0.3 1.35 0.3 0.2
+mirrorx
+tyre 0.68 0.3 -1.35 0.3 0.2
+
+shape SV_GAS_LATIN
+    home MEXICO, PERU, ECUADOR, BOLIVIA, GUATEMALA, DOMINICAN REPUBLIC
+    drives 0.9 city truck pace 0.65
+    drives 0.4 country truck pace 0.7
+    # A gas delivery lorry: white cab, red bed, tall pale cylinders standing in rows.
+    vehicle
+cabfront 0 1.45 1.9 0.95 0.8 0.7 F0F0EC
+headlamps 0 0.79 2.612 0.684
+box 0 0.55 2.52 0.96 0.13 0.1 2A2A2E
+mirrorx
+box 1.03 1.7 2.3 0.035 0.18 0.06 1E1E1E
+box 0 0.6 -0.3 0.55 0.12 2.3 2A2A2E
+box 0 0.95 -0.875 1 0.06 1.825 C82820
+mirrorx
+box 1 1.13 -0.875 0.03 0.14 1.825 C82820
+box 0 1.13 -2.7 1 0.14 0.03 C82820
+cyl -0.62 1 -2.35 0.25 0.2 0.85 6 E0E0DC
+box -0.62 1.885 -2.35 0.087 0.035 0.087 6A6A6A
+cyl 0 1 -2.35 0.25 0.2 0.85 6 D0D4D8
+box 0 1.885 -2.35 0.087 0.035 0.087 6A6A6A
+cyl 0.62 1 -2.35 0.25 0.2 0.85 6 E0E0DC
+box 0.62 1.885 -2.35 0.087 0.035 0.087 6A6A6A
+cyl -0.62 1 -1.75 0.25 0.2 0.85 6 E0E0DC
+box -0.62 1.885 -1.75 0.087 0.035 0.087 6A6A6A
+cyl 0 1 -1.75 0.25 0.2 0.85 6 D0D4D8
+box 0 1.885 -1.75 0.087 0.035 0.087 6A6A6A
+cyl 0.62 1 -1.75 0.25 0.2 0.85 6 E0E0DC
+box 0.62 1.885 -1.75 0.087 0.035 0.087 6A6A6A
+cyl -0.62 1 -1.15 0.25 0.2 0.85 6 E0E0DC
+box -0.62 1.885 -1.15 0.087 0.035 0.087 6A6A6A
+cyl 0 1 -1.15 0.25 0.2 0.85 6 D0D4D8
+box 0 1.885 -1.15 0.087 0.035 0.087 6A6A6A
+cyl 0.62 1 -1.15 0.25 0.2 0.85 6 E0E0DC
+box 0.62 1.885 -1.15 0.087 0.035 0.087 6A6A6A
+cyl -0.62 1 -0.55 0.25 0.2 0.85 6 E0E0DC
+box -0.62 1.885 -0.55 0.087 0.035 0.087 6A6A6A
+cyl 0 1 -0.55 0.25 0.2 0.85 6 D0D4D8
+box 0 1.885 -0.55 0.087 0.035 0.087 6A6A6A
+cyl 0.62 1 -0.55 0.25 0.2 0.85 6 E0E0DC
+box 0.62 1.885 -0.55 0.087 0.035 0.087 6A6A6A
+cyl -0.62 1 0.05 0.25 0.2 0.85 6 E0E0DC
+box -0.62 1.885 0.05 0.087 0.035 0.087 6A6A6A
+cyl 0 1 0.05 0.25 0.2 0.85 6 D0D4D8
+box 0 1.885 0.05 0.087 0.035 0.087 6A6A6A
+cyl 0.62 1 0.05 0.25 0.2 0.85 6 E0E0DC
+box 0.62 1.885 0.05 0.087 0.035 0.087 6A6A6A
+cyl -0.62 1 0.6 0.25 0.2 0.85 6 E0E0DC
+box -0.62 1.885 0.6 0.087 0.035 0.087 6A6A6A
+cyl 0 1 0.6 0.25 0.2 0.85 6 D0D4D8
+box 0 1.885 0.6 0.087 0.035 0.087 6A6A6A
+cyl 0.62 1 0.6 0.25 0.2 0.85 6 E0E0DC
+box 0.62 1.885 0.6 0.087 0.035 0.087 6A6A6A
+mirrorx
+box 1 1.62 -0.85 0.035 0.05 1.8 C82820
+text 1.045 0.9 -0.85 0.22 F0F0EC GAS
+taillamps 0 0.7 -2.76 0.75
+mirrorx
+tyre 0.85 0.4 1.8 0.4 0.26
+mirrorx
+tyre 0.85 0.4 -1.8 0.4 0.26
+
+shape SV_GAS_EG
+    home EGYPT
+    drives 1 city two-wheeler pace 0.55
+    drives 0.4 country two-wheeler pace 0.55
+    # A motor tricycle carrying gas cylinders.
+    vehicle
+tyre 0 0.28 1.35 0.28 0.14
+tbox 0 0.4 1.05 0.55 0.28 0 1.15 0.9 0.42 0.1 B82820
+headlamps 0 0.75 1.36 0
+tube -0.35 1.18 0.85 0.35 1.18 0.85 0.03 4 1E1E1E
+box 0 0.45 0.45 0.25 0.08 0.6 2A2A2E
+box 0 0.68 0.25 0.22 0.14 0.25 2A2A2E
+box 0 0.6 -0.875 0.66 0.06 0.725 B82820
+mirrorx
+box 0.66 0.78 -0.875 0.03 0.14 0.725 B82820
+box 0 0.78 -1.6 0.66 0.14 0.03 B82820
+cyl -0.3 0.66 -1.35 0.16 0.128 0.55 6 3868A8
+box -0.3 1.245 -1.35 0.056 0.035 0.056 6A6A6A
+cyl 0.3 0.66 -1.35 0.16 0.128 0.55 6 3868A8
+box 0.3 1.245 -1.35 0.056 0.035 0.056 6A6A6A
+cyl -0.3 0.66 -0.9 0.16 0.128 0.55 6 3868A8
+box -0.3 1.245 -0.9 0.056 0.035 0.056 6A6A6A
+cyl 0.3 0.66 -0.9 0.16 0.128 0.55 6 3868A8
+box 0.3 1.245 -0.9 0.056 0.035 0.056 6A6A6A
+cyl -0.3 0.66 -0.45 0.16 0.128 0.55 6 3868A8
+box -0.3 1.245 -0.45 0.056 0.035 0.056 6A6A6A
+cyl 0.3 0.66 -0.45 0.16 0.128 0.55 6 3868A8
+box 0.3 1.245 -0.45 0.056 0.035 0.056 6A6A6A
+person 0 0 0.25 90 ride man seat 0.82 top shirt D8D0B8 bottom trousers 3A3A40 hat turban F0F0EC hand -0.3 1.18 0.85 hand 0.3 1.18 0.85
+mirrorx
+tyre 0.68 0.28 -1.1 0.28 0.16
+taillamps 0 0.58 -1.64 0.45
+
+shape SV_THREE_WHEELER_IT
+    home ITALY, SAN MARINO
+    drives 0.6 city pace 0.5
+    drives 0.5 country pace 0.5
+    # A little three-wheeled carrier with a closed blue box.
+    vehicle
+tyre 0 0.28 1.35 0.28 0.14
+tbox 0 0.4 1.05 0.55 0.28 0 1.15 0.9 0.42 0.1 3888B8
+headlamps 0 0.75 1.36 0
+tube -0.35 1.18 0.85 0.35 1.18 0.85 0.03 4 1E1E1E
+box 0 0.45 0.45 0.25 0.08 0.6 2A2A2E
+box 0 0.68 0.25 0.22 0.14 0.25 2A2A2E
+box 0 0.6 -0.875 0.66 0.06 0.725 3888B8
+mirrorx
+box 0.66 0.78 -0.875 0.03 0.14 0.725 3888B8
+box 0 0.78 -1.6 0.66 0.14 0.03 3888B8
+box 0 1 -0.9 0.6 0.32 0.65 2878A8
+box 0 1.34 -0.9 0.62 0.03 0.67 1C5A80
+person 0 0 0.25 90 ride man seat 0.82 top shirt E8E0D0 bottom trousers 3A3A40 hat flatcap 4A4A4A hand -0.3 1.18 0.85 hand 0.3 1.18 0.85
+mirrorx
+tyre 0.68 0.28 -1.1 0.28 0.16
+taillamps 0 0.58 -1.64 0.45
+
+shape SV_REFUSE_EG_CART
+    home EGYPT, NEPAL, CAMBODIA, VIETNAM
+    drives 0.6 city two-wheeler pace 0.45
+    # A collection tricycle with a green tub.
+    vehicle
+tyre 0 0.28 1.35 0.28 0.14
+tbox 0 0.4 1.05 0.55 0.28 0 1.15 0.9 0.42 0.1 189848
+headlamps 0 0.75 1.36 0
+tube -0.35 1.18 0.85 0.35 1.18 0.85 0.03 4 1E1E1E
+box 0 0.45 0.45 0.25 0.08 0.6 2A2A2E
+box 0 0.68 0.25 0.22 0.14 0.25 2A2A2E
+box 0 0.6 -0.875 0.66 0.06 0.725 189848
+mirrorx
+box 0.66 0.78 -0.875 0.03 0.14 0.725 189848
+box 0 0.78 -1.6 0.66 0.14 0.03 189848
+tbox 0 0.66 -0.9 0.58 0.62 0 1.04 -0.9 0.66 0.68 189848
+blob 0 1.05 -0.9 0.55 0.13 0.55 8A8A78 0.6 plain
+person 0 0 0.25 90 ride man seat 0.82 top shirt F07818 bottom trousers 3A3A40 hat cap F07818 hand -0.3 1.18 0.85 hand 0.3 1.18 0.85
+mirrorx
+tyre 0.68 0.28 -1.1 0.28 0.16
+taillamps 0 0.58 -1.64 0.45
+
+shape SV_TIPPER_IN
+    home INDIA
+    drives 6 lorry pace 0.7
+    # An Indian tipper: orange cab, blue body with painted flowers and borders.
+    vehicle
+cabfront 0 1.85 2.6 1.14 0.9 0.8 F07818
+headlamps 0 1.09 3.412 0.821
+box 0 0.85 3.32 1.15 0.13 0.1 2A2A2E
+mirrorx
+box 1.22 2.2 3.1 0.035 0.18 0.06 1E1E1E
+box 0 0.9 -0.1 0.55 0.12 2.9 2A2A2E
+box 0 2.95 2.95 1.16 0.2 0.3 1C60C0
+box 0 1.3 -1 1.18 0.1 2.6 1C60C0
+mirrorx
+box 1.16 1.95 -1 0.04 0.56 2.6 1C60C0
+box 0 1.95 -3.58 1.18 0.56 0.04 1C60C0
+box 0 1.95 1.58 1.18 0.56 0.04 1C60C0
+mirrorx
+box 1.216 2.45 -1 0.006 0.07 2.55 F8D020
+mirrorx
+box 1.216 1.45 -1 0.006 0.07 2.55 D82828
+mirrorx
+box 1.212 1.95 -3 0.006 0.24 0.24 F8D020
+mirrorx
+box 1.222 1.95 -3 0.006 0.13 0.13 D82878
+mirrorx
+box 1.212 1.95 -2 0.006 0.24 0.24 F8D020
+mirrorx
+box 1.222 1.95 -2 0.006 0.13 0.13 D82878
+mirrorx
+box 1.212 1.95 -1 0.006 0.24 0.24 F8D020
+mirrorx
+box 1.222 1.95 -1 0.006 0.13 0.13 D82878
+mirrorx
+box 1.212 1.95 0 0.006 0.24 0.24 F8D020
+mirrorx
+box 1.222 1.95 0 0.006 0.13 0.13 D82878
+mirrorx
+box 1.212 1.95 1 0.006 0.24 0.24 F8D020
+mirrorx
+box 1.222 1.95 1 0.006 0.13 0.13 D82878
+blob 0 2.3 -1 1.08 0.55 2.35 A87850 0.3 plain
+taillamps 0 1 -3.66 0.85
+mirrorx
+tyre 0.99 0.54 2.55 0.54 0.34
+mirrorx
+tyre 0.99 0.54 -1.6 0.54 0.34
+mirrorx
+tyre 0.99 0.54 -2.8 0.54 0.34
+
+shape SV_MIXER_EU
+    home fleet:EUROPE, fleet:BRITISH, fleet:EASTERN
+    drives 1.5 lorry pace 0.7
+    # A cement mixer with a striped drum.
+    vehicle
+cabfront 0 1.875 2.8 1.14 0.925 0.8 E8B020
+headlamps 0 1.09 3.612 0.821
+box 0 0.85 3.52 1.15 0.13 0.1 2A2A2E
+mirrorx
+box 1.22 2.25 3.3 0.035 0.18 0.06 1E1E1E
+box 0 0.95 0 0.55 0.12 3 2A2A2E
+tube 0 2.05 1.7 0 2.35 0.2 0.9 12 E8E8E4
+tube 0 2.35 0.2 0 2.55 -1.2 1.18 12 E8E8E4
+tube 0 2.55 -1.2 0 2.95 -2.7 0.72 12 E8E8E4
+blob 0 2.05 1.7 0.88 0.88 0.2 E8E8E4 0 plain
+tube 0 2.15 1.11 0 2.25 0.79 1.06 12 C82828
+tube 0 2.4 -0.34 0 2.5 -0.66 1.2 12 C82828
+tube 0 2.69 -1.74 0 2.79 -2.06 0.97 12 C82828
+tbox 0 2.6 -3.15 0.3 0.25 0 3.45 -3.2 0.5 0.35 8A8E94
+tube 0 2.2 -3.1 0 1.35 -3.85 0.16 6 8A8E94
+mirrorx
+box 0.85 1.55 -2.6 0.08 0.55 0.15 2A2A2E
+taillamps 0 0.95 -3.1 0.85
+mirrorx
+tyre 0.99 0.54 2.75 0.54 0.34
+mirrorx
+tyre 0.99 0.54 -1.3 0.54 0.34
+mirrorx
+tyre 0.99 0.54 -2.5 0.54 0.34
+
+shape SV_MIXER_US
+    home fleet:NORTH_AMERICA, fleet:LATIN
+    drives 1.5 lorry pace 0.7
+    # A cement mixer with a striped drum.
+    vehicle
+cabfront 0 1.875 2.8 1.14 0.925 0.8 C82828
+headlamps 0 1.09 3.612 0.821
+box 0 0.85 3.52 1.15 0.13 0.1 2A2A2E
+mirrorx
+box 1.22 2.25 3.3 0.035 0.18 0.06 1E1E1E
+box 0 0.95 0 0.55 0.12 3 2A2A2E
+tube 0 2.05 1.7 0 2.35 0.2 0.9 12 F0F0EC
+tube 0 2.35 0.2 0 2.55 -1.2 1.18 12 F0F0EC
+tube 0 2.55 -1.2 0 2.95 -2.7 0.72 12 F0F0EC
+blob 0 2.05 1.7 0.88 0.88 0.2 F0F0EC 0 plain
+tube 0 2.15 1.11 0 2.25 0.79 1.06 12 2858A8
+tube 0 2.4 -0.34 0 2.5 -0.66 1.2 12 2858A8
+tube 0 2.69 -1.74 0 2.79 -2.06 0.97 12 2858A8
+tbox 0 2.6 -3.15 0.3 0.25 0 3.45 -3.2 0.5 0.35 8A8E94
+tube 0 2.2 -3.1 0 1.35 -3.85 0.16 6 8A8E94
+mirrorx
+box 0.85 1.55 -2.6 0.08 0.55 0.15 2A2A2E
+taillamps 0 0.95 -3.1 0.85
+mirrorx
+tyre 0.99 0.54 2.75 0.54 0.34
+mirrorx
+tyre 0.99 0.54 -1.3 0.54 0.34
+mirrorx
+tyre 0.99 0.54 -2.5 0.54 0.34
+
+shape SV_MIXER_ASIA
+    home fleet:EAST_ASIA, fleet:ARABIA, fleet:SOUTHEAST_ASIA, fleet:SOUTH_ASIA
+    drives 1.5 lorry pace 0.7
+    # A cement mixer with a striped drum.
+    vehicle
+cabfront 0 1.875 2.8 1.14 0.925 0.8 2868B8
+headlamps 0 1.09 3.612 0.821
+box 0 0.85 3.52 1.15 0.13 0.1 2A2A2E
+mirrorx
+box 1.22 2.25 3.3 0.035 0.18 0.06 1E1E1E
+box 0 0.95 0 0.55 0.12 3 2A2A2E
+tube 0 2.05 1.7 0 2.35 0.2 0.9 12 E8B020
+tube 0 2.35 0.2 0 2.55 -1.2 1.18 12 E8B020
+tube 0 2.55 -1.2 0 2.95 -2.7 0.72 12 E8B020
+blob 0 2.05 1.7 0.88 0.88 0.2 E8B020 0 plain
+tube 0 2.15 1.11 0 2.25 0.79 1.06 12 F0F0EC
+tube 0 2.4 -0.34 0 2.5 -0.66 1.2 12 F0F0EC
+tube 0 2.69 -1.74 0 2.79 -2.06 0.97 12 F0F0EC
+tbox 0 2.6 -3.15 0.3 0.25 0 3.45 -3.2 0.5 0.35 8A8E94
+tube 0 2.2 -3.1 0 1.35 -3.85 0.16 6 8A8E94
+mirrorx
+box 0.85 1.55 -2.6 0.08 0.55 0.15 2A2A2E
+taillamps 0 0.95 -3.1 0.85
+mirrorx
+tyre 0.99 0.54 2.75 0.54 0.34
+mirrorx
+tyre 0.99 0.54 -1.3 0.54 0.34
+mirrorx
+tyre 0.99 0.54 -2.5 0.54 0.34
+
+shape SV_TOW_US
+    home USA, CANADA, HAWAII, ALASKA
+    drives 0.3 city truck pace 0.8
+    drives 0.3 country truck pace 0.85
+    # A tow truck with its boom and amber lights.
+    vehicle
+cabfront 0 1.675 2.5 1.08 0.875 0.8 C82020
+headlamps 0 0.94 3.312 0.778
+box 0 0.7 3.22 1.09 0.13 0.1 2A2A2E
+mirrorx
+box 1.16 2 3 0.035 0.18 0.06 1E1E1E
+box 0 0.8 -0.1 0.55 0.12 2.8 2A2A2E
+box 0 1.25 -0.75 1.1 0.35 1.9 2A2A30
+mirrorx
+tube 0.55 1.6 0.5 0.2 3.1 -2.2 0.11 5 3A3A40
+tube 0 3.1 -2.2 0 1.3 -2.85 0.03 4 1E1E1E
+box 0 0.55 -3.1 0.9 0.08 0.35 3A3A40
+box 0 2.65 2 0.8 0.08 0.18 F8A818 glow
+mirrorx
+box 1.116 1.25 -0.75 0.006 0.1 1.85 F0F0EC
+taillamps 0 0.95 -2.68 0.85
+mirrorx
+tyre 0.95 0.46 2.45 0.46 0.3
+mirrorx
+tyre 0.95 0.46 -1.7 0.46 0.3
+
+shape SV_TOW_EU
+    home GERMANY, AUSTRIA, SWITZERLAND, NETHERLANDS, ITALY, SPAIN
+    drives 0.3 city truck pace 0.8
+    drives 0.3 country truck pace 0.85
+    # A tow truck with its boom and amber lights.
+    vehicle
+cabfront 0 1.675 2.5 1.08 0.875 0.8 F0C818
+headlamps 0 0.94 3.312 0.778
+box 0 0.7 3.22 1.09 0.13 0.1 2A2A2E
+mirrorx
+box 1.16 2 3 0.035 0.18 0.06 1E1E1E
+box 0 0.8 -0.1 0.55 0.12 2.8 2A2A2E
+box 0 1.25 -0.75 1.1 0.35 1.9 2A2A30
+mirrorx
+tube 0.55 1.6 0.5 0.2 3.1 -2.2 0.11 5 3A3A40
+tube 0 3.1 -2.2 0 1.3 -2.85 0.03 4 1E1E1E
+box 0 0.55 -3.1 0.9 0.08 0.35 3A3A40
+box 0 2.65 2 0.8 0.08 0.18 F8A818 glow
+mirrorx
+box 1.116 1.25 -0.75 0.006 0.1 1.85 F0F0EC
+taillamps 0 0.95 -2.68 0.85
+mirrorx
+tyre 0.95 0.46 2.45 0.46 0.3
+mirrorx
+tyre 0.95 0.46 -1.7 0.46 0.3

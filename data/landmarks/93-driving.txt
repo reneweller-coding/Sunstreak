@@ -268,7 +268,7 @@ shape DRIVE_POSTBUS
     box 1.236 0.95 0.0 0.006 0.05 5.0 C82A2A
 
 shape DRIVE_POST_VAN
-    home FRANCE, SPAIN, GERMANY, SWITZERLAND, BELGIUM, LUXEMBOURG, NETHERLANDS, SWEDEN
+    home FRANCE, SPAIN, SWITZERLAND, BELGIUM, LUXEMBOURG, SWEDEN
     drives 2 city
     drives 1 country
     # A yellow post estate with a dark blue band.
