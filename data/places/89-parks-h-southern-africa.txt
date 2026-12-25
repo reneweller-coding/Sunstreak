@@ -3,111 +3,289 @@
 place CHOBE | CHOBE | BOTSWANA | GOLDEN | NORTH-WEST
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
+roam elephant 4 10 16 55 walk 4
+roam buffalo 5 12 18 60 graze 2
+roam impala 6 12 14 45 run 2
+roam giraffe 1 3 20 55 walk 1
+    land B89A5A AC8E50 A8A060
+    water 3A6486
+    hills 5 1 1 0.2
+    sea 0 1 -3
+    fresh
+    ranges 6A7A68 8A9AA8 2
     drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+    bends 0.45 0.4 0.3
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p BROADLEAF 0.1 12 130 0.6 1
+    c A88A38
+    p BAOBAB 0.008 16 120
+    p DEAD_TREE 0.015 12 70
+    p GRASS_TUFT 0.25 1 45
+    p REEDS 0.08 14 40
+    p SHRUB 0.1 6 80 0.5 1
+    c 8A8040
+    scatter CHOBE_SWIM 0.012 24 40 1 1.2
+    scatter WL_ELEPHANT_FAMILY 0.02 9 26 1.2 1.4
+    scatter WL_BUFFALO_BIRDS 0.01 9 30 1.1 1.3
+    scatter FISH_EAGLE_SNAG 0.022 10 34 1 1.3
+    scatter WL_HIPPOS 0.009 18 40 1.1 1.3
+    scatter WL_CROCODILES 0.008 14 34 1.1 1.3
+    pollution 30
 
 place HWANGE | HWANGE | ZIMBABWE | HAZE | MATABELELAND NORTH
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
-    drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+roam elephant 3 8 16 60 walk 4
+roam zebra 4 9 15 55 graze 2
+roam giraffe 2 4 18 60 walk 1
+roam buffalo 4 10 18 60 walk 1
+roam wilddog 3 6 12 30 run 1
+    land D0AC70 C4A064 D8B880
+    water 6A8078
+    hills 3 1 1
+    drive 2 0.15 0.94 4
+    bends 0.2 0.25 0.1
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p BROADLEAF 0.16 11 130 0.6 1.0
+    c B87830
+    p ACACIA 0.03 10 150
+    p GRASS_TUFT 0.3 1 45
+    c D8BC68
+    p TERMITE_MOUND 0.008 12 80
+    scatter HWANGE_PUMP 0.012 15 36 1 1.2
+    landmark HWANGE_PLATFORM 22 34
+    scatter WILD_DOGS 0.012 9 24 1.1 1.3
+    scatter WL_ELEPHANT_WATERHOLE 0.01 14 40 1.1 1.3
+    scatter WL_GIRAFFE_ACACIA 0.008 14 40 1.1 1.3
+    scatter WL_NEST_TREE 0.006 12 35
+    pollution 30
 
 place SOUTH_LUANGWA | SOUTH LUANGWA | ZAMBIA | GOLDEN | EASTERN PROVINCE
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
-    drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+roam hippo 1 3 20 40 walk 1
+roam giraffe 2 4 18 55 walk 2
+roam zebra 4 9 14 50 graze 2
+roam elephant 2 6 18 60 walk 2
+roam impala 6 14 14 45 run 1
+    land 98A048 8C943E A8AA58
+    verge A86A40
+    water 7A6440
+    hills 6 2 2 0.4
+    sea 1 0 -3
+    fresh
+    ranges 4A6658 8AA0A8 5
+    drive 2 0.15 0.94 4
+    bends 0.5 0.45 0.35
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p BROADLEAF 0.18 11 150 0.9 1.3
+    p PALM 0.02 14 80
+    p BROADLEAF 0.05 12 90 1 1.4
+    c 2A4C26
+    p BAOBAB 0.006 18 120
+    p GRASS_TUFT 0.4 1 45
+    c B0AC50
+    scatter SAUSAGE_TREE 0.025 10 55 1 1.3
+    scatter BEE_EATER_BANK 0.008 24 45
+    scatter LEOPARD_IN_TREE 0.012 10 28 1.1 1.3
+    scatter WL_HIPPOS 0.011 16 40 1.1 1.3
+    pollution 30
 
 place GORONGOSA | GORONGOSA | MOZAMBIQUE | HAZE | SOFALA
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
+roam impala 8 16 14 50 graze 3
+roam warthog 2 5 10 30 run 2
+roam baboon 4 8 10 30 walk 1
+roam elephant 2 5 20 65 walk 1
+roam crowncrane 2 6 12 40 walk 1
+    land 7CAC40 70A038 90B44C
+    water 5A7A7A
+    hills 2 1 1 0.9
+    ranges 2E4A4A 5A7A90 10
     drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+    bends 0.25 0.25 0.1
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p PALM 0.05 12 150
+    p BROADLEAF 0.03 14 160
+    p GRASS_TUFT 0.45 1 50
+    c 9CBC44
+    p REEDS 0.08 10 50
+    scatter FEVER_TREE 0.04 10 70 0.9 1.3
+    scatter FEVER_GROVE 0.01 18 45 1 1.1
+    scatter BORASSUS_PALM 0.02 14 100 0.9 1.2
+    scatter WL_LION_THORN 0.008 12 35 1.1 1.3
+    scatter WL_IMPALAS 0.011 12 40 1.1 1.3
+    scatter WL_HIPPOS 0.008 16 40 1.1 1.3
+    landmark LION_HOUSE 45 70
+    pollution 30
 
 place LIWONDE | LIWONDE | MALAWI | MORNING
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
+roam elephant 2 6 18 60 walk 3
+roam impala 6 12 14 45 run 2
+roam warthog 2 5 10 30 graze 1
+roam hippo 1 2 20 40 walk 1
+    land 8A9A48 808E40 9AA258
+    water 3E6470
+    hills 7 2 2 0.3
+    sea 1 0 -3
+    fresh
+    ranges 3E5A70 8AA4C0 8
     drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+    bends 0.4 0.4 0.3
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p BROADLEAF 0.1 12 150 0.7 1.1
+    p GRASS_TUFT 0.35 1 45
+    p DEAD_TREE 0.02 12 70
+    p REEDS 0.09 12 40
+    scatter BORASSUS_PALM 0.055 10 80 0.9 1.3
+    scatter SHIRE_PALMS 0.012 18 42 1 1.1
+    scatter WL_HIPPOS 0.012 16 40 1.1 1.3
+    scatter FISH_EAGLE_SNAG 0.009 12 34 1 1.3
+    scatter WL_ELEPHANT_FAMILY 0.009 13 35 1.1 1.3
+    pollution 30
 
 place KGALAGADI | KGALAGADI | SOUTH AFRICA | DESERT | NORTHERN CAPE
 park desert
 parkname TRANSFRONTIER PARK
-    land C8A070 BC9464 D0AC80
-    hills 14 4 4
-    drive 2 0.12 0.97 6
+roam oryx 3 8 14 55 walk 4
+roam springbok 8 18 14 55 run 3
+roam ostrich 1 4 14 45 walk 1
+roam meerkat 3 7 9 16 run 1
+    land B85A2E AC5028 C06A38
+    verge C06A3A
+    hills 8 3 3
+    drive 2 0.12 0.94 6
     bends 0.35 0.3 0.3
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 80
+    p GRASS_TUFT 0.35 1 60 0.8 1.3
+    c D8C880
+    p SHRUB 0.06 4 80 0.4 0.8
+    c 9A9A60
+    p ACACIA 0.012 14 150
+    scatter RED_DUNE 0.025 30 90 0.8 1.3
+    scatter WEAVER_CAMELTHORN 0.012 11 45 1 1.2
+    scatter WL_ORYX_DUNE 0.012 12 35 1.1 1.3
+    scatter WL_MEERKATS 0.012 9 22 1.2 1.4
+    scatter WL_SPRINGBOK 0.01 12 40 1.1 1.3
+    landmark KGALAGADI_WINDPUMP 24 40
+    pollution 30
 
 place HLUHLUWE | HLUHLUWE | SOUTH AFRICA | MORNING | KWAZULU-NATAL
 park savanna
 parkname GAME RESERVE
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
-    drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+roam rhino 1 3 14 40 graze 4
+roam zebra 4 9 15 50 graze 1
+roam buffalo 3 8 18 55 walk 1
+roam giraffe 1 3 18 55 walk 1
+    land 66963A 5A8A32 76A244
+    verge 9A6A40
+    water 6A6A50
+    hills 34 7 7
+    ranges 4A6A50 7A98A0 8
+    drive 2 0.18 0.96 4
+    bends 0.65 0.55 0.6
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p ACACIA 0.09 9 160
+    p BROADLEAF 0.12 14 160 0.6 1
+    p BUSH 0.15 4 90
+    p GRASS_TUFT 0.35 1 40
+    c 8AAA44
+    scatter ALOE_CLUMP 0.025 7 35 0.9 1.3
+    scatter RHINO_WALLOW 0.014 13 36 1.1 1.3
+    scatter WL_RHINO_CALF 0.012 11 30 1.1 1.3
+    scatter CANDELABRA_EUPHORBIA 0.015 12 80 0.9 1.4
+    scatter WL_RANGER_HUT_AFRICA 0.004 14 35
+    pollution 30
 
 place BLYDE_RIVER_CANYON | BLYDE RIVER CANYON | SOUTH AFRICA | GOLDEN | MPUMALANGA
 park canyon
 parkname NATURE RESERVE
-    land B8805A AC7450 C49068
-    hills 14 4 4
+roam baboon 3 9 9 28 walk 3
+roam vervet 2 5 9 24 run 1
+roam vulture 1 2 14 30 walk 1
+    land 5E8434 527A2E 6E8E40
+    verge 7A4A30
+    hills 24 7 7
+    ranges 4A6058 8098B0 10
+    gorge right 8 230 320 4 5A2A1A 8A5024 3E2014 6E3A20 river 2E7A78
+    fog 0.0006
     drive 2 0.2 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.55 0.5 0.45
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
-    c 7A8450
-    p ROCK 0.08 3 80
+    p BROADLEAF 0.14 9 120 0.5 0.9
+    p SHRUB 0.15 3 70 0.5 1
+    c 4E7030
+    p GRASS_TUFT 0.3 1 35
+    c A8A850
+    p ROCK 0.07 3 60
+    c 8A5A40
+    scatter ALOE_CLUMP 0.02 7 30 0.8 1.2
+    scatter WL_BABOONS_ROCK 0.011 10 28 1.1 1.3
+    scatter POTHOLES 0.006 18 36 0.6 0.7
+    landmark THREE_RONDAVELS 200 260
+    landmark THREE_RONDAVELS 190 250 0.95
+    landmark THREE_RONDAVELS 210 260 1.05
+    landmark MAPJANENG 180 260
+    pollution 30
 
 place KISSAMA | KISSAMA | ANGOLA | HAZE | LUANDA
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
-    drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+roam elephant 2 6 18 60 walk 3
+roam buffalo 3 8 16 55 graze 1
+roam vervet 2 6 10 28 run 1
+roam zebra 4 8 15 50 graze 1
+    land B89458 AC884E C4A468
+    verge B85A36
+    water 4A6A70
+    hills 16 4 4
+    sea 1 0 -8
+    fresh
+    ranges 8A5A48 A89098 3
+    drive 2 0.15 0.94 4
+    bends 0.4 0.35 0.35
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p BAOBAB 0.05 12 180 0.7 1.2
+    p SHRUB 0.18 3 90 0.6 1.3
+    c 667A38
+    p GRASS_TUFT 0.3 1 45
+    c C8AC60
+    scatter CANDELABRA_EUPHORBIA 0.04 9 80 1 1.6
+    scatter KISSAMA_BAOBAB 0.016 12 60 1 1.3
+    scatter WL_ELEPHANT_FAMILY 0.012 13 36 1.1 1.3
+    scatter WL_HYENA_WARTHOG 0.008 11 30 1.1 1.3
+    landmark MOON_VIEWPOINT 70 130
+    pollution 30
 
 place HLANE | HLANE | ESWATINI | GOLDEN
 park savanna
 parkname ROYAL NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
+roam rhino 1 3 13 40 walk 3
+roam elephant 2 4 20 60 walk 1
+roam giraffe 1 4 18 55 graze 1
+roam impala 6 14 14 45 run 2
+roam wildebeest 4 9 16 55 graze 1
+    land BCA05C B09452 C8AE6C
+    water 6A7460
+    hills 4 1 1
+    ranges 6A5A70 9A8AA8 7
     drive 2 0.15 0.95 4
     bends 0.3 0.3 0.2
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p ACACIA 0.16 7 180
+    p BROADLEAF 0.04 12 120 0.6 0.9
+    c 6A7A34
+    p DEAD_TREE 0.02 11 90
+    p SHRUB 0.08 4 80 0.5 1
+    c 7A7A40
+    p GRASS_TUFT 0.35 1 45
+    c D0B464
+    scatter HLANE_VULTURE_TREE 0.014 11 45 1 1.3
+    scatter HLANE_HIDE 0.01 18 40 1 1.1
+    scatter RHINO_WALLOW 0.011 12 35 1.1 1.3
+    scatter WL_LIONESS_CUBS 0.008 11 30 1.1 1.3
+    scatter ALOE_CLUMP 0.008 8 30
+    pollution 30
