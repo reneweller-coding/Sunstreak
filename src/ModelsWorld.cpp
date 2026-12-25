@@ -17,6 +17,7 @@
 #include "Data.h"
 #include "FieldDraw.h"
 #include "Life.h"
+#include "Riders.h"
 
 #include "MathUtil.h"
 #include "Rng.h"
@@ -754,6 +755,83 @@ bool rockWords( const std::vector<std::string> &w, RockSpec &s )
 
 }   // namespace
 
+namespace
+{
+
+/**
+ * @brief Whose people and machines a shape shows.
+ * @param[in] country  the shape's country (may be empty or none)
+ * @return its part of the world, North America where it names none
+ */
+FleetE shapeFleet( const std::string &country )
+{
+    return !country.empty() && countryIndex( country.c_str() ) >= 0
+               ? static_cast<FleetE>( countryInfo( country.c_str() ).m_fleet )
+               : FleetE::NORTH_AMERICA;
+}
+
+/**
+ * @brief A motorcycle left on its side stand (`moto`): leaning to the rider's left, and from afar no more than its two
+ *        wheels and its tank.
+ * @param[in,out] out    the shape
+ * @param[in]     ride   which machine
+ * @param[in]     at     where its wheels touch the ground
+ * @param[in]     yaw    rad: the way it faces (headingForward())
+ */
+void parkMotorcycle( MeshBuilder &out, const Ride &ride, Vector3 at, float yaw )
+{
+    constexpr float Lean = 0.17f;   // rad: as far as a side stand lets it
+    const float     c = std::cos( Lean ), s = std::sin( Lean );
+    MeshBuilder     upright, near, far;
+    buildRide( upright, ride, CarDetailE::FAR, false );
+    near.appendBasis( upright, { c, s, 0.0f }, { -s, c, 0.0f }, { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } );
+    const Color steel{ 70, 72, 78, 255 }, rubber{ 26, 26, 28, 255 };
+    near.tube( { -0.11f, 0.30f, -0.05f }, { -0.36f, 0.012f, 0.04f }, 0.016f, 4, steel );
+    near.box( { -0.36f, 0.008f, 0.04f }, { 0.035f, 0.008f, 0.045f }, steel );
+    const float wheel = twoShape( ride.m_kind ).m_length * 0.34f;
+    for ( float z : { -wheel, wheel } ) far.box( { -0.05f, 0.30f, z }, { 0.06f, 0.30f, 0.28f }, rubber );
+    far.box( { -0.12f, 0.66f, 0.0f }, { 0.13f, 0.17f, wheel }, ride.m_paint );
+    MeshBuilder placedNear, placedFar;
+    placedNear.append( near, at, yaw, 1.0f );
+    placedFar.append( far, at, yaw, 1.0f );
+    out.stood( placedNear, placedFar );
+}
+
+/**
+ * @brief A rocker standing by (`rocker`): the arms crossed, the thumbs in the belt or a mug in the hand, by the number.
+ * @param[in,out] out     the shape
+ * @param[in]     fleet   whose people
+ * @param[in]     which   which of them
+ * @param[in]     at      where the feet are
+ * @param[in]     yaw     rad: the way they face (headingForward())
+ * @param[in]     detail  how finely
+ */
+void buildRocker( MeshBuilder &out, FleetE fleet, uint64_t which, Vector3 at, float yaw, FigureDetailE detail )
+{
+    const Look look = rockerLook( fleet, hash64( which ) );
+    PersonSpec who;
+    who.m_key = hash64( which + 41 );
+    who.m_pos = at;
+    who.m_yaw = yaw;
+    who.m_look = &look;
+    who.m_female = look.m_female;
+    // A place in front of them, from their own frame (+z the way they face).
+    const Vector3 fwd = headingForward( yaw ), side{ fwd.z, 0.0f, -fwd.x };
+    auto          own = [&]( float x, float y, float z )
+    { return Vector3{ at.x + side.x * x + fwd.x * z, at.y + y, at.z + side.z * x + fwd.z * z }; };
+    switch ( which % 3 )
+    {
+    case 0: who.m_act = ActE::WATCH; break;
+    case 1: who.m_hands = { own( -0.12f, 1.0f, 0.13f ), own( 0.12f, 1.0f, 0.13f ) }; break;
+    default:
+        who.m_hands = { own( 0.2f, 1.12f, 0.27f ) };
+        who.m_mug = true;
+    }
+    buildPerson( out, who, detail );
+}
+
+}   // namespace
+
 bool vehicleShape( const DataShape &shape )
 {
     for ( std::string_view line : shape.m_lines )
@@ -851,6 +929,26 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             return c;
         };
         if ( op == "vehicle" ) continue;   // only says what the shape is (vehicleShape())
+        if ( op == "from" && need( 2 ) )
+        {   // from COUNTRY: whose people and machines the lines after it are (a shape a place puts there has no home)
+            homeCountry = w[1];
+            for ( size_t i = 2; i < w.size(); ++i ) homeCountry += " " + w[i];
+            homeRegion.clear();
+            if ( countryIndex( homeCountry.c_str() ) < 0 ) ++errors;
+            continue;
+        }
+        if ( op == "from" ) continue;
+        TwoE parked = TwoE::CHOPPER;
+        if ( op == "moto" )
+        {
+            if ( !need( 6 ) ) continue;
+            if ( !twoNamed( w[5], parked ) )
+            {
+                ++errors;
+                continue;
+            }
+        }
+        if ( op == "rocker" && !need( 5 ) ) continue;
         PersonSpec          who;
         std::vector<size_t> hands;
         float               whoYaw = 0.0f;
@@ -1098,6 +1196,24 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                                           : !parts && !rounded && vehicle ? FigureDetailE::FAR
                                                                           : FigureDetailE::BAKED;
                 buildPerson( *into, one, how );
+            }
+            else if ( op == "moto" || op == "rocker" )
+            {
+                float yaw = f( 4 ) + ( axis == 1 ? copy.m_angle * 360.0f / Tau : 0.0f );
+                if ( mirror & 1 ) yaw = -yaw;
+                if ( mirror & 2 ) yaw = 180.0f - yaw;
+                const float turned = ( yaw - 90.0f ) * Tau / 360.0f;   // as for a person: 0 towards the road, 90 +z
+                if ( op == "moto" )
+                {
+                    Ride ride = makeRide( parked, shapeFleet( homeCountry ),
+                                          static_cast<int>( hash64( seed ) % RideVariants ) );
+                    if ( w.size() > 6 ) ride.m_paint = col( 6 );
+                    parkMotorcycle( *into, ride, p( 1 ), turned );
+                }
+                else
+                    buildRocker( *into, shapeFleet( homeCountry ),
+                                 w.size() > 5 ? static_cast<uint64_t>( f( 5 ) ) : seed, p( 1 ), turned,
+                                 !parts && !rounded && vehicle ? FigureDetailE::FAR : FigureDetailE::BAKED );
             }
             else if ( op == "animal" )
             {

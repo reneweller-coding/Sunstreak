@@ -473,6 +473,8 @@ struct PersonSpec
     CarryE      m_carry = CarryE::NONE;       ///< a load
     uint8_t     m_extras = 0;                 ///< Extra* bits
     std::vector<Vector3> m_hands;             ///< up to two places the hands reach for
+    const Look *m_look = nullptr;             ///< a look ready made, in the place of what the words above dress
+    bool        m_mug = false;                ///< a mug in the right hand
 };
 
 /**
