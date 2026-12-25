@@ -210,3 +210,15 @@ wild | place:RAINBOW_MOUNTAIN, NAZCA, HUACACHINA, GALAPAGOS, CANO_CRISTALES, TAY
 wild | place:MAYAN_JUNGLE, COPPER_CANYON, BAJA, BAJA_SUR, RIVIERA_MAYA, EXUMA, BLUE_HOLE, BAND_E_AMIR, DARVAZA, NEGEV
 wild | place:KAMCHATKA, ROAD_OF_BONES, CHUKOTKA, MURMANSK, KARELIA, MANPUPUNER, ELBRUS, SIBERIA, LAPLAND_SE, JOKULSARLON
 wild | place:TASSILI, ADRAR, RICHAT, MEROE, TENERE, ENNEDI, DZANGA_SANGHA, LOANGO, CONGO_RAPIDS, MOON_VIEWPOINT, SANI_PASS, KARTHALA, YASUR
+
+# --- Regions C
+place:COPPERBELT        | patchwork | 40-90   | 50-120  | 0.25 | none
+place:BANGWEULU         | patchwork | 25-60   | 30-80   | 0.30 | none
+place:BAROTSELAND       | open      | 120-250 | 100-220 | 0.30 | none
+place:EASTERN_HIGHLANDS | hedged    | 50-110  | 60-130  | 0.45 | trees
+place:MATOBO            | patchwork | 50-100  | 60-140  | 0.20 | fence
+place:QUIRIMBAS         | oasis     | 30-70   | 40-80   | 0.18 | none
+place:GURUE             | patchwork | 40-90   | 50-120  | 0.40 | trees
+place:TETE              | patchwork | 50-110  | 60-140  | 0.18 | fence
+place:HUILA             | open      | 90-180  | 100-200 | 0.30 | trees
+place:BIE_PLATEAU       | patchwork | 70-140  | 90-180  | 0.65 | none

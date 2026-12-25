@@ -1065,3 +1065,10 @@ style country:MAURITIUS | m | moustache:0.18 shortbeard:0.16 beard:0.08 glasses:
 style country:MAURITIUS | f | glasses:0.14 sunglasses:0.14 straight:0.28 plaits:0.12 bun:0.26 curls:0.18 braids:0.06 parasol:0.12
 style country:EAST TIMOR | f | glasses:0.06 straight:0.22 bun:0.3 curls:0.3 plaits:0.08 parasol:0.1
 style country:EAST TIMOR | m | moustache:0.08 goatee:0.06 glasses:0.06 sunglasses:0.08 curls:0.3 bald:0.04
+
+# --- Regions C
+# The capulana coast: Muslim villages of the Quirimbas; the Mumuila of the Huila hills with their red plaits and yellow collars (only a small share of the people on this road).
+outfit region:MOZAMBIQUE/CABO DELGADO | traditional | 62 | f | shirt wrap scarf | headscarf:0.9 | basket:0.1 bundle:0.08 jar:0.05 | top=D8402A,E8B020,1E6AA8,2A9A6A,B8327A bottom=D8402A,E8B020,1E6AA8,2A9A6A,B8327A,6A2A8A accent=F4F0E0,1A1A2A head=D8402A,E8B020,1E6AA8,2A9A6A
+outfit region:MOZAMBIQUE/CABO DELGADO | traditional | 34 | m | robe | kufi:0.8 | - | top=F2EEE2,E4E0D4,C8D8E8 accent=8A8A8A head=F4F0E4,2A2A2A,8A6A3A
+outfit region:ANGOLA/LUBANGO | traditional | 9 | f | sleeveless wrap scarf | - | basket:0.05 | top=8A3A22,6A2A1A bottom=2A2A4A,8A3A2A,C83A2A accent=E8C030 head=8A3A22
+outfit region:ZAMBIA/MONGU | traditional | 6 | f | longdress | turban:1.0 | - | top=C82A2A,A81E3A,2A4A9A accent=F0ECE0 head=C82A2A,2A4A9A

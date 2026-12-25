@@ -537,3 +537,40 @@ rice | country:SURINAME | 1-3,7-9 | rice | 0.40
 ripe rice | country:SURINAME | 4,10 | rice_gold | 0.45
 bananas | country:SURINAME | all | bananas | 0.15
 cassava | country:SURINAME | all | cassava | 0.12
+
+# --- Regions C
+maize | place:COPPERBELT | 1-4 | maize | 0.40
+maize cobs drying | place:COPPERBELT | 5-7 | maize_dry | 0.35
+ploughed red earth | place:COPPERBELT | 8-12 | ploughed | 0.35
+cassava | place:BANGWEULU | all | cassava | 0.45
+rice | place:BANGWEULU | 1-5 | rice | 0.20
+cassava | place:BAROTSELAND | all | cassava | 0.10
+floodplain rice | place:BAROTSELAND | 1-4 | rice | 0.35
+ripe rice | place:BAROTSELAND | 5-6 | rice_gold | 0.35
+maize | place:BAROTSELAND | 11-12,1-4 | maize | 0.20
+grazing | place:BAROTSELAND | all | meadow | 0.30
+tea | place:EASTERN_HIGHLANDS, place:GURUE | all | tea | 0.30
+bananas | place:EASTERN_HIGHLANDS | all | bananas | 0.20
+highland maize | place:EASTERN_HIGHLANDS | 1-5 | maize | 0.25
+coffee | place:EASTERN_HIGHLANDS | all | coffee_bushes | 0.10
+sorghum | place:MATOBO | 2-5 | sorghum | 0.35
+maize | place:MATOBO | 1-4 | maize | 0.20
+fallow | place:MATOBO | 6-12 | stubble | 0.30
+coconuts | place:QUIRIMBAS | all | coconuts | 0.30
+cassava | place:QUIRIMBAS | all | cassava | 0.25
+cassava | place:GURUE | all | cassava | 0.15
+maize | place:GURUE | 1-4 | maize | 0.25
+pineapples | place:GURUE | all | pineapples | 0.10
+sorghum | place:TETE | 2-5 | sorghum | 0.35
+cotton | place:TETE | 4-7 | cotton | 0.20
+maize | place:TETE | 1-4 | maize | 0.20
+dry stubble | place:TETE | 6-12 | stubble | 0.30
+millet | place:HUILA | 1-5 | millet | 0.30
+maize | place:HUILA | 1-4 | maize | 0.30
+dry stubble | place:HUILA | 6-10 | stubble | 0.40
+ploughed | place:HUILA | 11-12 | ploughed | 0.40
+maize | place:BIE_PLATEAU | 1-4 | maize | 0.45
+ripe maize | place:BIE_PLATEAU | 5-6 | maize_dry | 0.40
+beans and peanuts | place:BIE_PLATEAU | 11-12,1-5 | peanuts | 0.20
+sweet potatoes | place:BIE_PLATEAU | all | potatoes | 0.15
+ploughed red earth | place:BIE_PLATEAU | 7-11 | ploughed | 0.45

@@ -1,0 +1,859 @@
+# Regions C (southern Africa): village houses, landmarks and things at the roadside of ten regions
+# (data/places/96-regions-c-southern-africa.txt). Facts: work/colour/research/regions-C.md.
+
+# ---- village houses (placed by data/architecture.txt) ----
+
+shape RG_KITWE_HOUSE
+    # Copperbelt: a house of burnt brick under iron sheets, a porch on two posts.
+    box 0 0.04 0 3.4 0.04 4.2 9A6448
+    box -0.4 1.35 0 2.2 1.35 3.8 A
+    gable -0.4 2.7 0 2.2 3.8 1.1 0.35 B A
+    quad 1.8 2.65 -2.4 1.8 2.65 2.4 3.2 2.25 2.4 3.2 2.25 -2.4 B:0.85
+    repeat 2 0 0 4.4
+    tube 3.05 0 -2.2 3.05 2.28 -2.2 0.07 4 6A4A32
+    box 1.82 1.0 0 0.02 1.0 0.5 3A5A7A
+    repeat 2 0 0 4.6
+    box 1.82 1.55 -2.3 0.02 0.45 0.55 2A2620
+    box 0 0.2 0 2.0 0.2 3.82 A:0.72
+
+shape RG_LUAPULA_HOUSE
+    # Luapula: a long mud-brick house under a deep roof of swamp grass that reaches over a bench along the front.
+    box 0 0.04 0 3.4 0.04 4.6 8A6E52
+    box -0.3 1.05 0 2.0 1.05 3.8 A
+    hip -0.3 2.1 0 2.3 4.2 2.3 0.8 B
+    box -0.3 4.4 0 0.14 0.1 1.8 B:0.75
+    repeat 3 0 0 3.6
+    tube 2.55 0 -3.6 2.55 1.9 -3.6 0.07 4 5A4430
+    box 1.72 0.8 0.6 0.02 0.8 0.45 3A2A1C
+    box 1.72 1.3 -2.0 0.02 0.3 0.3 2A2018
+    box 1.72 1.3 2.4 0.02 0.3 0.3 2A2018
+    box 2.1 0.25 -1.8 0.25 0.25 1.0 A:0.8
+
+shape RG_LOZI_HOUSE
+    # Barotseland: walls of upright reeds plastered with pale mud, a high hipped roof of grass with a ridge pole.
+    box 0 0.15 0 3.6 0.15 4.4 C8B48A
+    box 0 1.25 0 2.2 1.1 3.4 A
+    repeat 9 0 0 0.75
+    box 2.21 1.25 -3.0 0.012 1.1 0.07 A:0.72
+    hip 0 2.35 0 2.5 3.8 2.5 0.55 B
+    tube 0 4.95 -1.9 0 4.95 1.9 0.09 4 6A5030
+    box 2.23 1.0 0 0.02 0.85 0.45 4A3424
+    box 2.23 1.55 -2.1 0.02 0.25 0.35 2A2018
+
+shape RG_LOZI_YARD
+    # A round kitchen and a store inside a fence of reeds.
+    cyl -0.6 0 -1.8 1.7 1.7 1.9 10 A
+    spire -0.6 1.8 -1.8 2.3 2.2 10 B
+    box 0.74 0.75 -0.9 0.3 0.75 0.3 4A3424
+    cyl -0.8 0 2.4 1.0 1.15 1.2 8 A:0.85
+    spire -0.8 1.2 2.4 1.5 1.3 8 B:0.9
+    box -2.8 0.75 0 0.05 0.75 4.2 B8A060
+    repeat 2 0 0 8.4
+    box -0.4 0.75 -4.2 2.4 0.75 0.05 B8A060
+    box 2.0 0.75 -2.8 0.05 0.75 1.4 B8A060
+    box 2.0 0.75 2.8 0.05 0.75 1.4 B8A060
+
+shape RG_MANICA_KITCHEN
+    # Eastern Highlands: the round kitchen of burnt brick under a steep cone of thatch.
+    cyl 0 0 0 3.15 3.15 0.12 12 8A6248
+    cyl 0 0 0 2.4 2.4 2.0 12 A
+    halo 0 1.95 0 2.42 0.07 12 A:0.7
+    spire 0 1.9 0 3.1 2.9 12 B
+    spire 0 4.0 0 1.0 1.2 8 B:0.8
+    box 2.4 0.85 0 0.03 0.85 0.42 5A3A28
+    box 2.1 1.35 1.25 0.05 0.25 0.22 2A2018
+
+shape RG_NDEBELE_KITCHEN
+    # Matobo: a round kitchen hut with painted bands and triangles, as the women of the hills paint them.
+    cyl 0 0 0 3.0 3.0 0.1 12 A89070
+    cyl 0 0 0 2.4 2.4 2.1 16 A
+    cyl 0 0 0 2.43 2.43 0.55 16 7A3A28
+    halo 0 0.62 0 2.45 0.05 16 F0E8D8
+    halo 0 1.75 0 2.45 0.07 16 2E2A28
+    tri 2.44 1.0 -1.0 2.44 1.0 -0.4 2.3 1.6 -0.7 F0E8D8
+    tri 2.44 1.0 0.4 2.44 1.0 1.0 2.3 1.6 0.7 F0E8D8
+    tri 2.45 1.62 -1.2 2.45 1.62 -0.6 2.45 1.05 -0.9 B8622E
+    tri 2.45 1.62 0.6 2.45 1.62 1.2 2.45 1.05 0.9 B8622E
+    spire 0 2.05 0 3.0 2.3 16 B
+    box 2.45 0.85 0 0.03 0.85 0.36 3A2A1C
+
+shape RG_NDEBELE_HOUSE
+    # A square house beside it: earth-plastered, a painted foot and a zigzag under the thatch.
+    box 0 0.04 0 3.0 0.04 4.0 A89070
+    box 0 1.2 0 2.2 1.2 3.2 A
+    box 0 0.3 0 2.23 0.3 3.23 7A3A28
+    repeat 8 0 0 0.8
+    tri 2.22 2.35 -3.2 2.22 2.35 -2.4 2.22 1.9 -2.8 2E2A28
+    hip 0 2.4 0 2.5 3.5 1.8 0.5 B
+    box 2.24 0.95 0 0.03 0.95 0.45 3A2A1C
+    repeat 2 0 0 3.8
+    box 2.24 1.25 -1.9 0.02 0.35 0.35 F0E8D8
+
+shape RG_IBO_HOUSE
+    # Quirimbas: a house of coral stone washed with lime, a deep veranda on thick columns and a steep roof of iron or tiles.
+    box -0.6 1.7 0 2.4 1.7 4.0 A
+    box 0 0.25 0 3.4 0.25 4.2 C8BCA8
+    repeat 4 0 0 2.6
+    cyl 3.0 0.4 -3.9 0.22 0.2 2.5 8 A
+    box 2.55 3.0 0 0.85 0.12 4.15 A:0.9
+    hip -0.4 3.4 0 2.8 4.2 1.7 0.25 B
+    box 1.82 1.6 0 0.02 1.1 0.6 2A5A6A
+    repeat 2 0 0 5.0
+    box 1.82 1.8 -2.5 0.02 0.75 0.55 2A5A6A
+    box -0.6 0.85 0 2.42 0.3 4.02 A:0.78
+
+shape RG_LOMWE_HOUSE
+    # Gurue: a house of red brick with a thatch roof drawn low over a veranda on wooden posts.
+    box 0 0.04 0 3.4 0.04 4.2 8A3E28
+    box -0.4 1.15 0 2.0 1.15 3.4 A
+    hip -0.4 2.25 0 2.4 3.9 2.0 0.6 B
+    quad 2.0 2.25 -3.6 2.0 2.25 3.6 3.3 1.9 3.6 3.3 1.9 -3.6 B:0.85
+    repeat 4 0 0 2.3
+    tube 3.1 0 -3.45 3.1 1.95 -3.45 0.06 4 6A4A32
+    box 1.62 0.95 0 0.02 0.95 0.45 4A3020
+    repeat 2 0 0 3.8
+    box 1.62 1.35 -1.9 0.02 0.38 0.45 2A201C
+    box -0.4 0.2 0 2.02 0.2 3.42 A:0.7
+
+shape RG_TETE_HOUSE
+    # Tete: a square house of burnt brick with a low roof of sheets held down by stones.
+    box 0 0.04 0 3.2 0.04 4.0 A8744C
+    box 0 1.25 0 2.3 1.25 3.3 A
+    quad -2.6 2.65 -3.6 -2.6 2.65 3.6 2.9 2.4 3.6 2.9 2.4 -3.6 B
+    quad -2.6 2.63 3.6 -2.6 2.63 -3.6 2.9 2.38 -3.6 2.9 2.38 3.6 B:0.7
+    repeat 4 0 0 1.8
+    blob -1.4 2.7 -2.7 0.22 0.14 0.22 7A6A5A 0.7
+    box 2.32 0.95 -0.4 0.02 0.95 0.45 5A4A38
+    box 2.32 1.45 1.7 0.02 0.4 0.45 2A2420
+    repeat 6 0 0.36 0
+    box 2.31 0.18 0 0.008 0.015 3.3 D0A880
+
+shape RG_TETE_HUT
+    # A round hut of poles and mud under grass, a sleeping mat leant beside its door.
+    cyl 0 0 0 3.05 3.05 0.08 10 9A7A54
+    cyl 0 0 0 2.2 2.2 1.9 10 A
+    spire 0 1.8 0 3.0 2.4 10 B
+    box 2.18 0.8 0 0.04 0.8 0.4 3A2A1C
+    quad 2.35 0 0.9 2.35 0 1.7 2.1 1.6 1.7 2.1 1.6 0.9 C8A860
+
+shape RG_HUILA_HOUSE
+    # Huila plateau: a low house of sun-dried brick, roof of dry grass, a pen of thorn at its side.
+    box 0 0.04 -1.0 2.85 0.04 3.4 A87048
+    box 0 1.1 -1.0 2.1 1.1 2.8 A
+    gable 0 2.2 -1.0 2.1 2.8 1.6 0.5 B A
+    box 2.12 0.85 -1.0 0.02 0.85 0.45 3A2618
+    box 2.12 1.35 -2.8 0.02 0.25 0.3 2A2018
+    at 0 0 4.4
+    ring 11 1.3 0
+    blob 0 0.45 0 0.35 0.55 0.35 6E5A44 0.7
+    at 0 0 0
+
+shape RG_HUAMBO_HOUSE
+    # Bie plateau: red adobe under iron sheets, a lean-to for the cooking fire at one end.
+    box 0 0.04 0 3.2 0.04 4.6 A05030
+    box 0 1.2 -0.6 2.1 1.2 3.2 A
+    gable 0 2.4 -0.6 2.1 3.2 1.25 0.4 B A
+    box 2.12 0.95 -0.6 0.02 0.95 0.45 3A6A8A
+    repeat 2 0 0 3.6
+    box 2.12 1.45 -2.4 0.02 0.38 0.4 2A201C
+    quad -1.8 2.0 2.6 1.8 2.0 2.6 1.8 1.7 4.4 -1.8 1.7 4.4 8A7A48
+    repeat 2 3.4 0 0
+    tube -1.7 0 4.3 -1.7 1.72 4.3 0.06 4 5A4430
+    box -1.9 0.8 3.5 0.1 0.8 0.9 A:0.8
+
+# ---- Copperbelt ----
+
+shape RG_HEADFRAME
+    # A mine's headframe of red-painted steel over the shaft, two great sheave wheels, its back stays and the winding house.
+    at 0 -3 0
+    box 0 3.2 0 7 0.2 11 8A6A50
+    tube 4 3 -3.5 2 33 -2 0.45 4 9A3A28
+    tube 4 3 3.5 2 33 2 0.45 4 9A3A28
+    tube -3 3 -3.5 -2 33 -2 0.45 4 9A3A28
+    tube -3 3 3.5 -2 33 2 0.45 4 9A3A28
+    tube -16 3 -3 -1 32 -1.6 0.55 4 9A3A28
+    tube -16 3 3 -1 32 1.6 0.55 4 9A3A28
+    repeat 4 0 6.5 0
+    box 0.4 9 0 2.9 0.18 2.9 8A3424
+    repeat 3 0 8 0
+    tube 3.7 9 -3.2 3.0 17 2.8 0.14 3 8A3424
+    repeat 3 0 8 0
+    tube 3.7 9 3.2 3.0 17 -2.8 0.14 3 8A3424
+    box 0 33.3 0 3.2 0.35 3.2 6A6A6E
+    hoop 0 36 -1.2 2.6 0.28 14 3A3A3E
+    hoop 0 36 1.2 2.6 0.28 14 3A3A3E
+    tube -2.5 36 -1.2 2.5 36 -1.2 0.12 3 3A3A3E
+    tube 0 33.5 -1.2 0 38.6 -1.2 0.12 3 3A3A3E
+    tube -2.5 36 1.2 2.5 36 1.2 0.12 3 3A3A3E
+    tube 0 33.5 1.2 0 38.6 1.2 0.12 3 3A3A3E
+    tube -2.4 36.4 0 -19 9 0 0.07 3 2A2A2A
+    box -22 7 0 5 4 7 C8B890
+    gable -22 11 0 5 7 2.4 0.4 6A7278 C8B890
+    repeat 4 0 0 3.2
+    box -16.98 8 -4.8 0.03 1.4 0.8 3A4A5A
+    box 3 7.5 9 3 4.5 3 9A9690
+    tbox 3 12 9 3 3 3 14 9 1.2 1.2 8A8680
+    tube 3 12 9 1 30 2 0.3 4 6A6A6E
+
+shape RG_SLAG_MOUNTAIN
+    # The black mountain: a long flat-topped dump of smelter slag, its flanks furrowed, a tipper road up one side and the smelter's chimney behind.
+    at 0 -3 0
+    tbox 0 0 0 30 60 0 22 0 16 42 34302E
+    tbox 0 22 -8 14 24 -2 30 -10 9 16 3A3634
+    blob 24 3 -34 10 9 14 2E2A28 0.5
+    blob 25 2 4 9 7 16 383230 0.5
+    blob 24 3 40 10 8 13 2E2A28 0.5
+    blob 12 18 24 7 7 11 3E3836 0.55
+    quad 29.6 1 52 30.6 1 46 17 22.3 -20 16 22.3 -14 6A5A4A
+    box 17 23.6 -28 1.4 1.0 2.4 E0A820
+    box 17 24.9 -26.6 1.1 0.6 0.8 E0A820
+    cyl -26 0 30 2.6 1.7 58 10 B8B0A4
+    cyl -26 50 30 1.85 1.75 4 10 B03A2A
+    cyl -26 42 30 1.98 1.9 3 10 B03A2A
+    blob -24 66 28 6 4 7 C8C4C0 0.3
+    blob -20 72 18 8 5 9 D0CCC8 0.3
+
+shape RG_CHARCOAL_BIKE
+    # A bicycle stacked high with long sacks of charcoal, pushed to town by its owner.
+    home place:COPPERBELT | 0.007 3 9 | country
+    bicycle 0 0 0 0 2A2A2E
+    blob 0 1.1 -0.6 0.45 0.5 0.45 B8AC90
+    blob 0 1.75 -0.45 0.4 0.45 0.45 A89C80
+    blob 0 1.1 0.35 0.35 0.3 0.3 B0A488
+    blob 0 2.2 -0.45 0.3 0.14 0.34 1C1C1C 0.5
+    person -0.55 0 0.2 90 watch man top shirt 3A6A9A bottom trousers 4A4438 hat cap 2A3A6A hand -0.1 1.0 0.35
+
+shape RG_BRICK_KILN
+    # A clamp of home-burnt bricks, plastered with mud, and a stack of the next ones drying.
+    home place:COPPERBELT, place:GURUE, place:BIE_PLATEAU, place:TETE | 0.004 9 30 | country
+    tbox 0 0 0 1.5 2.2 0 1.8 0 1.2 1.9 A8583A
+    repeat 4 0 0 1.1
+    box 1.42 0.22 -1.65 0.06 0.22 0.2 2A1A12
+    box 0 1.86 0 0.9 0.07 1.5 8A4A30
+    repeat 3 0 0.24 0
+    box 0.2 0.12 3.6 0.7 0.1 0.9 B0683E
+
+shape RG_COPPER_TRUCK
+    home place:COPPERBELT
+    drives 6 lorry country pace 0.75
+    drives 3 lorry city pace 0.7
+    # A long flatbed carrying bundles of copper plates, strapped down.
+    vehicle
+    cabfront 0 1.6 3.6 1.15 1.0 0.95 D8D4CC
+    headlamps 0 0.9 4.56 0.85
+    box 0 0.95 -1.3 1.15 0.14 3.9 4A4A50
+    taillamps 0 0.82 -5.22 0.85
+    repeat 4 0 0 1.85
+    box 0 1.42 -4.1 0.9 0.33 0.65 C4703C
+    repeat 4 0 0 1.85
+    box 0 1.77 -4.1 0.92 0.02 0.67 E08A50
+    repeat 4 0 0 1.85
+    box 0 1.45 -4.1 0.95 0.36 0.05 2A2A2E
+    mirrorx
+    tyre 0.95 0.52 3.3 0.52 0.32
+    mirrorx
+    tyre 0.95 0.52 -2.9 0.52 0.32
+    mirrorx
+    tyre 0.95 0.52 -4.2 0.52 0.32
+
+# ---- Bangweulu ----
+
+shape RG_SHOEBILL_POOL
+    # A pool among the papyrus: shoebills, egrets and a fisher standing in a dugout.
+    at 0 -0.02 0
+    box 0 0.05 0 12 0.03 18 3A6A78 water
+    ring 18 13 0.2
+    blob 0 1.2 0 0.8 1.6 0.8 6A9A3A 0.7 leafy
+    repeat 4 0 0 9
+    blob -10 1.6 -13 1.5 2.0 1.8 5A8A32 0.7 leafy
+    animal shoebill 4 0.05 -6 30 stand scale 1.3
+    animal shoebill 1 0.05 8 -40 stand scale 1.2
+    animal egret 6 0.05 2 90 stand
+    animal egret -3 0.05 -10 150 stand
+    hull -2 0.05 1 0.35 2.6 -2 0.45 1 0.5 3.0 5A4028
+    person -2 0.25 0 0 stand man top shirt C8B890 bottom shorts 4A4A5A hat straw D8B868 hand -1.4 1.2 0.3
+    tube -1.4 0 0.2 -1.0 2.8 1.4 0.035 3 7A6040
+
+shape RG_FISH_CAMP
+    # The camp of the lake's fishers: grass shelters, long racks of the drying catch, a smoking oven and canoes drawn up.
+    at 0 -0.03 0
+    box 0 0.05 0 9 0.03 14 8A7450
+    hip -5 0.9 -8 1.8 2.6 1.6 0.2 A89050
+    hip -5 0.9 6 1.6 2.3 1.5 0.2 9C8446
+    box -5 0.5 -8 1.6 0.5 2.4 8A7040
+    box -5 0.5 6 1.4 0.5 2.1 8A7040
+    repeat 3 0 0 3.4
+    box 0 1.05 -5 0.9 0.03 1.4 6A5438
+    repeat 3 0 0 3.4
+    box 0 1.11 -5 0.75 0.03 1.25 C0BCB0
+    repeat 3 0 0 3.4
+    tube 0.8 0 -6.2 0.8 1.05 -6.2 0.05 3 5A4430
+    repeat 3 0 0 3.4
+    tube -0.8 0 -3.8 -0.8 1.05 -3.8 0.05 3 5A4430
+    cyl -1 0 9 1.0 0.8 0.8 8 7A5A40
+    blob -1 1.6 9 0.6 0.8 0.6 B8B8B4 0.6
+    hull 4.5 0 -3 0.3 2.8 4.5 0.45 -3 0.45 3.2 6A4A2E
+    hull 6 0 4 0.3 2.6 6 0.45 4 0.45 3.0 5A4028
+    person 1.6 0 -1.5 90 bend woman top shirt 2A8AC8 bottom wrap D8A030 hat turban C83A2A
+    person 1.4 0 4 -60 stand man top shirt D8D0C0 bottom trousers 4A4438
+
+shape RG_CASSAVA_MATS
+    # White chunks of cassava spread to dry on mats and on a raised platform.
+    home place:BANGWEULU | 0.007 4 18 | country
+    box 0.4 0.04 -1.6 1.0 0.03 1.3 B89A60
+    blob 0.4 0.1 -1.6 0.85 0.07 1.1 F0ECDC 0.8
+    box -0.2 0.95 1.5 0.9 0.05 1.1 7A6040
+    blob -0.2 1.06 1.5 0.8 0.08 1.0 E8E2CC 0.8
+    mirrorx
+    tube 0.65 0 0.5 0.65 0.95 0.5 0.05 3 5A4430
+    mirrorx
+    tube 0.65 0 2.5 0.65 0.95 2.5 0.05 3 5A4430
+    person 1.6 0 0 180 kneel woman top shirt E8A030 bottom wrap 2A5AA8 hat turban 3AA860
+
+shape RG_FISH_BICYCLE
+    # A fish trader's bicycle with flat baskets of dried fish roped on behind.
+    home place:BANGWEULU | 0.005 3 10 | country
+    bicycle 0 0 0 0 1E3A5A
+    cyl 0 0.95 -0.6 0.45 0.5 0.28 10 A87838
+    cyl 0 1.25 -0.6 0.48 0.52 0.28 10 9A6A30
+    blob 0 1.56 -0.6 0.42 0.1 0.42 B8B0A0 0.6
+    person 0.6 0 0.3 180 stand man top shirt C8502A bottom trousers 3A3A4A hat cap 2A3A6A
+
+# ---- Barotseland ----
+
+shape RG_NALIKWANDA
+    # The royal barge of the Kuomboka: a long canoe in black and white stripes, a great black elephant on the canopy amidships, paddlers standing in red.
+    at 0 -0.04 0
+    box 0 0.06 0 10 0.03 26 5A8AA0 water
+    hull 0 0.1 0 1.3 11 0 1.4 0.4 1.7 13 1A1A1A
+    repeat 9 0 0 2.4
+    box 1.56 0.8 -9.6 0.06 0.55 0.55 F2F0E8
+    repeat 9 0 0 2.4
+    box -1.56 0.8 -9.6 0.06 0.55 0.55 F2F0E8
+    box 0 1.45 0 1.45 0.08 10.6 E8E4D8
+    repeat 2 0 0 4.4
+    tube 1.0 1.5 -2.2 1.0 3.1 -2.2 0.08 4 F2F0E8
+    repeat 2 0 0 4.4
+    tube -1.0 1.5 -2.2 -1.0 3.1 -2.2 0.08 4 F2F0E8
+    dome 0 3.0 0 1.9 1.3 F2F0E8
+    box 0 2.9 0 1.5 0.15 2.6 B02020
+    animal elephant 0 4.2 0 0 stand scale 0.55 statue 1E1E20
+    repeat 4 0 0 2.0
+    person 0.8 1.5 -9.4 0 stoop man uniform top tunic B82A20 bottom wrap D8CCB0 hat beret B82A20 hand 1.6 2.0 -8.9
+    repeat 4 0 0 2.0
+    person -0.8 1.5 3.4 0 stoop man uniform top tunic B82A20 bottom wrap D8CCB0 hat beret B82A20 hand -1.6 2.0 3.9
+    repeat 4 0 0 2.0
+    tube 1.5 2.3 -9.0 2.2 0.1 -8.2 0.04 3 6A4A2A
+    repeat 4 0 0 2.0
+    tube -1.5 2.3 3.8 -2.2 0.1 4.6 0.04 3 6A4A2A
+    person 0 1.5 -5.5 90 drum man top tunic B82A20 bottom wrap D8CCB0 hat beret B82A20
+
+shape RG_CATTLE_PLAIN
+    # A herd on the flood plain with its herder and the white birds that follow it.
+    animal cow 2 0 -9 70 graze scale 1.05 coat 7A4A30
+    animal cow -2 0 -4 100 graze scale 1.0 coat E0D4C0 5A4030
+    animal ankole 1 0 2 80 graze scale 0.95
+    animal cow -4 0 6 60 stand scale 1.1 coat 2A2420
+    animal redcow 3 0 8 120 graze scale 1.0
+    animal egret 3 0 -6 40 stand
+    animal egret -1 0 4 200 stand
+    person 5 0 -1 -90 stand man top shirt 3A6A4A bottom trousers 5A4A38 hat hat B8A070 carry stick
+
+shape RG_OX_SLEDGE
+    # An ox sledge on the deep sand: two oxen pulling a fork of timber with sacks on it.
+    home place:BAROTSELAND | 0.006 4 25 | country
+    repeat 2 1.0 0 0
+    tube -0.5 0.12 -2.4 -0.5 0.12 0.2 0.1 4 6A4A2E
+    box 0 0.28 -1.3 0.65 0.07 0.9 8A6A48
+    blob 0 0.62 -1.6 0.5 0.3 0.45 D8CCB0
+    blob 0 0.62 -0.9 0.45 0.28 0.4 C8B890
+    tube 0 0.3 0.2 0 0.9 3.0 0.045 3 5A4430
+    mirrorx
+    animal ox 0.55 0 2.6 90 walk scale 0.85 coat 8A5A3A
+    tube -0.8 1.15 3.2 0.8 1.15 3.2 0.05 3 5A4430
+    person 1.4 0 0.6 0 stand man top shirt D8C8A0 bottom trousers 4A4438 hat hat B8A070 carry stick
+
+shape RG_LOZI_BASKETS
+    # Baskets and mats of the flood plain laid out for sale under a little shade.
+    home place:BAROTSELAND | 0.005 3 10 | country stand
+    box 0 0.03 0 1.0 0.02 2.2 C8B07A
+    repeat 4 0 0 1.0
+    cyl 0.4 0.05 -1.5 0.28 0.4 0.4 10 A8743A
+    repeat 4 0 0 1.0
+    halo 0.4 0.35 -1.5 0.37 0.03 10 4A2A18
+    repeat 3 0 0 1.2
+    cyl -0.4 0.05 -1.2 0.34 0.34 0.1 10 D0A860
+    dome -0.4 0.15 -1.2 0.2 0.14 6A3A20
+    repeat 2 0 0 3.8
+    tube -0.9 0 -1.9 -0.9 2.1 -1.9 0.05 3 6A5030
+    quad -1.0 2.15 -2.1 -1.0 2.15 2.1 0.6 1.9 2.1 0.6 1.9 -2.1 B8A060
+    person -0.6 0 1.7 0 sit woman seat 0.15 top shirt B82A40 bottom longskirt B82A40 hat turban B82A40
+
+# ---- Eastern Highlands ----
+
+shape RG_HIGHLAND_FALLS
+    # A waterfall off the edge of the highland: a brown cliff, a long white thread of water and forest at its foot.
+    at 0 -3 0
+    tbox -10 0 0 16 34 -12 48 0 9 30 6A5A4C
+    tbox -8 0 -30 12 14 -12 34 -28 6 9 7A6A58
+    tbox -8 0 32 12 14 -12 38 30 6 10 74604E
+    blob -12 48 -6 11 4 30 4A7A36 0.5 leafy
+    quad 7.6 0 -2.6 7.6 0 2.6 -2.6 49 1.4 -2.6 49 -1.4 E8F2F4 glow
+    quad 7.8 0 -0.4 7.8 0 3.6 3.4 22 2.4 3.4 22 0.6 D8E8EC
+    blob 9 2 1 4 3 6 F0F6F8 0.6
+    repeat 5 0 0 9
+    blob 10 3 -20 5 4.5 5 2E5A28 0.5 leafy
+    repeat 3 0 0 14
+    blob -1 22 -24 3 4 6 3A6A2E 0.6 leafy
+
+shape RG_TEA_FACTORY
+    # The factory of a tea estate: a long white hall with a red roof and rows of windows, a chimney, tea chests on the loading dock.
+    at 0 -0.5 0
+    box 0 0.55 0 6 0.55 14 7A6A5A
+    box -1 3.6 0 4 2.6 13 EDE8DA
+    gable -1 6.2 0 4 13 2.2 0.5 A83A2A EDE8DA
+    box -1 8.6 0 1.2 0.5 9 EDE8DA
+    gable -1 9.1 0 1.2 9 0.7 0.3 8A2E22 EDE8DA
+    windows 3.02 1.7 -12 0 1 24 1.2
+    windows 3.02 4.0 -12 0 1 24 1.2
+    cyl -5 0 -11 0.8 0.6 13 8 A85A3A
+    box 3.8 1.35 8 0.8 0.25 4 8A7A6A
+    repeat 5 0 0 1.3
+    box 3.8 2.05 5.4 0.45 0.45 0.45 C8A060
+    person 4.2 1.6 3.6 0 walk man top shirt 3A5A8A bottom trousers 3A3A3A hat cap 2A3A6A carry basket
+
+shape RG_FRUIT_PYRAMIDS
+    # A highland stall: avocados and tomatoes piled in little pyramids, hands of bananas, a sack of potatoes.
+    home place:EASTERN_HIGHLANDS | 0.008 3 9 | country stand
+    box 0 0.65 0 0.55 0.04 1.7 8A6238
+    mirrorx
+    tube 0.45 0 -1.6 0.45 0.65 -1.6 0.05 3 6A4A30
+    mirrorx
+    tube 0.45 0 1.6 0.45 0.65 1.6 0.05 3 6A4A30
+    repeat 3 0 0 0.6
+    spire 0.1 0.69 -1.3 0.24 0.34 6 3A5A24
+    repeat 2 0 0 0.6
+    spire 0.1 0.69 0.5 0.24 0.34 6 D0382A
+    blob 0 0.82 1.45 0.3 0.14 0.25 E8C82A 0.6
+    blob 0.7 0.35 2.1 0.3 0.38 0.3 C8B080
+    person -0.7 0 0 0 watch woman top shirt 2A8A8A bottom longskirt 8A3A6A hat turban E8A030
+
+shape RG_PINE_LOGS
+    # Pine trunks from the plantations stacked beside the road.
+    home place:EASTERN_HIGHLANDS | 0.004 5 20 | country
+    repeat 5 0.55 0 0
+    tube -1.1 0.28 -2.6 -1.1 0.28 2.6 0.27 7 8A5A34
+    repeat 4 0.55 0 0
+    tube -0.82 0.74 -2.6 -0.82 0.74 2.6 0.27 7 9A6A3E
+    repeat 3 0.55 0 0
+    tube -0.55 1.2 -2.6 -0.55 1.2 2.6 0.26 7 7A4E2E
+    repeat 2 0 0 5.24
+    blob -0.02 0.3 -2.62 1.3 0.28 0.03 D8B070 0.2
+
+# ---- Matobo ----
+
+shape RG_BALANCING_ROCKS
+    # Granite boulders balanced one on another on a bare dome, as the hills of Matobo stand them.
+    at 0 -3 0
+    blob 0 1 0 20 11 28 8E7A68 0.25
+    blob -2 14 -5 6 5 7 9A8672 0.4
+    blob -1.6 20 -4.4 4.2 4.0 4.6 86705E 0.45
+    blob -2.2 25 -5 3.0 3.2 3.4 A0887A 0.4
+    blob -1.8 29 -4.6 3.8 2.6 3.6 8A7466 0.45
+    blob 2 13 9 4.5 5 4.5 8A7664 0.4
+    blob 2.4 19.5 8.6 2.4 4.2 2.6 9C8670 0.3
+    blob 1.8 23.6 9 4.2 2.4 3.8 7E6A5A 0.45
+    blob -6 12 15 5 4 5 94806C 0.5
+    blob 8 8 -18 5 4 6 887260 0.5
+    blob 9 12 -18 3.2 3 3.6 9A846E 0.45
+    blob 15 2 16 4 3 5 8A7664 0.6
+    blob 5 11.5 -1 1.6 1.2 2.0 B86A3A 0.6 plain
+    blob 12 4 -6 3 3 3 4A6A2A 0.6 leafy
+    blob 11 3 24 3.5 3.4 3.5 56722E 0.6 leafy
+
+shape RG_WHALEBACK
+    # A great bare dome of granite, streaked with orange and yellow lichen, boulders left on its crown.
+    at 0 -3 0
+    blob 0 0 0 30 24 55 988070 0.04
+    blob 18 9 -18 10 12 9 AA8A6E 0.1
+    blob 10 15 20 14 8 14 8A7668 0.15
+    blob 2 27 -10 5 5 6 8A7464 0.5
+    blob 1 33.5 -9 3.6 3 3.6 9A8674 0.45
+    blob -4 25 14 4 3.5 5 846E60 0.5
+    blob 27 3 30 6 5 8 92806E 0.55
+    blob 29 3 -38 5 4.5 7 8C7866 0.55
+    repeat 4 0 0 17
+    blob 31 2 -24 3.5 3 3.5 4E6E2A 0.7 leafy
+
+shape RG_PAINTED_GRANARY
+    # A small round granary on stones, its plaster painted with bands.
+    home place:MATOBO | 0.006 6 20 | country
+    repeat 3 0 0 0.7
+    blob 0 0.15 -0.7 0.25 0.2 0.25 8A7A6A 0.6
+    cyl 0 0.3 0 1.0 1.15 1.3 12 B87A50
+    halo 0 0.75 0 1.1 0.06 12 F0E8D8
+    halo 0 1.2 0 1.15 0.06 12 2E2A28
+    spire 0 1.55 0 1.55 1.2 12 A8925A
+    box 1.13 1.0 0 0.04 0.25 0.22 3A2A1C
+
+shape RG_SCOTCH_CART
+    # A scotch cart with two donkeys: a tipping box on old car wheels, firewood in it.
+    home place:MATOBO, place:HUILA | 0.006 3 20 | country
+    box 0 0.82 -0.6 0.75 0.06 1.1 5A6A74
+    mirrorx
+    box 0.75 1.1 -0.6 0.05 0.26 1.1 6A7A84
+    box 0 1.1 -1.72 0.75 0.26 0.05 6A7A84
+    mirrorx
+    tyre 0.9 0.42 -0.6 0.42 0.2
+    repeat 3 0.4 0 0
+    tube -0.4 1.3 -1.6 -0.4 1.32 0.4 0.12 5 7A5A38
+    tube 0 0.85 0.5 0 0.85 2.4 0.04 3 4A3A2A
+    mirrorx
+    animal donkey 0.45 0 2.3 90 walk scale 0.95
+    person 0 0.4 0.25 90 sit man seat 0.5 top shirt 8A3A2A bottom trousers 3A3A4A hat hat B8A070
+
+# ---- Quirimbas ----
+
+shape RG_STAR_FORT
+    # The little star fort of Ibo: low white walls with pointed bastions, the gun openings dark, palms inside.
+    at 0 -0.5 0
+    tbox 0 0 0 9 9 0 5.5 0 8.4 8.4 E8E2D2
+    repeat 2 0 0 22
+    tbox 0 0 -11 4 0.3 0 5.5 -10.4 3.4 0.2 E8E2D2
+    tri 4 0 -9 0 0 -18 0 5.5 -16.8 E8E2D2
+    tri 0 0 -18 -4 0 -9 0 5.5 -16.8 D0C8B8
+    tri 4 0 -9 0 5.5 -16.8 3.4 5.5 -8.4 E8E2D2
+    tri 0 5.5 -16.8 -4 0 -9 -3.4 5.5 -8.4 D0C8B8
+    tri -4 0 9 0 0 18 0 5.5 16.8 D0C8B8
+    tri 0 0 18 4 0 9 0 5.5 16.8 E8E2D2
+    tri -3.4 5.5 8.4 -4 0 9 0 5.5 16.8 D0C8B8
+    tri 4 0 9 3.4 5.5 8.4 0 5.5 16.8 E8E2D2
+    tri 9 0 -4 18 0 0 16.8 5.5 0 E8E2D2
+    tri 18 0 0 9 0 4 16.8 5.5 0 D8D0C0
+    tri 9 0 -4 16.8 5.5 0 8.4 5.5 -3.4 E8E2D2
+    tri 16.8 5.5 0 9 0 4 8.4 5.5 3.4 D8D0C0
+    merlons 8.4 5.5 -8.4 8.4 5.5 8.4 0.5 E8E2D2
+    box 9.05 1.5 0 0.1 1.5 1.2 3A2E24
+    repeat 4 0 0 3.6
+    box 8.75 4.0 -5.4 0.1 0.45 0.35 3A342C
+    box -1 6.4 -2 3 1 4 D8D0C0
+    hip -1 7.4 -2 3 4 1.6 0.3 A8583A
+    tube -2 5.5 5 -1.4 11 5.6 0.22 6 8A7050
+    fronds -1.4 11 5.6 9 3.4 0.7 3E7A30
+
+shape RG_DHOW_BEACH
+    # Two dhows with their slanting yards lying on the sand at low water, a canoe with outriggers beside them.
+    hull 0 0.2 -7 0.5 4.5 0 2.0 -7 1.7 5.5 7A5030
+    box 0 1.5 -7 1.5 0.06 3.8 A87848
+    box 1.45 1.55 -7 0.05 0.14 3.5 E8E4D8
+    tube 0 1.5 -6 0 8.5 -5.5 0.14 6 6A4A30
+    tube 0 3.2 -1.5 0 11.5 -10.5 0.09 4 6A4A30
+    tri 0.1 3.4 -1.8 0.1 11.2 -10.2 0.1 3.6 -9.5 E8E0CC
+    tri -0.1 3.4 -1.8 -0.1 3.6 -9.5 -0.1 11.2 -10.2 D8D0BC
+    hull -1 0.15 7 0.4 3.5 -1 1.6 7 1.3 4.2 4A6A78
+    tube -1 1.2 7 -1 6.5 7.4 0.1 5 6A4A30
+    tube -1 2.4 10.5 -1 8.5 3.5 0.07 4 6A4A30
+    hull 4 0.2 2 0.25 2.5 4 0.7 2 0.4 3.0 6A4428
+    tube 2.6 0.55 1 5.4 0.55 1 0.05 3 5A4028
+    tube 2.6 0.55 3 5.4 0.55 3 0.05 3 5A4028
+    hull 2.6 0.1 2 0.1 1.8 2.6 0.35 2 0.15 2.1 6A4428
+    hull 5.4 0.1 2 0.1 1.8 5.4 0.35 2 0.15 2.1 6A4428
+    person 3 0 -3 0 walk man top shirt D8D0B8 bottom wrap 2A4A6A hat kufi E8E4D8 carry basket
+
+shape RG_CAPULANA_LINE
+    # Bright capulanas hung on a line for sale.
+    home place:QUIRIMBAS | 0.006 3 10 | country
+    repeat 2 0 0 5.6
+    tube 0 0 -2.8 0 2.3 -2.8 0.06 4 6A4A30
+    tube 0 2.25 -2.8 0 2.25 2.8 0.015 3 3A3A3A
+    box 0 1.45 -2.2 0.02 0.8 0.48 D8402A
+    box 0 1.45 -1.1 0.02 0.8 0.48 E8B020
+    box 0 1.45 0 0.02 0.8 0.48 1E6AA8
+    box 0 1.45 1.1 0.02 0.8 0.48 2A9A6A
+    box 0 1.45 2.2 0.02 0.8 0.48 B8327A
+    repeat 5 0 0 1.1
+    box 0.025 1.05 -2.2 0.005 0.08 0.46 F4F0E0
+    repeat 5 0 0 1.1
+    box 0.025 1.85 -2.2 0.005 0.05 0.46 1A1A2A
+    person 0.9 0 1.6 -30 stand woman top shirt 2A5AA8 bottom wrap E8B020 hat turban D8402A skin 4A2E1E
+
+shape RG_OCTOPUS_RACK
+    # Octopus and small fish drying on a rack of sticks by the beach.
+    home place:QUIRIMBAS | 0.005 4 16 | country
+    repeat 2 0 0 2.8
+    tube 0 0 -1.4 0 1.7 -1.4 0.05 3 6A5030
+    tube 0 1.65 -1.5 0 1.65 1.5 0.04 3 6A5030
+    repeat 4 0 0 0.7
+    blob 0 1.5 -1.05 0.12 0.18 0.2 B86A58 0.5
+    repeat 4 0 0 0.7
+    blob 0 1.12 -1.05 0.08 0.24 0.13 A85A4A 0.6
+
+shape RG_CHAPA_PICKUP
+    home place:QUIRIMBAS, place:GURUE, place:TETE, place:HUILA
+    drives 7 country pace 0.8 paint F2F2EE,3A5A8A,B8322A
+    # A pickup taking people home: passengers sitting in the bed among their bags.
+    vehicle
+    carbody pickup A
+    person 0.45 0.45 -1.2 180 sit man seat 0.55 top shirt D8D0B8 bottom trousers 3A3A4A
+    person 0 0.45 -2.0 180 sit woman seat 0.55 top shirt D8402A bottom wrap 2A5AA8 hat turban E8A030
+    blob 0 1.2 -1.6 0.3 0.3 0.35 C8B080
+
+# ---- Gurue ----
+
+shape RG_NAMULI
+    # Mount Namuli: a great grey crown of granite above green slopes of tea and forest.
+    at 0 -4 0
+    tbox -10 0 0 45 75 -12 28 0 24 46 3E6E34
+    blob -12 36 -4 22 34 30 7E7C78 0.22
+    blob -16 30 26 16 24 18 8A8682 0.25
+    blob -14 26 -34 15 20 17 72706C 0.3
+    blob -8 24 8 20 14 36 4A7440 0.5
+    quad 3 40 -10 4 40 -7 8 62 -5 7 62 -7 E0E8EA
+    repeat 6 0 0 20
+    blob 27 6 -52 10 8 12 2E5A2A 0.6 leafy
+    repeat 4 0 0 24
+    blob 14 24 -36 9 7 11 386630 0.6 leafy
+
+shape RG_TAXI_BICYCLES
+    # Bicycle taxis waiting at a corner, each with a cushion on the carrier and a painted mudguard.
+    home place:GURUE | 0.007 3 9 | country
+    repeat 3 0 0 1.3
+    bicycle 0 0 -1.3 90 2A4A8A
+    repeat 3 0 0 1.3
+    box -0.45 0.82 -1.3 0.2 0.06 0.14 D8402A
+    person 0.9 0 -1.1 180 sit man seat 0.5 top shirt E8C820 bottom trousers 3A3A4A hat cap 2A3A6A
+    person 1.0 0 0.7 160 stand man top shirt 3A8A5A bottom shorts 4A4438
+
+shape RG_PINEAPPLE_BASKETS
+    # Pineapples and bananas in shallow baskets at the roadside.
+    home place:GURUE | 0.005 3 9 | country stand
+    repeat 3 0 0 1.1
+    cyl 0 0 -1.1 0.35 0.5 0.35 10 A8783A
+    blob 0 0.5 -1.1 0.38 0.2 0.38 D8A020 0.7
+    blob 0 0.5 0 0.4 0.18 0.38 C8D030 0.7
+    blob 0 0.5 1.1 0.38 0.2 0.38 E0A828 0.7
+    repeat 3 0 0 0.16
+    spire 0 0.66 -1.27 0.07 0.22 4 4A7A34
+    person -0.8 0 0.2 0 sit woman seat 0.2 top shirt C83A8A bottom wrap 3A8A5A hat turban F0D040
+
+# ---- Tete ----
+
+shape RG_ZAMBEZI_BRIDGE
+    # A span of the long suspension bridge over the Zambezi at Tete: two tall pylons, the sweeping cables, the deck over brown water.
+    at 0 -3 0
+    box 0 3.05 0 14 0.06 52 8A7A5A water
+    repeat 2 0 0 48
+    box -3 17 -24 0.9 14 1.1 D8D4CC
+    repeat 2 0 0 48
+    box 3 17 -24 0.9 14 1.1 D8D4CC
+    repeat 2 0 0 48
+    box 0 30 -24 3.9 0.9 1.0 D8D4CC
+    repeat 2 0 0 48
+    box 0 4.6 -24 5 1.8 2.6 A8A49C
+    box 0 8.2 0 3.6 0.35 50 9A968E
+    mirrorx
+    arch 3 31 0 48 -20 0.22 14 5A5A60
+    mirrorx
+    tube 3 31 -24 3 8.4 -50 0.2 4 5A5A60
+    mirrorx
+    tube 3 31 24 3 8.4 50 0.2 4 5A5A60
+    mirrorx
+    repeat 9 0 0 4.4
+    tube 3 8.5 -17.6 3 13.5 -17.6 0.06 3 6A6A70
+    mirrorx
+    railing 3.5 8.55 -50 0 1 100 0.9 E8E4DC
+    box 1.5 9.4 -10 1.0 0.8 2.6 B8322A
+    box 1.5 9.1 -6.6 0.95 0.65 0.7 E8E4DC
+
+shape RG_COAL_PIT
+    # A coal working: black stockpiles, a long conveyor on legs and a yellow loader.
+    at 0 -3 0
+    spire 0 2 -18 12 14 10 1E1C1C
+    spire -6 2 4 16 19 10 262222
+    spire 4 2 22 9 10 10 1E1C1C
+    tube 10 4 34 -5 22 6 0.9 4 6A6E72
+    repeat 4 -3.4 0 -6.6
+    tube 8 2 30 8 9 30 0.3 4 4A4E52
+    box 11 5.5 35 2.5 2 3 8A8E92
+    box 12 4.4 -4 1.3 0.9 2.2 E0A820
+    box 12 5.9 -4.6 1.0 0.7 1.0 E0A820
+    box 12 4.0 -1.4 1.6 0.5 0.3 6A6A6E
+    repeat 2 0 0 3
+    tyre 13.3 3.8 -5.4 0.8 0.5
+
+shape RG_COAL_TRUCK
+    home place:TETE
+    drives 6 lorry country pace 0.7
+    drives 2 lorry city pace 0.65
+    # A tipper heaped with coal.
+    vehicle
+    cabfront 0 1.6 2.6 1.15 1.0 0.9 D8A020
+    headlamps 0 0.9 3.51 0.85
+    box 0 0.95 -0.9 0.9 0.14 2.9 2A2A2E
+    box 0 1.7 -1.2 1.15 0.62 2.4 8A3A2A
+    blob 0 2.32 -1.2 1.05 0.42 2.25 17151A 0.5
+    taillamps 0 0.82 -3.82 0.85
+    mirrorx
+    tyre 0.95 0.52 2.4 0.52 0.32
+    mirrorx
+    tyre 0.95 0.52 -1.5 0.52 0.32
+    mirrorx
+    tyre 0.95 0.52 -2.8 0.52 0.32
+
+shape RG_GOAT_PEN
+    # A goat pen of upright poles, a platform of poles in it where the kids climb.
+    home place:TETE | 0.006 7 25 | country
+    repeat 12 0 0 0.45
+    tube 1.6 0 -2.5 1.6 1.2 -2.5 0.06 3 7A5E40
+    repeat 12 0 0 0.45
+    tube -1.6 0 -2.5 -1.6 1.3 -2.5 0.06 3 6A5034
+    box 0 0.9 -2.6 1.6 0.05 0.04 7A5E40
+    box 0 0.9 2.6 1.6 0.05 0.04 7A5E40
+    box -0.6 0.8 0.8 0.8 0.06 1.0 8A6A48
+    animal goat 0.5 0 -1.2 40 stand
+    animal goat -0.6 0.86 0.8 90 stand scale 0.7
+    animal goat 0.4 0 1.6 200 graze coat 2E2824
+
+shape RG_MALAMBE_STAND
+    # Baobab fruit for sale: furry pods heaped on a mat and sacks of them.
+    home place:TETE | 0.006 3 9 | country stand
+    box 0 0.03 0 0.9 0.02 1.6 C8A868
+    repeat 4 0 0 0.55
+    blob 0.3 0.18 -0.85 0.16 0.16 0.26 8A8A52 0.4 plain
+    repeat 3 0 0 0.55
+    blob 0.3 0.42 -0.55 0.16 0.15 0.25 9A9460 0.4 plain
+    repeat 3 0 0 0.55
+    blob -0.2 0.18 -0.6 0.16 0.16 0.26 82804C 0.4 plain
+    blob -0.3 0.35 1.3 0.35 0.45 0.35 D0C4A0
+    person -0.9 0 0.2 0 sit woman seat 0.2 top shirt 3A6AA8 bottom wrap C8502A hat turban 2A8A4A
+
+# ---- Huila ----
+
+shape RG_HAIRPIN_PASS
+    # The escarpment of the Serra da Leba: a huge rock wall with the road folded up it in hairpins.
+    at 0 -4 0
+    tbox -14 0 0 30 60 -32 66 0 8 52 6A6450
+    tbox -8 0 62 20 14 -22 48 62 8 9 7A7260
+    tbox -8 0 -62 20 14 -22 54 -62 8 9 746C58
+    quad 16.6 1 46 16.3 4 46 10.6 12 -36 10.9 9 -36 9A9690
+    quad 10.9 9 -36 10.6 12 -36 4.4 22 30 4.7 19 30 A8A49C
+    quad 4.7 19 30 4.4 22 30 -1.4 31 -30 -1.1 28 -30 9A9690
+    quad -1.1 28 -30 -1.4 31 -30 -7.0 40 24 -6.7 37 24 A8A49C
+    quad -6.7 37 24 -7.0 40 24 -12.6 49 -22 -12.3 46 -22 9A9690
+    quad -12.3 46 -22 -12.6 49 -22 -18.4 58 16 -18.1 55 16 A8A49C
+    box 11.4 11 -38 0.8 0.5 1.8 C83A2A
+    box -0.6 30.2 -32 0.8 0.5 1.8 E8E4DC
+    blob 8 14 -44 7 9 8 4A6A34 0.6 leafy
+    blob -2 30 40 7 9 9 56703A 0.6 leafy
+    blob -30 66 -20 8 5 14 6A8244 0.6 leafy
+    blob -30 66 24 8 5 16 5E783C 0.6 leafy
+    blob 17 3 -20 5 5 8 4E6E30 0.6 leafy
+    blob 17 3 18 4 4 7 5A7436 0.6 leafy
+
+shape RG_HILL_STATUE
+    # The white statue of Christ the King on its hill above Lubango, arms spread.
+    at 0 -4 0
+    tbox 0 0 0 30 42 -4 30 0 7 9 5E7A3A
+    blob 2 12 -20 14 10 18 527034 0.5 leafy
+    blob 0 10 22 16 11 18 5A7838 0.5 leafy
+    box -4 33 0 4 3 4 C8C0B0
+    tbox -4 36 0 2.4 3.0 -4 52 0 1.5 1.9 F4F2EC
+    tbox -4 52 0 1.5 1.9 -4 55 0 1.1 2.2 F4F2EC
+    tube -4 54 1.8 -4 53 10 0.9 6 F4F2EC
+    tube -4 54 -1.8 -4 53 -10 0.9 6 F4F2EC
+    blob -3.8 57.4 0 1.5 1.9 1.4 F4F2EC
+
+shape RG_THORN_CATTLE
+    # Long-horned cattle beside a ring fence of thorn, a herder in ochre and beads.
+    home place:HUILA | 0.006 8 45 | country
+    ring 26 8 0
+    blob 0 0.5 0 0.7 0.6 0.9 6E5A44 0.7
+    animal ankole 3 0 -0.5 70 graze scale 0.95 coat 8A5A38
+    animal cow 1 0 3 100 stand coat 2A2420
+    animal ankole -1 0 6 40 stand scale 0.9 coat C8B090
+    animal cow -1 0 -6 130 stand coat 9A6A44
+    person 4.5 0 3 -30 stand man top sleeveless 8A3A22 bottom wrap 3A2A4A carry stick
+
+shape RG_KUPAPATA
+    home place:HUILA, place:BIE_PLATEAU
+    drives 16 two-wheeler pace 0.6 paint C82A2A,1E3A8A,1E1E22
+    # A motorbike taxi with its passenger behind.
+    vehicle
+    person 0 0 0.05 90 ride man seat 0.78 top jacket 3A5A8A bottom trousers 3A3A3A helmet C82A2A hand 0.3 1.05 0.6 hand -0.3 1.05 0.6
+    person 0 0 -0.45 90 ride woman seat 0.8 top shirt D8402A bottom wrap 2A5AA8 hat turban E8A030
+    motorbike 0 0 0 0 A
+
+# ---- Bie plateau ----
+
+shape RG_HIGH_PEAK
+    # The highest mountain of Angola, a broad green back with a rocky head above the plateau.
+    at 0 -4 0
+    tbox -6 0 0 45 75 -12 32 -6 14 30 5A7C38
+    tbox -12 32 -6 14 30 -14 50 -10 5 10 6E7448
+    blob -14 50 -10 8 7 14 7E766A 0.45
+    blob -6 30 22 12 9 14 6A7040 0.4
+    blob 10 14 -40 16 12 20 4C7232 0.45
+    blob 14 10 44 18 10 22 567A34 0.45
+    repeat 6 0 0 22
+    blob 32 4 -55 8 6 10 33602A 0.6 leafy
+    repeat 4 0 0 16
+    blob 8 25 -20 6 5 8 3E6A2C 0.6 leafy
+
+shape RG_PLATEAU_TRAIN
+    # A diesel train of the line across the plateau, on its low bank of red earth.
+    at 0 -3 0
+    tbox 0 0 0 3.6 44 0 4.2 0 2.2 44 9A4A2A
+    mirrorx
+    box 0.75 4.32 0 0.07 0.12 44 5A5A5E
+    box 0 5.0 17 1.35 0.55 6.0 2A2A2E
+    box 0 6.3 15.6 1.25 0.95 4.4 C8362A
+    box 0 6.9 21.0 1.35 1.5 1.5 C8362A
+    box 0 6.3 17.2 1.28 0.14 4.0 F2D02A
+    boxwindows 0 7.2 21.0 1.37 1.52 0.8
+    repeat 3 0 0 -11
+    box 0 6.3 4.6 1.4 1.4 5.0 D8D0B8
+    repeat 3 0 0 -11
+    box 0 7.8 4.6 1.3 0.12 5.0 8A8A8E
+    repeat 3 0 0 -11
+    box 0 6.6 4.6 1.42 0.45 4.4 2A3A4A glass
+    repeat 3 0 0 -11
+    box 0 5.7 4.6 1.425 0.18 4.9 1E4E9A
+    repeat 4 0 0 -11
+    box 0 4.75 14.6 0.9 0.32 1.3 1E1E1E
+
+shape RG_JANGO
+    # A jango: the open meeting house of the village, posts under a tall cone of thatch, men on the bench inside.
+    home place:BIE_PLATEAU | 0.004 9 35 | country
+    cyl 0 0 0 3.6 3.6 0.2 12 9A5A38
+    ring 9 3.0 0
+    tube 0 0 0 0 2.3 0 0.11 5 5A4430
+    spire 0 2.2 0 4.2 3.4 14 A8925A
+    spire 0 5.0 0 0.8 1.2 8 8A7444
+    box -1.6 0.55 0 0.25 0.05 1.6 6A4A30
+    person -1.6 0.2 -0.8 0 sit elder seat 0.45 man top shirt E8E0D0 bottom trousers 4A4438
+    person -1.6 0.2 0.9 0 sit man seat 0.45 top shirt 3A6A9A bottom trousers 3A3A3A hat hat B8A070
+
+shape RG_MAIZE_COBS
+    # A platform of poles heaped with maize cobs, sacks and tubers of sweet potato for sale beneath.
+    home place:BIE_PLATEAU, place:GURUE | 0.005 5 18 | country
+    box 0 1.3 0 0.9 0.05 1.4 6A5034
+    blob 0 1.55 0 0.8 0.28 1.3 E0B838 0.7
+    mirrorx
+    tube 0.8 0 -1.3 0.8 1.3 -1.3 0.06 3 5A4430
+    mirrorx
+    tube 0.8 0 1.3 0.8 1.3 1.3 0.06 3 5A4430
+    blob 1.1 0.3 -0.7 0.3 0.36 0.3 D0C4A0
+    blob 1.1 0.3 0.1 0.3 0.34 0.3 C8BC98
+    blob 1.2 0.14 1.1 0.35 0.16 0.45 A8502E 0.7 plain
+
+shape RG_WATER_POINT
+    # A hand pump with women filling yellow cans.
+    home place:BIE_PLATEAU, place:MATOBO, place:HUILA | 0.004 6 20 | country
+    cyl 0 0 0 1.3 1.3 0.18 12 A8A49C
+    cyl 0 0.18 0 0.12 0.1 0.9 8 3A5A8A
+    tube 0 1.08 0 0.7 1.3 0 0.04 4 3A5A8A
+    tube 0 0.75 0 -0.4 0.65 0 0.04 4 3A5A8A
+    repeat 3 0 0 0.45
+    box 0.3 0.4 1.3 0.14 0.22 0.11 E8C81E
+    person 1.0 0 0 180 stand woman top shirt 2A9A6A bottom wrap D8402A hat turban E8A030 hand 0.7 1.3 0
+    person -1.0 0 0.3 0 bend woman top shirt C83A8A bottom wrap 2A5AA8
