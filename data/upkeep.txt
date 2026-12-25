@@ -407,9 +407,8 @@ walls soot 0.15 | place:ZHUZHOU
 walls dust 0.2 | place:BAOJI
 fresh 75 | place:YIBIN, place:HENGYANG, place:YUEYANG, place:CHANGDE, place:WANZHOU
 # --- Fill M40
-walls damp 0.3 | place:SHAOXING, place:JIAXING
+walls damp 0.2 | place:SHAOXING
 walls damp 0.2 | place:WENZHOU, place:TAIZHOU_ZHEJIANG
-walls peel 0.15 | place:SHAOXING
 fresh 85 | place:YIWU, place:CIXI
 fresh 75 | place:NINGBO, place:HUZHOU
 

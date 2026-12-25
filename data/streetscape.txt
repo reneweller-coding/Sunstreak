@@ -1714,6 +1714,9 @@ lamp | place:BAOJI | LAMP_CROWN_NL | reach=0
 lamp | place:WANZHOU | LAMP_BRITISH | reach=0
 furniture | place:LUZHOU, place:ZIGONG | BENCH_STONE BIKE_HOOPS PARKED_SCOOTERS PLANTER_FLOWERS BINS_SORTED
 furniture | place:BAOJI, place:ZHUZHOU | BIKE_HOOPS*2 BINS_SORTED PARKED_SCOOTERS BENCH_WOOD
+furniture | place:SHAOXING | FL_SX_JAR_STACK*3 BENCH_STONE CHINESE_POST_BOX
+furniture | place:JIAXING | BENCH_WOOD*2 PLANTER_FLOWERS*2 BIKE_HOOPS
+furniture | place:HUZHOU | BINS_SORTED PARKED_SCOOTERS*2 PLANTER_FLOWERS
 
 # --- Skylines World
 # A lamp of its own for each part of the Americas, Russia, Africa and Europe (data/landmarks/97-street-lamps-world.txt).
@@ -1750,17 +1753,17 @@ tree | place:SHAOXING | WILLOW
 tree | place:TAIZHOU_ZHEJIANG | ORANGE
 tree | place:YIWU | PLANE
 tree | place:CIXI | MAPLE
-tree | place:JIAXING | WILLOW GINKGO
-tree | place:HUZHOU | GINKGO*2 CHERRY
+tree | place:JIAXING | CAMPHOR
+tree | place:HUZHOU | GINKGO*3 CHERRY
 tree | place:JINHUA | LINDEN*2 CHERRY
 lamp | place:LIANYUNGANG | LAMP_EAST_TWIN | reach=2.8
 lamp | place:YIWU | LAMP_SOLAR | reach=1.35
 lamp | place:JIAXING | LAMP_RED_LANTERN | reach=0
-lamp | place:SHAOXING | LAMP_LOTUS | reach=0
+lamp | place:SHAOXING | LAMP_SX_BLACK_LANTERN | reach=0.95
 lamp | place:NINGBO | LAMP_GLOBES | reach=0
 lamp | place:WENZHOU | PLAIN
 lamp | place:TAIZHOU_ZHEJIANG | PLAIN
-lamp | place:HUZHOU | PLAIN
+lamp | place:HUZHOU | LAMP_CN_BAMBOO | reach=1.45
 lamp | place:CIXI | LAMP_EAST_TWIN | reach=2.8
 wires | place:SHAOXING | none
 wires | place:TAIZHOU_ZHEJIANG | tangle
