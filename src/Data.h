@@ -8,8 +8,12 @@
 
 #include <atomic>
 #include <cstddef>
+#include <cstdint>
+#include <initializer_list>
+#include <iterator>
 #include <mutex>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace sunstreak
@@ -58,11 +62,126 @@ std::vector<std::string> dataLines( const std::string &text );
  */
 std::vector<std::string> splitLine( const std::string &line, char sep );
 
+/**
+ * @brief Many short lines held in one string: each string of its own costs 32 bytes and a piece of the heap, and the
+ *        data shapes have half a million of them.
+ */
+class TextLines
+{
+public:
+    /** @brief Walks the lines. */
+    class Iterator
+    {
+    public:
+        using iterator_category = std::forward_iterator_tag;   ///< it only goes forwards
+        using value_type = std::string_view;                   ///< a line
+        using difference_type = std::ptrdiff_t;                ///< between two of them
+        using pointer = const std::string_view *;              ///< to a line
+        using reference = std::string_view;                    ///< a line by value
+
+        Iterator() = default;
+
+        /**
+         * @brief A place among the lines.
+         * @param[in] lines  whose
+         * @param[in] at     which line
+         */
+        Iterator( const TextLines *lines, size_t at ) : m_lines( lines ), m_at( at ) {}
+
+        /** @return the line */
+        std::string_view operator*() const { return ( *m_lines )[m_at]; }
+
+        /** @return this, at the next line */
+        Iterator &operator++()
+        {
+            ++m_at;
+            return *this;
+        }
+
+        /** @return where it was before going to the next line */
+        Iterator operator++( int )
+        {
+            const Iterator was = *this;
+            ++m_at;
+            return was;
+        }
+
+        /**
+         * @brief Whether both stand at the same line.
+         * @param[in] other  the other
+         * @return true if they do
+         */
+        bool operator==( const Iterator &other ) const { return m_at == other.m_at; }
+
+    private:
+        const TextLines *m_lines = nullptr;   ///< whose lines
+        size_t           m_at = 0;            ///< which of them
+    };
+
+    TextLines() = default;
+
+    /**
+     * @brief From lines written out.
+     * @param[in] lines  them
+     */
+    TextLines( std::initializer_list<std::string_view> lines )
+    {
+        for ( std::string_view l : lines ) push_back( l );
+    }
+
+    /**
+     * @brief Adds a line.
+     * @param[in] line  the line
+     */
+    void push_back( std::string_view line )
+    {
+        m_text += line;
+        m_ends.push_back( static_cast<uint32_t>( m_text.size() ) );
+    }
+
+    /** @return how many lines */
+    size_t size() const { return m_ends.size(); }
+
+    /** @return true if there is none */
+    bool empty() const { return m_ends.empty(); }
+
+    /**
+     * @brief One line; it stays valid until a line is added.
+     * @param[in] i  which
+     * @return it (no terminating zero)
+     */
+    std::string_view operator[]( size_t i ) const
+    {
+        const size_t from = i ? m_ends[i - 1] : 0;
+        return std::string_view( m_text ).substr( from, m_ends[i] - from );
+    }
+
+    /** @return the first line */
+    Iterator begin() const { return { this, 0 }; }
+
+    /** @return behind the last */
+    Iterator end() const { return { this, size() }; }
+
+    /** @brief Gives back what is reserved and not used. */
+    void shrink_to_fit()
+    {
+        m_text.shrink_to_fit();
+        m_ends.shrink_to_fit();
+    }
+
+    /** @return the memory it takes beside itself (bytes) */
+    size_t bytes() const { return m_text.capacity() + m_ends.capacity() * sizeof( uint32_t ); }
+
+private:
+    std::string           m_text;   ///< the lines one after the other
+    std::vector<uint32_t> m_ends;   ///< per line, where it ends in m_text
+};
+
 /** @brief A landmark's shape from data/landmarks/: its name and the lines that build it (ModelsWorld.cpp reads them). */
 struct DataShape
 {
     std::string              m_name;               ///< what the places call it ("landmark NAME ...")
-    std::vector<std::string> m_lines;              ///< one primitive or modifier per line
+    TextLines                m_lines;              ///< one primitive or modifier per line
     bool                     m_creature = false;   ///< from data/creatures: it swims (a traffic model too)
     std::vector<std::string>
                 m_homes;    ///< its "home" lines: the countries and regions whose places strew it (WorldData.cpp)

@@ -194,24 +194,6 @@ void inParallel( size_t count, const std::function<void( size_t )> &job, size_t 
 }
 
 /**
- * @brief Whose plates a model carries, by its name.
- * @param[in] name  the model's or the shape's name
- * @return the kind (lorries and two-wheelers are told apart by their flags)
- */
-PlateKindE plateKindOf( const std::string &name )
-{
-    std::string n = name;
-    for ( char &c : n ) c = static_cast<char>( std::toupper( static_cast<unsigned char>( c ) ) );
-    auto has = [&]( const char *word ) { return n.find( word ) != std::string::npos; };
-    if ( has( "KEI " ) || has( "KEI_" ) ) return PlateKindE::KEI;
-    if ( ( has( "BUS" ) && !has( "BUSH" ) ) || has( "COACH" ) || has( "JEEPNEY" ) || has( "MARSHRUTKA" ) ||
-         has( "DOUBLE-DECKER" ) )
-        return PlateKindE::BUS;
-    if ( has( "TAXI" ) || has( " CAB" ) || has( "_CAB" ) || has( "TUK" ) || has( "RICKSHAW" ) ) return PlateKindE::TAXI;
-    return PlateKindE::CAR;
-}
-
-/**
  * @brief Where a parked body's surface lies at the height of its plates.
  * @param[in] mb  the body, facing +z
  * @return z of its rear and of its front there
@@ -241,6 +223,19 @@ Vector2 plateEnds( const MeshBuilder &mb )
 }
 
 }   // namespace
+
+PlateKindE plateKindOf( const std::string &name )
+{
+    std::string n = name;
+    for ( char &c : n ) c = static_cast<char>( std::toupper( static_cast<unsigned char>( c ) ) );
+    auto has = [&]( const char *word ) { return n.find( word ) != std::string::npos; };
+    if ( has( "KEI " ) || has( "KEI_" ) ) return PlateKindE::KEI;
+    if ( ( has( "BUS" ) && !has( "BUSH" ) ) || has( "COACH" ) || has( "JEEPNEY" ) || has( "MARSHRUTKA" ) ||
+         has( "DOUBLE-DECKER" ) )
+        return PlateKindE::BUS;
+    if ( has( "TAXI" ) || has( " CAB" ) || has( "_CAB" ) || has( "TUK" ) || has( "RICKSHAW" ) ) return PlateKindE::TAXI;
+    return PlateKindE::CAR;
+}
 
 const CarSpec &carSpec( int index )
 {
@@ -2282,9 +2277,9 @@ DrivenShape buildDriven( const DataShape &shape, const SignatureShape &sig, size
     DataShape cut = shape;
     if ( bare )
     {   // Without the people, their load and whatever is strapped on between them and the machine.
-        std::vector<std::string> kept;
-        bool                     strapped = false;
-        for ( const std::string &l : shape.m_lines )
+        TextLines kept;
+        bool      strapped = false;
+        for ( std::string_view l : shape.m_lines )
         {
             auto is = [&]( const char *word ) { return l.rfind( word, 0 ) == 0; };
             if ( is( "scooter " ) || is( "motorbike " ) || is( "bicycle " ) ) strapped = false;
@@ -2295,7 +2290,11 @@ DrivenShape buildDriven( const DataShape &shape, const SignatureShape &sig, size
         cut.m_lines = std::move( kept );
     }
     if ( far )
-        for ( std::string &l : cut.m_lines ) l = personFromAfar( l );
+    {
+        TextLines afar;
+        for ( std::string_view l : cut.m_lines ) afar.push_back( personFromAfar( std::string( l ) ) );
+        cut.m_lines = std::move( afar );
+    }
     MeshBuilder built;
     buildDataShape( built, cut, nullptr, !far, true );
 
@@ -2322,7 +2321,7 @@ DrivenShape buildDriven( const DataShape &shape, const SignatureShape &sig, size
     // A car's body brings its own lamps where its shape ends: a board at the box's corners would stick out.
     // So do a coach's and an open three-wheeler's: holders on them would be black arms in the air.
     const bool car = std::any_of( shape.m_lines.begin(), shape.m_lines.end(),
-                                  []( const std::string &l )
+                                  []( std::string_view l )
                                   {
                                       return l.rfind( "car ", 0 ) == 0 || l.rfind( "carbody ", 0 ) == 0 ||
                                              l.rfind( "coach ", 0 ) == 0 || l.rfind( "tyre 0.001 ", 0 ) == 0;
@@ -2335,45 +2334,8 @@ DrivenShape buildDriven( const DataShape &shape, const SignatureShape &sig, size
 namespace
 {
 
-/**
- * @brief The lamps and the rider's colours of a driven two-wheeler: a scooter's, else a motorbike's, at the origin of
- *        its shape, moved as the shape was to centre it.
- * @param[in]     shape  the shape
- * @param[in]     shift  what centring took off
- * @param[in,out] vm     the model
- */
-void twoWheelerOf( const DataShape &shape, Vector3 shift, VehicleModel &vm )
-{
-    bool scooter = false;
-    int  riders = 0;
-    for ( const std::string &line : shape.m_lines )
-    {
-        const std::vector<std::string> w = splitLine( line, ' ' );
-        scooter = scooter || w.front() == "scooter";
-        if ( w.front() == "load" && w.size() > 1 ) vm.m_load = static_cast<uint8_t>( loadKind( w[1] ) );
-        if ( riders >= 2 || w.front() != "person" ) continue;
-        Color &shirt = riders ? vm.m_shirt2 : vm.m_shirt, &helmet = riders ? vm.m_helmet2 : vm.m_helmet;
-        vm.m_pillion = ++riders == 2;
-        auto colour = []( const std::string &word )
-        {
-            const unsigned long v = std::strtoul( word.c_str(), nullptr, 16 );
-            return Color{ static_cast<unsigned char>( ( v >> 16 ) & 255 ),
-                          static_cast<unsigned char>( ( v >> 8 ) & 255 ), static_cast<unsigned char>( v & 255 ), 255 };
-        };
-        for ( size_t i = 1; i + 1 < w.size(); ++i )
-        {
-            if ( w[i] == "helmet" ) helmet = colour( w[i + 1] );
-            if ( w[i] == "top" && i + 2 < w.size() ) shirt = colour( w[i + 2] );
-        }
-    }
-    auto moved = [&]( Vector3 at ) { return Vector3{ at.x, at.y, at.z - shift.z }; };
-    vm.m_tailLamp = moved( scooter ? ScooterTailLamp : Vector3{ 0.0f, 0.68f, -0.83f } );
-    vm.m_turnRear = moved( scooter ? ScooterTurnRear : Vector3{ 0.12f, 0.68f, -0.8f } );
-    vm.m_turnFront = moved( scooter ? ScooterTurnFront : Vector3{ 0.3f, 1.03f, 0.42f } );
-    vm.m_headLamp = moved( scooter ? ScooterHeadLamp : Vector3{ 0.0f, 0.94f, 0.62f } );
-}
+}   // namespace
 
-/** @return every everyday two-wheeler the data's countries ask for: each kind and part of the world, its riders */
 std::vector<Ride> allRides()
 {
     std::vector<Ride> out;
@@ -2381,6 +2343,9 @@ std::vector<Ride> allRides()
         for ( int v = 0; v < RideVariants; ++v ) out.push_back( makeRide( kind, fleet, v ) );
     return out;
 }
+
+namespace
+{
 
 /** @brief One mesh of a shape that drives: which shape, which paint, far or near, with or without its rider. */
 struct SignatureJob
@@ -2403,12 +2368,8 @@ std::vector<SignatureJob> signatureJobs()
     return out;
 }
 
-/**
- * @brief Builds the meshes of signatureJobs() off the main thread, on two threads, so the menu does not wait for them.
- *        It reads the data files' caches only: whoever reloads those finishes this first.
- *        The everyday bodies of data/traffic.txt are built along with them.
- * @return the meshes
- */
+}   // namespace
+
 LateMeshes buildLate()
 {
     const std::vector<SignatureJob> wanted = signatureJobs();
@@ -2447,8 +2408,6 @@ LateMeshes buildLate()
         2 );
     return { std::move( made ), std::move( bodies ), std::move( ridden ) };
 }
-
-}   // namespace
 
 std::string modelMemoryReport()
 {
@@ -2506,10 +2465,19 @@ std::string modelMemoryReport()
     size_t text = 0, lines = 0;
     for ( const DataShape &d : all )
     {
-        for ( const std::string &l : d.m_lines ) text += sizeof( std::string ) + l.capacity();
+        text += d.m_lines.bytes();
         lines += d.m_lines.size();
     }
     line( "data shapes' parsed text lines", lines, text );
+
+    size_t rules = 0;
+    for ( int i = 0; i < biomeCount(); ++i )
+    {
+        const BiomeDef &d = biomeDef( static_cast<BiomeE>( i ) );
+        rules += sizeof( BiomeDef ) + d.m_props.capacity() * sizeof( PropRule ) + d.m_swim.capacity() * sizeof( SwimRule ) +
+                 d.m_roam.capacity() * sizeof( RoamRule );
+    }
+    line( "places' tables (BiomeDef with its rules)", static_cast<size_t>( biomeCount() ), rules );
 
     // What is uploaded once at the start: raylib keeps a second copy of every uploaded mesh in memory.
     const LateMeshes late = buildLate();
@@ -2527,125 +2495,11 @@ std::string modelMemoryReport()
     return out;
 }
 
-void Models::finishSignature( bool wait )
-{
-    if ( m_signatureWanted )   // from the first frame on, so the start does not share its time with them
-    {
-        m_signatureWanted = false;
-        m_signatureWork = std::async( std::launch::async, buildLate );
-    }
-    if ( !m_signatureWork.valid() )
-    {
-        paintEveryday( wait ? SIZE_MAX : 6 );
-        return;
-    }
-    if ( !wait && m_signatureWork.wait_for( std::chrono::seconds( 0 ) ) != std::future_status::ready ) return;
-    LateMeshes late = m_signatureWork.get();
-    m_templates = std::move( late.m_everyday );
-    m_painted = 0;
-    m_rideMeshes = std::move( late.m_rides );
-    m_rideDone = 0;
-    std::vector<DrivenShape>       &made = late.m_driven;
-    const std::vector<SignatureJob> wanted = signatureJobs();
-    const auto                     &signatures = signatureShapes();
-    size_t                          slots = 0;
-    for ( const SignatureShape &sig : signatures ) slots += std::max<size_t>( 1, sig.m_paints.size() );
-    size_t slot = m_traffic.size() - slots;   // they are the last of the traffic
-    m_signatureModel.assign( signatures.size(), {} );
-    for ( size_t k = 0; k < wanted.size(); ++slot )
-    {
-        const SignatureShape &sig = signatures[wanted[k].m_sig];
-        VehicleModel         &vm = m_traffic[slot];
-        vm.m_length = made[k].m_length;
-        vm.m_width = made[k].m_width;
-        vm.m_mesh = made[k].m_mesh.upload();
-        vm.m_far = made[k + 1].m_mesh.upload();
-        if ( sig.m_twoWheeler )
-        {
-            vm.m_bare = made[k + 2].m_mesh.upload();
-            vm.m_bareFar = made[k + 3].m_mesh.upload();
-            twoWheelerOf( dataShapes()[static_cast<size_t>( sig.m_shape )], made[k].m_shift, vm );
-        }
-        vm.m_mass = crashMass( vm.m_length, vm.m_width, vm.m_truck, vm.m_twoWheeler );
-        m_signatureModel[wanted[k].m_sig].push_back( static_cast<int>( slot ) );
-        k += sig.m_twoWheeler ? 4 : 2;
-    }
-    paintEveryday( wait ? SIZE_MAX : 6 );
-}
-
-void Models::uploadRides( size_t most )
-{
-    const size_t count = m_rideMeshes.size() / 4;
-    if ( count == 0 ) return;
-    for ( ; m_rideDone < count && most > 0; ++m_rideDone, --most )
-    {
-        VehicleModel &vm = m_traffic[m_rideFirst + m_rideDone];
-        vm.m_mesh = m_rideMeshes[m_rideDone * 4].upload();
-        vm.m_far = m_rideMeshes[m_rideDone * 4 + 1].upload();
-        vm.m_bare = m_rideMeshes[m_rideDone * 4 + 2].upload();
-        vm.m_bareFar = m_rideMeshes[m_rideDone * 4 + 3].upload();
-    }
-    if ( m_rideDone < count ) return;
-    m_rideMeshes.clear();
-    const std::vector<Ride> rides = allRides();
-    m_rideModel.assign( static_cast<size_t>( TwoE::COUNT ) * static_cast<size_t>( FleetE::COUNT ), {} );
-    for ( size_t i = 0; i < rides.size() && i < count; ++i )
-        m_rideModel[static_cast<size_t>( rides[i].m_kind ) * static_cast<size_t>( FleetE::COUNT ) +
-                    static_cast<size_t>( rides[i].m_fleet )]
-            .push_back( static_cast<int>( m_rideFirst + i ) );
-}
-
 int Models::rideModel( TwoE kind, FleetE fleet, int variant ) const
 {
     const size_t at = static_cast<size_t>( kind ) * static_cast<size_t>( FleetE::COUNT ) + static_cast<size_t>( fleet );
     if ( at >= m_rideModel.size() || m_rideModel[at].empty() ) return -1;
     return m_rideModel[at][static_cast<size_t>( variant ) % m_rideModel[at].size()];
-}
-
-void Models::paintEveryday( size_t most )
-{
-    uploadRides( most );
-    if ( m_templates.empty() ) return;
-    const EverydayData &data = everydayData();
-    const auto          combos = everydayCombos( data );
-    size_t              slots = combos.size();
-    for ( const SignatureShape &sig : signatureShapes() ) slots += std::max<size_t>( 1, sig.m_paints.size() );
-    const size_t first = m_traffic.size() - slots;   // before the shapes that drive, at the end of the traffic
-    for ( ; m_painted < combos.size() && most > 0; ++m_painted, --most )
-    {
-        const auto [body, paint] = combos[m_painted];
-        const EverydayPaint &col = data.m_paints[static_cast<size_t>( paint )];
-        const Color          keys[3] = { col.m_body, col.m_roof, col.m_body };
-        VehicleModel        &vm = m_traffic[first + m_painted];
-        for ( int far = 0; far < 2; ++far )
-        {
-            MeshBuilder out;
-            out.append( m_templates[static_cast<size_t>( body ) * 2 + static_cast<size_t>( far )], Vector3{ 0, 0, 0 },
-                        0.0f, 1.0f, 1.0f, keys );
-            if ( far )
-                vm.m_far = out.upload();
-            else
-            {
-                float x = 0.0f, lo = 0.0f, hi = 0.0f;
-                for ( size_t i = 0; i + 2 < out.positions().size(); i += 3 )
-                {
-                    if ( out.positions()[i + 1] < 0.9f ) x = std::max( x, std::abs( out.positions()[i] ) );
-                    lo = std::min( lo, out.positions()[i + 2] );
-                    hi = std::max( hi, out.positions()[i + 2] );
-                }
-                vm.m_length = hi - lo;
-                vm.m_width = 2.0f * x;
-                vm.m_mass = crashMass( vm.m_length, vm.m_width, false, false );
-                vm.m_mesh = out.upload();
-            }
-        }
-    }
-    if ( m_painted < combos.size() ) return;
-    m_templates.clear();
-    m_everydayModel.assign( static_cast<size_t>( BodyE::COUNT ), std::vector<int>( data.m_paints.size(), -1 ) );
-    for ( size_t i = 0; i < combos.size(); ++i )
-        m_everydayModel[static_cast<size_t>( combos[i].first )][static_cast<size_t>( combos[i].second )] =
-            static_cast<int>( first + i );
 }
 
 void Models::buildCreatures()
@@ -2658,16 +2512,12 @@ void Models::buildCreatures()
         return name.rfind( "POLICE_CAR", 0 ) == 0 || name.rfind( "AMBULANCE", 0 ) == 0 ||
                name.rfind( "FIRE_ENGINE", 0 ) == 0;
     };
-    std::unordered_set<std::string> trainShapes;   // only the trains a line of data/trains.txt names are built
-    for ( const TrainLine &line : trainLines() )
-        trainShapes.insert( { "TRAIN_" + line.m_name, "TRAIN_" + line.m_name + "_COACH" } );
-    auto                                 onALine = [&]( const std::string &n ) { return trainShapes.count( n ) != 0; };
     std::vector<std::pair<size_t, bool>> jobs;   // a shape, and whether rounded
     for ( size_t i = 0; i < all.size(); ++i )
     {
         const std::string &n = all[i].m_name;
         if ( police( n ) ) jobs.emplace_back( i, true );
-        if ( all[i].m_creature || police( n ) || onALine( n ) || n.rfind( "SKY_", 0 ) == 0 ||
+        if ( all[i].m_creature || police( n ) || n.rfind( "SKY_", 0 ) == 0 ||
              n.rfind( "COURIER_", 0 ) == 0 || n.rfind( "HITCHHIKER", 0 ) == 0 || n == "WAITING_MARK" )
             jobs.emplace_back( i, false );
     }
@@ -2726,85 +2576,11 @@ void Models::buildCreatures()
         m_policeModel[i] = static_cast<int>( m_traffic.size() );
         m_traffic.push_back( vm );
     }
-    // ---- The data shapes that drive: their places in the traffic; the meshes are built later (finishSignature()) -----
-    {
-        // The everyday two-wheelers stand before the everyday cars.
-        m_rideFirst = m_traffic.size();
-        m_rideModel.clear();
-        m_rideMeshes.clear();
-        for ( const Ride &ride : allRides() )
-        {
-            const TwoShape &s = twoShape( ride.m_kind );
-            VehicleModel    vm;
-            vm.m_ridden = true;
-            vm.m_twoWheeler = true;
-            vm.m_length = s.m_length;
-            vm.m_width = s.m_width;
-            vm.m_pace = s.m_pace;
-            vm.m_mass = s.m_mass;
-            vm.m_tailLamp = s.m_tail;
-            vm.m_turnRear = s.m_turnRear;
-            vm.m_turnFront = s.m_turnFront;
-            vm.m_headLamp = s.m_head;
-            vm.m_rides[0] = ride.m_look[0];
-            vm.m_rides[1] = ride.m_look[1];
-            vm.m_shirt = ride.m_look[0].m_topColor;
-            vm.m_helmet = ride.m_helmet[0];
-            vm.m_pillion = ride.m_pillion;
-            vm.m_shirt2 = ride.m_look[1].m_topColor;
-            vm.m_helmet2 = ride.m_helmet[1];
-            m_traffic.push_back( vm );
-        }
-        for ( const auto &[body, paint] : everydayCombos( everydayData() ) )
-        {
-            VehicleModel vm;
-            vm.m_everyday = true;
-            if ( body == BodyE::KEICAR || body == BodyE::KEIVAN ) vm.m_plateKind = PlateKindE::KEI;
-            vm.m_pace = body == BodyE::FLATBED ? 0.9f : 1.0f;
-            m_traffic.push_back( vm );
-        }
-        m_everydayModel.clear();
-        m_templates.clear();
-        for ( const SignatureShape &sig : signatureShapes() )
-            for ( size_t p = 0; p < std::max<size_t>( 1, sig.m_paints.size() ); ++p )
-            {
-                VehicleModel vm;
-                vm.m_signature = true;
-                vm.m_truck = sig.m_truck;
-                vm.m_pace = sig.m_pace;
-                vm.m_twoWheeler = sig.m_twoWheeler;
-                vm.m_group = sig.m_group;
-                if ( sig.m_shape >= 0 )
-                    vm.m_plateKind = plateKindOf( dataShapes()[static_cast<size_t>( sig.m_shape )].m_name );
-                m_traffic.push_back( vm );
-            }
-        m_signatureModel.clear();
-        m_signatureWanted = true;
-    }
-    // ---- The fast trains: TRAIN_NAME and TRAIN_NAME_COACH for each of data/trains.txt ---------------------------------
+    // ---- What is built where it is wanted: its slots in the traffic, its meshes later (LateModels.cpp) -------------
+    layoutTraffic();
+    // ---- The fast trains: their meshes come with the stages that have them (wantTrain()) ------------------------------
     unloadTrains();
     m_trains.assign( trainLines().size(), {} );
-    for ( size_t t = 0; t < trainLines().size(); ++t )
-    {
-        // (Lines of the same train share its meshes.)
-        size_t first = 0;
-        while ( trainLines()[first].m_name != trainLines()[t].m_name ) ++first;
-        if ( first < t )
-        {
-            m_trains[t] = m_trains[first];
-            continue;
-        }
-        for ( int part = 0; part < 2; ++part )
-        {
-            const std::string name = "TRAIN_" + trainLines()[t].m_name + ( part ? "_COACH" : "" );
-            for ( const DataShape &d : dataShapes() )
-                if ( d.m_name == name )
-                {
-                    m_trains[t][static_cast<size_t>( part )] = built( d ).upload();
-                    break;
-                }
-        }
-    }
     // ---- The spectacles: the SKY_ shapes -------------------------------------------------------------------------------
     for ( Mesh &m : m_sky )
         if ( m.vaoId ) UnloadMesh( m );
@@ -2930,10 +2706,7 @@ void Models::build()
 
 void Models::unload()
 {
-    if ( m_signatureWork.valid() ) m_signatureWork.wait();
-    m_signatureWork = {};
-    m_signatureWanted = false;
-    m_templates.clear();
+    m_late.reset();   // ends the builder threads
     for ( auto *cars : { &m_playerCars, &m_playerCarsFar } )
         for ( auto &car : *cars )
             for ( auto &m : car )
