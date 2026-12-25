@@ -1367,7 +1367,7 @@ const RouteData &routeData()
 
 constexpr float HomeBudget = 0.05f;   ///< the most a place strews of the shapes at home there, per segment and side
 constexpr float HomeShared = 0.018f;  ///< how much of it is left at least for its country's shapes, beside its own
-constexpr float TownOwn = 0.024f;     ///< how much of its own a town strews: something of it every 100 m of street
+constexpr float TownOwn = 0.032f;     ///< how much of its own a town strews: something of it every 80 m of street
 
 /** @brief A shape at home somewhere: how its places strew it (a "home" line of data/landmarks). */
 struct Home
