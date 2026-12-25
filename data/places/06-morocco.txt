@@ -87,3 +87,12 @@ place SAHARA_DUNES | SAHARA DUNES | MOROCCO | DESERT | DRAA-TAFILALET
     p SHRUB 0.02 3 60 0.4 0.7
     c 8A8A5A
     p ADOBE 0.006 15 90
+    # --- Own L5
+    landmark OW_GREAT_DUNE 110 180
+    once 2
+    landmark OW_ERG_AUBERGE 45 90
+    once 3
+    scatter OW_BIVOUAC 0.009 16 50
+    scatter OW_SAND_QUADS 0.0072 10 20
+    scatter OW_KHETTARA_MOUNDS 0.009 12 35
+    scatter OW_DAYET 0.0054 18 45

@@ -79,6 +79,14 @@ place SUNFLOWER_STEPPE | SUNFLOWER STEPPE | UKRAINE | GOLDEN | POLTAVA
     v 1
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
+    # --- Own L5
+    landmark OW_STONE_BABA_MOUND 60 120
+    once 3
+    landmark OW_STEPPE_WINDMILL 70 130
+    once 3
+    scatter OW_TYN_POTS 0.0216 8 14
+    scatter OW_OPISHNE_STALL 0.0072 8 11
+    scatter OW_HIVE_WAGON 0.0108 10 25
 
 place CAUCASUS | CAUCASUS | GEORGIA | ALPINE
     peak horn -10 18 13 545C74 F6F8FC 0.45
@@ -115,3 +123,12 @@ place YAZD | PERSIAN DESERT | IRAN | DESERT | YAZD
     p WATCHTOWER 0.006 20 100 0.6 0.8
     c C8A47A
     v 1
+    # --- Own L5
+    landmark OW_DAKHMA 130 200
+    landmark OW_AB_ANBAR 50 100
+    once 3
+    landmark OW_NARIN_CASTLE 90 150
+    landmark OW_DOLATABAD_BADGIR 40 80
+    once 2
+    scatter OW_PISTACHIO_DRYING 0.0108 9 20
+    scatter OW_CARPET_FRAME_YAZD 0.0216 8 13

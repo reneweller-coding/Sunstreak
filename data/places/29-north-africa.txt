@@ -81,6 +81,15 @@ roam cheetah 1 1 30 70 walk 1
     p CAMEL 0.01 15 120
     p ACACIA 0.006 10 100 0.5 0.8
     scatter WL_GOATS 0.014 10 30 1.1 1.3
+    # --- Own L5
+    landmark OW_SAHARA_CYPRESS 20 60
+    once 4
+    landmark OW_ROCK_FOREST 60 130
+    once 3
+    scatter OW_GUELTA 0.009 14 40
+    scatter OW_AOUDAD 0.0108 12 45
+    scatter OW_ENGRAVED_SLAB 0.009 10 25
+    scatter OW_TEA_FIRE 0.0072 12 35
 
 place GHADAMES | GHADAMES | LIBYA | DESERT | NALUT
     local غدامس
@@ -122,6 +131,15 @@ place ADRAR | ADRAR | MAURITANIA | DESERT | ADRAR
     p DATE_PALM 0.03 4 60
     p CAMEL 0.02 10 120
     p ROCK 0.06 3 60
+    # --- Own L5
+    landmark OW_CHINGUETTI_MINARET 50 100
+    once 2
+    landmark OW_TERJIT_GORGE 60 110
+    once 2
+    landmark OW_BEN_AMERA 150 220
+    scatter OW_KHAIMA 0.0126 13 45
+    scatter OW_TIKIT 0.0108 13 45
+    scatter OW_STONE_LIBRARY_HOUSE 0.009 10 25
 
 place MEROE | MEROE | SUDAN | DESERT | RIVER NILE
     local مروي
