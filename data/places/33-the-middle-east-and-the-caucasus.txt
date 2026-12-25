@@ -30,6 +30,9 @@ place DOHA | DOHA | QATAR | DUSK
     # Real cities B
     p FLAT_HOUSE 0.22 4 40
     c D8C098 8A6A48
+    landmark OW_DOHA_ISLAMIC_ART 55 80
+    landmark OW_DOHA_FANAR 40 60
+    landmark OW_DOHA_AL_KOOT 20 32
 
 place KING_FAHD | KING FAHD CAUSEWAY | BAHRAIN | DESERT
     local جسر الملك فهد
@@ -70,6 +73,10 @@ place KUWAIT_CITY | KUWAIT CITY | KUWAIT | DESERT
     c E8E0D0 3A6A8A
     p FLAT_HOUSE 0.04 6 40
     c E8DCC0 D8C8A8
+    landmark OW_KUW_HAMRA 70 120
+    landmark OW_KUW_LIBERATION 90 150
+    landmark OW_KUW_ASSEMBLY 35 55
+    landmark OW_KUW_GRAND_MOSQUE 40 60
 
 place MESOPOTAMIA | MESOPOTAMIAN MARSHES | IRAQ | HAZE | DHI QAR
     local الأهوار

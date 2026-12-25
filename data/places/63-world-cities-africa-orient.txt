@@ -218,6 +218,9 @@ place DAMASCUS | DAMASCUS | SYRIA | GOLDEN
     c 5A7E38
     landmark WC_DAMASCUS_MOSQUE 44 62
     landmark WC_DAMASCUS_SOUQ 20 32
+    landmark OW_DAM_HEJAZ 26 40
+    landmark OW_DAM_TEKKIYE 32 48
+    landmark OW_DAM_BAB_SHARQI 22 34
     scatter SAJ_STALL 0.008 2 6
     scatter MINT_TEA_TERRACE 0.006 3 8
     scatter SPICE_CONES 0.008 2 6

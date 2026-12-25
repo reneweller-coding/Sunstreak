@@ -109,6 +109,9 @@ place ALEPPO | ALEPPO | SYRIA | GOLDEN
     p PINE 0.01 14 80
     landmark ALEPPO_CITADEL 36 44 0.75
     landmark ALEPPO_CLOCK 22 32
+    landmark OW_ALEPPO_GREAT_MOSQUE 30 46
+    landmark OW_ALEPPO_BAB_ANTAKYA 22 34
+    landmark OW_ALEPPO_KHAN 20 30
     scatter SAJ_STALL 0.008 2 6
     scatter COPPER_STALL 0.006 2 6
     scatter SPICE_CONES 0.008 2 6
@@ -163,6 +166,9 @@ place RAMALLAH | RAMALLAH | PALESTINE | MORNING
     p CYPRESS 0.012 8 60
     landmark RAMALLAH_LIONS 18 26
     landmark RAMALLAH_HALL 24 30
+    landmark OW_RAM_FRIENDS_SCHOOL 25 38
+    landmark OW_RAM_NASSER_MOSQUE 34 50
+    landmark OW_RAM_SAKAKINI 16 26
     scatter FALAFEL_STAND 0.007 2 6
     scatter OLIVE_OIL_STALL 0.007 2 6
     scatter SAJ_STALL 0.005 2 6
@@ -248,6 +254,9 @@ place ADEN | ADEN | YEMEN | HAZE | ADEN
     p DATE_PALM 0.014 4 30
     landmark ADEN_CLOCK 30 46
     landmark ADEN_TANKS 26 34
+    landmark OW_ADEN_SIRA 50 80
+    landmark OW_ADEN_MANARA 24 36
+    landmark OW_ADEN_AIDAROOS 26 40
     scatter DHOW 0.008 30 120
     floating
     scatter FUL_CART 0.006 2 6
@@ -277,6 +286,9 @@ place SHIRAZ | SHIRAZ | IRAN | MORNING | FARS
     c D8486A
     landmark SHIRAZ_CITADEL 36 50
     landmark SHIRAZ_PAVILION 22 32
+    landmark OW_SHIRAZ_PINK_MOSQUE 22 34
+    landmark OW_SHIRAZ_QURAN_GATE 30 45
+    landmark OW_SHIRAZ_HAFEZ 20 30
     scatter POMEGRANATE_STALL 0.007 2 6
     scatter TILED_FOUNTAIN 0.005 3 9
     scatter CARPET_DISPLAY 0.005 2 6

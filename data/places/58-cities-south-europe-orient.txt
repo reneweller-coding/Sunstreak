@@ -228,6 +228,9 @@ place BEIRUT | BEIRUT | LEBANON | MORNING
     floating
     landmark BEIRUT_BLUE_MOSQUE 40 60
     floating
+    landmark OW_BEIRUT_CLOCK 24 36
+    landmark OW_BEIRUT_SURSOCK 22 34
+    landmark OW_BEIRUT_MUSEUM 30 45
     scatter SAJ_STALL 0.008 2 6
     scatter SATELLITE_DISH_ROOFS 0.004 20 60
 
@@ -261,6 +264,9 @@ place CAIRO | CAIRO | EGYPT | HAZE | CAIRO
     floating
     landmark CAIRO_TOWER 60 110 0.8
     floating
+    landmark OW_CAIRO_SULTAN_HASSAN 40 60
+    landmark OW_CAIRO_MUSEUM 28 42
+    landmark OW_CAIRO_BARON 35 55
     scatter FELUCCA 0.02 40 140
     scatter DONKEY_CART 0.012 1 5
     scatter SATELLITE_DISH_ROOFS 0.006 20 60
@@ -289,6 +295,9 @@ place FEZ | FEZ | MOROCCO | GOLDEN | FES-MEKNES
     landmark FEZ_BAB_BOUJELOUD 14 24
     landmark FEZ_BAB_BOUJELOUD 14 24
     landmark FEZ_BAB_BOUJELOUD 14 24
+    landmark OW_FEZ_BOU_INANIA 22 34
+    landmark OW_FEZ_PALACE_GATE 20 30
+    landmark OW_FEZ_NEJJARINE 16 26
     scatter TANNERY_VATS 0.012 8 30
     scatter DONKEYS 0.014 1 6
     scatter TAGINE_POTTERY_STALL 0.012 2 6
@@ -321,6 +330,9 @@ place SANAA | SANAA | YEMEN | GOLDEN | SANAA
     landmark SANAA_MINARET 14 30
     landmark SANAA_MINARET 14 30
     landmark SANAA_MINARET 14 30
+    landmark OW_SANAA_DAR_AL_HAJAR 40 70
+    landmark OW_SANAA_SALEH_MOSQUE 80 120
+    landmark OW_SANAA_SAMSARA 20 32
     scatter DONKEY_CART 0.008 1 5
     scatter SPICE_CONES_STALL 0.012 2 6
     scatter CLAY_POT_STALL 0.008 2 6
