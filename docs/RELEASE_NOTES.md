@@ -30,6 +30,9 @@
 - **Roads with habits:** speed bumps at both ends of the villages in 52 countries (slow down or fly), fords where
   shallow water runs over the road and washes the car, and lifting bridges that come down just in time or open behind
   you for a boat. SPEED BUMPS in the settings turns the bumps off.
+- **Nineteen new radio stations, fifty in all:** flamenco in Andalusia, bhangra in the Punjab, zydeco in Louisiana,
+  bluegrass in Kentucky, brass and zither in the Alps, cumbia on the coast of Colombia, rai in Algeria, saz in Turkey,
+  guzheng in China, soukous on the Congo and more. Left on AUTO the radio plays them where they are at home.
 - **By the side of country roads:** kilometre stones, bus shelters from Finnish logs to coral stone, wayside crosses,
   shrines and fountains, and warning signs for the animals of the land: 73 new things in all.
 - **Working vehicles:** 46 of them in the traffic by country: post vans, refuse lorries (with the crew on the step in

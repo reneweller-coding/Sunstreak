@@ -2807,9 +2807,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     for ( float f : { -1.0f, 1.0f } )   // the springing of an arch, or a timber's brace
                     {
                         const Vector3 p = at( A, -m * ( wa + 0.3f ), 5.6f );
-                        const Vector3 along = Vector3Scale( A.m_forward, f * 3.0f );
+                        const Vector3 brace = Vector3Scale( A.m_forward, f * 3.0f );
                         const Vector3 foot = { p.x, p.y - 2.0f, p.z };
-                        props.tri( foot, p, Vector3Add( p, along ), concrete );
+                        props.tri( foot, p, Vector3Add( p, brace ), concrete );
                     }
             }
             if ( build == PortalE::PAINTED )
