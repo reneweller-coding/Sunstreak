@@ -13,7 +13,7 @@
 # in both hemispheres, so a line for the southern hemisphere names its own months. LOOK is a name of the table in
 # src/Verge.cpp: grass_green grass_lush grass_dry grass_brown grass_gold tuft_dry cotton_grass flowers_red flowers_blue
 # flowers_white flowers_yellow flowers_orange flowers_pink flowers_purple lupin_blue lupin_pink heather lavender_wild broom
-# gorse spinifex pampas grass_lawn marram bluebells ramsons desert_orange desert_yellow desert_purple cow_parsley foxglove mushrooms leaves_fallen petals_pink petals_violet hyacinth bamboo_grass ginger protea pads scrub fern broadleaf (and, for fresh water) reeds cattails lilies lilies_pink lotus papyrus. SHARE is 0..1 how thickly
+# scrub scrub_grey scrub_green gorse spinifex pampas grass_lawn marram bluebells ramsons desert_orange desert_yellow desert_purple cow_parsley foxglove mushrooms leaves_fallen petals_pink petals_violet hyacinth bamboo_grass ginger protea pads scrub fern broadleaf (and, for fresh water) reeds cattails lilies lilies_pink lotus papyrus. SHARE is 0..1 how thickly
 # it grows (the shares of the lines that fit a place and month add up: one is a full verge, a desert has 0.4); the plants
 # of the lines of a place are picked by their shares. OPTIONs: wet (not in an arid climate), above=N and below=N (metres
 # above the sea), and the climate words dry (arid only), humid (tropical only), mild (temperate only), cool (cold only).
@@ -89,7 +89,6 @@ green grass | country:KENYA, country:TANZANIA, country:UGANDA, country:ETHIOPIA,
 steppe grass | country:KAZAKHSTAN, country:MONGOLIA, country:UZBEKISTAN, country:TURKMENISTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:AFGHANISTAN, country:IRAN, country:IRAQ, country:MOLDOVA, country:UKRAINE, country:RUSSIA | 6-9 | grass_dry | 0.35
 steppe tufts | country:KAZAKHSTAN, country:MONGOLIA, country:UZBEKISTAN, country:TURKMENISTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:AFGHANISTAN, country:IRAN, country:IRAQ | all | tuft_dry | 0.35
 steppe tufts | region:CHINA/INNER MONGOLIA, region:CHINA/XINJIANG, region:CHINA/NINGXIA, region:CHINA/GANSU, region:CHINA/QINGHAI, region:CHINA/TIBET | all | tuft_dry | 0.35
-sage | region:USA/MONTANA, region:USA/WYOMING, region:USA/NEVADA, region:USA/UTAH, region:USA/IDAHO, region:USA/COLORADO | all | scrub | 0.25
 pampas grass | country:ARGENTINA, country:URUGUAY | 1-5 | grass_gold | 0.40
 patagonian tufts | place:PATAGONIA, place:PERITO_MORENO, place:TIERRA_DEL_FUEGO | all | tuft_dry | 0.40
 
@@ -401,3 +400,26 @@ rice country reeds | place:RIVERINA | all | reeds | 0.3
 billabong lilies | place:ARNHEM_LAND | all | lilies_pink | 0.5
 billabong reeds | place:ARNHEM_LAND, place:NORTHWEST_TERRITORIES | all | reeds | 0.3
 everlastings | place:GOLDFIELDS | 8-10 | flowers_white | 0.2
+# --- The low bushes of the dry lands (scrub: brown-green, scrub_grey: saltbush and wormwood, scrub_green: garrigue)
+saltbush | region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/WESTERN AUSTRALIA | all | scrub_grey | 0.25 | dry
+bluebush | place:NULLARBOR, place:BROKEN_HILL, place:GOLDFIELDS, place:FLINDERS | all | scrub_grey | 0.25
+sagebrush | region:USA/NEVADA, region:USA/UTAH, region:USA/IDAHO, region:USA/WYOMING, region:USA/MONTANA, region:USA/COLORADO, region:USA/OREGON, region:USA/NEW MEXICO | all | scrub_grey | 0.30 | dry
+wormwood | country:KAZAKHSTAN, country:UZBEKISTAN, country:TURKMENISTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:AFGHANISTAN, country:IRAN, country:AZERBAIJAN, country:ARMENIA | all | scrub_grey | 0.20 | dry
+wormwood | place:ANATOLIAN_STEPPE, place:HARRAN, place:DON_STEPPE, place:KHAKASSIA, place:JAZIRA, place:HAURAN, place:POTOHAR, place:LOESS_PLATEAU | all | scrub_grey | 0.20
+saxaul scrub | region:CHINA/XINJIANG, region:CHINA/INNER MONGOLIA, region:CHINA/GANSU, region:CHINA/NINGXIA | all | scrub | 0.15 | dry
+karoo bushes | place:KAROO | all | scrub | 0.55
+kalahari bushes | place:GHANZI, place:KALAHARI, place:KGALAGADI | all | scrub | 0.25
+gravel plain bushes | place:NAMIBE, place:KAOKOLAND, place:DAMARALAND, place:TIHAMA, place:HEJAZ, place:TABUK, place:BATINAH, place:RED_SEA_HILLS, place:BARI_COAST | all | scrub | 0.15
+sahel scrub | place:ADER, place:LIPTAKO, place:BORNO, place:KORDOFAN, place:DAMAGARAM, place:TAGANT, place:OGADEN, place:NUGAAL, place:KARAMOJA, place:TURKANA, place:TSAVO | all | scrub | 0.25
+caatinga | place:SERTAO | all | scrub | 0.40
+patagonian scrub | place:PATAGONIA, place:PERITO_MORENO, place:NEUQUEN | all | scrub | 0.35
+monte scrub | place:CATAMARCA, place:SAN_JUAN_AR, place:MENDOZA, place:HUMAHUACA, place:LA_PAMPA, place:TALAMPAYA, place:SAN_LUIS_AR | all | scrub | 0.30
+matorral | place:ELQUI, place:COLCHAGUA, place:SANTANDER, place:PIURA | all | scrub_green | 0.15
+desert scrub | country:MEXICO | all | scrub | 0.20 | dry
+desert scrub | region:USA/ARIZONA, region:USA/TEXAS, region:USA/CALIFORNIA | all | scrub | 0.18 | dry
+chaparral | region:USA/CALIFORNIA | all | scrub_green | 0.15 | mild
+garrigue | country:GREECE, country:CYPRUS, country:CROATIA, country:ALBANIA, country:MALTA, country:MONTENEGRO, country:LEBANON, country:TUNISIA, country:MOROCCO, country:ALGERIA | all | scrub_green | 0.14 | mild
+macchia | region:ITALY/SARDINIA, region:ITALY/SICILY, region:ITALY/CALABRIA, region:ITALY/APULIA, region:ITALY/BASILICATA, region:ITALY/LIGURIA | all | scrub_green | 0.18
+matorral | region:SPAIN/VALENCIA, region:SPAIN/MURCIA, region:SPAIN/ANDALUSIA, region:SPAIN/BALEARIC ISLANDS, region:SPAIN/ARAGON, region:SPAIN/CATALONIA, region:SPAIN/EXTREMADURA | all | scrub_green | 0.18
+garrigue | region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:FRANCE/CORSICA | all | scrub_green | 0.14
+fynbos | region:SOUTH AFRICA/WESTERN CAPE, -place:KAROO | all | scrub_green | 0.25
