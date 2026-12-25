@@ -289,3 +289,9 @@ walls dust 0.4 | place:SAOURA, place:ACACUS
 walls dust 0.25 | place:AURES
 cars 50 0.35 | place:SAOURA, place:ACACUS
 fresh 85 | place:GREEN_MOUNTAIN, place:ORANIE
+# --- Fill M40
+walls damp 0.3 | place:SHAOXING, place:JIAXING
+walls damp 0.2 | place:WENZHOU, place:TAIZHOU_ZHEJIANG
+walls peel 0.15 | place:SHAOXING
+fresh 85 | place:YIWU, place:CIXI
+fresh 75 | place:NINGBO, place:HUZHOU

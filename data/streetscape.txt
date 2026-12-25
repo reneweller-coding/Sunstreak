@@ -1461,3 +1461,29 @@ tree | place:MERSIN | PALM*4 ORANGE
 tree | place:GAZIANTEP | PLANE*2 CYPRESS
 tree | place:DIYARBAKIR | PLANE POPLAR
 tree | place:KAYSERI | POPLAR*2 MAPLE
+# --- Fill M40
+tree | place:LIANYUNGANG | GINKGO
+tree | place:NINGBO | LINDEN
+tree | place:WENZHOU | BANYAN
+tree | place:SHAOXING | WILLOW
+tree | place:TAIZHOU_ZHEJIANG | ORANGE
+tree | place:YIWU | PLANE
+tree | place:CIXI | MAPLE
+tree | place:JIAXING | WILLOW GINKGO
+tree | place:HUZHOU | GINKGO*2 CHERRY
+tree | place:JINHUA | LINDEN*2 CHERRY
+lamp | place:LIANYUNGANG | LAMP_EAST_TWIN | reach=2.8
+lamp | place:YIWU | LAMP_SOLAR | reach=1.35
+lamp | place:JIAXING | LAMP_RED_LANTERN | reach=0
+lamp | place:SHAOXING | LAMP_LOTUS | reach=0
+lamp | place:NINGBO | LAMP_GLOBES | reach=0
+lamp | place:WENZHOU | PLAIN
+lamp | place:TAIZHOU_ZHEJIANG | PLAIN
+lamp | place:HUZHOU | PLAIN
+lamp | place:CIXI | LAMP_EAST_TWIN | reach=2.8
+wires | place:SHAOXING | none
+wires | place:TAIZHOU_ZHEJIANG | tangle
+wires | place:YIWU | tidy
+wires | place:CIXI | loose
+wires | place:JIAXING | none
+wires | place:LIANYUNGANG | tidy

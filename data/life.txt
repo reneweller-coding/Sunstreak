@@ -461,3 +461,11 @@ boat_launch | place:FORTALEZA | water | any | 0.08
 anglers | place:AHVAZ, place:ADANA, place:MERSIN | water | any | 0.08
 boat_launch | place:AHVAZ, place:MERSIN | water | any | 0.06
 cafe | place:IRBID | town | any | 0.10
+# --- Fill M40
+anglers | place:LIANYUNGANG, place:NINGBO, place:WENZHOU, place:TAIZHOU_ZHEJIANG, place:JIAXING, place:HUZHOU, place:JINHUA | water | any | 0.08
+washing | place:SHAOXING | water | any | 0.14 | fresh
+boat_launch | place:SHAOXING, place:HUZHOU | water | any | 0.08
+tea_house | place:SHAOXING, JIAXING | town | any | 0.14
+tea_picking | place:HUZHOU | field | spring, summer | 0.2
+cotton_picking | place:CIXI | field | autumn | 0.2
+paddy | place:JIAXING | field | spring, summer | 0.2 | option=conical

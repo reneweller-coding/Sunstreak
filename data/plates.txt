@@ -1629,3 +1629,14 @@ code place:MERSIN | 33:900 01:60 34:40
 code place:GAZIANTEP | 27:920 34:40 63:40
 code place:DIYARBAKIR | 21:920 34:40 72:40
 code place:KAYSERI | 38:920 06:40 34:40
+# --- Fill M40
+code place:LIANYUNGANG | 苏G:940 苏A:30 苏E:30
+code place:NINGBO | 浙B:940 浙A:30 沪A:30
+code place:WENZHOU | 浙C:940 浙A:30 沪A:30
+code place:SHAOXING | 浙D:940 浙A:30 沪A:30
+code place:TAIZHOU_ZHEJIANG | 浙J:940 浙A:30 沪A:30
+code place:YIWU | 浙G:940 浙A:30 沪A:30
+code place:CIXI | 浙B:940 浙A:30 沪A:30
+code place:JIAXING | 浙F:940 浙A:30 沪A:30
+code place:HUZHOU | 浙E:940 浙A:30 沪A:30
+code place:JINHUA | 浙G:940 浙A:30 沪A:30

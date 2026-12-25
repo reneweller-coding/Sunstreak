@@ -642,3 +642,14 @@ WAVES    | place:MERSIN | E8E0D0 8AA8B8 | size=1.2
 SETTS    | place:GAZIANTEP | C8AC7C 8A7458 | size=0.35
 SETTS    | place:DIYARBAKIR | 5A585A 3A383A | size=0.35
 SETTS    | place:KAYSERI | 9A9084 6A625A | size=0.35
+# --- Fill M40
+SLABS    | place:LIANYUNGANG | C4A8A0 8A706A | size=0.8
+BRICK    | place:NINGBO | 8E908C 62645E | size=0.3
+TERRAZZO | place:WENZHOU | C8B89A 8A7A62 | size=0.8
+SLABS    | place:SHAOXING | 7A868A 4E585C | size=0.55
+SETTS    | place:TAIZHOU_ZHEJIANG | ACA294 746C60 | size=0.3
+CHECKER  | place:YIWU | C8B4A8 A87C70 | size=0.6
+HEX      | place:CIXI | A8B4A8 6E7A70 | size=0.4
+BRICK    | place:JIAXING | 7A6A62 54463E | size=0.4
+WAVES    | place:HUZHOU | C0C4BC 7E8A80 | size=1.4
+TILES    | place:JINHUA | B87458 8A503C | size=0.4
