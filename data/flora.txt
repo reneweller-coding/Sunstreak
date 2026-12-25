@@ -871,3 +871,5 @@ p | BROADLEAF | place:SANTIAGO_DEL_ESTERO, CHACO_PROVINCE, TALAMPAYA, CORDOBA_AR
 p | BROADLEAF | place:SANTIAGO_DEL_ESTERO, CHACO_PROVINCE, TALAMPAYA, CORDOBA_AR | quebracho | 0.4
 p | ACACIA | place:SANTIAGO_DEL_ESTERO, CHACO_PROVINCE, TALAMPAYA | algarrobo | 1
 p | ACACIA | place:LA_PAMPA, SAN_LUIS_AR | calden | 1
+# --- Own L13: no saguaro grows as far north or as high as the red rock country
+p | CACTUS | place:DESERT | cholla | 1
