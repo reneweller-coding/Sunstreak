@@ -161,6 +161,8 @@ struct SceneInput
     float                       m_headFlash = 0.0f;  ///< 0..1 the player flashes the headlights
     float                       m_grime = 0.0f;      ///< 0..1 how dirty the player's car is
     Color                       m_grimeColor{};      ///< the dirt's colour (dust, mud, slush)
+    float                       m_splash = 0.0f;     ///< 0..1 splashes behind the player's wheels
+    const Mesh                 *m_stickers = nullptr;   ///< the player's stickers, in the vehicle's space
     CarDirt                     m_carDirt;           ///< how dirty the traffic is where the camera is (Upkeep.h)
     float                       m_windowGlow = 0.0f; ///< 0..1 how much the houses' windows are lit (dusk and night)
     float                       m_cloudShadow = 0.0f;   ///< 0..1 how dark the clouds' shadows fall on the land

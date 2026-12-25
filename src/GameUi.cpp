@@ -153,7 +153,7 @@ const char *Game::settingLabel( SettingE item ) const
     static const char *labels[] = { "PROFILE",        "DISPLAY",    "3D RESOLUTION", "SHADOWS",      "VSYNC",
                                     "FRAME LIMIT",    "DIFFICULTY", "SCENERY",       "TIME OF DAY",  "WEATHER",
                                     "SEASONS",        "POLICE",     "STEER ASSIST",  "BRAKE ASSIST", "DRIFT",
-                                    "ONCOMING TRAFFIC", "PEDESTRIANS", "COLOUR BLIND",
+                                    "ONCOMING TRAFFIC", "PEDESTRIANS", "STICKERS", "COLOUR BLIND",
                                     "TEXT SIZE",      "GEARS",      "SPEEDOMETER",   "CAMERA",       "SPEED BLUR",
                                     "VIBRATION",      "MUSIC",      "EFFECTS",       "RADIO",        "RESET SETTINGS",
                                     "ERASE PROGRESS", "BACK" };
@@ -215,6 +215,7 @@ std::string Game::settingValue( SettingE item ) const
         static const char *amounts[] = { "OFF", "LIGHT", "NORMAL", "DENSE" };
         return amounts[std::clamp( m_settings.m_oncoming, 0, 3 )];
     }
+    case SettingE::STICKERS: return m_settings.m_stickers ? "ON" : "OFF";
     case SettingE::PEDESTRIANS:
     {
         static const char *modes[] = { "OFF", "ON", "CAN BE HIT" };
@@ -322,6 +323,7 @@ void Game::changeSetting( SettingE item, int dir )
     case SettingE::BRAKE_ASSIST: m_settings.m_brakeAssist = !m_settings.m_brakeAssist; break;
     case SettingE::DRIFT: m_settings.m_drift = ( m_settings.m_drift + 3 + dir ) % 3; break;
     case SettingE::ONCOMING: m_settings.m_oncoming = ( m_settings.m_oncoming + 4 + dir ) % 4; break;
+    case SettingE::STICKERS: m_settings.m_stickers = !m_settings.m_stickers; break;
     case SettingE::PEDESTRIANS: m_settings.m_pedestrians = ( m_settings.m_pedestrians + 3 + dir ) % 3; break;
     case SettingE::COLOUR_BLIND:
         m_settings.m_colourBlind = !m_settings.m_colourBlind;
@@ -1079,8 +1081,6 @@ void Game::draw()
     in.m_shadows = m_settings.m_shadows;
     in.m_skids = &m_skids;
     in.m_headFlash = m_headFlash > 0.0f && std::fmod( m_headFlash, 0.2f ) > 0.07f ? 1.0f : 0.0f;
-    in.m_grime = m_dirt;
-    in.m_grimeColor = m_dirtColor;
     {
         const BiomeE there = m_track->stageBiome( m_track->stageAt( m_car.m_s ) );
         const float  phase = seasonClock().phaseAt( m_car.m_s );
@@ -1302,6 +1302,7 @@ void Game::draw()
             in.m_pieces.push_back( mark );
         }
     }
+    traceScene( in );
     in.m_puddles.clear();
     if ( m_monsoon > 0.4f && m_track )
     {
@@ -2996,17 +2997,17 @@ void Game::drawPassport()
     const float x = W * 0.5f - w * 0.5f, y = 20.0f * u;
     panel( x, y, w, h );
     drawTextFx( "PASSPORT", x + 28.0f * u, y + 18.0f * u, 28.0f * u, Accent, AlignE::LEFT, 0.8f );
-    const char *tabs[6] = { "MAP", "STAMPS", "REGIONS", "POSTCARDS", "ALBUM", "AWARDS" };
+    const char *tabs[7] = { "MAP", "STAMPS", "REGIONS", "POSTCARDS", "ALBUM", "AWARDS", "SOUVENIRS" };
     float       tx = x + w - 28.0f * u;
-    for ( int i = 5; i >= 0; --i )
+    for ( int i = 6; i >= 0; --i )
     {
         const float tw = textWidth( tabs[i], 15.0f * u );
         tx -= tw;
         if ( i == m_passportPage )
-            DrawRectangleRounded( Rectangle{ tx - 10.0f * u, y + 18.0f * u, tw + 20.0f * u, 30.0f * u }, 0.3f, 6,
+            DrawRectangleRounded( Rectangle{ tx - 8.0f * u, y + 18.0f * u, tw + 16.0f * u, 30.0f * u }, 0.3f, 6,
                                   Color{ 255, 150, 40, 70 } );
         drawText( tabs[i], tx, y + 25.0f * u, 15.0f * u, i == m_passportPage ? Ink : Dim );
-        tx -= 34.0f * u;
+        tx -= 23.0f * u;
     }
     drawText( format( "PLACES %d / %d     COUNTRIES %d / %d     ROUND THE WORLD %d / %d     %s", m_records.seenCount(),
                       biomeCount(), m_records.countriesSeen(), countryCount(), m_records.sectorsSeen(),
@@ -3020,6 +3021,7 @@ void Game::drawPassport()
     case PassportE::REGIONS: drawRegions( cx, cy, cw, ch ); break;
     case PassportE::ALBUM: drawAlbum( cx, cy, cw, ch ); break;
     case PassportE::AWARDS: drawAchievements( cx, cy, cw, ch ); break;
+    case PassportE::SOUVENIRS: drawShelf( cx, cy, cw, ch, u, m_records.m_souvenirs, m_passportSheet ); break;
     default: drawPostcards( cx, cy, cw, ch ); break;
     }
     const bool  regions = m_passportPage == static_cast<int>( PassportE::REGIONS );

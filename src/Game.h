@@ -28,6 +28,7 @@
 #include "Particles.h"
 #include "Race.h"
 #include "Records.h"
+#include "TracesDraw.h"
 #include "Renderer.h"
 #include "Track.h"
 #include "Hero.h"
@@ -72,6 +73,7 @@ enum class SettingE
     DRIFT,          ///< drifting: off, only its look, or its look and feel
     ONCOMING,       ///< traffic coming the other way on roads of two directions: off, light, normal, dense
     PEDESTRIANS,    ///< people on foot: off, on, can be hit
+    STICKERS,       ///< the country stickers on the car
     COLOUR_BLIND,   ///< a palette for colour blindness
     TEXT_SIZE,      ///< larger text
     GEARS,          ///< automatic or manual
@@ -129,6 +131,7 @@ enum class PassportE
     POSTCARDS,   ///< a picture per place
     ALBUM,       ///< a photo per landmark
     AWARDS,      ///< the achievements
+    SOUVENIRS,   ///< the shelf
     COUNT        ///< number of pages
 };
 
@@ -407,6 +410,43 @@ private:
      * @param[in] dt  seconds
      */
     void emitParticles( float dt );
+
+    /**
+     * @brief Whether car washes may stand by the road (not where a time or a place against others is at stake).
+     * @return true in endless runs and TRAVEL
+     */
+    bool washesStand() const;
+
+    /** @brief A run begins: clean, or with the travelling car's dirt. */
+    void startTraces();
+
+    /**
+     * @brief The car gathers dirt.
+     * @param[in] dt    seconds
+     * @param[in] env   the weather
+     * @param[in] surf  the ground
+     */
+    void soilCar( float dt, const Environment &env, const Surface &surf );
+
+    /**
+     * @brief The wash and the stickers move on.
+     * @param[in] h  seconds
+     */
+    void updateTraces( float h );
+
+    /**
+     * @brief A souvenir of a country, now and then.
+     * @param[in] country  whose (nullptr: none)
+     * @param[in] chance   decides whether
+     * @param[in] sure     certainly, if it is new
+     */
+    void giveSouvenir( const char *country, uint64_t chance, bool sure );
+
+    /**
+     * @brief Puts the dirt, the stickers and the wash into the picture.
+     * @param[in,out] in  what the frame shows
+     */
+    void traceScene( SceneInput &in );
 
     /**
      * @brief Emits a burst of sparks.
@@ -1132,8 +1172,10 @@ private:
     float                m_brakeHeat = 0.0f;      ///< 0..1 how hot the brakes are (they glow from long hard braking)
     float                m_headFlash = 0.0f;      ///< seconds of the headlights' flash left
     float                m_flashCool = 0.0f;      ///< seconds until they may flash again
-    float                m_dirt = 0.0f;           ///< 0..1 how dirty the car is (dust, mud, slush; the rain washes it)
-    Color                m_dirtColor{ 120, 104, 84, 255 };   ///< what with
+    Soil                 m_soil;                  ///< the car's dirt (the rain and the washes clean it)
+    Wash                 m_wash;                  ///< the car wash by the road
+    TraceGear            m_gear;                  ///< stickers' and stands' meshes, kilometres per country
+    float                m_shine = 0.0f;          ///< seconds the freshly washed car still glints
 
     // Camera.
     CameraView m_cam;                   ///< the view

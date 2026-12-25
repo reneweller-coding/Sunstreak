@@ -426,13 +426,15 @@ void Records::load( const std::string &path )
                 }
             }
             else if ( key == "escaped" || key == "hitchfrom" || key == "achieved" || key == "festivals" ||
-                      key == "randomtour" || key == "patches" )
+                      key == "randomtour" || key == "patches" || key == "stickers" || key == "souvenirs" )
             {
                 std::vector<std::string> &list = key == "escaped"      ? m_escapedFrom
                                                  : key == "hitchfrom"  ? m_hitchFrom
                                                  : key == "festivals"  ? m_festivals
                                                  : key == "randomtour" ? m_randomCountries
                                                  : key == "patches"    ? m_patches
+                                                 : key == "stickers"   ? m_stickers
+                                                 : key == "souvenirs"  ? m_souvenirs
                                                                        : m_achieved;
                 std::stringstream         ss( val );
                 std::string               name;
@@ -440,6 +442,8 @@ void Records::load( const std::string &path )
                 while ( std::getline( ss, name, ',' ) )
                     if ( !name.empty() && ( key != "patches" || clubIndex( name ) >= 0 ) ) list.push_back( name );
             }
+            else if ( key == "dirt" )
+                m_dirt = val;
             else if ( key == "points" )
                 m_points = std::max<int64_t>( 0, std::stoll( val ) );
             else if ( key == "daily" )
@@ -524,12 +528,14 @@ void Records::save( const std::string &path ) const
     for ( const auto &[name, list] : { std::pair{ "escaped", &m_escapedFrom }, std::pair{ "hitchfrom", &m_hitchFrom },
                                        std::pair{ "achieved", &m_achieved }, std::pair{ "festivals", &m_festivals },
                                        std::pair{ "randomtour", &m_randomCountries },
-                                       std::pair{ "patches", &m_patches } } )
+                                       std::pair{ "patches", &m_patches }, std::pair{ "stickers", &m_stickers },
+                                       std::pair{ "souvenirs", &m_souvenirs } } )
     {
         out << name << "=";
         for ( size_t i = 0; i < list->size(); ++i ) out << ( i ? "," : "" ) << ( *list )[i];
         out << "\n";
     }
+    if ( !m_dirt.empty() ) out << "dirt=" << m_dirt << "\n";
     for ( const ScoreEntry &e : m_top )
         out << "top=" << e.m_initials << "|" << e.m_score << "|" << e.m_distance << "|" << e.m_code << "\n";
 }

@@ -228,13 +228,14 @@ void Game::init()
             if ( m_options.m_shapeTour > 0 ) m_viewerYaw = 0.9f;
         }
         if ( m_options.m_screen == "stamps" || m_options.m_screen == "regions" || m_options.m_screen == "postcards" ||
-             m_options.m_screen == "album" || m_options.m_screen == "awards" )
+             m_options.m_screen == "album" || m_options.m_screen == "awards" || m_options.m_screen == "shelf" )
         {
             m_state = StateE::PASSPORT;
             m_passportPage = static_cast<int>( m_options.m_screen == "stamps"    ? PassportE::STAMPS
                                                : m_options.m_screen == "regions" ? PassportE::REGIONS
                                                : m_options.m_screen == "album"   ? PassportE::ALBUM
                                                : m_options.m_screen == "awards"  ? PassportE::AWARDS
+                                               : m_options.m_screen == "shelf"   ? PassportE::SOUVENIRS
                                                                                  : PassportE::POSTCARDS );
         }
         if ( m_options.m_screen == "code" )
@@ -318,6 +319,7 @@ void Game::shutdown()
     m_audio.shutdown();
     m_world.clear();
     m_renderer.unload();
+    m_gear.release();
     m_models.unload();
 }
 
@@ -1073,6 +1075,7 @@ void Game::saveRun()
     out << "overtakes=" << m_overtakes << "\n";
     out << "nearmisses=" << m_nearMisses << "\n";
     out << "topspeed=" << m_topSpeed << "\n";
+    out << "dirt=" << soilText( m_soil ) << "\n";
     m_savedPlace = biomeKey( m_track->stageBiome( m_track->stageAt( m_car.m_s ) ) );
     out << "place=" << m_savedPlace << "\n";
     out.close();
@@ -1132,6 +1135,7 @@ bool Game::resumeRun()
     m_overtakes = std::atoi( v["overtakes"].c_str() );
     m_nearMisses = std::atoi( v["nearmisses"].c_str() );
     m_topSpeed = static_cast<float>( std::atof( v["topspeed"].c_str() ) );
+    readSoil( v["dirt"], m_soil );
     popup( "WELCOME BACK", placeName( m_track->stageBiome( m_stage ) ), Accent, 1.0f, 3.0f );
     return true;
 }
@@ -1288,6 +1292,7 @@ void Game::prepareVehicles()
 
 void Game::reloadGameData()
 {
+    m_gear.release();
     // Places are numbered anew: the records go by name through their file, the chosen places by their IDs.
     m_records.save( configDirectory() + "/records.txt" );
     auto key = []( int id )
@@ -1688,7 +1693,7 @@ void Game::beginCountdown()
     m_skids.clear();
     m_trails.clear();
     m_skidOn[0] = m_skidOn[1] = false;
-    m_dirt = 0.0f;
+    startTraces();
     m_headFlash = 0.0f;
     m_brakeHeat = 0.0f;
     m_pending.clear();
@@ -2749,7 +2754,9 @@ void Game::step( float h, const CarInput &in )
         PassengerEvents pe;
         const bool enabled = !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack;
         // (A fallen rider picks nobody up, however slowly the machine slides.)
-        m_passenger.update( h, track, m_car.m_s, m_car.m_x, m_car.fallen() ? 100.0f : m_car.m_speed, enabled, pe );
+        // (While the car is washed the clocks stand.)
+        m_passenger.update( m_wash.m_busy ? 0.0f : h, track, m_car.m_s, m_car.m_x, m_car.fallen() ? 100.0f : m_car.m_speed,
+                            enabled, pe );
         const char *from = m_passenger.m_from.empty() ? nullptr : m_passenger.m_from.c_str();
         const JobE  job = m_passenger.m_job;
         const char *to = biomeDef( m_passenger.m_to ).m_name;
@@ -2807,6 +2814,7 @@ void Game::step( float h, const CarInput &in )
             if ( job == JobE::HITCHHIKER )
             {
                 ++m_records.m_delivered;
+                giveSouvenir( from, track.seed() * 3571 + static_cast<uint64_t>( m_passenger.m_lastStage ), false );
                 if ( from && std::find( m_records.m_hitchFrom.begin(), m_records.m_hitchFrom.end(), from ) ==
                                  m_records.m_hitchFrom.end() )
                     m_records.m_hitchFrom.push_back( from );
@@ -2818,6 +2826,7 @@ void Game::step( float h, const CarInput &in )
             checkAchievements();
         }
     }
+    updateTraces( h );
     {
         // The thief of a police officer's job: stay close beside or behind it for a moment to catch it.
         HeroEvents ev;
@@ -2987,7 +2996,7 @@ void Game::timeAttackRules( float h )
     }
     if ( !m_timeUp && m_mode != ModeE::RALLY && m_mode != ModeE::TRAVEL )
     {
-        if ( !m_traffic.m_standing ) m_timeLeft -= h;   // riding with a club the clock stands
+        if ( !m_traffic.m_standing && !m_wash.m_busy ) m_timeLeft -= h;   // riding with a club the clock stands
         if ( m_timeLeft <= 0.0f )
         {
             m_timeLeft = 0.0f;
@@ -3782,33 +3791,7 @@ void Game::emitParticles( float dt )
         while ( m_skids.size() > 1500 || ( !m_skids.empty() && m_time - m_skids.front().m_born > 40.0f ) )
             m_skids.pop_front();
     }
-    {
-        // The car gathers what it drives through: dust and mud off the road and on gravel and sand, slush in the snow.
-        // The rain and the floods wash it clean again.
-        float gather = 0.0f;
-        Color with = m_dirtColor;
-        if ( !m_car.m_airborne && m_car.m_speed > 5.0f )
-        {
-            if ( m_car.m_offroad > 0.3f )
-            {
-                gather = 0.12f;
-                with = env.m_snow > 0.3f ? Color{ 214, 220, 230, 255 } : lerpColor( surf.m_groundA, Color{ 96, 78, 56, 255 }, 0.6f );
-            }
-            else if ( m_car.m_unpaved )
-            {
-                gather = 0.05f;
-                with = lerpColor( surf.m_road, Color{ 170, 150, 120, 255 }, 0.4f );
-            }
-            else if ( env.m_snow > 0.3f )
-            {
-                gather = 0.03f;
-                with = Color{ 176, 180, 188, 255 };
-            }
-        }
-        if ( gather > 0.0f ) m_dirtColor = lerpColor( m_dirtColor, with, std::min( 1.0f, dt * 0.8f ) );
-        const float wash = ( env.m_rain > 0.2f ? 0.1f * env.m_rain : 0.0f ) + ( m_car.m_inFlood ? 0.5f : 0.0f );
-        m_dirt = clampf( m_dirt + ( gather - wash ) * dt, 0.0f, 1.0f );
-    }
+    soilCar( dt, env, surf );
     if ( !m_demo && m_state == StateE::RACE )
     {
         // Smoke from the chimneys of the villages near by, where it is cold.

@@ -120,6 +120,20 @@ void setV2( const Shader &s, const char *name, float x, float y )
 }
 
 /**
+ * @brief Sets how the player's car is splashed behind its wheels (all zero: not at all).
+ * @param[in] s       the shader
+ * @param[in] amount  0..1
+ * @param[in] front   the front axle (the vehicle's own z)
+ * @param[in] rear    the rear axle
+ * @param[in] half    the half width (0: no flanks)
+ */
+void setSplash( const Shader &s, float amount, float front, float rear, float half )
+{
+    const float v[4] = { amount, front, rear, half };
+    SetShaderValue( s, uniformAt( s, "splash" ), v, SHADER_UNIFORM_VEC4 );
+}
+
+/**
  * @brief Sets a vec3 uniform.
  * @param[in] s     the shader
  * @param[in] name  the uniform
@@ -1495,6 +1509,12 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setF( s, "grime", in.m_grime );
         setV3( s, "grimeColor", linearRgb( in.m_grimeColor ) );
         setF( s, "grimeBase", relativeTo( playerPose.m_pos, origin ).y );
+        // And the splashes behind its wheels, in the vehicle's own space.
+        {
+            const CarSpec &spec = in.m_player->m_spec;
+            setSplash( s, in.m_splash, spec.m_length * ( spec.m_bike ? 0.33f : 0.3f ),
+                       -spec.m_length * ( spec.m_bike ? 0.33f : 0.3f ), spec.m_bike ? 0.0f : 0.5f * spec.m_width );
+        }
         if ( models.m_bike.m_on )
         {
             drawBike( models.m_bike, *in.m_player, poseMatrix( playerPose, origin ), in.m_saddle, in.m_pillion,
@@ -1506,6 +1526,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             // front ones steer.
             const PlayerCar &pc = *in.m_player;
             DrawMesh( models.m_liveryBody, m_material, poseMatrix( playerPose, origin ) );
+            setSplash( s, 0.0f, 0.0f, 0.0f, 0.0f );
             const Matrix wheels = poseMatrix( pc.pose( track, false ), origin );
             const float  r = std::max( 0.1f, models.m_liveryWheelAt[0].y );
             const float  turn = static_cast<float>( std::fmod( pc.m_s, static_cast<double>( Tau * r ) ) ) / r;
@@ -1526,7 +1547,9 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             DrawMesh( models.m_livery.vaoId ? models.m_livery : models.m_playerCars[in.m_car][in.m_paint], m_material,
                       poseMatrix( playerPose, origin ) );
         }
+        setSplash( s, 0.0f, 0.0f, 0.0f, 0.0f );
         setF( s, "grime", 0.0f );
+        if ( in.m_stickers ) DrawMesh( *in.m_stickers, m_material, poseMatrix( playerPose, origin ) );
         if ( models.m_playerPlate.vertexCount && models.m_bike.m_on )
         {
             // A narrow plate under the tail lamp.

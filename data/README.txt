@@ -88,3 +88,9 @@ Each is one closed mesh and the same every time: without "seed K" the seed comes
   cliff -6 0 0 10 24 48 A8603A strata 4 notch 0 8 7
   dune 0 0 0 36 9 70 D8A660 c2 A87844
 
+
+
+WHAT THE JOURNEY LEAVES ON THE CAR (data/traces.txt)
+----------------------------------------------------
+Dirt colours, car washes, country stickers and souvenirs; its words are described at its top.
+The souvenirs and the washes themselves are shapes (data/landmarks/99zs-*.txt).

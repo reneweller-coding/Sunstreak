@@ -1,0 +1,69 @@
+# The car washes by the road (package 130, src/Traces.h): shown by the program where a dirty car may be washed, never
+# strewn by a place (no "home" lines). +x faces the road; the car stops on the road's edge in front of it.
+
+shape WASH_BUCKETS
+    # Two people with buckets and sponges under a tin roof, a water drum, a painted board.
+    box -0.2 0.03 0 2.2 0.03 3.2 8A8274
+    cyl -1.9 0 -2.7 0.07 0.07 2.6 6 7A5A34
+    cyl -1.9 0 2.7 0.07 0.07 2.6 6 7A5A34
+    cyl 0.9 0 -2.7 0.07 0.07 2.9 6 7A5A34
+    cyl 0.9 0 2.7 0.07 0.07 2.9 6 7A5A34
+    quad -2.2 2.58 -3 1.3 2.98 -3 1.3 2.98 3 -2.2 2.58 3 9AA4AE
+    quad -2.2 2.55 3 1.3 2.95 3 1.3 2.95 -3 -2.2 2.55 -3 6E767E
+    box 1.3 2.82 0 0.04 0.22 2.6 1E6AB8
+    text 1.36 2.82 0 0.34 FFFFFF CAR WASH
+    cyl -1.4 0 2 0.42 0.42 1.1 10 2A5AA8
+    cyl 0.9 0 1.5 0.2 0.26 0.36 10 D83A2A
+    cyl 0.7 0 -0.2 0.2 0.26 0.36 10 E8B820
+    blob 0.9 0.4 1.5 0.22 0.1 0.22 F4F8FA plain
+    blob 0.7 0.4 -0.2 0.22 0.1 0.22 F4F8FA plain
+    tube -1.4 1.1 2 0.6 0.1 0.9 0.04 4 2A2A2A
+    person 0.6 0 0.8 0 stand man top tshirt E8702A bottom shorts 2A3A5A skin 8A5638 hair 1E1A18 hand 0.5 1.15 0.25 hand 0.45 0.9 -0.2
+    box 1.12 1.15 1.05 0.06 0.08 0.12 F2D21E
+    person 0.6 0 -0.9 0 stand woman top tshirt 2AA88A bottom trousers 3A3A4A skin A87050 hair 1E1A18 hand 0.5 1.3 0.2 hand 0.45 0.85 -0.25
+    box 1.12 1.3 -0.7 0.06 0.08 0.12 F2D21E
+
+shape WASH_ROLLERS
+    # A roller arch: two posts and a beam, two upright brushes and one across, a lit board, the control post.
+    box -0.4 0.03 0 2.4 0.03 2.6 7A7C82
+    box -0.4 0.08 -2.1 2.2 0.05 0.08 E8B820
+    box -0.4 0.08 2.1 2.2 0.05 0.08 E8B820
+    box -0.4 1.55 -2.2 0.45 1.55 0.18 1E6AB8
+    box -0.4 1.55 2.2 0.45 1.55 0.18 1E6AB8
+    box -0.4 3.3 0 0.5 0.24 2.4 E8EEF2
+    text 0.14 3.3 0 0.34 1E4A9A CAR WASH
+    cyl -0.4 0.3 -1.45 0.5 0.5 2.6 12 D8303A
+    cyl -0.4 0.3 1.45 0.5 0.5 2.6 12 D8303A
+    cyl -0.4 0.55 -1.45 0.56 0.56 0.14 12 F4F4F4
+    cyl -0.4 1.25 -1.45 0.56 0.56 0.14 12 F4F4F4
+    cyl -0.4 1.95 -1.45 0.56 0.56 0.14 12 F4F4F4
+    cyl -0.4 0.55 1.45 0.56 0.56 0.14 12 F4F4F4
+    cyl -0.4 1.25 1.45 0.56 0.56 0.14 12 F4F4F4
+    cyl -0.4 1.95 1.45 0.56 0.56 0.14 12 F4F4F4
+    tube -0.4 2.85 -1.9 -0.4 2.85 1.9 0.3 10 2A7AD8
+    box -0.4 3.58 -1.9 0.1 0.06 0.1 FFC820 lit
+    box -0.4 3.58 1.9 0.1 0.06 0.1 FFC820 lit
+    box 1.5 0.6 2.4 0.15 0.6 0.2 C8CCD4
+    box 1.66 0.9 2.4 0.01 0.12 0.12 30D860 lit
+    blob -0.2 0.12 -0.6 0.6 0.14 0.5 F4F8FA plain
+    blob 0.3 0.1 0.8 0.4 0.12 0.4 F4F8FA plain
+
+shape WASH_LANCE
+    # A jet lance: a bay between two splash walls under a small roof, the coin box, the hose on its boom, one washer.
+    box -0.3 0.03 0 2.1 0.03 2.8 7C7A78
+    box -0.5 1.1 -2.8 1.6 1.1 0.07 3A7AC8
+    box -0.5 1.1 2.8 1.6 1.1 0.07 3A7AC8
+    box -2.1 1.2 0 0.07 1.2 2.8 D8DCE0
+    cyl 1 0 -2.8 0.08 0.08 2.9 6 8A8E94
+    cyl 1 0 2.8 0.08 0.08 2.9 6 8A8E94
+    box -0.55 2.95 0 1.75 0.09 2.95 E8EEF2
+    box 1.22 2.95 0 0.03 0.24 2.6 D8302A
+    text 1.28 2.95 0 0.34 FFFFFF CAR WASH
+    box -1.9 1.2 -1.6 0.16 0.45 0.35 E8B820
+    box -1.73 1.35 -1.6 0.01 0.1 0.12 1A1A1A
+    text -1.7 1.0 -1.6 0.16 1A1A1A JET
+    tube -1.9 1.65 -1.4 -0.4 2.6 0.2 0.03 4 1A1A1A
+    tube -0.4 2.6 0.2 0.3 1.1 0.5 0.03 4 1A1A1A
+    person 0.1 0 0.5 0 stand man top coat 2A4A8A bottom trousers 2A2A2A skin E0B090 hair 5A4A3A hat cap D8302A hand 0.55 1.1 0.2 hand 0.45 1.05 -0.15
+    tube 0.6 1.1 0.3 1.7 0.85 0.05 0.025 4 C8CCD4
+    blob -1.2 0.1 1.6 0.5 0.12 0.6 F4F8FA plain
