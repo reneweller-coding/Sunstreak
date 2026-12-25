@@ -42,7 +42,7 @@ const std::vector<PlantLook> PlantTable = {
     { "lupin_blue", PlantShapeE::SPIKE, { 74, 120, 66, 255 }, { 90, 92, 204, 255 }, 0.8f, 0.5f },
     { "lupin_pink", PlantShapeE::SPIKE, { 74, 120, 66, 255 }, { 204, 98, 172, 255 }, 0.8f, 0.5f },
     { "heather", PlantShapeE::MOUND, { 92, 72, 100, 255 }, { 156, 86, 152, 255 }, 0.4f, 0.12f },
-    { "lavender_wild", PlantShapeE::MOUND, { 112, 122, 150, 255 }, { 132, 112, 192, 255 }, 0.45f, 0.15f },
+    { "lavender_wild", PlantShapeE::MOUND, { 114, 126, 104, 255 }, { 128, 108, 160, 255 }, 0.38f, 0.12f },
     { "broom", PlantShapeE::MOUND, { 84, 122, 52, 255 }, { 246, 216, 32, 255 }, 0.95f, 0.15f },
     { "scrub", PlantShapeE::MOUND, { 128, 126, 94, 255 }, { 164, 160, 122, 255 }, 0.5f, 0.1f },
     { "gorse", PlantShapeE::MOUND, { 58, 92, 46, 255 }, { 250, 204, 16, 255 }, 0.8f, 0.12f },

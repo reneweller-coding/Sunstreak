@@ -69,7 +69,9 @@ Track::Track( uint64_t seed, const TrackParams &params, int startBiome )
     if ( m_params.m_biome != SceneryWorld && startBiome >= 0 && startBiome < biomeCount() )
     {
         const auto want = static_cast<uint16_t>( startBiome );
-        const auto end = m_stageBiomes.begin() + static_cast<long>( biomeCount() );
+        // (With one fixed place for the whole road there is no bag to look in.)
+        const auto end = m_stageBiomes.begin() + std::min( static_cast<long>( biomeCount() ),
+                                                           static_cast<long>( m_stageBiomes.size() ) );
         auto       it = std::find( m_stageBiomes.begin(), end, want );
         if ( it != end ) std::iter_swap( m_stageBiomes.begin(), it );
     }

@@ -4414,6 +4414,24 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     base = Vector3Scale( baseOf( full ).second, scale );
                 }
 
+                // A mountain keeps off the whole road round about: where the road bends towards it, it stands further out.
+                if ( const float broad = std::max( ext.x, ext.z ); broad > 40.0f )
+                {
+                    bool free = false;
+                    for ( int go = 0; go < 4 && !free; ++go )
+                    {
+                        const Vector3 middle = at( A, side * ( A.m_edge + dist ), 0.0f );
+                        float         gap = 1e9f;
+                        for ( long k = std::max( track.firstIndex(), j - 60 ); k <= std::min( track.endIndex() - 1, j + ReliefAhead ); k += 3 )
+                        {
+                            const Vector3 road = relativeTo( track.segment( k ).m_pos, c.m_origin );
+                            gap = std::min( gap, std::hypot( road.x - middle.x, road.z - middle.z ) );
+                        }
+                        free = gap > broad + A.m_edge + 6.0f;
+                        if ( !free ) dist += broad + A.m_edge + 10.0f - gap;
+                    }
+                    if ( !free || ( coastDist > 0.0f && dist > landLimit ) ) return;
+                }
                 // A building needs ground that does not climb much under its walls: where it does, it moves back or forth,
                 // or stays away.
                 float d = dist, lo = 0.0f, hi = 0.0f;
@@ -5056,6 +5074,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         const bool wetL = A.m_terrain.m_waterLeft > 0.5f, wetR = A.m_terrain.m_waterRight > 0.5f;
                         if ( ( right ? wetR : wetL ) != pr.m_onWater && ( right ? wetL : wetR ) == pr.m_onWater )
                             right = !right;
+                        // Where a canyon or a rock wall takes its ground, it stands on the other side if that is free.
+                        if ( local == where && !pr.m_onWater && !( right ? wetL : wetR ) )
+                        {
+                            const float out = A.m_edge + pr.m_nearest;
+                            if ( reliefTakes( track, j, right ? out : -out, A.m_edge ) &&
+                                 !reliefTakes( track, j, right ? -out : out, A.m_edge ) )
+                                right = !right;
+                        }
                         spot = !tunnel && local == where && right == ( side > 0 );
                     }
                     if ( !spot ) continue;
@@ -5953,6 +5979,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             return plainHeight( track, j, ( s == 0 ? -1.0f : 1.0f ) * ( X.m_edge + a ), X.m_terrain, X.m_edge );
         };
         land.m_colour = [&]( long j, int s, float a, float y ) { return landTone( j, s, a, y ); };
+        land.m_trees = [&]( long j )
+        {
+            float all = 0.0f, conifers = 0.0f;
+            for ( const PropRule &pr : biomeDef( static_cast<BiomeE>( track.segment( j ).m_biome ) ).m_props )
+                if ( isTree( pr.m_kind ) && !pr.m_onWater && pr.m_perStage == 0 )
+                {
+                    all += pr.m_chance;
+                    if ( isConifer( pr.m_kind ) ) conifers += pr.m_chance;
+                }
+            return Vector2{ all, all > 0.0f ? conifers / all : 0.0f };
+        };
         reliefBake( track, i0, ChunkSegments, c.m_origin, land, ground, props );
     }
 

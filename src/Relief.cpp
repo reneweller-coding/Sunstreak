@@ -404,6 +404,34 @@ void cone( MeshBuilder &m, Vector3 c, float r, float h, int sides, Color col )
 }
 
 /**
+ * @brief A round crown on a ledge: a ring of corners, a flatter one above it, closed below.
+ * @param[in,out] m      the triangles
+ * @param[in]     c      the foot's middle
+ * @param[in]     r      radius
+ * @param[in]     tall   the crown's height
+ * @param[in]     lift   how far its lower side hangs over the foot
+ * @param[in]     col    colour
+ */
+void crown( MeshBuilder &m, Vector3 c, float r, float tall, float lift, Color col )
+{
+    constexpr int Sides = 6;
+    const float   low = c.y + lift - 0.4f, wide = low + tall * 0.4f, high = low + tall * 0.85f, top = low + tall;
+    const Color   under = scaleColor( col, 0.72f ), upper = scaleColor( col, 1.12f );
+    for ( int i = 0; i < Sides; ++i )
+    {
+        const float   a = Tau * static_cast<float>( i ) / Sides, b = Tau * static_cast<float>( i + 1 ) / Sides;
+        const Vector3 wa{ c.x + std::cos( a ) * r, wide, c.z + std::sin( a ) * r },
+            wb{ c.x + std::cos( b ) * r, wide, c.z + std::sin( b ) * r };
+        const Vector3 ha{ c.x + std::cos( a ) * r * 0.6f, high, c.z + std::sin( a ) * r * 0.6f },
+            hb{ c.x + std::cos( b ) * r * 0.6f, high, c.z + std::sin( b ) * r * 0.6f };
+        m.tri( Vector3{ c.x, low, c.z }, wa, wb, under );
+        m.tri( wb, wa, ha, col );
+        m.tri( wb, ha, hb, col );
+        m.tri( hb, ha, Vector3{ c.x, top, c.z }, upper );
+    }
+}
+
+/**
  * @brief A body of rock round an upright axis, its corners uneven: buttes, domes and spires.
  * @param[in,out] m      the triangles
  * @param[in]     c      the axis
@@ -687,7 +715,9 @@ void reliefBake( const Track &track, long first, long count, const Vec3d &origin
             // Trees and scrub on the ledges, and along a gorge's river.
             const bool woods = gorge || r.m_style == CliffE::GRANITE || r.m_style == CliffE::JUNGLE ||
                                r.m_style == CliffE::LIMESTONE || r.m_style == CliffE::BASALT;
-            const float often = gorge ? 0.09f : r.m_style == CliffE::JUNGLE ? 0.5f : 0.22f;
+            // Of the place's own kind, conifers or round crowns; where the place has no trees, none but a little scrub.
+            const Vector2 own = land.m_trees ? land.m_trees( j ) : Vector2{ 1.0f, 1.0f };
+            const float   often = ( gorge ? 0.09f : r.m_style == CliffE::JUNGLE ? 0.5f : 0.22f ) * ( own.x < 0.03f ? 0.4f : 1.0f );
             for ( int k = 1; woods && k < l.m_profile.m_n; ++k )
             {
                 const bool ledge = l.m_profile.m_face[k] == FaceE::LEDGE;
@@ -700,7 +730,12 @@ void reliefBake( const Track &track, long first, long count, const Vec3d &origin
                                                                                   : 5.0f + 7.0f * hashFloat( h, 3 );
                 const Color leaf = scaleColor( bank ? Color{ 76, 116, 48, 255 } : Color{ 46, 82, 46, 255 },
                                                0.85f + 0.3f * hashFloat( h, 4 ) );
-                cone( props, Vector3{ p.x, p.y - 0.8f, p.z }, tall * 0.34f, tall, 5, leaf );
+                if ( own.x < 0.03f && !bank )
+                    crown( props, p, 0.9f + 0.8f * hashFloat( h, 5 ), 1.2f, 0.0f, scaleColor( leaf, 1.15f ) );
+                else if ( hashFloat( h, 6 ) < own.y )
+                    cone( props, Vector3{ p.x, p.y - 0.8f, p.z }, tall * 0.34f, tall, 5, leaf );
+                else
+                    crown( props, p, tall * 0.42f, tall * 0.72f, tall * 0.22f, scaleColor( leaf, 1.1f ) );
             }
 
             if ( gorge )

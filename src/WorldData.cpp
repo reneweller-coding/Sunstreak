@@ -1725,7 +1725,7 @@ void strewLitter( std::vector<BiomeDef> &table )
     {
         // Nothing at an index of 35, the full chance from 85.
         const float amount = clampf( ( d.m_pollution - 35.0f ) / 50.0f, 0.0f, 1.0f );
-        if ( !d.m_country || d.m_underwater || amount <= 0.0f ) continue;
+        if ( !d.m_country || d.m_underwater || d.m_park != ParkE::NONE || amount <= 0.0f ) continue;   // (parks are kept clean)
         for ( const Litter &l : litter )
         {
             if ( !whereFits( l.m_where, d.m_is ) ) continue;

@@ -140,6 +140,7 @@ struct ReliefLand
 {
     std::function<float( long, int, float )>        m_plain;    ///< (segment, side 0/1, metres beyond the shoulder) height without relief
     std::function<Color( long, int, float, float )> m_colour;   ///< (segment, side, metres beyond, height over the origin) land colour
+    std::function<Vector2( long )>                  m_trees;    ///< (segment) the place's trees: how dense, and the share of conifers
 };
 
 /**
