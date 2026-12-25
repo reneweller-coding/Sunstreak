@@ -151,3 +151,15 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Detail 1
+boat_launch | country:GREENLAND | water | warm | 0.06
+dogs | country:GREENLAND | village | any | 0.08
+football | country:ICELAND | village | warm | 0.04
+cafe | country:CZECHIA | town | warm | 0.05
+tea_house | country:CYPRUS | town    | any | 0.05
+bench | country:ANDORRA | town | any | 0.06
+cafe | country:LUXEMBOURG | town | any | 0.05
+hay_making | country:LIECHTENSTEIN | field | summer | 0.10
+petanque | country:SAN MARINO | village | warm | 0.08
+bench | country:SAN MARINO, VATICAN | town | any | 0.06
