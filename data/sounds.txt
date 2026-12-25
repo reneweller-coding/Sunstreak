@@ -524,3 +524,6 @@ seagulls       | place:FORTALEZA, place:SANTOS | town,coast | dawn,day | 0.15 | 
 ship_horn      | place:SANTOS, place:BELEM | town | any | 0.10 | 0.45 | 900
 market         | place:BELEM, place:PORTO_ALEGRE | town | day | 0.25 | 0.45 | 200
 church_bells   | place:CAMPINAS, place:PORTO_ALEGRE | town | day,dusk | 0.15 | 0.45 | 500
+# --- Fill M15
+tram_bell | place:NIZHNY_NOVGOROD, place:SAMARA, place:UFA, place:PERM, place:SARATOV, place:CHELYABINSK, place:KRASNODAR | town | dawn,day,dusk | 0.25 | 0.50 | 300
+ship_horn | place:NIZHNY_NOVGOROD, place:SAMARA, place:SARATOV, place:PERM | town | any | 0.08 | 0.40 | 900

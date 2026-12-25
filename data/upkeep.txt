@@ -267,3 +267,8 @@ walls dust 0.35 | place:ZARIA
 walls dust 0.2 | place:TOUBA
 walls damp 0.3 | place:PORT_HARCOURT, BENIN_CITY
 walls peel 0.15 | place:IBADAN, ORAN
+# --- Fill M15
+fresh 80 | place:KRASNODAR
+walls soot 0.3 | place:CHELYABINSK
+walls damp 0.3 | place:PERM
+walls dust 0.2 | place:SARATOV
