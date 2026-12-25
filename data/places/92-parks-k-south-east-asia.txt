@@ -146,7 +146,7 @@ roam macaque 3 7 9 25 walk 2
     scatter WL_RANGER_HUT_ASIA 0.004 14 35 1 1
 
 place KINABALU | MOUNT KINABALU | MALAYSIA | MORNING | SABAH
-park mountain
+park jungle
 parkname NATIONAL PARK
 roam macaque 2 5 9 22 walk 2
 roam squirrel 1 3 9 14 run 2
