@@ -368,3 +368,10 @@ SETTS    | place:TEGUCIGALPA | A49080 7E6C5E | size=0.35
 TERRAZZO | place:SAN_JOSE | B8B0A4 8A8880 | size=0.8
 CHECKER  | place:CARACAS | BCB4A8 948C84 | size=0.6
 BRICK    | place:GEORGETOWN, place:PARAMARIBO | A86850 8A5442 | size=0.25
+
+# --- Detail 5
+SETTS    | place:ROME           | 5A5654 34302E | size=0.3
+SLABS    | place:FLORENCE       | 8E8C84 66645E | size=0.9
+SLABS    | place:BERLIN         | B4AEA2 7A766E | size=0.9
+BRICK    | place:HAMBURG, place:BREMEN | A0604C 764638 | size=0.25
+SLABS    | place:ATHENS         | D8D2C4 ACA698 | size=0.6

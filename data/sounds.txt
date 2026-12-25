@@ -266,3 +266,13 @@ seagulls | place:PARAMARIBO, place:PORT_AU_PRINCE | town | dawn,day | 0.10 | 0.3
 frogs | place:NAIVASHA, place:KAGERA | village,field,lake | dusk,night | 0.4 | 0.45 | 180
 # --- Regions L
 frogs | place:TERAI, place:SINDH, place:CHITTAGONG_HILLS | village,field | dusk,night | 0.4 | 0.45 | 180
+
+# --- Detail 5
+church_bells   | place:LONDON, place:PISA, place:ROMANTIC_ROAD, place:UMBRIA | town | dawn,day,dusk | 0.20 | 0.65 | 600
+bagpipe        | place:EDINBURGH | town | day,dusk | 0.30 | 0.50 | 250
+accordion      | place:PARIS | town | day,dusk,night | 0.30 | 0.45 | 150
+seagulls       | place:MARSEILLE, place:VENICE, place:HAMBURG | town,coast | dawn,day,dusk | 0.35 | 0.50 | 350
+ship_horn      | place:HAMBURG | town | any | 0.12 | 0.45 | 900
+scooters       | place:ATHENS | town | day,dusk,night | 0.45 | 0.45 | 200
+market         | place:BIRMINGHAM, place:GLASGOW, place:TIRANA, place:PRISTINA | town | day,dusk | 0.20 | 0.45 | 200
+sheep_bells    | place:BASILICATA, place:CALABRIA | town | dawn,day,dusk | 0.15 | 0.40 | 250
