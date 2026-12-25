@@ -1461,3 +1461,16 @@ tree | place:MERSIN | PALM*4 ORANGE
 tree | place:GAZIANTEP | PLANE*2 CYPRESS
 tree | place:DIYARBAKIR | PLANE POPLAR
 tree | place:KAYSERI | POPLAR*2 MAPLE
+
+# --- Fill M37
+tree | place:XINGTAI | LINDEN*2 POPLAR
+tree | place:ZHANGJIAKOU | POPLAR
+tree | place:HEFEI | PLANE*2 GINKGO
+tree | place:WUHU | WILLOW PLANE
+tree | place:HUAINAN | PLANE MAPLE
+tree | place:FUYANG | POPLAR*2 LINDEN
+tree | place:BENGBU | GINKGO PLANE
+tree | place:LUAN | MAPLE CYPRESS
+tree | place:NANNING | FLAMETREE*2 BANYAN PALM
+tree | place:LIUZHOU | CHERRY*3 BANYAN
+lamp | place:NANNING, place:WUHU | LAMP_GLOBES | reach=0

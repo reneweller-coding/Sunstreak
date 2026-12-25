@@ -537,3 +537,7 @@ market         | place:TABRIZ, place:GAZIANTEP, place:KIRKUK | town | day,dusk |
 seagulls       | place:MERSIN | town,coast | dawn,day,dusk | 0.45 | 0.55 | 350
 ship_horn      | place:MERSIN | town | any | 0.10 | 0.45 | 900
 brass_bells    | place:GAZIANTEP | town | day | 0.20 | 0.40 | 160
+# --- Fill M37
+ship_horn      | place:WUHU, place:BENGBU | town | any | 0.10 | 0.45 | 900
+wind_chimes    | place:WUHU, place:FUYANG | town | day,dusk | 0.12 | 0.40 | 130
+frogs          | place:NANNING, place:LIUZHOU | town | dusk,night | 0.30 | 0.40 | 200

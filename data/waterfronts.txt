@@ -411,3 +411,11 @@ place:ONITSHA | riverside | rail=parapet tree=palm boats=PANGA_BOAT
 place:AHVAZ      | riverside | rail=balustrade tree=palm boats=PANGA_BOAT
 place:ADANA      | riverside | rail=iron tree=palm
 place:MERSIN     | promenade | rail=painted paint=F0F0E8 tree=palm width=9 boats=PANGA_BOAT,FISHING_GOZZO
+
+# --- Fill M37
+place:HEFEI   | promenade | rail=balustrade tree=ginkgo
+place:WUHU    | promenade | rail=iron tree=plane boats=JUNK_MOORED,HARBOUR_SAMPAN
+place:BENGBU  | riverside | rail=parapet tree=plane
+place:LUAN    | riverside | rail=balustrade tree=maple
+place:NANNING | promenade | rail=iron tree=palm
+place:LIUZHOU | riverside | rail=painted paint=2E6A58 tree=cherry

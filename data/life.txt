@@ -461,3 +461,9 @@ boat_launch | place:FORTALEZA | water | any | 0.08
 anglers | place:AHVAZ, place:ADANA, place:MERSIN | water | any | 0.08
 boat_launch | place:AHVAZ, place:MERSIN | water | any | 0.06
 cafe | place:IRBID | town | any | 0.10
+
+# --- Fill M37
+anglers | place:HEFEI, place:WUHU, place:BENGBU, place:LUAN, place:LIUZHOU | water | any | 0.07
+tea_picking | place:LUAN | field | spring, summer | 0.2
+washing_line | place:HUAINAN | town | warm | 0.06
+kites | place:ZHANGJIAKOU | town | any | 0.03

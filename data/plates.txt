@@ -1629,3 +1629,15 @@ code place:MERSIN | 33:900 01:60 34:40
 code place:GAZIANTEP | 27:920 34:40 63:40
 code place:DIYARBAKIR | 21:920 34:40 72:40
 code place:KAYSERI | 38:920 06:40 34:40
+
+# --- Fill M37
+code place:XINGTAI | 冀E:940 冀A:30 冀D:30
+code place:ZHANGJIAKOU | 冀G:940 冀A:30 冀H:30
+code place:HEFEI | 皖A:940 皖N:30 皖D:30
+code place:WUHU | 皖B:940 皖A:30 皖E:30
+code place:HUAINAN | 皖D:940 皖A:30 皖C:30
+code place:FUYANG | 皖K:940 皖A:30 皖S:30
+code place:BENGBU | 皖C:940 皖A:30 皖M:30
+code place:LUAN | 皖N:940 皖A:30 皖K:30
+code place:NANNING | 桂A:940 桂F:30 桂B:30
+code place:LIUZHOU | 桂B:940 桂A:30 桂C:30

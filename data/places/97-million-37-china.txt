@@ -3,7 +3,9 @@
 place XINGTAI | XINGTAI | CHINA | MORNING | HEBEI
     local 邢台
     town
-    land 7E9258 748850 88946A
+    land 847C4A 8E6A48 92885A
+    hills 14 6 8
+    ranges 7A5A46 8C92A2 11
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,13 +13,32 @@ place XINGTAI | XINGTAI | CHINA | MORNING | HEBEI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.006 30 180
+    c 7A8A9A
+    p PANEL_BLOCK 0.03 40 180
+    c C8C4BC
+    p BROADLEAF 0.035 3 40
+    c 5E8438
+    p POPLAR 0.02 3 40
+    c 6A8E40
+    p BOULDER 0.008 8 80
+    c A8603E
+    scatter BRICK_KILN 0.0006 30 90
+    scatter ELECTRIC_TRICYCLE 0.004 0.8 3
+    scatter TAI_CHI_GROUP 0.001 3 20
+    landmark FL_XINGTAI_QINGFENG_TOWER 24 36
+    once 3
+    landmark FL_XINGTAI_BAIQUAN_SPRING 16 28
+    once 3
+    landmark FL_XINGTAI_TAIHANG_CLIFF 80 130
+    once 4
 
 place ZHANGJIAKOU | ZHANGJIAKOU | CHINA | GOLDEN | HEBEI
     local 张家口
     town
-    land 7E9258 748850 88946A
+    land A8905C 96744C B49C68
+    hills 26 6 8
+    ranges 8A6E4E 9C9AA6 13
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -25,13 +46,37 @@ place ZHANGJIAKOU | ZHANGJIAKOU | CHINA | GOLDEN | HEBEI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.008 30 180
+    c 8A9AAA
+    p PANEL_BLOCK 0.025 40 180
+    c D4C4A8
+    p POPLAR 0.022 3 40
+    c 7A8E46
+    p PINE 0.006 3 40
+    c 33502E
+    p GRASS_TUFT 0.08 2 60
+    c BCA862
+    p BOULDER 0.008 6 80
+    c 9A8462
+    scatter ELECTRIC_TRICYCLE 0.002 0.8 3
+    scatter RED_LANTERN_LINE 0.0015 3 10
+    scatter PARKED_SCOOTERS 0.002 0.8 3
+    landmark FL_ZJK_DAJINGMEN_GATE 30 44
+    once 3
+    landmark FL_ZJK_QINGYUAN_TOWER 26 40
+    once 3
+    landmark FL_ZJK_SKI_HILL 90 130
+    once 3
+    landmark FL_ZJK_WIND_WHEELS 80 140
+    once 3
 
 place HEFEI | HEFEI | CHINA | NIGHT | ANHUI
     local 合肥
     town
-    land 7E9258 748850 88946A
+    land 66884A 70704A 7C9454
+    sea 0 1 -1.2
+    fresh
+    water 4E7458 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -39,13 +84,33 @@ place HEFEI | HEFEI | CHINA | NIGHT | ANHUI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
+    p GLASS_TOWER 0.04 30 180
+    c 5A8AB8
+    p PANEL_BLOCK 0.035 40 180
+    c E4E2DA
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 4A7E38
+    p PINE 0.012 3 40
+    c 2E5636
+    scatter LOTUS_POND 0.003 5 30
+    scatter TAI_CHI_GROUP 0.001 3 20
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    landmark FL_HEFEI_BAO_HALL 24 36
+    once 3
+    landmark FL_HEFEI_QINGFENG_PAVILION 36 56
+    once 4
+    landmark FL_HEFEI_SCIENCE_DOMES 34 52
+    once 3
 
 place WUHU | WUHU | CHINA | MORNING | ANHUI
     local 芜湖
     town
-    land 7E9258 748850 88946A
+    land 62864E 6E6C4E 789258
+    hills 8 6 8
+    ranges 56705A 92A4AE 4
+    sea 1 0 -2
+    fresh
+    water 8A8260 0.92
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -53,13 +118,33 @@ place WUHU | WUHU | CHINA | MORNING | ANHUI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.014 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.02 40 180
+    c C8C4BC
+    p BROADLEAF 0.035 3 40
+    c 5A8A3C
+    p REEDS 0.05 8 40
+    c A8A860
+    p BOAT 0.012 40 220
+    c 33424E C8B898
+    floating
+    scatter NOODLE_CART 0.001 0.8 4
+    scatter ELECTRIC_TRICYCLE 0.003 0.8 3
+    scatter RED_LANTERN_LINE 0.001 3 10
+    landmark FL_WUHU_ZHONGJIANG_PAGODA 22 34
+    once 4
+    landmark FL_WUHU_CUSTOMS_HOUSE 28 42
+    once 3
+    landmark FL_WUHU_RIVER_CATHEDRAL 34 50
+    once 3
 
 place HUAINAN | HUAINAN | CHINA | GOLDEN | ANHUI
     local 淮南
     town
-    land 7E9258 748850 88946A
+    land 6A7448 4E4A3E 76804E
+    hills 18 6 8
+    ranges 586452 8A94A0 7
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -67,13 +152,31 @@ place HUAINAN | HUAINAN | CHINA | GOLDEN | ANHUI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.008 30 180
+    c 6A7A8A
+    p PANEL_BLOCK 0.04 40 180
+    c B88874
+    p BROADLEAF 0.04 3 40
+    c 58763A
+    p PINE 0.01 3 40
+    c 33522E
+    p BOULDER 0.006 10 80
+    c 3A3A3C
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    scatter ELECTRIC_TRICYCLE 0.004 0.8 3
+    scatter STEAMER_BASKET_STALL 0.0015 0.8 4
+    landmark FL_HUAINAN_WINDING_TOWER 50 90
+    once 4
+    landmark FL_HUAINAN_SHUNGENG_PAVILION 46 70
+    once 3
+    landmark FL_HUAINAN_SHOUZHOU_GATE 24 36
+    once 3
 
 place FUYANG | FUYANG | CHINA | HAZE | ANHUI
     local 阜阳
     town
-    land 7E9258 748850 88946A
+    land C8AC50 A88448 D4B858
+    fields 0.75 DCB648 C8A040 86A83E
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -81,13 +184,33 @@ place FUYANG | FUYANG | CHINA | HAZE | ANHUI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.006 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.02 40 180
+    c D8C8A8
+    p POPLAR 0.035 5 60
+    c 6C9040
+    p BROADLEAF 0.015 3 40
+    c 66883A
+    scatter ELECTRIC_TRICYCLE 0.006 0.8 3
+    scatter NOODLE_CART 0.001 0.8 4
+    scatter TAI_CHI_GROUP 0.001 3 20
+    landmark FL_FUYANG_WENFENG_PAGODA 28 46
+    once 4
+    landmark FL_FUYANG_HUILAO_HALL 22 34
+    once 3
+    landmark FL_FUYANG_GRAIN_STORES 18 34
+    once 4
 
 place BENGBU | BENGBU | CHINA | NOON | ANHUI
     local 蚌埠
     town
-    land 7E9258 748850 88946A
+    land 74904C 7E6C48 8A9C58
+    hills 8 6 8
+    ranges 647254 92A0AA 5
+    sea 0 1 -2
+    fresh
+    water 6E8468 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -95,13 +218,36 @@ place BENGBU | BENGBU | CHINA | NOON | ANHUI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.014 30 180
+    c 7A9AAA
+    p PANEL_BLOCK 0.025 40 180
+    c E8E4D8
+    p BROADLEAF 0.04 3 40
+    c 62903C
+    p POPLAR 0.012 3 40
+    c 74984A
+    p BOAT 0.01 40 220
+    c 5A3A2E A8A49A
+    floating
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    scatter SKEWER_GRILL 0.001 0.8 4
+    scatter RED_LANTERN_LINE 0.003 3 10
+    landmark FL_BENGBU_HUAI_SLUICE 30 46
+    once 3
+    landmark FL_BENGBU_YU_TEMPLE 50 80
+    once 3
+    landmark FL_BENGBU_LANTERN_STAGE 16 26
+    once 3
 
 place LUAN | LU'AN | CHINA | DUSK | ANHUI
     local 六安
     town
-    land 7E9258 748850 88946A
+    land 4E7E36 6E6440 5E9040
+    hills 24 6 8
+    ranges 3A5E3C 6E8A9A 12
+    sea 1 0 -2
+    fresh
+    water 4C7C70 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -109,13 +255,36 @@ place LUAN | LU'AN | CHINA | DUSK | ANHUI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
+    p GLASS_TOWER 0.005 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.018 40 180
+    c C8C4BC
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 3A7430
+    p BAMBOO 0.035 3 40
+    c 72A03E
+    p PINE 0.02 3 40
+    c 24502E
+    p TEA_ROW 0.05 6 50
+    c 2E6A2C
+    scatter TEA_PLUCKERS 0.003 6 40
+    scatter BAMBOO_TEAHOUSE 0.001 6 24
+    scatter PARKED_SCOOTERS 0.002 0.8 3
+    landmark FL_LUAN_TWIN_PAGODAS 24 36
+    once 3
+    landmark FL_LUAN_TEA_HILL 46 70
+    once 4
+    landmark FL_LUAN_GAOTAO_TOMB 24 38
 
 place NANNING | NANNING | CHINA | MORNING | GUANGXI
     local 南宁
     town
-    land 7E9258 748850 88946A
+    land 3E8A34 9A5E3C 52983C
+    hills 14 6 8
+    ranges 2E6A38 7A9AAC 8
+    sea 1 0 -2
+    fresh
+    water 4E7A52 0.88
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -123,13 +292,37 @@ place NANNING | NANNING | CHINA | MORNING | GUANGXI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.035 30 180
+    c 5AA0B0
+    p PANEL_BLOCK 0.025 40 180
+    c E8ECE0
+    p BROADLEAF 0.06 3 40
+    c 2E7A2C
+    p PALM 0.03 3 40
+    c 3E8A34
+    p BANANA 0.012 6 40
+    c 5AA83C
+    p FLOWER_BUSH 0.03 2 20
+    c E03040
+    scatter PARKED_SCOOTERS 0.009 0.8 3
+    scatter NOODLE_CART 0.001 0.8 4
+    scatter LOTUS_POND 0.001 6 30
+    landmark FL_NANNING_LONGXIANG_PAGODA 50 80
+    once 4
+    landmark FL_NANNING_DRUM_MUSEUM 36 56
+    once 3
+    landmark FL_NANNING_YONG_BRIDGE 28 44
+    once 3
 
 place LIUZHOU | LIUZHOU | CHINA | GOLDEN | GUANGXI
     local 柳州
     town
-    land 7E9258 748850 88946A
+    land 4C8A40 8E6A44 5E9A48
+    hills 14 6 8
+    ranges 3A6A40 7A96A4 11
+    sea 0 1 -2.5
+    fresh
+    water 2E7A6A 0.92
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -137,5 +330,26 @@ place LIUZHOU | LIUZHOU | CHINA | GOLDEN | GUANGXI
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.022 30 180
+    c 6AA8C8
+    p PANEL_BLOCK 0.02 40 180
+    c F0EEE8
+    p KARST 0.035 30 320 0.8 1.4
+    c B4B0A0 3E7A32
+    p BROADLEAF 0.035 3 40
+    c 3A7A30
+    p BAMBOO 0.015 3 40
+    c 5A9A3A
+    p BOAT 0.006 40 200
+    c 8A2E20 E8D8A8
+    floating
+    scatter PARKED_SCOOTERS 0.005 0.8 3
+    scatter TAI_CHI_GROUP 0.001 3 20
+    scatter RED_LANTERN_LINE 0.001 3 10
+    landmark FL_LIUZHOU_WIND_RAIN_BRIDGE 26 40
+    once 3
+    landmark FL_LIUZHOU_DONGMEN_TOWER 24 36
+    once 3
+    landmark FL_LIUZHOU_YUFENG_HILL 40 70
+    once 4
+    landmark FL_LIUZHOU_LIU_HOU_TEMPLE 24 38
