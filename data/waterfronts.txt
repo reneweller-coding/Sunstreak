@@ -521,3 +521,9 @@ place:CIXI | riverside | rail=seawall tree=maple
 place:JIAXING | promenade | rail=iron tree=linden boats=LAKE_ROWBOAT,LAKE_ROWBOAT
 place:HUZHOU | promenade | rail=painted tree=ginkgo boats=HARBOUR_SAMPAN
 place:JINHUA | riverside | rail=balustrade tree=cherry
+
+# --- Fill M45
+place:CARDIFF        | promenade | wall=8E8676 coping=B8B0A0 rail=painted paint=E8E8E4 tree=none boats=ISLAND_SKIFF
+place:BELFAST        | riverside | wall=7A746A coping=9A948A rail=iron paint=26302C tree=linden
+place:NUUK           | harbour   | wall=6A665E coping=8A8680 rail=none tree=none boats=ISLAND_SKIFF
+place:PAPEETE        | promenade | wall=C8C0AC coping=E4DCC8 rail=painted paint=F0F0EA tree=palm boats=OUTRIGGER_CANOE,OUTRIGGER_CANOE,ISLAND_SKIFF
