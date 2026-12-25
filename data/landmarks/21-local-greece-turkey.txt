@@ -202,7 +202,7 @@ shape OTTOMAN_KONAK
     hip 0.6 5.2 0 4.6 6.4 1.8 1.2 A8502A
 
 shape CAVE_HOTEL
-    home region:TURKEY/CENTRAL ANATOLIA | 0.004 10 70
+    home region:TURKEY/CENTRAL ANATOLIA, -place:ANATOLIAN_STEPPE, -place:ANKARA, -place:KONYA | 0.004 10 70
     # A cave house of Cappadocia: rooms cut into a soft rock cone, arched doors and windows, a terrace before them.
     blob -3 4 0 6 8 7 E0C8A8 0.25
     spire -3 9 0 3 6 8 E0C8A8
@@ -288,7 +288,7 @@ shape T_PILLAR
     blob 0 0.1 0 3 0.2 3 C8B898 0.4
 
 shape LYCIAN_ROCK_TOMB
-    home region:TURKEY/MEDITERRANEAN, region:TURKEY/AEGEAN | 0.002 30 110
+    home region:TURKEY/MEDITERRANEAN, region:TURKEY/AEGEAN, -place:CUKUROVA, -place:ADANA, -place:MERSIN, -place:IZMIR | 0.002 30 110
     # Lycian rock tombs: temple fronts carved into a cliff face, columns and pediments in the stone.
     blob -6 8 0 6 10 14 C8B898 0.25
     box 0.2 6 -4 0.4 2.5 2 D8C8A8

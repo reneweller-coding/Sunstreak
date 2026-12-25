@@ -1396,27 +1396,3 @@ outfit region:LIBYA/GHAT | traditional | 75 | m | widerobe | turban:1.0 | bag:0.
 outfit region:LIBYA/GHAT | traditional | 60 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=16161E,2A1E3A,6A2A2A accent=16161E,8A2A2A head=16161E,2A2A4A
 outfit region:LIBYA/AL BAYDA | traditional | 35 | m | robe vest | fez:0.8 | bag:0.1 | top=E8E4D8,D8D0BC accent=2A2A30,4A3A2A head=8A1A1A,1E1A18
 outfit region:LIBYA/AL BAYDA | traditional | 30 | f | longdress shawl | headscarf:0.9 | bag:0.1 | top=8A2A6A,2A6A5A,A8382A accent=E8E4D8,D8B040 head=E8E4D8,8A2A3A
-
-# --- Fill R14
-outfit region:ALGERIA/BATNA | traditional | 40 | f | longdress sash shawl | headscarf:0.95 | bag:0.1 | top=1E1E2E,16285A,2A1A22 accent=C83A2A,E0E4E8 head=1E1E2E,C83A2A
-outfit region:ALGERIA/BATNA | traditional | 30 | m | robe | turban:0.8 | bag:0.1 | top=6A4A30,8A6A4A,E8E4D8 head=ECE8DC,E8D8A8
-outfit region:ALGERIA/BECHAR | traditional | 60 | m | widerobe | turban:0.95 | bag:0.1 | top=E8E4D8,2A5A8A,D8D0B8 head=F4F0E4,E8E4D8
-outfit region:ALGERIA/BECHAR | traditional | 45 | f | longdress | headscarf:1.0 | bag:0.1 | top=2A3A8A,8A2A2A,E8E4D8,2A2A30 head=E8E4D8,2A3A8A
-outfit region:ALGERIA/TLEMCEN | traditional | 20 | f | longdress | headscarf:1.0 | bag:0.1 | top=F6F4EE,F0EEE6 head=F6F4EE
-outfit region:ALGERIA/TLEMCEN | traditional | 20 | m | robe | kufi:0.6 fez:0.2 | bag:0.1 | top=E8E4D8,5A3A24,8A6A4A head=E8E4D8,8A1A1A
-outfit region:LIBYA/GHAT | traditional | 75 | m | widerobe | turban:1.0 | bag:0.1 | top=1E2A6A,24388A,E8E4D8,141A40 head=1A1E3A,24306A,ECE8DC
-outfit region:LIBYA/GHAT | traditional | 60 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=16161E,2A1E3A,6A2A2A accent=16161E,8A2A2A head=16161E,2A2A4A
-outfit region:LIBYA/AL BAYDA | traditional | 35 | m | robe vest | fez:0.8 | bag:0.1 | top=E8E4D8,D8D0BC accent=2A2A30,4A3A2A head=8A1A1A,1E1A18
-outfit region:LIBYA/AL BAYDA | traditional | 30 | f | longdress shawl | headscarf:0.9 | bag:0.1 | top=8A2A6A,2A6A5A,A8382A accent=E8E4D8,D8B040 head=E8E4D8,8A2A3A
-
-# --- Fill R14
-outfit region:ALGERIA/BATNA | traditional | 40 | f | longdress sash shawl | headscarf:0.95 | bag:0.1 | top=1E1E2E,16285A,2A1A22 accent=C83A2A,E0E4E8 head=1E1E2E,C83A2A
-outfit region:ALGERIA/BATNA | traditional | 30 | m | robe | turban:0.8 | bag:0.1 | top=6A4A30,8A6A4A,E8E4D8 head=ECE8DC,E8D8A8
-outfit region:ALGERIA/BECHAR | traditional | 60 | m | widerobe | turban:0.95 | bag:0.1 | top=E8E4D8,2A5A8A,D8D0B8 head=F4F0E4,E8E4D8
-outfit region:ALGERIA/BECHAR | traditional | 45 | f | longdress | headscarf:1.0 | bag:0.1 | top=2A3A8A,8A2A2A,E8E4D8,2A2A30 head=E8E4D8,2A3A8A
-outfit region:ALGERIA/TLEMCEN | traditional | 20 | f | longdress | headscarf:1.0 | bag:0.1 | top=F6F4EE,F0EEE6 head=F6F4EE
-outfit region:ALGERIA/TLEMCEN | traditional | 20 | m | robe | kufi:0.6 fez:0.2 | bag:0.1 | top=E8E4D8,5A3A24,8A6A4A head=E8E4D8,8A1A1A
-outfit region:LIBYA/GHAT | traditional | 75 | m | widerobe | turban:1.0 | bag:0.1 | top=1E2A6A,24388A,E8E4D8,141A40 head=1A1E3A,24306A,ECE8DC
-outfit region:LIBYA/GHAT | traditional | 60 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=16161E,2A1E3A,6A2A2A accent=16161E,8A2A2A head=16161E,2A2A4A
-outfit region:LIBYA/AL BAYDA | traditional | 35 | m | robe vest | fez:0.8 | bag:0.1 | top=E8E4D8,D8D0BC accent=2A2A30,4A3A2A head=8A1A1A,1E1A18
-outfit region:LIBYA/AL BAYDA | traditional | 30 | f | longdress shawl | headscarf:0.9 | bag:0.1 | top=8A2A6A,2A6A5A,A8382A accent=E8E4D8,D8B040 head=E8E4D8,8A2A3A
