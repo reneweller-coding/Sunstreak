@@ -1154,3 +1154,14 @@ tree      | place:SAN_FRANCISCO | PLANE*3 PALM
 tree      | place:NOVOSIBIRSK, place:VOLGOGRAD | POPLAR*2 LINDEN
 # --- Detail 8
 tree      | place:MEXICO_CITY | JACARANDA*4 PALM
+
+# --- Fill M02
+tree | place:SACRAMENTO | PLANE*3 PALM
+tree | place:STOCKTON | PLANE*2 PALM
+tree | place:FRESNO | PALM*2 PLANE
+tree | place:DENVER, place:SALT_LAKE_CITY | LINDEN*2 MAPLE
+tree | place:PORTLAND | MAPLE*2 CHERRY
+tree | place:EL_PASO, place:TUCSON | PALM
+tree | place:EDMONTON | POPLAR*2 LINDEN
+lamp | place:TUCSON, place:EL_PASO | PLAIN
+wires | place:PORTLAND | loose tram

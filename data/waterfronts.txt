@@ -279,3 +279,9 @@ place:NASSAU | harbour | rail=painted paint=F0A0A8 tree=palm boats=CANAL_SLOOP,P
 # Capitals T
 place:MANAGUA    | malecon | rail=painted paint=F0F0E8 tree=palm boats=PANGA_BOAT
 place:GEORGETOWN | canal   | wall=8A6A58 coping=E8E4D8 canal=20 tree=palm boats=GIANT_WATER_LILIES
+
+# --- Fill M02
+place:SACRAMENTO | riverside | rail=iron tree=plane
+place:STOCKTON | harbour | boats=FL_STK_HOUSEBOAT,CANAL_SLOOP
+place:PORTLAND | riverside | rail=iron tree=maple
+place:EDMONTON | riverside | rail=iron tree=linden

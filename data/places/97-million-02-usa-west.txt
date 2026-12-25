@@ -2,121 +2,209 @@
 
 place SACRAMENTO | SACRAMENTO | USA | HAZE | CALIFORNIA
     town
-    land 7E9258 748850 88946A
+    land 7E9258 8A8A50 A89A70
+    sea 1 0 -3
+    fresh
+    water 4E6A50
+    ranges 7A86A0 D8DCE6 3
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c E8DCC0 6A5A50
+    p GLASS_TOWER 0.008 70 220
+    c 8AA0B0
+    p BROADLEAF 0.12 3 40
+    c 5A8A3A
+    p PALM 0.02 3 30
+    scatter FAN_PALM_ROW 0.006 9 24
+    scatter FOOD_TRUCK_POD 0.002 9 18
+    landmark FL_SAC_STERNWHEELER 22 34
+    landmark FL_SAC_TOWER_BRIDGE 45 70
+    landmark FL_SAC_CAPITOL 34 48
+    landmark FL_SAC_CATHEDRAL 26 40
 
 place STOCKTON | STOCKTON | USA | NOON | CALIFORNIA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 8A9650 7E8A48 A89A68
+    sea 0 1 -3
+    fresh
+    water 4A5E48
+    drive 3 1.0 0.97 0
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.18 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.07 3 40
+    c 5A8A3A
+    p PALM 0.03 3 30
+    scatter WHITE_DRAWBRIDGE 0.002 40 90
+    scatter FAN_PALM_ROW 0.004 9 24
+    landmark FL_STK_BURNS_TOWER 40 70
+    landmark FL_STK_MOVIE_PALACE 16 24
+    landmark FL_STK_PORT_SHIP 40 70
 
 place FRESNO | FRESNO | USA | DUSK | CALIFORNIA
+    peak ridge 22 40 5 6A7498 F4F6FA 0.55
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 9A9658 8A8448 B8A070
+    ranges 6A78A0 E8ECF4 6
+    drive 3 1.0 0.98 0
+    bends 0.12 0.1 0.05
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    p ROW_HOUSES 0.18 4 40
+    c E8D8B8 A8603A
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 6A8A38
+    p PALM 0.07 3 30
+    scatter ALMOND_ORCHARD 0.008 30 90
+    scatter FAN_PALM_ROW 0.006 9 24
+    scatter FOOD_TRUCK_POD 0.002 9 18
+    scatter FL_FRS_VINE_TRAYS 0.006 30 80
+    landmark FL_FRS_WATER_TOWER 22 36
+    landmark FL_FRS_TOWER_THEATRE 20 32
+    landmark FL_FRS_TERRACOTTA_TOWER 50 80
 
 place DENVER | DENVER | USA | MORNING | COLORADO
-    peak ridge -8 40 7 6C6880 F4F6FA 0.65
+    peak massif -10 40 8 6C6880 F4F6FA 0.55
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 8A9458 90884E A89870
+    drive 4 1.2 0.97 0
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c A85A40 5A4A44
+    p GLASS_TOWER 0.016 70 220
+    c 6A8AA8
+    p BROADLEAF 0.06 3 40
+    c 5E8A40
+    p SPRUCE 0.03 6 50
+    scatter FOOD_TRUCK_POD 0.002 9 18
+    landmark FL_DEN_RED_ROCKS 70 110
+    landmark FL_DEN_CLOCK_TOWER 40 70
+    landmark FL_DEN_CAPITOL 36 52
+    landmark FL_DEN_BLUE_BEAR 14 20
 
 place SALT_LAKE_CITY | SALT LAKE CITY | USA | GOLDEN | UTAH
-    peak ridge 14 40 10 74687A F4F6FA 0.6
+    peak massif 14 40 12 74687A F4F6FA 0.55
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 9A9060 A8985E B8A880
+    ranges 7A6A7A F4F6FA 10
+    drive 4 1.0 0.97 0
+    bends 0.08 0.06 0.02
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.18 4 40
+    c C8A888 6A4A3E
+    p GLASS_TOWER 0.008 80 220
+    c 8098A8
+    p BROADLEAF 0.06 3 40
+    c 6A8A40
+    p SPRUCE 0.02 6 50
+    p POPLAR 0.02 8 60
+    landmark FL_SLC_GULL_COLUMN 14 20
+    landmark FL_SLC_TEMPLE 36 54
+    landmark FL_SLC_CAPITOL 55 85
+    landmark FL_SLC_CITY_COUNTY 36 56
 
 place PORTLAND | PORTLAND | USA | NIGHT | OREGON
     peak cone 14 10 7 6A7488 F4F6FA 0.35
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 4E7A40 46703C 5A8048
+    sea 1 0 -4
+    fresh
+    water 2E4A50
+    rain 0.2
+    drive 3 1.0 0.95 1
+    bends 0.3 0.3 0.15
+    lamps 28
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 7A4A3A 4A5A44
+    p GLASS_TOWER 0.01 80 220
+    c 6A8A90
+    p SPRUCE 0.09 6 80
+    p BROADLEAF 0.08 3 40
+    c 4A8038
+    scatter FOOD_TRUCK_POD 0.012 7 14
+    landmark FL_PDX_STEEL_BRIDGE 50 80
+    landmark FL_PDX_ST_JOHNS 70 100
+    landmark FL_PDX_STATION_CLOCK 24 36
 
 place EL_PASO | EL PASO | USA | DESERT | TEXAS
+    peak ridge 14 36 7 7A5040 F4F6FA 1
     town
     land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    verge C8A070
+    ranges 8A5A4A B8846A 9
+    hills 5 6 1
+    drive 4 1.1 0.99 1
+    bends 0.3 0.3 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.18 4 40
+    c D8B080 9A4A32
+    p GLASS_TOWER 0.005 80 220
+    c A89878
+    p CACTUS 0.05 8 50
+    p BOULDER 0.01 40 140
+    c A8704A 946040
+    p PALM 0.04 3 20
+    scatter CHOLLA_OCOTILLO 0.012 9 30
+    scatter FOOD_TRUCK_POD 0.002 9 18
+    scatter FL_ELP_ALLIGATORS 0.0015 7 12
+    landmark FL_ELP_STAR_MOUNTAIN 110 140
+    landmark FL_ELP_YSLETA 22 34
+    landmark FL_ELP_PLAZA_THEATRE 18 28
 
 place TUCSON | TUCSON | USA | DESERT | ARIZONA
     peak ridge 10 36 7 8A6A60 F4F6FA 1
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land C4985E B48A54 C8A878
+    verge C8A070
+    ranges 8A625A B89078 7
+    drive 3 1.0 0.99 1
+    bends 0.3 0.3 0.15
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.18 4 40
+    c D86A4A 8A4A30
+    p GLASS_TOWER 0.003 90 220
+    c B8A898
+    p CACTUS 0.11 5 50
+    p BOULDER 0.01 40 140
+    c B8704A A86040
+    p PALM 0.03 3 20
+    scatter ORGAN_PIPE_CACTUS 0.012 9 30
+    scatter CHOLLA_OCOTILLO 0.012 8 30
+    landmark FL_TUS_COURTHOUSE 28 40
+    landmark FL_TUS_SAN_XAVIER 30 46
+    landmark FL_TUS_A_MOUNTAIN 100 130
 
 place EDMONTON | EDMONTON | CANADA | HAZE | ALBERTA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 7A9248 6E8A44 8A9A58
+    sea 0 1 -8
+    fresh
+    water 5A6A58
+    hills 3 2 -4
+    drive 3 1.0 0.96 0
+    bends 0.3 0.3 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    p ROW_HOUSES 0.19 4 40
+    c 9A5A44 4A4A4E
+    p GLASS_TOWER 0.008 80 220
+    c 7090B0
+    p SPRUCE 0.08 8 80
+    p BIRCH 0.05 8 80
     p BROADLEAF 0.05 3 40
     c 5E9440
+    landmark FL_EDM_TALUS_DOME 10 16
+    landmark FL_EDM_HIGH_LEVEL 55 80
+    landmark FL_EDM_MUTTART 45 70
+    landmark FL_EDM_LEGISLATURE 36 54

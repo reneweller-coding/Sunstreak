@@ -464,3 +464,7 @@ SLABS    | place:ATHENS         | D8D2C4 ACA698 | size=0.6
 WAVES    | place:LISBON | E8E4D8 3A3A3E | size=0.9
 TILES    | place:BARCELONA | B8B4AC A8A49C | size=0.6
 SETTS    | place:MADRID, place:SANTIAGO | C0B8A8 A89E8C | size=0.5
+
+# --- Fill M02
+CONCRETE | place:EL_PASO, place:TUCSON | C8B094 A89478 | size=1.6
+BRICK | place:PORTLAND | 9A5A48 74463A | size=0.5
