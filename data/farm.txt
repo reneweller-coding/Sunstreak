@@ -189,7 +189,7 @@ HAY_STOOKS | fleet:EASTERN, country:ETHIOPIA, ROMANIA, POLAND, INDIA, NEPAL, PER
 HAY_RACKS | country:AUSTRIA, SWITZERLAND, NORWAY, SLOVENIA | 6-9 | meadow, alpine | 0.30 | scatter
 SCARECROW | fleet:EUROPE, fleet:EAST_ASIA, fleet:SOUTH_ASIA, fleet:BRITISH | 3-9 | any | 0.10 | scatter
 BIRD_NET | country:JAPAN, SOUTH KOREA, ITALY, FRANCE | 7-10 | rice_gold, strawberries, cherries, vines | 0.12 | scatter
-CENTER_PIVOT | country:SAUDI ARABIA, region:USA/NEBRASKA, KANSAS, IDAHO, COLORADO | 4-9 | any | 0.10 | scatter
+CENTER_PIVOT | country:SAUDI ARABIA, region:USA/NEBRASKA, KANSAS, IDAHO, COLORADO, -place:HEJAZ, -place:FARASAN | 4-9 | any | 0.10 | scatter
 BEEHIVE_BOXES | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:OCEANIA, country:TURKEY, ARGENTINA | 4-8 | rapeseed, lavender, sunflowers, apple_blossom, buckwheat, meadow | 0.30 | edge
 FRUIT_CRATES | fleet:EUROPE, fleet:NORTH_AMERICA, fleet:OCEANIA | 8-10 | apples, plums, peaches, orange | 0.40 | edge
 HONESTY_STALL | country:ENGLAND, SCOTLAND, WALES, NEW ZEALAND, SWITZERLAND, AUSTRIA, GERMANY, JAPAN | 5-10 | any | 0.05 | edge
@@ -342,3 +342,8 @@ MATS_RICE | place:BARIND | all | any | 0.08 | edge
 HERD_BUFFALO | place:AWADH | all | any | 0.08 | edge
 HERD_ZEBU | place:VIDARBHA, place:MALWA | all | any | 0.06 | edge
 MATS_CHILLI | place:MALWA, place:VIDARBHA | 1-4 | any | 0.08 | edge
+
+# --- Fill R11
+HERD_CAMELS | place:WESTERN_DESERT_IRAQ, place:HAIL | all | any | 0.06 | edge
+HERD_BUFFALO | place:EUPHRATES_PALMS | all | any | 0.06 | edge
+HERD_ZEBU | place:BATINAH, place:TIHAMA | all | any | 0.05 | edge

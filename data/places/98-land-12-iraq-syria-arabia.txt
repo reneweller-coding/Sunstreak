@@ -2,68 +2,148 @@
 
 place TABUK | TABUK | SAUDI ARABIA | DESERT | TABUK
     local تبوك
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land C87A50 B86842 D89A6A
+    verge C08058
+    ranges 9A4A38 C47A60 8
+    cliffs both 130 60 strata A84E32 D08A5A gap 0.6
+    hills 8 3 2
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    bends 0.35 0.3 0.15
+    fields 0.15
+    p SHRUB 0.07 3 90 0.4 0.8
     c 8A8A58
-    p ROCK 0.08 3 90
+    p ROCK 0.06 5 90 0.3 1.2
+    c A85838
+    p ADOBE 0.008 14 70
+    landmark FL_TAB_FLOWER_FARM 9 18
+    once 3
+    landmark FL_TAB_HISMA_BUTTE 55 120
+    once 5
+    landmark FL_TAB_NABATEAN_TOMBS 30 60
+    once 2
+    landmark FL_TAB_CASTLE 24 45
+    landmark FL_TAB_DISAH_PALMS 14 30
+    once 3
 
 place HAIL | HAIL | SAUDI ARABIA | GOLDEN | HAIL
     local حائل
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land CC9462 BA8254 DCA870
+    verge B88058
+    ranges 6A3A32 9A6458 13
+    hills 6 2 1
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    bends 0.3 0.25 0.1
+    fields 0.2
+    p ACACIA 0.02 9 110
+    p SHRUB 0.07 3 90 0.4 0.8
     c 8A8A58
-    p ROCK 0.08 3 90
+    p DATE_PALM 0.015 12 80
+    p ROCK 0.05 6 90 0.4 1.4
+    c 8A4A38
+    p ADOBE 0.01 14 70
+    landmark FL_HAI_GRANITE_PILE 14 35 1.8
+    once 4
+    landmark FL_HAI_COFFEE_HEARTH 7 11
+    once 2
+    landmark FL_HAI_JUBBAH_ROCKS 30 70
+    once 3
+    landmark FL_HAI_MUD_PALACE 40 75
+    once 2
+    landmark FL_HAI_ARIF_FORT 50 90
 
 place AL_AHSA | AL AHSA OASIS | SAUDI ARABIA | HAZE | EASTERN PROVINCE
     local الأحساء
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land BCA070 AC9062 6A8A40
+    verge C0A880
+    hills 2 0 0
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
-    c 8A8A58
+    bends 0.35 0.3 0.15
+    fields 0.55
+    p DATE_PALM 0.28 6 120
+    p PALM 0.04 10 120
+    p SHRUB 0.05 3 60 0.4 0.8
+    c 6A8A48
+    p ADOBE 0.016 12 60
+    landmark FL_AHS_DONKEY_CART 7 12
+    once 3
+    landmark FL_AHS_QARAH_ROCKS 24 55
+    once 4
+    landmark FL_AHS_QAISARIYA 20 35
+    once 2
+    landmark FL_AHS_IBRAHIM_PALACE 30 55
+    once 2
 
 place FARASAN | FARASAN ISLANDS | SAUDI ARABIA | NOON | JAZAN
     local فرسان
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    water 28B0B8
+    land E0D4B4 D4C6A4 ECE4CC
+    verge E8E0CC
+    hills 1 0 0
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.35 0.3 0.1
+    fields 0.02
+    p SHRUB 0.08 3 90 0.4 0.8
+    c 7A9058
+    p ROCK 0.06 5 70 0.2 0.7
+    c D0C4AC
+    p DATE_PALM 0.012 12 70
+    p ADOBE 0.012 14 60
+    p SAILBOAT 0.002 40 160
+    c F4F0E4 2A7AB0
+    floating
+    landmark FL_FAR_GAZELLES 9 20
+    once 4
+    landmark FL_FAR_RIFAI_HOUSE 16 28
+    once 3
+    landmark FL_FAR_NAJDI_MOSQUE 30 55
+    once 2
+    landmark FL_FAR_QASSAR_VILLAGE 18 40
+    once 2
 
 place TIHAMA | TIHAMA | YEMEN | HAZE | HODEIDAH
     local تهامة
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
+    land C8AC74 BA9C66 A89050
+    verge B89C6C
+    ranges 7A7A8A A8A8B8 6
+    hills 1 0 0
     drive 2 0.2 0.95 5
-    bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
+    bends 0.2 0.15 0.05
+    fields 0.55
+    p ACACIA 0.035 9 130
+    p PALM 0.035 9 120
+    p SHRUB 0.1 3 80 0.4 0.9
     c 8A8A50
+    p HUT 0.035 10 60
+    landmark FL_TIH_CAMEL_MILL 9 16
+    once 3
+    landmark FL_TIH_MARKET 8 16
+    once 2
+    landmark FL_TIH_ZABID_HOUSE 18 34
+    once 3
+    landmark FL_TIH_ZABID_MINARET 30 60
+    once 2
 
 place BATINAH | BATINAH COAST | OMAN | NOON | BATINAH
     local الباطنة
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    water 1E7AA0
+    land CCB488 BEA57A 6A8A44
+    verge D0BC94
+    ranges 6A5A62 9A8A92 15
+    hills 3 1 0
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.3 0.25 0.1
+    fields 0.4
+    p DATE_PALM 0.12 8 100
+    p PALM 0.03 10 100
+    p SHRUB 0.06 3 80 0.4 0.8
+    c 6A8A48
+    p ADOBE 0.022 12 60
+    landmark FL_BTN_BULL_GROUND 14 24
+    once 2
+    landmark FL_BTN_ROUND_TOWER 16 35
+    once 3
+    landmark FL_BTN_SOHAR_FORT 45 80
+    landmark FL_BTN_NAKHAL_FORT 60 100
+    once 2

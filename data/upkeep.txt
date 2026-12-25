@@ -171,3 +171,12 @@ fresh 85 | place:COLUMBUS, MINNEAPOLIS
 # --- Fill M04 / M06
 walls damp 0.25 | place:SAN_JUAN
 walls dust 0.2 | place:MCALLEN, place:OKLAHOMA_CITY
+
+# --- Fill R11
+walls dust 0.35 | place:WESTERN_DESERT_IRAQ, place:JAZIRA, place:TIHAMA
+walls damp 0.3 | place:SYRIAN_COAST_MOUNTAINS
+walls peel 0.25 | place:FARASAN, place:TIHAMA, place:EUPHRATES_PALMS
+walls dust 0.15 | place:HAURAN, place:HEJAZ, place:TABUK, place:HAIL
+fresh 85 | place:BATINAH, place:AL_AHSA
+cars 70 0.4 | place:WESTERN_DESERT_IRAQ, place:JAZIRA
+cars 15 0.15 | place:BATINAH, place:AL_AHSA

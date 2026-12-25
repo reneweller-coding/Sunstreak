@@ -527,3 +527,18 @@ place:NILGIRIS                     | terraces  | 20-60   | 20-40   | 0.70 | none
 place:AWADH                        | patchwork | 20-50   | 30-80   | 0.85 | bund
 place:KUMAON                       | terraces  | 15-45   | 10-25   | 0.60 | wall
 place:RAYALASEEMA                  | open      | 60-160  | 80-200  | 0.60 | track
+
+# --- Fill R11
+place:NINEVEH_PLAIN                | open      | 100-250 | 150-400 | 0.90 | track
+place:EUPHRATES_PALMS              | oasis     | 20-50   | 30-80   | 0.30 | bund
+place:WESTERN_DESERT_IRAQ          | open      | 60-160  | 80-200  | 0.10 | none
+place:JAZIRA                       | strips    | 60-140  | 300-600 | 0.95 | track
+place:SYRIAN_COAST_MOUNTAINS       | terraces  | 20-50   | 15-35   | 0.60 | wall
+place:HAURAN                       | patchwork | 30-70   | 60-140  | 0.80 | wall
+place:HEJAZ                        | terraces  | 15-40   | 10-30   | 0.30 | wall
+place:TABUK                        | pivot     | 300-600 | 300-600 | 0.25 | none
+place:HAIL                         | oasis     | 40-80   | 60-120  | 0.30 | wall
+place:AL_AHSA                      | oasis     | 15-35   | 20-50   | 0.45 | bund
+place:FARASAN                      | oasis     | 20-40   | 20-40   | 0.05 | wall
+place:TIHAMA                       | strips    | 30-60   | 100-220 | 0.70 | bund
+place:BATINAH                      | oasis     | 20-40   | 30-60   | 0.35 | wall

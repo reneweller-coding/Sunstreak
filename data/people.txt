@@ -1248,3 +1248,25 @@ outfit region:IRAQ/ERBIL | everyday | 18 | f | longdress | headscarf:0.6 | bag:0
 outfit region:KAZAKHSTAN/TURKISTAN | traditional | 22 | m | shirt trousers vest | kufi:0.85 | - | top=ECE8E0,8A9AAA,3A4A5A bottom=2A2A30 accent=1E2A22 head=1E2A22,161618
 outfit region:KAZAKHSTAN/TURKISTAN | traditional | 45 | f | longdress | headscarf:0.8 | bag:0.1 shopping:0.1 | top=C8302A,2A6A8A,8A2A6A,2E8A5A,E8A030 head=E8E4D8,E8C040,C83A6A
 outfit region:MONGOLIA/OVORKHANGAI | traditional | 45 | any | robe sash | hat:0.3 flatcap:0.2 | - | top=2A5A8A,6A2A2A,3A4A2A,4A3A5A,7A4A2A accent=E8B830,E86A20,3A8A5A head=2A2A30,6A4A2A
+
+# --- Fill R11
+outfit region:IRAQ/NINEVEH | traditional | 15 | m | jacket trousers sash | keffiyeh:0.6 turban:0.2 | - | top=6A6048,4A4A52,8A7A62 bottom=6A6048,3A3A3E accent=C8B890,8A2A2A head=C83A2A,F2F0E8
+outfit region:IRAQ/NINEVEH | traditional | 20 | f | longdress vest | turban:0.5 headscarf:0.3 | bag:0.1 | top=F2F0E8,8A2A3A,2A5A8A,6A2A6A accent=8A1A2A,1E1E3A,D8B040 head=F2F0E8,D8B040,E8E4D8
+outfit region:IRAQ/ANBAR | traditional | 70 | m | robe | keffiyeh:0.9 | - | top=ECE8DC,8A8A90,5A4A3A head=C83A2A,F2F0E8
+outfit region:IRAQ/ANBAR | traditional | 75 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=1E1E24,2A2458,4A1E3A accent=141418 head=141418
+outfit region:SYRIA/HASAKAH | traditional | 40 | m | jacket trousers sash | turban:0.45 keffiyeh:0.4 | - | top=6A6048,5A5A62,3A3A3E bottom=6A6048,3A3A3E accent=C8B890,B04030 head=2A2A30,C83A2A
+outfit region:SYRIA/HASAKAH | traditional | 55 | f | longdress vest | turban:0.4 headscarf:0.4 | bag:0.1 | top=D8286A,2A9AB8,7A30B0,2A8A5A,D87020 accent=1E1E3A,D8B040 head=E0B030,F0ECE4,8A1A3A
+outfit region:SYRIA/DARAA | traditional | 40 | m | jacket trousers | turban:0.5 keffiyeh:0.3 | - | top=1A1A20,2A2A30 bottom=1A1A1E head=FAF8F2
+outfit region:SYRIA/DARAA | traditional | 55 | f | longdress | headscarf:1.0 | bag:0.1 | top=141418,1E1E24,1A2040 head=FAF8F2,F4F2EA
+outfit region:SAUDI ARABIA/TABUK | traditional | 60 | m | robe coat | keffiyeh:0.95 | - | top=4A3428,5A4A3A,8A6A48 accent=2A1E16 head=C8382A,E8E4DC
+outfit region:SAUDI ARABIA/TABUK | traditional | 70 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=1E1E24 accent=8A2A2A head=141418
+outfit region:SAUDI ARABIA/HAIL | traditional | 75 | m | robe | keffiyeh:0.95 | - | top=ECE8DC,D8C8A8,5A4030 head=C8382A
+outfit region:SAUDI ARABIA/HAIL | traditional | 75 | f | longdress | headscarf:1.0 | bag:0.1 | top=141418,1E1E24 head=141418
+outfit region:SAUDI ARABIA/EASTERN PROVINCE | traditional | 65 | m | robe vest | keffiyeh:0.8 turban:0.15 | - | top=ECE8DC,F2F0E8 accent=6A4A2A,B08A40 head=C8382A,F4F2EA
+outfit region:SAUDI ARABIA/EASTERN PROVINCE | traditional | 70 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=141418,3A2A4A accent=C8A040 head=141418
+outfit region:SAUDI ARABIA/JAZAN | traditional | 70 | m | shirt wrap | turban:0.6 kufi:0.3 | - | top=ECE8DC,8AB8D0,F2F0E8 bottom=2A5A7A,5A3A3A,3A5A4A head=E8E4D8,C8A860
+outfit region:SAUDI ARABIA/JAZAN | traditional | 65 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=8A1E4A,1E5A6A,6A2A7A accent=D8B040 head=1E1E24,8A1E4A
+outfit region:YEMEN/HODEIDAH | traditional | 75 | m | shirt wrap | turban:0.45 straw:0.35 kufi:0.1 | - | top=D8C8A8,ECE8DC,8A9AA8 bottom=3A5A7A,5A3A2A,3A4A3A head=C8382A,D8BC70,E8E4D8
+outfit region:YEMEN/HODEIDAH | traditional | 80 | f | longdress | straw:0.6 headscarf:0.4 | basket:0.3 jar:0.15 | top=1E2A5A,1A1A20,8A2A2A,2A3A7A head=D8BC70,C8A858
+outfit region:OMAN/BATINAH | traditional | 75 | m | robe | kufi:0.7 turban:0.3 | - | top=ECE8DC,C8D8E8,D8C8A8 head=E8E4D8,6A9A8A,C8A860
+outfit region:OMAN/BATINAH | traditional | 65 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=8A2A6A,2A6A7A,C84A2A,1E1E24 accent=D8B040,2A8A8A head=1E1E24,8A2A6A

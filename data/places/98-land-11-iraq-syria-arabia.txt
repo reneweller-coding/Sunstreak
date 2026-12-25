@@ -2,75 +2,173 @@
 
 place NINEVEH_PLAIN | NINEVEH PLAIN | IRAQ | GOLDEN | NINEVEH
     local سهل نينوى
-    land 82A44E 769844 94AC58
+    land 90A04A A8A058 8A6A44
+    verge 9A7A50
+    ranges 7A7468 A89C88 9
     hills 2 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.15 0.05
+    fields 0.9
+    p OLIVE 0.05 9 90
+    p BROADLEAF 0.008 20 120
+    p ADOBE 0.025 12 70
+    p MOSQUE 0.001 45 160
+    landmark FL_NIN_GRAIN_TRAILER 8 14
+    once 3
+    landmark FL_NIN_OLIVE_PICKING 10 18
+    once 3
+    landmark FL_NIN_YAZIDI_DOMES 24 50
+    once 3
+    landmark FL_NIN_RABBAN_HORMIZD 80 130
+    once 2
+    landmark FL_NIN_GRAIN_SILO 60 110
 
 place EUPHRATES_PALMS | EUPHRATES PALMS | IRAQ | GOLDEN | ANBAR
     local الفرات
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    sea 0 1 -2
+    fresh
+    water 4A7A68 0.8
+    land C4AA78 B89C6A 7A8A48
+    verge B8A078
+    cliffs left 110 26 limestone D8C8A8 A89878 gap 0.4
+    hills 3 1 0
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    bends 0.4 0.35 0.1
+    fields 0.45
+    p DATE_PALM 0.16 6 80
+    p PALM 0.05 8 90
+    p REEDS 0.06 8 30
+    p SHRUB 0.04 3 60 0.4 0.8
     c 8A8A58
+    p ADOBE 0.02 12 60
+    p MOSQUE 0.001 45 160
+    landmark FL_EUP_NORIA 14 26
+    once 4
+    landmark FL_EUP_MASGOUF 7 11
+    once 2
+    landmark FL_EUP_ANAH_MINARET 30 60
+    once 2
+    landmark FL_EUP_BITUMEN_SPRING 14 30
+    once 2
 
 place WESTERN_DESERT_IRAQ | IRAQI WESTERN DESERT | IRAQ | DESERT | ANBAR
     local البادية
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    land C0A884 AE9672 D2C0A0
+    verge B8A488
+    hills 4 1 0
+    drive 2 0.15 0.94 5
+    bends 0.15 0.12 0.03
+    fields 0.02
+    p SHRUB 0.07 3 90 0.3 0.6
+    c 8E8C70
+    p ROCK 0.1 4 90 0.2 0.6
+    c A89274
+    p ADOBE 0.003 14 60
+    landmark FL_WDE_TRUFFLE_SELLER 6 10
+    once 3
+    landmark FL_WDE_WELL 9 18
+    once 3
+    landmark FL_WDE_REST_STOP 14 24
+    once 2
+    landmark FL_WDE_UKHAIDIR 70 120
+    landmark FL_WDE_BLACK_TENT 20 45
+    once 4
 
 place JAZIRA | JAZIRA | SYRIA | GOLDEN | HASAKAH
     local الجزيرة
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land B08A58 9A6C48 C8B470
+    verge A06A48
+    hills 1 0 0 0.3
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.15 0.1 0.02
+    fields 0.92
+    p BROADLEAF 0.008 16 120
+    c 5A8A38
+    p ADOBE 0.028 11 70
+    landmark FL_JAZ_COTTON_SACKS 7 12
+    once 3
+    landmark FL_JAZ_PUMP_POPLARS 10 20
+    once 3
+    landmark FL_JAZ_KHABUR_CHURCH 26 55
+    once 2
+    landmark FL_JAZ_TELL 60 110
+    once 3
+    landmark FL_JAZ_WHITE_SILO 40 80
+    once 2
 
 place SYRIAN_COAST_MOUNTAINS | SYRIAN COAST MOUNTAINS | SYRIA | MORNING | LATAKIA
     local جبال الساحل
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
-    drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    land 5E8A3C 4E7A34 8A8A5A
+    verge 8A7456
+    ranges 4A6A6A 8AA0B0 11
+    hills 40 20 10
+    drive 2 0.2 0.95 6
+    bends 0.65 0.6 0.55
+    fields 0.45
+    p PINE 0.08 12 140
+    p CYPRESS 0.02 12 90
+    p BROADLEAF 0.06 10 140
+    c 3E6A2E
+    p OLIVE 0.05 8 80
+    p ADOBE 0.025 12 60
+    landmark FL_SCM_ORANGE_STALL 6 10
+    once 2
+    landmark FL_SCM_WHITE_SHRINE 16 40
+    once 3
+    landmark FL_SCM_VILLAGE_CREST 45 90
+    once 3
+    landmark FL_SCM_SAFITA_TOWER 40 80
+    once 2
+    landmark FL_SCM_SALADIN_CASTLE 45 80
+    once 2
 
 place HAURAN | HAURAN | SYRIA | GOLDEN | DARAA
     local حوران
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land 7A4A34 683E2E B89458
+    verge 5A3428
+    ranges 5A4A52 8A7A82 8
+    hills 8 3 2
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    bends 0.35 0.3 0.2
+    fields 0.75
+    p OLIVE 0.02 9 80
+    p SHRUB 0.08 3 80 0.4 0.8
+    c 6E7A42
+    p ROCK 0.08 6 90 0.3 1.1
+    c 3A3230
+    p ADOBE 0.025 12 70
+    landmark FL_HAU_THRESHING 9 16
+    once 3
+    landmark FL_HAU_WOMEN_VEIL 6 10
+    once 2
+    landmark FL_HAU_NABATEAN_GATE 18 36
+    once 3
+    landmark FL_HAU_BOSRA_THEATRE 50 90
+    once 2
+    landmark FL_HAU_VOLCANO 80 140
+    once 3
 
 place HEJAZ | HEJAZ MOUNTAINS | SAUDI ARABIA | GOLDEN | MECCA
     local الحجاز
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land A08466 8E745A B49A78
+    verge 8A705A
+    ranges 5A4A48 8A7670 14
+    cliffs both 90 55 strata 6A584C 8A7264 gap 0.5
+    hills 34 18 10
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    bends 0.65 0.55 0.5
+    fields 0.2
+    p ACACIA 0.05 7 110
+    p SHRUB 0.1 3 80 0.4 0.9
+    c 6E7A48
+    p ROCK 0.08 6 90 0.4 1.4
+    c 6E5A4C
+    p ADOBE 0.015 14 70
+    landmark FL_HEJ_BABOONS 5 9
+    once 3
+    landmark FL_HEJ_WADI_ROCKS 16 40
+    once 3
+    landmark FL_HEJ_WATCHTOWER 24 60
+    once 3
+    landmark FL_HEJ_AIN_VILLAGE 50 90
+    once 2

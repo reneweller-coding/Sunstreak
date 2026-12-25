@@ -1,0 +1,1929 @@
+# Packages R11 and R12: thirteen regions of Iraq, Syria, Saudi Arabia, Yemen and Oman that stood as bare skeletons. A
+# village house each, what stands beside the road and the landmarks a traveller would name, as in peaceful years.
+
+# ---- Nineveh Plain ---------------------------------------------------------------------------------------------------
+
+shape FL_NIN_HOUSE
+    # A house of the plain: pale limestone rubble, a flat roof with a parapet, a doorway in a carved Mosul marble frame.
+    box 0 1.7 0 2.4 1.7 4.4 A
+    box 0 3.52 0 2.52 0.14 4.52 B
+    box 2.36 3.8 0 0.1 0.18 4.4 A
+    box -2.36 3.8 0 0.1 0.18 4.4 A
+    box 2.42 1.25 0 0.05 1.25 0.95 E8E4DA
+    box 2.48 1.1 0 0.02 1.1 0.62 3A5A6A
+    tri 2.49 2.2 -0.62 2.49 2.75 0 2.49 2.2 0.62 E8E4DA
+    casements 2.42 1.3 -4.0 0 1 2.4 1.0 2 1 0.7 1.0 E8E4DA lit 0.4 bar
+    casements 2.42 1.3 1.6 0 1 2.4 1.0 2 1 0.7 1.0 E8E4DA lit 0.4 bar
+    box -0.8 3.95 -2.2 0.55 0.3 0.55 9AA0A4
+    cyl 0.6 3.66 2.4 0.5 0.5 0.8 8 D8D4CC
+
+shape FL_NIN_OLIVE_PICKING
+    home place:NINEVEH_PLAIN | 0.008 8 22
+    # Olive harvest: an old tree over a spread sheet, a ladder in the crown, sacks of fruit and a picker.
+    box 0 0.03 0 2.2 0.03 2.6 4A6A8A
+    cyl 0 0 0 0.35 0.22 1.6 6 6A5A48
+    blob 0 2.6 0 1.9 1.4 2.0 6E8458 leafy
+    blob 0.5 3.2 -0.8 1.2 0.9 1.2 7E9468 leafy
+    tube 1.9 0 0.7 0.6 2.6 0.3 0.04 4 8A6A40
+    tube 1.9 0 1.2 0.6 2.6 0.8 0.04 4 8A6A40
+    repeat 3 0 0 0.6
+    blob 1.5 0.3 -1.9 0.28 0.34 0.26 B8A478 plain
+    person 1.6 0 -0.3 180 stand woman full longdress 7A2A3A hat turban F0ECE4 hand 0.9 1.8 -0.2
+
+shape FL_NIN_SOAP_STALL
+    home place:NINEVEH_PLAIN | 0.006 6 10 | stand
+    # Bashiqa's olive oil and soap: towers of pale green cakes, tins of oil and jars of pickled olives.
+    mirror
+    cyl -0.7 0 1.5 0.05 0.05 2.3 5 5A4A38
+    box -0.1 2.38 0 1.0 0.05 1.75 3A6A4A
+    box 0.1 0.45 0 0.5 0.45 1.4 8A6A44
+    repeat 4 0 0 0.45
+    box 0.15 1.12 -1.15 0.22 0.22 0.17 B8C078
+    repeat 3 0 0 0.45
+    box 0.15 1.5 -0.92 0.18 0.16 0.15 C8CC88
+    repeat 3 0 0 0.28
+    cyl 0.2 0.9 0.5 0.11 0.11 0.34 8 6A7A2A shiny
+    repeat 3 0 0 0.32
+    box 0.9 0.28 -0.4 0.13 0.28 0.14 C8A430 shiny
+    person -0.7 0 0.2 0 stand man top shirt D8D8D0 bottom trousers 3A3A40 hat keffiyeh C83A2A
+
+shape FL_NIN_GRAIN_TRAILER
+    home place:NINEVEH_PLAIN | 0.007 8 20
+    # A red tractor with a trailer heaped with wheat, the harvest of Iraq's bread basket.
+    car 0 0 2.4 0 tractor B0301C
+    box 0 1.05 -1.4 1.0 0.45 1.7 2A5A8A
+    mirrorx
+    tyre 1.0 0.55 -2.0 0.55 0.3
+    hip 0 1.5 -1.4 0.95 1.65 0.75 0.0 D8B45A
+    person -1.7 0 -1.4 0 stand man top shirt E8E4D8 bottom trousers 4A4A40 hat keffiyeh E8E4DC
+
+shape FL_NIN_STORKS
+    home place:NINEVEH_PLAIN | 0.005 14 50
+    # White storks walking the stubble of the plain.
+    animal stork -0.4 0 -1.6 30 walk
+    animal stork 0.8 0 0.3 -50 graze
+    animal stork -1.0 0 2.0 120 stand
+
+shape FL_NIN_BREAD_OVEN
+    home place:NINEVEH_PLAIN | 0.005 7 14
+    # A clay tannur in the yard: two women, the flat loaves stacked on a tray.
+    box -0.8 0.6 0 0.3 0.6 1.6 C8BCA0
+    cyl 0.2 0 -0.3 0.6 0.4 0.9 9 A87850
+    cyl 0.2 0.9 -0.3 0.25 0.25 0.04 8 2A1A12
+    blob 0.2 0.98 -0.3 0.18 0.1 0.18 E87828 glow
+    box 0.5 0.35 0.9 0.4 0.04 0.4 8A6A44
+    repeat 3 0 0.06 0
+    cyl 0.5 0.4 0.9 0.3 0.3 0.04 8 D8A860
+    person 1.0 0 -0.7 170 squat woman full longdress 2A5A6A hat turban E8E4D8
+    person 1.1 0 1.4 200 squat woman full longdress 8A2A5A hat scarf F0ECE4
+
+shape FL_NIN_YAZIDI_DOMES
+    # The white walled shrine of Bashiqa with its ribbed, pointed domes like rays of the sun.
+    box 0 -0.8 0 5 1.8 9 B8AC94
+    box 0 2.6 0 3.6 1.6 7.6 F0EADA
+    box 0 4.3 0 3.75 0.14 7.75 D8D0BC
+    mirror
+    box 0 5.2 4.2 1.8 0.8 1.8 F0EADA
+    mirror
+    cyl 0 6.0 4.2 1.7 1.0 2.4 14 F4F0E4
+    mirror
+    cyl 0 8.4 4.2 1.0 0.3 2.6 14 ECE6D6
+    mirror
+    spire 0 11.0 4.2 0.3 1.4 8 E0B030 shiny
+    mirror
+    ring 14 1.35
+    tube 0 6.0 4.2 -0.75 8.9 4.2 0.09 3 C8BCA4
+    box 0 5.4 0 2.4 1.0 1.8 F0EADA
+    cyl 0 6.4 0 2.0 1.2 3.0 16 F4F0E4
+    cyl 0 9.4 0 1.2 0.3 3.4 16 ECE6D6
+    spire 0 12.8 0 0.4 1.8 8 E0B030 shiny
+    box 3.62 2.2 0 0.04 1.2 0.9 6A5A48
+    tri 3.64 3.4 -0.9 3.64 4.0 0 3.64 3.4 0.9 D8C8A0
+
+shape FL_NIN_RABBAN_HORMIZD
+    # Rabban Hormizd above Alqosh: monastery walls and arches set high against a broken limestone cliff.
+    blob -9 6 -10 7 12 9 B09A74 lumpy 0.5
+    blob -11 10 1 8 16 9 A89270 lumpy 0.45
+    blob -9 7 12 7 12 8 B8A27C lumpy 0.55
+    box -5 3 0 4.5 3.5 13 A89472
+    box -2 9 -3 2.6 3 7 D8C49C
+    box -2 12.15 -3 2.8 0.18 7.2 B8A47C
+    box -2 8 8 2.2 2 4 CCB890
+    repeat 5 0 0 2.6
+    box 0.62 9.2 -8.2 0.05 1.1 0.55 4A3424
+    repeat 5 0 0 2.6
+    tri 0.66 10.3 -8.75 0.66 10.95 -8.2 0.66 10.3 -7.65 4A3424
+    box -3 13.6 1 1.4 1.3 1.6 D8C49C
+    dome -3 14.9 1 1.3 1.1 C8B48C
+    box -3 16.4 1 0.06 0.5 0.06 6A5A48
+    casements 0.22 7.4 5 0 1 6 1.0 3 1 0.6 0.9 4A3424
+
+shape FL_NIN_GRAIN_SILO
+    # The grain silo of the plain: a row of tall pale cylinders and the elevator tower.
+    repeat 5 0 0 5.4
+    cyl 0 -1 -11 2.6 2.6 17 12 D8D4C8
+    repeat 5 0 0 5.4
+    dome 0 16 -11 2.6 1.0 B8B4A8
+    box 0 10 16 2.6 11 2.2 C8C4B8
+    box 0 21.5 16 3.0 0.5 2.6 8A8478
+    tube 0 21 14 0 17.2 -11 0.5 5 9A9488
+    casements 2.62 12 14.4 0 1 3.2 6 1 3 1.2 1.0 3A3A40
+
+# ---- Euphrates Palms -------------------------------------------------------------------------------------------------
+
+shape FL_EUP_HOUSE
+    # A river house of Anbar: thick mud-plastered stone, a flat roof on palm beams, a shaded upper loggia to the breeze.
+    box 0 1.5 0 2.4 1.5 4.6 A
+    box 0 3.1 0 2.55 0.1 4.75 B
+    repeat 9 0 0 1.05
+    box 2.43 2.85 -4.2 0.09 0.07 0.07 6A4A2A
+    box -0.9 4.2 0 1.4 1.0 4.4 A
+    repeat 5 0 0 1.9
+    cyl 2.2 3.2 -3.8 0.09 0.09 2.0 6 7A5A38
+    box 0.7 5.3 0 1.8 0.09 4.6 8A7048
+    box 2.42 1.1 1.2 0.03 1.1 0.6 4A2A18
+    casements 2.42 1.2 -3.8 0 1 3.6 1.0 2 1 0.7 0.9 3A2A1A lit 0.4 bar
+    casements 0.52 3.7 -3.8 0 1 7.6 1.0 4 1 0.7 0.9 3A2A1A lit 0.3
+
+shape FL_EUP_MASGOUF
+    home place:EUPHRATES_PALMS | 0.008 7 14 | stand
+    # Masgouf by the river: split carp on stakes round a tamarisk wood fire.
+    cyl 0 0 0 1.0 1.0 0.08 12 6A5A48
+    spire 0 0.05 0 0.35 0.6 7 F08020 glow
+    blob 0 0.12 0 0.55 0.12 0.55 3A2A20 plain
+    ring 7 0.95
+    tube 0 0 0 -0.14 1.15 0 0.025 4 6A4A2A
+    ring 7 0.86
+    blob 0 0.75 0 0.07 0.34 0.2 D89848 plain
+    ring 7 0.86
+    blob -0.05 0.75 0 0.05 0.22 0.11 F0D8A8 plain
+    box -1.8 0.4 1.4 0.4 0.4 0.7 2A6A9A
+    person -1.7 0 -0.9 0 squat man full robe E8E4D8 hat keffiyeh C83A2A
+
+shape FL_EUP_QUFFA
+    home place:EUPHRATES_PALMS | 0.005 6 20
+    # A quffa: the round river boat of woven reed blackened with Hit's bitumen, hauled up to dry.
+    cyl 0 0 0 1.0 1.45 0.85 14 181614
+    halo 0 0.85 0 1.45 0.08 14 6A4A2A
+    cyl 0 0.8 0 1.3 1.3 0.04 14 3A2E24
+    tube 0.3 0.9 -0.4 1.9 1.2 1.3 0.035 4 8A6A40
+    cyl -0.3 0 2.1 0.75 1.05 0.55 12 201C1A
+    halo -0.3 0.55 2.1 1.05 0.06 12 6A4A2A
+    person 1.8 0 -0.6 180 stand man full robe 8A8A90 hat keffiyeh E8E4DC
+
+shape FL_EUP_DATE_SACKS
+    home place:EUPHRATES_PALMS | 0.007 6 10 | stand
+    # Dates sold from the grove: pressed sacks, round baskets heaped brown and amber, bunches hung from a pole.
+    mirror
+    cyl -0.5 0 1.6 0.05 0.05 2.2 5 6A4A2A
+    box -0.5 2.2 0 0.05 0.05 1.6 6A4A2A
+    repeat 6 0 0 0.52
+    blob -0.5 1.75 -1.3 0.16 0.38 0.16 C8781E plain
+    repeat 3 0 0 0.9
+    cyl 0.4 0 -0.9 0.35 0.45 0.45 10 A8884A
+    repeat 3 0 0 0.9
+    blob 0.4 0.48 -0.9 0.4 0.2 0.4 5A2A14 plain
+    person -1.1 0 0 0 ground man full robe ECE8DC hat keffiyeh C83A2A
+
+shape FL_EUP_PUMP
+    home place:EUPHRATES_PALMS | 0.006 9 20
+    # A diesel pump at the channel: a thick pipe gushing water into an earth ditch between the gardens.
+    box 0 0.05 2.0 0.5 0.06 2.6 4A8A8A water
+    mirrorx
+    box 0.65 0.14 2.0 0.15 0.14 2.6 8A6A48
+    box -0.2 0.55 -1.6 0.5 0.45 0.65 2A6A4A
+    cyl -0.2 1.0 -1.9 0.07 0.07 0.7 6 2A2A2A
+    tube 0 0.8 -1.1 0 0.95 -0.3 0.16 8 3A6A9A
+    tube 0 0.95 -0.3 0 0.2 0.3 0.12 6 A8D0E0 water
+    box -0.2 0.06 -1.6 0.8 0.06 0.9 8A8478
+    animal egret 0.9 0.28 2.6 -90 stand
+
+shape FL_EUP_BUFFALO_REEDS
+    home place:EUPHRATES_PALMS | 0.005 7 25
+    # Reeds and a buffalo standing in the shallow back water.
+    box 0 0.03 0 2.4 0.03 3.0 5A7A6A water
+    repeat 7 0.1 0 0.45
+    cyl -1.9 0 -1.6 0.12 0.02 2.2 4 A89850
+    repeat 6 0.05 0 0.5
+    cyl -1.4 0 -1.2 0.1 0.02 1.7 4 7A8A40
+    animal buffalo 0.2 -0.35 0.4 20 stand
+    animal egret 0.9 0 -1.8 -40 stand
+
+shape FL_EUP_NORIA
+    # The wooden water wheel of Hit: clay pots on the rim lift the river into a stone channel on arches.
+    box 0 -1.5 0 3.5 1.7 9 4A8080 water
+    mirror
+    box 0 2.2 6.4 1.4 4.2 0.9 A89674
+    at 0 6 0
+    part turn 0 0 0 1 0 0 3
+    vring 16 0
+    tube 0 0 0 0 5.6 0 0.1 4 6A4A2A
+    vring 24 5.6
+    box 0 0 0 0.45 0.14 0.75 7A5A34
+    vring 16 5.95
+    box 0.55 0 0 0.16 0.3 0.2 B06A3A
+    vring 24 4.6
+    box 0 0 0 0.1 0.1 0.64 8A6A40
+    end
+    at 0 0 0
+    tube -0.7 6 -6.4 -0.7 6 6.4 0.22 8 4A3420
+    repeat 5 0 0 3.2
+    box -2.4 5.2 8.4 0.7 6.2 0.45 B4A27E
+    box -2.4 11.6 14.8 0.85 0.25 7.4 A8946E
+    repeat 4 0 0 3.2
+    arch -2.4 9.6 10 3.0 1.8 0.3 6 A8946E
+
+shape FL_EUP_ANAH_MINARET
+    # The minaret of Anah: an eight-sided shaft in tiers of little blind niches, a small dome on top.
+    box 0 0.2 0 3.2 1.2 3.2 B89C70
+    cyl 0 1.4 0 2.4 1.75 22 8 D0B488
+    ring 8 2.2
+    box 0 5 0 0.08 0.85 0.4 6A5034
+    ring 8 2.08 22
+    box 0 8.6 0 0.08 0.85 0.38 6A5034
+    ring 8 1.95
+    box 0 12.2 0 0.08 0.85 0.36 6A5034
+    ring 8 1.83 22
+    box 0 15.8 0 0.08 0.8 0.34 6A5034
+    ring 8 1.71
+    box 0 19.4 0 0.08 0.8 0.32 6A5034
+    cyl 0 23.4 0 2.2 2.2 0.4 8 B89C70
+    cyl 0 23.8 0 1.3 1.2 2.4 8 D0B488
+    dome 0 26.2 0 1.35 1.6 C0A478
+
+shape FL_EUP_BITUMEN_SPRING
+    # The tar springs of Hit: black pools steaming among pale crusted rock.
+    box 0 -0.1 0 6 0.2 9 C8BCA0
+    cyl 0.5 0.08 -2 3.0 3.0 0.06 14 121010 shiny
+    cyl -1 0.09 4 2.0 2.0 0.06 12 181412 shiny
+    blob -4 0.6 -6 2.0 1.6 2.4 B8A888 lumpy 0.6
+    blob -4.5 0.9 1 1.8 2.0 2.6 A89878 lumpy 0.65
+    blob -3.5 0.5 7 1.6 1.3 2.0 C0B090 lumpy 0.55
+    blob 3.6 0.3 1.5 0.9 0.7 1.2 D0C4A8 lumpy 0.5
+    blob 0.2 1.3 -2 0.5 0.8 0.5 E8E8E4 lumpy 0.7 plain
+    blob -0.3 2.7 -1.6 0.7 0.7 0.7 ECECE8 lumpy 0.8 plain
+    blob -1.1 1.4 4.2 0.45 0.7 0.45 E8E8E4 lumpy 0.7 plain
+
+# ---- Iraqi Western Desert --------------------------------------------------------------------------------------------
+
+shape FL_WDE_HOUSE
+    # A desert post house: low walls of pale gypsum block, a flat roof, a water tank on legs and a shaded bench.
+    box -0.4 1.45 0 2.2 1.45 4.2 A
+    box -0.4 3.0 0 2.32 0.12 4.32 B
+    box 2.5 2.45 0 0.75 0.06 4.2 8A7458
+    mirror
+    cyl 3.1 0 3.9 0.08 0.08 2.45 5 6A5A44
+    box 1.84 1.05 -0.6 0.03 1.05 0.55 2A5A7A
+    casements 1.82 1.2 0.8 0 1 3.2 0.9 2 1 0.8 0.8 2A5A7A lit 0.4 bar
+    mirrorx
+    cyl -0.9 3.1 -2.5 0.06 0.06 0.7 4 5A5A5A
+    cyl -0.4 3.7 -2.5 0.75 0.75 1.2 10 D8D4C8
+    box 2.3 0.22 -2.8 0.35 0.22 1.0 9A8868
+
+shape FL_WDE_TRUFFLE_SELLER
+    home place:WESTERN_DESERT_IRAQ | 0.008 6 10 | stand
+    # Kamaa, the desert truffle of spring: brown knobs heaped on sacks at the road, a pickup behind.
+    box 0 0.03 0 0.9 0.03 1.8 A89468
+    repeat 3 0 0 1.1
+    blob 0.2 0.25 -1.1 0.45 0.3 0.45 A88458 lumpy 0.6 plain
+    repeat 4 0 0 0.75
+    blob 0.55 0.16 -1.2 0.18 0.15 0.18 C8A474 lumpy 0.5 plain
+    car -2.4 0 0.5 0 pickup E8E4DC
+    person -0.7 0 -0.4 0 squat man full robe 4A4A40 hat keffiyeh C83A2A
+    person -0.6 0 1.6 -20 stand man full robe 5A5048 hat keffiyeh E8E4DC hand 0.3 1.6 1.4
+
+shape FL_WDE_BLACK_TENT
+    home place:WESTERN_DESERT_IRAQ | 0.007 16 50
+    # A black goat-hair tent, long and low, its front open, a fire with a blackened pot before it.
+    quad -2.4 1.3 -4.5 -2.4 1.3 4.5 0 2.3 4.2 0 2.3 -4.2 242020
+    quad 0 2.3 -4.2 0 2.3 4.2 2.0 1.7 4.6 2.0 1.7 -4.6 2E2826
+    quad -2.4 1.3 4.5 -2.4 1.3 -4.5 -2.6 0 -4.6 -2.6 0 4.6 1E1A1A
+    mirror
+    quad -2.4 1.3 4.4 0 2.3 4.2 0.2 0 4.3 -2.5 0 4.5 2A2422
+    repeat 4 0 0 2.9
+    cyl 1.95 0 -4.35 0.05 0.05 1.7 4 6A5A44
+    box -0.6 0.25 -1.8 0.7 0.25 1.0 8A2A24
+    box -1.2 0.55 -1.8 0.15 0.3 1.0 C8A050
+    cyl 3.2 0 0.8 0.25 0.3 0.35 7 1A1816
+    spire 3.2 0.02 1.4 0.2 0.35 6 F08820 glow
+    person 0.3 0 1.8 0 cross man full robe ECE8DC hat keffiyeh C83A2A
+
+shape FL_WDE_TANKER
+    home place:WESTERN_DESERT_IRAQ | 0.006 10 26
+    # The water tanker that serves the flocks: a small lorry with a round tank filling iron troughs.
+    bonnet 0 1.1 2.3 0.9 0.55 0.6 2A6A9A
+    cabfront 0 1.55 1.2 1.05 0.85 0.65 2A6A9A windows
+    headlamps 0 1.0 2.93 0.65
+    taillamps 0 0.9 -2.82 0.7
+    box 0 0.8 -0.4 0.75 0.14 2.3 2A2A2A
+    tube 0 1.65 0.2 0 1.65 -2.6 0.8 12 C8C4B8 shiny
+    mirrorx
+    tyre 1.0 0.5 2.0 0.5 0.3
+    mirrorx
+    tyre 1.0 0.5 -1.7 0.5 0.45
+    repeat 3 0 0 1.9
+    box 2.4 0.3 -3.0 0.35 0.2 0.85 7A7A80
+    animal whitesheep 3.2 0 -2.9 -90 graze
+    animal brownsheep 3.3 0 -0.9 -90 graze
+    animal whitesheep 1.6 0 1.2 90 graze
+
+shape FL_WDE_CAMELS
+    home place:WESTERN_DESERT_IRAQ | 0.006 12 45 | free
+    # Camels of the badia, one kneeling, among grey thorn.
+    animal camel -0.6 0 -2.6 20 stand
+    animal camel 0.8 0 0.6 -30 graze
+    animal camel -1.4 0 3.2 60 lie
+    blob 1.8 0.3 -1.8 0.7 0.4 0.7 8A8A58 lumpy 0.6
+
+shape FL_WDE_DESERT_FOX
+    home place:WESTERN_DESERT_IRAQ | 0.004 8 30 | free
+    # A desert fox by its mound and sandgrouse on the stones.
+    blob -1.0 0.2 -1.0 1.3 0.5 1.5 B8985E lumpy 0.4
+    animal fox -0.8 0.55 -1.0 40 stand coat D8B47A scale 0.9
+    animal pigeon 1.0 0 0.9 30 graze coat B09468
+    animal pigeon 0.5 0 1.6 -60 stand coat A88C60
+    animal pigeon 1.4 0 1.8 100 graze coat B89C70
+
+shape FL_WDE_UKHAIDIR
+    # The fortress of Ukhaidir: a long high wall of rubble and gypsum with half-round towers and blind arches.
+    box -4 3.8 0 3.0 4.8 28 C0A47A
+    repeat 8 0 0 8
+    cyl -0.9 -1 -28 1.9 1.75 11 10 C8AC80
+    repeat 8 0 0 8
+    cyl -0.9 10 -28 1.9 1.9 0.6 10 A88E66
+    repeat 14 0 0 4
+    box -0.96 4.6 -26 0.05 2.6 1.0 8A7050
+    repeat 14 0 0 4
+    tri -0.93 7.2 -27 -0.93 8.3 -26 -0.93 7.2 -25 8A7050
+    merlons -1.2 8.7 -28 -1.2 8.7 28 0.25 C0A47A
+    box 0.3 4.5 0 1.6 5.5 4.2 C8AC80
+    box 1.92 2.6 0 0.03 2.6 1.7 4A3828
+    tri 1.93 5.2 -1.7 1.93 6.8 0 1.93 5.2 1.7 4A3828
+
+shape FL_WDE_REST_STOP
+    # A lorry drivers' rest house on the long road: a flat hall with a porch, rows of red chairs, tall tank and lamp.
+    box -4 1.8 0 3 1.8 9 E8E0CC
+    box -4 3.75 0 3.15 0.16 9.15 9A4A34
+    box 0.6 3.0 0 1.6 0.07 9 3A6A8A
+    repeat 6 0 0 3.5
+    cyl 2.0 0 -8.8 0.08 0.08 3.0 5 8A8A8A
+    casements -0.98 1.6 -8 0 1 16 1.6 6 1 1.4 1.4 3A6A8A lit 0.6 bar
+    repeat 6 0 0 2.4
+    box 0.6 0.45 -6.6 0.28 0.05 0.28 C8322A
+    repeat 6 0 0 2.4
+    box 0.35 0.8 -6.6 0.04 0.35 0.28 C8322A
+    mirrorx
+    cyl -5.3 0 11 0.1 0.1 6 4 6A6A6A
+    cyl -5 6 11 1.6 1.6 2.4 12 D8D4C8
+    person 0.9 0 1.6 90 sit man full robe 8A8A90 hat keffiyeh E8E4DC
+    person 0.9 0 4.0 -90 sit man top shirt 3A5A6A bottom trousers 2A2A30
+
+shape FL_WDE_WELL
+    # A deep desert well: a stone ring, a windlass frame, long troughs and the flock crowding round.
+    cyl 0 -0.2 0 1.8 1.6 1.4 12 B4A07C
+    cyl 0 1.1 0 1.2 1.2 0.12 12 1A2A2A
+    mirror
+    box 0 2.0 1.7 0.14 1.6 0.14 6A5034
+    tube 0 3.5 -1.7 0 3.5 1.7 0.12 6 6A5034
+    tube 0 3.45 0 0 1.4 0 0.03 4 A89870
+    box 3.0 0.35 0 0.5 0.3 3.5 9A8A6A
+    box 3.0 0.66 0 0.38 0.02 3.3 4A8A8A water
+    animal brownsheep 4.3 0 -2.2 180 graze
+    animal whitesheep 4.3 0 -0.6 180 graze
+    animal whitesheep 4.4 0 1.1 180 graze
+    animal goat 1.8 0 3.2 160 stand coat 2A2422
+    animal camel -2.6 0 -3.0 40 stand
+    person 0.4 0 2.6 -90 stand man full robe 6A5A48 hat keffiyeh C83A2A
+
+# ---- Jazira ----------------------------------------------------------------------------------------------------------
+
+shape FL_JAZ_HOUSE
+    # A Jazira farm house: long and low, straw-tempered mud plaster, poplar pole ends, a sleeping platform on stilts.
+    box 0 1.4 -0.8 2.0 1.4 4.6 A
+    box 0 2.9 -0.8 2.12 0.14 4.72 B
+    repeat 10 0 0 0.95
+    tube 1.8 2.62 -5.1 2.1 2.62 -5.1 0.07 4 8A7048
+    box 2.02 1.0 -0.8 0.03 1.0 0.5 2A6A8A
+    casements 2.02 1.2 -5.0 0 1 3.2 0.9 2 1 0.6 0.7 2A6A8A lit 0.4 bar
+    casements 2.02 1.2 0.4 0 1 3.0 0.9 2 1 0.6 0.7 2A6A8A lit 0.4 bar
+    box 0.9 1.15 5.2 1.1 0.08 1.2 7A5A38
+    mirrorx
+    cyl -0.1 0 4.15 0.06 0.06 1.15 4 7A5A38
+    mirrorx
+    cyl -0.1 0 6.25 0.06 0.06 1.15 4 7A5A38
+    box 0.9 1.33 5.2 0.9 0.1 1.0 B8382A
+
+shape FL_JAZ_COTTON_SACKS
+    home place:JAZIRA | 0.008 7 16
+    # The cotton harvest: enormous stuffed sacks in a row, pickers in bright dresses filling one.
+    repeat 4 0 0 1.3
+    blob -0.6 0.75 -2.2 0.6 0.85 0.55 ECE4D0 plain
+    blob 0.7 0.3 1.4 0.9 0.5 1.0 F8F6EE plain
+    person 1.7 0 0.6 140 bend woman full longdress C8285A hat turban 2A2A40
+    person 1.6 0 2.5 220 bend woman full longdress 2A8A5A hat scarf E8B030
+    person 0.4 0 3.2 -90 stand woman full longdress 6A2A8A hat turban E8E4D8 carry bundle
+
+shape FL_JAZ_GRAIN_STACK
+    home place:JAZIRA | 0.007 14 40
+    # Wheat in the open: a long rampart of grain sacks under a weighted tarpaulin.
+    box 0 0.9 0 1.6 0.9 5.0 B8A070
+    repeat 8 0 0 1.25
+    box 1.62 0.45 -4.4 0.12 0.22 0.55 C8B080
+    repeat 8 0 0 1.25
+    box 1.62 1.0 -3.9 0.12 0.22 0.55 A89060
+    gable 0 1.8 0 1.75 5.1 0.8 0.1 2A5A7A 2A5A7A
+    car 3.2 0 -3.5 8 tractor 2A6A3A
+
+shape FL_JAZ_SHEEP_DRIVE
+    home place:JAZIRA | 0.006 8 24 | free
+    # A shepherd on a donkey with fat-tailed sheep over the stubble.
+    animal donkey -0.4 0 -2.6 0 walk coat 8A8078
+    person -0.4 0 -2.6 0 ride man full robe 5A5A68 hat keffiyeh C83A2A seat 1.0
+    animal whitesheep 0.6 0 -0.4 0 walk coat E8E0CC
+    animal brownsheep -0.7 0 0.3 10 graze coat 7A5030
+    animal whitesheep 0.2 0 1.5 -15 walk coat E0D8C4
+    animal brownsheep 1.0 0 2.4 20 walk coat 8A5A34
+    animal dog 1.5 0 -1.6 30 run coat C8A468
+
+shape FL_JAZ_PUMP_POPLARS
+    home place:JAZIRA | 0.006 10 24
+    # A row of slim poplars along a concrete irrigation canal.
+    box 1.4 0.3 0 0.6 0.3 7 B8B4A8
+    box 1.4 0.62 0 0.42 0.02 6.9 4A8A8A water
+    repeat 6 0 0 2.5
+    cyl -0.6 0 -6.2 0.14 0.08 3 5 8A8478
+    repeat 6 0 0 2.5
+    blob -0.6 5.4 -6.2 0.75 3.4 0.75 5A8A38 leafy
+
+shape FL_JAZ_BUS_WOMEN
+    home place:JAZIRA | 0.005 6 10
+    # Waiting at the lay-by in festive Kurdish and Assyrian dress: long bright gowns, sashes, sequinned vests.
+    box 0 0.25 0 0.3 0.25 1.4 8A8478
+    person 0.6 0 -1.0 0 stand woman full longdress D8286A vest 2A2A5A hat turban E0B030
+    person 0.6 0 0 10 stand woman full longdress 2A9AB8 vest 8A1A3A hat scarf F0ECE4
+    person 0.6 0 1.0 -10 stand woman full longdress 7A30B0 vest D8B040
+    person 0.5 0 2.0 0 stand man top jacket 6A6048 bottom trousers 6A6048 sash C8B890 hat turban 2A2A30
+
+shape FL_JAZ_TELL
+    # A tell of the Khabur: the great rounded mound of an ancient town, a few houses on its foot.
+    dome -16 -1.5 0 24 13 A89060
+    dome -18 2 -8 15 12 9A8454
+    dome -15 1 10 13 10 B29A68
+    blob -4 1 -15 4 2.4 5 A08A5A lumpy 0.4
+    box -1 4.2 -5 1.6 1.4 2.4 C8A878
+    box -1 5.7 -5 1.75 0.12 2.55 A88A5C
+    box 3 1.4 8 1.8 1.4 3 CCAC7C
+    box 3 2.9 8 1.95 0.12 3.15 A88A5C
+    casements 4.82 0.9 5.6 0 1 4.8 0.9 2 1 0.6 0.7 2A5A6A
+    animal whitesheep 2 4.5 1 40 graze
+    animal brownsheep 1 5.0 3 -20 graze
+
+shape FL_JAZ_KHABUR_CHURCH
+    # A village church of the Khabur Assyrians: a plain pale hall, an arched porch and a square belfry with a cross.
+    box 0 -0.9 0 5 1.9 9 A89470
+    box -1 3.2 0 3.2 2.2 7 E0CCA4
+    gable -1 5.4 0 3.2 7 1.6 0.3 A8503A E0CCA4
+    box -1 6.0 -8.6 1.8 5.0 1.8 E8D8B4
+    box 0.82 9.4 -8.6 0.03 0.9 0.5 4A3424
+    hip -1 11.0 -8.6 1.9 1.9 2.2 0.2 A8503A
+    box -1 13.9 -8.6 0.08 0.9 0.08 5A4A38
+    box -1 14.2 -8.6 0.08 0.08 0.45 5A4A38
+    repeat 4 0 0 3.6
+    cyl 3.6 1.0 -5.4 0.22 0.22 2.6 8 E8D8B4
+    repeat 3 0 0 3.6
+    arch 3.6 3.0 -3.6 3.6 1.4 0.22 7 E8D8B4
+    box 2.9 4.6 0 0.9 0.14 5.8 D0BC94
+    casements 2.22 1.6 -5.8 0 1 11.6 1.8 4 1 0.8 1.6 6A4A34 lit 0.3
+
+shape FL_JAZ_WHITE_SILO
+    # A grain centre of the Jazira: stacks of sacks in rows and a tall white bin with its elevator.
+    cyl -6 -1 -8 4.5 4.5 14 14 ECE8DC
+    spire -6 13 -8 4.7 3 14 A8AAAC
+    box -6 8 0 1.2 9 1.2 9A9CA0
+    tube -6 16.5 0 -6 15 -6 0.4 5 7A7C80
+    repeat 4 0 0 5
+    box 0 1.3 4 1.8 1.5 2.1 B8A070
+    repeat 4 0 0 5
+    gable 0 2.8 4 1.95 2.2 0.9 0.1 3A6A4A 3A6A4A
+    person 3 0 1 0 stand man full robe 8A8A90 hat keffiyeh C83A2A
+
+# ---- Syrian Coast Mountains ------------------------------------------------------------------------------------------
+
+shape FL_SCM_HOUSE
+    # A mountain house of the coast: warm cut stone, round arches along the veranda, a vine pergola on the flat roof.
+    box -0.5 1.6 0 2.2 1.6 4.4 A
+    box -0.5 3.3 0 2.35 0.12 4.55 B
+    repeat 3 0 0 2.6
+    arch 2.4 1.5 -2.6 2.4 1.2 0.2 7 D8CCB0
+    repeat 4 0 0 2.6
+    box 2.4 0.8 -3.9 0.2 0.8 0.2 D8CCB0
+    box 2.1 2.9 0 0.6 0.2 4.3 D8CCB0
+    box 1.72 1.1 0 0.03 1.1 0.55 2A5A44
+    casements 1.71 1.2 -3.6 0 1 2.4 1.1 1 1 0.9 1.0 2A5A44 lit 0.4 bar shutters 2A6A4A
+    casements 1.71 1.2 1.2 0 1 2.4 1.1 1 1 0.9 1.0 2A5A44 lit 0.4 bar shutters 2A6A4A
+    mirror
+    cyl 1.2 3.4 3.9 0.05 0.05 1.6 4 5A4030
+    mirrorx
+    mirror
+    cyl -1.9 3.4 3.9 0.05 0.05 1.6 4 5A4030
+    repeat 4 0 0 2.4
+    blob -0.3 5.2 -3.6 1.8 0.28 1.3 4A7A30 leafy
+
+shape FL_SCM_TOBACCO
+    home place:SYRIAN_COAST_MOUNTAINS | 0.008 7 15
+    # Tobacco drying: long strings of leaves hung in tiers from pole racks, a woman threading more.
+    mirror
+    cyl 0 0 2.8 0.07 0.07 2.5 4 6A4A2A
+    repeat 3 0 0.65 0
+    box 0 1.05 0 0.03 0.03 2.8 6A4A2A
+    repeat 11 0 0 0.5
+    box 0 0.82 -2.5 0.04 0.22 0.17 8A9A38
+    repeat 11 0 0 0.5
+    box 0 1.47 -2.5 0.04 0.22 0.17 C8A030
+    repeat 11 0 0 0.5
+    box 0 2.12 -2.5 0.04 0.22 0.17 A86A22
+    person 1.2 0 1.5 180 ground woman full longdress 5A3A6A hat scarf F0ECE4
+
+shape FL_SCM_ORANGE_STALL
+    home place:SYRIAN_COAST_MOUNTAINS | 0.007 6 10 | stand
+    # Coast citrus: crates of oranges and lemons stepped up, nets of fruit hung from the awning.
+    mirror
+    cyl -0.6 0 1.6 0.05 0.05 2.4 5 5A4A38
+    box -0.1 2.45 0 1.0 0.05 1.8 2A8A5A
+    box 0.2 0.4 0 0.55 0.4 1.5 8A6A44
+    repeat 4 0 0 0.75
+    blob 0.45 0.92 -1.12 0.28 0.2 0.33 F08A10 plain
+    repeat 4 0 0 0.75
+    blob -0.05 1.12 -1.12 0.26 0.2 0.33 F0D020 plain
+    repeat 5 0 0 0.6
+    blob 0.7 1.95 -1.2 0.13 0.3 0.13 F07C10 plain
+    person -0.8 0 0 0 stand man top shirt 7A8AA0 bottom trousers 2A2A30
+
+shape FL_SCM_OLIVE_TERRACE
+    home place:SYRIAN_COAST_MOUNTAINS | 0.007 9 30 | climb
+    # Stone terraces climbing the slope with olives on each step.
+    box 0 0.35 0 0.35 0.6 4.5 B0A488
+    box -3.2 1.45 0 0.35 0.7 4.5 A89C80
+    box -6.4 2.6 0 0.35 0.75 4.5 B0A488
+    box -1.6 0.2 0 1.35 0.7 4.4 8A7448
+    box -4.8 1.0 0 1.35 1.0 4.4 7E6A40
+    repeat 3 0 0 3
+    cyl -1.6 0.9 -3 0.2 0.14 1.0 5 6A5A48
+    repeat 3 0 0 3
+    blob -1.6 2.6 -3 1.1 0.95 1.1 6E8458 leafy
+    repeat 2 0 0 3.4
+    cyl -4.8 2.0 -1.8 0.18 0.12 1.0 5 6A5A48
+    repeat 2 0 0 3.4
+    blob -4.8 3.6 -1.8 1.0 0.9 1.0 7A9064 leafy
+
+shape FL_SCM_DONKEY_LAUREL
+    home place:SYRIAN_COAST_MOUNTAINS | 0.005 6 14
+    # A donkey laden with bay laurel boughs for the soap boilers, its owner beside it.
+    animal donkey 0 0 0 0 walk coat 6A5A4A
+    blob -0.5 1.3 -0.15 0.45 0.45 0.65 3A5A28 leafy
+    blob 0.5 1.3 -0.15 0.45 0.45 0.65 466A30 leafy
+    person 0.9 0 0.9 0 walk man top jacket 4A4A40 bottom trousers 2A2A30 hat cap 2A2A30 carry stick
+
+shape FL_SCM_WHITE_SHRINE
+    home place:SYRIAN_COAST_MOUNTAINS | 0.004 14 45
+    # A small white domed shrine under an old oak, as on many a hilltop of these mountains.
+    box 0 0.2 0 2.2 0.6 2.2 A89C80
+    box 0 2.0 0 1.6 1.3 1.6 F4F2EA
+    box 0 3.4 0 1.75 0.12 1.75 E0DCD0
+    cyl 0 3.5 0 1.3 1.3 0.4 12 F4F2EA
+    dome 0 3.9 0 1.3 1.5 FAF8F0
+    spire 0 5.35 0 0.1 0.6 6 3A7A4A
+    box 1.62 1.5 0 0.02 0.8 0.45 3A6A4A
+    cyl -1.0 0 3.6 0.45 0.3 2.6 7 5A4A38
+    blob -1.0 4.2 3.6 2.6 2.0 2.6 3E6A2A leafy
+
+shape FL_SCM_SAFITA_TOWER
+    # The White Tower of Safita: a great square keep of pale limestone with slit windows above the red roofs.
+    box 0 -0.5 0 8 1.8 11 8A8468
+    box -1 14 0 5 13 8 D8CCAC
+    box -1 27.2 0 5.25 0.3 8.25 B8AC90
+    merlons 4 28.2 -8 4 28.2 8 0.5 D8CCAC
+    merlons -6 28.2 -8 -6 28.2 8 0.5 D8CCAC
+    repeat 4 0 0 4
+    box 4.02 20 -6 0.05 1.4 0.22 3A3028
+    repeat 3 0 0 5
+    box 4.02 11 -5 0.05 1.0 0.18 3A3028
+    box 4.02 3.3 0 0.05 2.2 1.2 4A3424
+    tri 4.04 5.5 -1.2 4.04 6.6 0 4.04 5.5 1.2 4A3424
+    box 6 2.2 -9 1.8 1.4 2.0 D0C4A4
+    hip 6 3.6 -9 1.9 2.1 1.2 0.2 B0442C
+    box 6 2.4 9 1.8 1.6 2.0 E0D4B8
+    hip 6 4.0 9 1.9 2.1 1.2 0.2 A83C28
+
+shape FL_SCM_SALADIN_CASTLE
+    # Saladin's Castle: a rock-cut gorge with the lone pillar of rock that once bore the drawbridge, walls on both sides.
+    box -2 3 -15 6 4 8 9A8A6C
+    box -2 3 15 6 4 8 A08E70
+    box -2.5 10.5 -15 5 3.5 7 C0AC86
+    box -2.5 11 15 5 4 7 C8B48E
+    merlons 2.5 14.6 -22 2.5 14.6 -8 0.4 C0AC86
+    merlons 2.5 15.6 8 2.5 15.6 22 0.4 C8B48E
+    cyl 0 6 -22 3.8 3.6 10 10 C4B08A
+    cyl 0 6 22 4.2 4.0 11 10 BCA882
+    box 0 0 0 2.4 3 2.6 8A7A60
+    box 0.2 4.6 0.1 1.9 1.9 2.0 988668
+    box -0.1 8.2 -0.1 1.5 1.8 1.6 8E7E62
+    box 0.1 11.4 0 1.2 1.5 1.3 A08E70
+    box 0 13.6 0 1.35 0.7 1.45 8A7A60
+    tube 0 14.3 -1.4 -2 14.5 -8 0.12 4 6A4A2A
+    repeat 3 0 0 3
+    box 2.52 11 -18 0.05 0.7 0.25 2E261E
+    repeat 3 0 0 3
+    box 2.52 11.5 12 0.05 0.7 0.25 2E261E
+
+shape FL_SCM_VILLAGE_CREST
+    # A mountain village on a green spur: stone houses with red tiled roofs stepped up among dark cypresses.
+    dome -8 -2 0 11 8 5E7A3A
+    box -2 2.5 -8 2 1.6 2.6 E0D4B8
+    hip -2 4.1 -8 2.2 2.8 1.1 0.2 B0442C
+    box -4 5 -1 2.2 1.8 2.8 D0C0A0
+    hip -4 6.8 -1 2.4 3.0 1.2 0.2 A83C28
+    box -2 2.6 6 2 1.8 2.4 E8DCC0
+    hip -2 4.4 6 2.2 2.6 1.1 0.2 B84C30
+    box -8 7.2 2 2.2 1.8 2.6 D8C8A8
+    hip -8 9.0 2 2.4 2.8 1.2 0.2 A83C28
+    repeat 3 0 0 8
+    spire -0.5 0.5 -11 0.8 5.5 7 2E4A24
+    casements 0.02 2.0 -10.4 0 1 4.8 1.0 2 1 0.7 0.9 3A4A5A lit 0.3
+    casements 0.02 2.1 3.8 0 1 4.4 1.0 2 1 0.7 0.9 3A4A5A lit 0.3
+
+# ---- Hauran ----------------------------------------------------------------------------------------------------------
+
+shape FL_HAU_HOUSE
+    # A Hauran house of black basalt: squared dark blocks, an arched door and window frames painted white.
+    box 0 1.8 0 2.4 1.8 4.4 A
+    box 0 3.72 0 2.55 0.14 4.55 B
+    repeat 3 0 1.0 0
+    box 2.41 0.85 0 0.015 0.02 4.4 5A5652
+    box 2.42 1.15 0 0.04 1.15 0.8 E8E4D8
+    box 2.47 1.05 0 0.02 1.05 0.55 2A6A5A
+    tri 2.48 2.1 -0.8 2.48 2.85 0 2.48 2.1 0.8 E8E4D8
+    casements 2.42 1.5 -3.9 0 1 2.6 1.0 2 1 0.6 0.9 F0ECE0 lit 0.4 bar
+    casements 2.42 1.5 1.3 0 1 2.6 1.0 2 1 0.6 0.9 F0ECE0 lit 0.4 bar
+    box -0.5 4.2 1.8 1.1 0.35 1.4 A
+    cyl -1.0 3.86 -2.6 0.45 0.45 0.7 8 D8D4CC
+
+shape FL_HAU_BASALT_WALL
+    home place:HAURAN | 0.009 7 12
+    # A field wall of black boulders cleared from the red soil, a capper stone here and there.
+    repeat 8 0 0 0.8
+    blob 0 0.3 -2.8 0.45 0.4 0.48 34302E lumpy 0.55 plain
+    repeat 7 0 0 0.8
+    blob 0.05 0.8 -2.4 0.36 0.3 0.42 423C3A lumpy 0.6 plain
+    repeat 3 0 0 2.1
+    blob -0.05 1.15 -2.1 0.26 0.22 0.3 2C2826 lumpy 0.6 plain
+
+shape FL_HAU_GRAPE_STALL
+    home place:HAURAN | 0.007 6 10 | stand
+    # Grapes and figs from the mountain: flat crates of green and black bunches under a cloth roof.
+    mirror
+    cyl -0.6 0 1.5 0.05 0.05 2.3 5 5A4A38
+    box -0.1 2.35 0 1.0 0.05 1.7 C8B890
+    box 0.2 0.45 0 0.55 0.45 1.4 6A4A2A
+    repeat 3 0 0 0.9
+    blob 0.4 0.98 -0.9 0.3 0.13 0.38 A8C050 plain
+    repeat 3 0 0 0.9
+    blob -0.1 1.0 -0.9 0.28 0.14 0.36 4A2458 plain
+    person -0.8 0 0.3 0 stand man top shirt 2A2A30 bottom trousers 1A1A1E hat turban F4F2EA
+
+shape FL_HAU_THRESHING
+    home place:HAURAN | 0.006 10 24
+    # A threshing floor: a golden heap of wheat, sacks of chickpeas, a man winnowing with a fork.
+    cyl 0 0 0 3.2 3.2 0.1 16 B89858
+    hip -0.8 0.1 -0.8 1.2 1.4 1.1 0.0 E0BC50
+    repeat 4 0 0 0.6
+    blob 1.6 0.35 0.4 0.3 0.42 0.27 C8B488 plain
+    person 0.2 0 1.6 -90 stand man top shirt 3A3A40 bottom trousers 1E1E22 hat turban F4F2EA hand 0.4 1.6 1.0
+    tube 0.4 0.8 1.8 0.4 2.1 0.7 0.03 4 8A6A40
+    blob 0.4 2.2 0.4 0.4 0.3 0.4 E8CC70 lumpy 0.8 plain
+
+shape FL_HAU_WOMEN_VEIL
+    home place:HAURAN | 0.005 6 10
+    # Villagers of the mountain at a doorway arch of basalt: black dress and white veil, black trousers and white cap.
+    mirror
+    box -0.8 1.0 1.0 0.3 1.0 0.3 2E2A28
+    arch -0.8 2.0 0 2.0 0.9 0.28 7 3A3432
+    person 0.4 0 -0.8 10 stand woman full longdress 17171C hat scarf FAF8F2
+    person 0.4 0 0.2 -20 stand woman full longdress 1E1E24 hat scarf FAF8F2 carry basket
+    person 0.5 0 1.4 0 stand man elder top jacket 1A1A20 bottom trousers 1A1A20 hat turban FAF8F2 carry stick
+
+shape FL_HAU_PARTRIDGE
+    home place:HAURAN | 0.004 8 30 | free
+    # Partridges on a black rock and a hare in the stubble.
+    blob 0 0.3 0 0.9 0.55 1.1 34302E lumpy 0.6 plain
+    animal pheasant 0 0.8 -0.2 40 stand coat A89478 scale 0.6
+    animal pheasant 1.0 0 1.2 -30 graze coat A89478 scale 0.55
+    animal rabbit 1.2 0 -1.4 70 sit coat A8865A scale 1.4
+
+shape FL_HAU_BOSRA_THEATRE
+    # Bosra: the black basalt ring of the Roman theatre inside its square citadel towers.
+    box -5 4 0 5 5 20 3A3532
+    mirror
+    box -2 6 22 6 7 5 423D39
+    merlons 0 9.2 -20 0 9.2 20 0.6 3A3532
+    mirror
+    merlons 4 13.2 17 4 13.2 27 0.6 423D39
+    repeat 9 0 0 4
+    box 0.02 5.5 -16 0.05 1.4 0.7 16120F
+    repeat 9 0 0 4
+    tri 0.04 6.9 -16.7 0.04 7.8 -16 0.04 6.9 -15.3 16120F
+    box 0.05 2.2 0 0.06 2.2 2.0 16120F
+    tri 0.08 4.4 -2.0 0.08 6.2 0 0.08 4.4 2.0 16120F
+    repeat 6 0 0 3.6
+    cyl 3 0 -9 0.45 0.4 5.6 8 D8D0C0
+    repeat 6 0 0 3.6
+    box 3 5.8 -9 0.6 0.2 0.6 C8C0B0
+
+shape FL_HAU_NABATEAN_GATE
+    # The Nabataean arch of Bosra: a high black stone gate, a great middle arch between two piers with niches.
+    mirror
+    box 0 4.5 5.4 1.4 5.5 2.0 453F3A
+    arch 0.2 5.6 0 8.6 3.4 0.8 12 4E4742
+    box 0 10.6 0 1.4 0.7 7.6 3A3532
+    box 0 11.7 0 1.6 0.35 7.9 48423D
+    mirror
+    box 1.42 4.2 5.4 0.03 1.4 0.7 17130F
+    mirror
+    tri 1.44 5.6 4.7 1.44 6.5 5.4 1.44 5.6 6.1 17130F
+    mirror
+    cyl 2.2 0 3.7 0.45 0.4 8.2 8 8A8278
+    mirror
+    cyl 2.2 0 7.3 0.45 0.4 8.2 8 8A8278
+    mirror
+    box 2.2 8.4 5.5 0.6 0.25 2.4 6A625A
+
+shape FL_HAU_VOLCANO
+    # A cinder cone of the Hauran: a broken red-black hill with basalt blocks tumbled down its flank.
+    cyl -22 -2 0 24 8 15 11 5A3A30
+    cyl -22 13 -1 8 5.5 4 9 6A3A2C
+    blob -12 3 -9 6 5 8 4A3630 lumpy 0.5 plain
+    blob -14 6 8 7 6 9 543830 lumpy 0.55 plain
+    repeat 5 0 0 4
+    blob -2 0.6 -9 1.3 1.0 1.5 2E2A28 lumpy 0.7 plain
+    blob -5 1.6 3 1.8 1.6 2.2 3A3432 lumpy 0.65 plain
+
+# ---- Hejaz Mountains -------------------------------------------------------------------------------------------------
+
+shape FL_HEJ_HOUSE
+    # A Sarawat stone house: a tall tapering block of dark granite, rows of white quartz, small painted windows.
+    tbox 0 0 0 2.4 3.4  0 6.2 0 2.0 3.0 A
+    box 0 6.35 0 2.15 0.16 3.15 B
+    mirrorx
+    box 1.9 6.75 0 0.1 0.25 3.0 A
+    box 2.24 2.2 0 0.06 0.08 3.3 F4F2EA
+    box 2.13 4.2 0 0.06 0.08 3.15 F4F2EA
+    box 2.37 1.0 0 0.05 1.0 0.55 2A6A8A
+    casements 2.27 2.7 -2.6 0 1 5.2 0.9 3 1 0.55 0.75 C8382A lit 0.4 head F4F2EA
+    casements 2.12 4.7 -2.4 0 1 4.8 0.9 3 1 0.55 0.75 2A8A5A lit 0.4 head F4F2EA
+
+shape FL_HEJ_BABOONS
+    home place:HEJAZ | 0.009 5 12
+    # A troop of hamadryas baboons on the roadside wall, waiting for what travellers throw.
+    box 0 0.4 0 0.35 0.4 2.8 8A7A66
+    animal baboon 0 0.8 -2.0 0 sit coat B8B0A4 scale 1.15
+    animal baboon 0.1 0.8 -0.5 -30 sit coat 8A7458
+    animal baboon -0.05 0.8 1.0 20 stand coat 8A7458 scale 0.8
+    animal baboon 1.1 0 1.8 -60 walk coat 9A8468
+    animal baboon 1.0 0 -1.2 40 sit coat 7A6448 scale 0.6
+
+shape FL_HEJ_ROSE_STALL
+    home place:HEJAZ | 0.007 6 10 | stand
+    # Taif roses: baskets heaped pink, rows of rose water bottles, a copper still.
+    mirror
+    cyl -0.7 0 1.6 0.05 0.05 2.3 5 5A4A38
+    box -0.2 2.35 0 0.95 0.05 1.8 C85A7A
+    box 0.2 0.45 -0.4 0.5 0.45 1.1 8A6A44
+    repeat 5 0 0 0.45
+    cyl 0.3 0.9 -1.3 0.08 0.06 0.4 7 D8E8E0 glass
+    repeat 3 0 0 0.75
+    cyl 0.9 0 -1.1 0.28 0.36 0.35 9 A8884A
+    repeat 3 0 0 0.75
+    blob 0.9 0.4 -1.1 0.33 0.18 0.33 E86090 plain
+    cyl 0.1 0 1.4 0.45 0.55 0.7 10 B06A34 shiny
+    dome 0.1 0.7 1.4 0.55 0.45 C07840
+    tube 0.1 1.15 1.4 0.9 0.7 2.2 0.05 5 B06A34
+    person -0.8 0 0.2 0 stand man full robe ECE8DC hat turban C8382A
+
+shape FL_HEJ_ROSE_FIELD
+    home place:HEJAZ | 0.006 9 24
+    # A walled rose terrace in bloom, a picker among the bushes.
+    box 2.6 0.35 0 0.3 0.5 4.2 8A7A66
+    box -0.2 0.04 0 2.5 0.06 4.1 7A5A3A
+    repeat 6 0 0 1.4
+    blob 1.4 0.55 -3.5 0.6 0.55 0.55 4A7A38 lumpy 0.4
+    repeat 6 0 0 1.4
+    blob -0.6 0.55 -3.5 0.6 0.55 0.55 558A40 lumpy 0.4
+    repeat 6 0 0 1.4
+    blob 1.55 1.05 -3.6 0.22 0.16 0.22 F05888 plain
+    repeat 6 0 0 1.4
+    blob -0.4 1.05 -3.3 0.22 0.16 0.22 F478A0 plain
+    person 0.4 0 0.3 0 bend man top shirt E8E4D8 bottom wrap 3A5A4A hat turban E8E4D8
+
+shape FL_HEJ_HONEY
+    home place:HEJAZ | 0.005 6 10 | stand
+    # Mountain honey: jars glowing on a cloth, log hives stacked behind.
+    box 0.2 0.35 0 0.45 0.35 1.1 7A2A2A
+    repeat 6 0 0 0.35
+    cyl 0.3 0.7 -0.9 0.11 0.11 0.28 8 D8901A glass
+    repeat 4 0 0 0.62
+    cyl -1.3 0 -0.9 0.24 0.24 0.75 8 7A5A38
+    repeat 3 0 0 0.62
+    cyl -0.75 0 -0.6 0.24 0.22 0.65 8 8A6A44
+    person -0.4 0 1.5 0 cross man full robe 8A6A4A hat turban E8E4D8
+
+shape FL_HEJ_BABOON_SIGN
+    home place:HEJAZ | 0.004 3 5
+    # The warning triangle for baboons on the mountain road.
+    cyl 0 0 0 0.06 0.06 2.0 6 9A9CA0
+    tri 0.02 1.7 -0.8 0.02 3.1 0 0.02 1.7 0.8 C8201C
+    tri 0.04 1.86 -0.58 0.04 2.83 0 0.04 1.86 0.58 F4F2EA
+    box 0.06 2.12 0 0.01 0.14 0.18 1A1A1A
+    box 0.06 2.38 0.08 0.01 0.13 0.1 1A1A1A
+    box 0.06 1.95 -0.14 0.01 0.07 0.05 1A1A1A
+    box 0.06 1.95 0.14 0.01 0.07 0.05 1A1A1A
+    box 0.06 2.2 -0.24 0.01 0.03 0.1 1A1A1A
+
+shape FL_HEJ_WATCHTOWER
+    # A round stone watchtower of the Sarawat on its rock, a band of white quartz under the parapet.
+    blob 0 0 0 5.5 3.5 6 6A5E52 lumpy 0.5 plain
+    blob -3 1 3 3.5 4 4 76685A lumpy 0.55 plain
+    cyl 0 2.5 0 2.9 2.0 12 12 8A7660
+    cyl 0 12.4 0 2.08 2.04 0.55 12 F4F2EA
+    cyl 0 14.5 0 2.0 1.9 1.2 12 8A7660
+    merlons 1.8 16.2 -1.2 1.8 16.2 1.2 0.2 8A7660
+    box 2.62 5.4 0 0.08 0.8 0.45 3A2414
+    box 2.25 9.6 0 0.08 0.4 0.3 2A1A10
+
+shape FL_HEJ_AIN_VILLAGE
+    # Thee Ain: tall slate and stone houses stacked on a white marble hill above the banana gardens.
+    blob -8 1 0 9 9 14 E8E4DC lumpy 0.35 plain
+    blob -5 0 -9 5 6 6 DCD8CC lumpy 0.45 plain
+    blob -5 0 10 5 5 5 E0DCD0 lumpy 0.45 plain
+    box -2 6.5 -8 1.8 2.6 2.4 6A5A4C
+    box -5 10.5 -4 2.0 3.0 2.4 76665A
+    box -7 12 2 2.0 3.6 2.6 6A5A4C
+    box -3 8.8 4 1.8 2.8 2.2 7E6E60
+    box -2 6 9 1.6 2.4 2.0 72625A
+    repeat 3 0 0 0.1
+    box -2 9.2 -8 1.9 0.12 2.5 4A3E36
+    box -5 13.6 -4 2.1 0.14 2.5 4A3E36
+    box -7 15.7 2 2.1 0.14 2.7 4A3E36
+    box -3 11.7 4 1.9 0.14 2.3 4A3E36
+    casements -0.18 6.5 -10 0 1 4 1.4 3 2 0.45 0.6 F4F2EA
+    casements -2.98 10.5 -6 0 1 4 2.0 3 2 0.45 0.6 F4F2EA
+    casements -1.18 8.6 2.2 0 1 3.6 1.8 3 2 0.45 0.6 F4F2EA
+    repeat 4 0 0 5
+    blob 3 1.6 -8 1.6 1.6 1.6 4A8A34 leafy
+    repeat 4 0 0 5
+    cyl 3 0 -8 0.18 0.14 1.2 5 6A7A3A
+
+shape FL_HEJ_WADI_ROCKS
+    # A tumble of dark granite: rounded and split blocks piled into a crag, an acacia leaning beside it.
+    blob -6 1.5 -4 5 4.5 5.5 5A4A40 lumpy 0.55 plain
+    blob -7 4.5 2 4.5 5.5 4 665448 lumpy 0.5 plain
+    blob -4 1.0 5 3.5 3 4 72604E lumpy 0.6 plain
+    blob -5.5 8 -1 2.8 2.4 3 5E4E44 lumpy 0.65 plain
+    box -6.5 9.8 2.6 1.6 0.6 1.4 6A584A
+    blob -1 0.6 -1 1.6 1.4 1.8 76644F lumpy 0.6 plain
+    cyl 1 0 7 0.25 0.16 2.4 5 5A4A38
+    blob 1 3.0 7 2.4 0.6 2.4 6A7A3A leafy
+    animal baboon -0.8 1.9 -0.8 30 sit coat B8B0A4
+
+# ---- Tabuk -----------------------------------------------------------------------------------------------------------
+
+shape FL_TAB_HOUSE
+    # A northern house: red sandstone blocks and tawny plaster, a flat roof with spouts, a carved wooden door.
+    box 0 1.6 0 2.4 1.6 4.2 A
+    box 0 3.3 0 2.5 0.1 4.3 B
+    box 2.34 3.55 0 0.1 0.22 4.2 A
+    box -2.34 3.55 0 0.1 0.22 4.2 A
+    repeat 3 0 0 3
+    box 2.45 3.15 -3 0.1 0.05 0.07 5A3A22
+    box 2.42 1.15 0 0.03 1.15 0.65 6A3A1E
+    box 2.46 1.15 0 0.02 1.0 0.04 C89A50
+    box 2.41 0.3 0 0.015 0.3 4.2 8A4A30
+    casements 2.42 1.6 -3.7 0 1 2.4 0.9 2 1 0.55 0.7 5A3A22 lit 0.4 bar
+    casements 2.42 1.6 1.3 0 1 2.4 0.9 2 1 0.55 0.7 5A3A22 lit 0.4 bar
+
+shape FL_TAB_FLOWER_FARM
+    home place:TABUK | 0.008 9 24
+    # Tabuk's flower farms in the desert: dense rows of red, white and yellow blooms, pickers with armfuls.
+    box 0 0.04 0 3.2 0.06 4.6 7A5A3A
+    repeat 7 0 0 1.4
+    box 2.2 0.35 -4.2 0.35 0.3 0.55 D82840
+    repeat 7 0 0 1.4
+    box 0.8 0.35 -4.2 0.35 0.3 0.55 F4F0E8
+    repeat 7 0 0 1.4
+    box -0.6 0.35 -4.2 0.35 0.3 0.55 F0C020
+    repeat 7 0 0 1.4
+    box -2.0 0.35 -4.2 0.35 0.3 0.55 E060A0
+    person 1.5 0 0.7 0 bend man top shirt D8D8E0 bottom trousers 3A4A6A hat cap F4F2EA
+    person 3.8 0 -1.5 0 stand man top shirt 8AA8C8 bottom trousers 2A2A30 hat cap 2A5A8A carry basket
+
+shape FL_TAB_CAMEL_SIGN
+    home place:TABUK, place:HAIL | 0.004 3 5
+    # The camel crossing warning beside the desert road.
+    cyl 0 0 0 0.06 0.06 2.0 6 9A9CA0
+    tri 0.02 1.7 -0.85 0.02 3.2 0 0.02 1.7 0.85 C8201C
+    tri 0.04 1.87 -0.62 0.04 2.92 0 0.04 1.87 0.62 F4F2EA
+    box 0.06 2.22 0 0.01 0.1 0.24 1A1A1A
+    box 0.06 2.36 -0.04 0.01 0.07 0.09 1A1A1A
+    box 0.06 2.38 0.26 0.01 0.16 0.04 1A1A1A
+    box 0.06 2.54 0.31 0.01 0.04 0.09 1A1A1A
+    box 0.06 2.02 -0.18 0.01 0.13 0.03 1A1A1A
+    box 0.06 2.02 0.18 0.01 0.13 0.03 1A1A1A
+
+shape FL_TAB_BEDOUIN_GOATS
+    home place:TABUK | 0.006 9 30 | free
+    # Black goats on red boulders, a herder in a heavy sheepskin cloak and red headcloth.
+    blob 0 0.6 -1.0 1.3 1.0 1.5 A85A3A lumpy 0.6 plain
+    blob -0.6 0.4 1.6 1.0 0.7 1.2 B86842 lumpy 0.6 plain
+    animal goat 0 1.45 -1.0 30 stand coat 1E1A18
+    animal goat 1.4 0 0.4 -20 graze coat 2A2422
+    animal goat 1.0 0 2.6 50 walk coat 221E1C
+    person 1.8 0 -2.2 0 stand man full widerobe 5A3A24 hat keffiyeh C8382A carry stick
+
+shape FL_TAB_PEACH_STALL
+    home place:TABUK | 0.006 6 10 | stand
+    # Tabuk peaches, grapes and olive oil sold from a pickup's tailgate.
+    car -1.2 0 0 0 pickup F0ECE4
+    repeat 3 0 0 0.75
+    box 0.5 0.18 -0.9 0.33 0.18 0.32 A8844A
+    repeat 3 0 0 0.75
+    blob 0.5 0.4 -0.9 0.3 0.14 0.29 F08850 plain
+    repeat 4 0 0 0.3
+    cyl 1.2 0 0.8 0.09 0.09 0.36 7 8A8A20 glass
+    person 0.3 0 1.7 0 squat man full robe ECE8DC hat keffiyeh C8382A
+
+shape FL_TAB_ROCK_ART
+    home place:TABUK | 0.004 9 30
+    # A tall sandstone block with old carvings of ibex and camels.
+    box 0 1.6 0 1.1 1.8 1.7 B0603C
+    box -0.2 3.6 0.3 0.95 0.3 1.3 C0704A
+    blob -0.6 0.5 -1.9 1.0 0.8 0.9 A8583A lumpy 0.6 plain
+    blob -0.7 1.6 1.8 1.1 1.8 0.9 B4643A lumpy 0.55 plain
+    blob -1.0 4.1 -0.4 0.9 0.7 1.0 AA5836 lumpy 0.6 plain
+    box -0.4 2.6 -1.6 0.8 0.35 0.6 C47048
+    blob 0.7 0.25 2.3 0.7 0.5 0.8 BC6C42 lumpy 0.65 plain
+    box 1.11 2.4 -0.5 0.01 0.1 0.35 F0D8B0
+    box 1.11 2.6 -0.82 0.01 0.18 0.05 F0D8B0
+    box 1.11 2.15 -0.25 0.01 0.2 0.04 F0D8B0
+    box 1.11 2.15 -0.75 0.01 0.2 0.04 F0D8B0
+    box 1.11 1.5 0.6 0.01 0.14 0.4 F0D8B0
+    box 1.11 1.82 1.05 0.01 0.22 0.06 F0D8B0
+    box 1.11 1.2 0.3 0.01 0.18 0.04 F0D8B0
+    box 1.11 1.2 0.9 0.01 0.18 0.04 F0D8B0
+
+shape FL_TAB_HISMA_BUTTE
+    # A red sandstone tower of the Hisma: broken into ledges and clefts, rubble fanned round its foot.
+    tbox -16 -2 0 9 14  -16 7 0 7.5 12 9A4A30
+    box -16.5 9.5 -4 6.5 3 7 B4603C
+    box -15 8.6 8 5 2 4.2 A85436
+    box -17 15 -5 5 2.8 5 A0502F
+    box -16 14 4 4 2 3.4 B86842
+    box -18 19.4 -6 3.2 1.8 3.2 AC5A3A
+    box -14.6 12.8 -0.5 3 0.4 9 C87850
+    blob -8 0.5 -10 4 3 5 A85A3C lumpy 0.6 plain
+    blob -7 0 3 3.2 2.4 4 B86A48 lumpy 0.65 plain
+    blob -9 0.5 13 3.6 2.8 4 9C4E34 lumpy 0.6 plain
+
+shape FL_TAB_CASTLE
+    # Tabuk Castle: the square two-storey stone fort of the pilgrim road round its court, with a pointed gate.
+    box 0 -0.6 0 8 1.6 11 A89470
+    box -3 4 0 3 3.4 9 C8A070
+    mirror
+    box 2 4 8 2.4 3.4 1.0 C8A070
+    box 3.6 4 0 0.9 3.8 4 D0AA78
+    mirror
+    box 3.4 4 5.8 0.6 3.4 1.6 C8A070
+    box -3 7.5 0 3.15 0.14 9.15 A88458
+    merlons 0 8.0 -9 0 8.0 9 0.3 C8A070
+    merlons 4.4 8.2 -4 4.4 8.2 4 0.3 D0AA78
+    box 4.52 2.4 0 0.03 1.8 1.2 4A2E1A
+    tri 4.54 4.2 -1.2 4.54 5.4 0 4.54 4.2 1.2 4A2E1A
+    casements 4.02 4.6 -7.2 0 1 2.6 1.0 2 1 0.5 0.8 3A2A1A head 8A5A38
+    casements 4.02 4.6 4.6 0 1 2.6 1.0 2 1 0.5 0.8 3A2A1A head 8A5A38
+    dome -3 7.6 -5 1.8 1.6 E8E0D0
+
+shape FL_TAB_NABATEAN_TOMBS
+    # Rock-cut tombs of Maghair Shuayb: stepped crowns and doorways carved into a broken sandstone face.
+    blob -8 3 -12 6 8 7 B4683E lumpy 0.45 plain
+    box -6 5 0 3.6 6 9 C07446
+    blob -8 9 5 6 6 7 AC6238 lumpy 0.5 plain
+    blob -6 2 13 5 5 6 BC7042 lumpy 0.55 plain
+    mirror
+    box -2.34 4.2 4.6 0.1 3.6 2.4 D08A58
+    mirror
+    box -2.2 1.9 4.6 0.06 1.9 0.8 2E1A10
+    mirror
+    box -2.2 8.1 3.0 0.08 0.3 0.6 E0A070
+    mirror
+    box -2.2 8.1 6.2 0.08 0.3 0.6 E0A070
+    mirror
+    box -2.22 6.9 4.6 0.1 0.25 2.5 9A5430
+    mirror
+    tri -2.18 4.0 3.4 -2.18 5.2 4.6 -2.18 4.0 5.8 A05A34
+    box -2.3 3 0 0.08 2.4 1.2 D89060
+    box -2.18 1.6 0 0.06 1.6 0.55 2E1A10
+    blob 0 0.3 -6 1.8 1.0 2.2 C88450 lumpy 0.6 plain
+
+shape FL_TAB_DISAH_PALMS
+    # Wadi Disah: two tall red walls with a narrow floor of palms, reeds and running water between.
+    box -16 8 -13 4 10 5 A04A30
+    box -15 20 -14 3 3 3.5 B4583A
+    box -17 6 13 4.5 8 5.5 AC5436
+    box -16 16 12 3.2 3 4 BC603E
+    blob -11 1 -8 3.5 3 3.5 A85234 lumpy 0.6 plain
+    blob -12 1 7 3.5 3.5 3.5 B45C3C lumpy 0.6 plain
+    box -14 3 -13 5.5 1.2 6.5 B85C3E
+    box -15 12.5 -12 4.6 0.6 5.6 C06846
+    box -15 2.5 13 6 1.6 7 9A462E
+    box -16 11 13.5 5 0.5 6 C26A48
+    blob -13 8 -17 3 4 3 9E462E lumpy 0.6 plain
+    blob -14 9 17 3.5 4.5 3.5 A84C32 lumpy 0.6 plain
+    blob -15.5 23.5 -14.5 2.4 1.8 2.6 B4583A lumpy 0.55 plain
+    blob -16.5 19.5 12.5 2.6 1.8 2.8 BC603E lumpy 0.55 plain
+    box -7 0.08 0 1.6 0.08 12 4A8A88 water
+    repeat 5 0 0 4.2
+    cyl -3.5 0 -9 0.24 0.18 5.5 6 6A5034
+    repeat 5 0 0 4.2
+    fronds -3.5 5.5 -9 8 2.6 1.0 4A7A30
+    repeat 6 0 0 3
+    blob -5 0.7 -8 0.6 0.9 0.8 7A9A48 leafy
+
+# ---- Hail ------------------------------------------------------------------------------------------------------------
+
+shape FL_HAI_HOUSE
+    # A Hail mud house: tan walls, a band of white gypsum with red triangles, stepped crests at the corners.
+    box 0 1.8 0 2.4 1.8 4.4 A
+    box 0 3.68 0 2.5 0.1 4.5 B
+    box 2.42 3.2 0 0.02 0.22 4.4 F4F0E4
+    repeat 8 0 0 1.05
+    tri 2.46 3.04 -4.1 2.46 3.4 -3.75 2.46 3.04 -3.4 A8382A
+    repeat 3 0 0 4.2
+    box 2.1 4.0 -4.2 0.3 0.25 0.3 F4F0E4
+    repeat 3 0 0 4.2
+    spire 2.1 4.25 -4.2 0.3 0.45 4 F4F0E4
+    box 2.42 1.2 0 0.03 1.2 0.7 7A4A22
+    box 2.46 1.6 0 0.02 0.12 0.7 2A8A6A
+    box 2.46 0.9 0 0.02 0.12 0.7 C8382A
+    casements 2.42 1.5 -3.8 0 1 2.4 1.0 2 1 0.5 0.7 7A4A22 lit 0.4 head F4F0E4
+    casements 2.42 1.5 1.4 0 1 2.4 1.0 2 1 0.5 0.7 7A4A22 lit 0.4 head F4F0E4
+
+shape FL_HAI_COFFEE_HEARTH
+    home place:HAIL | 0.007 7 14
+    # Hail's hospitality: a carpet with cushions, the coffee hearth with its row of brass pots and a host pouring.
+    box 0 0.04 0 1.8 0.05 2.6 8A1E24
+    box 0 0.07 0 1.4 0.05 2.2 B83A2A
+    repeat 4 0 0 1.3
+    box -1.45 0.35 -1.95 0.22 0.25 0.55 7A1A2A
+    box 0.7 0.18 0 0.35 0.12 0.9 6A5A4A
+    blob 0.7 0.34 -0.4 0.2 0.08 0.2 E86820 glow
+    repeat 3 0 0 0.45
+    cyl 0.7 0.3 0.05 0.16 0.09 0.3 8 D8A830 shiny
+    repeat 3 0 0 0.45
+    spire 0.7 0.6 0.05 0.1 0.25 7 E0B038 shiny
+    person -0.8 0 -0.6 0 cross man full robe ECE8DC hat keffiyeh C8382A
+    person -0.2 0 1.6 -60 kneel man full robe 5A4030 hat keffiyeh E8E4DC hand 0.5 0.7 0.9
+
+shape FL_HAI_KLEJA
+    home place:HAIL | 0.005 6 10 | stand
+    # Sweets and dates from the farms: trays of round cardamom biscuits under a striped awning.
+    mirror
+    cyl -0.6 0 1.5 0.05 0.05 2.3 5 5A4A38
+    repeat 5 0 0 0.7
+    box -0.1 2.38 -1.4 0.9 0.05 0.18 C8382A
+    repeat 4 0 0 0.7
+    box -0.1 2.38 -1.05 0.9 0.045 0.17 F4F0E4
+    box 0.2 0.45 0 0.5 0.45 1.3 8A6A44
+    repeat 4 0 0 0.62
+    cyl 0.3 0.9 -0.95 0.28 0.28 0.05 10 C8C8C0 shiny
+    repeat 4 0 0 0.62
+    blob 0.3 1.02 -0.95 0.2 0.12 0.2 D89838 plain
+    person -0.8 0 0 0 stand man full robe ECE8DC hat keffiyeh E8E4DC
+
+shape FL_HAI_CAMEL_PEN
+    home place:HAIL | 0.006 14 45
+    # A camel pen of iron pipe: dark and tawny camels, a feed trough, a pickup at the gate.
+    box 4 0.9 0 0.04 0.04 6 8A8A90
+    box 4 0.45 0 0.04 0.04 6 8A8A90
+    repeat 7 0 0 2
+    cyl 4 0 -6 0.06 0.06 1.0 4 8A8A90
+    animal camel -0.5 0 -3.4 80 stand coat 6A4A30
+    animal camel 1.0 0 0 110 graze coat C89858
+    animal camel -1.0 0 3.2 60 stand coat 3A2A20
+    box 2.6 0.35 0 0.45 0.3 2.4 7A6A50
+    car 6 0 5 0 pickup F0ECE4
+
+shape FL_HAI_GRANITE_PILE
+    home place:HAIL | 0.005 14 55
+    # Rounded red granite boulders heaped on the gravel, as at the feet of Aja.
+    blob 0 1.0 0 2.2 1.7 2.4 8A4A38 lumpy 0.45 plain
+    blob -1.0 2.6 0.6 1.3 1.1 1.4 9A5842 lumpy 0.5 plain
+    blob 0.8 0.6 2.6 1.4 1.1 1.3 7E4232 lumpy 0.5 plain
+    blob 0.4 0.4 -2.6 1.0 0.8 1.1 9A5440 lumpy 0.55 plain
+
+shape FL_HAI_IBEX
+    home place:HAIL | 0.004 10 35 | free
+    # Ibex on a granite shelf.
+    blob 0 0.8 0 1.8 1.4 2.2 8E4E3A lumpy 0.45 plain
+    animal ibex 0 1.95 -0.6 20 stand coat B89468
+    animal ibex 1.6 0 1.8 -40 graze coat A88458
+
+shape FL_HAI_ARIF_FORT
+    # A'arif Fort: a long narrow mud fort with round towers on a rocky hill above the town.
+    blob -10 0 -5 9 8 9 8A5A44 lumpy 0.45 plain
+    blob -10 0 7 8 7 9 96664C lumpy 0.5 plain
+    blob -5 -1 1 6 5 8 A07054 lumpy 0.55 plain
+    box -10 9 0 2.2 2.2 9 C89A66
+    box -10 11.3 0 2.3 0.14 9.1 A87A4C
+    merlons -7.8 11.8 -9 -7.8 11.8 9 0.35 D8AA74
+    mirror
+    cyl -9 6 10 2.6 1.9 9 12 CC9E6A
+    mirror
+    merlons -7.1 15.5 9 -7.1 15.5 11 0.3 D8AA74
+    box -7.78 8 0 0.03 1.1 0.6 4A2E1A
+    repeat 5 0 0 3
+    box -7.78 10.2 -6 0.03 0.3 0.2 3A2414
+
+shape FL_HAI_JUBBAH_ROCKS
+    # The carved rocks of Jubbah: dark sandstone outcrops broken into blocks, standing out of red Nafud sand.
+    dome -8 -1.8 0 14 4 C87A48
+    box -8 3.5 -5 3 3.5 3.5 6A4434
+    box -9 8 -5.5 2 1.5 2.4 75503C
+    box -7 2.5 3 2.6 2.8 3 5E3C30
+    box -7.5 6 2.5 1.8 0.9 2.2 6E4A38
+    blob -6 1.6 9 2.4 2.4 2.6 644232 lumpy 0.6 plain
+    blob -10 4 -12 3 4.5 3.5 704836 lumpy 0.5 plain
+    box -4.98 4.2 -5.6 0.02 0.12 0.55 E8C8A0
+    box -4.98 4.55 -6.15 0.02 0.3 0.07 E8C8A0
+    box -4.98 3.8 -5.2 0.02 0.3 0.06 E8C8A0
+    box -4.98 3.8 -6.0 0.02 0.3 0.06 E8C8A0
+    box -4.38 3.0 3.4 0.02 0.55 0.1 E8C8A0
+    box -4.38 3.75 3.4 0.02 0.16 0.18 E8C8A0
+    animal camel 2 0 4 30 stand coat C8985C
+
+shape FL_HAI_MUD_PALACE
+    # A long mud palace of old Hail: a high battlemented wall with many square towers and two great wooden gates.
+    box -5 3.5 0 2.4 4.2 24 C89C68
+    repeat 7 0 0 8
+    box -3 4.5 -24 1.8 5.4 1.8 D0A470
+    repeat 7 0 0 8
+    merlons -1.3 10.4 -25.6 -1.3 10.4 -22.4 0.35 E0B884
+    merlons -2.7 8.2 -24 -2.7 8.2 24 0.3 E0B884
+    mirror
+    box -2.56 2.2 12 0.04 2.2 1.6 5A3418
+    mirror
+    box -2.54 4.7 12 0.05 0.25 2.0 F4F0E4
+    repeat 11 0 0 4
+    tri -2.55 6.4 -20.6 -2.55 7.2 -20 -2.55 6.4 -19.4 F4F0E4
+    person 0 0 -12 0 stand man full robe ECE8DC hat keffiyeh C8382A
+
+# ---- Al Ahsa Oasis ---------------------------------------------------------------------------------------------------
+
+shape FL_AHS_HOUSE
+    # A Hofuf house: thick gypsum-plastered walls, tall pointed arched panels, a roof spout and a wooden door.
+    box 0 2.0 0 2.4 2.0 4.4 A
+    box 0 4.08 0 2.5 0.1 4.5 B
+    box 2.36 4.4 0 0.1 0.25 4.4 A
+    repeat 4 0 0 2.3
+    box 2.41 1.7 -3.45 0.02 1.3 0.65 D8CCB4
+    repeat 4 0 0 2.3
+    tri 2.43 3.0 -4.1 2.43 3.75 -3.45 2.43 3.0 -2.8 D8CCB4
+    box 2.46 1.1 -1.15 0.02 1.1 0.55 5A3418
+    casements 2.44 1.7 0.55 0 1 1.2 0.9 1 1 0.8 0.8 3A6A5A lit 0.4 bar
+    casements 2.44 1.7 2.85 0 1 1.2 0.9 1 1 0.8 0.8 3A6A5A lit 0.4 bar
+    casements 2.44 1.7 -4.05 0 1 1.2 0.9 1 1 0.8 0.8 3A6A5A lit 0.4 bar
+
+shape FL_AHS_DONKEY_CART
+    home place:AL_AHSA | 0.008 6 14
+    # The tall white Hasawi donkey drawing a flat cart of green alfalfa.
+    animal donkey 0 0 1.5 0 walk coat EEEAE0 scale 1.15
+    box 0 0.85 -0.9 0.8 0.07 1.3 7A4A28
+    mirrorx
+    wheel 0.92 0.6 -1.0 0.6 2A6A5A
+    blob 0 1.2 -1.1 0.75 0.45 1.05 4A9A38 lumpy 0.5 plain
+    tube 0.4 0.9 0.3 0.35 1.0 1.6 0.035 4 5A3A22
+    tube -0.4 0.9 0.3 -0.35 1.0 1.6 0.035 4 5A3A22
+    person 0 0.3 0.1 90 sit man top shirt D8D0B8 bottom wrap 4A6A5A hat keffiyeh E8E4DC seat 0.6
+
+shape FL_AHS_DATE_SELLER
+    home place:AL_AHSA | 0.007 6 10 | stand
+    # Khalas dates: golden boxes stacked in steps, heaps in palm-leaf baskets, the seller under fronds.
+    mirror
+    cyl -0.7 0 1.6 0.07 0.07 2.4 5 6A4A2A
+    quad -1.1 2.55 -1.9 -1.1 2.55 1.9 1.0 2.2 1.9 1.0 2.2 -1.9 8A8A40
+    box 0.1 0.35 0 0.55 0.35 1.4 6A4A2A
+    repeat 6 0 0 0.45
+    box 0.35 0.85 -1.15 0.22 0.14 0.19 C88818
+    repeat 5 0 0 0.45
+    box -0.05 1.12 -0.92 0.2 0.13 0.18 D89820
+    repeat 3 0 0 0.75
+    cyl 1.0 0 -0.75 0.25 0.33 0.3 9 A89050
+    repeat 3 0 0 0.75
+    blob 1.0 0.33 -0.75 0.29 0.14 0.29 7A3A10 plain
+    person -0.8 0 0 0 stand man full robe ECE8DC hat keffiyeh C8382A
+
+shape FL_AHS_CANAL
+    home place:AL_AHSA | 0.007 6 14
+    # A spring channel of the oasis: a stone-lined stream under a sluice, boys' jars on the step, egrets.
+    box 0 0.05 0 0.8 0.08 4.0 3A9AA0 water
+    mirrorx
+    box 1.0 0.22 0 0.2 0.22 4.0 C8BCA0
+    mirrorx
+    box 0.95 0.8 -1.6 0.14 0.45 0.14 C8BCA0
+    box 0 1.2 -1.6 0.95 0.06 0.08 5A3A22
+    box 0 0.55 -1.6 0.75 0.35 0.05 7A5A34
+    repeat 3 0 0 0.45
+    cyl 1.5 0 0.6 0.14 0.2 0.4 8 B86A38
+    animal egret 1.0 0.44 2.4 -60 stand
+
+shape FL_AHS_POTTER
+    home place:AL_AHSA | 0.006 7 12 | stand
+    # The potters of Qarah: rows of red jars, water coolers and incense burners, the potter at the wheel.
+    repeat 5 0 0 0.75
+    cyl 0.6 0 -1.6 0.2 0.3 0.45 9 C0703C
+    repeat 5 0 0 0.75
+    cyl 0.6 0.45 -1.6 0.3 0.1 0.35 9 B4642F
+    repeat 4 0 0 0.75
+    cyl -0.1 0 -1.3 0.14 0.14 0.55 8 CC8048
+    repeat 4 0 0 0.75
+    spire -0.1 0.55 -1.3 0.2 0.3 8 A85828
+    cyl -1.2 0 0.6 0.4 0.4 0.45 10 6A5A48
+    cyl -1.2 0.45 0.6 0.14 0.2 0.3 8 B87850
+    person -1.9 0 0.6 0 sit man elder top shirt D8D0B8 bottom wrap 5A5A60 hat turban E8E4D8 hand 0.6 0.7 0
+
+shape FL_AHS_RED_RICE
+    home place:AL_AHSA | 0.004 7 25 | free
+    # Red rice in a flooded plot between the palms, egrets wading.
+    box 0 0.04 0 2.6 0.05 3.4 5A8A80 water
+    repeat 7 0 0 0.9
+    spire -1.8 0 -2.7 0.22 0.8 5 8AA838
+    repeat 7 0 0 0.9
+    spire -0.6 0 -2.7 0.22 0.8 5 9AB040
+    repeat 7 0 0 0.9
+    box -1.8 0.82 -2.7 0.07 0.07 0.07 A84028
+    animal egret 1.0 0 -1.0 30 graze
+    animal egret 1.8 0 1.6 -50 stand
+
+shape FL_AHS_QARAH_ROCKS
+    # Jabal Qarah: tan limestone pillars with swollen capped heads, split by deep cool clefts.
+    blob -9 1 0 8 4 14 C89C68 lumpy 0.45 plain
+    cyl -8 1 -9 2.6 1.9 8 9 CCA070
+    blob -8 10.5 -9 3.6 2.8 3.6 D8AC78 lumpy 0.45 plain
+    cyl -10 1 -1 3.4 2.7 10 9 C49664
+    blob -10 12.5 -1 4.6 3.2 4.4 D0A470 lumpy 0.4 plain
+    blob -9.5 15.6 -0.5 2.6 1.6 2.8 C89C68 lumpy 0.5 plain
+    cyl -7 1 7 2.0 1.5 6 8 D4A874
+    blob -7 8.2 7 2.9 2.2 3.0 DCB07C lumpy 0.45 plain
+    cyl -11 1 12 2.8 2.0 7.5 9 BC8E5E
+    blob -11 10 12 3.4 2.6 3.6 C89A68 lumpy 0.5 plain
+    blob -3 0.6 4 2.0 1.6 2.4 C49664 lumpy 0.65 plain
+    box -6.2 2.5 -4.5 0.2 2.4 1.0 4A3020
+
+shape FL_AHS_IBRAHIM_PALACE
+    # The Ibrahim Palace of Hofuf: ochre walls with round towers, inside them a domed hall with a pointed arcade.
+    box 4 1.8 0 0.7 2.6 16 C49060
+    merlons 4.7 4.9 -16 4.7 4.9 16 0.3 C49060
+    mirror
+    cyl 4 -0.8 17 3.0 2.4 8 12 CC9868
+    box -6 3.5 -3 4.5 4 6 D8B080
+    cyl -6 7.5 -3 3.9 3.9 1.0 14 D8B080
+    dome -6 8.5 -3 3.9 3.6 E8DCC0
+    spire -6 12 -3 0.15 1.4 6 C8A040 shiny
+    repeat 4 0 0 2.8
+    box -1.46 3.4 -7.2 0.04 2.0 0.9 6A4428
+    repeat 4 0 0 2.8
+    tri -1.44 5.4 -8.1 -1.44 6.7 -7.2 -1.44 5.4 -6.3 6A4428
+    cyl -6 -0.5 8 1.2 0.9 17 10 E8DCC0
+    cyl -6 16.5 8 1.4 1.4 0.5 10 C8A878
+    dome -6 17 8 0.8 1.2 E8DCC0
+
+shape FL_AHS_QAISARIYA
+    # The Qaisariya market of Hofuf: a long cream arcade of pointed arches with shaded stalls.
+    box -4 2.6 0 2.6 3.0 17 E4D4B0
+    box -4 5.75 0 2.8 0.18 17.2 C0A878
+    merlons -1.3 6.2 -17 -1.3 6.2 17 0.25 E4D4B0
+    repeat 9 0 0 4
+    cyl 0 0 -16 0.3 0.3 3.0 8 EADCBC
+    repeat 8 0 0 4
+    tri -0.02 3.0 -16 -0.02 3.0 -12 -0.02 4.4 -14 D8C49C
+    box -0.4 4.6 0 1.0 0.3 16.3 E4D4B0
+    repeat 8 0 0 4
+    box -1.36 1.4 -14 0.04 1.4 1.1 5A3418
+    repeat 4 0 0 8
+    box 0.3 0.4 -14 0.35 0.4 0.9 8A5A30
+    repeat 4 0 0 8
+    blob 0.3 0.9 -14 0.3 0.2 0.8 B87820 plain
+    person 1.2 0 -6 180 stand woman full longdress 1A1A20 hat scarf 1A1A20
+    person 1.4 0 5 90 walk man full robe ECE8DC hat keffiyeh C8382A
+
+# ---- Farasan Islands -------------------------------------------------------------------------------------------------
+
+shape FL_FAR_HOUSE
+    # A Farasan coral house: rough white coral blocks, a carved gypsum arch over a blue door, carved window screens.
+    box 0 1.7 0 2.4 1.7 4.2 A
+    box 0 3.5 0 2.52 0.12 4.32 B
+    box 2.38 3.8 0 0.08 0.2 4.2 A
+    repeat 8 0 0 1.05
+    tri 2.42 4.0 -4.0 2.42 4.45 -3.6 2.42 4.0 -3.2 F8F6EE
+    box 2.42 1.3 0 0.03 1.3 0.9 F8F6EE
+    box 2.46 1.05 0 0.02 1.05 0.55 2A7AA0
+    tri 2.47 2.1 -0.55 2.47 2.55 0 2.47 2.1 0.55 E8C890
+    casements 2.42 1.3 -3.8 0 1 2.4 1.3 2 1 0.7 1.2 2A8A8A lit 0.4 bar head F8F6EE
+    casements 2.42 1.3 1.4 0 1 2.4 1.3 2 1 0.7 1.2 2A8A8A lit 0.4 bar head F8F6EE
+
+shape FL_FAR_GAZELLES
+    home place:FARASAN | 0.009 9 40 | free
+    # Farasan gazelles, small and sandy with dark flanks, among the salt bushes.
+    animal impala -0.4 0 -2.2 20 stand coat C89860 scale 0.75
+    animal impala 0.8 0 0.2 -40 graze coat BC8C54 scale 0.7
+    animal impala -0.9 0 2.0 70 walk coat C89860 scale 0.65
+    blob 1.2 0.3 -1.6 0.7 0.4 0.8 7A8A50 lumpy 0.6
+
+shape FL_FAR_HAREED
+    home place:FARASAN | 0.007 6 10 | stand
+    # The parrotfish season: green and blue fish strung in bunches, baskets of the catch, a fisherman in a wrap.
+    mirror
+    cyl 0 0 1.6 0.06 0.06 2.0 5 7A5A38
+    box 0 2.0 0 0.05 0.05 1.7 7A5A38
+    repeat 6 0 0 0.52
+    blob 0 1.55 -1.3 0.09 0.4 0.17 2A9A8A plain
+    repeat 6 0 0 0.52
+    blob 0 1.25 -1.3 0.05 0.12 0.14 3A6AC8 plain
+    repeat 3 0 0 0.85
+    cyl 0.8 0 -0.85 0.3 0.38 0.32 9 A89060
+    repeat 3 0 0 0.85
+    blob 0.8 0.36 -0.85 0.32 0.13 0.3 30A890 plain
+    person -0.7 0 0.3 0 squat man top shirt E8E4D8 bottom wrap 2A5A7A hat turban E8E4D8
+
+shape FL_FAR_BOAT_ASHORE
+    home place:FARASAN | 0.007 7 22
+    # A wooden fishing boat drawn up on the white sand, nets and floats spread beside it.
+    hull 0 0 0 0.9 2.8  0 1.0 0 1.3 3.3 F0EDE4
+    box 1.28 0.82 -0.2 0.04 0.1 2.6 2A7AB0
+    box -1.28 0.82 -0.2 0.04 0.1 2.6 2A7AB0
+    cyl 0 1.0 0.8 0.06 0.05 2.0 5 7A5A38
+    blob 2.2 0.15 -0.6 0.8 0.2 1.5 3A7A5A lumpy 0.7 plain
+    repeat 5 0 0 0.5
+    blob 2.6 0.3 -1.6 0.13 0.13 0.13 E86820 plain
+    person 2.4 0 1.6 180 sit man top shirt 8AA8C8 bottom wrap 5A3A3A
+
+shape FL_FAR_MANGROVES
+    home place:FARASAN | 0.005 8 40
+    # Mangroves on their stilt roots at the edge of the shallows.
+    box 0 0.03 0 3.0 0.04 4.2 4AB0B0 water
+    repeat 4 0 0 2.2
+    tube -0.3 0 -3.6 0 1.0 -3.3 0.05 3 5A4A38
+    repeat 4 0 0 2.2
+    tube 0.3 0 -3.1 0 1.0 -3.3 0.05 3 5A4A38
+    repeat 4 0 0 2.2
+    blob 0 1.5 -3.3 1.3 0.95 1.3 2E6A3A leafy
+    animal flamingo 1.8 0 0.6 20 stand
+    animal flamingo 2.2 0 1.8 -60 graze
+
+shape FL_FAR_CORAL_WALL
+    home place:FARASAN | 0.004 6 12
+    # A yard wall of coral rag, a whitewashed gate post and a doum of shade.
+    repeat 8 0 0 0.7
+    blob 0 0.35 -2.5 0.35 0.4 0.42 E8E0D0 lumpy 0.7 plain
+    repeat 7 0 0 0.7
+    blob 0 0.85 -2.15 0.3 0.28 0.36 D8CCB8 lumpy 0.7 plain
+    box 0 0.9 3.4 0.3 0.9 0.3 F8F6EE
+    spire 0 1.8 3.4 0.3 0.35 4 F8F6EE
+
+shape FL_FAR_RIFAI_HOUSE
+    # The Al-Rifai house: a pearl merchant's coral front covered in carved white gypsum, three arches and a high door.
+    box 0 -0.6 0 4.5 1.6 8 C8BC9C
+    box -1 4.2 0 2.6 3.4 6.4 ECE4D0
+    box -1 7.75 0 2.75 0.18 6.55 D8CCB0
+    repeat 11 0 0 1.2
+    tri 1.66 7.9 -6.5 1.66 8.8 -6.0 1.66 7.9 -5.5 F8F6EE
+    box 1.65 3.4 0 0.08 2.6 1.6 FAF8F2
+    box 1.75 2.4 0 0.03 1.6 0.95 2A6A9A
+    tri 1.79 4.0 -0.95 1.79 5.0 0 1.79 4.0 0.95 D8A868
+    mirror
+    box 1.64 3.2 4.0 0.06 1.9 1.4 FAF8F2
+    mirror
+    box 1.72 3.0 4.0 0.02 1.3 0.9 7A4A22
+    mirror
+    tri 1.74 4.3 3.1 1.74 5.1 4.0 1.74 4.3 4.9 2A8A8A
+    repeat 7 0 0 2
+    hoop 1.72 6.6 -6 0.5 0.09 8 FAF8F2
+    mirror
+    box 1.62 3.5 5.9 0.1 3.0 0.25 FAF8F2
+
+shape FL_FAR_NAJDI_MOSQUE
+    # The Najdi mosque of Farasan from the road: a low white hall under rows of small painted domes and a short minaret.
+    box 0 -0.6 0 6 1.6 11 C8BC9C
+    box -1 2.6 0 3.8 1.8 9 F4F0E2
+    box -1 4.45 0 3.95 0.12 9.15 D8D0BC
+    repeat 5 0 0 3.6
+    dome 0.8 4.5 -7.2 1.35 1.25 E8DCC0
+    repeat 5 0 0 3.6
+    dome -2.6 4.5 -7.2 1.35 1.25 E0D0B0
+    repeat 5 0 0 3.6
+    spire 0.8 5.7 -7.2 0.1 0.6 6 2A7A5A
+    repeat 7 0 0 2.4
+    box 2.82 2.3 -7.2 0.04 1.0 0.55 2A6A6A
+    repeat 7 0 0 2.4
+    tri 2.85 3.3 -7.75 2.85 3.9 -7.2 2.85 3.3 -6.65 B8884A
+    cyl 2 1.0 11 0.9 0.75 8 10 F4F0E2
+    cyl 2 9 11 1.1 1.1 0.3 10 D8D0BC
+    dome 2 9.3 11 0.7 1.0 E8DCC0
+
+shape FL_FAR_QASSAR_VILLAGE
+    # Al-Qassar, the summer village among the palms: little stone huts with roofs of palm thatch.
+    repeat 3 0 0 8
+    box -2 1.2 -8 2.0 1.2 2.6 D8CCB0
+    repeat 3 0 0 8
+    gable -2 2.4 -8 2.0 2.6 1.3 0.35 A89050 D8CCB0
+    repeat 3 0 0 8
+    box 0.02 0.9 -8 0.03 0.9 0.45 4A2E1A
+    repeat 2 0 0 7
+    box -8 1.3 -3.5 2.2 1.3 2.4 CCC0A4
+    repeat 2 0 0 7
+    gable -8 2.6 -3.5 2.2 2.4 1.4 0.35 98803E CCC0A4
+    repeat 4 0 0 7
+    cyl 3 0 -11.5 0.22 0.16 5.0 5 6A5034
+    repeat 4 0 0 7
+    fronds 3 5.0 -11.5 7 2.4 0.9 4A7A30
+    person 2.4 0 2.5 0 cross man elder top shirt E8E4D8 bottom wrap 3A5A7A hat turban E8E4D8
+
+# ---- Tihama ----------------------------------------------------------------------------------------------------------
+
+shape FL_TIH_HOUSE
+    # A Tihama round house: a wall of mud and reed, painted door frame, a tall conical roof of thatch tied with rope.
+    cyl 0 0 0 3.0 3.0 2.3 14 A
+    cyl 0 2.2 0 3.12 2.0 1.5 14 B
+    cyl 0 3.7 0 2.0 0.2 2.0 14 B:0.85
+    spire 0 5.6 0 0.14 0.6 5 6A4A2A
+    halo 0 3.0 0 2.82 0.05 14 6A5030
+    halo 0 4.2 0 1.55 0.04 14 6A5030
+    box 2.95 1.0 0 0.05 1.0 0.7 F0E8D0
+    box 3.01 0.9 0 0.02 0.9 0.45 2A6A9A
+    box 2.55 1.3 1.6 0.06 0.35 0.35 2A8A6A
+    box 2.55 1.3 -1.6 0.06 0.35 0.35 C8382A
+
+shape FL_TIH_CAMEL_MILL
+    home place:TIHAMA | 0.008 8 16
+    # A sesame press: a blindfolded camel walking the circle round the great wooden mortar.
+    cyl 0 0 0 0.75 0.55 1.0 10 6A4428
+    cyl 0 1.0 0 0.16 0.16 0.9 6 8A6A40
+    tube 0 1.8 0 2.2 1.6 0 0.07 5 7A5A34
+    animal camel 2.3 0 0 180 walk coat C8A070
+    box 2.3 2.2 -1.35 0.19 0.07 0.04 2A5A8A
+    person -1.5 0 1.4 -30 stand man top shirt D8C8A8 bottom wrap 3A5A4A hat turban C8382A
+    repeat 3 0 0 0.45
+    cyl -1.6 0 -1.6 0.18 0.14 0.5 7 A86A38
+
+shape FL_TIH_HAT_SELLER
+    home place:TIHAMA | 0.007 6 10 | stand
+    # Straw hats of the Tihama: tall crowns and wide brims hung on a frame, the plaiter on her mat.
+    mirror
+    cyl 0 0 1.6 0.06 0.06 2.2 5 7A5A38
+    box 0 2.2 0 0.04 0.04 1.7 7A5A38
+    repeat 5 0 0 0.65
+    cyl 0.06 1.65 -1.3 0.3 0.3 0.04 10 D8BC70
+    repeat 5 0 0 0.65
+    spire 0.06 1.68 -1.3 0.15 0.36 9 C8A858
+    repeat 4 0 0 0.6
+    cyl 0.9 0.02 -1.0 0.28 0.28 0.05 10 D0B468
+    box 0.9 0.02 0 0.7 0.02 1.6 A89050
+    person 0.9 0 1.2 180 ground woman full longdress 2A3A7A hat straw D8BC70
+
+shape FL_TIH_SORGHUM
+    home place:TIHAMA | 0.007 9 26
+    # A field of tall red sorghum, a woman in a high straw hat cutting the heads.
+    repeat 7 0 0 1.1
+    cyl -1.6 0 -3.3 0.05 0.04 2.4 4 9AA04A
+    repeat 7 0 0 1.1
+    blob -1.6 2.55 -3.3 0.18 0.34 0.18 8A3A20 plain
+    repeat 7 0 0 1.1
+    cyl -0.5 0 -3.0 0.05 0.04 2.2 4 A8A850
+    repeat 7 0 0 1.1
+    blob -0.5 2.35 -3.0 0.17 0.32 0.17 A84A24 plain
+    repeat 5 0 0 1.5
+    blob -1.0 1.2 -3.0 0.7 0.5 0.7 8A9A3A lumpy 0.6
+    person 0.9 0 0.2 180 stand woman full longdress 1E2A5A hat straw D8BC70 carry basket
+
+shape FL_TIH_DONKEY_WATER
+    home place:TIHAMA | 0.006 6 16
+    # A donkey with yellow water cans, a boy walking behind, a goat at the thornbush.
+    animal donkey 0 0 0.6 0 walk coat 8A8078
+    mirrorx
+    box 0.45 0.9 0.4 0.14 0.26 0.22 F0C020
+    mirrorx
+    box 0.45 0.9 0.95 0.14 0.26 0.22 E8B818
+    person 0.2 0 -1.0 0 walk child top shirt E8E4D8 bottom wrap 8A3A2A carry stick
+    blob -1.6 0.6 -0.8 1.0 0.7 1.0 7A8A48 lumpy 0.6
+    animal goat -1.0 0 0.6 -130 rear coat B89068 scale 0.85
+
+shape FL_TIH_DOUM
+    home place:TIHAMA | 0.004 10 45
+    # Branching doum palms with their fan crowns, ibis beneath.
+    cyl 0 0 0 0.35 0.3 3.0 7 6E5A44
+    tube 0 2.9 0 0.2 5.6 -1.9 0.24 6 6E5A44
+    tube 0 2.9 0 -0.3 6.2 1.7 0.24 6 6E5A44
+    fronds 0.2 5.6 -1.9 9 2.0 0.5 8A9A52
+    fronds -0.3 6.2 1.7 9 2.0 0.5 7E9048
+    blob 0.2 5.3 -1.7 0.35 0.3 0.35 A8601C plain
+    animal ibis 1.6 0 1.0 30 graze
+
+shape FL_TIH_ZABID_HOUSE
+    # A Zabid courtyard front of fired brick, whitewashed and worked in raised brick patterns round a carved door.
+    box 0 -0.6 0 4 1.6 9 A8884E
+    box -1 3.8 0 2.4 3.0 7.5 B8784A
+    box -1 7.0 0 2.55 0.25 7.65 F4F0E4
+    merlons 1.4 7.5 -7.5 1.4 7.5 7.5 0.3 F4F0E4
+    box 1.45 3.0 0 0.08 2.6 1.8 F4F0E4
+    box 1.55 2.4 0 0.03 1.7 0.95 4A2410
+    tri 1.59 4.1 -0.95 1.59 5.0 0 1.59 4.1 0.95 4A2410
+    mirror
+    box 1.44 3.3 4.6 0.05 1.7 1.3 F4F0E4
+    mirror
+    box 1.5 3.2 4.6 0.02 1.2 0.8 5A3218
+    repeat 14 0 0 1.05
+    tri 1.45 6.0 -7.3 1.45 6.6 -6.85 1.45 6.0 -6.4 F4F0E4
+    mirror
+    tri 1.45 5.1 3.3 1.45 5.8 4.6 1.45 5.1 5.9 F4F0E4
+
+shape FL_TIH_ZABID_MINARET
+    # A brick minaret of Zabid beside its white domes: an eight-sided shaft with lattice bands and a ribbed cap.
+    box -5 -0.6 0 6 1.6 10 A8884E
+    box -6 2.6 -2 4.2 2.0 6.5 F0E8D4
+    repeat 4 0 0 3.2
+    dome -5 4.6 -6.8 1.4 1.5 F8F4E8
+    repeat 4 0 0 3.2
+    dome -8 4.6 -6.8 1.4 1.5 ECE4D0
+    box 0 2.5 6.5 1.8 3.5 1.8 B8784A
+    cyl 0 6 6.5 1.6 1.35 9 8 C08250
+    cyl 0 15 6.5 1.95 1.95 0.4 8 F4F0E4
+    cyl 0 15.4 6.5 1.0 0.9 3.4 8 C08250
+    dome 0 18.8 6.5 1.1 1.7 F4F0E4
+    at 0 0 6.5
+    ring 8 1.56
+    box 0 8 0 0.06 0.5 0.4 F4F0E4
+    ring 8 1.48 22
+    box 0 11 0 0.06 0.5 0.36 F4F0E4
+    ring 8 1.4
+    box 0 13.6 0 0.06 0.4 0.32 F4F0E4
+    at 0 0 0
+    repeat 5 0 0 2.4
+    tri -1.78 2.0 -7.2 -1.78 3.6 -6.4 -1.78 2.0 -5.6 4A2E1A
+
+shape FL_TIH_MARKET
+    # The weekly market of Bayt al-Faqih: sacking awnings on poles over heaps of grain, baskets and clay pots.
+    repeat 4 0 0 6
+    quad -2.5 2.7 -11.5 -2.5 2.7 -6.5 1.5 2.3 -6.5 1.5 2.3 -11.5 B89868
+    repeat 4 0 0 6
+    cyl 1.3 0 -11.3 0.06 0.06 2.35 4 6A4A2A
+    repeat 4 0 0 6
+    cyl -2.3 0 -11.3 0.06 0.06 2.75 4 6A4A2A
+    repeat 8 0 0 2.6
+    spire 0.6 0 -10 0.6 0.55 9 D8A040
+    repeat 6 0 0 3.6
+    cyl -1.0 0 -9 0.35 0.2 0.6 8 A86A38
+    person -0.4 0 -8.5 0 squat man top shirt D8C8A8 bottom wrap 3A5A7A hat turban C8382A
+    person 2.2 0 -4 180 stand woman full longdress 1A1A20 hat straw D8BC70
+    person -0.6 0 -1 0 cross man top shirt ECE8DC bottom wrap 5A3A2A hat turban E8E4D8
+    person 2.4 0 4 -90 walk man top shirt 6A7A9A bottom wrap 3A4A3A hat kufi E8E4D8 carry bundle
+    person -0.5 0 8 0 squat woman full longdress 2A3A7A hat straw C8A858
+    animal donkey 2.6 0 9.5 80 stand coat 8A8078
+
+# ---- Batinah Coast ---------------------------------------------------------------------------------------------------
+
+shape FL_BTN_HOUSE
+    # A Batinah house: white walls with a crenellated parapet, arched windows and a heavy carved teak door.
+    box 0 1.8 0 2.4 1.8 4.4 A
+    box 0 3.68 0 2.5 0.1 4.5 B
+    merlons 2.4 4.1 -4.4 2.4 4.1 4.4 0.14 F8F6EE
+    box 2.42 1.3 0 0.04 1.3 0.85 4A2A14
+    box 2.48 1.3 0 0.02 1.2 0.06 B8883A
+    box 2.45 2.75 0 0.06 0.14 1.0 8A5A2A
+    casements 2.42 1.5 -3.8 0 1 2.4 1.0 2 1 0.6 1.0 6A3A1A lit 0.4 bar head 2A8A8A
+    casements 2.42 1.5 1.4 0 1 2.4 1.0 2 1 0.6 1.0 6A3A1A lit 0.4 bar head 2A8A8A
+    box -0.7 4.2 -1.8 0.7 0.4 0.9 D8D4CC
+
+shape FL_BTN_SHASHA
+    home place:BATINAH | 0.008 8 26
+    # A shasha, the boat of bound palm ribs, on the beach, its owner mending a net.
+    hull 0 0 0 0.45 1.8  0 0.7 0 0.75 2.4 A87A3C
+    repeat 7 0 0 0.6
+    box 0 0.7 -1.8 0.72 0.03 0.04 7A5428
+    hull 2.0 0 1.0 0.4 1.5  2.0 0.6 1.0 0.65 2.0 9A6C34
+    blob -1.8 0.12 0.4 0.8 0.18 1.4 4A6A8A lumpy 0.7 plain
+    person -1.8 0 -1.2 0 ground man top shirt E8E4D8 bottom wrap 3A5A7A hat turban C8A060
+
+shape FL_BTN_SARDINES
+    home place:BATINAH | 0.006 10 30
+    # Sardines spread silver to dry on the sand, gulls helping themselves.
+    box 0 0.03 0 2.2 0.03 3.4 B8C0C4 shiny
+    repeat 6 0 0 1.1
+    box 0.4 0.07 -2.8 1.5 0.015 0.08 7A8A94
+    repeat 5 0 0 1.2
+    box -0.8 0.075 -2.4 0.08 0.015 0.45 8A9AA4
+    animal gull 1.6 0.06 -1.4 30 stand
+    animal gull -1.2 0.06 1.8 -90 graze
+    animal gull 0.6 0.06 2.6 140 stand
+    person -2.8 0 0.4 0 bend man top shirt D8D0B8 bottom wrap 5A3A3A hat kufi E8E4D8
+
+shape FL_BTN_BULL
+    home place:BATINAH | 0.006 7 16
+    # A great humped fighting bull tethered in the palm shade, washed and fed by his owner.
+    cyl -1.4 0 -0.6 0.22 0.18 5.0 6 6A5034
+    fronds -1.4 5.0 -0.6 8 2.6 1.0 4A7A30
+    animal zebu 0.2 0 0.4 30 stand coat 2A2220 scale 1.15
+    box 1.3 0.2 1.6 0.35 0.2 0.45 6A4A2A
+    blob 1.3 0.45 1.6 0.3 0.18 0.4 5A9A38 lumpy 0.6 plain
+    person 1.3 0 -0.9 150 stand man full robe D8D8E0 hat turban 8A2A3A
+
+shape FL_BTN_LIMES
+    home place:BATINAH | 0.007 6 10 | stand
+    # Limes, mangoes and bananas from the date gardens, sold under a thatch of fronds.
+    mirror
+    cyl -0.7 0 1.6 0.07 0.07 2.3 5 6A4A2A
+    quad -1.1 2.45 -1.9 -1.1 2.45 1.9 1.0 2.15 1.9 1.0 2.15 -1.9 9A8A4A
+    box 0.1 0.4 0 0.5 0.4 1.4 2A6A6A
+    repeat 3 0 0 0.62
+    blob 0.25 0.92 -1.1 0.27 0.17 0.28 6AB828 plain
+    repeat 2 0 0 0.6
+    blob 0.25 0.92 0.75 0.27 0.17 0.28 F0A820 plain
+    repeat 4 0 0 0.55
+    blob 0.7 1.85 -0.8 0.11 0.28 0.14 E8D030 plain
+    person -0.8 0 0 0 stand woman full longdress 8A2A6A hat scarf 2A8A8A
+
+shape FL_BTN_GARDEN_WALL
+    home place:BATINAH | 0.004 8 25
+    # A lime garden wall of mud with a wooden door, date fronds over it.
+    box 0 0.9 -1.8 0.3 0.9 2.2 C8A878
+    box 0 0.9 2.6 0.3 0.9 1.4 C8A878
+    box 0 0.8 0.8 0.1 0.8 0.5 5A3418
+    repeat 4 0 0 1.9
+    blob -1.6 1.8 -2.8 1.0 1.0 1.0 3A7A30 leafy
+    repeat 4 0 0 1.9
+    blob -0.9 2.2 -2.6 0.12 0.12 0.12 C8D030 plain
+    cyl -2.6 0 0.8 0.24 0.18 5.6 6 6A5034
+    fronds -2.6 5.6 0.8 9 2.7 1.0 4A7A30
+
+shape FL_BTN_SOHAR_FORT
+    # Sohar Fort: dazzling white walls with round towers, the great square keep rising in the middle.
+    box 0 -0.6 0 8 1.6 18 D8CCB0
+    box 4 3.2 0 1.0 3.2 14 FAF8F2
+    merlons 5.0 6.9 -14 5.0 6.9 14 0.4 FAF8F2
+    mirror
+    cyl 3.5 0 15 3.4 3.0 9 14 FAF8F2
+    mirror
+    merlons 6.4 9.5 13 6.4 9.5 17 0.4 FAF8F2
+    box -4 7 -2 4 7 6 F4F2EA
+    merlons 0 14.5 -8 0 14.5 4 0.5 FAF8F2
+    box 0.05 10.5 -2 0.05 0.9 0.55 3A2A1A
+    repeat 3 0 0 3.6
+    box 0.05 8.8 -5.6 0.05 0.7 0.35 3A2A1A
+    box 5.03 2.0 0 0.04 2.0 1.3 5A3418
+    tri 5.05 4.0 -1.3 5.05 5.0 0 5.05 4.0 1.3 5A3418
+
+shape FL_BTN_NAKHAL_FORT
+    # Nakhal Fort: tawny walls grown out of a broken rock spur, a round tower at each end, palms below.
+    blob -8 1 -5 8 7 9 8A6E54 lumpy 0.5 plain
+    blob -9 2 8 7 8 9 96785A lumpy 0.55 plain
+    blob -4 0 2 5 5 7 A08262 lumpy 0.6 plain
+    box -8 11 1 3.6 3.0 8 C89C6C
+    merlons -4.4 14.4 -7 -4.4 14.4 9 0.4 C89C6C
+    cyl -7 6 -8 3.0 2.6 11 12 CCA070
+    merlons -4.3 17.5 -9.4 -4.3 17.5 -6.6 0.35 CCA070
+    cyl -7 8 10 3.6 3.2 11 12 C49868
+    merlons -3.7 19.5 8.4 -3.7 19.5 11.6 0.35 C49868
+    repeat 5 0 0 3
+    box -4.38 11.4 -5 0.03 0.6 0.3 3A2414
+    repeat 4 0 0 6
+    cyl 2 0 -10 0.22 0.16 5.5 5 6A5034
+    repeat 4 0 0 6
+    fronds 2 5.5 -10 8 2.6 1.0 4A7A30
+
+shape FL_BTN_ROUND_TOWER
+    # A round coast watchtower of pale plaster with slits and a toothed crown.
+    cyl 0 -0.6 0 4.0 3.2 11.6 14 E0CCA4
+    cyl 0 11 0 3.4 3.4 0.3 14 B89C70
+    cyl 0 11.3 0 3.3 3.3 1.0 14 E0CCA4
+    ring 12 3.15
+    box 0 12.7 0 0.16 0.45 0.42 E0CCA4
+    box 3.5 6.6 0 0.16 0.55 0.45 5A3418
+    tube 3.6 0 1.2 3.5 6.2 0.2 0.06 4 8A6A40
+    ring 6 3.45 30
+    box 0 8.8 0 0.1 0.35 0.12 3A2414
+
+shape FL_BTN_BULL_GROUND
+    # A bull-butting afternoon: two humped bulls head to head on the sand, men in white seated round them.
+    cyl 0 0 0 7 7 0.06 20 C8A878
+    animal zebu 0 0.05 -1.6 0 stand coat 2A2220 scale 1.15
+    animal zebu 0 0.05 1.6 180 stand coat A8683C scale 1.15
+    person 1.8 0 -2.6 90 bend man full robe ECE8DC hat turban 8A2A3A
+    person -1.8 0 2.6 -90 bend man full robe D8D8E0 hat kufi C8A060
+    repeat 7 0 0 1.6
+    person -6.6 0 -4.8 0 ground man full robe ECE8DC hat kufi E8E4D8
+    repeat 5 1.4 0 0
+    person -2.8 0 -7.2 90 ground man full robe F2F0E8 hat turban 6A9A8A
+    repeat 5 1.4 0 0
+    person -2.8 0 7.2 -90 ground man full robe E4E0D0 hat kufi C8A860
+
+# ---- What drives there ------------------------------------------------------------------------------------------------
+
+shape FL_NIN_WHEAT_LORRY
+    home place:NINEVEH_PLAIN
+    drives 9 country pace 0.6 lorry truck paint B8382A,2A5A9A,D89030
+    # The harvest lorry to the silo: a red or blue cab, high boards heaped with grain.
+    vehicle
+    cabfront 0 1.75 2.2 1.15 1.0 0.85 A windows
+    headlamps 0 1.0 3.08 0.75
+    taillamps 0 0.95 -3.52 0.85
+    box 0 0.85 -0.4 0.9 0.14 3.0 2A2A2A
+    box 0 1.77 -1.0 1.15 0.75 2.3 A:0.8
+    hip 0 2.5 -1.0 1.05 2.25 0.55 0.0 D8B45A
+    mirrorx
+    tyre 1.0 0.55 2.1 0.55 0.32
+    mirrorx
+    tyre 1.0 0.55 -1.4 0.55 0.5
+    mirrorx
+    tyre 1.0 0.55 -2.6 0.55 0.5
+
+shape FL_EUP_DATE_PICKUP
+    home place:EUPHRATES_PALMS
+    drives 10 country pace 0.8 paint F0EDE4,D8D4C8
+    # A white pickup stacked with date boxes and palm baskets.
+    vehicle
+    carbody pickup A
+    repeat 3 0 0 0.45
+    box 0 1.15 -1.9 0.7 0.18 0.2 A8844A
+    repeat 2 0 0 0.5
+    blob 0 1.5 -1.7 0.4 0.22 0.25 7A3A14 plain
+
+shape FL_WDE_SHEEP_LORRY
+    home place:WESTERN_DESERT_IRAQ
+    drives 9 country pace 0.65 lorry truck paint C8322A,2A6A9A,E8E4DC
+    # A two-decked lorry of sheep on the long desert road.
+    vehicle
+    bonnet 0 1.2 2.9 0.9 0.55 0.55 A
+    cabfront 0 1.8 1.9 1.15 0.95 0.65 A windows
+    headlamps 0 1.05 3.47 0.65
+    taillamps 0 0.95 -3.66 0.85
+    box 0 0.95 -1.1 1.15 0.12 2.45 5A4A3A
+    box 0 2.05 -1.1 1.15 0.05 2.45 5A4A3A
+    box 0 3.15 -1.1 1.15 0.05 2.45 A
+    mirrorx
+    repeat 6 0 0 0.95
+    box 1.14 2.05 -3.5 0.04 1.1 0.05 A
+    mirrorx
+    box 1.16 1.45 -1.1 0.02 0.08 2.45 A
+    animal whitesheep 0 1.07 -2.60 90 lie scale 0.8
+    animal whitesheep 0 1.07 -1.10 90 lie scale 0.8
+    animal whitesheep 0 1.07 0.40 90 lie scale 0.8
+    animal whitesheep 0 2.10 -2.60 90 lie scale 0.8
+    animal whitesheep 0 2.10 -1.10 90 lie scale 0.8
+    animal whitesheep 0 2.10 0.40 90 lie scale 0.8
+    mirrorx
+    tyre 1.0 0.55 2.6 0.55 0.32
+    mirrorx
+    tyre 1.0 0.55 -2.2 0.55 0.5
+
+shape FL_JAZ_COTTON_LORRY
+    home place:JAZIRA
+    drives 9 country pace 0.5 lorry truck paint 2A8A6A,D8702A,2A5A9A
+    # A cotton lorry, its load swelling far out over the sides.
+    vehicle
+    cabfront 0 1.75 2.2 1.15 1.0 0.85 A windows
+    headlamps 0 1.0 3.08 0.75
+    taillamps 0 0.95 -3.52 0.85
+    box 0 0.95 -0.9 1.1 0.14 2.5 3A2A1A
+    box 0 1.66 -1.0 1.25 0.55 2.4 C8B890
+    repeat 4 0 0 1.35
+    blob -0.55 2.55 -3.0 0.95 0.85 0.8 F4F2E8 plain
+    repeat 4 0 0 1.35
+    blob 0.55 2.5 -2.9 0.95 0.8 0.8 ECE6D4 plain
+    repeat 3 0 0 1.4
+    blob 0 3.25 -2.4 0.85 0.6 0.8 F8F6EE plain
+    mirrorx
+    tyre 1.0 0.55 2.1 0.55 0.32
+    mirrorx
+    tyre 1.0 0.55 -2.2 0.55 0.5
+
+shape FL_SCM_CITRUS_PICKUP
+    home place:SYRIAN_COAST_MOUNTAINS
+    drives 10 country pace 0.7 paint 2A6A9A,E8E4DC,3A6A4A
+    # A small pickup piled with crates of oranges.
+    vehicle
+    carbody pickup A
+    repeat 3 0 0 0.5
+    box 0 1.08 -2.0 0.72 0.14 0.23 8A6A44
+    repeat 3 0 0 0.5
+    blob 0 1.3 -2.0 0.7 0.14 0.22 F08A10 plain
+
+shape FL_HAU_VINE_TRACTOR
+    home place:HAURAN
+    drives 8 country pace 0.4 truck paint C8322A,2A5A9A
+    # A tractor pulling a low cart of grape crates, the family on the crates.
+    vehicle
+    car 0 0 1.4 0 tractor A
+    box 0 0.8 -1.9 0.95 0.08 1.4 6A4428
+    mirrorx
+    tyre 1.0 0.45 -2.1 0.45 0.25
+    box 0 1.1 -2.1 0.85 0.22 1.1 8A6A44
+    box 0 1.38 -2.1 0.8 0.08 1.0 7A9A40
+    taillamps 0 0.75 -3.33 0.75
+    person 0.3 0.7 -0.9 90 sit woman full longdress 17171C hat scarf FAF8F2 seat 0.6
+
+shape FL_HEJ_WATER_TANKER
+    home place:HEJAZ
+    drives 8 country pace 0.6 lorry truck paint 2A7A5A,C89020,2A5A9A
+    # The painted water tanker that climbs to the mountain villages.
+    vehicle
+    bonnet 0 1.2 2.9 0.9 0.55 0.55 A
+    cabfront 0 1.8 1.9 1.15 0.95 0.65 A windows
+    headlamps 0 1.05 3.47 0.65
+    taillamps 0 0.95 -3.42 0.8
+    box 0 0.9 -0.9 0.8 0.14 2.4 2A2A2A
+    tube 0 2.0 0.9 0 2.0 -3.0 1.05 12 E8E4DC
+    repeat 3 0 0 1.4
+    tube 0 2.0 -2.5 0 2.0 -2.25 1.08 12 A
+    mirrorx
+    tyre 1.0 0.55 2.6 0.55 0.32
+    mirrorx
+    tyre 1.0 0.55 -2.1 0.55 0.5
+
+shape FL_TAB_FLOWER_LORRY
+    home place:TABUK
+    drives 7 country pace 0.7 lorry truck paint F4F2EA
+    # A chilled lorry of cut flowers, blooms painted along its white box.
+    vehicle
+    cabfront 0 1.75 2.2 1.15 1.0 0.85 A windows
+    headlamps 0 1.0 3.08 0.75
+    taillamps 0 0.95 -3.52 0.85
+    box 0 0.85 -0.4 0.9 0.14 3.0 2A2A2A
+    box 0 2.27 -1.0 1.2 1.25 2.3 F4F2EA
+    box 0 3.72 0.95 0.7 0.2 0.3 9AA0A8
+    mirrorx
+    repeat 4 0 0 1.1
+    blob 1.21 1.9 -2.7 0.03 0.35 0.35 D82840 plain
+    mirrorx
+    repeat 4 0 0 1.1
+    box 1.215 1.35 -2.7 0.01 0.25 0.07 2A8A4A
+    mirrorx
+    tyre 1.0 0.55 2.1 0.55 0.32
+    mirrorx
+    tyre 1.0 0.55 -2.3 0.55 0.5
+
+shape FL_HAI_CAMEL_PICKUP
+    home place:HAIL
+    drives 10 country pace 0.65 paint F0EDE4,D8D4C8,8A2A24
+    # A camel riding in the bed of a pickup, sitting with its head in the wind.
+    vehicle
+    carbody pickup A
+    animal camel 0 0.8 -1.65 0 lie coat C89858 scale 0.8
+
+shape FL_AHS_ALFALFA_CART
+    home place:AL_AHSA
+    drives 8 pace 0.2 truck
+    # A white Hasawi donkey and its cart on the oasis road.
+    vehicle
+    animal donkey 0 0 1.4 0 walk coat EEEAE0 scale 1.15
+    box 0 0.85 -1.0 0.75 0.07 1.2 7A4A28
+    tyre 0.85 0.55 -1.1 0.55 0.1
+    tyre -0.85 0.55 -1.1 0.55 0.1
+    box 0 1.15 -1.3 0.65 0.25 0.8 4A9A38
+    tube 0.4 0.9 0.2 0.35 1.0 1.5 0.035 4 5A3A22
+    tube -0.4 0.9 0.2 -0.35 1.0 1.5 0.035 4 5A3A22
+    person 0 0.3 0.0 90 sit man full robe D8D0B8 hat keffiyeh E8E4DC seat 0.6
+
+shape FL_FAR_FISH_PICKUP
+    home place:FARASAN
+    drives 10 pace 0.7 paint 2A7AA0,F0EDE4
+    # A pickup with a small skiff on a rack and fish boxes beneath.
+    vehicle
+    carbody pickup A
+    box 0 1.35 -1.7 0.75 0.04 0.9 5A5A5A
+    hull 0 1.4 -1.3 0.5 1.6  0 1.8 -1.3 0.8 2.1 F4F2EA
+    box 0 0.98 -1.8 0.55 0.16 0.5 2A9A8A
+
+shape FL_TIH_MOTORBIKE_TAXI
+    home place:TIHAMA
+    drives 16 pace 0.7 two-wheeler paint 8A2A24,2A4A8A,1E1E22
+    # A motorbike taxi of the hot plain with its passenger behind, in wrap skirts and turbans.
+    vehicle
+    motorbike 0 0 0 0 A
+    person 0 0 0.05 90 ride man top shirt D8C8A8 bottom wrap 3A5A7A hat turban C8382A seat 0.82
+    person 0 0 -0.45 90 ride man top shirt ECE8DC bottom wrap 5A3A2A hat straw D8BC70 seat 0.86
+
+shape FL_BTN_GARDEN_PICKUP
+    home place:BATINAH
+    drives 10 pace 0.75 paint F0EDE4,AEB2B8
+    # A pickup from the gardens with bananas and green fodder.
+    vehicle
+    carbody pickup A
+    blob -0.3 1.15 -1.8 0.45 0.35 0.8 5A9A38 lumpy 0.5 plain
+    repeat 3 0 0 0.5
+    blob 0.4 1.05 -2.2 0.25 0.2 0.22 E8D030 plain
