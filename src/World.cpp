@@ -3811,7 +3811,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // Scattered props; the buildings of a town or a city on plots in rows back from the road, in the country in a
             // village here and there.
             const Plots plots = plotsOf( rule, models );
-            const bool  built = plots.m_count > 0 && rule.m_park == ParkE::NONE && ( plots.m_city || inVillage( seed, j ) );
+            // (A motorway passes the villages by.)
+            const bool  built = plots.m_count > 0 && rule.m_park == ParkE::NONE &&
+                               ( plots.m_city || ( !seg.motorway() && inVillage( seed, j ) ) );
             const long  plotSegs = std::max( 2L, std::lround( plots.m_along / SegmentLength ) ), plot = j / plotSegs;
             const bool  wet =
                 ( side < 0.0f ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight ) > 0.5f;   // no plots in the sea
