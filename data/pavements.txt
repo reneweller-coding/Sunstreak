@@ -481,3 +481,8 @@ TERRAZZO | place:HUIZHOU  | B8B4A8 8A8A84 | size=0.8
 BRICK    | place:ZHANJIANG | A86A4A 7A4A34 | size=0.3
 SLABS    | place:ZHONGSHAN | B4A89C 887C72 | size=0.6
 SLABS    | place:SHANTOU | A8A8A4 7A7A78 | size=0.8
+
+# --- Own C9
+# The lanes of the old tea house quarter and the storehouse quarter are paved with stone.
+SETTS    | place:KANAZAWA   | 9C9890 6A665E | size=0.5
+SLABS    | place:KURASHIKI  | A8A49A 7C786E | size=0.7

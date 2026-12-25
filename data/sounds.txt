@@ -394,3 +394,8 @@ market         | place:PADUA | town | day | 0.25 | 0.45 | 200
 tram_bell      | place:DONETSK | town | dawn,day,dusk,night | 0.35 | 0.55 | 250
 seagulls       | place:GAZA | town | dawn,day,dusk | 0.20 | 0.45 | 300
 market         | place:GAZA | town | day,dusk | 0.30 | 0.45 | 200
+
+# --- Own C9
+seagulls       | place:BUSAN, place:SYDNEY, place:KAOHSIUNG, place:SURFERS_PARADISE | town,coast | dawn,day | 0.12 | 0.35 | 300
+ship_horn      | place:SYDNEY, place:AUCKLAND, place:HONIARA | town | any | 0.08 | 0.40 | 900
+market         | place:SEOUL, place:BUSAN, place:HONIARA | town | day,dusk | 0.20 | 0.45 | 200
