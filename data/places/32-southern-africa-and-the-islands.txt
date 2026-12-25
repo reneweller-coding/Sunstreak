@@ -62,6 +62,8 @@ place GREAT_ZIMBABWE | GREAT ZIMBABWE | ZIMBABWE | GOLDEN | MASVINGO
     p BOULDER 0.05 4 80
     p HUT 0.01 8 60
     p ACACIA 0.03 8 120
+    landmark OW_GZ_BALANCE 55 170
+    once 3
 
 place SANI_PASS | SANI PASS | LESOTHO | ALPINE
     serpentine 14
