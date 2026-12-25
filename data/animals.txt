@@ -195,9 +195,9 @@ species ox like zebu
 species yak like cow
 plain
 size 0.92 1.1
-col coat 2A2422
+col coat 4A3A30
 col face 7A6A60
-col mane 1A1614
+col mane 33271F
 wool 0.07
 st -0.93 1.27 -0.90 0.98 0.13
 st -0.80 1.39 -0.76 0.66 0.34
@@ -229,10 +229,10 @@ paint face 10.3 11 0 180
 species bison like cow
 plain
 size 1.12 1.05 all
-col coat 5E4430
-col mark 3A281C
-col face 2A1C14
-col mane 2E2016
+col coat 7A5A3E
+col mark 4E3826
+col face 3C2A1E
+col mane 43301F
 col horn 4A4238
 wool 0.045
 st -0.95 1.16 -0.92 0.92 0.11
@@ -256,16 +256,16 @@ sock 0.55 mark
 species buffalo like cow
 plain
 size 1.02 1.12
-col coat 33302E
-col face 1E1C1C
-col mane 1A1818
+col coat 4E4A48
+col face 35312F
+col mane 302C2A
 col horn 8A8070
 horn horn - 0.13 1.57 1.24 0.075  0.45 1.55 1.14 0.055  0.66 1.64 0.98 0.030  0.66 1.76 0.90 0.006
 ear coat 8.4 85 0.24 0.14 -0.1 1.0 0.1
 paint face 10.3 11 0 180
 
 species gaur like bull
-col coat 2E221C
+col coat 4E3A2C
 col face 8A7A6A
 col horn D8CCA0
 sock 0.50 face
@@ -2851,7 +2851,7 @@ mane 0.14 0.03
 
 species muskox like bison
 size 0.75 1.1
-col coat 3A2A20
+col coat 5A4432
 wool 0.05
 
 species ankole like cow

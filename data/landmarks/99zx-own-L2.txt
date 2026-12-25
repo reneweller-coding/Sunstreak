@@ -786,11 +786,28 @@ shape OW_ATLANTIC_SEA_MARK
 
 shape OW_PULPIT_KJERAG
     # The round boulder wedged in the cleft between two cliffs.
-    tbox 0 0 -8 7 5 0 22 -7.2 5.5 4 6A6E70
-    tbox 0 0 8 7 5 0 22 7.2 5.5 4 62686A
-    blob 0 20 0 3.4 3.2 3.6 8A8A84 0.25
-    person 0 23.1 0 0 armup man top jacket C83A2A
-    blob -6 3 0 4 5 5 50585A 0.6
+    box -0.06 2.60 -8.30 7.60 2.60 5.30 6E7274
+    box 0.00 5.45 -8.55 6.78 0.25 4.64 4C5254
+    box -0.16 8.00 -8.30 7.09 2.30 4.90 7C7F7E
+    box 0.00 10.55 -8.55 6.32 0.25 4.28 4C5254
+    box 0.14 13.50 -8.30 6.63 2.70 4.54 6E7274
+    box 0.00 16.40 -8.55 5.79 0.20 3.87 4C5254
+    box -0.21 18.70 -8.30 6.11 2.10 4.14 7C7F7E
+    box 0.07 21.40 -8.30 5.73 0.60 3.84 6E7274
+    blob 5.5 2.2 -9.5 3.4 3 3 5A6062 0.5
+    blob -5.8 1.6 -8.0 2.6 2.4 3 6A7072 0.5
+    box -0.03 2.60 8.30 7.60 2.60 5.30 666C6E
+    box 0.00 5.45 8.55 6.78 0.25 4.64 4C5254
+    box -0.22 8.00 8.30 7.09 2.30 4.90 74797A
+    box 0.00 10.55 8.55 6.32 0.25 4.28 4C5254
+    box 0.05 13.50 8.30 6.63 2.70 4.54 666C6E
+    box 0.00 16.40 8.55 5.79 0.20 3.87 4C5254
+    box -0.23 18.70 8.30 6.11 2.10 4.14 74797A
+    box 0.01 21.40 8.30 5.73 0.60 3.84 666C6E
+    blob 5.5 2.2 9.5 3.4 3 3 5A6062 0.5
+    blob -5.8 1.6 8.0 2.6 2.4 3 6A7072 0.5
+    blob 0 20.2 0 3.3 3.1 3.7 9A9A92 0.25
+    person 0 23.2 0 0 armup man top jacket C83A2A
 
 shape OW_PULPIT_FLORLI
     # The old power station at the foot of its wooden stair, the pipe running up beside it to the top of the fell.
@@ -1021,14 +1038,21 @@ shape OW_IRON_GOLUBAC
 shape OW_IRON_DECEBALUS
     # The king's face cut from the living rock over the water.
     blob -6 12 0 8 22 17 7A8070 0.45
-    tbox 0 0 0 3 7.5 -1 26 0 2.4 5.5 A8A494
-    box 2.4 21 0 0.5 1.1 5.2 989484
-    mirror
-    box 2.3 19.4 2.3 0.35 0.6 1.3 3E3C34
-    tbox 2.8 12.5 0 0.6 1.7 2.2 20 0 0.4 0.7 B4B0A0
-    box 2.6 10.8 0 0.4 0.5 2.8 4A483E
-    tbox 2.4 2 0 0.7 2.4 2.4 10 0 0.8 4.4 948E7C
-    tbox -0.5 26 0 2.6 5.8 -1.5 33 0 1.4 2.6 989484
+    blob -3 5 11 5 9 6 727868 0.5
+    blob -3 4 -11 5 8 6 6E7466 0.5
+    blob 0.2 15.5 0 3.0 7.2 5.6 A8A494 0.12
+    blob 0.4 6.4 0 3.0 6.4 5.0 948E7C 0.3
+    blob 1.9 3.2 0 1.7 4.0 2.8 8A8472 0.3
+    box 2.55 18.6 0 0.6 0.55 4.1 989484
+    blob 2.9 17.1 2.1 0.45 0.5 1.0 5A584C 0.1
+    blob 2.9 17.1 -2.1 0.45 0.5 1.0 5A584C 0.1
+    tbox 3.0 13.6 0 0.5 0.7 1.0 18.4 0 0.3 0.45 B4B0A0
+    blob 2.9 14.0 0 0.9 0.7 1.0 B4B0A0 0.1
+    blob 2.7 12.3 0 0.8 0.75 2.6 8A8472 0.2
+    box 3.2 11.4 0 0.25 0.2 1.4 4A483E
+    blob -0.2 22.4 0 3.3 3.6 5.9 989484 0.15
+    blob 0.4 26.4 0 2.5 3.0 3.6 A09C8C 0.15
+    blob 1.7 28.2 0 1.6 1.6 2.0 989484 0.15
 
 shape OW_IRON_TABLET
     # The Roman tablet of Trajan set into the cliff beside the river, under its carved canopy.
@@ -1059,12 +1083,14 @@ shape OW_IRON_LEPENSKI
     home place:IRON_GATES | 0.014 8 24
     # A fish-faced boulder after the stone figures of Lepenski Vir: heavy brow, ringed eyes, a wide drooping mouth.
     box 0 0.25 0 0.8 0.25 0.9 8A847A
-    blob 0 1.15 0 0.62 0.8 0.68 C0A882 0.15
-    box 0.6 1.6 0 0.05 0.07 0.5 9A8462
-    mirror
-    hoop 0.64 1.35 0.25 0.13 0.035 9 6A5A42
-    tube 0.66 0.95 0 0.6 0.72 0.34 0.05 4 6A5A42
-    tube 0.66 0.95 0 0.6 0.72 -0.34 0.05 4 6A5A42
+    blob 0 1.15 0 0.62 0.82 0.7 C0A882 0.15
+    blob 0.56 1.36 0.27 0.12 0.1 0.13 6A5A42 0.05
+    blob 0.56 1.36 -0.27 0.12 0.1 0.13 6A5A42 0.05
+    blob 0.6 1.2 0 0.13 0.24 0.1 AE9670 0.1
+    tube 0.5 1.6 0.42 0.62 1.52 0.05 0.045 4 8A7654
+    tube 0.5 1.6 -0.42 0.62 1.52 -0.05 0.045 4 8A7654
+    tube 0.64 0.9 0 0.54 0.72 0.36 0.05 4 6A5A42
+    tube 0.64 0.9 0 0.54 0.72 -0.36 0.05 4 6A5A42
 
 # ---- Lake Bled ----------------------------------------------------------------------------------------------------
 
