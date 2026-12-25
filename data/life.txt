@@ -529,3 +529,8 @@ shepherd | place:ZULULAND, place:MASHONALAND | field | any | 0.06 | animal=cow
 cane_cutting | place:ZULULAND | field | any | 0.08
 chickens | place:MASHONALAND, place:ZULULAND, place:KARIBA | village | any | 0.05
 washing_line | place:ZULULAND, place:MASHONALAND | village | any | 0.04
+# --- Fill M30
+anglers | place:MAKASSAR, place:PALEMBANG, place:PEKANBARU | water | any | 0.10
+boat_launch | place:MAKASSAR, place:BATAM, place:BANDAR_LAMPUNG | water | any | 0.08 | sea
+boat_launch | place:PALEMBANG | water | any | 0.10 | fresh
+cafe | place:MAKASSAR, place:BANDAR_LAMPUNG, place:ANGELES | town | any | 0.08

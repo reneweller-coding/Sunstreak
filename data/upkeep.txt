@@ -341,3 +341,7 @@ walls dust 0.08 | place:KAROO
 fresh 80 | place:KAROO, place:MAIZE_TRIANGLE, place:ZULULAND
 fresh 70 | place:KARIBA, place:MASHONALAND, place:MAKGADIKGADI, place:GHANZI
 cars 35 0.3 | place:GHANZI, place:MAKGADIKGADI
+# --- Fill M30
+walls damp 0.25 | place:PALEMBANG, place:MAKASSAR
+walls dust 0.3 | place:ANGELES
+fresh 80 | place:BATAM, place:PEKANBARU, place:DENPASAR, place:MALANG

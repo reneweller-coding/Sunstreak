@@ -1681,3 +1681,11 @@ code place:MEDAN | BK:930 BL:40 BB:30
 code place:SEMARANG | H:850 K:60 AD:30 B:40
 code place:SURAKARTA | AD:880 H:60 AB:40 AE:20
 code place:YOGYAKARTA_CITY | AB:880 AA:50 AD:40 B:30
+# --- Fill M30
+code place:MALANG | N:1000
+code place:MAKASSAR | DD:1000
+code place:PALEMBANG | BG:1000
+code place:BANDAR_LAMPUNG | BE:1000
+code place:PEKANBARU | BM:1000
+code place:BATAM | BP:1000
+code place:DENPASAR | DK:1000

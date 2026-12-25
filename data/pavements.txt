@@ -704,3 +704,13 @@ TILES    | place:MEDAN          | D8C070 A88A48 | size=0.4
 HEX      | place:SERANG         | 9CA89C 6E7E74 | size=0.3
 SETTS    | place:SURAKARTA      | 9A8C7C 6E6258 | size=0.35
 CHECKER  | place:YOGYAKARTA_CITY | C8B890 8A8476 | size=0.5
+# --- Fill M30
+TILES    | place:MALANG | B8B0A0 8A8478 | size=0.4
+WAVES    | place:MAKASSAR | D8CCB0 A85A48 | size=1.2
+SLABS    | place:PALEMBANG | A87A6A 845A4C | size=0.5
+CHECKER  | place:BANDAR_LAMPUNG | C8A050 8A3A2C | size=0.5
+TILES    | place:PEKANBARU | C8B050 5A7A50 | size=0.45
+CONCRETE | place:BATAM | BCB8B0 9A968E | size=1.2
+BRICK    | place:DENPASAR | A85A44 80402E | size=0.25
+CONCRETE | place:ANGELES | B4AEA0 928C7E | size=1.3
+HEX      | place:DAVAO | 9A9A8A 6E7A62 | size=0.35

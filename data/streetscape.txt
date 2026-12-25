@@ -1549,3 +1549,16 @@ tree | place:SEMARANG | NEEM*2 BANYAN
 tree | place:SURAKARTA | BANYAN*2 NEEM
 lamp | place:SURAKARTA, place:YOGYAKARTA_CITY | LAMP_GILDED | reach=0
 tree | place:YOGYAKARTA_CITY | RAIN_TREE*2 BANYAN PALM
+# --- Fill M30
+tree      | place:MALANG | PALM*2 CYPRESS
+tree      | place:MAKASSAR | PALM*3 none
+tree      | place:PALEMBANG | BANYAN PALM
+tree      | place:BANDAR_LAMPUNG | BANYAN*2 PALM FLAMETREE
+tree      | place:PEKANBARU | PALM
+tree      | place:BATAM | FLAMETREE none
+tree      | place:DENPASAR | BANYAN ORANGE PALM
+tree      | place:ANGELES | FLAMETREE none
+tree      | place:DAVAO | BANYAN*2 PALM
+wires     | place:MAKASSAR, place:PALEMBANG, place:ANGELES | tangle
+wires     | place:MALANG, place:BANDAR_LAMPUNG, place:DENPASAR, place:DAVAO | loose
+wires     | place:PEKANBARU, place:BATAM | tidy
