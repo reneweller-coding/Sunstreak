@@ -1,0 +1,1004 @@
+# Regions of the Alps and the Low Countries (data/places/96-regions-t-alps-low-countries.txt).
+
+# --- Engadin
+
+shape RG_ENGADIN_SGRAFFITO
+    # An Engadin house: thick pale walls scratched with dark ornament, small deep windows, a bay, the great round-arched gate, a low wide gable.
+    box 0.0 0.03 0 4.15 0.03 4.60 9A9284
+    box 0 3.3 0 3.6 3.3 4.4 A
+    quad -4.4 6.6 5.2 4.4 6.6 5.2 4.4 8.3 0 -4.4 8.3 0 B
+    quad 4.4 6.6 -5.2 -4.4 6.6 -5.2 -4.4 8.3 0 4.4 8.3 0 B
+    tri 3.6 6.6 4.4 3.6 6.6 -4.4 3.6 8.3 0 A
+    tri -3.6 6.6 -4.4 -3.6 6.6 4.4 -3.6 8.3 0 A
+    tube 3.55 1.6 -1.2 3.62 1.6 -1.2 1.35 12 5A3A24
+    box 3.63 0.8 -1.2 0.02 0.8 1.35 5A3A24
+    box 3.65 1.2 -1.2 0.02 1.2 0.04 2A1A10
+    box 3.61 3.4 -3.0 0.01 0.55 0.55 6A645A
+    box 3.63 3.4 -3.0 0.01 0.34 0.32 F4F0E4
+    box 3.65 3.4 -3.0 0.01 0.26 0.24 3A4A5A glass
+    box 3.61 3.4 0.4 0.01 0.55 0.55 6A645A
+    box 3.63 3.4 0.4 0.01 0.34 0.32 F4F0E4
+    box 3.65 3.4 0.4 0.01 0.26 0.24 3A4A5A glass
+    box 3.61 3.4 2.9 0.01 0.55 0.55 6A645A
+    box 3.63 3.4 2.9 0.01 0.34 0.32 F4F0E4
+    box 3.65 3.4 2.9 0.01 0.26 0.24 3A4A5A glass
+    box 3.61 5.2 -3.0 0.01 0.55 0.55 6A645A
+    box 3.63 5.2 -3.0 0.01 0.34 0.32 F4F0E4
+    box 3.65 5.2 -3.0 0.01 0.26 0.24 3A4A5A glass
+    box 3.61 5.2 0.4 0.01 0.55 0.55 6A645A
+    box 3.63 5.2 0.4 0.01 0.34 0.32 F4F0E4
+    box 3.65 5.2 0.4 0.01 0.26 0.24 3A4A5A glass
+    box 3.61 5.2 2.9 0.01 0.55 0.55 6A645A
+    box 3.63 5.2 2.9 0.01 0.34 0.32 F4F0E4
+    box 3.65 5.2 2.9 0.01 0.26 0.24 3A4A5A glass
+    box 3.61 1.5 2.6 0.01 0.55 0.55 6A645A
+    box 3.63 1.5 2.6 0.01 0.34 0.32 F4F0E4
+    box 3.65 1.5 2.6 0.01 0.26 0.24 3A4A5A glass
+    box 3.85 3.6 1.7 0.25 0.8 0.6 A
+    box 4.12 3.6 1.7 0.01 0.45 0.4 3A4A5A glass
+    box 3.62 4.35 0 0.01 0.09 4.4 7A746A
+    tri 3.64 4.26 -4.00 3.64 4.26 -4.40 3.64 3.95 -4.20 7A746A
+    tri 3.64 4.26 -3.40 3.64 4.26 -3.80 3.64 3.95 -3.60 7A746A
+    tri 3.64 4.26 -2.80 3.64 4.26 -3.20 3.64 3.95 -3.00 7A746A
+    tri 3.64 4.26 -2.20 3.64 4.26 -2.60 3.64 3.95 -2.40 7A746A
+    tri 3.64 4.26 -1.60 3.64 4.26 -2.00 3.64 3.95 -1.80 7A746A
+    tri 3.64 4.26 -1.00 3.64 4.26 -1.40 3.64 3.95 -1.20 7A746A
+    tri 3.64 4.26 -0.40 3.64 4.26 -0.80 3.64 3.95 -0.60 7A746A
+    tri 3.64 4.26 0.20 3.64 4.26 -0.20 3.64 3.95 0.00 7A746A
+    tri 3.64 4.26 0.80 3.64 4.26 0.40 3.64 3.95 0.60 7A746A
+    tri 3.64 4.26 1.40 3.64 4.26 1.00 3.64 3.95 1.20 7A746A
+    tri 3.64 4.26 2.00 3.64 4.26 1.60 3.64 3.95 1.80 7A746A
+    tri 3.64 4.26 2.60 3.64 4.26 2.20 3.64 3.95 2.40 7A746A
+    tri 3.64 4.26 3.20 3.64 4.26 2.80 3.64 3.95 3.00 7A746A
+    tri 3.64 4.26 3.80 3.64 4.26 3.40 3.64 3.95 3.60 7A746A
+    box 3.62 6.3 0 0.01 0.09 4.4 7A746A
+    tri 3.64 6.21 -4.00 3.64 6.21 -4.40 3.64 5.90 -4.20 7A746A
+    tri 3.64 6.21 -3.40 3.64 6.21 -3.80 3.64 5.90 -3.60 7A746A
+    tri 3.64 6.21 -2.80 3.64 6.21 -3.20 3.64 5.90 -3.00 7A746A
+    tri 3.64 6.21 -2.20 3.64 6.21 -2.60 3.64 5.90 -2.40 7A746A
+    tri 3.64 6.21 -1.60 3.64 6.21 -2.00 3.64 5.90 -1.80 7A746A
+    tri 3.64 6.21 -1.00 3.64 6.21 -1.40 3.64 5.90 -1.20 7A746A
+    tri 3.64 6.21 -0.40 3.64 6.21 -0.80 3.64 5.90 -0.60 7A746A
+    tri 3.64 6.21 0.20 3.64 6.21 -0.20 3.64 5.90 0.00 7A746A
+    tri 3.64 6.21 0.80 3.64 6.21 0.40 3.64 5.90 0.60 7A746A
+    tri 3.64 6.21 1.40 3.64 6.21 1.00 3.64 5.90 1.20 7A746A
+    tri 3.64 6.21 2.00 3.64 6.21 1.60 3.64 5.90 1.80 7A746A
+    tri 3.64 6.21 2.60 3.64 6.21 2.20 3.64 5.90 2.40 7A746A
+    tri 3.64 6.21 3.20 3.64 6.21 2.80 3.64 5.90 3.00 7A746A
+    tri 3.64 6.21 3.80 3.64 6.21 3.40 3.64 5.90 3.60 7A746A
+    box -1.5 8.4 1.8 0.3 0.6 0.3 C8C0B0
+
+shape RG_LARCH_STAND
+    home place:ENGADIN | 0.0412 10 100 | country free
+    # A group of larches, light green and airy, on the valley floor.
+    cyl 0.0 -0.5 0.0 0.22 0.1 6.1 5 6A4A34
+    spire 0.0 2.4 0.0 1.9 4.0 7 7AA448
+    spire 0.0 5.0 0.0 1.5 4.0 7 86AE50
+    spire 0.0 7.3 0.0 1.1 4.0 7 92B858
+    cyl 2.4 -0.5 1.8 0.22 0.1 4.4 5 6A4A34
+    spire 2.4 1.8 1.8 1.4 2.9 7 7AA448
+    spire 2.4 3.6 1.8 1.1 2.9 7 86AE50
+    spire 2.4 5.3 1.8 0.8 2.9 7 92B858
+    cyl -1.8 -0.5 2.6 0.22 0.1 5.2 5 6A4A34
+    spire -1.8 2.1 2.6 1.6 3.4 7 7AA448
+    spire -1.8 4.3 2.6 1.3 3.4 7 86AE50
+    spire -1.8 6.3 2.6 1.0 3.4 7 92B858
+    cyl 1.2 -0.5 -2.8 0.22 0.1 3.9 5 6A4A34
+    spire 1.2 1.5 -2.8 1.2 2.5 7 7AA448
+    spire 1.2 3.1 -2.8 1.0 2.5 7 86AE50
+    spire 1.2 4.6 -2.8 0.7 2.5 7 92B858
+
+shape RG_ENGADIN_CASTLE
+    home place:ENGADIN | 0.0005 110 200 | country
+    # A white castle on a rocky knoll above the valley: a tall keep, lower wings, steep roofs.
+    tbox 0 -3 0 22 26 0 8 0 13 17 6A7A52
+    blob 0 9 0 13 6 17 8A857A 0.6 plain
+    box 0 17 -2 6 4 11 F0ECE0
+    hip 0 21 -2 6 11 4.5 0.5 8A4434
+    box -1 21 10.5 3.6 8 3.6 F4F0E4
+    hip -1 29 10.5 3.6 3.6 6.5 0.4 8A4434
+    box 2 16 -15 3 3 3 E8E4D8
+    spire 2 19 -15 4.2 5 4 8A4434
+    casements 6 14.5 -12 0 1 20 5 6 2 0.8 1.1 6A645A lit 0.3
+    casements 2.6 24 7.4 0 1 6.2 3 2 1 0.8 1.2 6A645A
+
+shape RG_ENGADIN_HAY
+    home place:ENGADIN | 0.0082 10 50 | country summer
+    # Hay forked onto a little cart on a high meadow.
+    blob 0 1.3 0 1.1 0.7 1.6 C0B050 0.2 plain
+    box 0 0.75 0 0.85 0.08 1.5 7A5A38
+    mirrorx
+    wheel 0.9 0.5 -0.7 0.5 5A4228
+    mirrorx
+    wheel 0.9 0.5 0.8 0.4 5A4228
+    tube 0 0.8 1.5 0 0.5 3.0 0.05 4 7A5A38
+    person 1.8 0 0.3 180 hold man top shirt B83A2E bottom trousers 4A4438
+    person 1.6 0 -2.0 150 bend woman top shirt E8E4D8 bottom trousers 3A4A6A hat straw D8C080
+
+# --- Emmental
+
+shape RG_EMMENTAL_FARM
+    # An Emmental farmhouse: dark timber under an enormous hipped roof that comes down almost to the ground at the sides, flower boxes on the front.
+    box 0.0 0.03 0 5.45 0.03 5.00 9A9284
+    box 0.3 1.0 0 4.0 1.0 4.6 C8C0B0
+    box 0.3 3.2 0 4.0 1.2 4.6 A
+    hip 0 4.0 0 4.2 6.0 5.2 1.3 B
+    casements 4.3 0.5 -4.3 0 1 8.6 1.3 5 1 0.8 1.0 F0ECE0 lit 0.35
+    casements 4.3 2.7 -4.3 0 1 8.6 1.3 6 1 0.8 1.0 F0ECE0 lit 0.25
+    repeat 6 0 0 1.45
+    box 4.35 2.65 -3.6 0.08 0.1 0.4 C0302A
+    box 4.33 2.2 0 0.04 0.07 4.6 5A3E28
+    box -1.5 7.6 1.5 0.35 0.9 0.35 9A8A78
+
+shape RG_EMMENTAL_STOECKLI
+    # The Stoeckli, the small house for the old couple beside the farm, its roof hipped like the big one.
+    box 0.0 0.03 0 3.40 0.03 3.20 9A9284
+    box 0 1.2 0 2.6 1.2 3.0 E4DCC8
+    box 0 3.1 0 2.6 0.7 3.0 A
+    hip 0 3.8 0 2.6 3.0 2.6 0.8 B
+    casements 2.6 0.8 -2.8 0 1 5.6 1.2 3 1 0.75 0.95 5A6A4A lit 0.3 shutters 4A6A48
+    casements 2.6 2.7 -2.8 0 1 5.6 0.9 4 1 0.65 0.75 F0ECE0
+
+shape RG_EMMENTAL_SPEICHER
+    home place:EMMENTAL | 0.0375 10 50 | country
+    # A wooden granary on stone feet: two floors with a gallery round, under a wide roof.
+    box -1.7 0.3 -2.0 0.25 0.3 0.25 A8A298
+    box -1.7 0.3 2.0 0.25 0.3 0.25 A8A298
+    box 1.7 0.3 -2.0 0.25 0.3 0.25 A8A298
+    box 1.7 0.3 2.0 0.25 0.3 0.25 A8A298
+    box 0 1.7 0 2.1 1.1 2.4 6A4428
+    box 0 3.7 0 2.0 0.9 2.3 74502F
+    box 0 2.82 0 2.7 0.08 3.0 5A3A22
+    railing 2.7 2.9 -3.0 0 1 6 0.8 5A3A22
+    box 2.13 1.55 0 0.02 0.9 0.45 3A2414
+    box 2.03 3.6 -1.0 0.02 0.35 0.25 E8E0CC
+    box 2.03 3.6 1.0 0.02 0.35 0.25 E8E0CC
+    hip 0 4.6 0 2.2 2.5 2.0 0.9 7A4434
+
+shape RG_CHEESE_STALL
+    home place:EMMENTAL | 0.0125 2 16 | country stand
+    # Round wheels of cheese on a bench with a cool box under a little roof.
+    box 0 0.72 0 0.45 0.05 1.2 9A7448
+    box 0 0.36 -1.0 0.35 0.36 0.07 6A4A2C
+    box 0 0.36 1.0 0.35 0.36 0.07 6A4A2C
+    repeat 3 0 0 0.62
+    cyl 0 0.77 -0.75 0.28 0.28 0.14 12 D8A838
+    repeat 2 0 0 0.62
+    cyl 0 0.91 -0.45 0.28 0.28 0.14 12 E0B448
+    box 0.1 0.3 1.8 0.3 0.3 0.45 C83028
+    box -0.2 1.05 -1.35 0.06 1.05 0.06 5A3A22
+    box -0.2 1.05 1.35 0.06 1.05 0.06 5A3A22
+    gable -0.2 2.1 0 0.5 1.5 0.35 0.1 7A4434 7A4434
+    person -0.9 0 0 0 stand woman top shirt E8E4D8 bottom trousers 3A4A6A apron 2A5A8A
+
+# --- Ticino
+
+shape RG_TICINO_RUSTICO
+    # A rustico of the Ticino: rough granite walls, small windows in pale frames, a roof of grey stone slabs.
+    box 0 2.4 0 2.6 2.4 3.6 A
+    quad -2.8 4.8 3.8 2.8 4.8 3.8 2.8 6.4 0 -2.8 6.4 0 B
+    quad 2.8 4.8 -3.8 -2.8 4.8 -3.8 -2.8 6.4 0 2.8 6.4 0 B
+    tri 2.6 4.8 3.6 2.6 4.8 -3.6 2.6 6.4 0 A
+    tri -2.6 4.8 -3.6 -2.6 4.8 3.6 -2.6 6.4 0 A
+    casements 2.6 2.7 -3.2 0 1 6.4 1.1 2 1 0.6 0.85 DCD8CC lit 0.3
+    box 2.62 1.05 -0.8 0.03 1.05 0.55 5A3A24
+    box 2.63 2.2 -0.8 0.03 0.1 0.75 B8B4A8
+    casements 2.6 0.8 0.8 0 1 2.0 0.9 1 1 0.5 0.6 DCD8CC
+    box -1 6.4 1.6 0.3 0.5 0.3 908C84
+
+shape RG_TICINO_VILLAGE_HOUSE
+    # A taller village house: warm plaster, green shutters, a wooden loggia under a slab roof.
+    box 0.0 0.03 0 2.45 0.03 3.50 9A9284
+    box -0.3 3.2 0 2.5 3.2 3.4 A
+    hip -0.3 6.4 0 2.5 3.4 1.2 0.45 B
+    casements 2.2 1.0 -3.0 0 1 6.0 3.4 3 2 0.7 1.1 E4E0D4 shutters 4A6A48 lit 0.3
+    box 2.23 5.4 0 0.02 0.75 3.0 4A3020
+    repeat 4 0 0 1.9
+    box 2.3 5.4 -2.85 0.08 0.8 0.08 8A6A48
+    box 2.3 4.6 0 0.12 0.07 3.3 8A6A48
+
+shape RG_TICINO_BRIDGE
+    home place:TICINO | 0.0022 30 100 | country
+    # The old stone footbridge with its two humped arches over clear green water and pale granite rocks.
+    box 0 0.05 0 7 0.1 13 2A9A80 water
+    box 0 0.23 -11.4 1.1 2.23 0.62 9C968A
+    box -1 2.69 -11.4 0.14 0.22 0.62 BCB6A8
+    box 1 2.69 -11.4 0.14 0.22 0.62 BCB6A8
+    box 0 1.43 -10.2 1.1 1.93 0.62 A8A294
+    box -1 3.58 -10.2 0.14 0.22 0.62 BCB6A8
+    box 1 3.58 -10.2 0.14 0.22 0.62 BCB6A8
+    box 0 2.87 -9 1.1 1.25 0.62 9C968A
+    box -1 4.34 -9 0.14 0.22 0.62 BCB6A8
+    box 1 4.34 -9 0.14 0.22 0.62 BCB6A8
+    box 0 3.96 -7.8 1.1 0.71 0.62 A8A294
+    box -1 4.89 -7.8 0.14 0.22 0.62 BCB6A8
+    box 1 4.89 -7.8 0.14 0.22 0.62 BCB6A8
+    box 0 4.56 -6.6 1.1 0.4 0.62 9C968A
+    box -1 5.18 -6.6 0.14 0.22 0.62 BCB6A8
+    box 1 5.18 -6.6 0.14 0.22 0.62 BCB6A8
+    box 0 4.59 -5.4 1.1 0.38 0.62 A8A294
+    box -1 5.18 -5.4 0.14 0.22 0.62 BCB6A8
+    box 1 5.18 -5.4 0.14 0.22 0.62 BCB6A8
+    box 0 4.03 -4.2 1.1 0.64 0.62 9C968A
+    box -1 4.89 -4.2 0.14 0.22 0.62 BCB6A8
+    box 1 4.89 -4.2 0.14 0.22 0.62 BCB6A8
+    box 0 2.97 -3 1.1 1.15 0.62 A8A294
+    box -1 4.34 -3 0.14 0.22 0.62 BCB6A8
+    box 1 4.34 -3 0.14 0.22 0.62 BCB6A8
+    box 0 1.55 -1.8 1.1 1.81 0.62 9C968A
+    box -1 3.58 -1.8 0.14 0.22 0.62 BCB6A8
+    box 1 3.58 -1.8 0.14 0.22 0.62 BCB6A8
+    box 0 0.23 -0.6 1.1 2.23 0.62 A8A294
+    box -1 2.69 -0.6 0.14 0.22 0.62 BCB6A8
+    box 1 2.69 -0.6 0.14 0.22 0.62 BCB6A8
+    box 0 0.23 0.6 1.1 2.23 0.62 9C968A
+    box -1 2.69 0.6 0.14 0.22 0.62 BCB6A8
+    box 1 2.69 0.6 0.14 0.22 0.62 BCB6A8
+    box 0 1.55 1.8 1.1 1.81 0.62 A8A294
+    box -1 3.58 1.8 0.14 0.22 0.62 BCB6A8
+    box 1 3.58 1.8 0.14 0.22 0.62 BCB6A8
+    box 0 2.97 3 1.1 1.15 0.62 9C968A
+    box -1 4.34 3 0.14 0.22 0.62 BCB6A8
+    box 1 4.34 3 0.14 0.22 0.62 BCB6A8
+    box 0 4.03 4.2 1.1 0.64 0.62 A8A294
+    box -1 4.89 4.2 0.14 0.22 0.62 BCB6A8
+    box 1 4.89 4.2 0.14 0.22 0.62 BCB6A8
+    box 0 4.59 5.4 1.1 0.38 0.62 9C968A
+    box -1 5.18 5.4 0.14 0.22 0.62 BCB6A8
+    box 1 5.18 5.4 0.14 0.22 0.62 BCB6A8
+    box 0 4.56 6.6 1.1 0.4 0.62 A8A294
+    box -1 5.18 6.6 0.14 0.22 0.62 BCB6A8
+    box 1 5.18 6.6 0.14 0.22 0.62 BCB6A8
+    box 0 3.96 7.8 1.1 0.71 0.62 9C968A
+    box -1 4.89 7.8 0.14 0.22 0.62 BCB6A8
+    box 1 4.89 7.8 0.14 0.22 0.62 BCB6A8
+    box 0 2.87 9 1.1 1.25 0.62 A8A294
+    box -1 4.34 9 0.14 0.22 0.62 BCB6A8
+    box 1 4.34 9 0.14 0.22 0.62 BCB6A8
+    box 0 1.43 10.2 1.1 1.93 0.62 9C968A
+    box -1 3.58 10.2 0.14 0.22 0.62 BCB6A8
+    box 1 3.58 10.2 0.14 0.22 0.62 BCB6A8
+    box 0 0.23 11.4 1.1 2.23 0.62 A8A294
+    box -1 2.69 11.4 0.14 0.22 0.62 BCB6A8
+    box 1 2.69 11.4 0.14 0.22 0.62 BCB6A8
+    blob 3 0.3 -9 1.8 1.0 2.2 C0BCB0 0.6 plain
+    blob -4 0.3 -4 1.3 0.7 1.6 C0BCB0 0.6 plain
+    blob 4 0.3 4 1.5 0.8 1.8 C0BCB0 0.6 plain
+    blob -3 0.3 8 2.0 1.1 2.4 C0BCB0 0.6 plain
+    blob 5 0.3 10 1.2 0.7 1.4 C0BCB0 0.6 plain
+    blob 2 0.3 1 0.9 0.5 1.1 C0BCB0 0.6 plain
+
+shape RG_GRANITE_PERGOLA
+    home place:TICINO | 0.0319 10 40 | country
+    # A vine pergola on granite posts with a stone table: the seat before a grotto cellar.
+    box -1.3 1.15 -2.0 0.11 1.15 0.11 B0ACA2
+    box -1.3 1.15 0.0 0.11 1.15 0.11 B0ACA2
+    box -1.3 1.15 2.0 0.11 1.15 0.11 B0ACA2
+    box 1.3 1.15 -2.0 0.11 1.15 0.11 B0ACA2
+    box 1.3 1.15 0.0 0.11 1.15 0.11 B0ACA2
+    box 1.3 1.15 2.0 0.11 1.15 0.11 B0ACA2
+    box -1.3 2.35 0 0.06 0.06 2.2 6A4A2C
+    box 1.3 2.35 0 0.06 0.06 2.2 6A4A2C
+    repeat 5 0 0 1.0
+    box 0 2.42 -2.0 1.45 0.04 0.05 6A4A2C
+    blob -0.5 2.62 -1.0 1.0 0.22 1.1 4A7A30
+    blob 0.6 2.62 0.5 1.0 0.22 1.2 588A36
+    blob -0.2 2.62 1.5 0.9 0.2 0.9 4A7A30
+    cyl 0 0 0 0.18 0.18 0.7 8 9A968C
+    cyl 0 0.7 0 0.6 0.6 0.1 10 B8B4AA
+    person -0.95 0 0 0 sit elder man top shirt B8C8D8 bottom trousers 4A4438 hat flatcap 5A5048
+    person 0.95 0 0.2 180 sit elder woman full dress 6A3A4A
+
+shape RG_CHESTNUT_STALL
+    home place:TICINO | 0.0159 2 16 | country stand autumn
+    # Sweet chestnuts roasting in a drum, sacks beside it.
+    cyl 0 0 0 0.35 0.35 0.8 10 2A2A2E
+    cyl 0 0.8 0 0.5 0.5 0.12 12 4A4A4E
+    dome 0 0.92 0 0.4 0.16 6A3A1E
+    blob 0.3 0.4 1.0 0.3 0.45 0.3 A8885A plain
+    blob 0.3 0.4 -1.0 0.3 0.45 0.3 A8885A plain
+    blob 0.3 0.85 1.0 0.2 0.1 0.2 6A3A1E plain
+    person -0.8 0 0.1 0 stand man top jacket 6A2A22 bottom trousers 3A3A3E apron 4A5A3A hat flatcap 3A3A3E
+
+# --- Styria
+
+shape RG_STYRIA_WINE_HOUSE
+    # A vintner house of southern Styria: white walls, dark timber gable, a steep tiled roof, a bench and the vine along the wall.
+    box 0.0 0.03 0 3.40 0.03 4.40 9A9284
+    box 0 1.9 0 2.8 1.9 4.0 A
+    gable 0 3.8 0 2.8 4.0 2.6 0.6 B 6A4A30
+    casements 2.8 1.0 -3.6 0 1 4.4 1.3 2 1 0.8 1.1 6A3A22 lit 0.35 shutters 3A5A3A
+    box 2.82 1.05 2.2 0.03 1.05 0.6 5A3A24
+    box 2.83 2.85 0 0.04 0.06 3.6 5A3A22
+    blob 2.85 2.85 -0.6 0.12 0.35 2.0 4E7E30
+    box 3.15 0.45 -1.8 0.2 0.05 1.4 7A5A38
+    repeat 2 0 0 2.4
+    box 3.15 0.22 -3.0 0.15 0.22 0.06 6A4A2C
+    box -1.2 6.2 -1.5 0.28 0.7 0.28 C8C0B0
+
+shape RG_KLAPOTETZ
+    home place:STYRIA | 0.0261 10 70 | country
+    # The klapotetz of the vine hills: a wooden wind rattle on a tall trestle, its crossed sails beating, a brush for a rudder.
+    tube -1.2 -0.5 -1.2 0 5.2 0 0.14 5 6A4A30
+    tube 1.2 -0.5 -1.2 0 5.2 0 0.14 5 6A4A30
+    tube 0 -0.5 1.6 0 5.2 0 0.16 5 6A4A30
+    box 0 5.5 -0.4 0.18 0.25 1.6 8A6A44
+    tube 0 5.5 -2.0 0 5.3 -3.6 0.09 4 6A4A30
+    blob 0 5.3 -3.9 0.6 0.75 0.6 6A7A40 0.6 plain
+    tube 0 5.5 1.1 0 5.5 1.7 0.1 6 3A2A1A
+    part turn 0 5.5 1.7 0 0 1 22 wind
+    tube 0 5.5 1.7 2.10 5.50 1.7 0.07 4 8A6A44
+    tri 0 5.5 1.72 2.10 5.50 1.72 1.13 5.91 1.72 C8A878
+    tri 0 5.5 1.68 1.13 5.91 1.68 2.10 5.50 1.68 B89868
+    tube 0 5.5 1.7 1.48 6.98 1.7 0.07 4 8A6A44
+    tri 0 5.5 1.72 1.48 6.98 1.72 0.51 6.59 1.72 C8A878
+    tri 0 5.5 1.68 0.51 6.59 1.68 1.48 6.98 1.68 B89868
+    tube 0 5.5 1.7 0.00 7.60 1.7 0.07 4 8A6A44
+    tri 0 5.5 1.72 0.00 7.60 1.72 -0.41 6.63 1.72 C8A878
+    tri 0 5.5 1.68 -0.41 6.63 1.68 0.00 7.60 1.68 B89868
+    tube 0 5.5 1.7 -1.48 6.98 1.7 0.07 4 8A6A44
+    tri 0 5.5 1.72 -1.48 6.98 1.72 -1.09 6.01 1.72 C8A878
+    tri 0 5.5 1.68 -1.09 6.01 1.68 -1.48 6.98 1.68 B89868
+    tube 0 5.5 1.7 -2.10 5.50 1.7 0.07 4 8A6A44
+    tri 0 5.5 1.72 -2.10 5.50 1.72 -1.13 5.09 1.72 C8A878
+    tri 0 5.5 1.68 -1.13 5.09 1.68 -2.10 5.50 1.68 B89868
+    tube 0 5.5 1.7 -1.48 4.02 1.7 0.07 4 8A6A44
+    tri 0 5.5 1.72 -1.48 4.02 1.72 -0.51 4.41 1.72 C8A878
+    tri 0 5.5 1.68 -0.51 4.41 1.68 -1.48 4.02 1.68 B89868
+    tube 0 5.5 1.7 -0.00 3.40 1.7 0.07 4 8A6A44
+    tri 0 5.5 1.72 -0.00 3.40 1.72 0.41 4.37 1.72 C8A878
+    tri 0 5.5 1.68 0.41 4.37 1.68 -0.00 3.40 1.68 B89868
+    tube 0 5.5 1.7 1.48 4.02 1.7 0.07 4 8A6A44
+    tri 0 5.5 1.72 1.48 4.02 1.72 1.09 4.99 1.72 C8A878
+    tri 0 5.5 1.68 1.09 4.99 1.68 1.48 4.02 1.68 B89868
+    end
+
+shape RG_KUERBISOEL_STALL
+    home place:STYRIA | 0.0109 2 16 | country stand
+    # Green pumpkins heaped by a table of dark seed oil bottles.
+    box 0 0.72 0 0.4 0.05 1.0 8A6A44
+    box 0 0.36 -0.8 0.3 0.36 0.06 6A4A2C
+    box 0 0.36 0.8 0.3 0.36 0.06 6A4A2C
+    repeat 6 0 0 0.28
+    cyl 0 0.77 -0.7 0.07 0.07 0.32 6 24301A glass
+    repeat 4 0.1 0 0.55
+    blob 0.2 0.25 1.4 0.28 0.25 0.28 C8B038 plain
+    repeat 3 0 0 0.55
+    blob 0.7 0.22 1.6 0.25 0.22 0.25 5A8A30 plain
+    blob 0.45 0.62 2.1 0.26 0.23 0.26 D89018 plain
+    person -0.8 0 -0.2 0 stand woman full dirndl 2A5A3A apron E8E4D8
+
+shape RG_STYRIA_SHRINE
+    home place:STYRIA | 0.013 6 30 | country
+    # A white wayside shrine with a little steep roof between two young vines.
+    box 0 1.1 0 0.5 1.1 0.5 F2EEE2
+    box 0.52 1.5 0 0.02 0.4 0.28 6A3A3A
+    gable 0 2.2 0 0.65 0.65 0.9 0.12 8A3A2A F2EEE2
+    cyl 0 0 1.4 0.05 0.05 1.2 4 5A4228
+    blob 0 1.2 1.4 0.4 0.45 0.4 4E7E30
+    cyl 0 0 -1.4 0.05 0.05 1.2 4 5A4228
+    blob 0 1.2 -1.4 0.4 0.45 0.4 6A8A30
+
+# --- Ardennes
+
+shape RG_ARDENNES_HOUSE
+    # An Ardennes house of grey shale under a long, gently sloping slate roof, a great barn door beside the windows.
+    box 0 2.4 0 3.0 2.4 4.8 A
+    gable 0 4.8 0 3.0 4.8 2.0 0.25 B A
+    casements 3.0 1.0 -4.5 0 1 4.8 3.0 3 2 0.7 1.05 D8D4C8 lit 0.3 head B8B4A8 sill B8B4A8
+    tube 2.94 2.3 2.4 3.02 2.3 2.4 1.25 10 4A2A20
+    box 3.02 1.15 2.4 0.03 1.15 1.25 4A2A20
+    box -0.6 6.8 -3.0 0.3 0.6 0.3 6A6A70
+
+shape RG_ARDENNES_HOUSE_SMALL
+    # A small shale cottage, its gable hung with slates.
+    box 0.0 0.03 0 2.70 0.03 3.10 9A9284
+    box 0 1.8 0 2.5 1.8 3.0 A
+    gable 0 3.6 0 2.5 3.0 1.7 0.2 B B
+    casements 2.5 0.9 -2.7 0 1 3.6 2.2 2 1 0.7 1.0 D8D4C8 lit 0.3 head B8B4A8
+    box 2.52 1.0 1.9 0.03 1.0 0.5 3A4A3A
+    box -0.6 4.8 1.4 0.28 0.6 0.28 6A6A70
+
+shape RG_ARDENNES_CHURCH
+    # A village church of grey stone with a tower and its tall eight-sided slate spire.
+    box 0 3.2 -2 3.4 3.2 5.6 8A8880
+    gable 0 6.4 -2 3.4 5.6 2.6 0.2 4A525C 8A8880
+    casements 3.4 1.8 -6.8 0 1 9 2.8 4 1 0.7 1.9 C8C4B8 lit 0.4
+    box 0 7 5.4 2.1 7 2.1 807E76
+    box 2.12 1.4 5.4 0.03 1.4 0.75 3A2A20
+    box 2.12 11.5 5.4 0.03 0.8 0.5 2A2A2E
+    box 0 14.15 5.4 2.3 0.15 2.3 A8A49C
+    spire 0 14.3 5.4 2.4 10 8 424A56
+    tube 0 24 5.4 0 25.2 5.4 0.05 4 3A3A3A
+
+shape RG_ARDENNES_CASTLE
+    home place:ARDENNES | 0.001 110 200 | country
+    # A grey castle on a rock ridge above the river: long walls, square towers, slate caps.
+    tbox 0 -3 0 20 34 0 8 0 12 26 46603A
+    blob 0 8 0 12 7 26 6E6A62 0.6 plain
+    box 0 17 0 4 4 21 8E8A80
+    merlons 4 21 -21 4 21 21 0.6 8E8A80
+    merlons -4 21 -21 -4 21 21 0.6 8E8A80
+    box 0 22.0 -22 4.6 9.0 3.4 98948A
+    hip 0 31.0 -22 4.6 3.4 4 0.4 4A525C
+    box 4.63 25.6 -22 0.03 0.9 0.4 2A2A2A
+    box 0 24.0 -5 4.6 11.0 3.4 98948A
+    hip 0 35.0 -5 4.6 3.4 4 0.4 4A525C
+    box 4.63 28.4 -5 0.03 0.9 0.4 2A2A2A
+    box 0 21.0 14 4.6 8.0 3.4 98948A
+    hip 0 29.0 14 4.6 3.4 4 0.4 4A525C
+    box 4.63 24.2 14 0.03 0.9 0.4 2A2A2A
+    box 0 20.0 23 4.6 7.0 3.4 98948A
+    hip 0 27.0 23 4.6 3.4 4 0.4 4A525C
+    box 4.63 22.8 23 0.03 0.9 0.4 2A2A2A
+
+shape RG_TIMBER_PILE
+    home place:ARDENNES | 0.0326 8 30 | country
+    # Long spruce trunks stacked by the forest road, their pale cut ends to the street.
+    tube -1.20 0.30 -3.2 -1.20 0.30 3.2 0.29 7 6A4A34
+    tube -1.20 0.30 -3.20 -1.20 0.30 -3.23 0.22 7 C8A470
+    tube -1.20 0.30 3.20 -1.20 0.30 3.23 0.22 7 C8A470
+    tube -0.58 0.30 -3.2 -0.58 0.30 3.2 0.29 7 74523A
+    tube -0.58 0.30 -3.20 -0.58 0.30 -3.23 0.22 7 C8A470
+    tube -0.58 0.30 3.20 -0.58 0.30 3.23 0.22 7 C8A470
+    tube 0.04 0.30 -3.2 0.04 0.30 3.2 0.29 7 6A4A34
+    tube 0.04 0.30 -3.20 0.04 0.30 -3.23 0.22 7 C8A470
+    tube 0.04 0.30 3.20 0.04 0.30 3.23 0.22 7 C8A470
+    tube 0.66 0.30 -3.2 0.66 0.30 3.2 0.29 7 74523A
+    tube 0.66 0.30 -3.20 0.66 0.30 -3.23 0.22 7 C8A470
+    tube 0.66 0.30 3.20 0.66 0.30 3.23 0.22 7 C8A470
+    tube 1.28 0.30 -3.2 1.28 0.30 3.2 0.29 7 6A4A34
+    tube 1.28 0.30 -3.20 1.28 0.30 -3.23 0.22 7 C8A470
+    tube 1.28 0.30 3.20 1.28 0.30 3.23 0.22 7 C8A470
+    tube -0.89 0.82 -3.2 -0.89 0.82 3.2 0.29 7 74523A
+    tube -0.89 0.82 -3.20 -0.89 0.82 -3.23 0.22 7 C8A470
+    tube -0.89 0.82 3.20 -0.89 0.82 3.23 0.22 7 C8A470
+    tube -0.27 0.82 -3.2 -0.27 0.82 3.2 0.29 7 6A4A34
+    tube -0.27 0.82 -3.20 -0.27 0.82 -3.23 0.22 7 C8A470
+    tube -0.27 0.82 3.20 -0.27 0.82 3.23 0.22 7 C8A470
+    tube 0.35 0.82 -3.2 0.35 0.82 3.2 0.29 7 74523A
+    tube 0.35 0.82 -3.20 0.35 0.82 -3.23 0.22 7 C8A470
+    tube 0.35 0.82 3.20 0.35 0.82 3.23 0.22 7 C8A470
+    tube 0.97 0.82 -3.2 0.97 0.82 3.2 0.29 7 6A4A34
+    tube 0.97 0.82 -3.20 0.97 0.82 -3.23 0.22 7 C8A470
+    tube 0.97 0.82 3.20 0.97 0.82 3.23 0.22 7 C8A470
+    tube -0.58 1.34 -3.2 -0.58 1.34 3.2 0.29 7 6A4A34
+    tube -0.58 1.34 -3.20 -0.58 1.34 -3.23 0.22 7 C8A470
+    tube -0.58 1.34 3.20 -0.58 1.34 3.23 0.22 7 C8A470
+    tube 0.04 1.34 -3.2 0.04 1.34 3.2 0.29 7 74523A
+    tube 0.04 1.34 -3.20 0.04 1.34 -3.23 0.22 7 C8A470
+    tube 0.04 1.34 3.20 0.04 1.34 3.23 0.22 7 C8A470
+    tube 0.66 1.34 -3.2 0.66 1.34 3.2 0.29 7 6A4A34
+    tube 0.66 1.34 -3.20 0.66 1.34 -3.23 0.22 7 C8A470
+    tube 0.66 1.34 3.20 0.66 1.34 3.23 0.22 7 C8A470
+
+shape RG_ARDENNES_KAYAKS
+    home place:ARDENNES | 0.0163 8 40 | country
+    # Canoes stacked on a rack by the river, ready for the loops of the valley.
+    box 0 0.9 -1.6 0.06 0.9 0.06 6A4A2C
+    box 0 0.6 -1.6 0.7 0.04 0.05 6A4A2C
+    box 0 1.4 -1.6 0.7 0.04 0.05 6A4A2C
+    box 0 0.9 1.6 0.06 0.9 0.06 6A4A2C
+    box 0 0.6 1.6 0.7 0.04 0.05 6A4A2C
+    box 0 1.4 1.6 0.7 0.04 0.05 6A4A2C
+    blob -0.35 0.80 0 0.3 0.18 2.4 C8402C plain
+    blob 0.35 0.80 0 0.3 0.18 2.4 E8B820 plain
+    blob -0.35 1.60 0 0.3 0.18 2.4 2A7A5A plain
+    blob 0.35 1.60 0 0.3 0.18 2.4 C8402C plain
+
+# --- Zeeland
+
+shape RG_ZEELAND_HOUSE
+    # A low brick house of Zeeland with a white-edged tiled roof and green shutters, snug behind the dike.
+    box 0.0 0.03 0 2.95 0.03 4.30 9A9284
+    box 0 1.5 0 2.6 1.5 4.0 A
+    gable 0 3.0 0 2.6 4.0 2.2 0.3 B A
+    casements 2.6 0.9 -3.7 0 1 5.0 1.3 3 1 0.8 1.1 F4F2EA lit 0.35 shutters 2A6A48
+    box 2.62 1.05 2.4 0.03 1.05 0.55 2A6A48
+    box 2.62 2.2 2.4 0.03 0.08 0.7 F4F2EA
+    box -0.2 5.3 -2.8 0.3 0.55 0.3 9A4A34
+    tube -2.9 3.0 -4.3 0 5.2 -4.3 0.09 4 F4F2EA
+    tube 2.9 3.0 -4.3 0 5.2 -4.3 0.09 4 F4F2EA
+    tube -2.9 3.0 4.3 0 5.2 4.3 0.09 4 F4F2EA
+    tube 2.9 3.0 4.3 0 5.2 4.3 0.09 4 F4F2EA
+
+shape RG_ZEELAND_BARN
+    home place:ZEELAND | 0.007 20 80 | country
+    # A Zeeland barn: black tarred boards edged in white, green doors in the long side, a great roof of red tiles.
+    box 0 1.9 0 3.6 1.9 6.0 1E1C1C
+    gable 0 3.8 0 3.6 6.0 3.2 0.3 8A3A2A 1E1C1C
+    box 3.62 3.75 0 0.03 0.09 6.0 F4F2EA
+    mirror
+    box 3.62 1.9 6.0 0.03 1.9 0.09 F4F2EA
+    box 3.63 1.6 0 0.02 1.6 1.3 2A5A40
+    box 3.66 1.6 0 0.01 1.6 0.05 F4F2EA
+    mirror
+    box 3.65 3.24 0.66 0.01 0.07 0.66 F4F2EA
+    mirror
+    box 3.64 1.0 4.0 0.02 1.0 0.55 2A5A40
+    mirror
+    box 3.66 2.05 4.0 0.01 0.07 0.66 F4F2EA
+
+shape RG_STORM_BARRIER
+    home place:ZEELAND | 0.0007 70 150 | country
+    # Piers of the great storm surge barrier, the road deck and the steel gates between them, standing in the water.
+    box 0 0 0 9 0.15 40 3A6A7A water
+    box 0 6 -33 3.4 7 2.6 C4C0B4
+    box 0 15.5 -33 2.2 2.5 2.0 D0CCC0
+    box 0 18.8 -33 1.4 0.8 1.4 B8B4A8
+    box 3.45 8 -33 0.03 1.2 0.6 4A525C
+    box 0 6 -11 3.4 7 2.6 C4C0B4
+    box 0 15.5 -11 2.2 2.5 2.0 D0CCC0
+    box 0 18.8 -11 1.4 0.8 1.4 B8B4A8
+    box 3.45 8 -11 0.03 1.2 0.6 4A525C
+    box 0 6 11 3.4 7 2.6 C4C0B4
+    box 0 15.5 11 2.2 2.5 2.0 D0CCC0
+    box 0 18.8 11 1.4 0.8 1.4 B8B4A8
+    box 3.45 8 11 0.03 1.2 0.6 4A525C
+    box 0 6 33 3.4 7 2.6 C4C0B4
+    box 0 15.5 33 2.2 2.5 2.0 D0CCC0
+    box 0 18.8 33 1.4 0.8 1.4 B8B4A8
+    box 3.45 8 33 0.03 1.2 0.6 4A525C
+    box 1.2 3.6 -22 0.3 2.6 8.4 6A7078
+    box 1.55 4.6 -22 0.03 0.12 8.4 D8A828
+    box -0.8 11.5 -22 2.4 0.5 8.4 A8A49C
+    railing 1.6 12 -30.4 0 1 16.8 0.9 6A6A70
+    box 1.2 3.6 0 0.3 2.6 8.4 6A7078
+    box 1.55 4.6 0 0.03 0.12 8.4 D8A828
+    box -0.8 11.5 0 2.4 0.5 8.4 A8A49C
+    railing 1.6 12 -8.4 0 1 16.8 0.9 6A6A70
+    box 1.2 3.6 22 0.3 2.6 8.4 6A7078
+    box 1.55 4.6 22 0.03 0.12 8.4 D8A828
+    box -0.8 11.5 22 2.4 0.5 8.4 A8A49C
+    railing 1.6 12 13.6 0 1 16.8 0.9 6A6A70
+
+shape RG_WESTKAPELLE_LIGHT
+    home place:ZEELAND | 0.0007 90 160 | country
+    # The tall square brick tower at Westkapelle with a white lantern house and lamp on top.
+    box 0 13 0 4.2 16 4.2 8A4A38
+    box 0 29.2 0 4.5 0.3 4.5 6A3A2C
+    box 0 31.3 0 2.6 1.8 2.6 F0EEE6
+    railing 4.4 29.5 -4.4 0 1 8.8 1.1 3A3A3A
+    cyl 0 33.1 0 1.7 1.7 2.2 10 F0E0A0 glass
+    dome 0 35.3 0 1.9 1.3 A83A2A
+    casements 4.2 4 -2.6 0 1 5.2 21 2 4 0.8 1.4 D8D4C8
+    box 4.23 1.6 0 0.03 1.6 1.0 3A2A20
+
+shape RG_DIKE_SHEEP
+    home place:ZEELAND | 0.0348 10 40 | country
+    # A grass dike with sheep grazing along its flank and a fence of posts.
+    tbox 0 -0.5 0 4.5 9 0 2.6 0 1.2 9 4E8A3A
+    animal sheep 2.4 1.4 -4 90 graze
+    animal sheep 1.6 2.0 0 -80 stand
+    animal sheep 2.9 1.0 3.5 80 graze
+    animal whitesheep 0.6 2.65 -1.5 90 graze
+    animal lamb 2.6 1.25 1.6 30 stand
+    repeat 9 0 0 2.1
+    box 4.8 0.55 -8.4 0.06 0.55 0.06 6A5238
+
+shape RG_MUSSEL_STALL
+    home place:ZEELAND | 0.007 2 16 | country stand
+    # Crates of mussels on a counter under a striped awning.
+    box 0 0.7 0 0.45 0.05 1.2 E8E4D8
+    box 0 0.35 -1.0 0.35 0.35 0.06 2A4A7A
+    box 0 0.35 1.0 0.35 0.35 0.06 2A4A7A
+    repeat 3 0 0 0.6
+    box 0 0.86 -0.75 0.3 0.11 0.25 D8A828
+    repeat 3 0 0 0.6
+    blob 0 0.99 -0.75 0.26 0.08 0.21 1E222E plain
+    mirror
+    box -0.6 1.15 1.3 0.04 1.15 0.04 C8C8C8
+    repeat 6 0 0 0.46
+    quad 0.5 2.1 -1.38 0.5 2.1 -0.92 -0.6 2.4 -0.92 -0.6 2.4 -1.38 2A5A9A
+    person -0.9 0 0 0 stand man top jacket 2A3A5A bottom trousers 2A2A30 apron E8E4D8
+
+# --- Giethoorn
+
+shape RG_GIETHOORN_FARM
+    # A Giethoorn farmhouse on its own islet: brick walls under a great roof of reed.
+    box 0.0 0.03 0 3.40 0.03 5.00 9A9284
+    box 0 1.4 0 2.8 1.4 5.0 A
+    hip 0 2.8 0 2.8 5.0 3.2 0.55 B
+    box 0 6.0 0 0.18 0.12 2.0 6A5A3A
+    casements 2.8 0.7 -4.70 0 1 7.80 1.5 4 1 0.8 1.15 F4F2EA lit 0.35 shutters 2A5A44
+    box 2.82 1.0 4.00 0.03 1.0 0.55 2A5A44
+
+shape RG_GIETHOORN_COTTAGE
+    # A smaller thatched cottage by the water.
+    box 0.0 0.03 0 3.40 0.03 3.40 9A9284
+    box 0 1.4 0 2.8 1.4 3.4 A
+    hip 0 2.8 0 2.8 3.4 3.2 0.55 B
+    box 0 6.0 0 0.18 0.12 0.5 6A5A3A
+    casements 2.8 0.7 -3.10 0 1 4.60 1.5 2 1 0.8 1.15 F4F2EA lit 0.35 shutters 2A5A44
+    box 2.82 1.0 2.40 0.03 1.0 0.55 2A5A44
+
+shape RG_GIETHOORN_BRIDGE
+    home place:GIETHOORN | 0.0312 8 40 | country
+    # A high-arched wooden footbridge over the canal with a punt gliding under it.
+    box 0 0.05 0 2.6 0.08 8 3A5A52 water
+    quad -4.20 0.30 -0.8 -4.20 0.30 0.8 -3.36 0.98 0.8 -3.36 0.98 -0.8 8A6A48
+    tube -4.20 0.20 -0.8 -3.36 0.88 -0.8 0.09 4 6A4A30
+    tube -4.20 1.20 -0.8 -3.36 1.88 -0.8 0.05 4 E8E4D8
+    tube -4.20 0.20 0.8 -3.36 0.88 0.8 0.09 4 6A4A30
+    tube -4.20 1.20 0.8 -3.36 1.88 0.8 0.05 4 E8E4D8
+    quad -3.36 0.98 -0.8 -3.36 0.98 0.8 -2.52 1.52 0.8 -2.52 1.52 -0.8 8A6A48
+    tube -3.36 0.88 -0.8 -2.52 1.42 -0.8 0.09 4 6A4A30
+    tube -3.36 1.88 -0.8 -2.52 2.42 -0.8 0.05 4 E8E4D8
+    tube -3.36 0.98 -0.8 -3.36 1.88 -0.8 0.05 4 E8E4D8
+    tube -3.36 0.88 0.8 -2.52 1.42 0.8 0.09 4 6A4A30
+    tube -3.36 1.88 0.8 -2.52 2.42 0.8 0.05 4 E8E4D8
+    tube -3.36 0.98 0.8 -3.36 1.88 0.8 0.05 4 E8E4D8
+    quad -2.52 1.52 -0.8 -2.52 1.52 0.8 -1.68 1.90 0.8 -1.68 1.90 -0.8 8A6A48
+    tube -2.52 1.42 -0.8 -1.68 1.80 -0.8 0.09 4 6A4A30
+    tube -2.52 2.42 -0.8 -1.68 2.80 -0.8 0.05 4 E8E4D8
+    tube -2.52 1.42 0.8 -1.68 1.80 0.8 0.09 4 6A4A30
+    tube -2.52 2.42 0.8 -1.68 2.80 0.8 0.05 4 E8E4D8
+    quad -1.68 1.90 -0.8 -1.68 1.90 0.8 -0.84 2.12 0.8 -0.84 2.12 -0.8 8A6A48
+    tube -1.68 1.80 -0.8 -0.84 2.02 -0.8 0.09 4 6A4A30
+    tube -1.68 2.80 -0.8 -0.84 3.02 -0.8 0.05 4 E8E4D8
+    tube -1.68 1.80 0.8 -0.84 2.02 0.8 0.09 4 6A4A30
+    tube -1.68 2.80 0.8 -0.84 3.02 0.8 0.05 4 E8E4D8
+    quad -0.84 2.12 -0.8 -0.84 2.12 0.8 0.00 2.20 0.8 0.00 2.20 -0.8 8A6A48
+    tube -0.84 2.02 -0.8 0.00 2.10 -0.8 0.09 4 6A4A30
+    tube -0.84 3.02 -0.8 0.00 3.10 -0.8 0.05 4 E8E4D8
+    tube -0.84 2.12 -0.8 -0.84 3.02 -0.8 0.05 4 E8E4D8
+    tube -0.84 2.02 0.8 0.00 2.10 0.8 0.09 4 6A4A30
+    tube -0.84 3.02 0.8 0.00 3.10 0.8 0.05 4 E8E4D8
+    tube -0.84 2.12 0.8 -0.84 3.02 0.8 0.05 4 E8E4D8
+    quad 0.00 2.20 -0.8 0.00 2.20 0.8 0.84 2.12 0.8 0.84 2.12 -0.8 8A6A48
+    tube 0.00 2.10 -0.8 0.84 2.02 -0.8 0.09 4 6A4A30
+    tube 0.00 3.10 -0.8 0.84 3.02 -0.8 0.05 4 E8E4D8
+    tube 0.00 2.10 0.8 0.84 2.02 0.8 0.09 4 6A4A30
+    tube 0.00 3.10 0.8 0.84 3.02 0.8 0.05 4 E8E4D8
+    quad 0.84 2.12 -0.8 0.84 2.12 0.8 1.68 1.90 0.8 1.68 1.90 -0.8 8A6A48
+    tube 0.84 2.02 -0.8 1.68 1.80 -0.8 0.09 4 6A4A30
+    tube 0.84 3.02 -0.8 1.68 2.80 -0.8 0.05 4 E8E4D8
+    tube 0.84 2.02 0.8 1.68 1.80 0.8 0.09 4 6A4A30
+    tube 0.84 3.02 0.8 1.68 2.80 0.8 0.05 4 E8E4D8
+    quad 1.68 1.90 -0.8 1.68 1.90 0.8 2.52 1.52 0.8 2.52 1.52 -0.8 8A6A48
+    tube 1.68 1.80 -0.8 2.52 1.42 -0.8 0.09 4 6A4A30
+    tube 1.68 2.80 -0.8 2.52 2.42 -0.8 0.05 4 E8E4D8
+    tube 1.68 1.90 -0.8 1.68 2.80 -0.8 0.05 4 E8E4D8
+    tube 1.68 1.80 0.8 2.52 1.42 0.8 0.09 4 6A4A30
+    tube 1.68 2.80 0.8 2.52 2.42 0.8 0.05 4 E8E4D8
+    tube 1.68 1.90 0.8 1.68 2.80 0.8 0.05 4 E8E4D8
+    quad 2.52 1.52 -0.8 2.52 1.52 0.8 3.36 0.98 0.8 3.36 0.98 -0.8 8A6A48
+    tube 2.52 1.42 -0.8 3.36 0.88 -0.8 0.09 4 6A4A30
+    tube 2.52 2.42 -0.8 3.36 1.88 -0.8 0.05 4 E8E4D8
+    tube 2.52 1.42 0.8 3.36 0.88 0.8 0.09 4 6A4A30
+    tube 2.52 2.42 0.8 3.36 1.88 0.8 0.05 4 E8E4D8
+    quad 3.36 0.98 -0.8 3.36 0.98 0.8 4.20 0.30 0.8 4.20 0.30 -0.8 8A6A48
+    tube 3.36 0.88 -0.8 4.20 0.20 -0.8 0.09 4 6A4A30
+    tube 3.36 1.88 -0.8 4.20 1.20 -0.8 0.05 4 E8E4D8
+    tube 3.36 0.88 0.8 4.20 0.20 0.8 0.09 4 6A4A30
+    tube 3.36 1.88 0.8 4.20 1.20 0.8 0.05 4 E8E4D8
+    hull 0.6 0.05 4.6 0.55 2.0 0.6 0.55 4.6 0.75 2.2 2A2A28
+    person 0.6 0.55 3.4 -90 sit woman top jacket C83A2A bottom trousers 3A4A6A seat 0.3
+    person 0.6 0.3 5.6 -90 stand man top shirt E8E4D8 bottom trousers 3A3A42 hat cap 2A3A5A carry stick
+
+shape RG_REED_SHEAVES
+    home place:GIETHOORN | 0.0188 8 50 | country
+    # Cut reed bound in sheaves and stood in stooks to dry, a flat boat beside them.
+    cyl 0.0 0 0.0 0.55 0.16 1.5 8 AA8A4A
+    cyl 0.0 1.5 0.0 0.16 0.3 0.4 8 9A7A40
+    cyl 0.3 0 1.6 0.55 0.16 1.5 8 BC9C58
+    cyl 0.3 1.5 1.6 0.16 0.3 0.4 8 9A7A40
+    cyl -0.2 0 -1.7 0.55 0.16 1.5 8 AA8A4A
+    cyl -0.2 1.5 -1.7 0.16 0.3 0.4 8 9A7A40
+    cyl -1.4 0 0.8 0.55 0.16 1.5 8 BC9C58
+    cyl -1.4 1.5 0.8 0.16 0.3 0.4 8 9A7A40
+    cyl -1.2 0 -0.9 0.55 0.16 1.5 8 AA8A4A
+    cyl -1.2 1.5 -0.9 0.16 0.3 0.4 8 9A7A40
+    hull 1.9 0 0 0.6 2.0 0.4 0.4 2.4 0.75 2.3 4A3A2A
+
+# --- South Limburg
+
+shape RG_VAKWERK_HOUSE
+    # A half-timbered house of South Limburg: black beams, white-limed panels, a tiled roof.
+    box 0 2.50 0 2.7 2.50 4.2 A
+    gable 0 5.00 0 2.7 4.2 2.1 0.3 B A
+    box 2.72 0.3 0 0.02 0.3 4.2 B8AC90
+    box 0.0 0.03 0 3.00 0.03 4.20 9A9284
+    box 2.72 2.8 -4.2 0.02 2.2 0.07 2E2420
+    box 2.72 2.8 -3 0.02 2.2 0.07 2E2420
+    box 2.72 2.8 -1.8 0.02 2.2 0.07 2E2420
+    box 2.72 2.8 -0.6 0.02 2.2 0.07 2E2420
+    box 2.72 2.8 0.6 0.02 2.2 0.07 2E2420
+    box 2.72 2.8 1.8 0.02 2.2 0.07 2E2420
+    box 2.72 2.8 3 0.02 2.2 0.07 2E2420
+    box 2.72 2.8 4.2 0.02 2.2 0.07 2E2420
+    box 2.73 0.65 0 0.02 0.08 4.2 2E2420
+    box 2.73 2.7 0 0.02 0.08 4.2 2E2420
+    box 2.73 4.92 0 0.02 0.08 4.2 2E2420
+    casements 2.72 1.0 -4.00 0 1 8.00 3.60 3 2 0.6 0.9 F4F2EA lit 0.3
+    box 2.76 1.0 0 0.02 1.0 0.5 3A5A3A
+    box -0.6 7.00 -1.5 0.28 0.6 0.28 9A5A44
+
+shape RG_VAKWERK_HOUSE_LOW
+    # The low half-timbered cottage.
+    box 0 1.80 0 2.7 1.80 3.2 A
+    gable 0 3.60 0 2.7 3.2 2.1 0.3 B A
+    box 2.72 0.3 0 0.02 0.3 3.2 B8AC90
+    box 0.0 0.03 0 3.00 0.03 3.20 9A9284
+    box 2.72 2.1 -3.2 0.02 1.5 0.07 2E2420
+    box 2.72 2.1 -1.92 0.02 1.5 0.07 2E2420
+    box 2.72 2.1 -0.64 0.02 1.5 0.07 2E2420
+    box 2.72 2.1 0.64 0.02 1.5 0.07 2E2420
+    box 2.72 2.1 1.92 0.02 1.5 0.07 2E2420
+    box 2.72 2.1 3.2 0.02 1.5 0.07 2E2420
+    box 2.73 0.65 0 0.02 0.08 3.2 2E2420
+    box 2.73 2 0 0.02 0.08 3.2 2E2420
+    box 2.73 3.52 0 0.02 0.08 3.2 2E2420
+    casements 2.72 1.0 -3.00 0 1 6.00 2.20 3 1 0.6 0.9 F4F2EA lit 0.3
+    box 2.76 1.0 0 0.02 1.0 0.5 3A5A3A
+    box -0.6 5.60 -1.5 0.28 0.6 0.28 9A5A44
+
+shape RG_CARRE_FARM
+    home place:DUTCH_LIMBURG | 0.002 40 110 | country
+    # A courtyard farm of pale marlstone: four wings round a square yard, one gateway to the road.
+    box -9 2.4 0 3 2.4 12 D8C490
+    box 0 2.4 -9 6 2.4 3 D8C490
+    box 0 2.4 9 6 2.4 3 D8C490
+    gable -9 4.8 0 3 12 2.2 0.3 7A3A2C D8C490
+    hip 0 4.8 -9 6 3 2.0 0.3 7A3A2C
+    hip 0 4.8 9 6 3 2.0 0.3 7A3A2C
+    box 9 2.6 -7 3 2.6 5 D8C490
+    box 9 2.6 7 3 2.6 5 D8C490
+    box 9 4.4 0 2.9 0.8 2.0 D8C490
+    gable 9 5.2 0 3 12 2.2 0.3 7A3A2C D8C490
+    tube 11.9 2.4 0 12.05 2.4 0 1.7 12 3A2418
+    box 12.06 1.2 0 0.02 1.2 1.7 3A2418
+    casements 12 1.4 -11 0 1 8 2.4 3 1 0.7 1.1 F0ECE0 lit 0.35
+    casements 12 1.4 3 0 1 8 2.4 3 1 0.7 1.1 F0ECE0 lit 0.35
+
+shape RG_HIGH_ORCHARD
+    home place:DUTCH_LIMBURG | 0.04 10 50 | country
+    # Tall old fruit trees standing wide in the grass with sheep grazing under them.
+    cyl -3.0 -0.4 -4.0 0.2 0.14 2.3 6 5A4A38
+    blob -3.0 2.9 -4.0 1.7 1.25 1.7 4A7A32 0.3
+    blob -1.4 2.7 -4.0 0.09 0.09 0.09 B82028 plain
+    blob -3.7 3.0 -2.5 0.09 0.09 0.09 B82028 plain
+    blob -4.1 3.3 -5.2 0.09 0.09 0.09 B82028 plain
+    cyl -3.0 -0.4 3.0 0.2 0.14 2.3 6 5A4A38
+    blob -3.0 2.9 3.0 1.7 1.25 1.7 548436 0.3
+    blob -2.1 2.7 4.4 0.09 0.09 0.09 B82028 plain
+    blob -4.6 3.0 3.2 0.09 0.09 0.09 B82028 plain
+    blob -2.5 3.3 1.4 0.09 0.09 0.09 B82028 plain
+    cyl 2.5 -0.4 -1.0 0.2 0.14 2.3 6 5A4A38
+    blob 2.5 2.9 -1.0 1.7 1.25 1.7 4A7A32 0.3
+    blob 1.8 2.7 0.5 0.09 0.09 0.09 B82028 plain
+    blob 1.4 3.0 -2.2 0.09 0.09 0.09 B82028 plain
+    blob 4.1 3.3 -1.5 0.09 0.09 0.09 B82028 plain
+    cyl 2.5 -0.4 6.0 0.2 0.14 2.3 6 5A4A38
+    blob 2.5 2.9 6.0 1.7 1.25 1.7 548436 0.3
+    blob 0.9 2.7 6.2 0.09 0.09 0.09 B82028 plain
+    blob 3.0 3.0 4.4 0.09 0.09 0.09 B82028 plain
+    blob 3.7 3.3 7.1 0.09 0.09 0.09 B82028 plain
+    cyl -8.0 -0.4 0.0 0.2 0.14 2.3 6 5A4A38
+    blob -8.0 2.9 0.0 1.7 1.25 1.7 4A7A32 0.3
+    blob -9.1 2.7 -1.2 0.09 0.09 0.09 B82028 plain
+    blob -6.4 3.0 -0.5 0.09 0.09 0.09 B82028 plain
+    blob -8.2 3.3 1.6 0.09 0.09 0.09 B82028 plain
+    cyl -8.0 -0.4 -7.0 0.2 0.14 2.3 6 5A4A38
+    blob -8.0 2.9 -7.0 1.7 1.25 1.7 548436 0.3
+    blob -7.5 2.7 -8.6 0.09 0.09 0.09 B82028 plain
+    blob -6.8 3.0 -5.9 0.09 0.09 0.09 B82028 plain
+    blob -9.5 3.3 -6.3 0.09 0.09 0.09 B82028 plain
+    animal sheep 0 0 1 40 graze
+    animal sheep -0.5 0 -2.5 150 graze
+    animal whitesheep -5.5 0 3 -60 stand
+
+shape RG_CHERRY_STALL
+    home place:DUTCH_LIMBURG | 0.008 2 16 | country stand summer
+    # Punnets of cherries and crates of apples for sale at the orchard gate.
+    box 0 0.72 0 0.45 0.05 1.1 8A6A44
+    box 0 0.36 -0.9 0.35 0.36 0.06 6A4A2C
+    box 0 0.36 0.9 0.35 0.36 0.06 6A4A2C
+    repeat 6 0 0 0.3
+    box 0.1 0.83 -0.75 0.13 0.06 0.12 8A1420
+    repeat 3 0 0 0.6
+    box 0.6 0.2 -0.6 0.28 0.2 0.25 9A7448
+    repeat 3 0 0 0.6
+    blob 0.6 0.42 -0.6 0.24 0.09 0.21 B8C838 plain
+    tube -0.7 0 0.4 -0.7 2.3 0.4 0.04 4 C8C8C8
+    dome -0.7 2.1 0.4 1.25 0.45 C8402C
+    person -0.9 0 -0.3 0 stand woman top shirt E8E4D8 bottom trousers 3A4A6A
+
+# --- Skagen
+
+shape RG_SKAGEN_HOUSE
+    # A Skagen house: ochre yellow walls, red tiles with their ridges and verges limed white.
+    box 0.0 0.03 0 3.00 0.03 4.80 9A9284
+    box 0 1.55 0 2.6 1.55 4.4 E8B040
+    gable 0 3.10 0 2.6 4.4 2.1 0.3 B E8B040
+    box 0 5.23 0 0.16 0.12 4.70 F6F4EC
+    tube 2.9 3.10 -4.70 0 5.20 -4.70 0.11 4 F6F4EC
+    tube -2.9 3.10 -4.70 0 5.20 -4.70 0.11 4 F6F4EC
+    tube 2.9 3.10 4.70 0 5.20 4.70 0.11 4 F6F4EC
+    tube -2.9 3.10 4.70 0 5.20 4.70 0.11 4 F6F4EC
+    casements 2.6 0.8 -4.10 0 1 6.80 1.4 3 1 0.85 1.15 F6F4EC lit 0.35
+    box 2.62 1.05 3.50 0.03 1.05 0.55 F6F4EC
+    box 2.66 0.98 3.50 0.01 0.95 0.42 3A6A5A
+    box 2.63 3.05 0 0.02 0.08 4.4 F6F4EC
+    box -0.2 5.30 -3.20 0.3 0.45 0.3 F6F4EC
+
+shape RG_SKAGEN_HOUSE_SHORT
+    # The fisherman cottage of the same colours.
+    box 0.0 0.03 0 3.00 0.03 3.40 9A9284
+    box 0 1.45 0 2.6 1.45 3.0 E8B040
+    gable 0 2.90 0 2.6 3.0 2.1 0.3 B E8B040
+    box 0 5.03 0 0.16 0.12 3.30 F6F4EC
+    tube 2.9 2.90 -3.30 0 5.00 -3.30 0.11 4 F6F4EC
+    tube -2.9 2.90 -3.30 0 5.00 -3.30 0.11 4 F6F4EC
+    tube 2.9 2.90 3.30 0 5.00 3.30 0.11 4 F6F4EC
+    tube -2.9 2.90 3.30 0 5.00 3.30 0.11 4 F6F4EC
+    casements 2.6 0.8 -2.70 0 1 4.00 1.4 2 1 0.85 1.15 F6F4EC lit 0.35
+    box 2.62 1.05 2.10 0.03 1.05 0.55 F6F4EC
+    box 2.66 0.98 2.10 0.01 0.95 0.42 3A6A5A
+    box 2.63 2.85 0 0.02 0.08 3.0 F6F4EC
+    box -0.2 5.10 -1.80 0.3 0.45 0.3 F6F4EC
+
+shape RG_SAND_CHURCH
+    home place:SKAGEN | 0.0007 60 140 | country
+    # The sand-buried church: a white tower with stepped gables standing alone out of the dunes.
+    blob 0 0 0 14 3.2 18 D0BC8A 0.3 plain
+    blob -5 0 9 7 4 8 C8B480 0.3 plain
+    box 0 6.5 0 3.0 6.5 3.4 F0EEE6
+    gable 0 13 0 3.0 3.4 3.4 0 8A4434 F0EEE6
+    box -3.00 13.20 -3.45 0.36 0.45 0.22 F0EEE6
+    box 3.00 13.20 -3.45 0.36 0.45 0.22 F0EEE6
+    box -2.28 14.02 -3.45 0.36 0.45 0.22 F0EEE6
+    box 2.28 14.02 -3.45 0.36 0.45 0.22 F0EEE6
+    box -1.56 14.84 -3.45 0.36 0.45 0.22 F0EEE6
+    box 1.56 14.84 -3.45 0.36 0.45 0.22 F0EEE6
+    box -0.84 15.66 -3.45 0.36 0.45 0.22 F0EEE6
+    box 0.84 15.66 -3.45 0.36 0.45 0.22 F0EEE6
+    box 0 17.0 -3.45 0.35 0.5 0.22 F0EEE6
+    box -3.00 13.20 3.45 0.36 0.45 0.22 F0EEE6
+    box 3.00 13.20 3.45 0.36 0.45 0.22 F0EEE6
+    box -2.28 14.02 3.45 0.36 0.45 0.22 F0EEE6
+    box 2.28 14.02 3.45 0.36 0.45 0.22 F0EEE6
+    box -1.56 14.84 3.45 0.36 0.45 0.22 F0EEE6
+    box 1.56 14.84 3.45 0.36 0.45 0.22 F0EEE6
+    box -0.84 15.66 3.45 0.36 0.45 0.22 F0EEE6
+    box 0.84 15.66 3.45 0.36 0.45 0.22 F0EEE6
+    box 0 17.0 3.45 0.35 0.5 0.22 F0EEE6
+    box 3.03 5 0 0.03 1.0 0.5 2A2A2E
+    box 3.03 9.5 -1.2 0.03 0.8 0.35 2A2A2E
+    box 3.03 9.5 1.2 0.03 0.8 0.35 2A2A2E
+
+shape RG_SKAGEN_LIGHT
+    home place:SKAGEN | 0.0005 90 170 | country
+    # The grey-white lighthouse out on the point, a tall round shaft with its lantern.
+    blob 0 0 0 9 1.6 11 D0BC8A 0.3 plain
+    cyl 0 0 0 3.2 2.3 30 14 E4E2DA
+    cyl 0 30 0 3.0 3.0 0.5 14 8A8A88
+    halo 0 31.5 0 2.9 0.07 12 3A3A3A
+    cyl 0 30.5 0 1.7 1.7 3 10 F0E0A0 glass
+    dome 0 33.5 0 1.9 1.4 4A525C
+    box 3.1 1.2 0 0.15 1.2 0.6 4A2A20
+    box 5.5 1.5 6 2 1.5 3 E8B040
+    gable 5.5 3.0 6 2 3 1.3 0.2 A8442E E8B040
+
+shape RG_BEACH_CUTTER
+    home place:SKAGEN | 0.0139 10 50 | country
+    # A blue fishing boat drawn up on the sand, nets and floats beside it.
+    hull 0 0 0 0.5 3.2 1.0 0 3.8 1.6 4.2 2A5A8A
+    box 0 1.5 -0.8 0.7 0.5 0.8 E8E4D8
+    gable 0 2.0 -0.8 0.75 0.85 0.3 0.1 8A3A2A 8A3A2A
+    tube 0 1.2 1.2 0 4.4 1.2 0.07 5 6A4A30
+    blob 2.0 0.2 1.0 0.8 0.3 1.0 3A4A40 0.6 plain
+    blob 2.2 0.45 0.4 0.22 0.22 0.22 E86A20 plain
+    blob 2.1 0.3 2.0 0.22 0.22 0.22 E86A20 plain
+
+shape RG_DUNE_FENCE
+    home place:SKAGEN | 0.0348 8 40 | country free
+    # Tufts of marram grass and a leaning sand fence on a low dune.
+    blob 0 0 0 2.4 0.8 3.4 D4C090 0.3 plain
+    box 1.6 0.6 -2.7 0.03 0.45 0.05 8A7458
+    box 1.6 0.6 -2.1 0.03 0.45 0.05 8A7458
+    box 1.6 0.6 -1.5 0.03 0.45 0.05 8A7458
+    box 1.6 0.6 -0.9 0.03 0.45 0.05 8A7458
+    box 1.6 0.6 -0.3 0.03 0.45 0.05 8A7458
+    box 1.6 0.6 0.3 0.03 0.45 0.05 8A7458
+    box 1.6 0.6 0.9 0.03 0.45 0.05 8A7458
+    box 1.6 0.6 1.5 0.03 0.45 0.05 8A7458
+    box 1.6 0.6 2.1 0.03 0.45 0.05 8A7458
+    box 1.6 0.6 2.7 0.03 0.45 0.05 8A7458
+    box 1.6 0.8 0 0.02 0.03 2.8 8A7458
+    spire 0.0 0.5 -1.5 0.28 0.8 5 8A9A58
+    spire -0.7 0.5 0.3 0.28 0.8 5 A0A866
+    spire 0.4 0.5 1.6 0.28 0.8 5 96A060
+    spire -0.3 0.5 -2.4 0.28 0.8 5 8A9A58
+    spire 0.6 0.5 0.2 0.28 0.8 5 A0A866
+    spire -1.0 0.5 1.9 0.28 0.8 5 96A060
+
+# --- Bornholm
+
+shape RG_BORNHOLM_HOUSE
+    # A half-timbered house of Bornholm: coloured panels between black timbers, a red tiled roof.
+    box 0 1.45 0 2.5 1.45 4.6 A
+    gable 0 2.9 0 2.5 4.6 2.3 0.3 B A
+    box 0.0 0.03 0 2.80 0.03 4.60 9A9284
+    box 2.52 1.45 -4.6 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 -3.29 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 -1.97 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 -0.66 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 0.66 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 1.97 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 3.29 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 4.6 0.02 1.45 0.07 241E1C
+    box 2.535 2.85 0 0.02 0.08 4.6 241E1C
+    box 2.535 0.2 0 0.02 0.2 4.6 241E1C
+    casements 2.52 0.9 -4.40 0 1 7.30 1.2 5 1 0.7 1.0 F4F2EA lit 0.3
+    box 2.56 1.0 3.85 0.02 1.0 0.48 2A5A44
+    box -0.2 5.0 -3.40 0.3 0.5 0.3 9A5A44
+
+shape RG_BORNHOLM_HOUSE_SHORT
+    # The small half-timbered cottage of the harbour towns.
+    box 0 1.45 0 2.5 1.45 3.2 A
+    gable 0 2.9 0 2.5 3.2 2.3 0.3 B A
+    box 0.0 0.03 0 2.80 0.03 3.20 9A9284
+    box 2.52 1.45 -3.2 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 -1.6 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 0 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 1.6 0.02 1.45 0.07 241E1C
+    box 2.52 1.45 3.2 0.02 1.45 0.07 241E1C
+    box 2.535 2.85 0 0.02 0.08 3.2 241E1C
+    box 2.535 0.2 0 0.02 0.2 3.2 241E1C
+    casements 2.52 0.9 -3.00 0 1 4.50 1.2 2 1 0.7 1.0 F4F2EA lit 0.3
+    box 2.56 1.0 2.45 0.02 1.0 0.48 2A5A44
+    box -0.2 5.0 -2.00 0.3 0.5 0.3 9A5A44
+
+shape RG_ROUND_CHURCH
+    home place:BORNHOLM | 0.0012 45 120 | country
+    # A round church of Bornholm: a thick white drum with buttresses under a tall black conical roof.
+    cyl 0 -0.5 0 7.5 7.3 9.5 20 F2F0E8
+    cyl 0 9 0 7.7 5.5 1.6 20 2A2A2E
+    cyl 0 10.4 0 5.6 5.6 1.4 20 F2F0E8
+    spire 0 11.6 0 6.6 8.5 20 1E1E22
+    ring 7 7.6 25
+    box 0 2.8 0 0.7 3.0 0.6 ECEAE0
+    box 8.2 1.8 0 1.6 2.0 1.8 F2F0E8
+    gable 8.2 3.8 0 1.6 1.8 1.3 0.2 1E1E22 F2F0E8
+    box 9.82 1.2 0 0.03 1.2 0.6 3A2A20
+
+shape RG_SMOKEHOUSE
+    home place:BORNHOLM | 0.0038 14 60 | country
+    # A herring smokehouse: a white house with its row of tall square chimneys.
+    box 0 1.7 0 2.8 1.7 6.0 F0ECE0
+    gable 0 3.4 0 2.8 6.0 1.9 0.3 A8442E F0ECE0
+    box 2.82 1.1 3.8 0.03 1.1 0.7 2A2A2E
+    casements 2.8 1.0 -5.4 0 1 7 1.3 4 1 0.8 1.1 3A4A5A lit 0.3
+    tbox -1.0 3.4 -4.0 0.8 0.8 -1.0 6.4 -4.0 0.42 0.42 F4F2EA
+    box -1.0 7.2 -4.0 0.42 0.8 0.42 F4F2EA
+    box -1.0 8.1 -4.0 0.5 0.12 0.5 1E1E22
+    tbox -1.0 3.4 -1.6 0.8 0.8 -1.0 6.4 -1.6 0.42 0.42 F4F2EA
+    box -1.0 7.2 -1.6 0.42 0.8 0.42 F4F2EA
+    box -1.0 8.1 -1.6 0.5 0.12 0.5 1E1E22
+    tbox -1.0 3.4 0.8 0.8 0.8 -1.0 6.4 0.8 0.42 0.42 F4F2EA
+    box -1.0 7.2 0.8 0.42 0.8 0.42 F4F2EA
+    box -1.0 8.1 0.8 0.5 0.12 0.5 1E1E22
+    tbox -1.0 3.4 3.2 0.8 0.8 -1.0 6.4 3.2 0.42 0.42 F4F2EA
+    box -1.0 7.2 3.2 0.42 0.8 0.42 F4F2EA
+    box -1.0 8.1 3.2 0.5 0.12 0.5 1E1E22
+
+shape RG_HERRING_STALL
+    home place:BORNHOLM | 0.0075 2 16 | country stand
+    # Golden smoked herring hung on rods beside a little counter.
+    box 0 0.6 0 0.35 0.6 0.9 3A6A8A
+    box 0 1.23 0 0.45 0.04 1.0 E8E4D8
+    mirror
+    box -0.2 1.0 1.4 0.05 1.0 0.05 5A4228
+    box -0.2 2.0 0 0.04 0.04 1.45 5A4228
+    repeat 11 0 0 0.25
+    box -0.2 1.72 -1.25 0.02 0.22 0.06 C89030
+    person -0.85 0 0 0 stand man top shirt E8E4D8 bottom trousers 2A3A5A apron 2A4A7A
+
+shape RG_GRANITE_ROCKS
+    home place:BORNHOLM | 0.0376 10 60 | country free
+    # Rounded grey-red granite breaking out of the grass above the sea.
+    blob 0 0.6 0 2.8 1.8 3.4 8A7A72 0.6 plain
+    blob 2.2 0.3 2.8 1.6 1.0 1.8 9A8880 0.7 plain
+    blob -1.8 0.4 -3.0 1.9 1.2 1.6 7E7470 0.7 plain
+    blob -0.5 1.9 1.0 1.0 0.7 1.2 94827A 0.6 plain

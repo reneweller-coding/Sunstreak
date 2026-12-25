@@ -163,3 +163,7 @@ hill poppies | place:IRAQI_KURDISTAN | 3-5 | flowers_red | 0.25
 mountain poppies | place:ZAGROS | 4-5 | flowers_red | 0.30
 alpine flowers | place:SVANETI | 6-8 | flowers_yellow | 0.30
 forest ferns | place:ADJARA, GILAN_HILLS | 5-10 | fern | 0.30
+# --- Regions S
+poppies | place:CRETE, place:CYCLADES, place:CORFU | 4-5 | flowers_red | 0.15
+Spanish broom | place:CRETE, place:HALKIDIKI | 5-6 | broom | 0.20
+chicory and poppies | place:VOJVODINA, place:DOBRUJA | 6-7 | flowers_blue | 0.10

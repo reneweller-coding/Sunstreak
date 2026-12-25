@@ -2,107 +2,242 @@
 
 place RHODOPE | RHODOPE | BULGARIA | MORNING | SMOLYAN
     local РОДОПИ
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 4E8A3E 447E36 5C9444
+    hills 46 24 14
+    ranges 4E6650 8CA088 14
+    verge 7A6448
+    water 3A6A72
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
+    bends 0.65 0.6 0.55
     fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    p SPRUCE 0.5 7 140 1.0 1.6
+    p PINE 0.06 10 150
+    p BROADLEAF 0.04 8 90
+    c 4E8440
+    p ROCK 0.03 4 70
+    p SHEEP 0.008 8 60
+    p COTTAGE 0.022 10 100
+    p CHURCH 0.0008 30 140
+    p MOSQUE 0.0012 30 140
+    landmark RG_RHODOPE_BRIDGE 30 80
+    once 2
+    landmark BYZANTINE_CHAPEL 40 120
+    once 2
+    landmark RG_BALKAN_MOSQUE 60 130
+    once 2
 
 place DOBRUJA | DOBRUJA | BULGARIA | GOLDEN | DOBRICH
     local ДОБРУДЖА
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 8E9A4A 7E8A40 A09A54
+    hills 3 1 0 0.3
+    verge 8A7048
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    fields 0.85
+    p BROADLEAF 0.012 20 180
+    c 5A7E38
+    p SHRUB 0.03 3 40 0.4 0.8
+    c 6E7E44
+    p COTTAGE 0.012 14 110
+    p CHURCH 0.0004 40 160
+    landmark WIND_FARM 120 220
+    once 4
+    landmark WIND_TURBINE 90 200
+    once 3
+    landmark RG_SWEEP_WELL 14 50
+    once 4
+    landmark RG_DOBRUJA_OVEN 10 30
+    once 3
 
 place VOJVODINA | VOJVODINA | SERBIA | GOLDEN | NOVI SAD
     local ВОЈВОДИНА
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 7E9E44 72923C 94A850
+    hills 1 0 0 0.2
+    verge 6A5A3C
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    bends 0.2 0.15 0.05
+    fields 0.85
+    p POPLAR 0.03 16 190
+    p BROADLEAF 0.03 8 150
     c 4E8440
+    p COTTAGE 0.028 9 90
+    p CHURCH 0.001 30 160
+    p REEDS 0.02 4 30
+    landmark RG_SALAS 50 120
+    once 4
+    landmark RG_SWEEP_WELL 12 50
+    once 4
+    landmark RG_MAIZE_CRIB 12 40
+    once 4
+    landmark V_BAROQUE_YELLOW_CHURCH 60 150
+    once 2
 
 place ISTRIA | ISTRIA | CROATIA | GOLDEN | MOTOVUN
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 8E9452 9A6244 7E8A48
+    hills 26 12 6
+    verge 8A5A40
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
+    bends 0.55 0.5 0.45
     fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    p OLIVE 0.09 5 100
+    p BROADLEAF 0.07 8 160
+    c 527A3A
+    p CYPRESS 0.008 12 120
+    p VINE_ROW 0.03 7 60
+    p STONE_WALL 0.04 4 30
+    p COTTAGE 0.016 12 110
+    p CHURCH 0.0008 40 160
+    landmark RG_MOTOVUN 150 220
+    landmark RG_KAZUN_SQUARE 12 50
+    once 4
+    landmark KAZUN 12 60
+    once 4
+    landmark RG_ISTRIA_CHURCH 60 140
+    once 2
 
 place SLAVONIA | SLAVONIA | CROATIA | MORNING | POZEGA
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 5E9440 528838 70A04A
+    hills 10 6 2
+    ranges 4E6A50 8AA48A 9
+    verge 6A5A3A
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.3 0.25 0.1
+    fields 0.65
+    p OAK 0.1 16 190
+    p BROADLEAF 0.08 14 170
+    c 3E7434
+    p COTTAGE 0.022 10 90
+    p CHURCH 0.001 30 150
+    p VINE_ROW 0.015 10 80
+    landmark RG_CARDAK 30 80
+    once 2
+    landmark RG_SLAVONIA_OAK 20 60
+    once 4
+    landmark RG_WINE_CELLAR 14 50
+    once 4
+    landmark RG_SLAVONIA_PIGS 10 40
+    once 3
 
 place HERZEGOVINA | HERZEGOVINA | BOSNIA | NOON | MOSTAR
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land 98905E 8A8454 A49A72
+    hills 34 16 10
+    ranges 8A887C C4C0B0 13
+    verge 8A6A4E
+    water 2E9088
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
     fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    p ROCK 0.28 3 90
+    p SHRUB 0.22 2 90 0.5 1
+    c 5E7040
+    p VINE_ROW 0.025 7 60
+    p CYPRESS 0.004 14 90
+    p STONE_WALL 0.03 4 30
+    p COTTAGE 0.016 12 100
+    p MOSQUE 0.0008 30 140
+    p CHURCH 0.0008 30 140
+    landmark RG_HERCEG_MILL 30 70
+    once 2
+    landmark RG_BALKAN_MOSQUE 50 120
+    once 2
+    landmark RG_KARST_PEN 14 60
+    once 4
+    landmark RG_HERCEG_TOBACCO 10 40
+    once 3
 
 place CYCLADES | CYCLADES | GREECE | NOON | NAXOS
     local ΚΥΚΛΑΔΕΣ
     sea 1 0 -4
-    land A8A068 9A945C B4AC78
-    hills 22 8 5
+    land A89464 9A8658 9A9468
+    hills 24 10 5
+    verge 94764E
     drive 2 0.25 0.96 6
     bends 0.5 0.45 0.4
-    fields 0.4
-    p OLIVE 0.12 4 90
-    p SHRUB 0.15 2 60 0.5 1
-    c 6E7E48
+    fields 0.35
+    p SHRUB 0.16 2 70 0.4 0.8
+    c 737E4C
+    p ROCK 0.08 3 90
+    p STONE_WALL 0.3 3 40
+    p OLIVE 0.02 6 90
+    p COTTAGE 0.014 10 100
+    p CHURCH 0.0016 20 120
+    landmark RG_PORTARA 60 110
+    landmark RG_NAXOS_MILL 30 90
+    once 4
+    landmark RG_DOVECOTE 16 60
+    once 4
+    landmark V_CYCLADIC_CHAPEL 20 90
+    once 3
 
 place CRETE | CRETE | GREECE | GOLDEN | RETHYMNO
     local ΚΡΗΤΗ
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    sea -1 0 -5
+    land A09058 948450 8C8C50
+    hills 34 16 10
+    ranges 7A7468 C8C4BC 16
+    verge 8A684A
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    fields 0.55
+    p OLIVE 0.2 5 130
+    p SHRUB 0.12 2 70 0.5 1
+    c 6A7A40
+    p FLOWER_BUSH 0.02 3 30
+    c D8B020
+    p ROCK 0.05 3 90
+    p CYPRESS 0.006 12 100
+    p COTTAGE 0.016 12 100
+    p CHURCH 0.001 30 140
+    landmark RG_CRETE_PHAROS 70 120
+    landmark RG_RAKI_STILL 10 30
+    once 2
+    landmark BYZANTINE_CHAPEL 20 90
+    once 3
+    landmark RG_CRETE_HIVES_ROCK 12 50
+    once 4
 
 place CORFU | CORFU | GREECE | NOON | IONIAN ISLANDS
     local ΚΕΡΚΥΡΑ
     sea 1 0 -4
-    land A8A068 9A945C B4AC78
-    hills 22 8 5
+    land 5E8A40 548038 6C9448
+    hills 24 10 5
+    verge 8A5E3E
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.4
-    p OLIVE 0.12 4 90
-    p SHRUB 0.15 2 60 0.5 1
-    c 6E7E48
+    bends 0.55 0.5 0.45
+    fields 0.3
+    p OLIVE 0.5 4 80 1.1 1.7
+    p CYPRESS 0.14 7 110 0.9 1.5
+    p BROADLEAF 0.05 8 120
+    c 3E7032
+    p FLOWER_BUSH 0.02 3 30
+    c C8408A
+    p COTTAGE 0.018 10 100
+    p CHURCH 0.0012 30 140
+    landmark RG_CORFU_KNOLL 70 140
+    once 2
+    landmark RG_CORFU_CHURCH 40 120
+    once 3
+    landmark RG_CORFU_OLIVE 10 40
+    once 4
 
 place HALKIDIKI | HALKIDIKI | GREECE | NOON | MACEDONIA
     local ΧΑΛΚΙΔΙΚΗ
     sea 1 0 -4
-    land A8A068 9A945C B4AC78
+    land 84904A 788440 969854
     hills 22 8 5
+    verge 8E6C48
     drive 2 0.25 0.96 6
     bends 0.5 0.45 0.4
-    fields 0.4
-    p OLIVE 0.12 4 90
-    p SHRUB 0.15 2 60 0.5 1
-    c 6E7E48
+    fields 0.25
+    p UMBRELLA_PINE 0.18 6 90
+    p PINE 0.55 5 100 0.7 1.1
+    p SHRUB 0.14 2 70 0.5 1
+    c 4E6E38
+    p OLIVE 0.05 6 90
+    p COTTAGE 0.014 12 100
+    p CHURCH 0.0008 30 140
+    landmark RG_PROSPHORION_TOWER 60 110
+    landmark RG_PINE_HIVES 12 50
+    once 4
+    landmark BYZANTINE_CHAPEL 30 100
+    once 2

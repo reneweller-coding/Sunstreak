@@ -295,3 +295,10 @@ HERD_HORSES | place:SONG_KUL, place:KAZAKH_ALTAI | all | any | 0.2 | edge
 # --- Regions L
 HERD_BUFFALO | place:SINDH, place:PAKISTANI_PUNJAB, place:TERAI | all | any | 0.1 | edge
 HERD_CAMELS | place:THARPARKAR | all | any | 0.2 | edge
+# --- Regions S
+HAYSTACK_POLE | place:RHODOPE | 7-12 | meadow, stubble, ploughed | 0.25 | scatter
+HERD_GOATS | place:HERZEGOVINA | all | any | 0.08 | edge
+
+# --- Regions T
+RG_ZEELAND_BARN | place:ZEELAND | all | any | 0.04 | yard
+RG_EMMENTAL_SPEICHER | place:EMMENTAL | all | any | 0.05 | scatter
