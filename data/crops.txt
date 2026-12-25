@@ -869,3 +869,51 @@ polder wheat | place:ZEELAND | 6-7 | wheat | 0.30
 Zeeland onions | place:ZEELAND | 6-8 | onions | 0.20
 standard orchard | place:DUTCH_LIMBURG | 6-7 | cherries | 0.20
 apple orchard | place:DUTCH_LIMBURG | 8-10 | apples | 0.25
+# --- Regions Q
+winter rye | place:MAZOVIA | 5-7 | rye | 0.25
+potatoes | place:MAZOVIA | 6-8 | potatoes | 0.25
+apples | place:MAZOVIA | 8-10 | apples | 0.30
+cabbages | place:MAZOVIA | 6-10 | cabbages | 0.15
+mountain meadow | place:BESKIDS | 5-9 | alpine | 0.70
+oats | place:BESKIDS | 6-8 | oats | 0.12
+rapeseed | place:POMERANIA | 4-5 | rapeseed | 0.45
+wheat | place:POMERANIA | 7-8 | wheat | 0.35
+potatoes | place:POMERANIA | 6-8 | potatoes | 0.15
+buckwheat | place:PODLASIE | 7-8 | buckwheat | 0.20
+rye | place:PODLASIE | 5-7 | rye | 0.20
+meadow | place:PODLASIE | 5-9 | meadow | 0.40
+maize | place:POLTAVA | 7-9 | maize | 0.20
+sugar beet | place:PODILLIA | 6-10 | sugar_beet | 0.30
+wheat | place:PODILLIA | 6-7 | wheat | 0.35
+sunflowers | place:PODILLIA | 7-8 | sunflowers | 0.20
+meadow | place:BRASLAV_LAKES | 5-9 | meadow | 0.45
+flax | place:BRASLAV_LAKES | 6 | flax | 0.20
+rye | place:AUKSTAITIJA | 5-7 | rye | 0.20
+meadow | place:AUKSTAITIJA | 5-9 | meadow | 0.45
+meadow | place:KURZEME | 5-9 | meadow | 0.50
+rye | place:KURZEME | 5-7 | rye | 0.15
+rough pasture | place:SAAREMAA | all | meadow | 0.50
+barley | place:SAAREMAA | 6-8 | barley | 0.20
+
+# --- Regions R
+vines | place:BALATON | 5-9 | vines | 0.55
+sunflowers | place:BALATON | 7-8 | sunflowers | 0.15
+autumn vines | place:TOKAJ | 10-11 | vines_autumn | 0.75
+vines | place:TOKAJ | 5-9 | vines | 0.75
+vines | place:MORAVIA | 5-9 | vines | 0.30
+wheat | place:MORAVIA | 6-7 | wheat | 0.30
+sunflowers | place:MORAVIA | 7-8 | sunflowers | 0.20
+mountain meadow | place:KRKONOSE | 5-9 | alpine | 0.70
+meadow | place:ORAVA | 5-9 | meadow | 0.45
+potatoes | place:ORAVA | 6-8 | potatoes | 0.20
+oats | place:ORAVA | 6-8 | oats | 0.20
+hay meadow | place:MARAMURES | 5-9 | meadow | 0.55
+maize | place:MARAMURES | 6-9 | maize | 0.20
+maize | place:OLTENIA | 6-9 | maize | 0.40
+wheat | place:OLTENIA | 6-7 | wheat | 0.30
+alpine meadow | place:TYROL | 5-9 | meadow | 0.80
+vines | place:WACHAU | 5-9 | vines | 0.60
+apricot orchard | place:WACHAU | 6-7 | orchard_green | 0.20
+vines | place:BURGENLAND | 5-9 | vines | 0.35
+pumpkins | place:BURGENLAND | 8-10 | pumpkins | 0.20
+maize | place:BURGENLAND | 7-9 | maize | 0.20

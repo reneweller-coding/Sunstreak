@@ -1,0 +1,641 @@
+# Regions R (the lands of the Danube): houses, churches, landmarks and roadside things of Lake Balaton, Tokaj, South
+# Moravia, the Krkonose, Orava, Maramures, Oltenia, Tyrol, the Wachau and Burgenland.
+
+# --- Lake Balaton
+shape RG_BALATON_HOUSE
+    # A whitewashed house of the lake's north shore: a thick roof of lake reed and an arched gable porch.
+    box 0 1.5 0 3.0 1.5 5.2 A
+    gable 0 3.0 0 3.5 5.2 3.6 0.35 B A
+    repeat 4 0 0 2.4
+    cyl 3.9 0 -3.6 0.3 0.28 2.5 8 F4F0E6
+    box 3.9 2.7 0 0.35 0.22 4.0 F4F0E6
+    casements 3.02 0.9 -4.6 0 1 9.2 1.2 3 1 0.85 1.0 5A7A4A lit 0.4 bar
+    box 3.03 1.0 1.6 0.03 1.0 0.5 5A3A24
+    box -0.6 5.9 2.5 0.3 0.7 0.3 F4F0E6
+    box 2.2 0.02 0 2.2 0.02 0.5 A89C84
+
+shape RG_BALATON_PRESSHOUSE
+    home place:BALATON | 0.012 8 45 | country
+    # A press house in the vineyard: white walls, a reed roof, the cellar door in the gable and barrels beside it.
+    box 0 1.2 0 2.0 1.2 2.6 F2EEE2
+    gable 0 2.4 0 2.4 2.6 2.6 0.3 8A7A4A F2EEE2
+    box 2.01 0.95 0 0.02 0.95 0.6 4A2E1C
+    repeat 2 0 0 2.4
+    box 2.02 1.3 -1.2 0.02 0.35 0.3 2A2A2A
+    box 0 0.3 0 2.1 0.35 2.7 5A5650
+    repeat 2 0 0 0.9
+    blob 2.6 0.45 1.4 0.4 0.45 0.4 6A4A28 plain
+    box 1.55 0.02 0 1.55 0.02 0.5 9A9082
+
+shape RG_TIHANY_ABBEY
+    # The abbey on the peninsula: an ochre church with two towers and dark helms, the long convent beside it, on a
+    # green rock over the lake.
+    tbox 0 -3 0 16 26 0 9 0 12 22 6A7A46
+    tbox 0 9 0 12 22 0 10 0 11 21 8A9060
+    box 0 16 -6 5.5 6 9 E8C878
+    gable 0 22 -6 5.5 9 4.5 0.3 9A4A34 E8C878
+    repeat 2 0 0 7.4
+    box 0 21 2.3 2.4 11 2.4 ECCC80
+    repeat 2 0 0 7.4
+    box 0 32.2 2.3 2.6 0.25 2.6 F4EEDC
+    repeat 2 0 0 7.4
+    dome 0 32.4 2.3 2.7 3.4 3A3E42
+    repeat 2 0 0 7.4
+    cyl 0 35.6 2.3 0.9 0.8 1.6 8 3A3E42
+    repeat 2 0 0 7.4
+    spire 0 37.2 2.3 1.1 3.4 8 3A3E42
+    repeat 2 0 0 7.4
+    box 2.42 28 2.3 0.02 1.4 0.7 2A2420
+    repeat 4 0 0 4
+    box 5.52 16 -12.5 0.02 2.0 0.8 3A3430
+    box -2 13.5 16 4.0 3.5 8 EAD8B0
+    gable -2 17 16 4.0 8 3.0 0.3 9A4A34 EAD8B0
+    casements 2.02 11 9 0 1 14 5 6 2 0.9 1.4 F4F0E6 lit 0.3
+
+shape RG_BALATON_REEDS
+    home place:BALATON | 0.02 10 70 | country
+    # A stand of tall reed with a wooden angler's jetty.
+    repeat 5 0 0 1.5
+    cyl 0 0 -3.5 0.5 0.15 2.6 6 B8A860
+    repeat 4 0 0 1.6
+    cyl -1.1 0 -2.8 0.45 0.12 2.3 6 9A9A4A
+    box 1.6 0.35 0 1.6 0.06 0.6 8A6A48
+    repeat 2 1.4 0 0
+    box 1.6 0.15 0.5 0.07 0.25 0.07 6A4A30
+
+shape RG_BALATON_WINE_STALL
+    home place:BALATON | 0.001 2.5 6 | country stand spring summer autumn
+    # A grower's table of bottles and grapes under a striped sunshade.
+    box 0 0.7 0 0.5 0.05 1.2 8A6A48
+    box 0 0.35 0 0.4 0.35 1.1 6A4A30
+    repeat 6 0 0 0.3
+    cyl 0.1 0.75 -0.9 0.07 0.07 0.3 6 2A4A2A
+    repeat 6 0 0 0.3
+    cyl 0.1 1.05 -0.9 0.03 0.02 0.14 5 2A4A2A
+    blob -0.2 0.85 0.8 0.2 0.12 0.25 8AAA40 0.5 plain
+    cyl 0 0.75 1.1 0.04 0.04 1.5 5 6A6A6A
+    spire 0 2.1 1.1 1.3 0.6 8 E8E0C8
+    person -0.9 0 -0.2 0 sit man elder top shirt E8E4D8 bottom trousers 3A4A6A hat cap 3A4A3A
+
+# --- Tokaj
+shape RG_TOKAJ_HOUSE
+    # A house of the wine town: its gable to the street, ochre render, a tiled roof and a vaulted cellar door.
+    box 0 2.0 0 4.8 2.0 3.6 A
+    quad 5.0 3.9 -4.0 -5.0 3.9 -4.0 -5.0 6.6 0 5.0 6.6 0 B
+    quad 5.0 3.9 4.0 5.0 6.6 0 -5.0 6.6 0 -5.0 3.9 4.0 B
+    tri 4.8 4.0 -3.6 4.8 4.0 3.6 4.8 6.45 0 A
+    tri -4.8 4.0 3.6 -4.8 4.0 -3.6 -4.8 6.45 0 A
+    box 4.82 4.0 0 0.03 0.12 3.6 F4F0E6
+    casements 4.82 1.3 -3.3 0 1 6.6 1.6 3 1 0.9 1.3 F4F0E6 lit 0.4 shutters 3A6A4A bar
+    box 4.82 0.35 0 0.02 0.35 3.6 8A8074
+    box -0.5 0.9 3.62 0.9 0.9 0.02 4A2E1C
+    dome -0.5 1.8 3.62 0.02 0.7 4A2E1C
+    casements -4.2 2.2 3.62 1 0 8 1.2 3 1 0.8 1.0 F4F0E6 lit 0.3
+    box 2.45 0.02 0 2.45 0.02 0.4 9A9082
+
+shape RG_HERCEGKUT_CELLARS
+    # Wine cellars in rows one above the other on a grassy slope, each a white triangle with a dark door.
+    tbox -4 -2 0 7 17 -7 7.5 0 2.5 15 6E8A3E
+    repeat 7 0 0 4.4
+    tri 3.2 0 -15 3.2 0 -11.4 3.2 3.0 -13.2 F0E8D4
+    repeat 7 0 0 4.4
+    box 3.24 0.8 -13.2 0.02 0.8 0.5 4A2E1C
+    repeat 7 0 0 4.4
+    quad 3.2 0 -15 3.2 3.0 -13.2 1.2 3.0 -13.2 1.2 0 -15 5A7A34
+    repeat 7 0 0 4.4
+    quad 3.2 0 -11.4 1.2 0 -11.4 1.2 3.0 -13.2 3.2 3.0 -13.2 5A7A34
+    repeat 6 0 0 4.4
+    tri -0.6 2.6 -12.8 -0.6 2.6 -9.2 -0.6 5.6 -11 EAE0C8
+    repeat 6 0 0 4.4
+    box -0.56 3.4 -11 0.02 0.8 0.5 4A2E1C
+    repeat 5 0 0 4.4
+    tri -4.4 5.2 -10.6 -4.4 5.2 -7 -4.4 8.2 -8.8 F0E8D4
+    repeat 5 0 0 4.4
+    box -4.36 6.0 -8.8 0.02 0.8 0.5 4A2E1C
+
+shape RG_TOKAJ_VINES
+    home place:TOKAJ | 0.03 5 60 | country autumn
+    # Rows of vines gone gold, on stakes.
+    repeat 4 2.2 0 0
+    box -3.3 0.55 0 0.04 0.55 0.04 6A5238
+    repeat 4 2.2 0 0
+    box -3.3 0.8 0 0.3 0.4 4.5 C8A030
+    repeat 4 2.2 0 0
+    blob -3.3 0.75 -3.5 0.45 0.5 0.6 9A8A2A 0.5 leafy
+
+shape RG_TOKAJ_BARRELS
+    home place:TOKAJ | 0.0012 2.5 7 | country stand
+    # Old oak barrels set out by the gate with a table of amber bottles.
+    repeat 2 0 0 1.1
+    cyl 0 0 -1.6 0.42 0.52 0.55 9 6A4A28
+    cyl 0 0.55 -1.6 0.52 0.42 0.55 9 6A4A28
+    cyl 0 0 -0.45 0.4 0.46 0.45 9 7A5830
+    cyl 0 0.45 -0.45 0.46 0.4 0.45 9 7A5830
+    box 0 0.75 1.0 0.4 0.05 0.7 8A6A48
+    box 0 0.37 1.0 0.06 0.37 0.06 5A3A22
+    repeat 4 0 0 0.3
+    cyl 0 0.8 0.55 0.07 0.05 0.36 6 D8942A shiny
+    person -0.8 0 1.0 0 sit woman elder top coat 4A3A3A bottom longskirt 2A2A30 hat scarf 8A2A2A
+
+# --- South Moravia
+shape RG_MORAVIA_HOUSE
+    # A low Moravian village house: a painted blue band at the foot, a painted door frame and a red tiled roof.
+    box 0 1.7 0 3.0 1.7 5.0 A
+    box 3.01 0.45 0 0.01 0.45 5.0 3A62A8
+    gable 0 3.4 0 3.1 5.0 2.8 0.35 B A
+    casements 3.02 1.2 -4.5 0 1 9 1.4 4 1 0.85 1.1 F4F2EA lit 0.4 head 3A62A8 bar
+    box 3.02 1.3 0 0.02 1.3 0.75 3A62A8
+    box 3.04 1.15 0 0.02 1.15 0.55 6A3A24
+    box 0 5.6 -2.4 0.3 0.7 0.3 E8E4D8
+    box 1.7 0.02 0 1.7 0.02 0.4 9A9082
+
+shape RG_PLZE_CELLARS
+    # A row of painted cellar houses dug into a bank: white gables, blue footings, round-headed doors.
+    tbox -3.5 -1 0 4 15 -4 5.0 0 1.5 14 6A8A3A
+    repeat 6 0 0 4.6
+    box 0 1.3 -11.5 1.6 1.3 2.0 F4F2EA
+    repeat 6 0 0 4.6
+    box 1.61 0.45 -11.5 0.01 0.45 2.0 2E52A0
+    repeat 6 0 0 4.6
+    gable 0 2.6 -11.5 1.7 2.0 1.5 0.15 9A4A34 F4F2EA
+    repeat 6 0 0 4.6
+    box 1.63 0.8 -11.5 0.02 0.8 0.55 5A341E
+    repeat 6 0 0 4.6
+    tri 1.63 1.6 -12.05 1.63 1.6 -10.95 1.63 2.15 -11.5 5A341E
+    repeat 6 0 0 4.6
+    box 1.64 1.3 -12.8 0.02 0.25 0.25 2E52A0
+
+shape RG_PALAVA_CASTLE
+    # The white limestone ridge of the Palava hills with a castle ruin on its crest.
+    tbox 0 -3 0 20 42 -2 10 0 10 30 7A8A4A
+    tbox -2 10 0 9 26 -3 19 -2 3 12 C8C4B4
+    blob 6 6 -18 5 4 7 C0BCAC 0.6 plain
+    blob 5 8 20 5 5 6 B8B4A4 0.6 plain
+    box -3 21 -6 2.4 3.0 3.0 D0C8B0
+    box -3 20 3 1.6 2.0 6.0 C4BCA4
+    merlons -1.4 22 -3 -1.4 22 9 0.3 C4BCA4
+    cyl -3 19 11 2.4 2.2 8 8 D0C8B0
+    repeat 2 0 0 2.6
+    box -0.58 21.5 -7.2 0.02 0.7 0.35 3A3228
+
+shape RG_HOLY_HILL_CHAPEL
+    # A white pilgrimage chapel and its bell tower on a bare limestone hill.
+    tbox 0 -3 0 15 17 0 8 0 6 8 8A9058
+    blob 6 3 -8 4 3 4 C8C4B4 0.6 plain
+    box 0 11 -2 2.6 3 4 F6F4EC
+    gable 0 14 -2 2.6 4 2.2 0.2 9A4A34 F6F4EC
+    box 0 13 5 1.6 5 1.6 F6F4EC
+    dome 0 18 5 1.8 2.0 5A6A62
+    spire 0 20 5 0.4 1.6 6 5A6A62
+    box 2.62 10.5 -2 0.02 1.6 0.6 4A2E1C
+    repeat 3 3.4 -2.4 0
+    box 6 6.4 4 0.8 1.0 0.8 F4F0E4
+
+shape RG_MORAVIA_APRICOTS
+    home place:MORAVIA | 0.012 6 50 | country
+    # A small apricot and peach orchard with its ladder.
+    repeat 3 0 0 3.6
+    cyl 0 0 -3.6 0.16 0.12 1.3 5 5A3A28
+    repeat 3 0 0 3.6
+    blob 0 2.2 -3.6 1.5 1.1 1.5 5A8A34 0.4 leafy
+    repeat 3 0 0 3.6
+    blob 1.3 2.0 -3.2 0.14 0.14 0.14 E89028 plain
+    repeat 3 0 0 3.6
+    blob 1.2 2.6 -4.0 0.14 0.14 0.14 E8A038 plain
+    tube 2.2 0 1.4 1.0 2.4 1.8 0.04 4 8A6A48
+    tube 2.2 0 2.0 1.0 2.4 2.0 0.04 4 8A6A48
+
+# --- The Krkonose
+shape RG_ROUBENKA
+    # A mountain cottage of squared beams with white chinking, a tall steep roof and green shutters.
+    box 0 0.35 0 3.3 0.45 4.8 8A8A86
+    box 0 2.0 0 3.1 1.4 4.6 A
+    repeat 4 0 0.6 0
+    box 3.11 1.0 0 0.02 0.08 4.6 F4F2EA
+    gable 0 3.4 0 3.3 4.6 4.8 0.45 B 5A4230
+    casements 3.13 1.3 -4.2 0 1 8.4 1.3 4 1 0.75 0.85 F4F2EA lit 0.4 shutters 3A6A4A bar
+    casements -2.2 4.2 4.62 1 0 4.4 1.0 2 1 0.8 0.8 F4F2EA lit 0.3
+    box 3.14 1.5 0 0.03 0.95 0.5 3A6A4A
+    box 0 7.4 0 0.3 0.6 0.3 9A5A44
+    box 1.9 0.02 0 1.9 0.02 0.4 8A8276
+
+shape RG_SNEZKA_SUMMIT
+    # The summit: a bare stony dome with the round chapel, the disc-shaped weather station and a tall mast.
+    tbox 0 -3 0 26 34 0 14 0 10 14 6E7258
+    tbox 0 14 0 10 14 0 18 0 7 10 8A887C
+    blob 8 8 -12 4 3 5 7A786E 0.7 plain
+    blob 9 6 14 5 3 5 82807A 0.7 plain
+    cyl 1 18 -5 2.2 2.2 4.6 10 D8D0BC
+    spire 1 22.6 -5 2.6 3.6 10 4A3A32
+    box 1 26.6 -5 0.05 0.5 0.05 D8B040
+    cyl 0 18 4 1.2 1.2 1.6 8 9A9C9E
+    cyl 0 19.6 4 1.2 4.4 1.4 14 C8CCD0 shiny
+    cyl 0 21 4 4.4 1.6 1.2 14 5A6068
+    cyl 0 22.2 4 1.0 1.0 1.0 8 9A9C9E
+    cyl 0 23.2 4 1.0 3.2 1.0 14 C8CCD0 shiny
+    cyl 0 24.2 4 3.2 0.8 1.0 14 5A6068
+    cyl -3 18 9 0.2 0.1 12 5 B83A2A
+
+shape RG_KRKONOSE_BOUDA
+    # A big mountain hut: a long dark timber house with rows of small windows and a red roof.
+    box 0 0.5 0 4.2 0.8 9.0 8A8A86
+    box 0 3.6 0 4.0 2.4 8.6 5A4030
+    gable 0 6.0 0 4.3 8.6 4.0 0.5 8A3A30 5A4030
+    casements 4.02 2.0 -8 0 1 16 1.2 8 1 0.8 0.9 F4F2EA lit 0.5 bar
+    casements 4.02 4.2 -8 0 1 16 1.1 8 1 0.8 0.9 F4F2EA lit 0.5 bar
+    box 4.04 1.5 0 0.03 0.9 0.7 8A3A30
+
+shape RG_KRKONOSE_STONES
+    home place:KRKONOSE | 0.02 4 40 | country
+    # Granite blocks in the meadow and a trail post with coloured marks.
+    blob 0 0.4 -2 1.0 0.7 1.3 8A8880 0.8 plain
+    blob 0.8 0.25 0.4 0.6 0.4 0.7 9A968E 0.8 plain
+    box 1.4 0.9 2.0 0.06 0.9 0.06 6A4A30
+    box 1.45 1.65 2.0 0.04 0.12 0.3 F4F2EA
+    box 1.46 1.65 2.0 0.04 0.04 0.3 C8302A
+
+shape RG_KRKONOSE_WOODPILE
+    home place:KRKONOSE | 0.006 5 30 | country
+    # Split firewood stacked neatly under a little roof.
+    box 0 0.7 0 0.45 0.7 2.0 9A7448
+    repeat 7 0 0 0.56
+    blob 0.46 0.45 -1.7 0.03 0.2 0.2 C8A470 plain
+    repeat 7 0 0 0.56
+    blob 0.46 0.95 -1.7 0.03 0.2 0.2 B89464 plain
+    box 0 1.5 0 0.6 0.06 2.2 5A4638
+
+# --- Orava
+shape RG_ORAVA_HOUSE
+    # A log house of Orava: round beams with pale joints, a shingled half-hipped roof and red window frames.
+    box 0 0.3 0 3.2 0.4 4.8 8A847A
+    box 0 1.9 0 3.0 1.3 4.6 A
+    repeat 5 0 0.48 0
+    box 3.01 0.85 0 0.01 0.04 4.6 D8C8A8
+    repeat 5 0 0.48 0
+    box -2 0.85 4.61 1.0 0.04 0.01 D8C8A8
+    hip 0 3.2 0 3.4 5.0 3.6 0.5 B
+    casements 3.03 1.3 -4.2 0 1 8.4 1.2 3 1 0.8 0.85 A83A2A lit 0.4 bar
+    box 3.04 1.4 1.4 0.02 0.9 0.45 5A341E
+    box 0 6.6 0 0.3 0.4 0.3 7A7068
+    box 1.8 0.02 0 1.8 0.02 0.4 8A8276
+    box 1.95 0.02 0 1.95 0.02 0.4 8A8276
+
+shape RG_ORAVA_CASTLE
+    # The castle on its narrow rock over the river: white and grey walls climbing in three tiers, red roofs, a tower.
+    tbox 0 -3 0 14 24 0 14 -2 8 14 7A7A72
+    tbox 0 14 -2 8 14 -1 26 -3 4.5 7 8A8880
+    blob 6 6 12 5 5 6 6E7066 0.7 plain
+    box 6 10 10 3 5 9 E0DCD0
+    hip 6 15 10 3.2 9.2 3 0.2 9A3A2E
+    box 1 22 0 4 4 7 E8E4D8
+    gable 1 26 0 4 7 3.6 0.3 9A3A2E E8E4D8
+    box -1 30 -7 2.8 5 3 ECE8DC
+    hip -1 35 -7 3 3.2 4 0.3 9A3A2E
+    cyl -2 26 4 2.2 2.0 11 10 E0DCD0
+    spire -2 37 4 2.6 6 10 7A3228
+    merlons 9 15.4 1 9 15.4 19 0.3 D8D4C8
+    repeat 6 0 0 2.8
+    box 9.02 11 3 0.02 0.7 0.35 2A2A30
+    repeat 4 0 0 3
+    box 5.02 23 -4.5 0.02 0.8 0.35 2A2A30
+    repeat 2 0 0 2.4
+    box 1.82 31 -8.2 0.02 0.8 0.35 2A2A30
+
+shape RG_ORAVA_RAFT
+    home place:ORAVA | 0.003 8 40 | country
+    # A log raft drawn up on the bank, its steering oar across it.
+    repeat 7 0.5 0 0
+    tube -1.5 0.25 -3 -1.5 0.25 3 0.24 7 7A5A38
+    repeat 2 0 0 4.4
+    box 0 0.55 -2.2 1.7 0.07 0.12 5A3A22
+    tube -0.4 1.0 2.4 0.8 1.3 5.2 0.06 4 8A6A48
+
+shape RG_ORAVA_SHEEPFOLD
+    home place:ORAVA | 0.008 8 55 | country
+    # Sheep in a fold of split rails.
+    repeat 3 0 0 3
+    box 2.5 0.45 -3 0.07 0.45 0.07 6A5238
+    box 2.5 0.75 0 0.04 0.05 3.4 7A6248
+    box 2.5 0.45 0 0.04 0.05 3.4 7A6248
+    animal whitesheep -0.5 0 -2 60 graze
+    animal whitesheep 0.6 0 -0.4 200 stand
+    animal brownsheep -0.8 0 1.0 320 graze
+    animal whitesheep 0.3 0 2.4 100 graze
+
+# --- Maramures
+shape RG_MARAMURES_HOUSE
+    # A log house of Maramures: a high shingle roof and a porch of carved posts along its front.
+    box 0 0.3 0 3.0 0.4 4.8 8A847A
+    box -0.5 1.9 0 2.4 1.3 4.6 A
+    hip 0 3.2 0 3.4 5.0 3.8 0.4 B
+    repeat 5 0 0 2.2
+    box 2.6 1.9 -4.4 0.12 1.3 0.12 6A4424
+    repeat 4 0 0 2.2
+    tri 2.72 3.2 -4.4 2.72 3.2 -3.6 2.72 2.6 -4.4 6A4424
+    repeat 4 0 0 2.2
+    tri 2.72 3.2 -2.2 2.72 2.6 -2.2 2.72 3.2 -3.0 6A4424
+    box 2.6 1.2 0 0.05 0.05 4.4 6A4424
+    casements 1.92 1.3 -4.0 0 1 8 1.1 3 1 0.75 0.85 F4F2EA lit 0.4 bar
+    box 1.93 1.55 1.4 0.02 0.95 0.45 4A2E1C
+    box 1.7 0.02 0 1.7 0.02 0.4 8A8276
+    box 2.0 0.02 0 2.0 0.02 0.4 8A8276
+
+shape RG_MARAMURES_CHURCH
+    # A wooden church of Maramures: a double shingled roof and a slender spire far higher than the nave is long.
+    box 0 0.4 0 3.6 0.5 7.0 8A847A
+    box 0 2.6 -1 3.0 1.8 5.4 6A4A30
+    hip 0 4.4 -1 4.2 6.6 1.6 0.2 4A382A
+    box 0 5.4 -1 2.4 0.9 4.8 6A4A30
+    gable 0 6.3 -1 2.8 5.0 4.6 0.3 4A382A 6A4A30
+    box 0 9.0 3.0 1.7 4.6 1.7 6A4A30
+    box 0 14.2 3.0 2.1 0.15 2.1 4A382A
+    repeat 4 0 0 0.9
+    box 1.9 15.0 1.65 0.07 0.65 0.07 6A4A30
+    box 0 15.0 3.0 1.4 0.7 1.4 3A2A20
+    hip 0 15.7 3.0 2.3 2.3 1.6 0.1 4A382A
+    spire 0 17.0 3.0 1.2 13 8 3E3026
+    repeat 2 2.8 0 0
+    spire -1.4 17.0 1.6 0.25 3.0 5 3E3026
+    repeat 2 2.8 0 0
+    spire -1.4 17.0 4.4 0.25 3.0 5 3E3026
+    box 0 30.4 3.0 0.05 0.7 0.05 C8A040
+    casements 3.02 1.8 -5.6 0 1 8.4 1.2 3 1 0.6 0.8 E8DCC0 lit 0.3
+    box 0 1.9 6.72 0.6 1.1 0.02 3A2418
+
+shape RG_MARAMURES_GATEBENCH
+    home place:MARAMURES | 0.008 3 9 | country
+    # Neighbours on the bench by a wooden gate.
+    box 0 0.45 0 0.25 0.05 1.2 8A6440
+    repeat 2 0 0 2.0
+    box 0 0.2 -1.0 0.2 0.2 0.08 6A4424
+    person -0.1 0 -0.55 0 sit woman elder top shirt F2F0E8 bottom midiskirt 2A2420 apron B8202A hat scarf 2A2420 seat 0.45
+    person -0.1 0 0.55 0 sit man elder top shirt F2F0E8 bottom trousers 2A2A30 vest 3A2A20 hat straw D8C078 seat 0.45
+    repeat 3 0 0 1.8
+    box -0.8 1.1 -1.8 0.14 1.1 0.14 6A4424
+    box -0.8 2.3 0 0.3 0.12 2.2 6A4424
+    hip -0.8 2.4 0 0.45 2.3 0.5 0.1 4A382A
+
+# --- Oltenia
+shape RG_CULA
+    # A cula: a whitewashed fortified house of three storeys, loopholes below, an open arcaded gallery under the roof.
+    box 0 0.4 0 4.4 0.6 5.4 9A9486
+    box 0 4.4 0 4.0 3.6 5.0 F2EEE0
+    repeat 3 0 0 3.0
+    box 4.01 2.6 -3.0 0.02 0.5 0.12 2A2420
+    repeat 3 0 0 3.0
+    box 4.02 5.6 -3.0 0.02 0.6 0.45 3A3028
+    box 0 8.2 0 4.1 0.2 5.1 7A5A3A
+    box -1.0 9.8 0 3.0 1.4 5.0 F2EEE0
+    repeat 6 0 0 1.96
+    cyl 3.9 8.4 -4.9 0.24 0.22 2.4 8 F6F2E6
+    repeat 5 0 0 1.96
+    dome 3.9 10.3 -3.9 0.1 0.7 F6F2E6
+    box 3.9 10.9 0 0.25 0.25 5.1 F2EEE0
+    box 3.95 8.9 0 0.06 0.45 5.0 6A4A30
+    hip 0 11.2 0 4.7 5.8 3.4 0.4 5A4636
+    box 4.04 1.9 0 0.03 0.95 0.55 4A2E1C
+
+shape RG_OLTENIA_HOUSE
+    # A Gorj house raised on a stone cellar with a wooden porch of posts and arches and a broad hipped roof.
+    box 0 0.8 0 3.0 1.0 4.8 A8A090
+    box -0.6 2.9 0 2.4 1.1 4.8 A
+    repeat 6 0 0 1.84
+    cyl 2.7 1.8 -4.6 0.14 0.12 2.2 6 7A5030
+    box 2.7 4.0 0 0.16 0.16 4.8 7A5030
+    box 2.75 2.5 0 0.04 0.3 4.7 7A5030
+    hip 0 4.1 0 3.4 5.2 2.6 0.5 B
+    casements 1.82 2.4 -4.2 0 1 8.4 1.2 3 1 0.8 0.95 6A3A24 lit 0.4
+    box 3.01 0.7 -1.6 0.02 0.7 0.6 4A2E1C
+    repeat 4 0 -0.4 0
+    box 3.4 1.6 3.4 0.4 0.2 0.8 9A9486
+    box 2.0 0.02 0 2.0 0.02 0.4 A8967A
+
+shape RG_OLTENIA_PLUMS
+    home place:OLTENIA | 0.02 6 60 | country
+    # A plum orchard on the slope with grass under it.
+    repeat 3 0 0 3.4
+    cyl 0 0 -3.4 0.15 0.1 1.5 5 4A3428
+    repeat 3 0 0 3.4
+    blob 0 2.4 -3.4 1.4 1.2 1.4 4E7A30 0.45 leafy
+    repeat 3 0 0 3.4
+    blob 1.2 2.1 -3.1 0.12 0.15 0.12 4A2A6A plain
+    repeat 3 0 0 3.4
+    blob 1.1 2.7 -3.9 0.12 0.15 0.12 56327A plain
+
+shape RG_OLTENIA_POTS
+    home place:OLTENIA | 0.0012 2.5 7 | country stand spring summer autumn
+    # Glazed country pots and painted plates on a bench by the road.
+    box 0 0.55 0 0.45 0.05 1.6 8A6440
+    repeat 2 0 0 2.8
+    box 0 0.25 -1.4 0.35 0.25 0.08 6A4424
+    repeat 4 0 0 0.75
+    cyl 0 0.6 -1.15 0.2 0.28 0.25 8 B86A34
+    repeat 4 0 0 0.75
+    cyl 0 0.85 -1.15 0.28 0.12 0.2 8 E8D8B0
+    repeat 3 0 0 0.9
+    blob -0.55 1.2 -0.9 0.05 0.32 0.32 5A8A50 plain
+    box -0.62 0.8 0 0.04 0.8 1.4 6A4424
+    person -0.2 0 2.2 0 sit woman top shirt F2F0E8 bottom longskirt 3A2A2A hat scarf 8A2A2A
+
+# --- Tyrol
+shape RG_TYROL_HOUSE
+    # A Tyrolean farmhouse: a painted stone ground floor, dark timber above with two flower balconies, a wide low roof.
+    box 0 1.5 0 3.4 1.5 5.0 F4F0E6
+    box 0 4.3 0 3.4 1.3 5.0 7A5434
+    gable 0 5.6 0 3.6 5.0 2.4 1.2 B 7A5434
+    casements 3.41 0.9 -4.5 0 1 9 1.3 3 1 0.9 1.1 8A8478 lit 0.4 shutters 3A6A4A bar
+    casements 3.41 3.7 -4.5 0 1 9 1.2 4 1 0.8 1.0 F4F2EA lit 0.4 bar
+    box 3.42 1.0 0 0.02 1.0 0.55 5A341E
+    repeat 2 0 2.2 0
+    box 4.0 3.3 0 0.55 0.08 5.0 6A4428
+    repeat 2 0 2.2 0
+    box 4.5 3.75 0 0.04 0.35 5.0 8A6038
+    repeat 9 0 0 1.15
+    blob 4.55 4.15 -4.6 0.22 0.22 0.4 D8302A 0.5 plain
+    box 3.43 2.6 0 0.01 0.25 1.2 C89048
+    box 0 7.8 1.6 0.35 0.5 0.35 E8E4D8
+    box 2.4 0.02 0 2.4 0.02 0.4 9A9082
+
+shape RG_TYROL_CHURCH
+    # A white village church with a tall tower under a green onion dome.
+    box 0 3.0 -2 3.8 3.0 6.6 F6F4EC
+    gable 0 6.0 -2 3.8 6.6 4.2 0.3 5A4038 F6F4EC
+    box 0 8.5 6.4 2.2 8.5 2.2 F4F2EA
+    repeat 2 0 3.2 0
+    box 2.22 11.0 6.4 0.02 0.9 0.45 2A3038
+    box 2.23 15.6 6.4 0.01 0.8 0.8 E8D8A0
+    box 0 17.1 6.4 2.4 0.15 2.4 C8A868
+    dome 0 17.2 6.4 2.2 1.6 3A7A5A
+    cyl 0 18.6 6.4 0.9 1.3 0.9 8 3A7A5A
+    blob 0 20.4 6.4 1.5 1.3 1.5 3A7A5A plain
+    spire 0 21.4 6.4 0.55 2.6 8 3A7A5A
+    box 0 24.4 6.4 0.05 0.6 0.05 D8B040
+    casements 3.82 1.6 -7.2 0 1 10 2.8 3 1 0.9 2.0 D8D0B8 lit 0.3
+    box 3.85 0.5 -2 0.04 0.5 6.6 C8B890
+
+shape RG_TYROL_HAYBARN
+    home place:TYROL | 0.012 9 60 | country
+    # A little hay barn of weathered logs standing alone in the meadow, a tractor-mown swath before it.
+    box 0 1.2 0 1.8 1.2 2.4 6A5440
+    repeat 4 0 0.55 0
+    box 1.81 0.5 0 0.01 0.04 2.4 2A2018
+    gable 0 2.4 0 2.0 2.4 1.2 0.6 8A8478 6A5440
+    tbox 3 0 0 0.6 2.8 3 0.4 0 0.2 2.6 A8B450
+
+shape RG_TYROL_HAFLINGER
+    home place:TYROL | 0.008 8 45 | country
+    # Haflinger horses: chestnut with pale manes, behind a board fence.
+    animal horse -0.5 0 -1.6 40 graze coat A8632C C8782E
+    animal pony 0.4 0 1.2 190 stand coat B87034 E8D8A8
+    repeat 4 0 0 2.4
+    box 2.3 0.55 -3.6 0.08 0.55 0.08 6A4A30
+    repeat 2 0 0.4 0
+    box 2.3 0.55 0 0.03 0.08 3.7 8A6A48
+
+# --- The Wachau
+shape RG_WACHAU_HOUSE
+    # A Danube wine village house: warm render, stone window frames, a steep brown tiled roof and a cellar arch.
+    box 0 2.6 0 3.0 2.6 5.0 A
+    gable 0 5.2 0 3.1 5.0 3.6 0.2 B A
+    casements 3.02 3.2 -4.6 0 1 9.2 1.4 4 1 0.85 1.2 F4F0E4 lit 0.4 head E8E0CC bar
+    casements 3.02 0.9 -4.6 0 1 3.4 1.2 2 1 0.8 1.0 F4F0E4 lit 0.4
+    box 3.01 1.0 1.6 0.02 1.0 1.1 E0D4B8
+    box 3.03 0.95 1.6 0.02 0.95 0.9 4A2E1C
+    dome 3.02 1.9 1.6 0.05 0.9 4A2E1C
+    repeat 6 0 0.3 0.12
+    blob 3.1 1.0 3.6 0.15 0.35 0.4 4A7A30 0.6 leafy
+    box 1.7 0.02 0 1.7 0.02 0.4 9A9082
+
+shape RG_DUERNSTEIN_CHURCH
+    # The abbey church by the river: its blue and white baroque tower, a gold cross on top, over ochre walls.
+    box 0 -1 0 8 1.4 14 8A8478
+    box -1 5 -5 5 5 8 E8C884
+    hip -1 10 -5 5.2 8.2 4 0.3 7A4A3A
+    box 2 9 6 3.2 9 3.2 2E6AA8
+    repeat 4 0 0 1.95
+    box 5.22 9 3.1 0.04 9 0.18 F4F2EA
+    repeat 3 0 6 0
+    box 2 6.0 6 3.4 0.25 3.4 F4F2EA
+    repeat 2 0 6 0
+    box 5.24 9.4 6 0.02 1.4 0.7 26303A
+    box 2 20.0 6 2.6 2.0 2.6 3A78B4
+    repeat 2 0 0 2
+    box 4.62 20 5 0.03 1.3 0.35 F4F2EA
+    dome 2 22.0 6 2.8 2.4 2E6AA8
+    cyl 2 24.4 6 1.1 0.9 2.4 8 F4F2EA
+    dome 2 26.8 6 1.2 1.6 2E6AA8
+    spire 2 28.2 6 0.35 2.0 6 2E6AA8
+    box 2 31 6 0.07 0.9 0.07 E0B840 shiny
+    box 2 31.3 6 0.08 0.08 0.45 E0B840 shiny
+    casements 4.02 3 -12 0 1 14 4 4 1 1.1 2.4 F4F2EA lit 0.3 head F4F2EA
+
+shape RG_DUERNSTEIN_RUIN
+    # The castle ruin on the crag above: broken walls and the stump of a keep on grey rock.
+    tbox 0 -3 0 16 22 -2 15 0 8 12 6E7A4A
+    tbox -2 15 0 7 11 -3 22 0 4 7 8A847A
+    blob 5 10 -8 4 4 5 8A867C 0.7 plain
+    box -3 26 -2 3 4 3 B0A48C
+    box -3 31 -3.4 3 1 1.4 A89C84
+    box 0 24 4 0.8 2.6 4 A8987E
+    box -0.5 23 -8 0.8 1.8 3 B0A48C
+    box -6 25 3 0.8 3.4 3 9A907C
+    repeat 3 0 0 2.6
+    box 0.82 25 1.6 0.02 0.8 0.5 3A342C
+    box 0.02 27 -2 0.02 0.8 0.5 3A342C
+
+shape RG_WACHAU_TERRACE
+    home place:WACHAU | 0.03 6 55 | country
+    # Vineyard terraces on dry stone walls, one step above the next.
+    box 0 0.55 0 0.35 0.55 5.0 A8A08C
+    box -1.6 0.55 0 1.3 0.55 5.0 8A7A58
+    box -3.2 1.6 0 0.35 0.55 5.0 9A927E
+    box -4.6 1.6 0 1.1 0.55 5.0 8A7A58
+    repeat 6 0 0 1.7
+    blob -1.3 1.55 -4.2 0.45 0.55 0.6 5A8A34 0.5 leafy
+    repeat 6 0 0 1.7
+    blob -4.4 2.6 -4.2 0.45 0.55 0.6 4E7E30 0.5 leafy
+
+shape RG_WACHAU_APRICOT_STALL
+    home place:WACHAU | 0.0014 2.5 6 | country stand summer
+    # A farm stall heaped with apricots, jars of jam and a small awning.
+    box 0 0.5 0 0.5 0.5 1.2 8A6440
+    repeat 3 0 0 0.75
+    blob 0.05 1.12 -0.75 0.33 0.15 0.33 E89228 0.5 plain
+    repeat 4 0 0 0.25
+    cyl -0.35 1.0 0.3 0.09 0.09 0.22 6 D87818 shiny
+    repeat 2 0 0 2.3
+    box -0.45 1.5 -1.15 0.05 0.55 0.05 5A3A22
+    quad -0.6 2.1 -1.35 -0.6 2.1 1.35 0.7 1.85 1.35 0.7 1.85 -1.35 C83A30
+    person -1.0 0 0 0 stand woman top shirt F2F0E8 bottom midiskirt 3A5A8A apron 2A4A7A
+
+# --- Burgenland
+shape RG_STRECKHOF
+    # The long farmhouse of the lake villages: a narrow gable to the street, a great arched gate and an arcade along
+    # the yard.
+    box 0 1.8 0 6.0 1.8 2.6 A
+    quad 6.2 3.5 -2.9 -6.2 3.5 -2.9 -6.2 5.7 0 6.2 5.7 0 B
+    quad 6.2 3.5 2.9 6.2 5.7 0 -6.2 5.7 0 -6.2 3.5 2.9 B
+    tri 6.0 3.6 -2.6 6.0 3.6 2.6 6.0 5.55 0 A
+    tri -6.0 3.6 2.6 -6.0 3.6 -2.6 -6.0 5.55 0 A
+    casements 6.02 1.3 -2.3 0 1 4.6 1.3 2 1 0.85 1.1 F4F2EA lit 0.4 shutters 3A6A4A bar
+    box 5.95 1.5 4.3 0.3 1.5 1.5 A
+    box 6.27 1.1 4.3 0.02 1.1 1.0 5A3A24
+    dome 6.26 2.2 4.3 0.05 0.9 5A3A24
+    repeat 4 2.8 0 0
+    cyl -4.2 0 3.6 0.22 0.2 2.4 7 F6F2E6
+    box 0 2.6 3.6 4.6 0.22 0.22 F6F2E6
+    quad -4.8 2.7 3.9 4.8 2.7 3.9 4.8 3.6 2.6 -4.8 3.6 2.6 B
+    box -2 5.9 0 0.3 0.6 0.3 F4F0E4
+    box 3.1 0.02 0 3.1 0.02 0.4 9A9082
+
+shape RG_NEUSIEDL_LOOKOUT
+    # A wooden lookout tower over the reed belt.
+    repeat 2 4 0 0
+    tube -2 -0.5 -2 -1.3 10 -1.3 0.2 5 7A5A3A
+    repeat 2 4 0 0
+    tube -2 -0.5 2 -1.3 10 1.3 0.2 5 7A5A3A
+    box 0 5 0 1.8 0.12 1.8 8A6A48
+    box 0 10 0 2.2 0.15 2.2 8A6A48
+    railing -2.2 10.15 -2.2 0 1 4.4 1.0 6A4A30
+    railing 2.2 10.15 -2.2 0 1 4.4 1.0 6A4A30
+    railing -2.2 10.15 2.2 1 0 4.4 1.0 6A4A30
+    repeat 2 3.6 0 0
+    box -1.8 11.4 0 0.08 1.3 0.08 6A4A30
+    hip 0 12.6 0 2.4 2.4 1.6 0.2 8A7A4A
+    tube -1.6 0 -2.6 0 5 -2.0 0.1 4 8A6A48
+    repeat 8 0 0 1.6
+    cyl 4 0 -6 0.55 0.15 2.6 6 B8A45A
+    repeat 8 0 0 1.6
+    cyl -4 0 -5.4 0.6 0.15 2.3 6 A89C50
+
+shape RG_DRAW_WELL
+    home place:BURGENLAND | 0.005 10 60 | country
+    # A sweep well of the flats: a forked post, the long pole with its weight, a wooden trough.
+    cyl 0 0 0 0.22 0.18 4.2 6 7A5A3A
+    tube -3.4 2.4 0 2.8 6.4 0 0.11 5 8A6A48
+    box -3.3 2.5 0 0.4 0.3 0.3 5A4A38
+    tube 2.8 6.4 0 3.1 1.4 0 0.025 3 3A3A3A
+    cyl 3.1 0 0 0.7 0.7 0.9 8 8A847A
+    cyl 3.1 1.0 0 0.2 0.24 0.4 6 6A4A30
+    box 3.1 0.3 1.8 0.35 0.2 1.0 7A5A3A
+
+shape RG_BURGENLAND_REEDS
+    home place:BURGENLAND | 0.03 8 70 | country
+    # Tall golden reed with a white egret standing at its edge.
+    repeat 5 0 0 1.5
+    cyl 0 0 -3.6 0.55 0.15 2.7 6 C0AC60
+    repeat 4 0 0 1.6
+    cyl -1.1 0 -2.8 0.45 0.12 2.4 6 A8A050
+    animal egret 1.4 0 0.8 30 stand tris 150
+
+shape RG_BURGENLAND_GRAPES
+    home place:BURGENLAND | 0.0012 2.5 7 | country stand summer autumn
+    # Crates of grapes and a cask by the farm gate.
+    box 0 0.6 0 0.45 0.06 1.3 8A6440
+    box 0 0.3 0 0.35 0.3 1.2 6A4424
+    repeat 3 0 0 0.8
+    blob 0 0.78 -0.8 0.32 0.14 0.3 5A2A5A 0.6 plain
+    blob 0.05 0.85 0.4 0.25 0.12 0.25 A8B848 0.6 plain
+    cyl 0 0 2.1 0.38 0.48 0.5 9 6A4A28
+    cyl 0 0.5 2.1 0.48 0.38 0.5 9 6A4A28
+    person -0.9 0 0 0 stand man top shirt 8A3A3A bottom trousers 3A4A6A hat cap 2A3A2A

@@ -90,3 +90,9 @@ walls dust 0.5 | place:KYZYLKUM, place:KARAKALPAKSTAN, place:MONGOLIAN_ALTAI, pl
 
 # --- Regions L
 walls dust 0.5 | place:THARPARKAR, place:BALOCHISTAN, place:MUSTANG, place:SINDH
+# --- Regions Q
+fresh 80 | place:MAZOVIA, place:POMERANIA, place:PODLASIE, place:AUKSTAITIJA
+
+# --- Regions R
+fresh 90 | place:TYROL, place:WACHAU
+fresh 80 | place:BALATON, place:MORAVIA, place:BURGENLAND

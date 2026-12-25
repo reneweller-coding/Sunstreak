@@ -1,101 +1,269 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-q.txt).
 
 place MAZOVIA | MAZOVIA | POLAND | MORNING | LOWICZ
-    land 82A44E 769844 94AC58
+    land 8AA64C 9AA04E B0A862
     hills 2 0 0
+    water 4A6A6E
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    bends 0.2 0.18 0.05
+    verge 9A8A64
+    fields 0.85 D8B850 7AA848 9A8A5A
+    p BROADLEAF 0.02 20 150
     c 4E8440
+    p POPLAR 0.012 20 140
+    scatter RG_MAZ_WILLOWS 0.03 7 9
+    p COTTAGE 0.022 10 60
+    p CHURCH 0.003 40 140
+    p COW 0.012 14 90
+    p GRASS_TUFT 0.2 1 40
+    scatter RG_MAZ_WILLOWS 0.07 8 30
+    scatter RG_MAZ_ORCHARD 0.025 12 35
+    landmark RG_LOWICZ_POSTMILL 40 90
+    once 3
+    landmark RG_LOWICZ_MANOR 60 110
+    landmark RG_MAZ_ORCHARD 10 30
+    once 4
+    landmark RG_MAZ_WILLOWS 8 20
+    once 4
 
 place BESKIDS | BESKIDS | POLAND | MORNING | SILESIA
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 5E9A3E 4E8A38 74A050
+    hills 46 22 14
+    ranges 6A7A72 A8B4B4 13
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.65 0.6 0.6
+    verge 7A6A4A
+    fields 0.22 6AA040 8AAA48 B0A85A
+    p SPRUCE 0.2 14 160
+    p BROADLEAF 0.08 12 150
+    c 4A8036
+    p COTTAGE 0.018 10 70
+    p CHURCH 0.003 40 140
+    p GRASS_TUFT 0.25 1 40
+    p FENCE 0.012 8 40
+    scatter RG_BESKID_HAY 0.04 9 31.5
+    scatter RG_BESKID_FLOCK 0.025 9 30
+    landmark RG_BESKID_CHURCH 55 100
+    once 2
+    landmark RG_BACOWKA 14 35
+    once 4
+    landmark RG_BESKID_FLOCK 9 25
+    once 4
+    landmark RG_GORAL_HOUSE 14 28
+    once 4
 
 place POMERANIA | POMERANIA | POLAND | OVERCAST | SLUPSK
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 6E9644 A8A24E 5E8A40
+    hills 7 2 1 0.15
+    water 40606A
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.25 0.2 0.1
+    verge 8A7A58
+    fields 0.75 E0C040 6A9A40 B89858
+    p BROADLEAF 0.05 14 150
+    c 3E7236
+    p PINE 0.03 40 160
+    p COTTAGE 0.022 12 55
+    p CHURCH 0.003 40 140
+    p COW 0.015 12 90
+    p STONE_WALL 0.006 6 40
+    scatter RG_POM_ALLEY 0.025 2.5 4
+    scatter RG_CHECKERED_HOUSE 0.025 12 30
+    landmark RG_BRICK_CHURCH 55 100
+    once 3
+    landmark RG_CHECKERED_GATEHOUSE 18 35
+    once 4
+    landmark RG_POM_WALL_GOOSEPOND 10 24
+    once 3
+    landmark RG_CHECKERED_HOUSE 12 25
+    once 4
 
 place PODLASIE | PODLASIE | POLAND | MORNING | BIALYSTOK
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 6A9848 7E9A48 98A058
+    hills 3 1 0 0.2
+    water 466470
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    bends 0.25 0.2 0.1
+    verge B09A70
+    fields 0.6 C8A860 6E9A46 E8E0C0
+    p PINE 0.08 25 160
+    p BIRCH 0.07 12 150
+    p BROADLEAF 0.04 12 140
     c 4E8440
+    p COTTAGE 0.03 8 45
+    p HORSE 0.008 15 90
+    p GRASS_TUFT 0.2 1 40
+    scatter RG_SHUTTER_HOUSE 0.025 12 30
+    scatter RG_PODLASIE_BENCH 0.006 3 8
+    landmark RG_PODLASIE_CHURCH 45 80
+    once 3
+    landmark RG_SHUTTER_HOUSE 12 22
+    once 4
+    landmark RG_PODLASIE_STORKPOLE 9 25
+    once 4
 
 place POLTAVA | POLTAVA | UKRAINE | GOLDEN | POLTAVA
     local ПОЛТАВЩИНА
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land A0A84A B8A44A 8A9A42
+    hills 5 2 1 0.12
+    water 4A6A68
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.18 0.05
+    verge 4A3A2A
+    fields 0.85 E8C030 8A9A38 5A4632
+    p POPLAR 0.03 14 140
+    p BROADLEAF 0.03 14 140
+    c 5E8A3A
+    p COTTAGE 0.014 12 60
+    p CHURCH 0.002 50 150
+    p COW 0.012 14 90
+    p GRASS_TUFT 0.2 1 40
+    scatter SUNFLOWER_ROW 0.02 6 20
+    scatter RG_POLTAVA_KHATA 0.025 12 31.5
+    landmark RG_POLTAVA_SMOCKMILL 40 90
+    once 4
+    landmark RG_POLTAVA_CHURCH 60 110
+    once 2
+    landmark RG_POLTAVA_KHATA 12 28
+    once 4
+    landmark RG_OPISHNE_POTTERY 4 8
+    once 3
 
 place PODILLIA | PODILLIA | UKRAINE | GOLDEN | KAMIANETS
     local ПОДІЛЛЯ
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 6A9440 8E9A44 A8A060
+    hills 26 10 6
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
+    bends 0.55 0.5 0.45
+    verge 6A5A44
+    fields 0.6 D0B050 5E8A3A 6A5238
+    p BROADLEAF 0.08 10 150
     c 4E8440
+    p ROCK 0.02 20 90 0.5 0.9
+    c 8E8A74
+    p COTTAGE 0.018 10 60
+    p CHURCH 0.002 50 150
+    p STONE_WALL 0.01 6 40
+    p SHRUB 0.06 3 60 0.6 1.1
+    c 5A7A38
+    scatter RG_PODILLIA_ROCK 0.025 20 63
+    scatter RG_PODILLIA_HOUSE 0.025 12 31.5
+    landmark RG_KAMIANETS_CASTLE 70 120
+    landmark RG_PODILLIA_ROCK 25 70
+    once 4
+    landmark RG_PODILLIA_HOUSE 12 28
+    once 4
+    landmark RG_POLTAVA_CHURCH 60 110
+    once 2
 
 place BRASLAV_LAKES | BRASLAV LAKES | BELARUS | MORNING | VITEBSK
     local БРАСЛАЎСКІЯ АЗЁРЫ
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 3E7438 4A823C 648448
+    hills 18 6 4 0.7
+    water 2E5E82
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.55 0.5 0.35
+    verge 9A8A68
+    fields 0.3 7AA44C 8AA8C8 A89A58
+    p PINE 0.3 7 120
+    p BIRCH 0.1 8 140
+    p SPRUCE 0.05 25 150
+    p REEDS 0.12 5 60
+    p BOULDER 0.008 8 60
+    p COTTAGE 0.016 10 55
+    scatter RG_BRASLAV_BOATS 0.025 8 30
+    scatter RG_BRASLAV_HOUSE 0.025 12 31.5
+    landmark RG_BRASLAV_CASTLE_HILL 70 130
+    landmark RG_BRASLAV_CHURCH 60 100
+    once 2
+    landmark RG_BRASLAV_BOATS 9 30
+    once 4
+    landmark RG_BRASLAV_FISH_KIOSK 3 7
+    once 3
+    landmark RG_BRASLAV_HOUSE 12 28
+    once 4
 
 place AUKSTAITIJA | AUKSTAITIJA | LITHUANIA | MORNING | IGNALINA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 72A23E 8AAE48 A0A852
+    hills 22 9 6 0.45
+    water 35647A
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.55 0.5 0.4
+    verge 8A785A
+    fields 0.4 6EA046 C8B050 9AA860
+    p SPRUCE 0.09 18 160
+    p PINE 0.07 18 160
+    p BIRCH 0.09 8 120
+    p FLOWER_BUSH 0.03 6 30
+    p BROADLEAF 0.05 12 130
+    c 558A3A
+    p COTTAGE 0.012 14 70
+    p REEDS 0.08 6 60
+    scatter RG_AUKS_HIVES 0.025 7 30
+    scatter RG_AUKSTAITIJA_HOUSE 0.025 12 31.5
+    landmark RG_GINUCIAI_MILL 45 90
+    once 2
+    landmark RG_KLETIS 14 30
+    once 4
+    landmark RG_AUKS_HIVES 8 20
+    once 4
+    landmark RG_AUKS_WOODPOST 6 14
+    once 4
+    landmark RG_AUKSTAITIJA_HOUSE 12 28
+    once 4
 
 place KURZEME | KURZEME | LATVIA | OVERCAST | VENTSPILS
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 7E9452 B8A87A 648248
+    hills 10 4 2
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
+    verge C0AC80
+    fields 0.2 8A9A52 B8A868 6A8448
+    p PINE 0.2 8 110
+    p SHRUB 0.1 4 60 0.5 1
     c 5E7E48
+    p GRASS_TUFT 0.35 1 50
+    c B8B070
+    p BOAT 0.012 40 120
+    p COTTAGE 0.012 12 55
+    p FENCE 0.008 6 30
+    scatter RG_KURZEME_NETRACK 0.01 6 30
+    scatter RG_KURZEME_BOAT 0.025 8 30
+    landmark RG_OVISI_LIGHTHOUSE 60 110
+    landmark RG_KURZEME_NETHUT 12 26
+    once 4
+    landmark RG_KURZEME_SMOKEBOAT 10 24
+    once 3
+    landmark RG_KURZEME_NETRACK 8 20
+    once 4
+    landmark RG_KURZEME_BOAT 9 24
+    once 4
 
 place SAAREMAA | SAAREMAA | ESTONIA | OVERCAST | KURESSAARE
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 90985A A0A06A 7A8A50
+    hills 3 1 1
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
+    bends 0.35 0.3 0.15
+    verge B8B4A4
+    fields 0.25 98A060 B8AA70 7A8A4A
+    p BOULDER 0.012 5 80
+    p SHRUB 0.06 3 70 0.5 1
+    c 4E6A40
+    p BROADLEAF 0.015 30 150
     c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    p PINE 0.04 30 160
+    p COTTAGE 0.01 14 60
+    p SHEEP 0.015 8 60
+    p COW 0.01 12 80
+    scatter RG_JUNIPERS 0.07 8 42
+    scatter RG_SAAREMAA_WALL 0.04 8 30
+    landmark RG_ANGLA_MILLS 50 90
+    once 2
+    landmark RG_SAAREMAA_HOUSE 14 30
+    once 4
+    landmark RG_SAAREMAA_WALL 8 14
+    once 4
+    landmark RG_JUNIPERS 8 18
+    once 4

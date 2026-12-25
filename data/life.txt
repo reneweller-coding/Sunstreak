@@ -233,3 +233,16 @@ bus_stop | country:SOUTH AFRICA, country:NAMIBIA, country:BOTSWANA, country:RWAN
 petanque | country:MADAGASCAR | village | any | 0.06
 boat_launch | country:CAPE VERDE, country:SAO TOME AND PRINCIPE, country:COMOROS, country:SEYCHELLES, country:MAURITANIA | water | any | 0.10 | sea
 anglers | country:CAPE VERDE, country:MAURITIUS, country:SEYCHELLES | water | any | 0.08 | sea
+# --- Regions Q
+shepherd | place:BESKIDS | field | warm | 0.08 | animal=sheep
+hay_making | place:BESKIDS, place:AUKSTAITIJA | field | summer | 0.08
+anglers | place:BRASLAV_LAKES, place:AUKSTAITIJA | water | warm | 0.10 | fresh
+boat_launch | place:KURZEME | water | warm | 0.06 | sea
+storks | place:PODLASIE | village | spring, summer | 0.20
+
+# --- Regions R
+hay_making | place:MARAMURES, place:TYROL, place:ORAVA | field | summer | 0.08
+shepherd | place:ORAVA, place:MARAMURES | field | warm | 0.05 | animal=sheep
+grape_harvest | place:TOKAJ, place:WACHAU, place:MORAVIA, place:BALATON | field | autumn | 0.12
+anglers | place:BALATON | water | warm | 0.08
+storks | place:BURGENLAND | village | spring, summer | 0.20
