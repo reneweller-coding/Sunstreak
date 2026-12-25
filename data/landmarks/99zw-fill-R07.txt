@@ -1,0 +1,643 @@
+# The new regions of Siberia and the Russian Far East (package R07 of work/colour/99-fill.md): their village houses,
+# landmarks and roadside things. The places name them; see data/places/98-land-07-russia-east.txt.
+
+# ---- Altai steppe --------------------------------------------------------------------------------------------------
+shape FL_ALT_PLANK_HOUSE
+    # A steppe village house sheathed in painted boards, white carved window frames and shutters, a slate gable.
+    box -0.6 0.25 0 2.55 0.25 3.75 8A8478
+    box -0.6 1.75 0 2.45 1.25 3.65 A
+    gable -0.6 3.0 0 2.55 3.75 1.6 0.4 B A:0.82
+    casements 1.87 1.0 -3.4 0 1 6.8 1.45 3 1 0.85 1.15 F6F4EC shutters F6F4EC head F6F4EC sill F6F4EC
+    box 1.88 3.05 0 0.06 0.1 3.7 F6F4EC
+    mirror
+    box 1.88 1.75 3.62 0.07 1.25 0.08 F6F4EC
+    cyl -0.6 3.9 -1.6 0.22 0.22 1.3 6 9A5040
+    repeat 11 0 0 0.5
+    box 2.9 0.55 -2.7 0.04 0.55 0.16 4A7AA8
+    box 2.86 0.75 0 0.03 0.05 2.8 3A5A88
+
+shape FL_ALT_GRAIN_ELEVATOR
+    # The grain elevator of a steppe station: a row of tall concrete silos and the headhouse above them.
+    repeat 4 0 0 6.0
+    cyl 0 0 -9 3.1 3.1 22 16 C8C4B8
+    repeat 4 0 0 6.0
+    cyl -5.6 0 -9 3.1 3.1 22 16 BCB8AC
+    box -2.8 23.0 0 4.2 1.0 12 B4B0A4
+    box -2.8 25.6 -9 3.0 1.8 2.6 C8C4B8
+    box -2.8 27.5 -9 3.2 0.16 2.8 6A6E72
+    box 1.6 18 14 2.2 18 2.0 D0CCC0
+    repeat 6 0 5 0
+    box 3.82 5 14 0.04 0.5 0.6 3A4650
+    box 1.6 36.2 14 2.4 0.2 2.2 6A6E72
+    tube 1.6 34 14 -2.8 27 3 0.5 4 8A8E92
+    box 3 2.4 -16 2.0 2.4 3.0 B8A088
+
+shape FL_ALT_PINK_LAKE
+    # One of the Kulunda's salt lakes: rose-pink water inside a white crust.
+    cyl 0 0 0 17 17 0.04 22 ECE8E0
+    cyl 0 0.02 0 14.5 14.5 0.04 22 D8788C
+    cyl 2 0.04 6 8 8 0.03 16 E08A9C
+    cyl -1 0.04 -8 6 6 0.03 14 C8687E
+    repeat 5 0 0 3.6
+    blob 15.4 0.15 -7.5 0.5 0.18 0.7 F4F2EC 0.8 plain
+    repeat 8 0 0 0.9
+    tube 12.8 0 -3.2 12.8 0.75 -3.2 0.1 4 6A5238
+    person 16.4 0 6 180 stand woman top tshirt 2A8AB8 bottom shorts 3A3A44 hat straw D8C070
+
+shape FL_ALT_POST_MILL
+    # A wooden post windmill of the steppe villages, four lattice sails.
+    box 0 0.7 0 2.2 0.7 2.2 7A5A3A
+    cyl 0 1.4 0 0.45 0.4 1.6 8 5A4028
+    box 0 5.0 0 1.9 2.1 1.7 8A6A48
+    gable 0 7.1 0 2.0 1.8 1.2 0.25 5A5048 8A6A48
+    box 1.92 5.2 -0.6 0.03 0.5 0.35 3A2A1E
+    box -2.4 2.4 0 0.1 0.1 0.1 5A4028
+    tube -1.9 4.2 0 -4.6 0 0 0.14 4 6A4A2E
+    tube 1.9 6.2 0 2.6 6.2 0 0.18 6 4A3424
+    part turn 2.5 6.2 0 1 0 0 7 wind
+    at 2.55 6.2 0
+    vring 4 0 0
+    tube 0 0 0 0 5.4 0 0.09 4 6A4A2E
+    vring 4 0 0
+    quad 0.05 1.2 0.05 0.05 5.3 0.05 0.05 5.3 1.0 0.05 1.2 1.0 B89A6A
+    at 0 0 0
+    end
+
+shape FL_ALT_HIVES
+    # A steppe apiary: blue and yellow hives on short legs, the beekeeper in a veiled hat.
+    repeat 5 0 0 1.2
+    box 0 0.62 -2.8 0.35 0.38 0.38 3A78B0
+    repeat 5 0 0 1.2
+    gable 0 1.0 -2.8 0.38 0.42 0.18 0.04 6A6E72 6A6E72
+    repeat 4 0 0 1.2
+    box -1.6 0.62 -2.2 0.35 0.38 0.38 E0B028
+    repeat 4 0 0 1.2
+    gable -1.6 1.0 -2.2 0.38 0.42 0.18 0.04 6A6E72 6A6E72
+    repeat 5 0 0 1.2
+    box 0 0.12 -2.8 0.25 0.12 0.25 5A4028
+    person 1.1 0 2.8 -30 bend man top jacket E8E4D8 bottom trousers 4A4A3A hat hat E0D8C0
+
+shape FL_ALT_HONEY_TABLE
+    # Altai honey sold by the jar from a table with a flowered cloth.
+    box 0 0.72 0 0.45 0.04 1.1 E8E0D0
+    box 0.46 0.55 0 0.01 0.17 1.1 C83A3A
+    mirror
+    box 0 0.35 0.9 0.35 0.35 0.05 5A4028
+    repeat 6 0 0 0.34
+    cyl 0.1 0.76 -0.85 0.13 0.13 0.26 8 D89018
+    repeat 5 0 0 0.34
+    cyl -0.2 0.76 -0.68 0.12 0.12 0.2 8 E8B030
+    repeat 6 0 0 0.34
+    cyl 0.1 1.02 -0.85 0.135 0.135 0.05 8 E8E4DC
+    box 0.5 1.2 1.6 0.04 0.3 0.6 D8C090
+    tube 0.45 0 1.6 0.45 0.9 1.6 0.04 4 5A4028
+    text 0.57 1.2 1.6 0.32 5A3A10 HONEY
+    person -0.9 0 0 0 sit elder woman top jacket 6A3A5A bottom longskirt 3A3A44 hat scarf C85A5A
+
+shape FL_ALT_OLD_TRACTOR
+    # An old red steppe tractor with a mower behind it, resting at the field's edge.
+    car 0 0 0.8 0 tractor B83A24 E8E4D8
+    box 0 0.6 -1.6 0.2 0.1 0.9 4A4E52
+    box 1.2 0.35 -2.3 1.4 0.06 0.2 C83A24
+    repeat 8 0.32 0 0
+    tri 0.1 0.34 -2.5 0.3 0.34 -2.5 0.2 0.34 -2.8 8A8E92
+    tyre -0.3 0.4 -2.2 0.4 0.18
+
+shape FL_ALT_SUNFLOWER_SACKS
+    # Sacks of sunflower seed and a heap of cut heads on a cloth.
+    box 0 0.04 -0.9 0.9 0.04 1.0 8A8A7A
+    repeat 4 0 0 0.45
+    cyl -0.3 0.08 -1.6 0.22 0.2 0.09 9 4A3A18
+    repeat 4 0 0 0.45
+    cyl 0.3 0.08 -1.5 0.22 0.2 0.09 9 D8A820
+    cyl 0 0 0.5 0.34 0.28 0.9 8 C8B890
+    cyl 0.1 0 1.2 0.34 0.28 0.85 8 B8A880
+    blob 0 0.92 0.5 0.26 0.1 0.26 2A2620 0.3 plain
+    cyl 0.5 0.0 1.8 0.3 0.34 0.4 8 2A6AB0
+
+shape FL_ALT_BALE_STACK
+    # Round straw bales stacked in two tiers.
+    repeat 4 0 0 1.45
+    tube -0.65 0.68 -2.2 0.65 0.72 -2.2 0.68 10 D0A848
+    repeat 3 0 0 1.45
+    tube -0.65 1.82 -1.48 0.65 1.82 -1.48 0.68 10 C49C3E
+
+shape FL_ALT_WELL
+    # A village well with a little roof, windlass and bucket.
+    box 0 0.55 0 0.75 0.55 0.75 8A6238
+    box 0 1.11 0 0.82 0.04 0.82 5A4028
+    mirror
+    box 0 1.7 0.68 0.07 0.62 0.07 6A4A2A
+    tube 0 1.85 -0.68 0 1.85 0.68 0.11 6 7A5A34
+    gable 0 2.3 0 0.95 0.95 0.55 0.12 3A6A9A 6A4A2A
+    cyl 0.2 1.15 0.3 0.18 0.22 0.32 8 9AA0A4
+
+# ---- Khakassia -----------------------------------------------------------------------------------------------------
+shape FL_KHK_WOOD_YURT
+    # A Khakas wooden yurt: eight walls of logs under a bark-brown pyramid roof with a smoke hole, the door to the east.
+    box 1.80 0.012 0 1.80 0.012 3.0 9C8C68
+    cyl 0 0 0 3.2 3.2 2.3 8 A
+    cyl 0 0.75 0 3.24 3.24 0.08 8 A:0.7
+    cyl 0 1.5 0 3.24 3.24 0.08 8 A:0.7
+    cyl 0 2.3 0 3.55 0.8 1.5 8 B
+    cyl 0 3.8 0 0.55 0.55 0.35 8 4A3424
+    spire 0 4.15 0 0.75 0.4 8 5A4028
+    box 3.0 0.95 0 0.1 0.95 0.6 4A2A18
+    box 3.12 1.9 0 0.04 0.12 0.75 D8A030
+
+shape FL_KHK_BOARD_HOUSE
+    # A larch log house of the steppe villages with blue frames and a high board fence gate.
+    box -0.8 1.65 0 2.3 1.65 3.5 A
+    repeat 6 0 0.5 0
+    box 1.51 0.35 0 0.02 0.04 3.52 A:0.65
+    gable -0.8 3.3 0 2.4 3.6 1.4 0.4 B A:0.8
+    casements 1.53 1.1 -3.1 0 1 6.2 1.4 3 1 0.8 1.1 2A5A9A head 2A5A9A sill 2A5A9A
+    repeat 6 0 0 0.3
+    box 2.5 1.05 3.0 0.05 1.05 0.13 8A7458
+    box 2.5 2.2 3.75 0.1 0.08 1.0 6A5440
+
+shape FL_KHK_STONE_CIRCLE
+    # A ring of ancient standing stones, red-brown sandstone slabs as tall as two men, leaning in the grass.
+    tbox 0 0 -7 0.35 1.1 0.2 3.8 -6.8 0.25 0.6 9A5A44
+    tbox 5 0 -4 0.3 0.8 4.9 2.9 -4 0.2 0.4 8A5240
+    tbox 6 0 2.5 0.4 1.2 6.3 4.6 2.8 0.25 0.6 A06048
+    tbox 2 0 7 0.3 0.7 1.8 2.4 7 0.2 0.35 8A5240
+    tbox -4 0 5 0.35 1.0 -4.4 3.4 5.1 0.25 0.55 9A5A44
+    tbox -6 0 -1.5 0.3 0.9 -5.9 3.0 -1.6 0.2 0.45 A46850
+    cyl 0 0 0 3.2 1.8 0.7 10 8A8250
+    blob -1 0.7 1 0.7 0.35 0.9 7A6A5A 0.9 plain
+
+shape FL_KHK_OLD_WOMAN_STONE
+    # The stone woman of the Askiz steppe: a tall grey-brown stele with a carved face and round belly, ribbons on the
+    # rail round her.
+    tbox 0 0 0 0.45 0.6 0.1 3.0 0 0.3 0.42 8A766A
+    blob 0.1 3.1 0 0.34 0.38 0.44 8A766A 0.2 plain
+    box 0.42 2.85 -0.15 0.03 0.04 0.09 4A3A30
+    box 0.42 2.85 0.15 0.03 0.04 0.09 4A3A30
+    box 0.47 2.68 0 0.03 0.13 0.04 6A564A
+    box 0.45 2.48 0 0.03 0.03 0.13 4A3A30
+    blob 0.3 1.5 0 0.3 0.42 0.42 927E70 0 plain
+    repeat 9 0 0 0.5
+    tube 1.6 0 -2 1.6 0.85 -2 0.05 4 6A4A2A
+    tube 1.6 0.85 -2 1.6 0.85 2 0.04 3 6A4A2A
+    repeat 6 0 0 0.66
+    box 1.62 0.66 -1.7 0.015 0.18 0.06 E8F0F8
+    repeat 5 0 0 0.66
+    box 1.62 0.68 -1.37 0.015 0.16 0.06 2A8AC8
+
+shape FL_KHK_KURGAN
+    # A burial mound of the Tagar people: a low grassed hill with tall slabs at its corners and sides.
+    cyl 0 0 0 9 3.5 2.6 16 9A8E58
+    mirror
+    tbox 8.6 0 8.6 0.5 0.9 8.3 3.6 8.4 0.3 0.5 8A5A48
+    mirror
+    tbox -8.6 0 8.6 0.5 0.9 -8.3 3.4 8.4 0.3 0.5 8A5A48
+    tbox 9.2 0 0 0.35 0.8 9.0 2.4 0 0.2 0.45 9A6450
+    tbox -9.2 0 0 0.35 0.8 -9.0 2.0 0 0.2 0.45 9A6450
+
+shape FL_KHK_SUNDUK_RIDGE
+    # The Sunduki: table rocks of banded red sandstone rising in a row from the steppe.
+    tbox 0 0 -20 9 11 -1 7 -20 5 7 A8905A
+    box -1 9 -20 4.6 2.0 6.6 A85A40
+    box -1.2 11.4 -20 4.0 0.4 6.0 C08A68
+    tbox -3 0 2 11 12 -4 9 2 6 8 B09A62
+    box -4 12 2 5.5 3.0 7.4 9A5038
+    box -4 14.2 2 5.0 0.45 6.8 C08A68
+    box -4 16.0 2 4.4 1.3 6.0 A85A40
+    tbox 1 0 22 7 8 0 5 22 4 5 A8905A
+    box 0 6.4 22 3.4 1.4 4.4 A85A40
+
+shape FL_KHK_HORSES
+    # Sturdy steppe horses grazing loose.
+    animal horse 0 0 -2.8 50 graze scale 0.9 coat 8A5A30
+    animal horse -2.4 0 0.2 -20 graze scale 0.9 coat 3A2A20
+    animal horse 0.2 0 2.8 90 stand scale 0.9 coat B89868
+
+shape FL_KHK_MOUNTED_SHEPHERD
+    # A herder on horseback with a flock of sheep round the horse.
+    animal horse 0 0 0 0 stand back 1.35 coat 6A3A1C
+    person 0 0 -0.1 0 ride man seat 1.35 top coat 2A4A6A bottom trousers 2A2A30 hat flatcap 3A3A34
+    animal sheep 1.2 0 -2.0 30 graze coat D8D0C0
+    animal sheep -0.8 0 -2.6 -20 graze coat ECE8DC
+    animal sheep 0.8 0 2.2 70 stand coat 3A3028
+    animal sheep -1.6 0 1.6 -60 graze coat D8D0C0
+    animal sheep -0.2 0 3.4 10 walk coat ECE8DC
+
+shape FL_KHK_HITCHING_POST
+    # A carved hitching post with coloured ribbons and a saddled horse.
+    cyl 0 0 0 0.19 0.16 2.3 8 7A5A34
+    cyl 0 1.55 0 0.23 0.23 0.16 8 5A3A20
+    cyl 0 2.3 0 0.22 0.22 0.12 8 5A3A20
+    spire 0 2.42 0 0.2 0.45 8 8A6A44
+    box 0.2 1.3 0 0.02 0.35 0.08 F0F4F8
+    box 0.2 1.35 0.12 0.02 0.3 0.07 2A8AC8
+    box 0.2 1.3 -0.12 0.02 0.35 0.07 C83A2A
+    animal horse 0.1 0 1.9 180 stand coat 2A201A
+    box 0.1 1.45 2.0 0.33 0.09 0.38 A8302A
+
+shape FL_KHK_SINGLE_STONE
+    # A lone standing stone by the road.
+    tbox 0 0 0 0.28 0.7 0.15 2.6 0.1 0.18 0.35 8E5A46
+    blob 0.5 0.2 0.8 0.4 0.3 0.5 8A7A68 0.9 plain
+    blob -0.4 0.15 -0.9 0.3 0.22 0.3 7A6A5A 0.9 plain
+
+shape FL_KHK_POLE_FENCE
+    # A pen of larch poles, two rails on posts.
+    repeat 5 0 0 1.8
+    tube 0 0 -3.6 0 1.4 -3.6 0.09 4 6A5238
+    tube 0.05 1.15 -3.8 0.05 1.15 3.8 0.07 4 8A7458
+    tube 0.05 0.6 -3.8 0.05 0.6 3.8 0.07 4 8A7458
+    cyl -1.6 0 1.5 1.1 0.2 1.6 9 C0A050
+
+# ---- Buryatia ------------------------------------------------------------------------------------------------------
+shape FL_BUR_LOG_HOUSE
+    # A Buryat village log house: round logs, broad carved window frames in blue and white, closing shutters, a
+    # plank gable with a sun carved in it.
+    box 1.10 0.012 0 1.10 0.012 3.6 9C8C68
+    box -0.8 1.7 0 2.4 1.7 3.6 A
+    repeat 8 0 0.4 0
+    tube 1.62 0.2 -3.75 1.62 0.2 3.75 0.13 5 A:0.85
+    gable -0.8 3.4 0 2.5 3.7 1.8 0.45 B A:0.9
+    casements 1.78 1.1 -3.2 0 1 6.4 1.45 3 1 0.85 1.15 F4F2EA shutters 2A6AA8 head 2A8AC8 sill F4F2EA
+    box 1.8 3.45 0 0.08 0.12 3.7 2A8AC8
+    cyl -0.8 4.5 2.0 0.2 0.2 1.2 6 6A6E72
+
+shape FL_BUR_IVOLGA_TEMPLE
+    # A Buryat datsan hall: white walls, red columns, two upswept green-and-gold roofs and the golden wheel between two
+    # deer on the ridge.
+    box 0 0.5 0 7.6 0.5 8.6 B0A898
+    box -0.8 3.4 0 5.8 2.4 7.6 F0ECE0
+    casements 5.02 2.0 -7.0 0 1 4.6 2.0 2 1 1.3 1.6 8A2A20 head E0B030
+    casements 5.02 2.0 2.4 0 1 4.6 2.0 2 1 1.3 1.6 8A2A20 head E0B030
+    box 5.05 2.6 0 0.08 1.6 1.4 7A1E18
+    repeat 4 0 0 1.9
+    cyl 6.4 1.0 -2.85 0.24 0.22 4.0 8 B02A20
+    box 5.9 5.2 0 1.2 0.2 3.4 D8A030
+    hip -0.8 5.8 0 6.0 7.8 1.6 1.4 2A7A5A
+    box -0.8 8.4 0 3.2 1.4 4.4 A82A20
+    casements 2.42 7.6 -3.8 0 1 7.6 1.6 4 1 1.0 1.2 E0B030
+    hip -0.8 9.8 0 3.6 4.8 2.0 1.2 E0B030
+    cyl -0.8 11.8 0 0.2 0.2 0.5 6 E8C040
+    hoop -0.8 12.9 0 0.7 0.12 12 F0C848
+    mirrorx
+    spire 4.2 9.8 4.6 0.2 1.0 6 F0C848
+    animal deer -0.8 11.6 -1.8 90 lie scale 0.7 statue E0B030
+    animal deer -0.8 11.6 1.8 -90 lie scale 0.7 statue E0B030
+
+shape FL_BUR_SUBURGAN
+    # A white Buryat stupa on three steps with its gilded spire.
+    box 0 0.4 0 2.6 0.4 2.6 E8E4DA
+    box 0 1.05 0 2.0 0.25 2.0 F0ECE2
+    box 0 1.55 0 1.5 0.25 1.5 F4F0E6
+    cyl 0 1.8 0 0.9 1.35 1.7 12 F4F2EA
+    dome 0 3.5 0 1.35 0.55 F4F2EA
+    box 0 4.3 0 0.5 0.3 0.5 F0ECE2
+    spire 0 4.6 0 0.55 2.6 10 E0A828
+    blob 0 7.4 0 0.28 0.22 0.28 F0C848 0 plain
+    repeat 2 0 0 2.8
+    tube 2.9 0 -1.4 2.9 1.7 -1.4 0.05 4 6A4A2A
+    box 2.9 1.35 -1.4 0.02 0.3 0.18 2A8AC8
+    box 2.9 1.35 1.4 0.02 0.3 0.18 2A8AC8
+
+shape FL_BUR_SERGE_GROVE
+    # A holy place by the road: carved posts hung thick with blue scarves and a heap of stones.
+    repeat 5 0 0 1.5
+    cyl 0 0 -3 0.18 0.14 2.5 8 7A5A38
+    repeat 5 0 0 1.5
+    spire 0 2.5 -3 0.2 0.4 8 8A6A44
+    repeat 5 0 0 1.5
+    cyl 0 1.6 -3 0.3 0.24 0.5 8 2A7AC8
+    repeat 4 0 0 1.5
+    quad 0.2 1.7 -2.95 0.2 1.7 -2.6 0.25 0.8 -2.55 0.25 0.9 -2.9 3A9AD8
+    blob -1.6 0.45 0 1.2 0.7 2.2 8A8478 0.9 plain
+
+shape FL_BUR_COWS
+    # Village cows lying and standing about by themselves beside the road.
+    animal browncow 0 0 -2.2 60 lie
+    animal cow -0.8 0 0.6 110 stand
+    animal redcow 0.8 0 3.0 -30 lie
+
+shape FL_BUR_BUUZA_STALL
+    # A roadside buuzy kitchen: stacked steamers on a stove under an awning, a board.
+    box -0.4 0.45 -0.9 0.4 0.45 0.55 5A5E62
+    repeat 3 0 0.22 0
+    cyl -0.4 0.9 -0.9 0.38 0.38 0.2 12 B8BCC0
+    cyl -0.4 1.56 -0.9 0.34 0.1 0.18 12 9AA0A4
+    blob -0.4 2.05 -0.9 0.3 0.3 0.3 ECECE8 0.4 plain
+    box 0.2 0.6 0.9 0.35 0.04 0.8 8A6238
+    box 0.2 0.3 0.9 0.28 0.3 0.7 2A6A9A
+    repeat 4 0 0 0.32
+    blob 0.25 0.72 0.45 0.12 0.09 0.12 F0EEE4 0 plain
+    box -0.5 2.4 0 1.0 0.04 1.9 2A6A9A
+    repeat 2 0 0 3.4
+    tube -1.3 0 -1.7 -1.3 2.4 -1.7 0.05 4 5A4028
+    box 0.52 2.32 0 0.03 0.22 0.9 F0E8D0
+    text 0.58 2.32 0 0.26 8A2A18 BUUZY
+    person -1.0 0 0.4 0 stand woman top jacket 8A2A5A bottom trousers 2A2A30 apron F4F2EA hat scarf 2A8AC8
+
+shape FL_BUR_DEEL_PINE_NUTS
+    # A woman in the Buryat gown selling pine nuts and berries from buckets.
+    box -0.9 0.25 0 0.2 0.25 0.2 6A4A2A
+    person -0.9 0 0 0 sit woman full robe 1E4A8A sash E8B830 hat hat 8A2A24 seat 0.5
+    cyl 0 0 -0.6 0.2 0.26 0.36 9 9AA0A4
+    blob 0 0.38 -0.6 0.22 0.08 0.22 7A4A24 0.4 plain
+    cyl 0.2 0 0.1 0.2 0.26 0.36 9 2A6AB0
+    blob 0.2 0.38 0.1 0.22 0.08 0.22 C02030 0.4 plain
+    cyl 0 0 0.8 0.2 0.26 0.36 9 E8E4DC
+    blob 0 0.38 0.8 0.22 0.08 0.22 2A2A5A 0.4 plain
+
+shape FL_BUR_WOODPILE
+    # A long stack of split birch and larch under a board roof.
+    box 0 0.7 0 0.45 0.7 2.6 8A6A44
+    repeat 9 0 0 0.56
+    tube -0.47 0.3 -2.3 0.47 0.3 -2.3 0.22 7 D8B888
+    repeat 8 0 0 0.56
+    tube -0.48 0.72 -2.0 0.48 0.72 -2.0 0.22 7 C8A878
+    repeat 9 0 0 0.56
+    tube -0.47 1.14 -2.3 0.47 1.14 -2.3 0.22 7 DCC098
+    box 0 1.46 0 0.65 0.05 2.75 6A6E72
+
+shape FL_BUR_HAY_FENCED
+    # A tall haystack inside a rail fence, against the cattle.
+    cyl 0 0 0 1.5 1.6 1.4 12 B89A50
+    cyl 0 1.4 0 1.6 0.15 2.0 12 C4A85A
+    tube 0 3.3 0 0 4.0 0 0.05 4 5A4028
+    mirror
+    tube 2.2 0 2.2 2.2 1.1 2.2 0.08 4 6A5238
+    mirror
+    tube -2.2 0 2.2 -2.2 1.1 2.2 0.08 4 6A5238
+    mirror
+    tube -2.3 0.9 2.2 2.3 0.9 2.2 0.05 3 8A7458
+    mirrorx
+    tube 2.2 0.9 -2.3 2.2 0.9 2.3 0.05 3 8A7458
+
+# ---- Amur lowland --------------------------------------------------------------------------------------------------
+shape FL_AMR_CARVED_HOUSE
+    # An Amur village house: squared timber painted a clear colour, white fretwork frames with a peaked head, a porch.
+    box 1.48 0.012 0 1.48 0.012 3.5 9C8C68
+    box -0.8 1.65 0 2.4 1.65 3.5 A
+    gable -0.8 3.3 0 2.5 3.6 1.7 0.4 B F4F2EA
+    casements 1.62 1.0 -3.1 0 1 4.4 1.5 2 1 0.95 1.2 F8F6F0 shutters F8F6F0 sill F8F6F0
+    tri 1.68 2.55 -2.7 1.68 2.55 -1.3 1.68 3.0 -2.0 F8F6F0
+    tri 1.68 2.55 -0.5 1.68 2.55 0.9 1.68 3.0 0.2 F8F6F0
+    box 2.2 0.25 2.4 0.6 0.25 0.9 8A7458
+    box 1.62 1.45 2.4 0.04 0.95 0.45 6A3A22
+    mirror
+    tube 2.7 0.5 3.2 2.7 2.7 3.2 0.07 4 F8F6F0
+    gable 2.2 2.7 2.4 0.7 1.0 0.5 0.15 5A6A6E F8F6F0
+
+shape FL_AMR_BRICK_HOUSE
+    # A white silicate-brick duplex of the collective farms under a slate roof, a glazed porch.
+    box 1.65 0.012 0 1.65 0.012 4.6 9C8C68
+    box -0.8 1.6 0 2.6 1.6 4.6 A
+    gable -0.8 3.2 0 2.7 4.7 1.6 0.35 B A:0.9
+    casements 1.82 1.0 -4.2 0 1 8.4 1.4 4 1 1.1 1.2 3A6AA0 head A86048
+    box 2.5 1.2 0 0.7 1.2 1.1 3A7A8A
+    casements 3.22 1.1 -1.0 0 1 2.0 1.1 3 1 0.5 0.9 F4F2EA
+    hip 2.5 2.4 0 0.8 1.2 0.5 0.15 5A5E60
+
+shape FL_AMR_SOY_SILOS
+    # A soybean station: three round steel bins with cone tops and an auger beside the drying shed.
+    repeat 3 0 0 6.6
+    cyl 0 0 -8 2.9 2.9 7.5 18 C4C8C8
+    repeat 3 0 0 6.6
+    spire 0 7.5 -8 3.1 2.4 18 9AA4A8
+    repeat 3 0 0 6.6
+    cyl 0 2.5 -8 2.95 2.95 0.15 18 8A9498
+    repeat 3 0 0 6.6
+    cyl 0 5.0 -8 2.95 2.95 0.15 18 8A9498
+    tube 2.0 0.6 14 0.2 10 3 0.3 6 D84A24
+    box 0 2.2 17 3.0 2.2 4.5 8A9AA8
+    gable 0 4.4 17 3.1 4.6 1.1 0.3 6A3A30 8A9AA8
+
+shape FL_AMR_STORK_PLATFORM
+    # An Oriental white stork's nest on a tall platform pole set up in the wet meadow.
+    cyl 0 0 0 0.3 0.22 9 8 7A6A58
+    box 0 9.05 0 0.9 0.06 0.9 6A5238
+    cyl 0 9.1 0 0.9 1.15 0.55 12 6A5030
+    cyl 0 9.62 0 1.0 0.8 0.08 12 8A6E44
+    animal stork 0.1 9.7 -0.3 20 stand
+    animal stork -0.4 9.7 0.4 120 sit
+    animal stork 3.2 0 2.0 -40 graze
+    tube 0.2 0 0.2 1.6 3.5 1.6 0.1 4 7A6A58
+
+shape FL_AMR_RIVER_PIER
+    # A wooden landing on the wide Amur water with a little white river boat.
+    cyl -8 0 0 11 11 0.04 16 5A6A6A
+    box 0 0.55 0 3.0 0.12 1.4 8A7258
+    repeat 4 0 0 0.8
+    cyl -2.2 0 -1.2 0.16 0.16 0.9 6 5A4632
+    hull -7.5 0.1 0 1.6 5.6 -7.5 1.2 0 2.2 6.4 F0EEE6
+    box -7.5 1.7 -1.0 1.4 0.5 2.6 F4F2EC
+    boxwindows -7.5 1.6 -1.0 1.42 2.62 0.5
+    box -7.5 2.25 -1.0 1.55 0.07 2.8 2A6AA8
+    cyl -7.5 2.3 -2.6 0.3 0.26 1.0 8 C83A2A
+    person 1.6 0 0.6 180 stand man top jacket 3A4A3A bottom trousers 2A2A30 hat cap 2A2A34
+
+shape FL_AMR_WATERMELON_STALL
+    # Watermelons heaped on the tail of a board stand, one cut open, a sunshade.
+    box 0 0.35 -0.4 0.6 0.35 1.3 8A7458
+    repeat 4 0 0 0.55
+    blob 0.25 0.92 -1.3 0.26 0.24 0.26 2A5A24 0 plain
+    repeat 4 0 0 0.55
+    blob -0.3 0.92 -1.2 0.26 0.24 0.26 3A7A2E 0 plain
+    repeat 3 0 0 0.55
+    blob 0 1.34 -1.0 0.26 0.24 0.26 2E6628 0 plain
+    blob 0.25 0.9 0.7 0.24 0.22 0.1 D8302A 0 plain
+    tube -0.8 0 1.4 -0.8 2.3 1.4 0.04 4 6A6E72
+    spire -0.8 2.1 1.4 1.4 0.5 10 2A8A5A
+    person -0.8 0 1.6 0 sit man top tshirt E8E4D8 bottom trousers 3A4A3A hat cap 2A4A8A
+
+shape FL_AMR_POTATO_SACKS
+    # Potatoes in net sacks and zinc buckets set out by the gate, a board on a stool.
+    repeat 4 0 0 0.6
+    cyl 0 0 -1.5 0.24 0.2 0.65 8 B87838
+    repeat 4 0 0 0.6
+    blob 0 0.68 -1.5 0.2 0.1 0.2 C8A060 0.6 plain
+    cyl 0.5 0 1.0 0.18 0.23 0.33 9 9AA0A4
+    blob 0.5 0.35 1.0 0.2 0.08 0.2 C8A060 0.6 plain
+    cyl 0.3 0 1.6 0.18 0.23 0.33 9 9AA0A4
+    blob 0.3 0.35 1.6 0.2 0.1 0.2 C82A20 0.6 plain
+    box -0.9 0.45 0.2 0.22 0.04 0.22 6A4A2A
+    box -0.9 0.22 0.2 0.05 0.22 0.05 6A4A2A
+    person -0.9 0 0.2 0 sit elder woman top coat 4A6A4A bottom longskirt 3A3A44 hat scarf D8D4C8
+
+shape FL_AMR_RED_TRACTOR
+    # A blue wheeled farm tractor with a harrow of discs.
+    car 0 0 0.7 0 tractor 2A6AB8 E8E4D8
+    box 0 0.65 -1.6 1.3 0.08 0.1 D84A24
+    repeat 8 0.34 0 0
+    tube -1.2 0.35 -1.9 -1.14 0.35 -1.9 0.34 10 6A6E72
+    tube 0 0.7 -0.2 0 0.65 -1.6 0.08 4 D84A24
+
+shape FL_AMR_KVASS_BARREL
+    # A yellow kvass barrel on its two wheels with the seller under an umbrella.
+    tube 0 1.05 -0.9 0 1.05 0.9 0.62 14 E8B820
+    mirrorx
+    tyre 0.66 0.36 0 0.36 0.16
+    tube 0 0.6 0.9 0 0.3 1.9 0.05 4 3A3E44
+    text 0.65 1.1 0 0.26 8A3A10 KVASS
+    tube 0.3 0 -1.6 0.3 2.3 -1.6 0.03 4 6A6E72
+    spire 0.3 2.15 -1.6 1.3 0.45 10 F0EEE6
+    person -0.2 0 -1.6 0 sit woman top shirt F4F2EA bottom skirt 3A4A6A hat cap F4F2EA
+
+shape FL_AMR_GREENHOUSE
+    # A dacha's film greenhouse with tomatoes showing through, and a water barrel.
+    box 0 0.7 0 1.3 0.7 2.6 C8D8D0 glass
+    gable 0 1.4 0 1.3 2.6 0.8 0.05 D8E4E0 C8D8D0
+    repeat 4 0 0 1.7
+    box 1.32 0.85 -2.55 0.03 0.85 0.05 8A7458
+    repeat 7 0 0 0.7
+    blob 1.0 0.55 -2.1 0.3 0.5 0.3 3A7A28 0.7 leafy
+    cyl 0.3 0 3.2 0.4 0.4 0.95 10 2A5A9A
+
+# ---- Sikhote Alin ---------------------------------------------------------------------------------------------------
+shape FL_SKH_TAIGA_HOUSE
+    # A forest village house: dark squared logs with notched corners, small windows in white frames, a steep green roof.
+    box 1.12 0.012 0 1.12 0.012 3.4 9C8C68
+    box -0.8 1.6 0 2.3 1.6 3.4 A
+    repeat 7 0 0.45 0
+    tube 1.52 0.25 -3.65 1.52 0.25 3.65 0.14 5 A:0.8
+    gable -0.8 3.2 0 2.4 3.5 2.3 0.55 B A:0.9
+    casements 1.68 1.1 -3.0 0 1 6.0 1.3 3 1 0.7 1.0 F4F2EA head F4F2EA sill F4F2EA
+    casements -0.8 3.6 3.55 1 0 0.01 0.6 1 1 0.5 0.5 F4F2EA
+    cyl -0.8 4.6 -1.8 0.18 0.18 1.4 6 4A4E52
+    repeat 4 0 0 0.45
+    tube -2.6 0.25 3.9 -1.2 0.3 3.9 0.2 6 9A7A50
+
+shape FL_SKH_BOARD_HOUSE
+    # A newer house of the taiga settlements: planks painted green or ochre, a mansard roof under rust-red tin.
+    box 1.00 0.012 0 1.00 0.012 3.8 9C8C68
+    box -0.8 1.5 0 2.4 1.5 3.8 A
+    tbox -0.8 3.0 0 2.7 4.0 -0.8 4.6 0 1.7 4.0 B
+    gable -0.8 4.6 0 1.7 4.0 0.8 0.1 B A:0.85
+    casements 1.62 0.9 -3.5 0 1 7.0 1.5 3 1 1.0 1.2 F4F2EA shutters 7A3A28
+    box -0.8 3.8 4.05 0.45 0.45 0.04 3A5A78
+
+shape FL_SKH_GIANT_PINE
+    # An old Korean pine, the taiga's cedar: a straight rough trunk of 28 m, its broad dark crown in tiers.
+    cyl 0 -0.5 0 1.1 0.55 22 10 7A5038
+    cyl 0 21.5 0 0.55 0.2 6 8 7A5038
+    tube 0 17 0 4.5 19.5 1.5 0.25 5 6A4430
+    tube 0 20 0 -4.0 22 -1.5 0.2 5 6A4430
+    blob 3.8 20.5 1.3 3.4 1.6 3.4 2A5230 0.7
+    blob -3.6 22.8 -1.3 3.6 1.7 3.6 24482A 0.7
+    blob 0.6 25 0.4 4.4 2.0 4.4 2A5230 0.7
+    blob -0.4 28 -0.3 3.0 1.7 3.0 315C36 0.7
+    blob 0 30.4 0 1.6 1.4 1.6 2A5230 0.7
+    cyl 0 0 0 1.5 1.0 0.7 10 5A3E2C
+
+shape FL_SKH_GRANITE_PILLARS
+    # Weathered granite pillars standing out of the forest, the stone people of the taiga ridges.
+    tbox 0 0 0 3.2 3.6 0.2 9 0 2.2 2.6 9A948A
+    blob 0.2 11.0 0.2 2.6 2.4 2.8 A8A298 0.6 plain
+    blob 0.4 14.0 -0.2 1.8 1.6 2.0 96908A 0.6 plain
+    tbox -2 0 6 2.4 2.6 -2.2 7 6.2 1.5 1.7 8E8880
+    blob -2.2 8.6 6.2 1.8 2.0 2.0 A29C92 0.6 plain
+    tbox 1 0 -7 2.6 3.0 1.2 5.5 -7 1.7 2.1 A29C92
+    blob 1.2 6.8 -7 2.0 1.7 2.3 8E8880 0.6 plain
+    blob 3 0.9 3 2.4 1.6 2.4 4A7A34 0.8
+    blob 2.4 1.0 -3.4 2.2 1.7 2.2 3A6A2C 0.8
+
+shape FL_SKH_HUNTER_HUT
+    # A hunter's winter hut raised on a stump frame at the forest's edge, antlers over the door.
+    repeat 2 0 0 2.6
+    cyl -0.7 0 -1.3 0.3 0.22 1.3 7 5A3E2C
+    repeat 2 0 0 2.6
+    cyl 0.7 0 -1.3 0.3 0.22 1.3 7 5A3E2C
+    box 0 2.4 0 1.5 1.1 2.0 7A5A38
+    gable 0 3.5 0 1.6 2.1 1.1 0.35 4A5A3A 7A5A38
+    box 1.52 2.2 0 0.04 0.8 0.45 3A2A1C
+    tube 1.6 3.2 0 1.6 3.6 -0.5 0.04 3 E0D4B8
+    tube 1.6 3.2 0 1.6 3.6 0.5 0.04 3 E0D4B8
+    tube 1.7 0 0.9 1.5 1.3 0.5 0.06 4 6A4A2E
+
+shape FL_SKH_LINDEN_HIVES
+    # A forest apiary under the lindens: tall log-brown hives and a honey extractor drum.
+    repeat 5 0 0 1.3
+    box 0 0.7 -2.8 0.38 0.55 0.42 9A6A34
+    repeat 5 0 0 1.3
+    gable 0 1.25 -2.8 0.42 0.46 0.22 0.05 3A6A48 9A6A34
+    repeat 5 0 0 1.3
+    box 0 0.08 -2.8 0.3 0.08 0.3 5A4028
+    cyl -1.4 0.3 2.4 0.38 0.38 0.8 10 B8BCC0
+    tube -2.6 0 -0.5 -2.6 3.0 -0.5 0.2 6 6A5038
+    blob -2.4 4.4 -0.4 2.0 1.8 2.0 4A8030 0.6 leafy
+
+shape FL_SKH_HONEY_STALL
+    # Jars of dark linden honey and bunches of herbs sold by the forest road.
+    box 0 0.7 0 0.45 0.04 1.2 8A6238
+    mirror
+    box 0 0.34 1.0 0.35 0.34 0.06 5A4028
+    repeat 6 0 0 0.35
+    cyl 0.1 0.74 -0.9 0.14 0.14 0.3 8 B06810
+    repeat 4 0 0 0.35
+    cyl -0.2 0.74 -0.5 0.12 0.12 0.22 8 E0A828
+    repeat 2 0 0 2.4
+    tube -0.3 0 -1.2 -0.3 2.1 -1.2 0.04 4 5A4028
+    tube -0.3 2.05 -1.2 -0.3 2.05 1.2 0.03 3 5A4028
+    repeat 6 0 0 0.4
+    tbox -0.3 1.55 -1.0 0.14 0.14 -0.3 2.0 -1.0 0.03 0.03 5A7A34
+    box 0.5 0.45 1.8 0.04 0.3 0.7 D8C090
+    text 0.57 0.45 1.8 0.24 3A2408 LINDEN HONEY
+    person -0.9 0 0 0 stand man top jacket 4A5A34 bottom trousers 3A3A2A hat hat 5A5A3A
+
+shape FL_SKH_CONE_SACKS
+    # The autumn take of the pine-nut pickers: sacks and a heap of big cones by a long-handled beater.
+    cyl 0 0 -1.2 0.4 0.32 1.0 8 B8A070
+    cyl 0.1 0 -0.4 0.38 0.3 0.9 8 A89060
+    repeat 5 0 0 0.24
+    blob 0.1 0.14 0.4 0.13 0.17 0.13 7A4A24 0.8 plain
+    repeat 4 0 0 0.24
+    blob 0.35 0.14 0.5 0.13 0.17 0.13 8A5A2C 0.8 plain
+    repeat 3 0 0 0.24
+    blob 0.2 0.38 0.62 0.13 0.17 0.13 6A3E1E 0.8 plain
+    tube -0.5 0 0.9 -0.7 2.6 -0.9 0.05 4 6A4A2A
+    box -0.72 2.65 -0.95 0.12 0.14 0.3 8A6A40
+    person 1.1 0 1.4 200 squat man top jacket 3A4A34 bottom trousers 3A3A2A hat beanie 2A2A2A
+
+shape FL_SKH_FERN_RACK
+    # Young bracken and mushrooms drying on mesh frames.
+    repeat 3 0 0 2.0
+    tube 0 0 -2 0 1.6 -2 0.06 4 6A4A2A
+    repeat 3 0 0.5 0
+    box 0 0.55 0 0.5 0.03 2.05 A89878
+    repeat 8 0 0 0.5
+    blob 0 0.66 -1.75 0.3 0.07 0.2 4A6A20 0.7 plain
+    repeat 8 0 0 0.5
+    blob 0.05 1.16 -1.75 0.14 0.07 0.14 B8783A 0.3 plain
+    repeat 8 0 0 0.5
+    blob -0.05 1.66 -1.75 0.3 0.07 0.2 5A6A24 0.7 plain
+
+shape FL_SKH_LOG_STACK
+    # A stack of fallen-wood logs and a saw horse at a forest yard.
+    repeat 5 0 0.0 0.62
+    tube -1.8 0.3 -1.3 1.8 0.34 -1.3 0.3 9 8A5E3A
+    repeat 4 0 0 0.62
+    tube -1.7 0.82 -1.0 1.7 0.82 -1.0 0.3 9 7A5030
+    repeat 3 0 0 0.62
+    tube -1.75 1.34 -0.7 1.75 1.34 -0.7 0.3 9 9A6A42
+    mirrorx
+    box 1.81 0.3 -1.3 0.02 0.18 0.18 D8B080
+
+shape FL_SKH_SIKA_DEER
+    # Spotted sika deer come out of the forest to graze.
+    animal sikastag 0 0 -1.6 40 stand
+    animal sika -1.6 0 0.8 -30 graze
+    animal sika 0.4 0 2.6 80 graze
+
+shape FL_SKH_TIGER_BOARD
+    # The wooden board of the tiger country: a painted tiger's head of stripes on posts.
+    mirror
+    cyl 0 0 1.5 0.14 0.14 2.9 8 6A4A2A
+    box 0 2.4 0 0.1 0.95 1.8 7A5A34
+    box 0.12 2.72 0 0.02 0.44 0.55 E88A24
+    mirror
+    box 0.12 3.2 0.4 0.02 0.14 0.14 E88A24
+    mirror
+    box 0.15 2.82 0.22 0.01 0.06 0.08 1A1A14
+    box 0.15 2.55 0 0.01 0.12 0.2 F4F2EA
+    mirror
+    box 0.15 2.6 0.45 0.01 0.04 0.14 1A1A14
+    box 0.15 3.05 0 0.01 0.1 0.04 1A1A14
+    text 0.14 1.9 0 0.3 F4EAC8 TIGER LAND

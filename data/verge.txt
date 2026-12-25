@@ -260,3 +260,20 @@ water lilies | place:HAOR_WETLANDS, place:BARISAL_DELTA | all | lilies_pink | 0.
 tall kans grass | place:JAMUNA_CHARS | all | pampas | 0.4
 beach grass | place:COXS_BAZAR | all | marram | 0.4
 dune marram | place:CURONIAN_SPIT | all | marram | 0.35
+
+# --- Fill R04
+loess wormwood | place:LOESS_PLATEAU | all | tuft_dry | 0.2
+summer flowers | place:GANNAN | 6-8 | flowers_yellow | 0.35
+blue gentians | place:GANNAN | 7-9 | flowers_blue | 0.2
+camel thorn | place:TURPAN | all | scrub | 0.15
+wild lavender | place:ILI_VALLEY | 6-7 | lavender_wild | 0.2
+poppies of the pasture | place:ILI_VALLEY | 5-7 | flowers_red | 0.2
+marsh reeds | place:SANJIANG_PLAIN | all | reeds | 0.15
+field flowers | place:HENAN_PLAIN | 4-6 | flowers_white | 0.1
+
+# --- Fill R07
+steppe flowers | place:ALTAI_STEPPE | 6-8 | flowers_yellow | 0.2
+wormwood | place:KHAKASSIA | all | tuft_dry | 0.25
+meadow flowers | place:BURYATIA | 6-8 | flowers_purple | 0.2
+meadow lilies | place:AMUR | 6-8 | flowers_orange | 0.2
+taiga ferns | place:SIKHOTE_ALIN | 5-9 | fern | 0.5

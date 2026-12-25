@@ -1200,3 +1200,37 @@ tuberose | place:GADKHALI | all | cotton | 0.8
 tobacco | place:RANGPUR_PLAIN | all | tobacco | 1.0
 potatoes | place:RANGPUR_PLAIN | all | potatoes | 0.9
 maize | place:RANGPUR_PLAIN | all | maize | 0.7
+
+# --- Fill R04
+millet | place:LOESS_PLATEAU | 6-10 | millet | 0.45
+buckwheat in flower | place:LOESS_PLATEAU | 7-9 | buckwheat | 0.2
+jujube and apple trees | place:LOESS_PLATEAU | 5-10 | apples | 0.2
+highland barley | place:GANNAN | 6-7 | barley | 0.8
+rape in flower | place:GANNAN | 7 | rapeseed | 0.9
+ripe barley | place:GANNAN | 8-9 | wheat | 0.8
+grapes | place:TURPAN | 4-9 | vines | 0.9
+melons | place:TURPAN | 6-8 | melons | 0.3
+melons | place:KASHGAR | 6-8 | melons | 0.35
+wheat | place:KASHGAR | 5-7 | wheat | 0.4
+pomegranates | place:KASHGAR | 7-10 | orchard_green | 0.25
+lavender | place:ILI_VALLEY | 6-7 | lavender | 1.0
+sunflowers | place:ILI_VALLEY | 7-8 | sunflowers | 0.5
+rape | place:ILI_VALLEY | 6-7 | rapeseed | 0.4
+rice | place:SANJIANG_PLAIN | 6-8 | rice | 1.0
+ripe rice | place:SANJIANG_PLAIN | 9-10 | rice_gold | 1.0
+ripe wheat | place:HENAN_PLAIN | 6 | wheat | 0.9
+maize | place:HENAN_PLAIN | 7-8 | maize | 0.5
+peanuts | place:HENAN_PLAIN | 6-9 | peanuts | 0.2
+
+# --- Fill R07
+sunflowers | place:ALTAI_STEPPE | 7-8 | sunflowers | 0.8
+buckwheat in flower | place:ALTAI_STEPPE | 7-8 | buckwheat | 0.5
+hay meadow | place:KHAKASSIA | 5-9 | meadow | 0.8
+hay meadow | place:BURYATIA | 5-9 | meadow | 0.6
+potatoes | place:BURYATIA | 6-8 | potatoes | 0.3
+soya | place:AMUR | 6-8 | soya | 1.0
+ripe soya | place:AMUR | 9-10 | soya_ripe | 1.0
+potatoes | place:AMUR | 6-8 | potatoes | 0.15
+potatoes | place:SIKHOTE_ALIN | 6-8 | potatoes | 0.4
+buckwheat | place:SIKHOTE_ALIN | 7-8 | buckwheat | 0.4
+soya | place:SIKHOTE_ALIN | 6-8 | soya | 0.3
