@@ -277,3 +277,13 @@ seagulls       | place:BANC_D_ARGUIN | coast | day,dawn | 0.6 | 0.45 | 250
 market         | place:NIGER_RIVER, SIKASSO, INNER_NIGER_DELTA | village | day | 0.25 | 0.45 | 250
 # --- Regions L
 frogs | place:TERAI, place:SINDH, place:CHITTAGONG_HILLS | village,field | dusk,night | 0.4 | 0.45 | 180
+# --- Detail 7
+ship_horn      | place:KHABAROVSK, place:SAVANNAH, place:ST_LOUIS, place:SANTA_FE_AR | town | any | 0.10 | 0.45 | 900
+train_horn     | place:NOVOSIBIRSK, place:CALGARY, place:CHICAGO | town | any | 0.10 | 0.45 | 900
+seagulls       | place:SOCHI, place:SAN_FRANCISCO, place:MYSTIC, place:NEWPORT, place:TIERRA_DEL_FUEGO, place:NIAGARA | town | dawn,day,dusk | 0.30 | 0.50 | 300
+market         | place:SAMARKAND, place:BUKHARA, place:TASHKENT, place:DUSHANBE | town | day,dusk | 0.30 | 0.45 | 200
+church_bells   | place:QUEBEC_CITY | town | dawn,day,dusk | 0.20 | 0.60 | 500
+ice_cream      | place:SUBURB | town | day,dusk | 0.12 | 0.40 | 220
+parrots        | place:MIAMI | town | dawn,day,dusk | 0.20 | 0.40 | 200
+bandoneon      | place:BUENOS_AIRES | town | day,dusk,night | 0.08 | 0.40 | 140
+wind_chimes    | place:SANTA_FE | town | day,dusk | 0.20 | 0.35 | 100
