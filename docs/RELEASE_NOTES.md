@@ -68,7 +68,7 @@ places of the game have got as much of their own as the newest.
   places measured the game takes about a quarter to two fifths less than 1.4.0, on a Windows PC and on a Steam Deck,
   starts about as fast and runs as fast: on the Deck (75 % resolution, no shadows) Tokyo takes 2.9 ms a frame, Cairo
   2.5 ms, the Black Forest and the Himalaya 2.2 ms.
-- **A larger program:** all these places are inside the one file, which is 52 MB now instead of 27.
+- **A larger program:** all these places are inside the one file, which is 53 MB now instead of 27.
 
 ## 1.4.0
 
