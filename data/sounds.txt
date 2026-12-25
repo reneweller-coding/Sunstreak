@@ -287,3 +287,8 @@ ice_cream      | place:SUBURB | town | day,dusk | 0.12 | 0.40 | 220
 parrots        | place:MIAMI | town | dawn,day,dusk | 0.20 | 0.40 | 200
 bandoneon      | place:BUENOS_AIRES | town | day,dusk,night | 0.08 | 0.40 | 140
 wind_chimes    | place:SANTA_FE | town | day,dusk | 0.20 | 0.35 | 100
+# --- Detail 8
+accordion      | place:MEXICO_CITY | town | day,dusk | 0.10 | 0.35 | 140
+parrots        | place:CARACAS | town | dawn,day,dusk | 0.25 | 0.45 | 220
+seagulls       | place:PUNTA_DEL_ESTE, place:ENGLISH_HARBOUR, place:TARAWA, place:MAJURO | town | dawn,day,dusk | 0.30 | 0.45 | 300
+market         | place:SAN_SALVADOR, place:CUSCO, place:MEDELLIN | town | day,dusk | 0.20 | 0.40 | 200

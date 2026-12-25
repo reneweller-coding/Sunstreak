@@ -953,3 +953,5 @@ tree      | place:WASHINGTON_DC | CHERRY*3 PLANE
 tree      | place:TORONTO | MAPLE*3 LINDEN
 tree      | place:SAN_FRANCISCO | PLANE*3 PALM
 tree      | place:NOVOSIBIRSK, place:VOLGOGRAD | POPLAR*2 LINDEN
+# --- Detail 8
+tree      | place:MEXICO_CITY | JACARANDA*4 PALM
