@@ -24,7 +24,7 @@ place VILA_VELHA | CURITIBA | BRAZIL | MORNING | PARANA
     lamps 40
     p PINE 0.2 4 120
     p PILLAR 0.01 40 200
-    c A89070
+    c A89070 5E8A44
     p FLAT_HOUSE 0.13 5 60
     pastel
     landmark CURITIBA_GREENHOUSE 40 70

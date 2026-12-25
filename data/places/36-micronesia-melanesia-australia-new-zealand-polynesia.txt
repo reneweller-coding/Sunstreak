@@ -94,6 +94,7 @@ place NAURU | NAURU | NAURU | NOON
     drive 2 0.3 0.96 16
     bends 0.35 0.35 0.2
     p PILLAR 0.08 12 150 0.15 0.3
+    c 9C968A 5E7E48
     p PALM 0.15 2 40
     p FLAT_HOUSE 0.03 6 60
     c E8C890 8A8A8A

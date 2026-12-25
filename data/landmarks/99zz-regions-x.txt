@@ -366,8 +366,10 @@ shape RG_WINDPUMP_RANCH
     part turn 0.4 8.2 0 1 0 0 14 wind
     ring 10 0 0
     tri 0.4 8.2 0 0.4 9.8 -0.3 0.4 9.8 0.3 C8CCD0
+    at 0.4 8.2 0
     vring 8 0
-    box 0.4 9.2 0 0.02 0.8 0.18 C8CCD0
+    box 0 1 0 0.02 0.8 0.18 C8CCD0
+    at 0 0 0
     end
     box -0.5 8.2 0 0.9 0.04 0.02 A83A2A
     cyl 3.5 0 0 2 2 0.8 12 9A9A90

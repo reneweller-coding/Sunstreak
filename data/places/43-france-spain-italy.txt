@@ -87,7 +87,7 @@ place ARAGON | MALLOS DE RIGLOS | SPAIN | MORNING | ARAGON
     drive 2 0.3 0.97 6
     bends 0.6 0.5 0.5
     p PILLAR 0.02 40 250 1.6 2.4
-    c B07050
+    c B07050 747C4C
     p PINE 0.12 4 120
     p FLAT_HOUSE 0.008 10 60
     c D8C0A0 9A5A3A

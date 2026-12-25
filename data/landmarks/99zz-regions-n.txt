@@ -519,8 +519,10 @@ shape RG_MADURA_SALT
     mirror
     tube -3.5 0 3.0 -3.5 2.8 3.9 0.09 4 6A4A30
     part turn -3.35 2.9 3.9 1 0 0 14 wind
+    at -3.35 2.9 3.9
     vring 4 0.8
-    box -3.3 2.9 3.9 0.03 0.6 0.18 ECE8DC
+    box 0.05 0 0 0.03 0.6 0.18 ECE8DC
+    at 0 0 0
     end
     person 1.4 0 0.2 90 bend man top tshirt 3A4A6A bottom shorts 2A2A30 hat conical D8C890
 

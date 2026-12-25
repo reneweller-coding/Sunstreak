@@ -73,6 +73,7 @@ roam cheetah 1 1 30 70 walk 1
     bends 0.45 0.4 0.3
     posts 0
     p PILLAR 0.05 20 250 0.8 1.4
+    c B87448 AC6A40
     p ARCH 0.006 40 200
     c 5A3A2A
     p DUNE 0.02 60 300 1.0 1.8

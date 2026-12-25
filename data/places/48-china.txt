@@ -106,7 +106,7 @@ place YUNNAN | STONE FOREST | CHINA | GOLDEN | YUNNAN
     drive 2 0.3 0.97 9
     bends 0.45 0.4 0.4
     p PILLAR 0.06 10 200 0.6 1.2
-    c 8A8A86
+    c 8A8A86 7C8276
     p KARST 0.006 80 300
     c 7A8A70
     p TERRACES 0.006 60 200

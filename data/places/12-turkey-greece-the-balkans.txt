@@ -113,6 +113,7 @@ place METEORA | METEORA | GREECE | MORNING
     drive 2 0.4 0.98 6
     bends 0.6 0.5 0.5
     p PILLAR 0.02 60 300 0.8 1.2
+    c A89C8C 6E8450
     p CYPRESS 0.05 5 60
     p BROADLEAF 0.08 4 80
     c 5A8A40

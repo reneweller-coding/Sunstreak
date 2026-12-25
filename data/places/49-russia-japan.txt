@@ -32,7 +32,7 @@ place YAKUTIA | LENA PILLARS | RUSSIA | GOLDEN | FAR EAST
     drive 2 0.05 0.88 22
     bends 0.4 0.35 0.3
     p PILLAR 0.04 40 200 1.4 2.4
-    c 9A7A5A
+    c 9A7A5A 5A7848
     p SPRUCE 0.52 4 150
     p REINDEER 0.008 15 100
     p CABIN 0.01 8 60

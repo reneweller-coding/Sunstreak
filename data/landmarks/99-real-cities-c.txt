@@ -58,8 +58,10 @@ shape VEGAS_SKY_RING
     part turn 1 66 0 1 0 0 0.6
     hoop 1 66 0 46 0.6 32 B050FF glow
     hoop 1 66 0 42 0.35 32 40C8FF glow
+    at 1 66 0
     vring 16 23 0
-    tube 1 66 -0.1 1 89 0.1 0.01 3 808088
+    tube 0 0 -0.1 0 23 0.1 0.01 3 808088
+    at 0 0 0
     tube 1 66 0 1 112 0 0.18 3 9090A8
     tube 1 66 0 1 105.84 23 0.18 3 9090A8
     tube 1 66 0 1 89 39.84 0.18 3 9090A8

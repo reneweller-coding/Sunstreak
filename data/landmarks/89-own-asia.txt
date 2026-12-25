@@ -664,8 +664,10 @@ shape TJ_BRIDGE_WHEEL
     part turn 0 69 0 1 0 0 0.35
     hoop 0 69 0 50 0.55 40 F4F4F0
     hoop 0 69 0 46.5 0.25 40 D0D4D8
+    at 0 69 0
     vring 16 0
-    tube 0 69 0 0 119 0 0.18 3 C8CCD0
+    tube 0 0 0 0 50 0 0.18 3 C8CCD0
+    at 0 0 0
     tube 0 69 0 0 116.553 15.451 0.18 3 C8CCD0
     tube 0 69 0 0 109.451 29.389 0.18 3 C8CCD0
     tube 0 69 0 0 98.389 40.451 0.18 3 C8CCD0

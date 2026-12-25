@@ -1824,15 +1824,36 @@ void Models::buildWorldProps()
             m.blob( Vector3{ x, h + 0.4f, 0.8f * i }, Vector3{ 1.2f, 0.8f, 1.2f }, cap, 951 + i + v * 5, 0.3f );
         }
     }
-    for ( int v = 0; v < 3; ++v )
-    {   // Sandstone pillar with pines on top.
-        MeshBuilder &m = add( PropKindE::PILLAR, 0.0f );
-        const float  h = 50.0f + 15.0f * static_cast<float>( v );
-        m.cylinder( Vector3{ 0, -4.0f, 0 }, 7.0f, 4.5f, h + 4.0f, 7, rgb( 168, 156, 136 ), {}, 0.6f * v );
-        m.blob( Vector3{ 0, h, 0 }, Vector3{ 4.8f, 1.6f, 4.6f }, rgb( 60, 100, 56 ), 961 + v, 0.5f );
+    for ( int v = 0; v < 4; ++v )
+    {   // Rock pillar: uneven courses of stone with dark joints between, a lower needle at its side, rubble at its foot.
+        // The second colour is what lies on its shoulders: bushes in the wet, bare rock in the desert.
+        MeshBuilder &m = keyed( PropKindE::PILLAR, 0.0f, FacingE::FREE, rgb( 168, 156, 136 ), rgb( 60, 100, 56 ) );
+        const float  h = 46.0f + 11.0f * static_cast<float>( v );
+        const auto   wave = [ v ]( int i, float f ) { return std::sin( f * static_cast<float>( i + 1 ) + 1.7f * v ); };
+        constexpr int Courses = 9;
+        float         y = -4.0f;
+        for ( int i = 0; i < Courses; ++i )
+        {
+            const float t = static_cast<float>( i ) / static_cast<float>( Courses - 1 );
+            const float tall = ( h + 4.0f ) / Courses * ( 1.0f + 0.32f * wave( i, 2.3f ) * ( i + 1 < Courses ? 1.0f : 0.0f ) );
+            const float r = lerpf( 7.2f, 4.3f, t ) * ( 1.0f + 0.13f * wave( i, 4.1f ) );
+            const float x = 0.7f * wave( i, 1.9f ), z = 0.6f * wave( i, 3.1f );
+            m.cylinder( Vector3{ x, y, z }, r * 1.03f, r * 0.94f, tall, 7, keyA( 0.93f + 0.08f * wave( i, 5.3f ) ), {},
+                        0.6f * v + 0.45f * i );
+            if ( i % 2 == 1 )
+                m.cylinder( Vector3{ x, y + tall - 0.35f, z }, r * 1.0f, r * 1.0f, 0.7f, 7, keyA( 0.68f ), {},
+                            0.6f * v + 0.45f * i + 0.2f );
+            y += tall;
+        }
+        const float a = 1.3f * v, sx = std::cos( a ) * 6.0f, sz = std::sin( a ) * 5.0f, low = h * ( 0.42f + 0.07f * v );
+        m.cylinder( Vector3{ sx, -4.0f, sz }, 3.8f, 2.9f, low * 0.55f + 4.0f, 6, keyA( 0.84f ), {}, 0.3f * v );
+        m.cylinder( Vector3{ sx * 0.94f, low * 0.55f, sz * 0.94f }, 2.7f, 1.2f, low * 0.45f, 6, keyA( 0.92f ), {}, 0.9f );
+        m.blob( Vector3{ sx * 0.94f, low, sz * 0.94f }, Vector3{ 1.5f, 1.0f, 1.4f }, keyB( 0.9f ), 965 + v, 0.5f );
+        m.blob( Vector3{ 0, 0, 0 }, Vector3{ 10.5f, 2.6f, 9.8f }, keyA( 0.78f ), 981 + v, 0.5f );
+        m.blob( Vector3{ 0.4f, y, 0 }, Vector3{ 4.2f, 1.3f, 4.0f }, keyB( 0.95f ), 961 + v, 0.55f );
         for ( int i = 0; i < 3; ++i )
-            m.cylinder( Vector3{ -2.0f + 2.0f * i, h + 0.5f, 0.5f * i }, 0.9f, 0.0f, 3.5f, 6, rgb( 40, 84, 50 ) );
-        m.blob( Vector3{ 4.0f, h * 0.55f, 0 }, Vector3{ 1.4f, 1.0f, 1.6f }, rgb( 66, 108, 60 ), 971 + v, 0.5f );
+            m.blob( Vector3{ -2.1f + 2.0f * i, y + 1.2f, 0.9f * wave( i, 2.0f ) },
+                    Vector3{ 1.0f, 1.9f - 0.4f * ( i % 2 ), 1.0f }, keyB( 0.8f + 0.08f * i ), 991 + i + 3 * v, 0.5f );
     }
     for ( int v = 0; v < 2; ++v )
     {   // Natural arch.

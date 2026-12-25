@@ -113,6 +113,7 @@ shape WOODEN_WATERWHEELS
     vring 12 4
     box 0 0 0 0.25 0.2 0.25 7A6050
     end
+    at 0 0 0
     part turn 0 3 4 1 0 0 5
     at 0 3 4
     hoop 0 0 0 3 0.12 16 6A5040

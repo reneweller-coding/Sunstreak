@@ -344,6 +344,7 @@ roam ostrich 2 5 20 60 run 2
     p ARCH 0.006 60 250 1.2 1.6
     c 8A4A30
     p PILLAR 0.04 30 250 0.8 1.4
+    c BC6C40 B06238
     p DUNE 0.02 60 300
     c E0A060
     p CAMEL 0.02 10 120
