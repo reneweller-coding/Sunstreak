@@ -38,7 +38,8 @@ traffic.txt takes the most particular line for each part of a mix on its own: a 
 An unknown fleet, country, region or place is an error: it is logged with the file and the line and counted, and
 the unit tests want no errors.
 
-A few files have words of their own beside these: festivals.txt "north N" (every place at least that far north).
+A few files have words of their own beside these: festivals.txt "north N" (every place at least that far north),
+customs.txt what comes only at its time (its header).
 
 A mountain on the horizon (a step of a place block in data/places)
 ------------------------------------------------------------------

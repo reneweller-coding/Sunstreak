@@ -1220,6 +1220,7 @@ void Game::resetSettings()
         toggleFullscreen();
     m_world.clear();
     m_world.m_seasons = seasonClock();
+    if ( m_track ) m_world.m_calendar = m_calendar = calendar( m_calendar.m_startS );
     settingsChanged();
 }
 
@@ -1245,6 +1246,27 @@ void Game::eraseProgress()
     m_car.m_spec = carSpec( 0 );
     applyLivery();
     settingsChanged();
+}
+
+Calendar Game::calendar( double startS ) const
+{
+    Calendar c;
+    c.m_seasons = seasonClock();
+    const std::time_t now = std::time( nullptr );
+    if ( const std::tm *t = std::localtime( &now ) ) c.m_today = ( t->tm_wday + 6 ) % 7;
+    c.m_seed = m_seed;
+    c.m_startS = startS;
+    c.m_timeOfDay = m_settings.m_timeOfDay;
+    // (The tour clock's start, as beginCountdown() takes it.)
+    GeoPoint where;
+    if ( m_track && placeLocation( m_track->biomeMix( startS ).m_from, where ) )
+        c.m_clockStart = 7.5 + static_cast<double>( hash64( m_seed + 3 ) % 40 ) * 0.1 - static_cast<double>( where.m_lon ) / 15.0;
+    // Only where no time and no ghost is compared: the tour without a clock, an endless run on a new track, the demo.
+    Ghost ghost;
+    c.m_on = m_demo || ( !m_setup.m_race && ( m_mode == ModeE::TRAVEL ||
+                                              ( m_mode == ModeE::ENDLESS && !ghost.load( ghostDir(), m_code ) ) ) );
+    forceCalendar( c, std::getenv( "SUNSTREAK_WHEN" ) );
+    return c;
 }
 
 void Game::needTrafficAt( double s )
@@ -1333,6 +1355,8 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
                                        m_setup.m_startBiome >= 0 ? m_setup.m_startBiome : m_options.m_startBiome );
     if ( choices ) m_track->setTourChoices( *choices );
     m_track->generateTo( startS + ViewDistance + 600.0 );
+    m_calendar = calendar( startS );
+    m_world.m_calendar = m_calendar;
     const Segment &seg = m_track->segment( static_cast<long>( startS / SegmentLength ) );
     int            ownFirst = 0, ownLast = 0;
     seg.ownCarriage( ownFirst, ownLast );
@@ -2547,6 +2571,8 @@ void Game::step( float h, const CarInput &in )
         m_traffic.m_harvest = !placeLocation( here, at ) || at.m_lat >= 0.0f ? month >= 6 && month <= 9
                                                                            : month >= 1 && month <= 4;
     }
+    m_traffic.m_calendar = m_calendar;
+    m_traffic.m_snowNow = m_lastEnv.m_snow > 0.25f;
     // Its vehicles are there before the first is spawned, so that a seed brings the same traffic on every computer.
     if ( !m_demo ) needTrafficAt( m_car.m_s + 900.0 );
     m_traffic.m_onlyReady = m_demo;
@@ -2572,6 +2598,7 @@ void Game::step( float h, const CarInput &in )
         pw.m_dark = 1.0f - smoothstepf( -6.0f, 4.0f, env.m_sunElevation );
         pw.m_rain = env.m_rain;
         pw.m_snow = env.m_snow;
+        pw.m_moment = m_calendar.at( track, m_car.m_s );
         pw.m_storm = env.m_lightning > 0.2f || env.m_rain > 0.9f;
         pw.m_sand = env.m_dust > 0.35f;
         pw.m_winter = seasonAt( track.stageBiome( track.stageAt( m_car.m_s ) ), m_world.m_seasons.phaseAt( m_car.m_s ) ).m_winter;
@@ -3546,6 +3573,11 @@ void Game::handleEvents()
         checkAchievements();
         m_score += 1000.0;
         popup( "GAVE WAY", "+1000", Green, 0.8f, 1.8f );
+    }
+    if ( m_ev.m_goodWishes > 0 && !m_demo && m_state == StateE::RACE )
+    {
+        if ( scoring ) m_score += 500.0 * m_ev.m_goodWishes;
+        popup( "GOOD WISHES", scoring ? "+500" : "", Pink, 0.8f, 2.0f );
     }
     for ( int i = 0; i < m_ev.m_nearMisses; ++i )
     {

@@ -300,6 +300,50 @@ Walker *Pedestrians::add( const Track &track, double s, int side, float frac, Wa
     return &m_walkers.back();
 }
 
+void Pedestrians::addPupils( const Track &track, double s, int side, uint64_t seed, const SchoolLine &school,
+                             const PedestrianWorld &world )
+{
+    const int      n = hashFloat( seed, 31 ) < 0.4f ? 3 : 2;
+    const Color    top = school.m_tops[seed % school.m_tops.size()];
+    const float    frac = 0.2f + 0.3f * hashFloat( seed, 32 );
+    const uint32_t ids = m_nextId;
+    for ( int k = 0; k < n && m_walkers.size() < PedestrianMax; ++k )
+    {
+        const uint64_t own = hash64( seed + static_cast<uint64_t>( k ) * 977 + 5 );
+        Walker        *p = add( track, s + 0.7 * k, side, frac + 0.22f * static_cast<float>( k % 2 ), WalkerStateE::WALK,
+                                own, world );
+        if ( !p ) continue;
+        Look &look = p->m_look;
+        look.m_child = true;
+        look.m_old = look.m_umbrella = look.m_longHair = false;
+        look.m_female = own % 2 == 0;
+        look.m_full = FullE::NONE;
+        look.m_extras = 0;
+        look.m_style = HairE::DEFAULT;
+        look.m_beard = BeardE::NONE;
+        look.m_glasses = GlassesE::NONE;
+        look.m_kind = KindE::ORDINARY;
+        look.m_traditional = false;
+        look.m_top = TopE::SHIRT;
+        look.m_topColor = top;
+        look.m_bottom = look.m_female ? BottomE::SKIRT : BottomE::TROUSERS;
+        look.m_bottomColor = school.m_bottom;
+        look.m_head = school.m_cap.a ? HeadE::CAP : HeadE::NONE;
+        look.m_headColor = school.m_cap;
+        look.m_carry = CarryE::BACKPACK;
+        look.m_accent = Color{ 200, 60, 50, 255 };
+        // (A few figures for a whole school: their meshes are shared.)
+        look.m_key = hash64( 0x5C400ull + static_cast<uint64_t>( ColorToInt( top ) ) * 8 + ( look.m_female ? 4 : 0 ) +
+                             ( own >> 8 ) % 3 + ( static_cast<uint64_t>( ColorToInt( school.m_bottom ) ) << 32 ) );
+        p->m_scaleY = 0.66f + 0.08f * hashFloat( own, 3 );
+        p->m_scaleX = 0.72f;
+        // Together: one pace and one way.
+        p->m_speed = 1.1f;
+        p->m_dir = ids % 2 ? 1 : -1;
+        p->m_yaw = p->m_yawTo = p->m_dir > 0 ? 0.0f : PI;
+    }
+}
+
 double Pedestrians::spawn( const Track &track, double from, double to, const PedestrianWorld &world )
 {
     if ( world.m_storm || world.m_sand ) return from;
@@ -330,6 +374,13 @@ double Pedestrians::spawn( const Track &track, double from, double to, const Ped
                 add( track, s0 + static_cast<double>( hashFloat( key, 1 ) ) * SegmentLength, side,
                      wk->m_kind == WalkwayE::VERGE ? hashFloat( key, 2 ) : 0.12f + 0.78f * hashFloat( key, 2 ),
                      WalkerStateE::WALK, key, world );
+            if ( wk->m_kind == WalkwayE::PAVEMENT && hashFloat( key, 21 ) < 0.12f * mult && schoolTime( world.m_moment ) )
+            {
+                const Segment  &here = track.segment( j );
+                const BiomeDef &place = biomeDef( static_cast<BiomeE>( here.m_blend < 0.5f ? here.m_biome : here.m_biomeTo ) );
+                if ( const SchoolLine *school = place.m_country ? schoolAt( place.m_is ) : nullptr )
+                    addPupils( track, s0 + 0.5, side, hash64( key + 22 ), *school, world );
+            }
             if ( wk->m_kind == WalkwayE::VERGE && hashFloat( key, 9 ) < 0.025f * mult )
             {
                 // Where people cycle or pull a cart along the verge: beyond the edge line, never on the tarmac.

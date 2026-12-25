@@ -715,6 +715,7 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   `water`, `pastel`, `stand`, a season, and for its placing `shore` (front out over the water), `climb` (up the slope
   behind it), `free` (turns as it will) and `away` (its own water lies on its front side, so it turns its back to the
   road); a `coast` shape stands on the sea side too, as far as its land goes.
+- `customs.txt`: what stands and drives only at its time: wedding convoys, market days, school runs.
 - `festivals.txt`: the festivals, their dates and places and what they bring (bunting, lanterns, lights, lamps,
   stalls, tents, trees, confetti, fireworks, the aurora).
 - `climate.txt`: the climate of each place: twelve monthly mean temperatures and twelve monthly rain sums (NASA POWER

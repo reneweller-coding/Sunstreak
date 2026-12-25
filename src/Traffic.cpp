@@ -291,6 +291,10 @@ void Traffic::reset( uint64_t seed, double startS )
     m_packNext = -1;
     m_rngPack = Rng( seed ^ 0xC1B5ull );
     m_packDue = m_rngPack.range( 0.15f, 1.0f );
+    m_convoys.clear();
+    m_convoyCount = 0;
+    m_customSeed = hash64( seed ^ 0xC057ull );
+    m_nextWedding = startS + 1000.0 + static_cast<double>( m_customSeed % 14000 );
 }
 
 CrashBody Traffic::body( const TrafficCar &c, const Models &models ) const
@@ -941,7 +945,7 @@ int Traffic::flash( const PlayerCar &player )
     {
         const double gap = c.m_s - player.m_s;
         if ( gap < 2.0 || gap > 110.0 || c.m_animal || c.m_swim || c.m_siren || c.m_gone || c.m_yield > 0.0f ) continue;
-        if ( c.m_oncoming || c.m_state != WreckE::DRIVES ) continue;   // the others answer with their own lights
+        if ( c.m_oncoming || c.m_state != WreckE::DRIVES || c.m_convoy ) continue;   // the others answer with their own lights
         if ( std::abs( c.m_x - player.m_x ) > ( c.m_width + player.m_spec.m_width ) * 0.5f + 0.8f ) continue;
         if ( c.m_speed > player.m_speed + 2.0f ) continue;
         if ( c.m_chaos && m_rng.chance( 0.5f ) ) continue;
@@ -1306,6 +1310,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         int        swarm = 0;
         const bool motorway = motorwayAlong( track, c.m_s - 200.0, c.m_s + 400.0 );
         c.m_model = vehicle( m_rng, seg.m_lanes >= 3, swarm, true, motorway );
+        if ( swarm == 0 && !motorway )
+            if ( const int timed = timedPick( models, track, spawnPlace, spawnId, seg.m_lanes >= 3, c.m_s ); there( timed ) )
+                c.m_model = timed;
         const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
         c.m_length = vm.m_length;
         c.m_width = vm.m_width;
@@ -1442,6 +1449,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                     int        swarm = 0;
                     c.m_oncoming = true;
                     c.m_model = vehicle( m_rngOncoming, seg.m_lanes >= 3, swarm, false, motorway );
+                    if ( !motorway )
+                        if ( const int timed = timedPick( models, track, spawnPlace, spawnId, seg.m_lanes >= 3, s ); there( timed ) )
+                            c.m_model = timed;
                     const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
                     c.m_s = s;
                     s += static_cast<double>( vm.m_length + m_rngOncoming.range( 12.0f, 30.0f ) );
@@ -1682,6 +1692,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             return -ds > body + 6.0 + 1.8 * static_cast<double>( std::max( 0.0f, player.m_speed - c.m_speed ) );
         };
         auto roomIn = [&]( int l ) { return laneFree( l, roomAt, &c ) && mirror( l ); };
+        // A wedding convoy keeps to the slow lane, one behind the other.
+        if ( c.m_convoy && c.m_yield <= 0.0f && c.m_lane != slowLane && !closedAhead( slowLane, 150.0 ) ) c.m_lane = slowLane;
         // Where the lines are a suggestion: now and then another lane, for no reason.
         if ( c.m_chaos && !c.m_swarm && c.m_yield <= 0.0f && m_rng.chance( dt * 0.12f ) )
         {
@@ -1820,7 +1832,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 }
                 // Overtaking on the side of its fast lane: the left, or the right where they keep left.
                 const int l = c.m_lane + ( m_rng.chance( 0.8f ) == innerLow ? -1 : 1 );
-                if ( l >= 0 && l < lanes && ownLane( l ) && roomIn( l ) && !closedAhead( l, 100.0 ) )
+                if ( !c.m_convoy && l >= 0 && l < lanes && ownLane( l ) && roomIn( l ) && !closedAhead( l, 100.0 ) )
                     c.m_lane = l;
                 else
                     want = std::min( want, o.m_speed - ( gap < 12.0 ? 3.0f : 0.0f ) );
@@ -2180,6 +2192,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             return across || aboard || c.m_gone || ( c.m_swim && std::abs( c.m_x ) > 160.0f ) ||
                    c.m_s < player.m_s - ( c.m_siren || c.m_pack ? 400.0 : 140.0 ) || c.m_s > player.m_s + 1700.0;
         } );
+
+    weddingStep( dt, player, ev );
+    weddingSpawn( track, player, models );
 
     // Cones and boards.
     const TrackFrame pf = track.frameAt( player.m_s );

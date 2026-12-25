@@ -4091,7 +4091,19 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     w.m_busy = static_cast<uint8_t>( clampf( rule.m_traffic / 1.6f, 0.0f, 1.0f ) * 255.0f );
                     c.m_walkways.push_back( w );
                     if ( driver && pavementAt( track, models, seed, j, -side ).m_width > 0.0f )
+                    {
                         c.m_zebras.push_back( { sj - 1.25, A.m_edge } );
+                        // At school time somebody stands at its kerb with a board or a flag.
+                        const SchoolLine *school = schoolAt( rule.m_is );
+                        const Moment      now = m_calendar.at( track, sj );
+                        const int         v = school && schoolTime( now ) && !school->m_guard.empty()
+                                                  ? landmarkByName( school->m_guard )
+                                                  : -1;
+                        if ( v >= 0 )
+                            scenery.append( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( v ) ),
+                                            onGround( j, 0.0f, side * ( A.m_edge + 0.9f ), -2.6f, -0.02f ),
+                                            A.m_heading + ( side > 0.0f ? 0.0f : Tau * 0.5f ), 1.0f );
+                    }
                 }
                 if ( driver )
                 {
@@ -4450,6 +4462,30 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 return hashFloat( rowKey, static_cast<uint64_t>( lot < plotSegs ? p * 16 + inPlot / lot : p ) ) < fill;
             };
 
+            // A village's market day (data/customs.txt): stalls in a row on either side, sellers and buyers at them.
+            MarketSpot spotOfMarket;
+            if ( built && !plots.m_city && !wet && !tunnel && !bridge && !viaduct && !forkLand && seg.m_gallery == 0 &&
+                 !railSide( j, side ) && rule.m_park == ParkE::NONE && placeHasHouses( rule ) &&
+                 !( festivalHere( j ) && !festivalHere( j )->m_stalls.empty() ) )   // (a feast with stalls of its own)
+                spotOfMarket = marketSpot( track, m_calendar, rule.m_is, j );
+            const bool market = spotOfMarket.m_line != nullptr;
+            if ( spotOfMarket.m_stall )
+            {
+                const MarketLine &line = *spotOfMarket.m_line;
+                const float       l = side * ( A.m_edge + 3.4f );
+                const float       h = rowY( landRow( j ), l ) - at( A, l, 0.0f ).y;
+                const Color       keys[3] = { line.m_a, line.m_b, Color{ 255, 224, 160, 255 } };
+                const float       yaw = A.m_heading + ( side > 0.0f ? 0.0f : Tau * 0.5f );
+                const size_t      which =
+                    static_cast<size_t>( spotOfMarket.m_index + ( side > 0.0f ? 2 : 0 ) ) % line.m_stalls.size();
+                for ( const std::string *name : { &line.m_stalls[which], &line.m_buyers } )
+                    if ( const int v = landmarkByName( *name ); v >= 0 )
+                        ( name == &line.m_buyers ? scenery : props )
+                            .append( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( v ) ), at( A, l, h ), yaw,
+                                     1.0f, 1.0f, keys, &A.m_season );
+                c.m_colliders.push_back( { sj, l, 1.2f } );
+            }
+
             // (inSegment: how far into the segment, 0..1; less than 0 where chance says)
             // style: its country's own buildings in the place of the general one, if any.
             auto place = [&]( const PropRule &pr, uint64_t key, float dist, int plotRow, float inSegment, const BuildingStyle *style )
@@ -4463,6 +4499,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                              f && !f->m_centre.m_shape.empty() && f->m_centre.m_shape != "ARCH" )
                             return;
                 if ( pr.m_seasons && !( pr.m_seasons & seasonBit( A.m_season ) ) ) return;   // a stand out of season
+                if ( pr.m_when.any() && !holds( pr.m_when, m_calendar.at( track, sj ) ) ) return;   // or not its time
+                if ( market && dist < 8.0f && pr.m_perStage == 0 ) return;   // a market's stalls have the spot
                 if ( pr.m_perStage == 0 && rule.m_park != ParkE::NONE && parkClear( side, dist ) ) return;
                 // A waterfront has its own things; only what floats far out still comes, and not into a canal.
                 if ( const FrontLook *front = landRow( j ).m_front[side < 0.0f ? 0 : 1];

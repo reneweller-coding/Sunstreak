@@ -12,6 +12,7 @@
  */
 #pragma once
 
+#include "Customs.h"
 #include "Games.h"
 #include "Models.h"
 #include "Season.h"
@@ -308,6 +309,7 @@ public:
 
     SeasonClock
         m_seasons;   ///< how the seasons run (set while the worker stands still: before building, after clear())
+    Calendar m_calendar;   ///< what stands only at its time (set as m_seasons is)
 
 private:
     /** @brief A baked chunk on its way to the GPU: shown only when it is all there. */

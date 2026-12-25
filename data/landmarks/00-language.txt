@@ -16,8 +16,14 @@
 # coast shape stands by the sea on either side of the road, on the sea side as far as its land goes. A place takes at
 # most 0.05 of the others together; more are scaled down, so more shapes make more variety, not more clutter.
 #
+# Only at its time: "drives" lines and the tags of "home" lines also take "on DAY,DAY" (MON..SUN, the computer's day; with
+# the season setting off or as you travel, one stage in seven for each), "from H to H" (the hour of the run) and "term"
+# (a school day, outside the long holidays). A drives line also takes "winter" (snow lies or falls) and "convoy" (it comes
+# only with a wedding, data/customs.txt); in a "home" line "winter" is the season. What does not hold goes to nobody;
+# nothing timed comes in races, rallies, the daily challenge, on a track with a ghost or on a Track Lab track.
+#
 # A vehicle may drive: every line "drives SHARE [city|country|park] [pace P] [truck] [lorry] [two-wheeler] [group] [paint RRGGBB,...]
-# [in WHERE, WHERE]" in its block puts it into the traffic of the places its "home" lines name. SHARE is its per cent of
+# [the words above] [in WHERE, WHERE]" in its block puts it into the traffic of the places its "home" lines name. SHARE is its per cent of
 # the vehicles there; where the shapes of a place together take more than 35, they are scaled down to it, and the rest is
 # everyday traffic. city: only in towns (street lamps or cobbles) and on wide roads; country: only elsewhere; neither:
 # both; park: only in national parks, where no line without it holds and the park lines together are two thirds of the

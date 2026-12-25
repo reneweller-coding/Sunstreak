@@ -17,6 +17,7 @@
 
 #include "Car.h"
 #include "Crash.h"
+#include "Customs.h"
 #include "Drives.h"
 #include "Models.h"
 #include "People.h"
@@ -168,6 +169,7 @@ struct TrafficCar
     double  m_orbitS = 0.0;     ///< the circle's centre along the road
     uint8_t m_siren =
         0;   ///< an ambulance or a fire engine on a run: 1 its siren wails, 2 the two tones of Europe (0: none)
+    int   m_convoy = 0;      ///< one of a wedding convoy: its number (0: none), hazard lights on
     bool  m_swarm = false;   ///< one of a swarm of scooters (they ride side by side and never wait for each other)
     bool  m_kerb = false;    ///< one of the riders along the kerb (passing them scores no overtake)
     float m_xOff = 0.0f;     ///< where in its lane it rides (a swarm's scooters)
@@ -209,9 +211,9 @@ struct TrafficCar
 
     /**
      * @brief Whether it has its hazard lights on: both indicators.
-     * @return true for a vehicle that was hit hard and has not yet got going again
+     * @return true for a vehicle that was hit hard and has not yet got going again, and in a wedding convoy
      */
-    bool hazard() const { return m_state != WreckE::DRIVES && !m_down && !m_animal; }
+    bool hazard() const { return ( m_state != WreckE::DRIVES && !m_down && !m_animal ) || m_convoy != 0; }
 };
 
 /** @brief A cone or an arrow board. */
@@ -294,6 +296,7 @@ struct TrafficEvents
     int   m_packWronged = -1;     ///< one of a pack was knocked down: the club (-1: none)
     int   m_greetings = 0;        ///< motorcyclists that began to greet the player
     int   m_fists = 0;            ///< club members that raised a fist at the player
+    int   m_goodWishes = 0;       ///< wedding convoys passed whole without a touch
 };
 
 /** @brief Traffic and roadworks. */
@@ -423,6 +426,8 @@ public:
     void removePlayerRiders() { std::erase_if( m_riders, []( const Rider &r ) { return r.m_player; } ); }
 
     bool  m_wintry = false;   ///< snow or near freezing: hardly anyone rides a two-wheeler
+    Calendar m_calendar;          ///< what comes only at its time (the game sets it; off: nothing does)
+    bool     m_snowNow = false;   ///< snow lies or falls round the car (winter service)
     bool  m_harvest = false;  ///< harvest time where the car is: loaded trailers on the country roads
     float m_slideGrip = 1.0f;   ///< what slides goes farther below 1: 0.75 on a wet road, 0.5 on snow and ice
     std::vector<Rider>      m_riders;           ///< riders off their two-wheelers
@@ -615,6 +620,50 @@ private:
      * @param[in,out] ev      what happened
      */
     void greetStep( float dt, const PlayerCar &player, const Models &models, TrafficEvents &ev );
+
+    /**
+     * @brief Draws whether what comes only at its time (timedMix()) takes the place of the next vehicle.
+     * @param[in] models  the models
+     * @param[in] track   the road
+     * @param[in] place   the place there
+     * @param[in] id      its number
+     * @param[in] wide    the road has three lanes or more
+     * @param[in] s       where it appears
+     * @return its traffic model, or -1: the vehicle stays
+     */
+    int timedPick( const Models &models, const Track &track, const BiomeDef &place, BiomeE id, bool wide,
+                   double s ) const;
+
+    /**
+     * @brief Brings a wedding convoy when one is due: on a Saturday or Sunday, in the slow lane, beyond the fog.
+     * @param[in] track   the road
+     * @param[in] player  the player's car
+     * @param[in] models  the vehicles
+     */
+    void weddingSpawn( const Track &track, const PlayerCar &player, const Models &models );
+
+    /**
+     * @brief The convoys' horns, and the good wishes for a player who passed one whole without a touch.
+     * @param[in]     dt      the step
+     * @param[in]     player  the player's car
+     * @param[in,out] ev      what happened
+     */
+    void weddingStep( float dt, const PlayerCar &player, TrafficEvents &ev );
+
+    /** @brief A wedding convoy on the road. */
+    struct Convoy
+    {
+        int   m_id = 0;              ///< TrafficCar::m_convoy
+        int   m_count = 0;           ///< how many set out
+        bool  m_touched = false;     ///< the player has touched one of them
+        float m_honk = 0.0f;         ///< seconds until the next horn
+        bool  m_wished = false;      ///< passed, and the wishes given
+    };
+
+    std::vector<Convoy> m_convoys;          ///< those on the road
+    int                 m_convoyCount = 0;  ///< so far (their numbers)
+    double              m_nextWedding = 0.0;   ///< where the next may come
+    uint64_t            m_customSeed = 1;      ///< for what comes at its time (apart from the other streams)
 
     float      m_packDue = 1.0f;    ///< the way until the next pack, as a share of the mean way between two
     int        m_packNext = -1;     ///< its club, once drawn (-1: not yet)

@@ -19,6 +19,7 @@
 #include "Haptics.h"
 #include "Car.h"
 #include "Config.h"
+#include "Customs.h"
 #include "Data.h"
 #include "Festival.h"
 #include "Local.h"
@@ -760,6 +761,14 @@ private:
      */
     SeasonClock seasonClock() const;
 
+    /**
+     * @brief What the run knows about time (data/customs.txt, "on" and "from"): nothing comes at its time where times
+     *        or ghosts are compared (races, rallies, the daily challenge, a track that has a ghost, Track Lab tracks).
+     * @param[in] startS  where the run begins
+     * @return the calendar
+     */
+    Calendar calendar( double startS ) const;
+
     /** @brief Saves the endless run where it stands and goes to the title (the pause menu's SAVE AND QUIT). */
     void saveRun();
 
@@ -1153,6 +1162,7 @@ private:
     float       m_aberration = 0.0f;   ///< smoothed boost fringes
 
     // Time of day and weather.
+    Calendar m_calendar;     ///< what comes only at its time, for this run
     double m_clockStart = 9.0;     ///< tour clock: the universal hour at the run's start
     float  m_hour = -1.0f;         ///< the local hour the sky shows (smoothed, -1: the place's own)
     long   m_frontShown = -1;      ///< the stage whose front was announced

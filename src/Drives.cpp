@@ -79,6 +79,8 @@ bool parseDrives( const std::string &line, DrivesRule &rule )
             rule.m_twoWheeler = true;
         else if ( w[i] == "group" )
             rule.m_group = true;
+        else if ( w[i] == "convoy" )
+            rule.m_convoy = true;
         else if ( w[i] == "pace" && i + 1 < w.size() && wholeNumber( w[i + 1], rule.m_pace ) && rule.m_pace >= 0.2f &&
                   rule.m_pace <= 1.5f )
             ++i;
@@ -91,7 +93,7 @@ bool parseDrives( const std::string &line, DrivesRule &rule )
                 rule.m_paints.push_back( col );
             }
         }
-        else
+        else if ( readWhen( w, i, rule.m_when ) != 1 )
             return false;
     }
     return true;
@@ -138,9 +140,12 @@ namespace
  * @brief The shapes of one kind that drive at a place, each with the share of its most particular line there.
  * @param[in] place    the place
  * @param[in] lorries  the lorries, or everything else
+ * @param[in] timed    the lines that hold only at their time instead of the others
+ * @param[in] moment   for those: the moment they must hold at (nullptr: any)
  * @return the picks, not scaled
  */
-std::vector<SignaturePick> picksAt( const DrivePlace &place, bool lorries )
+std::vector<SignaturePick> picksAt( const DrivePlace &place, bool lorries, bool timed = false,
+                                    const Moment *moment = nullptr )
 {
     std::vector<SignaturePick> picks;
     const auto                &all = signatureShapes();
@@ -153,6 +158,7 @@ std::vector<SignaturePick> picksAt( const DrivePlace &place, bool lorries )
         float share = 0.0f;
         for ( const DrivesRule &r : s.m_rules )
         {
+            if ( r.m_convoy || r.m_when.any() != timed || ( moment && !holds( r.m_when, *moment ) ) ) continue;
             // A park has its visitors' lines and no others; elsewhere those do not count.
             if ( ( r.m_where == DriveWhereE::PARK ) != place.m_park ) continue;
             if ( ( r.m_where == DriveWhereE::CITY || r.m_where == DriveWhereE::COUNTRY ) &&
@@ -190,6 +196,23 @@ std::vector<SignaturePick> signatureMix( const DrivePlace &place )
     else if ( sum > SignatureMost )
         for ( SignaturePick &p : picks ) p.m_share *= SignatureMost / sum;
     return picks;
+}
+
+std::vector<SignaturePick> timedMix( const DrivePlace &place, const Moment &moment )
+{
+    std::vector<SignaturePick> picks = picksAt( place, false, true, &moment );
+    float                      sum = 0.0f;
+    for ( const SignaturePick &p : picks ) sum += p.m_share;
+    if ( sum > TimedMost )
+        for ( SignaturePick &p : picks ) p.m_share *= TimedMost / sum;
+    return picks;
+}
+
+std::vector<int> timedShapes( const DrivePlace &place )
+{
+    std::vector<int> out;
+    for ( const SignaturePick &p : picksAt( place, false, true ) ) out.push_back( p.m_signature );
+    return out;
 }
 
 }   // namespace sunstreak

@@ -6,6 +6,7 @@
  */
 #pragma once
 
+#include "Customs.h"
 #include "Where.h"
 
 #include <raylib.h>
@@ -26,7 +27,10 @@ enum class DriveWhereE : uint8_t
     PARK,       ///< only in national parks (their visitors' vehicles)
 };
 
-/** @brief One "drives" line: drives SHARE [city|country|park] [pace P] [truck] [lorry] [two-wheeler] [paint C,C] [in WHERE, WHERE]. */
+/**
+ * @brief One "drives" line: drives SHARE [city|country|park] [pace P] [truck] [lorry] [two-wheeler] [convoy] [paint C,C]
+ *        [on DAY,DAY] [from H to H] [winter] [term] [in WHERE, WHERE].
+ */
 struct DrivesRule
 {
     float                    m_share = 0.0f;                  ///< its share of the traffic (per cent)
@@ -36,6 +40,8 @@ struct DrivesRule
     bool                     m_twoWheeler = false;            ///< it comes apart in a crash
     bool                     m_group      = false;            ///< comes in small groups (touring motorcycles)
     bool                     m_lorry      = false;            ///< one of the lorries of its places (m_share: weight)
+    bool                     m_convoy     = false;            ///< drives only in a convoy (data/customs.txt)
+    When                     m_when;                          ///< only at its time (timedMix())
     std::vector<Color>       m_paints;                        ///< paints for its key colour A, one model each
     Where                    m_in;                            ///< only there
     bool                     m_hasIn = false;                 ///< an "in" is said (else: everywhere it is at home)
@@ -103,5 +109,23 @@ std::vector<SignaturePick> signatureMix( const DrivePlace &place );
  * @return the picks (empty: the lorry that is the same everywhere)
  */
 std::vector<SignaturePick> lorryMix( const DrivePlace &place );
+
+constexpr float TimedMost = 25.0f;       ///< the most of a place's traffic (per cent) that comes only at its time
+
+/**
+ * @brief The shapes that drive at a place only at their time, at this moment: a share of their own beside
+ *        signatureMix(), which they do not change; a share that does not hold now goes to nobody.
+ * @param[in] place   the place
+ * @param[in] moment  the day, the hour and the weather
+ * @return the picks, scaled down together where more than TimedMost would come
+ */
+std::vector<SignaturePick> timedMix( const DrivePlace &place, const Moment &moment );
+
+/**
+ * @brief Every shape that drives at a place at some time (their models are asked for).
+ * @param[in] place  the place
+ * @return their indices into signatureShapes()
+ */
+std::vector<int> timedShapes( const DrivePlace &place );
 
 }   // namespace sunstreak

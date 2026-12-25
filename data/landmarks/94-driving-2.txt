@@ -189,6 +189,8 @@ shape DRIVE_SCHOOL_BUS
     drives 5 country truck pace 0.8
     drives 3 city truck pace 0.8 in USA
     drives 2 country truck pace 0.8 in USA
+    drives 8 term from 7 to 9 truck pace 0.75
+    drives 8 term from 12 to 15 truck pace 0.75
     # The yellow school bus with its long nose, black rails and stop sign.
     vehicle
     coach 1.16 10.4 3.0 1.3 0.5 F2B01E F2B01E F2B01E old

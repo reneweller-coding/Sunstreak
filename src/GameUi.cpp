@@ -316,6 +316,7 @@ void Game::changeSetting( SettingE item, int dir )
         m_settings.m_seasons = ( m_settings.m_seasons + 3 + dir ) % 3;
         m_world.clear();
         m_world.m_seasons = seasonClock();
+        if ( m_track ) m_world.m_calendar = m_calendar = calendar( m_calendar.m_startS );
         break;
     case SettingE::POLICE: m_settings.m_police = !m_settings.m_police; break;
     case SettingE::STEER_ASSIST: m_settings.m_steerAssist = ( m_settings.m_steerAssist + 3 + dir ) % 3; break;
