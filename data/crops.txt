@@ -1009,3 +1009,60 @@ coffee | place:RAMELAU | all | coffee_bushes | 0.35
 maize | place:RAMELAU | 11-3 | maize | 0.30
 cassava | place:RAMELAU | all | cassava | 0.15
 sugar cane | place:VANUA_LEVU | all | sugar_cane | 0.75
+
+# --- Regions Y
+sugar cane | place:VALLE_DE_LOS_INGENIOS | all | sugar_cane | 0.65
+pasture | place:VALLE_DE_LOS_INGENIOS | all | meadow | 0.20
+coffee | place:SIERRA_MAESTRA | all | coffee_bushes | 0.45
+maize | place:SIERRA_MAESTRA | 5-9 | maize | 0.20
+cassava | place:SIERRA_MAESTRA | all | cassava | 0.15
+young rice | place:CIBAO | 1-2,7 | rice_flooded | 0.45
+rice | place:CIBAO | 3,8-9 | rice | 0.45
+ripe rice | place:CIBAO | 4-5,10-11 | rice_gold | 0.45
+rice stubble | place:CIBAO | 6,12 | rice_stubble | 0.40
+tobacco | place:CIBAO | 11-4 | tobacco | 0.35
+bananas | place:CIBAO | all | bananas | 0.20
+young rice | place:ARTIBONITE | 12-1,6-7 | rice_flooded | 0.65
+rice | place:ARTIBONITE | 2-3,8 | rice | 0.65
+ripe rice | place:ARTIBONITE | 4-5,9-10 | rice_gold | 0.65
+rice stubble | place:ARTIBONITE | 11 | rice_stubble | 0.50
+bananas | place:ARTIBONITE | all | bananas | 0.15
+maize | place:LAKE_ATITLAN | 6-10 | maize | 0.35
+dry maize | place:LAKE_ATITLAN | 11-1 | maize_dry | 0.30
+onions | place:LAKE_ATITLAN | all | onions | 0.20
+coffee | place:LAKE_ATITLAN | all | coffee_bushes | 0.30
+coffee | place:MATAGALPA | all | coffee_bushes | 0.55
+maize | place:MATAGALPA | 6-10 | maize | 0.20
+cabbages | place:MATAGALPA | 11-3 | cabbages | 0.12
+pasture | place:GUANACASTE | 5-11 | meadow | 0.50
+sugar cane | place:GUANACASTE | all | sugar_cane | 0.18
+coffee | place:BOQUETE | all | coffee_bushes | 0.50
+strawberries | place:BOQUETE | all | strawberries | 0.15
+lettuces | place:BOQUETE | all | lettuce | 0.15
+
+# --- Regions Z
+vines | place:OKANAGAN | 5-9 | vines | 0.40
+vines in autumn colours | place:OKANAGAN | 10 | vines_autumn | 0.40
+bare vines | place:OKANAGAN | 11-4 | vines_bare | 0.40
+blossoming orchards | place:OKANAGAN | 4-5 | apple_blossom | 0.35
+peach orchards | place:OKANAGAN | 7-8 | peaches | 0.20
+apple orchards | place:OKANAGAN | 9-10 | apples | 0.35
+cherries | place:OKANAGAN | 6 | cherries | 0.25
+hay | place:GASPE | 6-9 | meadow | 0.50
+potatoes | place:GASPE | 6-9 | potatoes | 0.15
+oats | place:CHARLEVOIX | 7-8 | oats | 0.25
+hay | place:CHARLEVOIX | 5-10 | meadow | 0.45
+potatoes | place:CHARLEVOIX | 6-9 | potatoes | 0.15
+canola | place:DRUMHELLER | 7-8 | rapeseed | 0.35
+wheat | place:DRUMHELLER | 8-9 | wheat | 0.35
+pasture | place:DRUMHELLER | all | meadow | 0.20
+vines | place:NIAGARA_WINE | 5-9 | vines | 0.60
+vines in autumn colours | place:NIAGARA_WINE | 10 | vines_autumn | 0.60
+bare vines | place:NIAGARA_WINE | 11-4 | vines_bare | 0.60
+blossoming orchards | place:NIAGARA_WINE | 4-5 | peach_blossom | 0.30
+peach orchards | place:NIAGARA_WINE | 7-9 | peaches | 0.28
+yams | place:COCKPIT_COUNTRY | all | yams | 0.50
+bananas | place:COCKPIT_COUNTRY | all | bananas | 0.20
+cassava | place:MOSQUITO_COAST | all | cassava | 0.25
+rice | place:MOSQUITO_COAST | 7-11 | rice | 0.20
+bananas | place:MOSQUITO_COAST | all | bananas | 0.20

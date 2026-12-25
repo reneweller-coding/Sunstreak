@@ -271,3 +271,18 @@ boat_launch | place:NORTHLAND, TROBRIAND | water | any | 0.05
 # --- Detail 3
 bench | country:RUSSIA | town | warm | 0.05
 boat_launch | country:MALDIVES, country:EAST TIMOR | water | any | 0.06 | sea
+# --- Regions Y
+chickens | place:VALLE_DE_LOS_INGENIOS, SIERRA_MAESTRA, CIBAO, ARTIBONITE, GUNA_YALA, SAMANA | village | any | 0.18
+washing_line | place:SIERRA_MAESTRA, CIBAO, ARTIBONITE, SAMANA, LAKE_ATITLAN, MATAGALPA | village | warm | 0.14
+cane_cutting | place:VALLE_DE_LOS_INGENIOS | field | any | 0.10
+paddy | place:ARTIBONITE, CIBAO | field | any | 0.18
+washing | place:LAKE_ATITLAN | water | warm | 0.20
+washing_line | place:GUNA_YALA | village | warm | 0.10
+
+# --- Regions Z
+chickens | place:COCKPIT_COUNTRY, MOSQUITO_COAST, BAY_ISLANDS | village | any | 0.18
+washing_line | place:GASPE, CHARLEVOIX, COCKPIT_COUNTRY, BAY_ISLANDS, MOSQUITO_COAST | village | warm | 0.14
+grape_harvest | place:OKANAGAN, NIAGARA_WINE | field | autumn | 0.18
+anglers | place:MUSKOKA, GASPE, BAY_ISLANDS | water | warm | 0.15
+boat_launch | place:MOSQUITO_COAST, MUSKOKA | water | warm | 0.14
+hay_making | place:CHARLEVOIX, GASPE | field | summer | 0.08

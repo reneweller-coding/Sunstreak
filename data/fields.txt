@@ -436,3 +436,26 @@ place:TROBRIAND                   | patchwork | 14-30   | 14-30   | 0.25 | none
 place:RAMELAU                     | terraces  | 25-60   | 20-50   | 0.40 | none
 place:VANUA_LEVU                  | patchwork | 50-120  | 60-140  | 0.65 | track
 wild | place:CAPE_YORK
+
+# --- Regions Y
+place:VALLE_DE_LOS_INGENIOS | patchwork | 120-240 | 120-260 | 0.70 | track
+place:SIERRA_MAESTRA        | terraces  | 20-50   | 25-60   | 0.30 | trees
+place:CIBAO                 | patchwork | 40-100  | 60-140  | 0.80 | trees
+place:SAMANA                | patchwork | 30-60   | 30-60   | 0.15 | trees
+place:ARTIBONITE            | paddies   | 25-55   | 30-70   | 0.80 | bund
+place:LAKE_ATITLAN          | terraces  | 10-30   | 20-50   | 0.60 | none
+place:MATAGALPA             | patchwork | 40-90   | 50-110  | 0.45 | trees
+place:GUANACASTE            | open      | 150-300 | 150-300 | 0.35 | fence
+place:BOQUETE               | terraces  | 30-70   | 30-80   | 0.55 | fence
+
+# --- Regions Z
+place:OKANAGAN        | terraces  | 60-140  | 60-150  | 0.70 | fence
+place:GASPE           | strips    | 30-70   | 120-300 | 0.30 | fence
+place:CHARLEVOIX      | strips    | 30-70   | 250-500 | 0.60 | fence
+place:MUSKOKA         | patchwork | 60-120  | 60-120  | 0.05 | trees
+place:DRUMHELLER      | giant     | 400-700 | 300-600 | 0.30 | fence
+place:NIAGARA_WINE    | patchwork | 80-160  | 120-250 | 0.90 | trees
+place:COCKPIT_COUNTRY | patchwork | 10-30   | 15-40   | 0.20 | trees
+place:BAY_ISLANDS     | patchwork | 20-40   | 20-40   | 0.05 | trees
+place:MOSQUITO_COAST  | patchwork | 30-70   | 30-70   | 0.12 | trees
+wild | place:HAIDA_GWAII, GUNA_YALA

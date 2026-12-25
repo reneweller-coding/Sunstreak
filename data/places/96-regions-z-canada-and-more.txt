@@ -1,107 +1,264 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-z.txt).
 
 place OKANAGAN | OKANAGAN | CANADA | GOLDEN | BRITISH COLUMBIA
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
-    drive 2 0.25 0.96 6
+    sea 1 0 -9
+    fresh
+    water 2A6A9A
+    land B0A064 A29456 BEB274
+    verge A88C62
+    hills 30 12 8
+    ranges 7E7A4E A8A48C 26
+    drive 2 0.2 0.95 5
     bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    fields 0.7 8A9A44 B49464 C0AC5C
+    p PINE 0.04 16 150
+    p SHRUB 0.16 8 90 0.4 0.9
+    c 8A9270
+    p GRASS_TUFT 0.2 8 50
+    c C8B468
+    p COTTAGE 0.022 10 50
+    scatter RG_DEER_FENCE 0.182 8 8.2 1 1
+    scatter RG_ORCHARD_ROW 0.090 10 24 1 1
+    scatter RG_PEACH_STAND 0.022 8 9 1 1
+        landmark RG_FRUIT_BARN 18 32
+    once 3
+    landmark RG_PEACH_STAND 9 11
+    once 2
 
 place GASPE | GASPE | CANADA | OVERCAST | QUEBEC
-    sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
-    drive 2 0.25 0.95 5
+    sea 1 0 -6
+    water 2E5E7E
+    land 5C9446 50883E 789A58
+    verge 8A7A66
+    hills 16 7 4
+    ranges 34584A 68848C 14
+    drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
+    fields 0.3 6A9A48 7A6048 A0A458
+    p SPRUCE 0.08 14 140
+    p SHRUB 0.1 8 60 0.5 1
     c 5E7E48
+    p GRASS_TUFT 0.25 8 40
+    c A8B060
+    p COTTAGE 0.040 10 45
+    scatter RG_WHITE_FENCE 0.098 8 8.4 1 1
+    scatter RG_COD_RACKS 0.022 10 16 1 1
+    scatter RG_GASPE_BOATS 0.022 11 18 1 1
+    landmark RG_PERCE_ROCK 120 220 1.5
+    floating
+    once 3
+    landmark RG_GASPE_LIGHT 24 45
+    once 3
+    landmark RG_COD_RACKS 10 16
+    once 3
+    landmark RG_GASPE_BOATS 12 20
+    once 3
 
 place CHARLEVOIX | CHARLEVOIX | CANADA | MORNING | QUEBEC
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    land 5E9A3E 529036 74A84A
+    verge 7A6A50
+    hills 30 12 8
+    ranges 36584E 7490A8 24
+    drive 2 0.2 0.95 5
+    bends 0.5 0.45 0.4
+    fields 0.6 68A040 82664A B0AC54
+    p BROADLEAF 0.07 10 150
+    p SPRUCE 0.05 16 150
+    p COTTAGE 0.040 10 45
+    scatter RG_ZIGZAG_FENCE 0.140 8 9 1 1
+    scatter RG_BREAD_OVEN 0.022 9 11 1 1
+    scatter RG_CHARLEVOIX_BARN 0.022 16 40 1 1
+    p COW 0.016 12 60
+    landmark RG_CHARLEVOIX_BARN 18 34
+    once 4
+    landmark RG_CHARLEVOIX_HOUSE 12 18
+    once 3
+    landmark RG_BAIE_SCHOONER 24 40
+    once 2
 
 place MUSKOKA | MUSKOKA | CANADA | MORNING | ONTARIO
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    sea 1 0 -3
+    fresh
+    water 2E5A72
+    land 4C7C38 427030 628A46
+    verge A8847A
+    hills 8 4 2
+    ranges 2C4C38 68868C 8
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.4
+    fields 0.04 5A8A38 6A5A40 8AA050
+    p PINE 0.14 9 120
+    p BIRCH 0.07 9 90
+    p BROADLEAF 0.07 10 140
+    c 3E7030
+    p ROCK 0.08 8 40
+    c A87C72
+    p FERN 0.1 8 24
+    p CABIN 0.013 12 60
+    scatter RG_GRANITE 0.052 12 40 0.8 1.2
+    scatter RG_STUMP_MAILBOXES 0.022 8 9 1 1
+    scatter RG_DOCK_CHAIRS 0.022 11 22 1 1
+    scatter RG_MUSKOKA_COTTAGE 0.023 14 36 1 1
+    landmark RG_BOATHOUSE 36 44
+    floating
+    once 4
+    landmark RG_GRANITE 14 22
+    once 4
+    landmark RG_DOCK_CHAIRS 10 15
+    once 3
 
 place HAIDA_GWAII | HAIDA GWAII | CANADA | MIST | BRITISH COLUMBIA
+    fog 0.0009 AEBCBA
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
-    drive 2 0.25 0.95 5
+    water 3A5E66
+    land 40683A 385C32 547A48
+    verge 6A5C48
+    hills 16 7 4
+    ranges 2A4640 5E767A 22
+    drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    fields 0 446C38 5A4C38 5E8444
+    p SPRUCE 0.26 9 130
+    c 2A4C34
+    p CEDAR 0.18 9 120
+    p FERN 0.35 8 34
+    p MOSS_TREE 0.07 9 60
+    p ROCK 0.08 8 30 0.6 1.3
+    c 46683A
+    p CABIN 0.007 12 50
+    scatter RG_GIANT_CEDAR 0.031 11 34 0.9 1.15
+    scatter RG_MOSSY_LOG 0.16 8.5 16 0.9 1.2
+    landmark RG_HAIDA_LONGHOUSE 25 60
+    once 3
+    landmark RG_HAIDA_POLE 25 60
+    once 3
+    landmark RG_HAIDA_CANOE 11 16
+    once 3
 
 place DRUMHELLER | ALBERTA BADLANDS | CANADA | GOLDEN | ALBERTA
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
-    drive 2 0.2 0.95 5
+    land BCA472 AE9664 C8B282
+    verge B09870
+    hills 14 4 3
+    ranges 9A7E5E C0AE94 10
+    drive 2 0.2 0.96 5
     bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    fields 0.3 C8AE58 9A7A52 D0BC6C
+    p SHRUB 0.16 8 80 0.4 0.8
     c 8A8A58
-    p ROCK 0.08 3 90
+    p GRASS_TUFT 0.25 8 50
+    c C8B060
+    p ROCK 0.04 12 90
+    c A8906A
+    scatter RG_SAGE_FENCE 0.196 8 8.6 1 1
+    scatter RG_HOODOO_GROUP 0.022 20 60 0.8 1.3
+    scatter RG_BALE_STACK 0.022 10 16 1 1
+    p COTTAGE 0.012 14 40
+    p COW 0.012 14 70
+    c 2A2624 8A4A2A
+    landmark RG_STRIPED_BUTTE 50 90
+    once 4
+    landmark RG_HOODOO_GROUP 30 44
+    once 3
+    landmark RG_ELEVATOR 40 60
+    once 2
+    landmark RG_PUMPJACK_PAIR 20 36
+    once 3
 
 place NIAGARA_WINE | NIAGARA VINEYARDS | CANADA | NOON | ONTARIO
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
-    drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    land 6A9A40 5E8E38 7EA850
+    verge 8A6A50
+    hills 2 0 0
+    ranges 45684A 7C98A4 9
+    drive 2 0.25 0.96 5
+    bends 0.25 0.25 0.1
+    fields 0.85 6A9A38 8A6A48 A4B050
+    p BROADLEAF 0.04 12 150
+    c 4E8440
+    p COTTAGE 0.022 12 45
+    scatter RG_GRAPE_ARBOR 0.154 8.5 9 1 1
+    scatter RG_BASKET_STAND 0.022 8.5 9.5 1 1
+    scatter RG_ORCHARD_ROW 0.052 12 28 1 1
+    landmark RG_WINERY_BARN 24 40
+    once 3
+    landmark RG_NIAGARA_HOUSE 14 22
+    once 3
+    landmark RG_BASKET_STAND 9 11
+    once 3
 
 place COCKPIT_COUNTRY | COCKPIT COUNTRY | JAMAICA | TROPICAL | TRELAWNY
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
-    drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    land 3E7A30 36702A 4C8A38
+    verge A0462E
+    hills 26 14 9
+    ranges 2E5A36 5E8674 22
+    drive 2 0.2 0.94 5
+    bends 0.6 0.55 0.5
+    fields 0.15 4A8430 A0462E 6C9C3A
+    p JUNGLE_TREE 0.16 10 140
+    p PALM 0.04 9 90
+    p BANANA 0.07 8 40
+    p FERN 0.14 8 24
+    p COTTAGE 0.025 9 45
+    scatter RG_STONE_YARD 0.098 8 8.4 1 1
+    scatter RG_YAM_HILL 0.042 10 18 1 1
+    scatter RG_JERK_STAND 0.022 8.5 9.5 1 1
+    scatter RG_COCKPIT_HILLS 0.006 90 160 0.8 1.2
+    landmark RG_COCKPIT_HILLS 100 140
+    once 4
+    landmark RG_YAM_HILL 11 16
+    once 4
+    landmark RG_JAMAICA_COTTAGE 11 16
+    once 3
 
 place BAY_ISLANDS | BAY ISLANDS | HONDURAS | TROPICAL | ROATAN
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    water 30B8BC
+    land 5E9E42 529238 E0D2A4
+    verge DACAA0
+    hills 8 3 2
+    ranges 3A7450 7AA8A0 8
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
+    bends 0.4 0.35 0.25
+    fields 0.05 5A9A40 A89060 74AC48
+    p PALM 0.2 8 110
+    p BROADLEAF 0.05 10 90
+    c 3E8434
+    p BANANA 0.03 9 40
+    p SHRUB 0.1 8 50 0.5 1
+    c 4E8E44
+    p COTTAGE 0.025 9 40
+    scatter RG_PICKET_BAY 0.112 8 8.3 1 1
+    scatter RG_BAY_STILT 0.031 12 30 1 1
+    scatter RG_REEF_ROCKS 0.031 10 24 1 1
+    p SAILBOAT 0.01 40 160
+    landmark RG_DIVE_DOCK 16 26
+    once 4
+    landmark RG_BAY_STILT 12 18
+    once 4
+    landmark RG_REEF_ROCKS 10 15
+    once 3
 
 place MOSQUITO_COAST | MOSQUITO COAST | NICARAGUA | HAZE | BLUEFIELDS
-    land 6E9A48 62903E 82A452
+    land 7E9848 728C40 94A658
+    verge A8704A
+    water 4A7A70
     hills 1 0 0 0.4
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    fields 0.15 7E9A44 A06A48 A4AC58
+    p GRASS_TUFT 0.35 8 60
+    c B0B058
+    p REEDS 0.1 10 60
+    p PINE 0.05 12 150
+    p PALM 0.05 9 120
+    p BANANA 0.03 9 40
+    p HUT 0.011 10 50
+    scatter RG_STAKE_FENCE 0.098 8 8.4 1 1
+    scatter RG_MISKITO_HOUSE 0.042 11 30 1 1
+    scatter RG_PINE_STAND 0.078 11 60 0.8 1.2
+    scatter RG_PALM_KITCHEN 0.022 11 18 1 1
+    landmark RG_LAGOON_LANDING 14 22
+    once 4
+    landmark RG_MISKITO_HOUSE 11 16
+    once 4
+    landmark RG_PALM_KITCHEN 10 14
+    once 3

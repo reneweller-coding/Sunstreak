@@ -1,0 +1,797 @@
+# Regions of Canada, Jamaica, Honduras and Nicaragua (package Z): village houses, landmarks and what stands at the
+# roadside. Houses face the road with +x. Placed by data/places/96-regions-z-*.txt and data/architecture.txt
+# ("Regions Z").
+
+# ---- Okanagan -----------------------------------------------------------------------------------------------------
+shape RG_ORCHARD_HOUSE
+    # A fruit grower's house on the bench: low, stuccoed or sided, a shallow roof, a wide deck to the lake.
+    box -0.3 0.3 0 3.2 0.3 4.6 8A8478
+    box -0.8 2 0 2.5 1.4 4.2 A
+    gable -0.8 3.4 0 2.5 4.2 1 0.6 B A
+    box 2.3 0.72 0 0.6 0.12 4.6 9A7A58
+    railing 2.85 0.84 -4.6 0 1 9.2 0.9 F0ECE0 14
+    box 1.72 1.85 0 0.03 1.05 0.55 5A4030
+    casements 1.7 1.4 -3.8 0 1 2.8 1.6 2 1 1.1 1.3 F0ECE0 lit 0.4
+    casements 1.7 1.4 1 0 1 2.8 1.6 2 1 1.1 1.3 F0ECE0 lit 0.4
+
+shape RG_FRUIT_BARN
+    # A packing barn with its bins: corrugated red walls, a big door, stacks of wooden fruit bins and a ladder.
+    box -3 -1 0 4 1.2 6 9A9284
+    box -4 2.4 0 3 2.2 4.5 9A3A2E
+    gable -4 4.6 0 3 4.5 1.8 0.4 A0A6AA 9A3A2E
+    box -0.98 1.8 0 0.04 1.6 1.4 F0ECE0
+    box -0.94 1.7 0 0.02 1.5 1.3 5A3028
+    repeat 4 0 0 1.5
+    box 2 0.6 -6 0.6 0.4 0.65 B08A54
+    repeat 3 0 0 1.5
+    box 2 1.45 -5.25 0.6 0.4 0.65 A87E4A
+    repeat 3 0 0 1.5
+    box 2 0.6 2.5 0.6 0.4 0.65 B89460
+    repeat 3 0 0 1.5
+    blob 2 1.1 2.5 0.45 0.2 0.5 E89040 0.5 plain
+    tube 0.6 0 5.6 -0.2 3.4 6 0.05 4 C8C8C8
+    tube 1.4 0 5.6 -0.2 3.4 6 0.05 4 C8C8C8
+    repeat 5 -0.26 0.56 0.07
+    tube 0.4 0.5 5.65 1.15 0.5 5.65 0.03 3 C8C8C8
+
+shape RG_PEACH_STAND
+    # A fruit stand under a striped roof: boxes of peaches, apricots and cherries tipped to the road.
+    box -0.3 0.45 0 0.5 0.45 2 9A7A54
+    repeat 5 0 0 0.8
+    box 0.25 1 -1.6 0.3 0.1 0.34 B08A54
+    repeat 2 0 0 1.6
+    blob 0.25 1.14 -1.6 0.26 0.14 0.3 F09840 0.6 plain
+    repeat 2 0 0 1.6
+    blob 0.25 1.14 -0.8 0.26 0.14 0.3 A82838 0.6 plain
+    blob 0.25 1.14 1.6 0.26 0.14 0.3 F0C040 0.6 plain
+    mirror
+    tube -0.8 0 2 -0.8 2.6 2 0.06 4 7A5A38
+    mirror
+    tube 0.7 0 2 0.7 2.3 2 0.06 4 7A5A38
+    repeat 5 0 0 0.9
+    quad 1.1 2.25 -1.35 1.1 2.25 -2.25 -1.1 2.75 -2.25 -1.1 2.75 -1.35 D8502A
+    repeat 4 0 0 0.9
+    quad 1.1 2.25 -0.45 1.1 2.25 -1.35 -1.1 2.75 -1.35 -1.1 2.75 -0.45 F4F0E4
+    person -1.2 0 0.4 0 stand woman top tshirt 3A8A5A bottom shorts 3A4A6A hat cap F2F0E8
+
+shape RG_ORCHARD_ROW
+    # A short row of pruned fruit trees hung with fruit, a ladder leaning into one.
+    repeat 4 0 0 4
+    tube 0 -0.3 -6 0 1.1 -6 0.14 5 6A4A34
+    repeat 4 0 0 4
+    blob 0 2.1 -6 1.4 1.1 1.5 4A8232 0.4
+    repeat 4 0 0 4
+    blob 0.9 1.9 -6.4 0.22 0.22 0.22 E86830 plain
+    repeat 4 0 0 4
+    blob 1.0 2.4 -5.5 0.22 0.22 0.22 F09030 plain
+    tube 2 0 -2 1 2.6 -2 0.04 3 C8C8C8
+    tube 2 0 -1.4 1 2.6 -1.4 0.04 3 C8C8C8
+
+shape RG_DEER_FENCE
+    # The tall wire fence on round posts that keeps deer out of orchards and vines.
+    repeat 6 0 0 3
+    tube 0 -0.3 -7.5 0 2.4 -7.5 0.08 5 7A6248
+    repeat 5 0 0.5 0
+    tube 0 0.3 -7.5 0 0.3 7.5 0.012 3 9A9A96
+
+# ---- Gaspe --------------------------------------------------------------------------------------------------------
+shape RG_GASPE_HOUSE
+    # A house of the coast: white or bright clapboard, a red roof with a centre gable, white corner boards.
+    box -0.15 0.2 0 2.95 0.2 3.6 7A7A76
+    box -0.3 1.9 0 2.5 1.5 3.4 A
+    gable -0.3 3.4 0 2.5 3.4 2 0.35 B A
+    tri 2.22 3.4 -1.3 2.22 3.4 1.3 2.22 5 0 A
+    quad 2.2 3.35 -1.55 2.75 3.35 -1.55 2.75 5.15 0 0.1 5.15 0 B
+    quad 0.1 5.15 0 2.75 5.15 0 2.75 3.35 1.55 2.2 3.35 1.55 B:0.85
+    box 2.22 1.45 0 0.03 1.05 0.5 B8302A
+    casements 2.2 1.2 -3 0 1 2.1 1.3 1 1 1 1.2 F4F2EA lit 0.4 bar
+    casements 2.2 1.2 0.9 0 1 2.1 1.3 1 1 1 1.2 F4F2EA lit 0.4 bar
+    casements 2.2 3.6 -0.5 0 1 1 0.9 1 1 0.7 0.8 F4F2EA lit 0.3
+    mirror
+    box 2.22 1.9 3.38 0.04 1.5 0.07 F4F2EA
+
+shape RG_PERCE_ROCK
+    # The pierced rock off Perce: a long wall of warm limestone with sheer sides, higher at the seaward end, one arch
+    # through it, green on top and a lone pillar beyond.
+    tbox 0 -1 -22 7 24 0 40 -24 5 21 C8966A
+    tbox 0 -1 -40 6 6 0 30 -38 3 3 BE8E64
+    box 0 20 6.5 4.5 7 5 C8966A
+    arch 0 2 6.5 4.6 11 1.6 8 C8966A
+    tbox 0 -1 20 6 8 0 28 20 4.5 8 C09064
+    tbox 0 -1 40 4 3 0 16 40 2 2 B8885E
+    box 0 40.6 -24 4.4 0.7 19 5A7A3A
+    box 0 27.4 14 4 0.5 13 66843E
+    repeat 5 0 0 8
+    box 5.6 9 -40 0.3 8 0.8 D8AC80
+    blob 3 41.5 -30 1.6 0.6 3 F0F0EC 0.6 plain
+
+shape RG_GASPE_LIGHT
+    # A tall white lighthouse of the headlands with a red lantern, the keeper's house beside it.
+    cyl 0 -2 0 3.3 3.3 2.6 8 8A8478
+    cyl 0 0.6 0 2.9 2 25 8 F4F2EA
+    cyl 0 25.6 0 2.8 2.8 0.4 8 C8302A
+    halo 0 26.9 0 2.6 0.07 12 C8302A
+    cyl 0 26 0 1.7 1.7 2.8 8 FFE9A8 glass
+    cyl 0 28.8 0 2.1 0.3 1.8 8 C8302A
+    casements 2.8 4 -0.5 0 1 1 1.6 1 1 0.8 1.2 C8302A lit 0.3
+    casements 2.45 12 -0.5 0 1 1 1.6 1 1 0.8 1.2 C8302A lit 0.3
+    box -1 1.8 10 2.4 1.6 3 F4F2EA
+    gable -1 3.4 10 2.4 3 1.8 0.3 C8302A F4F2EA
+    casements 1.41 1.2 7.6 0 1 4.8 1.4 2 1 0.9 1.1 C8302A lit 0.4
+
+shape RG_COD_RACKS
+    # Split fish drying on long slatted tables by the shore, stacked traps beside them.
+    repeat 2 0 0 0
+    box 0 0.9 0 1 0.04 3.4 9A8260
+    mirrorx
+    mirror
+    tube 0.9 0 3.2 0.9 0.9 3.2 0.06 4 6A4A30
+    repeat 10 0 0 0.66
+    box 0.4 0.97 -3 0.34 0.02 0.22 E8E0C8
+    repeat 10 0 0 0.66
+    box -0.45 0.97 -2.8 0.34 0.02 0.22 D8CCAC
+    repeat 3 0 0 1
+    box -2.2 0.35 -1 0.45 0.35 0.4 7A6440
+    repeat 2 0 0 1
+    box -2.2 1.05 -0.5 0.45 0.35 0.4 8A7450
+    blob -2.2 1.6 -0.5 0.3 0.2 0.3 E86A20 plain
+
+shape RG_GASPE_BOATS
+    # Fishing boats hauled out on the shingle, painted red, blue and yellow, floats and nets about them.
+    hull -0.5 0 -3.5 0.7 2.6 -0.5 1.3 -3.5 1.2 3 B8302A
+    hull 0 0 3.5 0.7 2.6 0 1.3 3.5 1.2 3 2A5AA8
+    box -0.5 1.9 -4.6 0.75 0.6 0.85 F4F2EA
+    box 0 1.9 2.4 0.75 0.6 0.85 F4F2EA
+    repeat 4 0 0 0.6
+    blob 2 0.25 -1 0.25 0.25 0.25 E88A20 plain
+    blob 2 0.25 1.6 0.8 0.3 0.9 4A6A5A 0.8 plain
+    person 2.4 0 0 180 bend man top shirt E8C820 bottom trousers 2A3A5A hat beanie B8302A
+
+shape RG_WHITE_FENCE
+    # A white board fence along a yard, lupins in front of it.
+    repeat 3 0 0 3.4
+    box 0 0.5 -3.4 0.07 0.55 0.07 F4F2EA
+    box 0 0.85 0 0.04 0.07 3.6 F4F2EA
+    box 0 0.45 0 0.04 0.07 3.6 F4F2EA
+    repeat 7 0 0 1
+    cyl 0.5 0 -3.1 0.22 0.05 0.9 5 7A5AB8
+    repeat 6 0 0 1.1
+    cyl 0.7 0 -2.6 0.2 0.05 0.75 5 D86AA8
+
+# ---- Charlevoix ---------------------------------------------------------------------------------------------------
+shape RG_CHARLEVOIX_HOUSE
+    # A Quebec farmhouse: fieldstone or clapboard walls, a steep roof whose eaves flare out over a long gallery, two
+    # dormers, a chimney at each end.
+    box 0.1 0.45 0 3.35 0.45 4.4 8A8478
+    box -0.4 2.25 0 2.4 1.35 4.2 A
+    tri 2 3.6 4.2 -2.8 3.6 4.2 -0.4 6.9 4.2 A
+    tri -2.8 3.6 -4.2 2 3.6 -4.2 -0.4 6.9 -4.2 A
+    quad -0.4 7 -4.5 -0.4 7 4.5 2.1 3.8 4.5 2.1 3.8 -4.5 B
+    quad 2.1 3.8 -4.5 2.1 3.8 4.5 3.4 3.3 4.5 3.4 3.3 -4.5 B:0.9
+    quad -0.4 7 4.5 -0.4 7 -4.5 -2.9 3.8 -4.5 -2.9 3.8 4.5 B:0.85
+    quad -2.9 3.8 4.5 -2.9 3.8 -4.5 -3.8 3.35 -4.5 -3.8 3.35 4.5 B:0.8
+    mirror
+    box 1.25 4.95 2 0.5 0.5 0.55 A
+    mirror
+    gable 1.2 5.4 2 0.6 0.55 0.6 0.15 B A
+    mirror
+    box 1.77 4.95 2 0.02 0.36 0.36 2E3A46
+    mirror
+    box -0.4 6.9 3.6 0.3 0.8 0.3 7A5A48
+    repeat 5 0 0 2.1
+    tube 3.15 0.9 -4.2 3.15 3.35 -4.2 0.07 4 F4F2EA
+    railing 3.2 0.9 -4.2 0 1 3.5 0.85 F4F2EA 6
+    railing 3.2 0.9 0.7 0 1 3.5 0.85 F4F2EA 6
+    box 2.02 2 0 0.03 1.1 0.55 B8302A
+    casements 2 1.6 -3.6 0 1 2.7 1.5 2 1 0.8 1.2 F4F2EA lit 0.4 shutters B8302A
+    casements 2 1.6 0.9 0 1 2.7 1.5 2 1 0.8 1.2 F4F2EA lit 0.4 shutters B8302A
+
+shape RG_CHARLEVOIX_BARN
+    # A long barn of grey boards with a steep roof, the upper floor reaching out over the stable doors.
+    box -3 -1 0 4 1.2 8 8A8478
+    box -4 1.6 0 2.4 1.4 7 8A8478
+    box -3.4 4.2 0 3.2 1.2 7.4 9A9288
+    gable -3.4 5.4 0 3.2 7.4 3.4 0.4 A83A30 9A9288
+    repeat 4 0 0 3.4
+    box -1.58 1.4 -5.1 0.04 1.2 0.9 A83A30
+    box -0.18 4.2 0 0.04 0.9 0.9 5A4A3A
+    cyl -3.4 8.8 -3 0.5 0.5 0.7 6 A0A6AA
+    cyl -3.4 8.8 3 0.5 0.5 0.7 6 A0A6AA
+    repeat 3 0 0 0.9
+    cyl 1.2 0 3 0.55 0.55 1 8 C8A858
+
+shape RG_ZIGZAG_FENCE
+    # A fence of split cedar rails laid in a zigzag.
+    repeat 3 0 0 4.4
+    tube 0.5 0.35 -6.6 -0.5 0.35 -4.4 0.07 4 8A8070
+    repeat 3 0 0 4.4
+    tube 0.5 0.75 -6.6 -0.5 0.75 -4.4 0.07 4 948A78
+    repeat 3 0 0 4.4
+    tube 0.5 1.1 -6.6 -0.5 1.1 -4.4 0.07 4 8A8070
+    repeat 3 0 0 4.4
+    tube -0.5 0.55 -4.4 0.5 0.55 -2.2 0.07 4 948A78
+    repeat 3 0 0 4.4
+    tube -0.5 0.95 -4.4 0.5 0.95 -2.2 0.07 4 8A8070
+    repeat 6 0 0 2.2
+    tube 0 -0.2 -6.6 0 1.3 -4.6 0.06 4 7A7264
+
+shape RG_BREAD_OVEN
+    # An outdoor bread oven of clay under its little shingled roof, loaves on a bench beside it.
+    box 0 0.45 0 0.9 0.45 1.1 8A8478
+    dome 0 0.9 0 0.95 0.85 C89A74
+    box 0.93 1.15 0 0.03 0.28 0.32 2A1E16
+    mirrorx
+    mirror
+    tube 1.2 0 1.4 1.2 2.2 1.4 0.07 4 6A4A30
+    gable 0 2.2 0 1.4 1.7 0.8 0.3 7A5A40 6A4A30
+    box 0 0.55 2.6 0.35 0.05 0.8 9A7A54
+    repeat 4 0 0 0.35
+    blob 0 0.7 2.05 0.18 0.12 0.14 C88A40 plain
+    person 1.4 0 1 180 stand woman top shirt F2F0E8 bottom skirt 2A3A6A apron F4F2EA
+
+shape RG_BAIE_SCHOONER
+    # An old wooden river schooner, the goelette, pulled up as a monument on the shore.
+    box 0 -0.8 0 2 1 7 8A8478
+    hull 0 0.2 0 1.6 7 0 2.8 0 2.4 8 F4F2EA
+    box 0 2.85 -0.2 2.2 0.08 6.5 8A5A38
+    box 0 3.5 -4.5 1.2 0.7 1.4 B8302A
+    tube 0 2.8 2.5 0 12 2.5 0.14 6 7A5A38
+    tube 0 2.8 -1.5 0 10 -1.5 0.12 6 7A5A38
+    tube 0 4.2 2.4 0 3.6 -1 0.07 4 7A5A38
+    tube 0 3 7 0 5 10.5 0.09 4 7A5A38
+
+# ---- Muskoka ------------------------------------------------------------------------------------------------------
+shape RG_MUSKOKA_COTTAGE
+    # A summer cottage in the pines: dark stained boards or green paint, white trim, a screened porch on a stone base.
+    box -0.15 0.35 0 3.2 0.35 4.2 A08078
+    box -0.9 2.1 0 2.3 1.4 4 A
+    gable -0.9 3.5 0 2.3 4 1.8 0.6 B A
+    box 2 1.25 0 0.65 0.55 4 A
+    hip 2 3.05 0 0.75 4.1 0.6 0.25 B
+    repeat 9 0 0 1
+    tube 2.66 1.8 -4 2.66 3.05 -4 0.05 4 F4F2EA
+    box 2.66 1.82 0 0.03 0.05 4 F4F2EA
+    box 2.68 1.3 0 0.02 0.55 0.45 F4F2EA
+    casements 1.41 1.9 -3.4 0 1 6.8 1 4 1 0.9 0.9 F4F2EA lit 0.4
+    box -1.6 4.9 2.6 0.3 1.1 0.3 9A7A70
+
+shape RG_BOATHOUSE
+    # A boathouse on the lake: two slips with open mouths, a shingled upper room with a deck and a flagless rail, a
+    # varnished launch half in its shade.
+    home place:MUSKOKA | 0.008 8 40 | shore
+    box -4 0.45 0 3.4 0.12 6 9A7A54
+    mirror
+    box -4 2 5.6 3 1.45 0.25 6A4A36
+    box -4 2 0 3 1.45 0.2 6A4A36
+    box -6.9 2 0 0.12 1.45 5.8 6A4A36
+    box -4 3.55 0 3.5 0.12 6.3 F4F2EA
+    box -4.6 4.8 0 2.2 1.15 4.6 3A6A4A
+    hip -4.6 6.02 0 2.2 4.6 1.6 0.5 7A3A30
+    casements -2.4 4.2 -4 0 1 8 1.1 5 1 1 1 F4F2EA lit 0.5
+    railing -0.55 3.65 -6.3 0 1 12.6 0.9 F4F2EA 16
+    hull -0.5 0 -3 0.4 3 -0.5 0.8 -3 0.9 3.4 8A3A1A
+    box -0.5 0.85 -3.6 0.8 0.03 2.2 A85A2A
+    box -0.5 1.05 -2.4 0.55 0.18 0.04 C8E0E8 glass
+
+shape RG_GRANITE
+    # Rounded pink granite of the Shield rising from the water, a leaning white pine rooted in a crack and two birches.
+    blob -2 0.4 -4 5 3 7 B8877A 0.45 plain
+    blob 0.5 0 4 3.6 2 5 AA7C72 0.5 plain
+    blob -4 1.4 3 4 3.2 4 C09488 0.4 plain
+    tube -3 2 -3 -1.4 13 -2 0.3 6 5A4A40
+    blob -1.8 9 -1.2 2.6 0.7 2.6 2E5436 0.6
+    blob -0.8 11 -3 2.2 0.6 2.8 2A4E32 0.6
+    blob -1.2 13.4 -1.8 1.8 0.8 1.8 325A38 0.6
+    tube -4 3 3 -4.4 8.5 3.4 0.13 5 E8E4DC
+    tube -3.4 3 3.6 -2.6 7.6 4.4 0.11 5 E8E4DC
+    blob -4.4 8.8 3.4 1.5 1.6 1.5 7AA848 0.6
+    blob -2.6 8 4.4 1.2 1.3 1.2 86B050 0.6
+
+shape RG_DOCK_CHAIRS
+    # A plank dock with two sloped wooden chairs looking over the water, a canoe tied alongside.
+    box -1.5 0.04 0 3.4 0.06 5 3A6A7A water
+    box 0 0.35 0 2.4 0.08 1.2 9A8264
+    mirrorx
+    mirror
+    tube 2.2 -0.4 1.1 2.2 0.55 1.1 0.09 5 6A4A30
+    repeat 2 0 0 1
+    box -1.4 0.72 -0.5 0.35 0.04 0.3 D8382A
+    repeat 2 0 0 1
+    quad -1.9 1.45 -0.8 -1.9 1.45 -0.2 -1.7 0.7 -0.2 -1.7 0.7 -0.8 D8382A
+    repeat 2 0 0 1
+    box -1.4 0.95 -0.83 0.4 0.03 0.07 C8302A
+    repeat 2 0 0 1
+    box -1.15 0.55 -0.5 0.04 0.17 0.28 C8302A
+    hull 0.4 -0.1 2.2 0.1 2 0.4 0.4 2.2 0.4 2.4 2A6A4A
+
+shape RG_STUMP_MAILBOXES
+    # Lane signs and mailboxes where a cottage road leaves the highway.
+    tube 0 -0.2 0 0 2.6 0 0.08 5 6A4A30
+    repeat 5 0 0.34 0
+    box 0.06 1.1 0 0.03 0.13 0.75 F0E8D0
+    repeat 5 0 0.34 0
+    box 0.1 1.1 0.1 0.01 0.035 0.45 2E4A36
+    repeat 2 0 0 0.7
+    box 0 0.55 1.4 0.05 0.55 0.05 6A4A30
+    repeat 2 0 0 0.7
+    box 0 1.22 1.4 0.3 0.16 0.18 2A5A4A
+
+# ---- Haida Gwaii --------------------------------------------------------------------------------------------------
+shape RG_HAIDA_LONGHOUSE
+    # A Haida longhouse of red cedar planks: a broad low gable towards the road, heavy corner posts and roof beams
+    # standing out, an oval doorway and a plain formline frame in black and red.
+    box -1 0.15 0 4.6 0.15 4.8 6A5A44
+    box -1 1.7 0 3.8 1.45 4.4 9A6A48
+    repeat 9 0 0 1.05
+    box 2.82 1.7 -4.2 0.015 1.45 0.03 7A5238
+    tri 2.8 3.15 -4.4 2.8 3.15 4.4 2.8 4.8 0 9A6A48
+    tri -4.8 3.15 4.4 -4.8 3.15 -4.4 -4.8 4.8 0 9A6A48
+    quad -5.2 3.1 -4.8 3.2 3.1 -4.8 3.2 4.95 0 -5.2 4.95 0 7A6A54
+    quad -5.2 4.95 0 3.2 4.95 0 3.2 3.1 4.8 -5.2 3.1 4.8 6A5C48
+    mirror
+    cyl 2.9 0 4.4 0.3 0.3 3.4 6 8A5A3C
+    tube 3.4 4.85 0 -5.3 4.85 0 0.2 6 8A5A3C
+    blob 2.84 1.2 0 0.03 0.95 0.55 1E1814 plain
+    box 2.84 2.55 0 0.02 0.14 2.3 1E1A18
+    box 2.85 3.2 0 0.02 0.18 1.5 A8382A
+    mirror
+    box 2.85 1.9 2.2 0.02 0.55 0.14 1E1A18
+    mirror
+    blob 2.86 3.75 0.9 0.02 0.24 0.45 1E1A18 plain
+    mirror
+    blob 2.88 3.75 0.9 0.02 0.1 0.2 A8382A plain
+
+shape RG_HAIDA_POLE
+    # A monumental pole of red cedar, kept as a plain outline: stacked rounded figures marked by bands of black, red
+    # and blue-green, a watcher's beak at the top.
+    cyl 0 -1 0 0.75 0.55 13 8 8A6248
+    repeat 4 0 2.8 0
+    cyl 0 1.6 0 0.8 0.76 0.22 8 1E1A18
+    repeat 4 0 2.8 0
+    box 0.68 2.5 0 0.12 0.28 0.3 A8382A
+    repeat 4 0 2.8 0
+    box 0.72 3.1 0.24 0.06 0.16 0.16 2A6A6A
+    repeat 4 0 2.8 0
+    box 0.72 3.1 -0.24 0.06 0.16 0.16 2A6A6A
+    tbox 0.7 10.8 0 0.4 0.22 1.5 10.4 0 0.1 0.12 D8A030
+    box 0 9 1.1 0.14 0.4 0.55 7A5238
+    box 0 9 -1.1 0.14 0.4 0.55 7A5238
+    cyl 0 12 0 0.45 0.45 0.9 8 1E1A18
+
+shape RG_GIANT_CEDAR
+    # An ancient red cedar with a fluted foot, a forked dead top and moss on every bough; ferns about it.
+    cyl 0 -2 0 2.6 1.5 9 9 7A5844
+    cyl 0 6.6 0 1.5 0.9 14 9 84604A
+    ring 6 1.6 0
+    tri 0 -0.3 0 2.4 -0.3 0 0 4.5 0 6A4A38
+    tube 0 19 0 1.4 30 0.6 0.35 5 B8B0A0
+    tube 0 18 0 -1.6 27 -0.8 0.3 5 ACA494
+    blob 0 17 0 6 2.6 6 33583A 0.6
+    blob 1.6 22 -1 4.2 2 4.2 3A6040 0.6
+    blob -1.4 12 1.4 5.4 2.2 5.4 2E5034 0.6
+    repeat 7 0 0 1.2
+    tube 3.4 12.6 -3.6 3.4 9.6 -3.6 0.08 3 8AA050
+    ring 5 3.6 20
+    blob 0 0.4 0 0.9 0.6 0.9 4A8A34 0.8
+
+shape RG_MOSSY_LOG
+    # A fallen trunk gone soft and green, young trees growing along it.
+    tube 0 0.7 -5 0 0.6 5 0.75 8 6A503A
+    repeat 6 0 0 1.7
+    blob 0 1.25 -4.3 0.7 0.35 0.9 6A8A34 0.6 plain
+    repeat 3 0 0 3
+    spire 0 1.3 -3 0.5 1.9 6 3A6A3A
+    blob 0.9 0.25 -1 0.5 0.4 0.6 4A8A34 0.8
+    blob 0.8 0.25 3 0.45 0.4 0.55 529038 0.8
+
+shape RG_HAIDA_CANOE
+    # A long dugout of cedar with high bow and stern, a band painted along it, resting on blocks at the shore.
+    repeat 2 0 0 5
+    box 0 0.15 -2.5 0.8 0.3 0.3 6A503A
+    hull 0 0.4 0 0.5 4.4 0 1.15 0 0.85 5 2A2220
+    box 0 1.17 0 0.6 0.03 4 9A6A48
+    mirrorx
+    box 0.83 0.98 0 0.02 0.08 3.6 A8382A
+    tube 0 1.0 4.6 0 2.0 6 0.18 5 2A2220
+    tube 0 1.0 -4.4 0 1.6 -5.2 0.18 5 2A2220
+
+# ---- Alberta Badlands ---------------------------------------------------------------------------------------------
+shape RG_PRAIRIE_HOUSE
+    # A prairie farmhouse: two plain storeys in white or pale colours, a hipped roof with a dormer, a front porch.
+    box 0.1 0.2 0 3.3 0.2 3.6 8A8478
+    box -0.6 2.7 0 2.5 2.3 3.4 A
+    hip -0.6 5 0 2.5 3.4 1.8 0.4 B
+    box 1.6 5.8 0 0.5 0.45 0.7 A
+    gable 1.55 6.25 0 0.65 0.7 0.55 0.15 B A
+    hip 2.5 2.75 0 0.7 3.4 0.6 0.2 B
+    repeat 3 0 0 3
+    tube 3 0.4 -3 3 2.75 -3 0.07 4 F4F2EA
+    box 1.92 1.45 0 0.03 1.05 0.5 6A4A36
+    casements 1.9 1.1 -3 0 1 2.1 1.4 1 1 1.1 1.2 F4F2EA lit 0.4
+    casements 1.9 1.1 0.9 0 1 2.1 1.4 1 1 1.1 1.2 F4F2EA lit 0.4
+    casements 1.9 3.4 -3 0 1 6 1.3 3 1 0.9 1.1 F4F2EA lit 0.3
+
+shape RG_ELEVATOR
+    # A wooden country grain elevator: a tall board-sided house with the narrower cupola on top, the driveway shed
+    # and the flat annex, painted so it can be read for miles.
+    box 0 -1 0 5 1.2 14 8A8478
+    box 0 9 0 3.6 9 4.4 A8382E
+    gable 0 18 0 3.6 4.4 1.8 0.3 6A6A6E A8382E
+    box 0 21.4 0 1.7 1.8 4 A8382E
+    gable 0 23.2 0 1.7 4 1.2 0.2 6A6A6E A8382E
+    box 0 2.6 6.6 3.2 2.6 2.2 A8382E
+    gable 0 5.2 6.6 3.2 2.2 1.4 0.3 6A6A6E A8382E
+    box 0 6 -9.6 3 6 5.2 C8C4B8
+    gable 0 12 -9.6 3 5.2 1.4 0.3 6A6A6E C8C4B8
+    box 3.62 13 0 0.03 1.1 3.6 F4F2EA
+    mirror
+    box 3.62 9 3.2 0.02 9 0.12 F4F2EA
+    casements 3.6 15.6 -2.4 0 1 4.8 1 3 1 0.6 0.7 F4F2EA lit 0.2
+    casements 1.71 20.8 -2.8 0 1 5.6 1.2 3 1 0.6 0.8 F4F2EA lit 0.2
+    box 3.22 1.6 6.6 0.03 1.5 1.3 3A2A20
+
+shape RG_HOODOO_GROUP
+    # Hoodoos of the valley: pillars of banded soft stone, each under its wider cap of harder sandstone, before a
+    # striped bluff.
+    box -12 1.5 0 7 3 18 9A8468
+    box -13 6 0 6 1.6 16 C8AC80
+    box -14 8.8 0 5 1.2 14 6A5A4A
+    box -15 11.6 0 4 1.8 12 B89A70
+    box -16 14 0 3 0.8 10 A88C62
+    cyl 0 -1 -6 1.7 1 4.6 8 B89C74
+    cyl 0 1.4 -6 1.45 1.3 0.6 8 7A6650
+    blob 0 4.3 -6 2 0.8 2.2 E0CCA4 0.3 plain
+    cyl 1 -1 0 2 1.1 6.4 8 C0A47C
+    cyl 1 2.4 0 1.55 1.4 0.7 8 7A6650
+    blob 1 6 0 2.3 0.9 2.3 E4D2AC 0.3 plain
+    cyl -0.6 -1 5.6 1.4 0.8 3.4 8 B09470
+    blob -0.6 2.9 5.6 1.6 0.7 1.7 D8C49C 0.3 plain
+    cyl -2 -1 10 2.4 0.7 3 8 A88A68
+    blob 4 0.2 4 1.4 0.6 1.6 B8A078 0.7 plain
+
+shape RG_STRIPED_BUTTE
+    # A bare bluff of the badlands: bands of buff, rust, grey and coal-dark beds stepping back to a rounded top, gullies
+    # down its face.
+    cyl 0 -2 0 20 17 6 12 B89C70
+    cyl 0 4 0 16.5 14.5 2 12 5A4E44
+    cyl 0 6 0 14.5 12.5 4 12 C8AC80
+    cyl 0 10 0 12.5 11.5 1.4 12 A86A48
+    cyl 0 11.4 0 11 8 4.6 12 BCA880
+    cyl 0 16 0 8 6.5 1.2 12 6A5E52
+    cyl 0 17.2 0 6.5 3 3 12 C8B48C
+    ring 9 18 8
+    tube 0 0 0 -7 13 0 0.9 5 9A845E
+
+shape RG_PUMPJACK_PAIR
+    # A pumpjack at work beside its tank, fenced off in the field.
+    box 0 0.1 0 2.2 0.1 4.4 8A8478
+    tube 0 0 -1.2 0 3 0 0.14 5 3A3A3E
+    tube 0 0 1.2 0 3 0 0.14 5 3A3A3E
+    box 0 0.7 -2.6 0.6 0.55 0.7 2A5A4A
+    part nod 0 3.05 0 1 0 0 14 3.6
+    box 0 3.15 0.2 0.14 0.16 2.6 2E2E32
+    box 0 2.9 3 0.2 0.7 0.3 C8302A
+    box 0 3 -2.4 0.45 0.5 0.45 4A4A50
+    end
+    tube 0 2.4 3.05 0 0.3 3.05 0.03 3 B8B8B8
+    cyl -3.5 0 -2 1.5 1.5 3 10 B8B4A8
+    mirrorx
+    mirror
+    tube 2.6 0 4.8 2.6 1.2 4.8 0.05 4 9A8A6A
+    railing 2.6 0.2 -4.8 0 1 9.6 1 9A8A6A 7
+
+shape RG_SAGE_FENCE
+    # A barbed wire fence on weathered posts with tumbleweed against it.
+    repeat 5 0 0 3.6
+    tube 0 -0.3 -7.2 0 1.3 -7.2 0.09 5 8A7A64
+    repeat 3 0 0.36 0
+    tube 0 0.4 -7.2 0 0.4 7.2 0.012 3 8A8A84
+    blob 0.4 0.4 -2 0.5 0.4 0.5 A89868 0.9 plain
+    blob 0.5 0.3 4 0.4 0.3 0.4 B0A070 0.9 plain
+    blob -0.6 0.35 1 0.7 0.45 0.8 8A9270 0.8 plain
+
+shape RG_BALE_STACK
+    # Big round bales left in a row by the field gate.
+    repeat 5 0 0 1.7
+    tube 0 0.8 -4.1 0 0.8 -2.7 0.8 9 C8B060
+    repeat 5 0 0 1.7
+    tube 0 0.8 -2.72 0 0.8 -2.66 0.5 9 A8904A
+
+# ---- Niagara Vineyards --------------------------------------------------------------------------------------------
+shape RG_NIAGARA_HOUSE
+    # An old farmhouse of the fruit belt: red brick with a centre gable and white trim, a porch on turned posts.
+    box 0.05 0.25 0 3.25 0.25 4.2 8A8478
+    box -0.6 2.6 0 2.5 2.1 4 A
+    gable -0.6 4.7 0 2.5 4 1.7 0.35 B A
+    tri 1.92 4.7 -1.5 1.92 4.7 1.5 1.92 6.3 0 A
+    quad 1.9 4.65 -1.7 2.35 4.65 -1.7 2.35 6.45 0 -0.3 6.45 0 B
+    quad -0.3 6.45 0 2.35 6.45 0 2.35 4.65 1.7 1.9 4.65 1.7 B:0.85
+    quad 3.3 2.7 4.1 3.3 2.7 -4.1 1.9 3.25 -4.1 1.9 3.25 4.1 B:0.9
+    repeat 4 0 0 2.66
+    tube 3.1 0.5 -4 3.1 2.75 -4 0.06 4 F4F2EA
+    box 1.92 1.6 0 0.03 1.1 0.55 F4F2EA
+    casements 1.9 1.1 -3.5 0 1 2.6 1.4 2 1 0.8 1.3 F4F2EA lit 0.4 head F4F2EA
+    casements 1.9 1.1 0.9 0 1 2.6 1.4 2 1 0.8 1.3 F4F2EA lit 0.4 head F4F2EA
+    casements 1.9 3.3 -3.5 0 1 7 1.2 4 1 0.8 1.1 F4F2EA lit 0.3 head F4F2EA
+
+shape RG_WINERY_BARN
+    # A winery in a great red barn with a gambrel roof, barrels before its wide doors.
+    box -3 -1 0 5 1.2 9 9A9284
+    box -4 2.6 0 3.4 2.4 7 9A2E28
+    quad -0.4 4.9 -7.3 -0.4 4.9 7.3 -2 7.6 7.3 -2 7.6 -7.3 4A4E54
+    quad -2 7.6 -7.3 -2 7.6 7.3 -4 8.6 7.3 -4 8.6 -7.3 565A60
+    quad -4 8.6 -7.3 -4 8.6 7.3 -6 7.6 7.3 -6 7.6 -7.3 4A4E54
+    quad -6 7.6 -7.3 -6 7.6 7.3 -7.6 4.9 7.3 -7.6 4.9 -7.3 565A60
+    mirror
+    tri -0.6 5 7 -7.4 5 7 -4 8.5 7 9A2E28
+    mirror
+    quad -0.6 5 7 -2 7.5 7 -4 8.5 7 -4 5 7 9A2E28
+    box -0.57 1.9 0 0.04 1.7 1.8 F4F2EA
+    box -0.53 1.8 0 0.02 1.55 1.65 6A2420
+    casements -0.6 2 -6.2 0 1 3.6 1.4 2 1 1 1.1 F4F2EA lit 0.4
+    casements -0.6 2 2.6 0 1 3.6 1.4 2 1 1 1.1 F4F2EA lit 0.4
+    cyl -4 8.5 0 0.6 0.6 1.1 6 F4F2EA
+    spire -4 9.6 0 0.8 1 6 4A4E54
+    repeat 3 0 0 1.3
+    cyl 1 0 2.8 0.55 0.55 1.1 9 7A4A2A
+    repeat 3 0 0 1.3
+    cyl 1 0.5 2.8 0.57 0.57 0.1 9 3A3A3E
+
+shape RG_GRAPE_ARBOR
+    # The end of the vine rows at the road: tall end posts, wires hung with leaves and blue grapes, a rose bush at
+    # each row's head.
+    repeat 4 0 0 2.8
+    tube 0 -0.2 -4.2 0 1.6 -4.2 0.09 5 8A6A48
+    repeat 4 0 0 2.8
+    box -2.6 1.1 -4.2 2.4 0.3 0.28 4E8432
+    repeat 4 0 0 2.8
+    tube -5 -0.2 -4.2 -5 1.5 -4.2 0.07 4 8A6A48
+    repeat 4 0 0 2.8
+    blob -1.4 0.85 -3.9 0.18 0.22 0.1 3A2A5A plain
+    repeat 4 0 0 2.8
+    blob -2.8 0.85 -3.9 0.18 0.22 0.1 46306A plain
+    repeat 4 0 0 2.8
+    blob 0.45 0.45 -4.2 0.38 0.4 0.38 3E7A34 0.6
+    repeat 4 0 0 2.8
+    blob 0.6 0.7 -4.2 0.18 0.18 0.18 D8304A plain
+
+shape RG_BASKET_STAND
+    # A farm stand with fruit in wooden baskets on a hay wagon.
+    box 0 0.8 0 0.9 0.08 2.2 8A6A48
+    mirrorx
+    mirror
+    wheel 0.95 0.45 1.6 0.45 6A4A30
+    repeat 5 0 0 0.85
+    cyl 0.35 0.9 -1.7 0.28 0.36 0.35 8 C8A060
+    repeat 5 0 0 0.85
+    blob 0.35 1.28 -1.7 0.33 0.15 0.33 F0903A 0.6 plain
+    repeat 4 0 0 0.85
+    cyl -0.45 0.9 -1.3 0.28 0.36 0.35 8 C8A060
+    repeat 4 0 0 0.85
+    blob -0.45 1.28 -1.3 0.33 0.15 0.33 5A2A6A 0.7 plain
+    tube 0 0.6 2.2 0 0.2 3.6 0.06 4 6A4A30
+    text 0.92 0.45 0 0.3 F4F2EA FRESH PEACHES
+
+# ---- Cockpit Country ----------------------------------------------------------------------------------------------
+shape RG_JAMAICA_COTTAGE
+    # A country house of Trelawny: block or board walls painted bright, a zinc roof, a veranda with a painted rail,
+    # louvred windows, a water drum at the corner.
+    box 0 0.3 0 3.1 0.3 3.6 8A8478
+    box -0.7 1.95 0 2.2 1.35 3.4 A
+    box -0.7 0.95 0 2.23 0.35 3.43 A:0.7
+    gable -0.7 3.3 0 2.2 3.4 1.2 0.45 B A
+    quad 3.1 2.7 3.6 3.1 2.7 -3.6 1.5 3.25 -3.6 1.5 3.25 3.6 B:0.85
+    repeat 4 0 0 2.3
+    tube 2.9 0.6 -3.45 2.9 2.75 -3.45 0.06 4 F4F2EA
+    railing 2.95 0.6 -3.45 0 1 2.7 0.85 F4F2EA 7
+    railing 2.95 0.6 0.75 0 1 2.7 0.85 F4F2EA 7
+    box 1.52 1.65 0 0.03 1.05 0.5 7A4A2A
+    casements 1.5 1.4 -3 0 1 2.1 1.3 1 1 1 1.1 F4F2EA lit 0.4 bar
+    casements 1.5 1.4 0.9 0 1 2.1 1.3 1 1 1 1.1 F4F2EA lit 0.4 bar
+    cyl 1 0.6 -3.9 0.4 0.4 1 9 2A5AA8
+
+shape RG_COCKPIT_HILLS
+    # The cockpits: steep round-topped limestone hills packed close, each furred with forest, pale rock showing where
+    # it is too steep to hold any.
+    dome 0 -3 -30 20 30 2E6A2C
+    dome -8 -3 2 24 40 35742E
+    dome 2 -3 34 19 27 3C7E30
+    dome -30 -3 -16 22 36 2A5E30
+    dome -30 -3 22 20 32 2E6432
+    blob 10 14 -36 3 6 5 C8C4B0 0.6 plain
+    blob 12 17 4 3 7 4 BCB8A4 0.6 plain
+    blob -6 36 2 8 4 8 3A7A30 0.6
+    blob 2 24 34 7 3.5 7 448232 0.6
+    blob 0 27 -30 7 3.5 7 367030 0.6
+
+shape RG_YAM_HILL
+    # A yam piece: rows of red earth mounds, each vine climbing its own tall stick, the farmer among them.
+    repeat 5 0 0 1.8
+    spire 0 0 -3.6 0.75 0.7 7 9A4A2E
+    repeat 5 0 0 1.8
+    tube 0 0.3 -3.6 0.1 4 -3.55 0.06 4 7A6248
+    repeat 5 0 0 1.8
+    blob 0.05 2.2 -3.6 0.32 1.3 0.32 5A9A34 0.6 leafy
+    repeat 4 0 0 1.8
+    spire -1.8 0 -2.7 0.75 0.7 7 9A4A2E
+    repeat 4 0 0 1.8
+    tube -1.8 0.3 -2.7 -1.7 4.2 -2.65 0.06 4 7A6248
+    repeat 4 0 0 1.8
+    blob -1.75 2.5 -2.7 0.3 1.4 0.3 4E8E30 0.6 leafy
+    person 1.2 0 1 180 bend man top tshirt E8C820 bottom trousers 3A4A6A hat straw D8C890 carry tool
+
+shape RG_JERK_STAND
+    # A roadside pan: a steel drum grill smoking under a little zinc shade, a board of fruit beside it.
+    tube 0 0.95 -1 0 0.95 0.2 0.38 10 2A2A2C
+    mirrorx
+    tube 0.3 0 -0.8 0.3 0.8 -0.8 0.04 3 3A3A3E
+    mirrorx
+    tube 0.3 0 0 0.3 0.8 0 0.04 3 3A3A3E
+    tube -0.2 1.3 -0.8 -0.2 2 -0.8 0.09 6 3A3A3E
+    mirror
+    tube -0.9 0 1.6 -0.9 2.4 1.6 0.06 4 1E7A3A
+    quad 0.9 2.25 1.8 0.9 2.25 -1.6 -1.3 2.6 -1.6 -1.3 2.6 1.8 A0A6AA
+    box -0.1 0.75 1.2 0.35 0.04 0.55 E8C820
+    repeat 4 0 0 0.27
+    blob -0.1 0.92 0.8 0.14 0.13 0.14 E89828 0.2 plain
+    person -0.7 0 -0.5 0 stand man top tshirt 1E7A3A bottom shorts 3A4A6A hat cap E8C820
+
+shape RG_STONE_YARD
+    # A yard wall of white limestone lumps with red ti plants over it.
+    repeat 10 0 0 0.7
+    blob 0 0.3 -3.2 0.38 0.38 0.42 D8D4C4 0.8 plain
+    repeat 9 0 0 0.7
+    blob 0 0.75 -2.85 0.32 0.26 0.36 C8C4B4 0.8 plain
+    repeat 4 0 0 2
+    tube -0.7 0 -3 -0.7 1.7 -3 0.04 4 6A5038
+    repeat 4 0 0 2
+    blob -0.7 1.9 -3 0.45 0.5 0.45 B82A4A 0.8 leafy
+
+# ---- Bay Islands --------------------------------------------------------------------------------------------------
+shape RG_BAY_STILT
+    # An island house high on posts: painted clapboard, a tin gable, a wide veranda with fretwork rails and a stair
+    # from the ground.
+    repeat 4 0 0 2.4
+    cyl 2.6 -0.6 -3.6 0.14 0.14 2.8 6 7A6A58
+    repeat 4 0 0 2.4
+    cyl -2.4 -0.6 -3.6 0.14 0.14 2.8 6 7A6A58
+    box 0.3 2.28 0 2.8 0.09 4 9A8468
+    box -0.4 3.75 0 1.9 1.4 3.7 A
+    gable -0.4 5.15 0 1.9 3.7 1.4 0.45 B A
+    quad 3.2 4.45 4 3.2 4.45 -4 1.5 5 -4 1.5 5 4 B:0.85
+    repeat 4 0 0 2.6
+    tube 3 2.3 -3.9 3 4.5 -3.9 0.06 4 F4F2EA
+    railing 3.05 2.35 -3.9 0 1 7.8 0.85 F4F2EA 16
+    box 1.52 3.4 0 0.03 0.95 0.45 F4F2EA
+    casements 1.5 3 -3.3 0 1 2.4 1.4 1 1 1.1 1.2 F4F2EA lit 0.4 shutters F4F2EA
+    casements 1.5 3 0.9 0 1 2.4 1.4 1 1 1.1 1.2 F4F2EA lit 0.4 shutters F4F2EA
+    quad 3.1 2.35 4.1 3.9 2.35 4.1 3.9 0 6.6 3.1 0 6.6 8A7458
+
+shape RG_DIVE_DOCK
+    # A wooden dock over clear water with a thatched end, tanks in a rack and two skiffs.
+    box -2 0.04 0 9 0.06 13 38C0BC water
+    box -2 0.9 0 6 0.09 1.3 9A8264
+    repeat 5 0 0 0
+    box -2 0.9 0 6 0.09 1.3 9A8264
+    repeat 6 2.3 0 0
+    tube -7.8 -0.6 1.2 -7.8 0.95 1.2 0.1 5 6A5A48
+    repeat 6 2.3 0 0
+    tube -7.8 -0.6 -1.2 -7.8 0.95 -1.2 0.1 5 6A5A48
+    box -8 0.92 0 2 0.1 3 9A8264
+    mirror
+    mirrorx
+    tube 1.6 1 2.4 1.6 3.2 2.4 0.07 4 6A4A30
+    hip -8 3.2 0 2 3 1.3 0.4 A89050
+    repeat 8 0.3 0 0
+    cyl -3.5 0.99 -1 0.11 0.11 0.65 7 E8C020
+    hull -3 0 3.5 0.4 2.4 -3 0.8 3.5 0.9 2.8 F4F4F0
+    hull -1 0 -3.5 0.4 2.4 -1 0.8 -3.5 0.9 2.8 2A7AC8
+    person -5 0.99 0.4 0 stand man top tshirt E87820 bottom shorts 2A2A30
+
+shape RG_REEF_ROCKS
+    # Old reef rock at the water's edge, sea grapes over it and a conch shell heap.
+    blob 0 0 -3 2 0.9 2.6 8A8272 0.85 plain
+    blob 1 0 2 1.4 0.7 1.8 9A9282 0.85 plain
+    blob -1.4 1.2 0 2 1.3 2.4 4A8A40 0.5
+    repeat 6 0 0 0.45
+    blob 1.8 0.18 -0.8 0.24 0.18 0.2 F0C0A8 0.5 plain
+    repeat 5 0 0 0.45
+    blob 1.8 0.42 -0.55 0.24 0.18 0.2 E8A890 0.5 plain
+
+shape RG_PICKET_BAY
+    # A low picket fence painted turquoise with hibiscus behind it.
+    repeat 17 0 0 0.42
+    box 0 0.45 -3.4 0.02 0.45 0.06 38B0C0
+    box 0 0.6 0 0.02 0.04 3.5 F4F2EA
+    repeat 4 0 0 2
+    blob -0.6 0.8 -3 0.7 0.8 0.75 3E8434 0.5
+    repeat 4 0 0 2
+    blob -0.2 1.3 -2.8 0.22 0.22 0.22 E8304A 0.7 leafy
+
+# ---- Mosquito Coast -----------------------------------------------------------------------------------------------
+shape RG_MISKITO_HOUSE
+    # A Miskito house on tall posts over the wet ground: unpainted or faded boards, a steep palm thatch, a ladder to
+    # the door.
+    repeat 3 0 0 3
+    cyl 2 -0.6 -3 0.13 0.13 2.2 6 6A5A48
+    repeat 3 0 0 3
+    cyl -2 -0.6 -3 0.13 0.13 2.2 6 6A5A48
+    box 0 1.68 0 2.5 0.08 3.5 8A745C
+    box -0.4 2.9 0 1.8 1.15 3.2 A
+    gable -0.4 4.05 0 2.1 3.5 2.2 0.35 B A
+    box 1.42 2.55 0 0.02 0.8 0.45 2E2016
+    casements 1.4 2.5 -2.7 0 1 1.7 1 1 1 0.75 0.75 6A4A30 lit 0.3 shutters 6A4A30
+    casements 1.4 2.5 1 0 1 1.7 1 1 1 0.75 0.75 6A4A30 lit 0.3 shutters 6A4A30
+    tube 3.5 0 -0.4 2.5 1.72 -0.4 0.05 4 7A5A3C
+    tube 3.5 0 0.4 2.5 1.72 0.4 0.05 4 7A5A3C
+    repeat 4 -0.22 0.38 0
+    tube 3.28 0.35 -0.4 3.28 0.35 0.4 0.035 3 7A5A3C
+    tube 2.3 2.6 -3.4 2.3 2.6 -0.9 0.012 3 D8D0C0
+    box 2.3 2.3 -2.4 0.012 0.3 0.3 C83A5A
+    box 2.3 2.3 -1.5 0.012 0.3 0.25 2A6AB8
+
+shape RG_LAGOON_LANDING
+    # A landing on the lagoon: dugouts drawn up, a plank walk on stakes, nets hung to dry, a woman with her catch.
+    box -5 0.03 0 7 0.05 12 4A7A70 water
+    box -1 0.5 4 4 0.07 0.6 8A745C
+    repeat 5 2 0 0
+    tube -5 -0.4 4.6 -5 0.6 4.6 0.08 4 6A5A48
+    hull 0.2 -0.05 -4 0.15 2.8 0.2 0.4 -4 0.42 3.4 6A4A30
+    hull -1.6 -0.05 -2.6 0.15 2.8 -1.6 0.4 -2.6 0.42 3.4 7A5638
+    box 0.2 0.42 -4 0.28 0.02 2.4 3A2A1C
+    repeat 3 0 0 2.6
+    tube 2.6 0 -2 2.6 2.2 -2 0.06 4 7A5A3C
+    tube 2.6 2.15 -2 2.6 2.15 3.2 0.04 3 7A5A3C
+    repeat 9 0 0 0.6
+    tube 2.6 2.15 -1.8 2.6 0.5 -1.6 0.012 3 8A9A8A
+    person 2.8 0 -3.6 0 stand woman top shirt E87820 bottom skirt 2A5AA8 hat scarf D8303A carry basket
+
+shape RG_PINE_STAND
+    # A clump of the savanna's Caribbean pines: tall bare trunks with open tufted tops over grass.
+    tube 0 -0.5 -4 0.3 9 -4 0.22 6 7A5A48
+    tube -2 -0.5 0 -2.2 11 0.2 0.24 6 7A5A48
+    tube 1 -0.5 3.6 1.4 8 4 0.2 6 7A5A48
+    blob 0.3 9.6 -4 1.8 1 1.8 3E6A36 0.8
+    blob 0 7.8 -3.6 1.2 0.6 1.2 4A763A 0.8
+    blob -2.2 11.6 0.2 2.2 1.1 2.2 3A6434 0.8
+    blob -1.8 9.6 0.8 1.4 0.7 1.4 467038 0.8
+    blob 1.4 8.5 4 1.7 0.9 1.7 42703A 0.8
+    blob 1.5 0.2 -1 0.8 0.5 0.8 A8A850 0.8 plain
+    blob 0.5 0.2 2 0.7 0.4 0.7 B8B058 0.8 plain
+
+shape RG_PALM_KITCHEN
+    # A thatched cooking hut open on the sides, breadfruit and coconuts beside the hearth.
+    mirrorx
+    mirror
+    tube 1.6 0 2 1.6 2.1 2 0.08 4 6A4A30
+    hip 0 2.1 0 1.8 2.2 1.6 0.4 9A8A50
+    box -0.6 0.4 -0.6 0.5 0.4 0.6 8A6A54
+    cyl -0.6 0.8 -0.6 0.3 0.34 0.35 8 2A2A2C
+    repeat 4 0 0 0.35
+    blob 1 0.18 -0.6 0.18 0.18 0.18 8A6A34 0.2 plain
+    person 0.4 0 -0.4 180 sit woman seat 0.35 top shirt 3AA860 bottom skirt 6A2A4A hat scarf F2F0E8
+
+shape RG_STAKE_FENCE
+    # A fence of crooked stakes and two rails round a house plot.
+    repeat 12 0 0 0.62
+    tube 0 -0.2 -3.4 0.05 1.15 -3.4 0.055 4 7A6A54
+    tube 0 0.9 -3.5 0 0.85 3.5 0.035 3 8A7A60
+    tube 0 0.45 -3.5 0 0.5 3.5 0.035 3 8A7A60
+
+# ---- Vehicles -----------------------------------------------------------------------------------------------------
+shape RG_DRIVE_FRUIT_PICKUP
+    home place:OKANAGAN, NIAGARA_WINE
+    drives 7 country pace 0.75 paint 2A6A4A,8A3A2A,3A5A8A
+    # A farm pickup carrying bins of fruit.
+    vehicle
+    carbody pickup A
+    box 0 1.3 -1.55 0.75 0.3 0.55 B08A54
+    box 0 1.66 -1.55 0.68 0.08 0.48 F0903A
+    box 0 1.3 -0.6 0.75 0.3 0.34 A87E4A
+    box 0 1.66 -0.6 0.68 0.08 0.3 A82838
+shape RG_DRIVE_ATV
+    home place:MOSQUITO_COAST, COCKPIT_COUNTRY
+    drives 8 pace 0.6 two-wheeler paint C82A2A,1E5AA8,2A6A4A
+    # A small motorbike on the dirt road.
+    motorbike 0 0 0 0 A
+    person 0 0 -0.05 90 ride man seat 0.8 top tshirt F2F0E8 bottom trousers 3A4A6A helmet 2A2A30

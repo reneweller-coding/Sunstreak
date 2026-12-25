@@ -1177,3 +1177,18 @@ outfit region:AUSTRALIA/WESTERN AUSTRALIA | farmer | 10 | any | shirt shorts | h
 outfit region:PAPUA NEW GUINEA/MILNE BAY | everyday | 60 | any | tshirt wrap | - | basket:0.2 bag:0.1 | top=C83A2A,2A6AB8,E8C020,3A8A5A,E8E4D8 bottom=2A4A6A,8A2A2A,3A3A44,6A3A6A
 outfit region:EAST TIMOR/AINARO | farmer | 10 | any | jacket wrap | beanie:0.6 cap:0.2 | basket:0.4 | top=3A4A5A,6A2A2A,2A2A30,3A6A4A bottom=8A2A2A,2A2A30,4A3A6A
 outfit region:AUSTRALIA/QUEENSLAND | farmer | 10 | any | shirt shorts | hat:0.8 cowboy:0.2 | - | top=E8A020,2A4A7A,C8B890,3A6A4A bottom=6A5A38,3A4A5A head=8A6A3A,5A4A30
+
+# --- Regions Y
+outfit region:GUATEMALA/SOLOLA | traditional | 70 | f | tunic wrap sash | headscarf:0.15 | basket:0.25 bundle:0.15 jar:0.05 | top=6A2A8A,2A3A8A,8A2A5A,2A6A8A bottom=22224A,2A2A5A,3A2A4A accent=C8302A,E8A030
+outfit region:GUATEMALA/SOLOLA | traditional | 35 | m | shirt trousers sash | hat:0.6 | bundle:0.15 | top=C8485A,7A3A8A,5A8AA8 bottom=E4DCC8,6A3A6A accent=C8302A head=D8C890,C8B070
+outfit region:PANAMA/GUNA YALA | traditional | 65 | f | shirt wrap | headscarf:0.85 | basket:0.15 bundle:0.1 | top=D8382A,E8702A,C8303A,2A6A5A bottom=1E2A4A,243A2E,2A2A4A accent=E8B020 head=D8302A,E86020,E8B020
+outfit region:PANAMA/CHIRIQUI | traditional | 14 | f | longdress | hat:0.3 | basket:0.3 bag:0.2 | top=1E5AC8,D8303A,2AA860,E86A10 accent=F2F0E8,E8C030 head=D8C890
+outfit region:CUBA/SANCTI SPIRITUS | farmer | 10 | m | shirt trousers | straw:0.9 | tool:0.9 | top=C8B890,8AA0C0 bottom=4A5A3A,3A4A6A head=D8C890
+outfit region:COSTA RICA/GUANACASTE | everyday | 24 | m | shirt trousers | cowboy:0.6 | - | top=E8E4D8,2A6AB8,B83A30,C8B890 bottom=3A4A6A,5A4A38 head=D8C088,8A6A44
+outfit region:COSTA RICA/GUANACASTE | everyday | 16 | f | tshirt trousers | hat:0.2 | bag:0.25 | top=E86A8A,28A8A0,F2F0E8,E8A030 bottom=3A4A6A,2A2A30
+
+# --- Regions Z
+outfit region:CANADA/BRITISH COLUMBIA | farmer | 10 | any | shirt trousers | cap:0.5 straw:0.3 | tool:0.6 | top=8A4A3A,4A6A8A,C8B890 bottom=3A4A6A,4A4A40
+outfit region:JAMAICA/TRELAWNY | farmer | 14 | m | shirt trousers | straw:0.4 cap:0.4 | tool:0.8 | top=8AA0C0,C8B890,1E7A3A bottom=3A4A6A,5A4A38
+outfit region:NICARAGUA/BLUEFIELDS | everyday | 22 | any | tshirt trousers | cap:0.2 | bag:0.15 basket:0.1 | top=F2F0E8,E87820,2A6AB8,3AA860 bottom=3A4A6A,6A5A44
+outfit region:NICARAGUA/BLUEFIELDS | everyday | 18 | f | shirt skirt | headscarf:0.4 | basket:0.25 | top=E86A10,C83A8A,2AA8A0,F2F0E8 bottom=2A5AA8,6A2A4A,3A4A6A head=D8303A,F2F0E8
