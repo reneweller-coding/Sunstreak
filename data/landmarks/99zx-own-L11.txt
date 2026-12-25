@@ -2219,7 +2219,7 @@ shape OW_DUGOUT_PADDLERS
 # ---- Mapu a Vaea, Tonga -------------------------------------------------------------------------------------------
 
 shape OW_BLOWHOLE_SHELF
-    home place:TONGA_BLOWHOLES | 0.012 9 34 | shore
+    home place:TONGA_BLOWHOLES | 0.02 9 34 | shore
     # The dark coral shelf of Houma where the swell drives through the holes and jumps high as a house.
     blob 0 0.0 0 3.2 0.8 5 4A463C 0.8 plain
     blob 1.6 0.2 3.6 1.8 0.7 2 565044 0.8 plain

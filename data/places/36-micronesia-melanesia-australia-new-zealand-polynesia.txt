@@ -369,8 +369,6 @@ place TONGA_BLOWHOLES | MAPU A VAEA | TONGA | TROPICAL
     hills 6 2 0
     drive 2 0.25 0.96 16
     bends 0.35 0.3 0.15
-    p GEYSER 0.03 4 11 0.5 0.8
-    v 0
     p PALM 0.3 2 60
     p CHURCH 0.004 10 80
     c F4F2EA C83A3A
