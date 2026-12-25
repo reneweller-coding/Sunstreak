@@ -629,6 +629,7 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --car 0..13                   the vehicle: 0 to 3 the cars, 4 to 13 the motorcycles
     --camera 0..4                 chase, far, bumper or cockpit camera; 4 from above (screenshots)
     --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway|village|pack|mark:NAME:METRES
+                                  (or bump, ford, drawbridge: before the first one, each with :METRES if wanted)
                                   (or railway, railway-end, each with :METRES if wanted)
                                  start just before the first tunnel, bridge, landmark (or the second), fork, undersea
                                  portal (or inside, or before its far portal), ferry or crest, or so many metres before
@@ -744,6 +745,8 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   granite slabs and clinker to black and white waves, cement tiles and bare earth.
 - `walls.txt`: what a town house's end wall carries where it shows: windows, plain plaster, faded advertisements, murals,
   painted tiles, ivy, with the shares of each by part of the world, country or place.
+- `surface.txt`: roads with habits: `WHERE | bump KIND` (speed bumps at both ends of villages), `WHERE | ford` (shallow
+  water over the road) and `WHERE | drawbridge STYLE` (opening bridges); only in the endless run and the free tour.
 - `waterfronts.txt`: the water side of the towns: WHERE | KIND | WORDS. The kinds are promenade, canal, lagoon, malecon,
   riverside and harbour; the words set the railing, the trees, the width, the colours of the wall and the moored boats.
 - `air.txt`: the light and air of the regions: the tint and strength of the haze, how warm the sun and how deep the sky

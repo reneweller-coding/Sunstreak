@@ -76,6 +76,9 @@ struct Synth
     std::atomic<float>    m_throttle{ 0 };        ///< throttle 0..1
     std::atomic<float>    m_speed{ 0 };           ///< the car's speed (m/s)
     std::atomic<float>    m_slip{ 0 };            ///< tyre slip 0..1
+    std::atomic<float>    m_dull{ 0 };            ///< the engine muffled by a ford's water 0..1
+    float                 m_engDull = 0.0f;       ///< that, gliding (audio thread)
+    float                 m_engUnder = 0.0f;      ///< the engine through the water (a low pass)
     std::atomic<float>    m_draft{ 0 };           ///< 0..1 in a slipstream
     std::atomic<float>    m_offroad{ 0 };         ///< 0..1 off the road
     std::atomic<float>    m_rumble{ 0 };          ///< 0..1 on the kerbs
@@ -693,6 +696,11 @@ struct Synth
             y = ( v.m_f.band( v.m_n.next() ) * 1.6f + std::sin( Pi2 * 48.0f * t ) * 0.25f ) * env;
             break;
         }
+        case SfxE::BELL:
+            // A small bell struck once: its partials out of tune with each other, ringing away.
+            dur = 0.9f;
+            y = ( tone( 1180.0f, 5.0f ) + 0.6f * tone( 2930.0f, 8.0f ) + 0.35f * tone( 4410.0f, 12.0f ) ) * 0.16f;
+            break;
         case SfxE::JINGLE:
         {
             // Three sung notes, an "ah" through two formants with a little vibrato, a bell on the last.
@@ -872,6 +880,10 @@ struct Synth
         if ( m_engWhistle >= 1.0f ) m_engWhistle -= 1.0f;
         float engine = ( y + std::sin( Pi2 * m_engWhistle ) * 0.03f * m_engSpool * m_engSpool ) * m_engActive;
         engine += m_engHiss.band( m_engN.next() ) * 0.09f * m_engBoost * m_engActive;
+        // In a ford's water it sounds dull.
+        m_engDull += ( m_dull.load( std::memory_order_relaxed ) - m_engDull ) * 0.001f;
+        m_engUnder += ( engine - m_engUnder ) * 0.07f;
+        engine += ( m_engUnder - engine ) * 0.85f * m_engDull;
 
         // Tyres, wind, kerbs, gravel.
         m_engVib += 7.0f / SampleRate;
@@ -1260,6 +1272,7 @@ void Audio::setEngine( const EngineState &s )
     g_synth->m_throttle = s.m_throttle;
     g_synth->m_speed = s.m_speed;
     g_synth->m_slip = s.m_slip;
+    g_synth->m_dull = s.m_dull;
     g_synth->m_draft = s.m_draft;
     g_synth->m_offroad = s.m_offroad;
     g_synth->m_rumble = s.m_rumble;

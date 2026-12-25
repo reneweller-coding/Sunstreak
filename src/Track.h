@@ -134,6 +134,8 @@ struct TrackParams
     std::vector<uint16_t> m_stages;   ///< a rally's places, stage by stage (empty: as m_biome says; not in track codes)
     std::vector<std::string> m_randomDone;   ///< the random tour: countries been to on earlier runs (not in codes)
     int                      m_goal = -1;    ///< a journey's last place: no motorway passes it by (-1: none; not in codes)
+    int  m_habits = 0;      ///< roads with habits (RoadHabits.h): 0 none, 1 some stages, 2 wherever a place has them (testing)
+    bool m_bumps = true;    ///< with speed bumps (the setting; not in codes)
 };
 
 /** @brief One 5 m piece of road. */
@@ -310,6 +312,12 @@ public:
      * @return its parameters
      */
     const TrackParams &params() const { return m_params; }
+
+    /**
+     * @brief Takes the speed bumps away or brings them back (the setting; nothing of the road's shape changes).
+     * @param[in] bumps  with them
+     */
+    void setBumps( bool bumps ) { m_params.m_bumps = bumps; }
 
     /**
      * @brief Generates segments until s is covered (plus the next segment for interpolation).

@@ -49,6 +49,7 @@ enum class SfxE : uint8_t
     JINGLE,       ///< a station's ident (the strength picks its tune)
     HORN,         ///< a car's horn, a little different each time
     JET,          ///< jet engines coming over and away
+    BELL,         ///< a stroke of an opening bridge's bell
     COUNT         ///< number of effects
 };
 
@@ -70,6 +71,7 @@ struct EngineState
     float m_throttle = 0.0f;     ///< 0..1
     float m_speed = 0.0f;        ///< m/s
     float m_slip = 0.0f;         ///< 0..1 squeal
+    float m_dull = 0.0f;         ///< 0..1 the engine muffled by the water of a ford
     float m_draft = 0.0f;        ///< 0..1 in a slipstream: the wind drops and flutters
     float m_offroad = 0.0f;      ///< 0..1 gravel
     float m_rumble = 0.0f;       ///< 0..1 kerb

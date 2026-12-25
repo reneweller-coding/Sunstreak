@@ -21,6 +21,7 @@
 #include "Config.h"
 #include "Data.h"
 #include "Festival.h"
+#include "HabitWatch.h"
 #include "Local.h"
 #include "WorldMap.h"
 #include "Input.h"
@@ -67,6 +68,7 @@ enum class SettingE
     WEATHER,        ///< weather fronts or the place's own weather
     SEASONS,        ///< as today, as the tour goes on, or none
     POLICE,         ///< patrol cars that give chase
+    BUMPS,          ///< speed bumps at the ends of villages
     STEER_ASSIST,   ///< help with the steering
     BRAKE_ASSIST,   ///< help with the brakes
     DRIFT,          ///< drifting: off, only its look, or its look and feel
@@ -924,6 +926,10 @@ private:
     float                  m_hazardPhase = 0.0f;   ///< testing: shifts the hazard lights' blinking to begin lit
     bool                   m_crashTest = false;   ///< testing a collision (--action crash_...): the autopilot stops after it
     Police                 m_police;               ///< the patrol car of the world tour
+    HabitWatch             m_habits;               ///< the opening bridge and the points for speed bumps
+    bool                   m_habitTest = false;    ///< --find bump|ford|drawbridge: wherever a place has them
+    bool                   m_wasInFord = false;    ///< in a ford at the last step (the splash going in)
+    int                    m_bumpEvent = 0;        ///< this frame's speed bump: 1 rocked over, 2 hopped
     float                  m_greetBack = 0.0f;     ///< seconds the player's rider still greets
     float                  m_greetRest = 0.0f;     ///< seconds until they greet again
     Passenger              m_passenger;            ///< the hitchhiker of the moment

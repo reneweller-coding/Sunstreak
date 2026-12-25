@@ -1,0 +1,49 @@
+# Roads with habits (src/RoadHabits.h): speed bumps at the ends of villages, fords, opening bridges.
+#
+#   WHERE | bump KIND                         a hump at the entrance and at the exit of a village on a country road
+#   WHERE | ford [brown|clear] [posts] [gauge]  shallow water over the road, in one stage in three
+#   WHERE | drawbridge STYLE                  a bridge over a canal or a river that opens, in one stage in four
+#
+# WHERE is written as data/README.txt says; of each sort of line the most particular one counts, of equals the later.
+# A word "none" in the place of KIND or STYLE takes it away again. A ford's water has the tone data/waters.txt and the
+# place's model give it; "brown" or "clear" bends it that way. "posts": white depth posts; "gauge": a depth board.
+# Bump kinds: tope (with its yellow studs), lombada (yellow and black), hump (painted stripes), row (a row of small
+# ones), cushion (a square in each lane), table (a flat brick table).
+# Bridge styles: balance (white beams overhead), lift (the deck rises between two towers), swing (it turns aside),
+# bascule (two plain leaves), steel (two heavy steel leaves), palace (two leaves between lantern posts).
+
+# ---- Speed bumps ------------------------------------------------------------------------------------------------------
+country:MEXICO, GUATEMALA, BELIZE, HONDURAS, EL SALVADOR, NICARAGUA | bump tope
+country:COSTA RICA, PANAMA, CUBA, JAMAICA, DOMINICAN REPUBLIC       | bump hump
+country:COLOMBIA, VENEZUELA, ECUADOR, PERU, BOLIVIA, PARAGUAY       | bump hump
+country:BRAZIL                                                      | bump lombada
+country:INDIA, PAKISTAN, BANGLADESH, SRI LANKA, NEPAL               | bump hump
+country:INDONESIA, MALAYSIA, VIETNAM, CAMBODIA, LAOS, THAILAND      | bump row
+country:PHILIPPINES                                                 | bump hump
+country:EGYPT, MOROCCO, TUNISIA, ALGERIA, JORDAN, SAUDI ARABIA      | bump hump
+country:KENYA, TANZANIA, UGANDA, ETHIOPIA, GHANA, NIGERIA, SENEGAL  | bump row
+country:SOUTH AFRICA, TURKEY                                        | bump hump
+country:ENGLAND, SCOTLAND, WALES, IRELAND                           | bump cushion
+country:NETHERLANDS, DENMARK, BELGIUM                               | bump table
+
+# ---- Fords ------------------------------------------------------------------------------------------------------------
+country:ICELAND                                                     | ford clear
+country:ETHIOPIA, NAMIBIA, MADAGASCAR                               | ford brown
+country:OMAN                                                        | ford clear posts
+country:COSTA RICA, BOLIVIA                                         | ford brown
+country:MONGOLIA, KYRGYZSTAN, LESOTHO                               | ford clear
+country:ENGLAND, WALES                                              | ford clear gauge
+country:AUSTRALIA                                                   | ford brown posts
+region:AUSTRALIA/TASMANIA                                           | ford clear posts
+country:PERU, BOTSWANA, NEPAL                                       | ford brown
+
+# ---- Opening bridges --------------------------------------------------------------------------------------------------
+country:NETHERLANDS                                                 | drawbridge balance
+country:DENMARK, BELGIUM                                            | drawbridge bascule
+country:ENGLAND, SCOTLAND, WALES, IRELAND                           | drawbridge swing
+country:FRANCE                                                      | drawbridge lift
+country:GERMANY, POLAND, SWEDEN                                     | drawbridge bascule
+region:USA/ILLINOIS, MICHIGAN, WISCONSIN                            | drawbridge steel
+country:TURKEY                                                      | drawbridge steel
+country:RUSSIA                                                      | drawbridge palace
+place:COPENHAGEN                                                    | drawbridge bascule

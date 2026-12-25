@@ -11,6 +11,7 @@
 #include "Everyday.h"
 #include "Local.h"
 #include "Riders.h"
+#include "RoadHabits.h"
 
 #include <algorithm>
 
@@ -1719,6 +1720,13 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             inWay( player.m_s, player.m_x, player.m_spec.m_width, player.m_speed );
         }
         float braking = 1.6f;
+        // Down before a speed bump or a ford, and it waits at an open bridge.
+        const float habit = habitTrafficSpeed( track, c.m_s, dir, want, c.m_oncoming || m_bridgeBoth ? m_openBridge : -1.0 );
+        if ( habit < want )
+        {
+            want = habit;
+            braking = 3.5f;
+        }
         if ( seg.divided() ) c.m_overtake = 0;   // nothing to overtake into but the barrier
         if ( c.m_oncoming && c.m_overtake > 0 )
         {

@@ -36,6 +36,15 @@ void setFind( LaunchOptions &o, std::string what )
         o.m_pack = "any:400";   // any club of the place, 400 m ahead
         return;
     }
+    if ( what.rfind( "bump", 0 ) == 0 || what.rfind( "ford", 0 ) == 0 || what.rfind( "drawbridge", 0 ) == 0 )
+    {
+        // bump|ford|drawbridge[:METRES]: that far before the first one (default 100, 100, 220)
+        const size_t colon = what.find( ':' );
+        o.m_find = what[0] == 'b' ? 23 : what[0] == 'f' ? 24 : 25;
+        o.m_findBefore = colon == std::string::npos ? ( o.m_find == 25 ? 220.0f : 100.0f )
+                                                    : static_cast<float>( std::atof( what.c_str() + colon + 1 ) );
+        return;
+    }
     if ( what.rfind( "railway", 0 ) == 0 )
     {
         // railway[:METRES] or railway-end[:METRES]: that much after the usual spot
@@ -181,6 +190,8 @@ bool loadSettings( Settings &settings )
                 settings.m_seasons = std::clamp( std::stoi( val ), 0, 2 );
             else if ( key == "police" )
                 settings.m_police = val == "1";
+            else if ( key == "bumps" )
+                settings.m_bumps = val == "1";
             else if ( key == "steer_assist" )
                 settings.m_steerAssist = std::clamp( std::stoi( val ), 0, 2 );
             else if ( key == "brake_assist" )
@@ -257,6 +268,7 @@ bool saveSettings( const Settings &settings )
     out << "weather=" << settings.m_weather << "\n";
     out << "seasons=" << settings.m_seasons << "\n";
     out << "police=" << ( settings.m_police ? 1 : 0 ) << "\n";
+    out << "bumps=" << ( settings.m_bumps ? 1 : 0 ) << "\n";
     out << "steer_assist=" << settings.m_steerAssist << "\n";
     out << "brake_assist=" << ( settings.m_brakeAssist ? 1 : 0 ) << "\n";
     out << "drift=" << settings.m_drift << "\n";

@@ -307,6 +307,9 @@ public:
      */
     void reset( uint64_t seed, double startS );
 
+    double m_openBridge = -1.0;    ///< where a bridge stands open and what drives towards it waits (below 0: none)
+    bool   m_bridgeBoth = false;   ///< both directions wait there (else only what comes the other way)
+
     /**
      * @brief Spawns, drives and collides.
      * @param[in]     dt      the step in seconds
