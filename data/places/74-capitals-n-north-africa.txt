@@ -139,7 +139,7 @@ place BAMAKO | BAMAKO | MALI | HAZE | BAMAKO
     town
     ranges 7A5A48 B09078 4
     land A85C38 9C5230 7A7A40
-    verge B06038
+    verge B06D4C
     hills 8 3 3
     drive 3 1.1 0.97 4
     bends 0.3 0.3 0.15
@@ -164,7 +164,7 @@ place BAMAKO | BAMAKO | MALI | HAZE | BAMAKO
 place OUAGADOUGOU | OUAGADOUGOU | BURKINA FASO | HAZE | CENTRE
     town
     land B4603A A85432 9A7040
-    verge B86238
+    verge B8714E
     drive 3 1.2 0.97 0
     bends 0.25 0.25 0.1
     lamps 34

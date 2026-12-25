@@ -6,7 +6,7 @@ place ADDIS_ABABA | ADDIS ABABA | ETHIOPIA | MORNING | ADDIS ABABA
     pollution 70
     ranges 5A7080 96AAB8 10
     land 7E8A48 9A6A44 8A8A5A
-    verge A86A44
+    verge A8704E
     hills 20 10 4
     drive 3 1.1 0.97 4
     bends 0.4 0.35 0.25
@@ -69,7 +69,7 @@ place KINSHASA | KINSHASA | DR CONGO | HAZE | KINSHASA
     fresh
     water 6A5638
     land 5E8A40 96603C 7A8A50
-    verge A87048
+    verge A87550
     drive 3 1.1 0.97 3
     bends 0.3 0.3 0.15
     lamps 36
@@ -163,7 +163,7 @@ place ANTANANARIVO | ANTANANARIVO | MADAGASCAR | GOLDEN | ANALAMANGA
     pollution 70
     ranges 6A7A78 A8B8B0 9
     land 7A8A40 9A5434 8A7A48
-    verge A85A38
+    verge A86649
     hills 26 14 8
     drive 2 0.95 0.96 6
     bends 0.5 0.45 0.3

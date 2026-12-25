@@ -2,7 +2,7 @@
 
 place COPPERBELT | COPPERBELT | ZAMBIA | HAZE | KITWE
     land 7E8A46 72803E 929250
-    verge 94603E
+    verge 946546
     hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
@@ -57,7 +57,7 @@ place BAROTSELAND | BAROTSELAND | ZAMBIA | GOLDEN | MONGU
 
 place EASTERN_HIGHLANDS | EASTERN HIGHLANDS | ZIMBABWE | MIST | MANICALAND
     land 4E8A3C 457E36 6A8A46
-    verge 92583A
+    verge 925E44
     hills 40 18 12
     fog 0.0009
     drive 2 0.2 0.95 6
@@ -118,7 +118,7 @@ place QUIRIMBAS | QUIRIMBAS COAST | MOZAMBIQUE | TROPICAL | CABO DELGADO
 
 place GURUE | GURUE | MOZAMBIQUE | MORNING | ZAMBEZIA
     land 427E36 3A7230 5E8A40
-    verge 8A4A32
+    verge 8A533E
     hills 36 16 10
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
@@ -174,7 +174,7 @@ place HUILA | HUILA PLATEAU | ANGOLA | MORNING | LUBANGO
 
 place BIE_PLATEAU | BIE PLATEAU | ANGOLA | GOLDEN | HUAMBO
     land 6A9C40 5C8E38 8A9A48
-    verge 96583A
+    verge 965F45
     hills 16 6 4
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35

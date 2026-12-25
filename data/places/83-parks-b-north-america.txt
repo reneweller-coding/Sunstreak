@@ -249,7 +249,7 @@ park jungle
 parkname JAGUAR RESERVE
     lamps 0
     land 3A7630 346C2A 42683A
-    verge 9A5E3E
+    verge 9A6448
     road 9A6244 9A6244
     hills 14 8 8
     drive 2 0.04 0.9 8

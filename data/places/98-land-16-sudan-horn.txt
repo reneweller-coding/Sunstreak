@@ -72,7 +72,7 @@ place BARI_COAST | BARI COAST | SOMALIA | NOON | BARI
 
 place OGADEN | OGADEN | ETHIOPIA | DESERT | SOMALI
     land B86A40 AC603A C47648
-    verge B07046
+    verge B07752
     road A85C38 A85C38
     posts 0
     hills 3 0 0 0.5

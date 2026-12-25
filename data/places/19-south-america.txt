@@ -504,7 +504,7 @@ place PUNTA_DEL_ESTE | PUNTA DEL ESTE | URUGUAY | NOON
 
 place CHACO | GRAN CHACO | PARAGUAY | HAZE | BOQUERON
     land 8A9A50 809048 8A9058
-    verge A86A48
+    verge A86F50
     road 9A5A3A 9A5A3A
     hills 2 0 0 0.1
     drive 2 0.08 0.86 14
@@ -642,7 +642,7 @@ roam tapir 1 2 15 40 walk 2
 roam howler 2 5 10 28 walk 2
 roam capybara 3 7 12 35 graze 1
     land 3E7A32 38702C 3E6A3A
-    verge 9A5A3A
+    verge 9A6246
     road 9A5A3A 9A5A3A
     hills 30 10 10
     drive 2 0.04 0.86 16
@@ -728,7 +728,7 @@ place SAO_PAULO | SAO PAULO | BRAZIL | HAZE | SAO PAULO
 
 place TRANSAMAZONICA | TRANSAMAZONICA | BRAZIL | HAZE | PARA
     land 6A9A48 609040 3E7A32
-    verge A85A36
+    verge A86749
     road A85A36 A85A36
     hills 8 2 2
     drive 2 0.12 0.82 13

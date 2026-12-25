@@ -45,7 +45,7 @@ place IRRAWADDY_DELTA | IRRAWADDY DELTA | MYANMAR | HAZE | PATHEIN
 
 place CHIN_HILLS | CHIN HILLS | MYANMAR | MIST | MINDAT
     land 5E8A44 6E8E48 9A7A52
-    verge 9A5034
+    verge 9A5B44
     hills 44 20 14
     ranges 4A6658 8AA4A8 10
     drive 2 0.2 0.95 6
@@ -100,7 +100,7 @@ place KAYIN | KAYIN KARST | MYANMAR | MORNING | HPA-AN
 place ISAN | ISAN | THAILAND | GOLDEN | BURIRAM
     local อีสาน
     land B4A458 A89C50 8E9A4C
-    verge B4683E
+    verge B47350
     hills 2 0 0 0.3
     drive 2 0.25 0.96 5
     bends 0.2 0.15 0.05
@@ -157,7 +157,7 @@ place SURAT_THANI | GULF COAST | THAILAND | TROPICAL | SURAT THANI
     local สุราษฎร์ธานี
     sea 0 1 -2
     land 4E8A38 5A9A40 CDBE8A
-    verge A8603A
+    verge A86B4A
     hills 9 3 2
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
@@ -184,7 +184,7 @@ place SURAT_THANI | GULF COAST | THAILAND | TROPICAL | SURAT THANI
 place BOLAVEN | BOLAVEN PLATEAU | LAOS | MORNING | PAKSE
     local ບໍລະເວນ
     land 3E8038 4A8C3C 8A4A30
-    verge 9A4026
+    verge 9A533E
     hills 14 5 3
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
@@ -210,7 +210,7 @@ place BOLAVEN | BOLAVEN PLATEAU | LAOS | MORNING | PAKSE
 place PLAIN_OF_JARS | PLAIN OF JARS | LAOS | MORNING | XIENGKHOUANG
     local ທົ່ງໄຫຫີນ
     land 98A04E A8A458 8A9446
-    verge A85A34
+    verge A86748
     hills 20 8 5
     ranges 6A7A6A A0B4B8 6
     drive 2 0.25 0.95 5
@@ -270,7 +270,7 @@ place KAMPOT | KAMPOT | CAMBODIA | TROPICAL | KAMPOT
     local កំពត
     sea 1 0 -2
     land 6EA24C 8AA048 CDBE8A
-    verge B86A3C
+    verge B87750
     hills 5 2 1
     ranges 3E5E50 8AA8B0 7
     drive 2 0.2 0.95 5

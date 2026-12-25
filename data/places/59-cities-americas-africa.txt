@@ -145,7 +145,7 @@ place CAPE_TOWN | CAPE TOWN | SOUTH AFRICA | MORNING | WESTERN CAPE
 place NAIROBI | NAIROBI | KENYA | NOON | NAIROBI
     town
     land 8A8A48 9A7A44 A0904E
-    verge B06A44
+    verge B07251
     drive 3 1.2 0.97 8
     bends 0.25 0.25 0.15
     lamps 35

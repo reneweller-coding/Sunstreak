@@ -31,7 +31,7 @@ place GOLD_COAST | GOLD COAST | GHANA | TROPICAL
     sea 1 0 -5
     water 2A7AA0
     land 6E9A42 649040 A06A44
-    verge B0603C
+    verge B06C4E
     drive 2 0.6 0.97 4
     bends 0.4 0.35 0.3
     p PALM 0.3 2 40
@@ -53,7 +53,7 @@ place CONGO_BASIN | CONGO BASIN | DR CONGO | HAZE | TSHOPO
     rain 0.2
     road A85A36 A85A36
     kerbs 9A5236 A86040
-    verge B0603A
+    verge B06D4D
     land 3E7A34 387030 2E6432
     sea 0 1 -5
     fresh

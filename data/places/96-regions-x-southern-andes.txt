@@ -50,7 +50,7 @@ place AYACUCHO | AYACUCHO | PERU | GOLDEN | AYACUCHO
 
 place CHIQUITOS | CHIQUITOS | BOLIVIA | GOLDEN | SANTA CRUZ
     land 8E9A48 829040 A0A254
-    verge B0502E
+    verge B06348
     hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
@@ -75,7 +75,7 @@ place CHIQUITOS | CHIQUITOS | BOLIVIA | GOLDEN | SANTA CRUZ
 
 place TARIJA | TARIJA | BOLIVIA | GOLDEN | TARIJA
     land B08A5A A47E50 A8965A
-    verge A86A44
+    verge A8704E
     hills 26 12 10
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
@@ -98,7 +98,7 @@ place TARIJA | TARIJA | BOLIVIA | GOLDEN | TARIJA
 
 place ITAPUA | JESUIT MISSIONS | PARAGUAY | GOLDEN | ITAPUA
     land 5C9A40 68A248 A85030
-    verge B04A28
+    verge B06046
     hills 16 6 4
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35

@@ -172,7 +172,7 @@ place BAOBAB_AVENUE | AVENUE OF BAOBABS | MADAGASCAR | SUNSET | MENABE
     water 7A6A50
     road 9A6A50 9A6A50
     kerbs 9A6A50 A87050
-    verge A86A44
+    verge A8704E
     drive 2 0.15 0.92 6
     bends 0.15 0.2 0.1
     posts 0

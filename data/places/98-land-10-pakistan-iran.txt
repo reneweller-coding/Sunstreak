@@ -3,7 +3,7 @@
 place POTOHAR | POTOHAR PLATEAU | PAKISTAN | GOLDEN | PUNJAB
     local پوٹھوہار
     land A89A54 A8643C 8E8A46
-    verge A8603C
+    verge A86A4B
     hills 22 9 6
     drive 2 0.2 0.95 5
     bends 0.6 0.55 0.55
@@ -189,7 +189,7 @@ place MINAB | HORMOZGAN PALMS | IRAN | HAZE | HORMOZGAN
 place AJLOUN | AJLOUN HILLS | JORDAN | MORNING | AJLOUN
     local عجلون
     land 8E9050 A4603E 9A965C
-    verge A86A44
+    verge A8704E
     hills 34 16 10
     ranges 6A7A58 8A9878 8
     drive 2 0.25 0.96 6

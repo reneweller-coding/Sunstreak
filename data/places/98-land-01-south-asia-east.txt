@@ -64,7 +64,7 @@ place HAOR_WETLANDS | HAOR WETLANDS | BANGLADESH | MIST | SYLHET
 place BARIND | BARIND TRACT | BANGLADESH | GOLDEN | RAJSHAHI
     local বরেন্দ্র
     land 8AA24A A8603C 9AAC50
-    verge B05A36
+    verge B0694B
     hills 6 3 0 0.8
     drive 2 0.25 0.96 5
     bends 0.3 0.25 0.15

@@ -78,7 +78,7 @@ place KAMPALA | KAMPALA | UGANDA | GOLDEN
     sky 6AA8E0 E8ECE4
     ranges 3A6A44 7A9A84 6
     land 5E8E38 A45C34 6E9A40
-    verge B46438
+    verge B4724D
     hills 24 12 3
     drive 3 1.1 0.97 3
     bends 0.45 0.4 0.3
@@ -165,7 +165,7 @@ place DODOMA | DODOMA | TANZANIA | GOLDEN | DODOMA
     sky 64A0DC F0E4CC
     ranges 7A6A60 A89C94 7
     land B8905A AA8250 C29C64
-    verge B87A50
+    verge B87F58
     hills 8 4 1
     drive 3 1.1 0.97 3
     bends 0.3 0.25 0.1
@@ -222,7 +222,7 @@ place LILONGWE | LILONGWE | MALAWI | MORNING
     town
     sky 62A4E0 E8ECE4
     land 7A8E44 A8643C 8A9A4C
-    verge B06840
+    verge B0724F
     hills 6 3 1
     drive 3 1.1 0.97 3
     bends 0.35 0.3 0.15
@@ -251,7 +251,7 @@ place LUSAKA | LUSAKA | ZAMBIA | NOON | LUSAKA
     town
     sky 5A9CE0 E4ECEC
     land 8A8E48 A86C40 9A9A54
-    verge B47448
+    verge B47B54
     drive 3 1.1 0.97 3
     bends 0.2 0.15 0.08
     lamps 32

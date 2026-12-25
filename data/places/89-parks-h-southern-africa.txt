@@ -69,7 +69,7 @@ roam zebra 4 9 14 50 graze 2
 roam elephant 2 6 18 60 walk 2
 roam impala 6 14 14 45 run 1
     land 98A048 8C943E A8AA58
-    verge A86A40
+    verge A8724D
     water 7A6440
     hills 6 2 2 0.4
     sea 1 0 -3
@@ -207,7 +207,7 @@ roam baboon 3 9 9 28 walk 3
 roam vervet 2 5 9 24 run 1
 roam vulture 1 2 14 30 walk 1
     land 5E8434 527A2E 6E8E40
-    verge 7A4A30
+    verge 7A4F38
     hills 24 7 7
     ranges 4A6058 8098B0 10
     gorge right 8 230 320 4 5A2A1A 8A5024 3E2014 6E3A20 river 2E7A78
@@ -239,7 +239,7 @@ roam buffalo 3 8 16 55 graze 1
 roam vervet 2 6 10 28 run 1
 roam zebra 4 8 15 50 graze 1
     land B89458 AC884E C4A468
-    verge B85A36
+    verge B86B4E
     water 4A6A70
     hills 16 4 4
     sea 1 0 -8

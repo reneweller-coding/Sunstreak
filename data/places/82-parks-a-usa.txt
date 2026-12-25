@@ -154,7 +154,7 @@ park forest
 parkname NATIONAL PARK
     lamps 0
     land 8A6440 7C5A3A 6A7A44
-    verge 8A5C3C
+    verge 8A6042
     hills 24 10 10
     drive 2 0.3 0.97 7
     bends 0.6 0.55 0.5

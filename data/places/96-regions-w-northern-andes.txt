@@ -173,7 +173,7 @@ place ECUADOR_COAST | ECUADOR COAST | ECUADOR | HAZE | MANABI
 place ORIENTE | ORIENTE | ECUADOR | MIST | NAPO
     fog 0.0009
     land 3A7830 34702A 468436
-    verge 8A5A3A
+    verge 8A5E41
     hills 22 9 6
     water 7A6644
     drive 2 0.2 0.95 5
@@ -197,7 +197,7 @@ place ORIENTE | ORIENTE | ECUADOR | MIST | NAPO
 
 place PERUVIAN_AMAZON | PERUVIAN AMAZON | PERU | HAZE | LORETO
     land 4A8434 427C2E 5A903A
-    verge B0603A
+    verge B06D4D
     hills 4 2 1
     water 806844
     drive 2 0.2 0.95 5

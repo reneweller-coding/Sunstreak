@@ -5,7 +5,7 @@ place PARIA | PARIA PENINSULA | VENEZUELA | TROPICAL | SUCRE
     sea 1 0 -2
     water 2A8A96 0.5
     land 3E8434 387A2E 4C903A
-    verge A0663C
+    verge A06D49
     hills 22 9 6
     ranges 2E5A34 6E9AA0 9
     drive 2 0.2 0.95 5
@@ -203,7 +203,7 @@ place PIURA | PIURA DRY FOREST | PERU | NOON | PIURA
 
 place LOJA | LOJA | ECUADOR | MORNING | LOJA
     land 5C9040 74944A 988E4A
-    verge AC6C40
+    verge AC744E
     hills 52 22 16
     ranges 48684A 849CB4 13
     drive 2 0.2 0.95 6

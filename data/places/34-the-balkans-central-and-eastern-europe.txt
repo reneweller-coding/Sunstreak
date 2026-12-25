@@ -245,7 +245,7 @@ place LAHEMAA | LAHEMAA | ESTONIA | MORNING
 
 place GAUJA | GAUJA VALLEY | LATVIA | MORNING
     land 5E9446 568A40 527E48
-    verge A85A3A
+    verge A8664A
     sea 0 1 -10
     fresh
     water 5A5A48

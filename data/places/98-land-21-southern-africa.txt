@@ -34,7 +34,7 @@ place NAMIBE | NAMIBE DESERT COAST | ANGOLA | HAZE | NAMIBE
 place LUNDA | LUNDA | ANGOLA | MIST | LUNDA SUL
     fog 0.0009 C8D0C8
     land 849044 788438 949C4E
-    verge A8502F
+    verge A86146
     hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
@@ -65,7 +65,7 @@ place NIASSA | NIASSA | MOZAMBIQUE | MORNING | NIASSA
     sea 1 0 -2
     fresh
     land A28E50 968246 B09A5A
-    verge A0603A
+    verge A06948
     water 2A78A8
     hills 12 4 3
     ranges 0.5 5A7490 9AB0C4
@@ -153,7 +153,7 @@ place SOFALA | SOFALA | MOZAMBIQUE | TROPICAL | SOFALA
 
 place NORTHERN_ZAMBIA | NORTHERN ZAMBIA | ZAMBIA | MORNING | NORTHERN
     land 62943C 568832 6EA046
-    verge A84A2C
+    verge A85D45
     hills 20 8 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
@@ -181,7 +181,7 @@ place NORTHERN_ZAMBIA | NORTHERN ZAMBIA | ZAMBIA | MORNING | NORTHERN
 
 place CHIPATA | CHIPATA | ZAMBIA | GOLDEN | EASTERN
     land B49A54 A88E4A C0A862
-    verge A4643C
+    verge A46D4A
     hills 16 7 5
     ranges 0.45 6A6478 B8A8A8
     drive 2 0.2 0.95 5

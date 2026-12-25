@@ -2,7 +2,7 @@
 
 place YORUBALAND | YORUBALAND | NIGERIA | HAZE | OSUN
     land 4E8A34 649638 8A6A3A
-    verge A85A34
+    verge A86748
     hills 18 8 4
     ranges 4A6A48 98A8A0 8
     drive 2 0.25 0.95 5
@@ -28,7 +28,7 @@ place YORUBALAND | YORUBALAND | NIGERIA | HAZE | OSUN
 
 place IGBOLAND | IGBOLAND | NIGERIA | TROPICAL | IMO
     land 3E7E34 8E4A2C 4A863C
-    verge B44C2A
+    verge B46248
     hills 14 5 4
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
@@ -49,7 +49,7 @@ place IGBOLAND | IGBOLAND | NIGERIA | TROPICAL | IMO
 
 place MAMBILLA | MAMBILLA PLATEAU | NIGERIA | MIST | TARABA
     land 6E9A40 7CA446 96924E
-    verge 9A4A2E
+    verge 9A5841
     hills 46 24 14
     ranges 56705A A8B8B4 15
     fog 0.0009 C4D2D4
@@ -127,7 +127,7 @@ place BORNO | BORNO | NIGERIA | DESERT | BORNO
 
 place VOLTA | VOLTA REGION | GHANA | MORNING | VOLTA
     land 4E9038 5C9C40 3E7A34
-    verge 8E5A36
+    verge 8E6041
     hills 22 10 6
     ranges 3A6A40 8AA8A0 11
     peak ridge 18 34 8 3A6238 3A6238 1
@@ -150,7 +150,7 @@ place VOLTA | VOLTA REGION | GHANA | MORNING | VOLTA
 
 place MAN_MOUNTAINS | MAN MOUNTAINS | IVORY COAST | MIST | MONTAGNES
     land 2E6A2C 367430 28602A
-    verge 9A542E
+    verge 9A6041
     hills 34 20 10
     ranges 30583A 80A090 14
     peak horn -16 9 12 5A6058 3A5238 1
@@ -200,7 +200,7 @@ place LAGOON_COAST | LAGOON COAST | IVORY COAST | TROPICAL | GRAND-BASSAM
 
 place BAOULE | BAOULE COUNTRY | IVORY COAST | GOLDEN | BOUAKE
     land BCA64E AA9844 8E9440
-    verge B0643A
+    verge B0704D
     hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2

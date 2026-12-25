@@ -4,7 +4,7 @@ place YAOUNDE | YAOUNDE | CAMEROON | MIST | CENTRE
     town
     pollution 55
     land 5E8A3A 9A5A3A 70964A
-    verge A8623C
+    verge A86C4B
     ranges 3E6A3A 7AA088 11
     hills 36 4 2
     drive 3 1.1 0.97 0
@@ -69,7 +69,7 @@ place BANGUI | BANGUI | CENTRAL AFRICAN REPUBLIC | HAZE | BANGUI
     water 7A6446
     land 6A8A3A A8582E 7E9048
     road 6E5248
-    verge B05A30
+    verge B06B49
     ranges 3E5A38 7C9A80 5
     drive 2 1.1 0.96 2
     bends 0.3 0.25 0.15
@@ -175,7 +175,7 @@ place BRAZZAVILLE | BRAZZAVILLE | CONGO | GOLDEN | BRAZZAVILLE
     fresh
     water 6E5C40
     land 4A8034 9A5E38 62903E
-    verge A86C42
+    verge A8734D
     drive 3 1.1 0.97 0
     bends 0.3 0.3 0.15
     lamps 32
@@ -224,7 +224,7 @@ place GITEGA | GITEGA | BURUNDI | MORNING
     town
     pollution 25
     land 5E8A34 9A4A2C 76983E
-    verge A8542E
+    verge A86445
     ranges 3A6438 86A890 12
     hills 34 5 3
     drive 2 1.0 0.96 3

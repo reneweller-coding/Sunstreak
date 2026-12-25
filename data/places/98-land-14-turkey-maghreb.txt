@@ -34,7 +34,7 @@ place AURES | AURES MOUNTAINS | ALGERIA | GOLDEN | BATNA
 place SAOURA | SAOURA VALLEY | ALGERIA | DESERT | BECHAR
     local الساورة
     land CE8246 C0763C D89052
-    verge B87444
+    verge B87D53
     hills 8 4 2
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.2
@@ -130,7 +130,7 @@ place ACACUS | ACACUS MOUNTAINS | LIBYA | DESERT | GHAT
 place GREEN_MOUNTAIN | GREEN MOUNTAIN | LIBYA | MORNING | AL BAYDA
     local الجبل الأخضر
     land 5E8A38 9A4E30 6C963E
-    verge 9C5232
+    verge 9C5E43
     hills 26 12 7
     ranges 4A6450 7A8A84 9
     drive 2 0.25 0.96 6

@@ -51,7 +51,7 @@ place INNER_NIGER_DELTA | INNER NIGER DELTA | MALI | HAZE | MOPTI
 
 place SIKASSO | SIKASSO | MALI | GOLDEN | SIKASSO
     land 7C9A40 6E8C38 96A04A
-    verge B0522E
+    verge B06548
     road 7A605A 7A605A
     hills 9 3 2
     drive 2 0.2 0.95 5
@@ -73,7 +73,7 @@ place SIKASSO | SIKASSO | MALI | GOLDEN | SIKASSO
 
 place MOSSI_PLATEAU | MOSSI PLATEAU | BURKINA FASO | HAZE | OUAHIGOUYA
     land B87C4C AC7244 C28A58
-    verge A45E38
+    verge A46948
     hills 2 1 0
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.1
@@ -93,7 +93,7 @@ place MOSSI_PLATEAU | MOSSI PLATEAU | BURKINA FASO | HAZE | OUAHIGOUYA
 
 place BANFORA | BANFORA | BURKINA FASO | GOLDEN | CASCADES
     land 6E9A3A 628C34 869E46
-    verge A8522E
+    verge A86345
     hills 12 4 3
     ranges 6A7A62 A0A8A0 6
     drive 2 0.2 0.95 5
@@ -141,7 +141,7 @@ place NIGER_RIVER | NIGER RIVER BANKS | NIGER | HAZE | TILLABERI
     fresh
     water 7A7458 0.6
     land C89458 BC884E D2A266
-    verge B87444
+    verge B87D53
     hills 8 3 2
     ranges 9A5A3A C0947C 4
     drive 2 0.25 0.95 5
@@ -165,7 +165,7 @@ place NIGER_RIVER | NIGER RIVER BANKS | NIGER | HAZE | TILLABERI
 
 place GUERA | GUERA MOUNTAINS | CHAD | GOLDEN | MONGO
     land BA9658 AE8A50 C4A266
-    verge A87048
+    verge A87550
     hills 7 3 1
     ranges 8A7464 B4A098 8
     drive 2 0.2 0.95 5

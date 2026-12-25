@@ -220,7 +220,7 @@ place MUSTANG | MUSTANG | NEPAL | ALPINE | JOMSOM
 place JAFFNA | JAFFNA | SRI LANKA | TROPICAL | JAFFNA
     local யாழ்ப்பாணம்
     land A8603A 7E8E44 B46A40
-    verge A85430
+    verge A86446
     water 3AA8B0
     hills 0 0 0
     drive 2 0.25 0.96 5
@@ -243,7 +243,7 @@ place CHITTAGONG_HILLS | CHITTAGONG HILL TRACTS | BANGLADESH | MIST | BANDARBAN
     local পার্বত্য চট্টগ্রাম
     fog 0.0009
     land 3E7E34 38742E 4A863C
-    verge A8603C
+    verge A86A4B
     water 6A8A60
     hills 26 14 8
     drive 2 0.2 0.95 5

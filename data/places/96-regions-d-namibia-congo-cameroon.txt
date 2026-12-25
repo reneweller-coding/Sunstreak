@@ -41,7 +41,7 @@ place KAOKOLAND | KAOKOLAND | NAMIBIA | GOLDEN | KUNENE
 
 place DAMARALAND | DAMARALAND | NAMIBIA | GOLDEN | ERONGO
     land B67E52 AA7248 C28C5E
-    verge A0663C
+    verge A06D49
     hills 14 3 3
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
@@ -59,7 +59,7 @@ place DAMARALAND | DAMARALAND | NAMIBIA | GOLDEN | ERONGO
 
 place KATANGA | KATANGA | DR CONGO | HAZE | HAUT-KATANGA
     land A09448 94883E AE9E52
-    verge 9E5434
+    verge 9E6045
     hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
@@ -77,7 +77,7 @@ place KATANGA | KATANGA | DR CONGO | HAZE | HAUT-KATANGA
 
 place KASAI | KASAI | DR CONGO | GOLDEN | KASAI-CENTRAL
     land 7E9844 728A3C 8CA44E
-    verge B8663A
+    verge B8744F
     hills 14 6 3
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.25
@@ -100,7 +100,7 @@ place KIVU | LAKE KIVU | DR CONGO | MORNING | SOUTH KIVU
     fresh
     water 3A7A98
     land 4A8A34 41802E 62964A
-    verge 8A4E34
+    verge 8A563F
     hills 44 20 12
     drive 2 0.2 0.95 8
     bends 0.65 0.55 0.55
@@ -115,7 +115,7 @@ place KIVU | LAKE KIVU | DR CONGO | MORNING | SOUTH KIVU
 
 place MAYOMBE | MAYOMBE | DR CONGO | HAZE | KONGO CENTRAL
     land 30702C 2A6628 3C7A34
-    verge 8E5432
+    verge 8E5C3F
     hills 20 8 5
     drive 2 0.2 0.95 5
     bends 0.5 0.45 0.35
@@ -132,7 +132,7 @@ place MAYOMBE | MAYOMBE | DR CONGO | HAZE | KONGO CENTRAL
 
 place ADAMAWA | ADAMAWA PLATEAU | CAMEROON | GOLDEN | NGAOUNDERE
     land 8A9C46 7E903E 9AA852
-    verge A8663C
+    verge A86F4B
     hills 20 8 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
@@ -151,7 +151,7 @@ place ADAMAWA | ADAMAWA PLATEAU | CAMEROON | GOLDEN | NGAOUNDERE
 
 place BAMILEKE | BAMILEKE HIGHLANDS | CAMEROON | MORNING | BAFOUSSAM
     land 4E8A36 457E30 66924A
-    verge 884630
+    verge 884F3D
     hills 34 16 10
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55

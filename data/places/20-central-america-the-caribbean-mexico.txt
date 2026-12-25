@@ -44,7 +44,7 @@ place MAYAN_JUNGLE | MAYAN JUNGLE | GUATEMALA | HAZE
 place VINALES | VINALES | CUBA | GOLDEN
     land 6AA048 609440 B06A40
     fields 0.5 B0603A 6AAA44 8ABA50
-    verge A8603A
+    verge A86B4A
     drive 2 0.3 0.95 6
     bends 0.45 0.4 0.35
     p KARST 0.02 60 300 0.6 0.9

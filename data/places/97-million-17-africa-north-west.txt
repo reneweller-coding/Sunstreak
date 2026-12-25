@@ -122,7 +122,7 @@ place IBADAN | IBADAN | NIGERIA | HAZE | OYO
     town
     pollution 68
     land 6E8A46 647E40 8A7A50
-    verge A86C44
+    verge A8724E
     ranges 7A6A58 8A7E6C 7
     hills 45 12 8
     drive 3 1.1 0.97 0
@@ -237,7 +237,7 @@ place BENIN_CITY | BENIN CITY | NIGERIA | TROPICAL | EDO
     town
     pollution 62
     land 5E8A38 547E30 92603C
-    verge B05C38
+    verge B06A4C
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30

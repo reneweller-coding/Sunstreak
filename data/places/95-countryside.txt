@@ -68,7 +68,7 @@ place OGOOUE | OGOOUE RIVER | GABON | HAZE | MOYEN-OGOOUE
     hills 12 4 2 0.3
     drive 2 0.15 0.95 5
     bends 0.4 0.35 0.25
-    verge 9A5A3A
+    verge 9A6246
     fields 0.12
     p JUNGLE_TREE 0.28 8 150
     p PALM 0.08 5 80
@@ -116,7 +116,7 @@ place USAMBARA | USAMBARA MOUNTAINS | TANZANIA | MORNING | TANGA
     hills 44 20 10
     drive 2 0.15 0.95 5
     bends 0.65 0.6 0.6
-    verge A8683E
+    verge A8704C
     fields 0.55
     p EUCALYPTUS 0.08 6 140
     p BANANA 0.06 4 50

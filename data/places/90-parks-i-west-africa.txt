@@ -9,7 +9,7 @@ roam buffalo 4 10 20 60 graze 2
 roam baboon 3 8 9 25 walk 2
 roam lion 1 2 20 45 walk 1
     land C8AE5C BCA250 B4A060
-    verge B8683C
+    verge B87550
     ranges 6A6A58 A8A8A8 7
     hills 7 2 3
     drive 2 0.15 0.95 4
@@ -46,7 +46,7 @@ roam impala 4 10 14 45 graze 3
 roam buffalo 3 8 20 55 graze 1
 roam lion 1 2 20 40 walk 1
     land A89048 9C8440 8A9048
-    verge A8502C
+    verge A86245
     water 4A7460
     fresh
     sea 0 1 -3
@@ -76,7 +76,7 @@ roam elephant 1 3 18 40 walk 1
 roam forestbuffalo 2 4 16 35 graze 1
 roam roedeer 1 2 9 25 walk 2
     land 24521E 1E481A 2E5428
-    verge 8A4A28
+    verge 8A563A
     fog 0.0016
     hills 18 6 6
     drive 2 0.2 0.92 6
@@ -101,7 +101,7 @@ roam warthog 2 5 9 22 graze 3
 roam impala 4 9 14 45 graze 2
 roam vervet 2 5 9 20 run 1
     land 9A9444 8E883C 9A8A48
-    verge B05A30
+    verge B06B49
     water 5A7A6A
     hills 8 -3 -3 0.1
     drive 2 0.15 0.95 4
@@ -133,7 +133,7 @@ roam warthog 2 4 9 25 run 2
 roam impala 4 8 14 45 graze 2
 roam buffalo 3 7 20 55 graze 1
     land 8A9A40 7E8E38 8A9050
-    verge B4643A
+    verge B4714E
     water 30B8B0
     hills 14 6 4 0.08
     drive 2 0.2 0.95 4
@@ -256,7 +256,7 @@ roam elephant 1 3 20 40 walk 1
 roam warthog 2 4 9 25 walk 2
 roam roedeer 1 2 9 25 walk 1
     land 5E9038 548430 6A8A40
-    verge A0502C
+    verge A05F42
     water 58705A
     fresh
     sea 1 0 -4

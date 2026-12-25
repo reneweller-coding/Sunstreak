@@ -2,7 +2,7 @@
 
 place MBEYA_HIGHLANDS | MBEYA HIGHLANDS | TANZANIA | MORNING | MBEYA
     land 588A3C 6A8A3E 7A5A38
-    verge 8A4A30
+    verge 8A533D
     hills 40 18 12
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
@@ -29,7 +29,7 @@ place KAGERA | KAGERA | TANZANIA | HAZE | BUKOBA
     fresh
     water 5A8A9A
     land 4E9038 5E9E40 44803A
-    verge 9A5A3A
+    verge 9A6246
     hills 22 9 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
@@ -53,7 +53,7 @@ place KAGERA | KAGERA | TANZANIA | HAZE | BUKOBA
 
 place MAASAI_STEPPE | MAASAI STEPPE | TANZANIA | GOLDEN | DODOMA
     land C0A060 B29052 CAB070
-    verge A8603A
+    verge A86B4A
     hills 9 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
@@ -159,7 +159,7 @@ place TURKANA | TURKANA | KENYA | GOLDEN | LODWAR
 
 place KERICHO | KERICHO | KENYA | MORNING | KERICHO
     land 4A8A30 5A9A38 3E7A30
-    verge A04E30
+    verge A05D44
     hills 34 14 10
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
@@ -182,7 +182,7 @@ place KERICHO | KERICHO | KENYA | MORNING | KERICHO
 place MOUNT_KENYA | MOUNT KENYA | KENYA | MORNING | NYERI
     peak massif -8 30 11 56566E F4F6FA 0.72
     land 4E8A34 6A8A3A 8A5030
-    verge A0462A
+    verge A05841
     hills 36 16 11
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55

@@ -36,7 +36,7 @@ roam buffalo 4 10 18 60 walk 2
 roam giraffe 1 4 18 60 walk 1
 roam ostrich 1 3 12 40 walk 1
     land A85634 9A4C2E B46440
-    verge B8603A
+    verge B86F4F
     hills 9 2 2
     ranges 6A4A48 8A7A90 4
     drive 2 0.15 0.93 4
@@ -203,7 +203,7 @@ roam baboon 3 8 10 28 walk 2
 roam hippo 1 2 22 45 walk 1
 roam warthog 2 4 10 30 run 1
     land 5E8A32 527E2C 6C963C
-    verge A8603A
+    verge A86B4A
     water 6E5A38
     hills 34 9 -5
     ranges 3E5A50 728E98 10

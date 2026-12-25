@@ -27,7 +27,7 @@ place KEDAH | KEDAH RICE BOWL | MALAYSIA | HAZE | ALOR SETAR
 
 place SARAWAK | SARAWAK | MALAYSIA | MIST | SIBU
     land 2E6E2C 387830 4A863C
-    verge 9E4E2A
+    verge 9E5E41
     water 8A6A3A
     hills 16 6 4
     drive 2 0.2 0.95 5
@@ -54,7 +54,7 @@ place SARAWAK | SARAWAK | MALAYSIA | MIST | SIBU
 place MINANGKABAU | MINANGKABAU | INDONESIA | MORNING | WEST SUMATRA
     peak cone 10 19 13 4A5A5C FFFFFF 1 smoke
     land 4E9038 66A044 8A8E50
-    verge 8A4A30
+    verge 8A533D
     hills 42 18 12
     ranges 3E5E4A 7A9AA0 11
     drive 2 0.2 0.95 6
@@ -81,7 +81,7 @@ place MINANGKABAU | MINANGKABAU | INDONESIA | MORNING | WEST SUMATRA
 place FLORES | FLORES | INDONESIA | GOLDEN | NGADA
     peak cone -10 15 13 566650 FFFFFF 1
     land 8A9A3E 6E8A38 A8924A
-    verge 8A5A38
+    verge 8A5F40
     hills 40 18 12
     ranges 4A6A4A 90A4A0 9
     drive 2 0.2 0.95 5
@@ -161,7 +161,7 @@ place ILOCOS | ILOCOS | PHILIPPINES | GOLDEN | ILOCOS
 place NEGROS | NEGROS | PHILIPPINES | HAZE | BACOLOD
     peak cone 12 20 11 56606A FFFFFF 1 smoke
     land 6AAA3C 7AB444 A88A50
-    verge 7A4E34
+    verge 7A523A
     hills 2 0 0 0.3
     drive 2 0.25 0.96 5
     bends 0.2 0.15 0.05

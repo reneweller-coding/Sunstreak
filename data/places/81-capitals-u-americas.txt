@@ -3,7 +3,7 @@
 place ASUNCION | ASUNCION | PARAGUAY | GOLDEN | ASUNCION
     town
     land 6E9244 A8603C 88946A
-    verge B0683E
+    verge B0724E
     hills 14 8 3
     drive 3 1.0 0.97 0
     bends 0.3 0.25 0.15

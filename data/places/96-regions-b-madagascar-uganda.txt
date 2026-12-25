@@ -2,7 +2,7 @@
 
 place ANTSIRABE | MERINA HIGHLANDS | MADAGASCAR | MORNING | VAKINANKARATRA
     land A85430 6A8A3C 96602E
-    verge A84A28
+    verge A85E43
     water 8A8A6A
     hills 34 14 10
     drive 2 0.2 0.95 6
@@ -46,7 +46,7 @@ place BETSILEO | BETSILEO | MADAGASCAR | GOLDEN | FIANARANTSOA
 
 place ANDROY | ANDROY SPINY FOREST | MADAGASCAR | GOLDEN | ANDROY
     land C08050 B0743E D09C68
-    verge C87C48
+    verge C8865A
     hills 5 1 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
@@ -70,7 +70,7 @@ place VANILLA_COAST | VANILLA COAST | MADAGASCAR | TROPICAL | SAVA
     sea 1 0 -2
     water 2A9AA8
     land 2E7A34 3A8A2E A86A3E
-    verge B06438
+    verge B0714C
     hills 24 8 8
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.4
@@ -167,7 +167,7 @@ place KARAMOJA | KARAMOJA | UGANDA | GOLDEN | MOROTO
 
 place BUGANDA | BUGANDA | UGANDA | HAZE | MASAKA
     land 4A9034 A8482A 58A038
-    verge B04A2A
+    verge B06046
     hills 18 7 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
@@ -189,7 +189,7 @@ place BUGANDA | BUGANDA | UGANDA | HAZE | MASAKA
 
 place WEST_NILE | WEST NILE | UGANDA | GOLDEN | ARUA
     land A8A24C B4904E 8A9A40
-    verge A8603A
+    verge A86B4A
     hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
@@ -209,7 +209,7 @@ place WEST_NILE | WEST NILE | UGANDA | GOLDEN | ARUA
 place MULANJE | MULANJE | MALAWI | MORNING | MULANJE
     peak massif -8 34 10 66686E FFFFFF 1
     land 4E9234 62A23A 9A5A34
-    verge A8542E
+    verge A86445
     hills 14 5 4
     drive 2 0.2 0.95 6
     bends 0.4 0.4 0.35

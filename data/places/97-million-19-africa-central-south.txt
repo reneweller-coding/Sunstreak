@@ -3,7 +3,7 @@
 place MBUJI_MAYI | MBUJI-MAYI | DR CONGO | GOLDEN | KASAI ORIENTAL
     town
     land 93783E A8603A 8A8A4C
-    verge B0603A
+    verge B06D4D
     hills 10 5 5
     ranges 5A6A44 9AA08A 5
     drive 4 1.1 0.97 0
@@ -31,7 +31,7 @@ place MBUJI_MAYI | MBUJI-MAYI | DR CONGO | GOLDEN | KASAI ORIENTAL
 place LUBUMBASHI | LUBUMBASHI | DR CONGO | TROPICAL | HAUT-KATANGA
     town
     land 858A46 A06A3C 909456
-    verge A8643C
+    verge A86D4B
     hills 6 3 3
     ranges 6A6E4A A0A890 4
     drive 3 1.1 0.97 0
@@ -89,7 +89,7 @@ place KISANGANI | KISANGANI | DR CONGO | HAZE | TSHOPO
 place KANANGA | KANANGA | DR CONGO | MORNING | KASAI-CENTRAL
     town
     land 6A8A3C 9A6A38 648844
-    verge A85A34
+    verge A86748
     hills 14 7 7
     ranges 46663E 8AA088 5
     drive 4 1.0 0.97 0

@@ -30,7 +30,7 @@ place DAMAGARAM | DAMAGARAM | NIGER | GOLDEN | ZINDER
 
 place ADER | ADER VALLEYS | NIGER | HAZE | TAHOUA
     land B0663E A45A36 BC7448
-    verge A0522E
+    verge A06043
     hills 26 12 9
     ranges 964A30 C89478 7
     drive 2 0.2 0.95 5
@@ -147,7 +147,7 @@ place IFOGHAS | ADRAR DES IFOGHAS | MALI | DESERT | KIDAL
 
 place KAYES | KAYES | MALI | HAZE | KAYES
     land 9E9048 92843E A89A52
-    verge A8522E
+    verge A86345
     water 5A6E54 0.6
     hills 14 5 3
     ranges 70503A B09484 6
@@ -213,7 +213,7 @@ place MARITIME_GUINEA | MARITIME GUINEA | GUINEA | RAIN | BOKE
     sea 1 0 -2
     water 6A7A62 0.6
     land 3E7E34 38742E 4A863C
-    verge 7A4A30
+    verge 7A4F38
     hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
@@ -242,7 +242,7 @@ place MARITIME_GUINEA | MARITIME GUINEA | GUINEA | RAIN | BOKE
 
 place UPPER_GUINEA | UPPER GUINEA | GUINEA | GOLDEN | KANKAN
     land 8E9440 828838 9AA04A
-    verge B0522E
+    verge B06548
     road 7A605A 7A605A
     water 5A7A82 0.6
     hills 10 3 2

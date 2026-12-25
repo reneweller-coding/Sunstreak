@@ -123,7 +123,7 @@ place ARUSHA | ARUSHA | TANZANIA | GOLDEN | ARUSHA
     peak cone -12 20 11 54586A F4F6FA 0.95
     town
     land 5E8A3C A0603A 6A8A48
-    verge A8603A
+    verge A86B4A
     hills 14 7 7
     ranges 3A5A44 7A90A4 6
     drive 3 1.1 0.97 0

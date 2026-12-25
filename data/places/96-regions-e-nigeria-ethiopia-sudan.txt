@@ -28,7 +28,7 @@ place HAUSALAND | HAUSALAND | NIGERIA | HAZE | KATSINA
 
 place JOS_PLATEAU | JOS PLATEAU | NIGERIA | MORNING | PLATEAU
     land 6A9646 7C9E4C 8A7E56
-    verge 9A6440
+    verge 9A6948
     hills 22 7 5
     ranges 6A7E6A 9AAAB0 6
     drive 2 0.25 0.95 5
@@ -59,7 +59,7 @@ place NIGER_DELTA | NIGER DELTA | NIGERIA | HAZE | BAYELSA
     fresh
     water 5A5A3A 0.8
     land 3E7A32 36702C 4E8438
-    verge 8A5A3A
+    verge 8A5E41
     hills 1 0 0 0.3
     drive 2 0.2 0.93 6
     bends 0.3 0.25 0.05
@@ -80,7 +80,7 @@ place NIGER_DELTA | NIGER DELTA | NIGERIA | HAZE | BAYELSA
 
 place OMO_VALLEY | OMO VALLEY | ETHIOPIA | GOLDEN | JINKA
     land B08A52 A27C48 BC9A5E
-    verge A85A34
+    verge A86748
     road 8A5A40 8A5A40
     hills 14 4 3
     ranges 7A6A5A A898A0 7
@@ -138,7 +138,7 @@ place LAKE_TANA | LAKE TANA | ETHIOPIA | MORNING | BAHIR DAR
     fresh
     water 4A7A86 0.6
     land 649A40 74A646 8A8A48
-    verge 8A5034
+    verge 8A573F
     hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.15
@@ -160,7 +160,7 @@ place LAKE_TANA | LAKE TANA | ETHIOPIA | MORNING | BAHIR DAR
 place SIDAMA | SIDAMA | ETHIOPIA | MORNING | HAWASSA
     local ሲዳማ
     land 4E8C38 468434 66983E
-    verge 9A4E30
+    verge 9A5B42
     road 7A625A 7A625A
     hills 22 9 6
     ranges 5A7A5A 90A8A8 6

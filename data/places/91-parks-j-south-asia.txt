@@ -41,7 +41,7 @@ roam nilgai 2 5 14 45 walk 2
 roam langur 4 9 9 20 walk 2
 roam peacock 2 4 9 20 walk 2
     land A89850 9C8A46 A89058
-    verge B87048
+    verge B87855
     water 5A7A6A
     ranges 8A6A50 B89A88 7
     hills 18 8 3 0.2
@@ -136,7 +136,7 @@ roam deer 4 10 12 40 graze 3
 roam peacock 2 4 9 22 walk 3
 roam crocodile 1 1 9 18 walk 1
     land A89848 9A8A3C 8A8E48
-    verge C06838
+    verge C07851
     water 2A90B0
     sea 0 1 -4
     hills 6 3 0 0.15
@@ -222,7 +222,7 @@ roam lemur 3 7 9 16 walk 4
 roam boar 1 3 9 20 run 1
 roam heron 1 2 9 20 walk 1
     land 2E6434 285A2E 34603C
-    verge A8502C
+    verge A86245
     water 3A6A44
     fog 0.0022
     hills 24 8 6
@@ -275,7 +275,7 @@ roam deer 2 5 12 30 walk 2
 roam fruitbat 2 5 10 24 graze 1
 roam boar 1 3 9 22 run 1
     land 3E8030 367628 3E6E34
-    verge A85434
+    verge A86248
     water 2AA0A0
     ranges 2E5A48 6A98B0 10
     fog 0.0007

@@ -5,7 +5,7 @@ place KONKAN | KONKAN COAST | INDIA | TROPICAL | MAHARASHTRA
     sea 1 0 -2
     water 2E8898
     land 7A8E46 A8603C C8A878
-    verge A8532E
+    verge A86345
     hills 18 9 4
     drive 2 0.2 0.95 5
     bends 0.5 0.45 0.35
@@ -85,7 +85,7 @@ place COORG | COORG | INDIA | MIST | KARNATAKA
     local ಕೊಡಗು
     fog 0.0009
     land 2E6A2C 2A602A 3A6E34
-    verge 8A5232
+    verge 8A5A3E
     hills 22 9 6
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.4
@@ -110,7 +110,7 @@ place COORG | COORG | INDIA | MIST | KARNATAKA
 place NILGIRIS | NILGIRI HILLS | INDIA | MORNING | TAMIL NADU
     local நீலகிரி
     land 5A9446 4C8A3C 7E9456
-    verge 8A4A30
+    verge 8A533D
     ranges 4A6A78 7A92A8 11
     hills 40 18 12
     drive 2 0.2 0.95 6
@@ -189,7 +189,7 @@ place KUMAON | KUMAON HILLS | INDIA | MORNING | UTTARAKHAND
 place RAYALASEEMA | RAYALASEEMA | INDIA | GOLDEN | ANDHRA PRADESH
     local రాయలసీమ
     land B08050 9A6A40 A89460
-    verge A8603A
+    verge A86B4A
     ranges 8A5A48 A87A60 6
     hills 26 11 9
     drive 2 0.2 0.95 5
