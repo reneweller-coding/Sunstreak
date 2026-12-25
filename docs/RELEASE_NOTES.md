@@ -2,8 +2,8 @@
 
 ## 1.4.0
 
-Every town now has a face of its own, the country between the towns looks like the country it is, and nearly every country
-has a national park to drive through.
+Every town now has a face of its own, the country between the towns looks like the country it is, and 118 countries have
+a national park to drive through.
 
 - **National parks:** 132 new ones, and the old ones done anew: elephants and giraffes in the Serengeti, Amboseli and
   Etosha, granite walls in Yosemite, the rim road of the Grand Canyon, geysers in Yellowstone, jungle that closes over
