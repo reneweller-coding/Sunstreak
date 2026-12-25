@@ -499,3 +499,6 @@ church_bells   | place:NEWCASTLE, place:NOTTINGHAM, place:ESSEN, place:LEEDS | t
 market         | place:LEEDS, place:BIELEFELD | town | day | 0.20 | 0.40 | 200
 # --- Fill M26
 temple_bell    | place:TIRUCHIRAPPALLI | town | dawn,day,dusk | 0.20 | 0.60 | 500
+# --- Fill M28
+temple_bell    | place:MYSURU, place:GUWAHATI | town | dawn,day,dusk | 0.20 | 0.55 | 450
+tropical_birds | place:KOCHI, place:KOZHIKODE, place:DEHRADUN | town | dawn,day | 0.25 | 0.45 | 200

@@ -1384,3 +1384,16 @@ tree      | place:PATNA | NEEM BANYAN PALM
 tree      | place:VISAKHAPATNAM | PALM*3 FLAMETREE
 tree      | place:VIJAYAWADA | PALM*2 NEEM*2 MANGO
 tree      | place:WARANGAL | NEEM*3 PALM
+# --- Fill M28
+wires     | place:JODHPUR, place:SILIGURI, place:HUBBALLI, place:GUWAHATI | tangle
+wires     | place:KOTA, place:KOCHI, place:KOZHIKODE, place:DEHRADUN | loose
+wires     | place:MYSURU | tidy
+tree      | place:JODHPUR | NEEM
+tree      | place:KOTA | NEEM*2 BANYAN
+tree      | place:KOCHI | PALM*3 BANYAN
+tree      | place:KOZHIKODE | PALM*4 MANGO
+tree      | place:GUWAHATI | PALM*3 MANGO BANYAN
+tree      | place:SILIGURI | BANYAN PALM FLAMETREE
+tree      | place:HUBBALLI | NEEM*3 FLAMETREE
+tree      | place:MYSURU | FLAMETREE*2 JACARANDA*2 BANYAN
+tree      | place:DEHRADUN | MANGO*3 NEEM

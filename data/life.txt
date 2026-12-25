@@ -411,3 +411,10 @@ bathing | place:PATNA, place:TIRUCHIRAPPALLI, place:VIJAYAWADA | water | any | 0
 anglers | place:RAIPUR, place:VISAKHAPATNAM | water | any | 0.10
 boat_launch | place:VISAKHAPATNAM, place:PATNA | water | any | 0.10
 kites | place:PATNA, place:RAIPUR | town | any | 0.08
+# --- Fill M28
+anglers | place:KOCHI, place:KOZHIKODE, place:GUWAHATI | water | any | 0.12
+boat_launch | place:KOCHI, place:GUWAHATI, place:HUBBALLI | water | any | 0.10
+bathing | place:KOTA | water | any | 0.10
+football | place:KOZHIKODE, place:SILIGURI | town | any | 0.04
+cricket | place:HUBBALLI, place:KOTA | town | any | 0.04
+kites | place:JODHPUR | town | any | 0.08

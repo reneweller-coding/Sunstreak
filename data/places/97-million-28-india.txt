@@ -3,7 +3,10 @@
 place SILIGURI | SILIGURI | INDIA | DUSK | WEST BENGAL
     local শিলিগুড়ি
     town
-    land 7E9258 748850 88946A
+    land 4E944A 448640 5CA254
+    fog 0.0010 C8D0DC
+    ranges 4A6A80 8AA0BC 10
+    peak massif -10 22 7 6A7A98 F4F0F4 0.55
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,27 +14,58 @@ place SILIGURI | SILIGURI | INDIA | DUSK | WEST BENGAL
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p TEA_ROW 0.12 16 90
+    p BROADLEAF 0.04 3 50
+    c 3E7E34
+    p BAMBOO 0.008 10 60
+    p PALM 0.008 5 40
+    scatter CHAI_STALL 0.007 2 10
+    scatter MARKET_STALL 0.004 3 12
+    scatter CYCLE_RICKSHAW 0.006 1 5
+    scatter WILLYS_JEEP 0.004 2 5
+    landmark FL_SLG_STUPA 28 42
+    once 3
+    landmark FL_SLG_TEA_GARDEN 18 28
+    once 3
+    landmark FL_SLG_JEEP_STAND 12 18
+    once 3
 
 place JODHPUR | JODHPUR | INDIA | DESERT | RAJASTHAN
     local जोधपुर
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
+    land C29A6E B48860 D0AA7C
+    fog 0.0008 F0D4B0
+    ranges A4705A C89C88 5
+    drive 2 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.018 3 40
+    c 6A8A3A
+    p BOULDER 0.012 14 90
+    scatter CAMEL_CART 0.008 2 9
+    scatter SPICE_CONES_STALL 0.008 2 9
+    scatter CHAI_STALL 0.005 2 10
+    scatter CLAY_POT_STALL 0.003 3 14
+    scatter CYCLE_RICKSHAW 0.004 1 6
+    landmark FL_JOD_MEHRANGARH 50 68
+    once 5
+    landmark FL_JOD_GHANTA_GHAR 16 24
+    once 3
+    landmark FL_JOD_JASWANT_THADA 26 38
+    once 3
 
 place KOTA | KOTA | INDIA | GOLDEN | RAJASTHAN
     local कोटा
     town
-    land 7E9258 748850 88946A
+    land 9E8E5C 8E7E50 AE9E6C
+    sea 1 0 -5
+    fresh
+    water 4A7462 0.75
+    ranges 8A7860 B0A890 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -39,41 +73,80 @@ place KOTA | KOTA | INDIA | GOLDEN | RAJASTHAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 40
+    c 5A8638
+    p PALM 0.006 5 40
+    scatter CHAI_STALL 0.008 2 10
+    scatter MARKET_STALL 0.003 3 12
+    scatter CYCLE_RICKSHAW 0.005 1 5
+    landmark FL_KTA_GARH_PALACE 26 40
+    once 4
+    landmark FL_KTA_STONE_YARD 16 26
+    once 3
 
 place KOCHI | KOCHI | INDIA | HAZE | KERALA
     local കൊച്ചി
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    land 5EA048 549440 4E8A44
+    fog 0.0012 C8DCD8
+    sea 0 1 -3
+    water 3A6A68 0.8
+    drive 2 1.1 0.96 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.06 3 40
+    p BROADLEAF 0.03 5 50
+    c 3E7E34
+    p BANANA 0.012 6 40
+    scatter COCONUT_STAND 0.004 3 12
+    scatter CHAI_STALL 0.004 2 10
+    scatter CYCLE_RICKSHAW 0.004 1 5
+    landmark FL_KOC_SANTA_CRUZ 16 26
+    once 3
+    landmark FL_KOC_DUTCH_PALACE 20 30
+    once 3
+    landmark FL_KOC_RAIN_TREE 20 28
+    once 4
 
 place KOZHIKODE | KOZHIKODE | INDIA | MORNING | KERALA
     local കോഴിക്കോട്
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    land 6E9A48 608C3E 80A85A
+    sea 1 0 -3
+    water 2E7486 0.85
+    drive 2 1.1 0.96 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.11 3 50
+    p BROADLEAF 0.02 5 50
+    c 46843A
+    p BANANA 0.008 6 40
+    scatter COCONUT_STAND 0.004 3 12
+    scatter MARKET_STALL 0.003 3 12
+    scatter CHAI_STALL 0.005 2 10
+    landmark FL_KZD_MISHKAL 18 28
+    once 4
+    landmark FL_KZD_URU_YARD 20 32
+    once 3
 
 place GUWAHATI | GUWAHATI | INDIA | GOLDEN | ASSAM
     local গুৱাহাটী
     town
-    land 7E9258 748850 88946A
+    land 5E9A46 528C3C 6EA654
+    fog 0.0012 D8DCC0
+    sea 0 1 -5
+    fresh
+    water 8A7A58 0.75
+    silt 0.55
+    ranges 4A6E50 8AA494 9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -81,13 +154,26 @@ place GUWAHATI | GUWAHATI | INDIA | GOLDEN | ASSAM
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.045 3 40
+    p BANANA 0.02 5 40
+    p BAMBOO 0.015 8 60
+    p BROADLEAF 0.04 3 60
+    c 3E7E34
+    scatter CYCLE_RICKSHAW 0.008 1 5
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.004 3 12
+    landmark FL_GHY_KAMAKHYA 42 58
+    once 4
+    landmark FL_GHY_NORTHBROOK 16 26
+    once 3
 
 place HUBBALLI | HUBBALLI | INDIA | HAZE | KARNATAKA
     local ಹುಬ್ಬಳ್ಳಿ
     town
-    land 7E9258 748850 88946A
+    land 9A5E40 8A5036 A86E4C
+    sea 1 0 -4
+    fresh
+    water 58765E 0.7
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -95,13 +181,26 @@ place HUBBALLI | HUBBALLI | INDIA | HAZE | KARNATAKA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.045 3 40
+    c 55822E
+    p PALM 0.008 5 40
+    p BOULDER 0.006 20 80
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.004 3 12
+    scatter COCONUT_STAND 0.002 3 12
+    landmark FL_HBL_COTTON_YARD 16 24
+    once 3
+    landmark FL_HBL_CHANDRAMOULI 20 30
+    once 3
+    landmark FL_HBL_GLASS_HOUSE 20 30
+    once 3
 
 place MYSURU | MYSURU | INDIA | TROPICAL | KARNATAKA
     local ಮೈಸೂರು
     town
-    land 7E9258 748850 88946A
+    land 6A9444 5C863A 7CA454
+    ranges 4E7050 88A490 3
+    peak broad 28 18 5 52724C 8AA088 1
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -109,13 +208,26 @@ place MYSURU | MYSURU | INDIA | TROPICAL | KARNATAKA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.07 3 50
+    c 3C7E30
+    p PALM 0.012 5 40
+    p FLOWER_BUSH 0.02 6 30
+    scatter COCONUT_STAND 0.003 3 12
+    scatter CHAI_STALL 0.003 2 10
+    landmark FL_MYS_PALACE 40 56
+    once 4
+    landmark FL_MYS_PHILOMENA 26 40
+    once 3
+    landmark FL_MYS_DEVARAJA 14 22
+    once 3
 
 place DEHRADUN | DEHRADUN | INDIA | DUSK | UTTARAKHAND
     local देहरादून
     town
-    land 7E9258 748850 88946A
+    land 62904A 568440 74A058
+    fog 0.0010 CCD0DC
+    ranges 3E5E58 7A92A8 11
+    peak ridge 14 36 9 4A625E 8A9AB0 1
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -123,5 +235,15 @@ place DEHRADUN | DEHRADUN | INDIA | DUSK | UTTARAKHAND
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 50
+    c 36702E
+    p PINE 0.012 20 100
+    p BAMBOO 0.006 10 50
+    scatter CHAI_STALL 0.005 2 10
+    scatter MARKET_STALL 0.003 3 12
+    landmark FL_DDN_FOREST_INSTITUTE 32 46
+    once 3
+    landmark FL_DDN_CLOCK_TOWER 16 24
+    once 4
+    landmark FL_DDN_LITCHI_GROVE 16 24
+    once 3

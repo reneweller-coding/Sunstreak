@@ -231,3 +231,8 @@ fresh 80 | place:SOUTHAMPTON, place:BRISTOL, place:BIELEFELD
 walls dust 0.35 | place:TIRUPPUR, place:WARANGAL, place:RAIPUR
 walls damp 0.3 | place:VISAKHAPATNAM, place:PATNA
 fresh 80 | place:COIMBATORE, place:VISAKHAPATNAM
+# --- Fill M28
+walls dust 0.35 | place:JODHPUR, place:HUBBALLI, place:KOTA
+walls damp 0.3 | place:KOCHI, place:KOZHIKODE, place:GUWAHATI
+fresh 88 | place:MYSURU
+fresh 78 | place:DEHRADUN, place:JODHPUR

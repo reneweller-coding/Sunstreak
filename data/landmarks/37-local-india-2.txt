@@ -26,7 +26,7 @@ shape PAINTED_GOODS_TRUCK
     car 0 0 0 0 decotruck F2A21E
 
 shape KETTUVALLAM
-    home region:INDIA/KERALA | 0.008 30 110 | water free
+    home region:INDIA/KERALA, -place:KOZHIKODE | 0.008 30 110 | water free
     # A Kerala houseboat: a long dark wooden rice barge under a vaulted roof of woven palm thatch, an open front deck with chairs.
     hull 0 -0.3 0 0.8 7 0 0.6 0 1.6 8 4A3A28
     tube 0 0.9 -6.5 0 0.9 5 1.8 10 C8A060

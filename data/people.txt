@@ -1294,3 +1294,5 @@ outfit region:AFGHANISTAN/NURISTAN | traditional | 60 | m | tunic trousers vest 
 outfit region:AFGHANISTAN/NURISTAN | traditional | 70 | f | longdress sash | headscarf:0.9 | basket:0.3 | top=1A1A20,241A2A accent=C8242A,E8E4D8 head=B8242A,E8E4D8,1A1A20
 outfit region:AFGHANISTAN/BALKH | traditional | 40 | m | coat trousers sash | turban:0.85 | - | top=2A6A4A,2A3A6A,6A2A2A,5A2A5A bottom=2A2A30,E8E4D8 accent=E8C040,E8E4D8 head=E8E4D8,2A2A30,C8B890
 outfit region:AFGHANISTAN/BALKH | traditional | 45 | f | longdress | headscarf:1.0 | bag:0.05 | top=2A5A8A,4A8AB0,6A3A5A head=4A8AB0,E8E4D8,2A5A8A
+# --- Fill M28
+outfit region:INDIA/ASSAM | traditional | 40 | f | shirt wrap shawl | - | bag:0.15 basket:0.05 | top=F4ECD8,C8282A,2A6A4A,E8B860 bottom=E8D4A0,C8282A,F4F0E4,2A4A7A accent=C8282A,E8C040
