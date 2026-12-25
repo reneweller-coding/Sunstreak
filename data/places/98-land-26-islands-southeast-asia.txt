@@ -223,7 +223,7 @@ place SABAH | SABAH EAST COAST | MALAYSIA | TROPICAL | SABAH
     sea 1 0 -2
     water 1E9AA0
     land 3A7030 4A8238 A86A3C
-    verge B06234
+    verge B0704A
     hills 14 5 3
     ranges 2E5A3A 7A98A0 10
     drive 2 0.2 0.95 5

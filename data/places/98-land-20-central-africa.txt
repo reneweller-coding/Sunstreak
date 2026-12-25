@@ -6,7 +6,7 @@ place UBANGI | UBANGI | CENTRAL AFRICAN REPUBLIC | HAZE | BASSE-KOTTO
     fresh
     water 56705C
     land 4A8432 3E762A 5A923C
-    verge B26A46
+    verge B27252
     hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.2
@@ -122,7 +122,7 @@ place KWILU | KWILU | DR CONGO | GOLDEN | KWILU
 
 place LUALABA | LUALABA | DR CONGO | GOLDEN | LUALABA
     land AA9A3C 9E8E36 B8A846
-    verge BA6241
+    verge BA6F53
     hills 16 6 4
     ranges 2E6A5C 62A294 8
     drive 2 0.2 0.95 5

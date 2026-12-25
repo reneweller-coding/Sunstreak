@@ -95,7 +95,7 @@ place LOPE | LOPE SAVANNA | GABON | MORNING | OGOOUE-IVINDO
 place NIARI | NIARI VALLEY | CONGO | HAZE | NIARI
     fog 0.0009
     land 5E9A40 70A848 528636
-    verge AC533E
+    verge AC5F4D
     hills 20 7 5
     ranges 3A5A4C 70908A 7
     drive 2 0.25 0.95 5
