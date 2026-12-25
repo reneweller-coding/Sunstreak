@@ -210,3 +210,15 @@ wild | place:RAINBOW_MOUNTAIN, NAZCA, HUACACHINA, GALAPAGOS, CANO_CRISTALES, TAY
 wild | place:MAYAN_JUNGLE, COPPER_CANYON, BAJA, BAJA_SUR, RIVIERA_MAYA, EXUMA, BLUE_HOLE, BAND_E_AMIR, DARVAZA, NEGEV
 wild | place:KAMCHATKA, ROAD_OF_BONES, CHUKOTKA, MURMANSK, KARELIA, MANPUPUNER, ELBRUS, SIBERIA, LAPLAND_SE, JOKULSARLON
 wild | place:TASSILI, ADRAR, RICHAT, MEROE, TENERE, ENNEDI, DZANGA_SANGHA, LOANGO, CONGO_RAPIDS, MOON_VIEWPOINT, SANI_PASS, KARTHALA, YASUR
+
+# --- Regions Q
+place:MAZOVIA                      | strips    | 10-24   | 150-350 | 0.85 | track
+place:BESKIDS                      | alpine    | 40-90   | 60-140  | 0.45 | fence
+place:POMERANIA                    | open      | 250-500 | 200-500 | 0.75 | trees
+place:PODLASIE                     | strips    | 20-45   | 100-250 | 0.60 | fence
+place:POLTAVA                      | open      | 500-900 | 400-700 | 0.85 | trees
+place:PODILLIA                     | patchwork | 40-100  | 60-180  | 0.60 | none
+place:BRASLAV_LAKES                | hedged    | 60-160  | 80-200  | 0.30 | trees
+place:AUKSTAITIJA                  | patchwork | 50-140  | 60-200  | 0.40 | trees
+place:KURZEME                      | hedged    | 80-200  | 80-200  | 0.25 | trees
+place:SAAREMAA                     | open      | 60-160  | 80-200  | 0.30 | wall

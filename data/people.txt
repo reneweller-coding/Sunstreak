@@ -1065,3 +1065,8 @@ style country:MAURITIUS | m | moustache:0.18 shortbeard:0.16 beard:0.08 glasses:
 style country:MAURITIUS | f | glasses:0.14 sunglasses:0.14 straight:0.28 plaits:0.12 bun:0.26 curls:0.18 braids:0.06 parasol:0.12
 style country:EAST TIMOR | f | glasses:0.06 straight:0.22 bun:0.3 curls:0.3 plaits:0.08 parasol:0.1
 style country:EAST TIMOR | m | moustache:0.08 goatee:0.06 glasses:0.06 sunglasses:0.08 curls:0.3 bald:0.04
+
+# --- Regions Q
+outfit region:POLAND/LOWICZ | traditional | 0.6 | f | shirt longskirt apron vest | headscarf:0.7 | basket:0.1 | top=F2F0E8 bottom=D8501E,C8402A,E0782A accent=2A6A4A,1E2438,C82A4A head=C82A4A,2A6A4A
+outfit region:POLAND/SILESIA | traditional | 1.0 | m | shirt trousers vest | hat:0.9 | stick:0.3 | top=F2F0E8 bottom=E8E2D0 accent=4A2E22,8A1E28 head=1E1E22
+outfit region:BELARUS/VITEBSK | farmer | 10 | any | jacket trousers | cap:0.5 | bag:0.2 | top=4A5A40,3A4A5A,6A5A48 bottom=2A2A30,4A4A40

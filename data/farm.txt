@@ -264,3 +264,9 @@ PLAIT_FRAME | country:ROMANIA, HUNGARY, MOLDOVA, BULGARIA, SERBIA | 8-10 | any |
 PLAIT_FRAME | country:FRANCE, SPAIN, ITALY, GEORGIA, ARMENIA | 7-9 | any | 0.02 | edge
 HAYSTACK_POLE | country:BOSNIA, MONTENEGRO, NORTH MACEDONIA, ALBANIA, KOSOVO | 7-12 | meadow, stubble, stubble_haystacks, ploughed | 0.20 | scatter
 HAY_HESJER | country:NORWAY | 6-9 | meadow, stubble | 0.20 | scatter
+
+# --- Regions Q
+RG_BESKID_HAY | place:BESKIDS | 6-10 | meadow, alpine | 0.25 | scatter
+RG_KLETIS | place:AUKSTAITIJA | all | any | 0.08 | yard
+RG_SAAREMAA_HOUSE | place:SAAREMAA | all | any | 0.06 | yard
+HAY_STOOKS | place:PODLASIE | 6-9 | meadow, stubble, rye | 0.25 | scatter

@@ -151,3 +151,10 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Regions Q
+shepherd | place:BESKIDS | field | warm | 0.08 | animal=sheep
+hay_making | place:BESKIDS, place:AUKSTAITIJA | field | summer | 0.08
+anglers | place:BRASLAV_LAKES, place:AUKSTAITIJA | water | warm | 0.10 | fresh
+boat_launch | place:KURZEME | water | warm | 0.06 | sea
+storks | place:PODLASIE | village | spring, summer | 0.20

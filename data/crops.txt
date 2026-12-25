@@ -537,3 +537,29 @@ rice | country:SURINAME | 1-3,7-9 | rice | 0.40
 ripe rice | country:SURINAME | 4,10 | rice_gold | 0.45
 bananas | country:SURINAME | all | bananas | 0.15
 cassava | country:SURINAME | all | cassava | 0.12
+
+# --- Regions Q
+winter rye | place:MAZOVIA | 5-7 | rye | 0.25
+potatoes | place:MAZOVIA | 6-8 | potatoes | 0.25
+apples | place:MAZOVIA | 8-10 | apples | 0.30
+cabbages | place:MAZOVIA | 6-10 | cabbages | 0.15
+mountain meadow | place:BESKIDS | 5-9 | alpine | 0.70
+oats | place:BESKIDS | 6-8 | oats | 0.12
+rapeseed | place:POMERANIA | 4-5 | rapeseed | 0.45
+wheat | place:POMERANIA | 7-8 | wheat | 0.35
+potatoes | place:POMERANIA | 6-8 | potatoes | 0.15
+buckwheat | place:PODLASIE | 7-8 | buckwheat | 0.20
+rye | place:PODLASIE | 5-7 | rye | 0.20
+meadow | place:PODLASIE | 5-9 | meadow | 0.40
+maize | place:POLTAVA | 7-9 | maize | 0.20
+sugar beet | place:PODILLIA | 6-10 | sugar_beet | 0.30
+wheat | place:PODILLIA | 6-7 | wheat | 0.35
+sunflowers | place:PODILLIA | 7-8 | sunflowers | 0.20
+meadow | place:BRASLAV_LAKES | 5-9 | meadow | 0.45
+flax | place:BRASLAV_LAKES | 6 | flax | 0.20
+rye | place:AUKSTAITIJA | 5-7 | rye | 0.20
+meadow | place:AUKSTAITIJA | 5-9 | meadow | 0.45
+meadow | place:KURZEME | 5-9 | meadow | 0.50
+rye | place:KURZEME | 5-7 | rye | 0.15
+rough pasture | place:SAAREMAA | all | meadow | 0.50
+barley | place:SAAREMAA | 6-8 | barley | 0.20

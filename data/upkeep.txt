@@ -79,3 +79,6 @@ walls dust 0.45 | place:NOUAKCHOTT, place:BAMAKO, place:NIAMEY, place:NDJAMENA
 
 # World cities D
 fresh 85 | place:SHENZHEN
+
+# --- Regions Q
+fresh 80 | place:MAZOVIA, place:POMERANIA, place:PODLASIE, place:AUKSTAITIJA

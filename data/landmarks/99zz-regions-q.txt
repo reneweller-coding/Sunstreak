@@ -1,0 +1,838 @@
+# Regions Q (north-east Europe): houses, churches, landmarks and roadside things of Mazovia, the Beskids, Pomerania,
+# Podlasie, Poltava, Podillia, the Braslav lakes, Aukstaitija, Kurzeme and Saaremaa.
+
+# --- Mazovia
+shape RG_LOWICZ_COTTAGE
+    # A low Lowicz log house: washed blue or white walls, a thatched or tin roof, a flower garden behind a picket fence.
+    box 0 1.5 0 3.0 1.5 5.0 A
+    repeat 3 0 0.8 0
+    box 3.01 0.5 0 0.01 0.03 5.0 E8E4D8
+    casements 3.02 0.9 -4.6 0 1 9.2 1.3 4 1 0.8 0.9 F4F2EA lit 0.4 head E8C030 bar
+    box 3.03 1.05 0 0.03 1.05 0.45 8A3A2A
+    hip 0 3.0 0 3.4 5.4 2.6 0.3 B
+    box 0 5.4 1.5 0.3 0.6 0.3 D8D0C0
+    repeat 14 0 0 0.75
+    box 4.6 0.45 -5.0 0.03 0.45 0.05 8A6A48
+    box 4.6 0.65 0 0.03 0.04 5.0 8A6A48
+    blob 4.1 0.5 -3 0.35 0.45 0.35 C83A5A 0.4 leafy
+    blob 4.1 0.45 2.8 0.35 0.4 0.35 E8C030 0.4 leafy
+    box 1.8 0.02 0 1.8 0.02 0.4 9A9082
+
+shape RG_LOWICZ_CHURCH
+    # A wooden village church of Mazovia: boarded walls, a steep shingle roof and a small tower with a helm.
+    box 0 2.4 -1 3.6 2.4 6.0 8A6440
+    repeat 11 0 0 1.1
+    box 3.62 2.4 -6.6 0.02 2.4 0.06 6A4A30
+    gable 0 4.8 -1 3.6 6.0 3.6 0.4 5A4232 8A6440
+    box 0 3.6 6.6 2.0 3.6 1.7 8A6440
+    hip 0 7.2 6.6 2.2 1.9 1.4 0.15 5A4232
+    box 0 9.0 6.6 0.7 0.6 0.7 8A6440
+    spire 0 9.6 6.6 0.9 3.0 8 4A6A5A
+    box 0 12.9 6.6 0.04 0.45 0.04 D8B040
+    casements 3.62 1.4 -6.4 0 1 10.8 2.0 3 1 0.8 1.5 E8E4D8 lit 0.3 bar
+    box 0 1.2 8.32 0.7 1.2 0.02 4A2E22
+
+shape RG_MAZ_WILLOWS
+    home place:MAZOVIA | 0.05 4 45 | country
+    # A row of pollard willows along a ditch: thick short trunks and a crown of straight shoots.
+    repeat 4 0 0 4.2
+    cyl 0 0 -6.3 0.45 0.55 2.2 7 6A5A44
+    repeat 4 0 0 4.2
+    blob 0 2.3 -6.3 0.65 0.45 0.65 5E4E38 0.4 plain
+    repeat 4 0 0 4.2
+    blob 0 3.6 -6.3 1.35 1.2 1.35 8AA850 0.55 leafy
+    box 1.6 0.0 0 0.6 0.04 8.5 5A6A4A
+
+shape RG_MAZ_ORCHARD
+    home place:MAZOVIA | 0.03 8 70 | country
+    # A commercial apple orchard: low trees in two rows, red fruit, stacked wooden bins at the end.
+    repeat 5 0 0 3
+    cyl 0 0 -6 0.12 0.1 1.1 4 6A4A30
+    repeat 5 0 0 3
+    blob 0 1.9 -6 1.0 1.1 1.0 4E8A38 0.35 leafy
+    repeat 5 0 0 3
+    blob 0.85 1.7 -5.7 0.14 0.14 0.14 C8302A plain
+    repeat 5 0 0 3
+    blob 0.8 2.2 -6.4 0.14 0.14 0.14 C8302A plain
+    box 0.3 0.4 8.6 0.6 0.4 0.6 A88A5A
+    box 0.3 1.2 8.6 0.6 0.36 0.6 B89A68
+    box 0.3 1.6 8.6 0.5 0.06 0.5 C83A2A
+
+shape RG_MAZ_APPLE_STAND
+    home place:MAZOVIA | 0.0012 2.5 6 | country stand summer autumn
+    # Apples sold at the gate: crates of red and yellow fruit on a trestle, a woman on a stool.
+    box 0 0.7 0 0.6 0.05 1.6 8A6A48
+    repeat 2 0 0 2.6
+    box 0 0.35 -1.3 0.5 0.35 0.06 6A4A30
+    repeat 3 0 0 1.0
+    box 0 0.9 -1.0 0.42 0.15 0.42 B89A68
+    blob 0 1.12 -1.0 0.36 0.16 0.36 C8302A 0.5 plain
+    blob 0 1.12 0 0.36 0.16 0.36 D8C040 0.5 plain
+    blob 0 1.12 1.0 0.36 0.16 0.36 A82A30 0.5 plain
+    person -0.9 0 0.2 0 sit woman elder top coat 3A5A6A bottom longskirt 4A3A3A hat scarf C83A3A
+
+shape RG_LOWICZ_POSTMILL
+    # A wooden post mill on its trestle, the whole body turned to the wind.
+    box 0 -0.6 0 3.2 0.75 3.2 6A6458
+    repeat 2 3.6 0 0
+    box -1.8 1.2 0 0.2 1.2 0.2 5A4632
+    tube -2.6 0 0 0 3.6 0 0.18 4 5A4632
+    tube 2.6 0 0 0 3.6 0 0.18 4 5A4632
+    tube 0 0 -2.6 0 3.6 0 0.18 4 5A4632
+    tube 0 0 2.6 0 3.6 0 0.18 4 5A4632
+    box 0 6.2 0 2.0 2.8 2.6 8A6A4A
+    repeat 6 0 0.9 0
+    box 2.02 3.8 0 0.02 0.04 2.6 6A4A32
+    gable 0 9.0 0 2.0 2.6 2.0 0.3 4A3A30 8A6A4A
+    casements 2.05 5.2 -1.6 0 1 3.2 1.0 2 1 0.6 0.7 D8D0C0
+    tube -2 3.2 0 -4.4 0.3 0 0.14 4 5A4632
+    part turn 2.4 7.6 0 1 0 0 7 wind
+    at 2.4 7.6 0
+    box 0.1 0 0 0.3 0.3 0.3 3A2E22
+    box 0.25 2.9 0 0.06 2.9 0.12 4A3626
+    box 0.25 -2.9 0 0.06 2.9 0.12 4A3626
+    box 0.25 0 2.9 0.06 0.12 2.9 4A3626
+    box 0.25 0 -2.9 0.06 0.12 2.9 4A3626
+    box 0.22 3.4 0.55 0.03 2.2 0.42 C8B890
+    box 0.22 -3.4 -0.55 0.03 2.2 0.42 C8B890
+    box 0.22 0.55 -3.4 0.03 0.42 2.2 C8B890
+    box 0.22 -0.55 3.4 0.03 0.42 2.2 C8B890
+    at 0 0 0
+    end
+
+shape RG_LOWICZ_MANOR
+    # A wooden manor house: long, one storey, a porch of white columns under a gable and a high hipped roof.
+    box 0 -1.2 0 5.5 1.3 11 8A8478
+    box 0 2.1 0 5.0 2.0 10.5 F0E8D0
+    hip 0 4.1 0 5.6 11.1 3.8 0.3 5A4A40
+    casements 5.02 1.0 -10 0 1 7 2.2 3 1 1.0 1.6 FFFFFF lit 0.4 shutters 6A8A6A
+    casements 5.02 1.0 3 0 1 7 2.2 3 1 1.0 1.6 FFFFFF lit 0.4 shutters 6A8A6A
+    box 6.2 0.15 0 1.6 0.15 2.8 A89A88
+    repeat 4 0 0 1.5
+    cyl 7.3 0.3 -2.25 0.24 0.2 3.6 8 FAF8F2
+    box 6.2 4.1 0 1.6 0.2 2.9 F0E8D0
+    tri 7.8 4.3 -2.9 7.8 4.3 2.9 7.8 6.4 0 F0E8D0
+    quad 7.9 4.3 -3.0 4.4 4.3 -3.0 4.4 6.5 0 7.9 6.5 0 5A4A40
+    quad 7.9 4.3 3.0 7.9 6.5 0 4.4 6.5 0 4.4 4.3 3.0 5A4A40
+    box 5.04 1.5 0 0.04 1.5 0.8 4A3020
+    repeat 2 0 0 17
+    box -1 6.8 -8.5 0.45 1.2 0.45 D8D0C0
+
+# --- The Beskids
+shape RG_GORAL_HOUSE
+    # A goral log house: dark squared logs with white chinking, a tall shingle roof, a stone footing.
+    box 0 0.25 0 3.3 0.35 4.8 8A8A84
+    box 0 2.0 0 3.1 1.5 4.6 A
+    repeat 5 0 0.55 0
+    box 3.11 0.85 0 0.02 0.04 4.6 E0D8C4
+    gable 0 3.5 0 3.3 4.6 4.6 0.7 B A
+    casements 3.13 1.4 -4.2 0 1 8.4 1.4 4 1 0.8 0.9 F2F0E8 lit 0.4 bar
+    casements -2 4.6 4.62 1 0 4 1.0 2 1 0.7 0.7 F2F0E8 lit 0.3
+    box 3.14 1.55 0 0.03 0.95 0.5 7A5030
+    repeat 4 0 0 2.4
+    box 3.9 1.5 -3.6 0.07 1.1 0.07 5A3A22
+    box 3.9 0.35 0 0.8 0.08 4.6 7A5A3A
+    box 0 7.4 -1.5 0.3 0.6 0.3 6A6660
+    box 1.7 0.02 0 2.3 0.02 0.4 8A8276
+
+shape RG_BESKID_CHURCH
+    # A shingled wooden church of the Beskids: walls and roofs one dark skin, a square tower with a skirt and an onion cap.
+    box 0 2.2 -1.5 3.8 2.2 5.5 5A4030
+    hip 0 4.4 -1.5 4.6 6.3 1.2 0.2 3E2E24
+    gable 0 5.2 -1.5 3.0 5.0 4.2 0.3 3E2E24 5A4030
+    tbox 0 0 6.0 2.8 2.8 0 8.0 6.0 1.9 1.9 5A4030
+    box 0 9.0 6.0 2.2 1.0 2.2 4A3426
+    repeat 3 0 0 1.0
+    box 2.22 9.1 5.0 0.02 0.5 0.3 1A1410
+    hip 0 10.0 6.0 2.4 2.4 1.6 0.2 3E2E24
+    dome 0 11.4 6.0 1.1 1.4 3E2E24
+    spire 0 12.6 6.0 0.35 1.6 6 3E2E24
+    box 0 14.5 6.0 0.04 0.4 0.04 D8B040
+    casements 3.82 1.5 -6.5 0 1 9.5 1.8 3 1 0.7 1.2 D8D0C0 lit 0.3
+    box 2.82 1.3 6.0 0.02 1.3 0.8 2A1C14
+
+shape RG_BESKID_FLOCK
+    home place:BESKIDS | 0.012 6 60 | country
+    # A flock of mountain sheep, a shepherd with a stick and a white sheepdog.
+    animal whitesheep -1 0 -3 30 graze
+    animal whitesheep 0.6 0 -1.8 150 graze
+    animal sheep -0.4 0 0 80 stand
+    animal whitesheep 1.0 0 1.4 260 graze
+    animal brownsheep -1.3 0 2.0 340 graze
+    animal whitesheep 0.2 0 3.3 40 walk
+    animal dog 2.3 0 3.6 200 stand coat ECE8DC
+    person -2.4 0 -1.0 0 stand man top shirt F0ECE0 bottom trousers E8E2D0 vest 4A2E22 hat hat 2A2A30 carry stick
+
+shape RG_BACOWKA
+    home place:BESKIDS | 0.004 10 55 | country
+    # A shepherd's hut where sheep cheese is smoked: round logs, a shingle roof with smoke coming through, a bench.
+    box 0 1.1 0 2.0 1.1 2.6 6A4A30
+    repeat 4 0 0.55 0
+    box 2.01 0.3 0 0.02 0.04 2.6 3A2A1C
+    gable 0 2.2 0 2.0 2.6 2.2 0.6 4E3E30 6A4A30
+    box 2.03 0.85 -0.8 0.02 0.85 0.45 2A1C12
+    box 2.6 0.45 1.2 0.25 0.05 1.0 8A6A48
+    blob 0 4.7 0 0.45 0.35 0.45 C8CAC8 0.3 plain
+    blob 0.2 5.3 0.3 0.6 0.4 0.6 D0D2D0 0.3 plain
+    repeat 4 0 0 0.45
+    cyl 2.6 0.5 0.55 0.14 0.05 0.35 6 D89A40
+    repeat 5 0 0 1.4
+    box 4.2 0.5 -2.8 0.06 0.5 0.06 7A5A3A
+    tube 4.2 0.8 -2.8 4.2 0.8 2.8 0.05 4 7A5A3A
+
+shape RG_BESKID_HAY
+    home place:BESKIDS | 0.02 8 70 | country summer autumn
+    # Hay drying on stakes in a mown mountain meadow.
+    repeat 3 0 0 3.6
+    spire 0 0 -3.6 0.85 2.1 7 B8A45A
+    repeat 3 0 0 3.6
+    box 0 2.2 -3.6 0.04 0.3 0.04 5A4A32
+    spire 2.6 0 -1.8 0.75 1.9 7 A89850
+    spire 2.4 0 2.0 0.8 2.0 7 BCA860
+
+shape RG_BESKID_CHEESE_STALL
+    home place:BESKIDS | 0.001 2.5 6 | country stand spring summer autumn
+    # A roadside booth with smoked sheep cheeses, spindle shaped, golden brown.
+    box 0 0.55 0 0.6 0.55 1.3 7A5A3A
+    repeat 2 0 0 2.4
+    box -0.5 1.6 -1.2 0.08 0.6 0.08 5A3A22
+    gable 0 2.2 0 0.9 1.5 0.8 0.3 5A4232 7A5A3A
+    repeat 5 0 0 0.5
+    blob 0.2 1.22 -1.0 0.2 0.12 0.11 C8862E plain
+    repeat 4 0 0 0.6
+    blob 0.45 1.9 -0.9 0.09 0.18 0.09 D89A40 plain
+    person -0.95 0 0 0 stand woman top shirt F0ECE0 bottom longskirt 2A3A2A vest 8A1E28 hat scarf C83A3A
+
+# --- Pomerania
+shape RG_CHECKERED_HOUSE
+    # A farmhouse of the Slupsk land: black tarred beams, limewashed panels, a big steep roof.
+    box 0 0.25 0 3.4 0.3 5.0 8A7A68
+    box 0 2.1 0 3.3 1.6 4.9 A
+    repeat 8 0 0 1.38
+    box 3.31 2.1 -4.83 0.02 1.6 0.09 1E1A16
+    repeat 3 0 1.5 0
+    box 3.32 0.65 0 0.02 0.09 4.9 1E1A16
+    mirrorx
+    box 3.31 2.1 4.83 0.02 1.6 0.09 1E1A16
+    repeat 2 0 0 6.9
+    tube 3.33 0.65 -4.8 3.33 2.1 -3.45 0.08 4 1E1A16
+    gable 0 3.7 0 3.4 4.9 3.8 0.5 B A
+    box 0 4.6 4.93 2.3 0.08 0.02 1E1A16
+    box 0 5.5 4.93 0.08 1.6 0.02 1E1A16
+    box 0 4.6 -4.93 2.3 0.08 0.02 1E1A16
+    box 0 5.5 -4.93 0.08 1.6 0.02 1E1A16
+    casements 3.34 1.0 -3.45 0 1 2.76 1.2 2 1 0.75 0.9 F4F2EA lit 0.4 bar
+    casements 3.34 1.0 1.4 0 1 2.76 1.2 2 1 0.75 0.9 F4F2EA lit 0.4 bar
+    box 3.34 1.55 0 0.03 1.05 0.5 2E5A40
+    box 1.98 0.02 0 1.98 0.02 0.4 9A9082
+
+shape RG_CHECKERED_GATEHOUSE
+    # The gatehouse of a four-sided farmstead: a half-timbered barn with a tall cart gate through it.
+    box 0 2.0 -4.0 3.0 2.0 2.4 E8E4D8
+    box 0 2.0 4.0 3.0 2.0 2.4 E8E4D8
+    box 0 3.6 0 3.0 0.4 1.6 E8E4D8
+    repeat 9 0 0 1.55
+    box 3.01 2.0 -6.2 0.02 2.0 0.09 1E1A16
+    repeat 2 0 0 8
+    box 3.02 1.9 -4.0 0.02 0.09 2.4 1E1A16
+    box 3.02 3.95 0 0.02 0.12 6.4 1E1A16
+    gable 0 4.0 0 3.1 6.4 3.4 0.5 9A4A36 E8E4D8
+    box 2.9 1.6 -2.1 0.08 1.6 0.55 3A2C20
+    box 2.9 1.6 2.1 0.08 1.6 0.55 3A2C20
+
+shape RG_BRICK_CHURCH
+    # A brick Gothic village church on a fieldstone base: tall pointed windows and a squat tower with a saddle roof.
+    box 0 0.7 -2 4.3 0.7 7.2 8A8478
+    box 0 4.2 -2 4.2 3.0 7.0 9A4A34
+    gable 0 7.2 -2 4.2 7.0 5.0 0.2 A85038 9A4A34
+    box 0 7.0 7.4 3.4 7.0 2.6 8E4230
+    gable 0 14.0 7.4 3.4 2.6 4.0 0.15 A85038 8E4230
+    repeat 5 0 0 3.2
+    box 4.4 3.2 -8.4 0.35 2.0 0.35 8E4230
+    repeat 4 0 0 3.2
+    box 4.22 4.2 -6.8 0.02 1.8 0.5 2A3640 glass
+    repeat 4 0 0 3.2
+    tri 4.23 6.0 -7.3 4.23 6.0 -6.3 4.23 6.8 -6.8 2A3640
+    repeat 2 0 0 1.8
+    box 3.42 11.5 6.5 0.02 1.1 0.35 2A2420
+    repeat 2 0 0 1.8
+    box 3.42 8.6 6.5 0.02 0.9 0.35 E8E0D0
+    box 3.42 1.7 7.4 0.02 1.7 0.9 3A241A
+    box 2.4 0.02 0 2.4 0.02 0.9 9A9082
+
+shape RG_POM_WALL_GOOSEPOND
+    home place:POMERANIA | 0.004 8 50 | country
+    # A village pond with a few ducks, rushes at its edge and a fieldstone wall behind it.
+    box 0 0.03 0 3.0 0.03 4.5 3E5A62 water
+    animal whiteduck 0.6 0.1 -1.5 40 swim
+    animal duck -0.8 0.1 1.0 200 swim
+    animal drake 1.2 0.1 2.2 300 swim
+    repeat 4 0 0 0.5
+    cyl -2.8 0 -3.5 0.06 0.02 1.1 4 7A8A40
+    repeat 4 0 0 0.45
+    cyl -2.6 0 1.6 0.06 0.02 1.0 4 8A9448
+    repeat 9 0 0 1.1
+    blob -3.8 0.35 -4.4 0.45 0.42 0.6 8A8680 0.6 plain
+    repeat 8 0 0 1.1
+    blob -3.8 0.85 -3.85 0.35 0.3 0.5 9A948A 0.6 plain
+
+shape RG_POM_ALLEY
+    home place:POMERANIA | 0.03 2.5 4 | country
+    # The old avenue of limes and ashes: two tall trunks close to the road, white bands on the bark.
+    repeat 2 0 0 8
+    cyl 0 0 -4 0.34 0.24 4.5 7 5A4E40
+    repeat 2 0 0 8
+    cyl 0 0.9 -4 0.33 0.32 0.5 7 E8E6DC
+    repeat 2 0 0 8
+    blob 0 7.0 -4 3.0 3.2 3.4 4A7A34 0.4 leafy
+
+# --- Podlasie
+shape RG_SHUTTER_HOUSE
+    # A house of the Land of Open Shutters: painted boards, the gable to the street, white carved window heads and
+    # coloured shutters, a bench by the fence.
+    box 0 1.7 0 4.6 1.7 3.0 A
+    repeat 5 0 0.65 0
+    box 4.61 0.4 0 0.01 0.02 3.0 B:0.7
+    quad 4.9 3.3 -3.4 -4.9 3.3 -3.4 -4.9 5.7 0 4.9 5.7 0 7A7A76
+    quad 4.9 3.3 3.4 4.9 5.7 0 -4.9 5.7 0 -4.9 3.3 3.4 7A7A76
+    tri 4.6 3.4 -3.0 4.6 3.4 3.0 4.6 5.55 0 A
+    tri -4.6 3.4 3.0 -4.6 3.4 -3.0 -4.6 5.55 0 A
+    box 4.63 3.45 0 0.04 0.1 3.1 F4F2EA
+    tri 4.66 4.0 -0.6 4.66 4.0 0.6 4.66 4.9 0 F4F2EA
+    casements 4.62 1.1 -2.8 0 1 5.6 1.3 3 1 0.8 1.1 F4F2EA lit 0.4 shutters B head F4F2EA bar
+    repeat 3 0 0 1.87
+    tri 4.68 2.45 -2.4 4.68 2.45 -1.35 4.68 2.85 -1.87 F4F2EA
+    casements -3.8 1.1 3.02 1 0 7 1.3 3 1 0.8 1.1 F4F2EA lit 0.3 shutters B
+    box 1.5 1.1 3.03 0.45 1.1 0.02 B
+    box 5.6 0.45 1.6 0.22 0.05 0.9 8A6A48
+    repeat 10 0 0 0.65
+    box 6.2 0.55 -3.0 0.03 0.55 0.06 B
+
+shape RG_PODLASIE_CHURCH
+    # A wooden Orthodox church: boards painted green or blue, white trim, a belfry and onion domes.
+    box 0 2.4 0 3.8 2.4 4.4 A
+    hip 0 4.8 0 4.1 4.7 1.6 0.2 B
+    box 0 5.6 0 2.0 1.6 2.0 A
+    repeat 3 0 0 1.2
+    box 2.02 6.0 -1.2 0.02 0.7 0.3 2A3640
+    hip 0 7.2 0 2.2 2.2 0.8 0.15 B
+    cyl 0 7.7 0 0.6 0.55 0.8 8 F4F2EA
+    blob 0 9.3 0 1.1 1.0 1.1 B plain
+    spire 0 10.1 0 0.45 1.1 8 B
+    box 0 11.6 0 0.04 0.5 0.04 D8B040
+    box 0 3.6 6.0 1.9 3.6 1.7 A
+    box 0 8.0 6.0 1.3 0.8 1.3 A
+    repeat 2 0 0 1.1
+    box 1.32 8.0 5.45 0.02 0.55 0.3 2A2420
+    hip 0 8.8 6.0 1.5 1.5 0.9 0.1 B
+    blob 0 10.2 6.0 0.6 0.6 0.6 B plain
+    spire 0 10.6 6.0 0.25 0.8 6 B
+    box 0 2.0 -5.6 2.2 2.0 1.4 A
+    hip 0 4.0 -5.6 2.4 1.6 1.2 0.1 B
+    casements 3.82 1.4 -3.8 0 1 7.6 2.0 3 1 0.9 1.4 F4F2EA lit 0.3 head F4F2EA bar
+    box 3.83 4.75 0 0.02 0.12 4.4 F4F2EA
+    box 0 1.2 7.72 0.7 1.2 0.02 5A3A2A
+
+shape RG_PODLASIE_STORKPOLE
+    home place:PODLASIE | 0.006 6 45 | country spring summer
+    # A stork's nest on its pole, one bird standing, one stalking the meadow below.
+    cyl 0 0 0 0.2 0.14 7.2 6 6A5238
+    cyl 0 7.2 0 0.7 0.95 0.4 8 7A6440
+    animal stork 0 7.55 0 30 stand tris 150
+    animal stork 2.0 0 1.6 250 walk tris 150
+
+shape RG_PODLASIE_BENCH
+    home place:PODLASIE | 0.008 3 8 | country
+    # A bench before a painted fence, two neighbours on it.
+    box 0 0.45 0 0.25 0.05 1.1 8A6A48
+    repeat 2 0 0 1.8
+    box 0 0.2 -0.9 0.2 0.2 0.06 6A4A30
+    person -0.1 0 -0.5 0 sit woman elder top coat 5A6A8A bottom longskirt 3A3A42 hat scarf C83A3A seat 0.45
+    person -0.1 0 0.5 0 sit man elder top jacket 4A4A40 bottom trousers 2A2A30 hat flatcap 5A5A52 seat 0.45
+    repeat 9 0 0 0.45
+    box -0.7 0.65 -1.8 0.04 0.65 0.1 3A6A9A
+    box -0.7 1.0 0 0.05 0.05 2.0 F4F2EA
+
+# --- Poltava
+shape RG_POLTAVA_KHATA
+    # A whitewashed clay house of the Poltava land under a deep thatched hip roof, a painted band and window frames.
+    box 0 1.4 0 3.0 1.4 5.0 F4F2EC
+    box 3.01 0.25 0 0.01 0.25 5.0 A
+    hip 0 2.8 0 3.5 5.5 3.1 0.5 B
+    casements 3.02 0.8 -4.6 0 1 9.2 1.3 4 1 0.8 0.95 A lit 0.4 bar
+    box 3.03 1.05 0 0.03 1.05 0.5 6A4228
+    repeat 2 0 0 1.4
+    box 3.06 2.45 -0.7 0.02 0.1 0.3 A
+    box -0.5 5.4 1.8 0.3 0.6 0.3 F4F2EC
+    repeat 3 0 0 0.9
+    cyl 3.8 0 2.2 0.07 0.02 1.9 4 4A7A34
+    repeat 3 0 0 0.9
+    blob 3.8 1.9 2.2 0.14 0.3 0.14 D84A7A plain
+    repeat 9 0 0 1.1
+    box 5.0 0.55 -4.4 0.05 0.55 0.05 7A6040
+    repeat 3 0 0.3 0
+    box 5.0 0.3 0 0.04 0.07 4.5 8A7048
+    blob 5.0 1.3 -2.2 0.18 0.2 0.18 A85A30 plain
+    blob 5.0 1.3 2.2 0.18 0.2 0.18 8A3A24 plain
+    box 1.9 0.02 0 1.9 0.02 0.4 9A8A6A
+
+shape RG_POLTAVA_CHURCH
+    # A white village church in the Ukrainian way: three tiered towers in a line, green roofs and gilt caps.
+    box 0 2.8 0 3.2 2.8 3.0 F4F2EA
+    box 0 2.4 5.0 2.4 2.4 2.0 F4F2EA
+    box 0 2.4 -5.0 2.4 2.4 2.0 F4F2EA
+    hip 0 5.6 0 3.4 3.2 1.4 0.2 3A7A58
+    cyl 0 6.6 0 2.0 2.0 2.4 8 F4F2EA
+    dome 0 9.0 0 2.3 2.6 3A7A58
+    cyl 0 11.4 0 0.5 0.45 0.9 8 F4F2EA
+    blob 0 12.8 0 0.7 0.75 0.7 E0B848 shiny plain
+    box 0 14.0 0 0.04 0.5 0.04 E0B848
+    repeat 2 0 0 10
+    hip 0 4.8 -5.0 2.6 2.2 1.0 0.15 3A7A58
+    repeat 2 0 0 10
+    cyl 0 5.5 -5.0 1.3 1.3 1.6 8 F4F2EA
+    repeat 2 0 0 10
+    dome 0 7.1 -5.0 1.5 1.8 3A7A58
+    repeat 2 0 0 10
+    blob 0 9.3 -5.0 0.45 0.5 0.45 E0B848 shiny plain
+    casements 3.22 1.6 -2.8 0 1 5.6 2.4 2 1 0.9 1.6 D8D4C8 lit 0.3 head 3A7A58
+    box 2.42 1.2 5.0 0.02 1.2 0.7 5A3A24
+
+shape RG_POLTAVA_SMOCKMILL
+    # A tall wooden windmill of the plains: an eight-sided boarded body on a low foot, four lattice sails.
+    cyl 0 -0.8 0 3.6 3.4 1.8 8 8A8478
+    cyl 0 1.0 0 3.2 2.0 8.0 8 7A6248
+    repeat 3 0 2.2 0
+    cyl 0 2.5 0 2.9 2.86 0.15 8 5A4632
+    cyl 0 9.0 0 2.3 0.3 2.2 8 6A5A40
+    box 3.0 2.2 0 0.05 1.0 0.5 3A2A1C
+    box 2.3 6.0 0 0.1 0.45 0.35 D8D0C0
+    part turn 3.0 8.6 0 1 0 0 6 wind
+    at 3.0 8.6 0
+    box 0 0 0 0.45 0.35 0.35 3A2E22
+    box 0.3 3.4 0 0.05 3.4 0.1 4A3626
+    box 0.3 -3.4 0 0.05 3.4 0.1 4A3626
+    box 0.3 0 3.4 0.05 0.1 3.4 4A3626
+    box 0.3 0 -3.4 0.05 0.1 3.4 4A3626
+    box 0.28 4.0 0.6 0.02 2.6 0.04 6A5238
+    box 0.28 -4.0 -0.6 0.02 2.6 0.04 6A5238
+    box 0.28 0.6 -4.0 0.02 0.04 2.6 6A5238
+    box 0.28 -0.6 4.0 0.02 0.04 2.6 6A5238
+    repeat 6 0 1.0 0
+    box 0.28 1.6 0.33 0.02 0.05 0.3 6A5238
+    repeat 6 0 -1.0 0
+    box 0.28 -1.6 -0.33 0.02 0.05 0.3 6A5238
+    repeat 6 0 0 -1.0
+    box 0.28 0.33 -1.6 0.02 0.3 0.05 6A5238
+    repeat 6 0 0 1.0
+    box 0.28 -0.33 1.6 0.02 0.3 0.05 6A5238
+    at 0 0 0
+    end
+
+shape RG_OPISHNE_POTTERY
+    home place:POLTAVA | 0.0012 2.5 7 | country stand spring summer autumn
+    # Glazed pottery laid out by the road: jugs, bowls and whistles in brown, green and yellow, a painted plate rack.
+    box 0 0.05 0 0.9 0.04 1.8 8A3A30
+    repeat 4 0 0 0.9
+    cyl 0.3 0.09 -1.4 0.22 0.3 0.3 8 8A4A24
+    repeat 4 0 0 0.9
+    cyl 0.3 0.39 -1.4 0.3 0.1 0.25 8 C8902E
+    repeat 5 0 0 0.7
+    cyl -0.35 0.09 -1.5 0.14 0.2 0.3 6 4A6A34
+    box -0.85 0.8 0 0.04 0.7 1.4 6A4A30
+    repeat 3 0 0 0.9
+    blob -0.78 1.15 -0.9 0.05 0.34 0.34 D8A838 plain
+    person -0.1 0 2.4 0 sit woman top shirt F2F0E8 bottom longskirt 2A3A6A hat scarf C83A3A
+
+shape RG_POLTAVA_PUMPKINS
+    home place:POLTAVA | 0.0012 2.5 6 | country stand summer autumn
+    # Pumpkins and watermelons heaped on straw by the gate.
+    box 0 0.06 0 0.9 0.06 1.7 C8A84A
+    repeat 4 0 0 0.75
+    blob 0.25 0.38 -1.2 0.34 0.28 0.34 D8761E plain
+    repeat 3 0 0 0.8
+    blob -0.35 0.36 -0.8 0.3 0.28 0.38 2E6A2A plain
+    repeat 2 0 0 0.8
+    blob -0.05 0.75 -0.5 0.28 0.24 0.28 E8A030 plain
+    box -0.6 0.55 1.9 0.25 0.55 0.25 8A6A48
+
+# --- Podillia
+shape RG_PODILLIA_HOUSE
+    # A house of Podillia: pale limestone footing, limewashed walls in soft colours, a tin roof, a carved porch.
+    box 0 0.35 0 3.3 0.45 4.9 C8C0A8
+    box 0 2.2 0 3.1 1.4 4.7 A
+    hip 0 3.6 0 3.5 5.1 2.4 0.3 B
+    casements 3.12 1.5 -4.4 0 1 3.4 1.4 2 1 0.8 1.0 F4F2EA lit 0.4 head 3A6A9A bar
+    casements 3.12 1.5 1.0 0 1 3.4 1.4 2 1 0.8 1.0 F4F2EA lit 0.4 head 3A6A9A bar
+    box 3.6 0.75 0 0.55 0.08 1.0 C8C0A8
+    repeat 2 0 0 1.8
+    box 4.05 1.8 -0.9 0.07 1.0 0.07 3A6A9A
+    gable 3.6 2.8 0 0.65 1.1 0.7 0.1 B F4F2EA
+    box 3.13 1.75 0 0.03 0.95 0.45 6A4228
+    repeat 8 0 0 0.8
+    blob 4.8 0.3 -3.4 0.4 0.4 0.45 B8B098 0.6 plain
+    box 2.0 0.02 0 2.0 0.02 0.4 A8A090
+
+shape RG_KAMIANETS_CASTLE
+    # The old fortress on the neck of the river loop: a limestone rock, high walls and round and square towers with
+    # steep dark red and grey roofs, a stone bridge across the gorge.
+    tbox 0 -3 0 13 34 0 8 0 10 30 9A9278
+    tbox 0 8 0 10 30 0 10 0 9 28 AEA68C
+    box 7.5 13 0 1.0 3 24 C0B69A
+    box -7.5 13 0 1.0 3 24 B4AA90
+    merlons 8.5 16 -24 8.5 16 24 0.3 C0B69A
+    cyl 7.5 8 -26 4.0 3.7 15 10 C4BA9E
+    cyl 7.5 23 -26 4.4 0.2 7 10 8A3A2E
+    cyl 7.5 8 -9 2.8 2.6 13 10 BCB296
+    cyl 7.5 21 -9 3.2 0.2 6.5 10 5A5E62
+    box 6.5 16 8 3.0 7 3.2 C4BA9E
+    hip 6.5 23 8 3.2 3.4 6 0.2 8A3A2E
+    cyl 6.5 8 25 4.4 4.0 17 10 BCB296
+    cyl 6.5 25 25 4.8 0.2 8 10 8A3A2E
+    cyl -7.5 8 -18 3.0 2.8 14 8 B4AA90
+    cyl -7.5 22 -18 3.4 0.2 6 8 5A5E62
+    box -7 15 15 2.6 6 3.0 B4AA90
+    hip -7 21 15 2.8 3.2 5 0.2 8A3A2E
+    repeat 6 0 0 6
+    box 8.55 12 -18 0.05 0.7 0.25 2A2620
+    repeat 3 0 5 0
+    box 11.6 14 -26 0.1 0.6 0.3 2A2620
+    repeat 3 0 0 8
+    box 0 2.5 38 1.6 4.5 1.4 A8A088
+    box 0 7.4 45 2.2 0.5 13 B4AC92
+
+shape RG_PODILLIA_ROCK
+    home place:PODILLIA | 0.01 25 110 | country
+    # A limestone crag of the canyon with scrub on its ledges.
+    tbox 0 -2 0 5 9 0 6 0 3.5 7 8A846C
+    tbox 0.4 6 1 3 5 0.8 10 1 2 4 9A947C
+    blob 2.5 6.4 -4 1.4 1.0 1.6 4E7A30 0.5 leafy
+    blob 1.0 10.6 2 1.8 1.3 2.0 5A8634 0.5 leafy
+
+shape RG_PODILLIA_RUSHNYK
+    home place:PODILLIA | 0.0009 2.5 6 | country stand spring summer autumn
+    # Embroidered shirts and towels hung on a line beside a house gate.
+    repeat 2 0 0 3.8
+    box 0 1.0 -1.9 0.05 1.0 0.05 7A5A3A
+    tube 0 1.9 -1.9 0 1.9 1.9 0.02 3 4A3A2A
+    repeat 3 0 0 1.1
+    box 0 1.35 -1.2 0.02 0.55 0.32 F4F2EA
+    repeat 3 0 0 1.1
+    box 0.03 0.92 -1.2 0.01 0.07 0.32 B8202A
+    repeat 3 0 0 1.1
+    box 0.03 1.55 -1.2 0.01 0.28 0.05 1E1A1A
+    person -0.8 0 1.2 0 stand woman top shirt F2F0E8 bottom wrap 2A2420 sash B8202A hat scarf C83A3A
+
+shape RG_PODILLIA_BEETS
+    home place:PODILLIA | 0.004 5 35 | country autumn
+    # A clamp of sugar beet at the field's edge with a fork stuck in it.
+    tbox 0 0 0 1.4 4.5 0 1.3 0 0.3 4.0 B8A080
+    repeat 7 0 0 1.2
+    blob 1.0 0.5 -3.6 0.3 0.25 0.3 C8B498 0.5 plain
+    box 1.6 0.7 4.2 0.03 0.7 0.03 6A4A30
+
+# --- The Braslav lakes
+shape RG_BRASLAV_HOUSE
+    # A weathered plank house on a fieldstone footing with painted window frames and a boarded gable.
+    box 0 0.35 0 3.2 0.45 4.8 7A766E
+    box 0 2.1 0 3.0 1.35 4.6 A
+    repeat 12 0 0 0.8
+    box 3.01 2.1 -4.4 0.01 1.35 0.03 4A443C
+    gable 0 3.45 0 3.2 4.6 2.4 0.5 B A
+    casements 3.03 1.4 -4.1 0 1 8.2 1.4 3 1 0.85 1.0 3A7AA8 lit 0.4 head 3A7AA8 bar
+    box 2.0 1.7 4.63 0.45 1.0 0.02 3A7AA8
+    casements -2 3.9 4.63 1 0 4 0.8 1 1 0.9 0.7 F2F0E8 lit 0.3
+    box 0 5.6 -2 0.3 0.6 0.3 8A4A3A
+    repeat 12 0 0 0.8
+    box 4.6 0.5 -4.4 0.03 0.5 0.1 8A8478
+    box 1.7 0.02 0 1.7 0.02 0.4 9A9082
+
+shape RG_BRASLAV_CHURCH
+    # The neo-Romanesque red brick church at the foot of the castle hill, round-arched windows and a west tower.
+    box 0 4.0 -2 4.4 4.0 7.0 A8503A
+    gable 0 8.0 -2 4.4 7.0 3.6 0.2 5A6068 A8503A
+    box 0 7.0 6.8 2.8 7.0 2.2 A04A36
+    box 0 15.2 6.8 2.2 1.4 1.7 A04A36
+    spire 0 16.6 6.8 2.2 6.0 8 4A5058
+    box 0 23.0 6.8 0.05 0.6 0.05 D8B040
+    repeat 4 0 0 3.2
+    box 4.42 4.0 -6.8 0.02 1.6 0.55 2A3640 glass
+    repeat 4 0 0 3.2
+    dome 4.43 5.6 -6.8 0.1 0.55 E8E0D0
+    box 4.45 8.0 -2 0.08 0.18 7.0 E8E0D0
+    box 2.82 11.0 6.8 0.02 1.2 0.5 2A2420
+    box 2.22 15.3 6.8 0.02 0.8 0.35 2A2420
+    box 2.82 1.6 6.8 0.02 1.6 0.9 3A241A
+
+shape RG_BRASLAV_CASTLE_HILL
+    # The hillfort: a high grassy mound with a timber stair to its top and a viewing rail.
+    cyl 0 -3 0 22 9 15 14 5E8A3A
+    cyl 0 12 0 9 8.4 1.0 14 6A9642
+    repeat 20 -0.56 0.64 0
+    box 20.6 -0.2 0 0.5 0.12 1.1 8A6A48
+    halo 0 14.0 0 8 0.12 16 7A5A3A
+    ring 10 7.9
+    box 0 13.5 0 0.1 0.5 0.1 7A5A3A
+    ring 7 6 0.3
+    blob 0 14.6 0 1.6 2.2 1.6 3E6A30 0.5 leafy
+
+shape RG_BRASLAV_FISH_KIOSK
+    home place:BRASLAV_LAKES | 0.001 2.5 7 | country stand
+    # A kiosk selling smoked lake fish, strings of golden bream and eel under its eave, a smoke barrel beside it.
+    box 0 0.55 0 0.6 0.55 1.3 6A5A48
+    repeat 2 0 0 2.4
+    box -0.5 1.6 -1.2 0.08 0.6 0.08 4A3A2A
+    gable 0 2.2 0 0.9 1.5 0.7 0.3 3A5A70 6A5A48
+    repeat 7 0 0 0.36
+    box 0.6 1.85 -1.1 0.03 0.22 0.07 B8862E shiny
+    repeat 3 0 0 0.6
+    box 0.2 1.16 -0.6 0.12 0.05 0.25 C89A40
+    cyl 0 0 2.2 0.45 0.4 1.2 8 3A342E
+    person -0.95 0 0 0 stand man top jacket 3A4A3A bottom trousers 2A2A30 hat cap 3A3A40
+
+shape RG_BRASLAV_BOATS
+    home place:BRASLAV_LAKES | 0.004 8 50 | country
+    # Rowing boats drawn up on a grassy lake shore, a net drying on poles.
+    hull 0 0 -2 0.55 1.8 0 0.45 0 0.8 2.3 3A6A7A
+    hull 2.0 0 -1.5 0.55 1.7 2.0 0.45 -1.5 0.8 2.2 6A5A40
+    repeat 3 0 0 2.0
+    box -2.2 0.9 0 0.05 0.9 0.05 7A5A3A
+    tube -2.2 1.7 0 -2.2 1.7 4 0.03 3 5A4A32
+    quad -2.2 1.7 0 -2.2 1.7 4 -1.8 0.4 3.9 -1.8 0.4 0.1 8A8A70
+
+# --- Aukstaitija
+shape RG_AUKSTAITIJA_HOUSE
+    # A log house of the highlands: brown logs, tall narrow windows under carved lintels, a gable with a sunburst.
+    box 0 0.2 0 3.2 0.3 5.0 8A8680
+    box 0 1.9 0 3.0 1.45 4.8 A
+    repeat 5 0 0.5 0
+    box 3.01 0.75 0 0.01 0.03 4.8 3A2A1C
+    gable 0 3.35 0 3.1 4.8 3.2 0.55 B A
+    casements 3.03 1.0 -4.3 0 1 3.4 1.8 2 1 0.65 1.3 F4F2EA lit 0.4 head F4F2EA bar
+    casements 3.03 1.0 0.9 0 1 3.4 1.8 2 1 0.65 1.3 F4F2EA lit 0.4 head F4F2EA bar
+    repeat 4 0 0 1.0
+    tri 3.06 2.75 -4.15 3.06 2.75 -3.25 3.06 3.15 -3.7 F4F2EA
+    box 3.04 1.45 0 0.03 1.15 0.5 4A6A4A
+    box 0 5.2 4.85 0.6 0.04 0.03 F4F2EA
+    tube 0 4.6 4.86 0 5.8 4.86 0.05 4 F4F2EA
+    tube -0.5 4.75 4.86 0.5 5.65 4.86 0.05 4 F4F2EA
+    tube 0.5 4.75 4.86 -0.5 5.65 4.86 0.05 4 F4F2EA
+    box 0 6.3 -1.5 0.35 0.6 0.35 9A5A44
+    box 1.85 0.02 0 1.85 0.02 0.4 9A9082
+
+shape RG_KLETIS
+    # The granary: a long log store entered through a porch on four posts under a little gable.
+    box 0 1.6 0 2.4 1.6 4.0 8A6440
+    repeat 5 0 0.55 0
+    box 2.41 0.5 0 0.01 0.04 4.0 4A3420
+    hip 0 3.2 0 2.9 4.5 2.4 0.3 7A6A44
+    repeat 4 0 0 1.0
+    box 3.7 1.2 -1.5 0.1 1.2 0.1 6A4A30
+    box 3.1 2.5 0 0.7 0.12 1.7 6A4A30
+    gable 3.1 2.6 0 0.75 1.75 1.0 0.1 7A6A44 8A6440
+    box 2.43 1.0 0 0.02 1.0 0.5 3A2A1C
+    box 3.0 0.08 0 0.8 0.1 1.8 8A8680
+    box 2.0 0.02 0 2.0 0.02 0.4 9A9082
+
+shape RG_GINUCIAI_MILL
+    # The water mill: a tall timber and red brick mill over its race, a big wooden wheel turning at its side.
+    box 0 -1.0 0 6.0 1.2 10 7A766E
+    box 0 2.0 0 4.2 1.9 7.0 9A4A34
+    box 0 5.6 0 4.2 1.7 7.0 8A6440
+    repeat 13 0 0 1.1
+    box 4.21 5.6 -6.6 0.01 1.7 0.04 5A4028
+    gable 0 7.3 0 4.5 7.0 3.8 0.6 6A5A4A 8A6440
+    casements 4.23 1.6 -6.4 0 1 12.8 1.4 5 1 0.8 1.0 E8E4D8 lit 0.3
+    casements 4.23 5.0 -6.4 0 1 12.8 1.3 5 1 0.7 0.9 E8E4D8 lit 0.3
+    box 6.0 0.35 9.6 1.6 0.05 3.0 3A6272 water
+    part turn 5.0 2.2 8.4 1 0 0 4
+    at 5.0 2.2 8.4
+    vring 16 2.5
+    box 0 0 0 0.08 0.1 0.52 5A4028
+    vring 16 2.5
+    box 0.7 0 0 0.08 0.1 0.52 5A4028
+    vring 8 0
+    box 0.35 1.9 0 0.45 0.7 0.07 6A4A30
+    at 0 0 0
+    end
+    box 5.0 0.6 7.4 0.2 1.6 0.2 5A4028
+
+shape RG_AUKS_HIVES
+    home place:AUKSTAITIJA | 0.004 4 35 | country
+    # Old log hives carved as little figures, each under its own shingle hat.
+    repeat 3 0 0 1.8
+    cyl 0 0 -1.8 0.36 0.3 1.4 7 8A6440
+    repeat 3 0 0 1.8
+    cyl 0 1.4 -1.8 0.55 0.04 0.45 7 4A3A2A
+    repeat 3 0 0 1.8
+    box 0.34 0.55 -1.8 0.03 0.04 0.1 1A120C
+    repeat 3 0 0 1.8
+    blob 0.32 1.05 -1.8 0.08 0.14 0.14 B89064 plain
+    blob 1.4 0.2 1.0 0.18 0.18 0.18 6A8A40 0.5 leafy
+
+shape RG_AUKS_WOODPOST
+    home place:AUKSTAITIJA | 0.003 3 25 | country
+    # A carved wooden figure by the road: a fisherman with his catch under a small roof, on an oak post.
+    cyl 0 0 0 0.24 0.2 1.4 7 6A4A30
+    cyl 0 1.4 0 0.26 0.18 0.9 7 8A6440
+    blob 0 2.5 0 0.2 0.22 0.2 9A7450 plain
+    box 0.22 1.9 0 0.08 0.1 0.32 A8845A
+    hip 0 2.9 0 0.5 0.55 0.4 0.1 4A3426
+    repeat 2 0 0 0.8
+    box 0 2.5 -0.4 0.04 0.45 0.04 6A4A30
+
+# --- Kurzeme
+shape RG_KURZEME_HOUSE
+    # A fisherman's house of the Courland shore: tarred or ochre boards under a roof of wood chips, small windows.
+    box 0 0.15 0 3.0 0.25 5.0 7A766E
+    box 0 1.6 0 2.8 1.3 4.8 A
+    repeat 11 0 0 0.95
+    box 2.81 1.6 -4.75 0.01 1.3 0.03 3A2E22
+    gable 0 2.9 0 3.0 4.8 2.8 0.5 B A
+    casements 2.83 1.1 -4.3 0 1 8.6 1.0 4 1 0.75 0.75 F2F0E8 lit 0.4 bar
+    box 2.84 1.3 0 0.03 0.9 0.45 2E5A7A
+    box 0 5.2 1.5 0.3 0.6 0.3 9A5A44
+    box 1.78 0.02 0 1.78 0.02 0.4 A89C80
+
+shape RG_KURZEME_NETHUT
+    # A net hut and smokehouse of black tarred boards, glass floats by its door.
+    box 0 1.3 0 2.4 1.3 3.2 3A302A
+    gable 0 2.6 0 2.5 3.2 1.8 0.4 8A8068 3A302A
+    box 2.42 1.0 -0.8 0.02 1.0 0.55 6A5238
+    repeat 3 0 0 0.45
+    blob 2.6 0.2 0.8 0.2 0.2 0.2 3A8A72 shiny
+    box -0.8 4.2 -2 0.25 0.5 0.25 4A4440
+    box 1.45 0.02 0 1.45 0.02 0.4 9A9082
+
+shape RG_OVISI_LIGHTHOUSE
+    # The thick white lighthouse: a broad round stone tower of about thirty metres with a gallery and a lantern.
+    cyl 0 -3 0 7.0 6.8 3.5 14 8A8680
+    cyl 0 0.5 0 5.7 4.7 26 14 EEECE4
+    cyl 0 26.5 0 5.6 5.6 0.7 14 3A3C40
+    halo 0 28.4 0 5.4 0.1 16 2A2C30
+    ring 12 5.4
+    box 0 27.8 0 0.06 0.6 0.06 2A2C30
+    cyl 0 27.2 0 3.0 3.0 1.4 10 EEECE4
+    cyl 0 28.6 0 2.4 2.4 2.6 10 C8E8F0 glass
+    cyl 0 29.2 0 0.8 0.8 1.2 6 FFE890 glow
+    dome 0 31.2 0 2.7 2.0 2E3236
+    cyl 0 33.0 0 0.1 0.1 1.6 5 2E3236
+    repeat 4 0 6 0
+    box 5.45 5 0 0.12 0.6 0.35 2A3640
+    box 5.75 1.6 0 0.1 1.2 0.7 4A3426
+
+shape RG_KURZEME_BOAT
+    home place:KURZEME | 0.005 6 40 | country
+    # A fishing boat hauled onto the sand, floats and a coil of net in it.
+    hull 0 0.1 0 0.8 2.6 0 0.8 0 1.2 3.4 2A5A72
+    box 1.21 0.75 0 0.02 0.07 2.8 F2F0E8
+    mirrorx
+    box 1.21 0.75 0 0.02 0.07 2.8 F2F0E8
+    box 0 0.95 -0.8 0.6 0.18 0.9 5A6A50
+    repeat 3 0 0 0.45
+    blob 0.2 1.2 -1.2 0.18 0.18 0.18 D8601E
+    repeat 3 0 0 2.2
+    cyl 0 0 -2.2 0.14 0.14 0.2 6 6A5238
+
+shape RG_KURZEME_NETRACK
+    home place:KURZEME | 0.005 5 35 | country
+    # Nets drying on poles, floats along their heads.
+    repeat 4 0 0 2.2
+    box 0 1.2 -3.3 0.06 1.2 0.06 6A5A44
+    tube 0 2.3 -3.3 0 2.3 3.3 0.03 3 4A3A2A
+    quad 0 2.3 -3.2 0 2.3 -1.2 0.3 0.6 -1.5 0.3 0.6 -2.9 6A6A50
+    quad 0 2.3 0.1 0 2.3 2.1 0.3 0.5 1.8 0.3 0.5 0.4 5A6A62
+    repeat 6 0 0 1.2
+    blob 0.05 2.2 -3.0 0.12 0.12 0.12 D87A20
+
+shape RG_KURZEME_SMOKEBOAT
+    home place:KURZEME | 0.003 8 40 | country
+    # A smokehouse made of half a boat stood on end, its door open and smoke rising.
+    tbox 0 0 0 0.9 0.8 0 1.6 0 0.8 0.85 4A3A2E
+    tbox 0 1.6 0 0.8 0.85 -0.1 2.9 0 0.1 0.1 4A3A2E
+    box 0.88 0.8 0 0.02 0.7 0.4 1A1410
+    blob 0 3.3 0 0.4 0.35 0.4 C8CAC8 0.3 plain
+    blob 0.2 3.9 0.3 0.55 0.4 0.55 D0D2D0 0.3 plain
+    repeat 4 0 0 0.35
+    box 1.6 0.25 -0.6 0.3 0.25 0.1 8A6A48
+    person 1.7 0 1.2 0 bend man top jacket 3A4A5A bottom trousers 2A2A30 hat beanie 2A4A5A
+
+# --- Saaremaa
+shape RG_SAAREMAA_HOUSE
+    # A long island farmhouse: a limestone footing, grey log walls, a thick thatched roof that comes low.
+    box 0 0.35 0 3.3 0.45 6.2 B8B4A8
+    box 0 1.7 0 3.0 1.0 6.0 A
+    gable 0 2.7 0 3.6 6.1 3.6 0.4 B 8A7A5A
+    box 0 6.3 0 0.35 0.14 6.3 5A5238
+    casements 3.02 1.1 -5.5 0 1 4.6 1.0 3 1 0.75 0.75 F2F0E8 lit 0.4 bar
+    casements 3.02 1.1 1.4 0 1 3.4 1.0 2 1 0.75 0.75 F2F0E8 lit 0.4 bar
+    box 3.03 1.35 0 0.03 0.9 0.6 4A6A78
+    box 3.03 1.35 5.6 0.03 0.9 0.5 5A4632
+    box 2.05 0.02 0 2.05 0.02 0.4 B0AC9C
+
+shape RG_ANGLA_MILLS
+    # The row on Angla hill: four post mills on their trestles and one taller Dutch mill among them.
+    repeat 2 0 0 9
+    tbox 0 -0.5 -16 2.4 2.4 0 2.6 -16 0.8 0.8 6A5A48
+    repeat 2 0 0 9
+    box 0 4.6 -16 1.7 2.1 1.9 7A6650
+    repeat 2 0 0 9
+    gable 0 6.7 -16 1.7 1.9 1.4 0.25 4A4238 7A6650
+    repeat 2 0 0 9
+    tbox 0 -0.5 7 2.4 2.4 0 2.6 7 0.8 0.8 6A5A48
+    repeat 2 0 0 9
+    box 0 4.6 7 1.7 2.1 1.9 8A7256
+    repeat 2 0 0 9
+    gable 0 6.7 7 1.7 1.9 1.4 0.25 4A4238 8A7256
+    repeat 2 0 0 9
+    tube 2.0 5.6 -16 2.2 9.7 -14.5 0.12 4 4A3626
+    repeat 2 0 0 9
+    tube 2.0 5.6 -16 2.2 1.5 -17.5 0.12 4 4A3626
+    repeat 2 0 0 9
+    tube 2.0 5.6 -16 2.2 7.1 -20.1 0.12 4 4A3626
+    repeat 2 0 0 9
+    tube 2.0 5.6 -16 2.2 4.1 -11.9 0.12 4 4A3626
+    repeat 2 0 0 9
+    tube 2.0 5.6 7 2.2 9.3 9.3 0.12 4 4A3626
+    repeat 2 0 0 9
+    tube 2.0 5.6 7 2.2 1.9 4.7 0.12 4 4A3626
+    repeat 2 0 0 9
+    tube 2.0 5.6 7 2.2 7.9 3.3 0.12 4 4A3626
+    repeat 2 0 0 9
+    tube 2.0 5.6 7 2.2 3.3 10.7 0.12 4 4A3626
+    cyl 0 -0.5 0 3.8 2.3 10.5 8 8A7A62
+    cyl 0 10 0 2.5 0.4 2.0 8 4A4238
+    box 3.5 1.6 0 0.1 1.2 0.6 3A2A1C
+    part turn 3.0 10.2 0 1 0 0 6 wind
+    at 3.0 10.2 0
+    box 0 0 0 0.45 0.3 0.3 3A2E22
+    vring 4 0 0.4
+    box 0.2 3.2 0 0.04 3.2 0.12 4A3626
+    vring 4 0 0.4
+    box 0.18 3.8 0.5 0.03 2.3 0.4 C8BC9C
+    at 0 0 0
+    end
+
+shape RG_JUNIPERS
+    home place:SAAREMAA | 0.05 4 90 | country
+    # Junipers of the alvar: dark narrow columns and low spreading bushes among flat grey limestone.
+    spire 0 0 -2 0.6 2.8 6 2E4A30
+    spire 1.2 0 -0.6 0.45 1.8 6 37553A
+    spire -0.8 0 1.6 0.75 3.4 6 29422C
+    blob 1.4 0.45 2.6 1.0 0.5 1.1 3A5A38 0.5 leafy
+    blob -1.6 0.12 -0.5 0.9 0.16 1.2 B4B2A8 0.6 plain
+    blob 2.4 0.1 -2.6 0.7 0.14 0.8 BCBAB0 0.6 plain
+
+shape RG_SAAREMAA_WALL
+    home place:SAAREMAA | 0.02 4 25 | country
+    # A dry wall of flat limestone slabs, mossy on top, a wooden gate in its gap.
+    repeat 3 0 0.32 0
+    box 0 0.16 -3.4 0.35 0.14 3.0 A8A498
+    repeat 3 0 0.32 0
+    box 0 0.16 3.4 0.32 0.14 3.0 989488
+    repeat 4 0 0 1.5
+    blob 0 1.02 -5.6 0.34 0.12 0.6 7A8A50 0.5 plain
+    repeat 2 0 0 0.8
+    box 0 0.75 -0.4 0.05 0.75 0.05 6A5A44
+    repeat 2 0 0.5 0
+    box 0 0.55 0 0.03 0.06 0.4 7A6A52
