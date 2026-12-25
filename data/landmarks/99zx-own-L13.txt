@@ -1315,15 +1315,12 @@ shape OW_HILL_DANCE_HALL
 
 shape OW_HILL_GRANITE_DOME
     # Enchanted Rock: a bare dome of pink granite, peeling in sheets, boulders at its foot.
-    blob 0 -6 0 30 22 40 B87A68 0.12 plain
-    blob 6 -5 24 20 15 22 A86E5E 0.15 plain
-    blob 24 1 -10 7 1.6 12 C08C78 0.3 plain
-    blob 26 3 8 4.6 1.0 8 A86E5E 0.3 plain
-    blob 30 1 -22 3 2.4 3.2 C08C78 0.7 plain
-    blob 32 0.8 4 2.2 1.6 2.4 B07866 0.7 plain
-    blob 8 15.6 -6 2.6 1.8 2.8 B88070 0.6 plain
-    blob 28 0.6 26 2 1.5 2 A86E5E 0.7 plain
-    blob 31 0.5 -4 1.4 1.0 1.6 4A6A30 0.5 leafy
+    rock 0 -4 2 60 27 84 B87A68 top C08E7C table 0 rough 0.35 seed 8
+    blob 24.45 1 -22 3 2.4 3.2 C08C78 0.7 plain
+    blob 28.11 0.8 4 2.2 1.6 2.4 B07866 0.7 plain
+    blob 8 21.26 -6 2.6 1.8 2.8 B88070 0.6 plain
+    blob 24.54 0.6 26 2 1.5 2 A86E5E 0.7 plain
+    blob 27.37 0.5 -4 1.4 1.0 1.6 4A6A30 0.5 leafy
 
 shape OW_HILL_SUNDAY_HOUSE
     # A Sunday house of Fredericksburg: small, limestone below, an outside stair to the loft and a lean-to porch.

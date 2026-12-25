@@ -231,15 +231,12 @@ shape RG_HIMBA_HOMESTEAD
 
 shape RG_OCHRE_MOUNTAINS
     # Bare ochre and purple-brown ridges, one behind the other.
+    rock 9 -4 -40 30 25 68 A0603C c2 925636 strata 3 table 0.05 rough 1.6 seed 3
+    rock 4 -4 34 40 30 78 8E5640 c2 824E3A strata 3 table 0.05 rough 1.6 seed 8
+    rock -20 -4 -3 42 52 86 7A5458 c2 6E4C52 strata 4 table 0.1 rough 1.6 seed 12
     at 0 -4 0
-    tbox 10 0 -40 20 36 6 26 -46 6 10 A0603C
-    tbox 4 0 34 22 40 0 34 30 5 9 8E5640
-    tbox -18 0 -2 20 44 -20 48 -8 4 8 7A5458
-    blob 16 6 -8 10 9 14 9A5C3A 0.45
-    blob 18 4 62 9 8 12 A86C44 0.5
-    blob 17 4 -70 9 8 12 86503C 0.5
     repeat 5 0 0 22
-    blob 29 2 -45 3 2.6 3.5 6A7440 0.7 leafy
+    blob 20.59 2 -45 3 2.6 3.5 6A7440 0.7 leafy
 
 shape RG_WATER_CARRIERS
     # Two women with jerrycans on the way from the borehole.

@@ -851,10 +851,10 @@ shape DOD_PARLIAMENT
 shape DOD_GRANITE_OUTCROP
     # The great granite outcrop above the town: rounded grey boulders heaped one on another, a few
     # balanced on top, thorn scrub at its foot.
-    blob -4 3 -9 10 7.5 11 9A8C80 0.3 plain
-    blob -6 4 6 11 9.5 12 A8988A 0.3 plain
+    rock -4 0 -9 21 11 23 9A8C80 table 0 rough 0.5 seed 3
+    rock -6 0 7 23 14 25 A8988A table 0 rough 0.5 seed 8
+    rock -7 9 -2 14 10 16 B0A092 table 0 rough 0.5 seed 5
     blob -3 2 18 7 5 8 8E8076 0.3 plain
-    blob -7 12 -2 7 6 8 B0A092 0.3 plain
     blob -6 17 4 5 4.2 5.5 A09084 0.3 plain
     blob -8 16.5 -6 3.2 3.4 3.4 B8A898 0.3 plain
     blob -5 22 2.5 3 2.6 3.6 A8988A 0.3 plain

@@ -262,9 +262,10 @@ shape OW_BA_DONKEY
 
 shape OW_BY_ZOHAK
     # Shahr-e Zohak, the Red City: walls and round towers of red earth stacked up a red crag above the valley.
-    blob -6 2 0 18 12 24 A8583A 0.3
-    blob -10 14 -4 10 10 12 B06040 0.35
-    blob -4 6 14 8 8 9 9A5034 0.35
+    rock -7 0 0 36 17 48 A8583A c2 9A5034 strata 3 table 0.85 rough 1.2 seed 4
+    rock -10 12 -4 19 14 23 B06040 c2 A45638 strata 2 table 0.85 rough 1.2 seed 11
+    rock 8 0 -16 13 8 15 9A5438 table 0.5 rough 1.5 seed 2
+    rock 7 0 15 14 7 13 A86042 table 0.5 rough 1.5 seed 8
     box -2 14 6 3 3 7 B86A44
     merlons -0.5 17 -1 -0.5 17 13 0.4 B86A44
     box -7 23 -4 3.5 3 5 C07048
@@ -275,20 +276,17 @@ shape OW_BY_ZOHAK
     cyl -11 26 -8 2.4 2.2 6 10 C07048
     repeat 6 0 0 2.2
     box 1.05 15 1 0.05 0.5 0.3 3A2018
-    blob 8 0 -16 6 4 7 9A5438 0.4
-    blob 7 0 15 7 3 6 A86042 0.4
 
 shape OW_BY_GHOLGHOLA
     # Shahr-e Gholghola: a lone tan hill crowned with the broken walls and towers of an old citadel.
-    blob 0 -2 0 20 14 24 B89A70 0.2
-    blob 0 8 0 11 8 14 C0A278 0.25
-    box -1 17 -5 2 2.5 3 C8A880
-    box 0 16.5 3 1.5 2 2.5 BC9C74
-    cyl 2 15 -10 1.9 1.6 5.5 8 C8A880
-    cyl 3 14 8 2.1 1.8 6 8 C0A078
-    cyl -4 17 0 1.6 1.4 6 8 CCAC84
-    box 7 10 -2 0.5 1.6 6 BC9C74
-    box 9 8 9 0.5 1.4 4 B8986E
+    rock 0 0 0 40 19 48 B89A70 table 0.3 rough 0.9 seed 9
+    box -1 20.26 -5 2 2.5 3 C8A880
+    box 0 19.76 3 1.5 2 2.5 BC9C74
+    cyl 2 16.46 -10 1.9 1.6 5.5 8 C8A880
+    cyl 3 16.79 8 2.1 1.8 6 8 C0A078
+    cyl -4 17.58 0 1.6 1.4 6 8 CCAC84
+    box 14.72 10 -2 0.5 1.6 6 BC9C74
+    box 13.73 8 9 0.5 1.4 4 B8986E
     repeat 4 0 0 1.6
     box 1.15 18 -7 0.05 0.5 0.25 4A3828
 
@@ -1770,16 +1768,21 @@ shape OW_ML_MONOLITHS
 
 shape OW_ML_NOHKALIKAI
     # The Nohkalikai falls: one thin white thread over the rim of a red-walled amphitheatre into a green-blue pool.
-    blob -16 6 0 10 24 22 7A5A40 0.2
-    blob -9 4 -16 7 20 9 6A6A40 0.3
-    blob -9 4 16 7 21 9 5A6A38 0.3
-    blob -15 29 -8 9 3 9 4A7A30 0.3
-    blob -15 30 9 9 3 9 5A8A34 0.3
-    box -5.6 17 0 0.2 13 0.7 F0F6F8 water
+    cliff -15 0 0 20 32 58 7A5238 c2 8E4830 strata 4 top 4A6E30 rough 1.2 seed 4
+    blob -15 26.29 -8 9 3 9 4A7A30 0.3
+    blob -15 25.31 9 9 3 9 5A8A34 0.3
     blob -4.8 4.0 0 1.4 2.0 2.2 F4F8FA 0.45
     cyl -0.5 0 0 4.2 4.2 0.08 16 2A8A8A water
     ring 10 5 10
     blob 0 0.2 0 0.8 0.6 1.0 8A7A68 0.4
+    quad -9.82 4 -1.08 -9.82 4 1.08 -10.45 6.9375 1.045 -10.47 6.9375 -1.045 F0F6F8 water
+    quad -10.47 6.9375 -1.045 -10.45 6.9375 1.045 -10.89 9.875 1.01 -11.12 9.875 -1.01 D8ECF0 water
+    quad -11.12 9.875 -1.01 -10.89 9.875 1.01 -10.55 12.8125 0.975 -11.07 12.8125 -0.975 F0F6F8 water
+    quad -11.07 12.8125 -0.975 -10.55 12.8125 0.975 -10.22 15.75 0.94 -10.75 15.75 -0.94 D8ECF0 water
+    quad -10.75 15.75 -0.94 -10.22 15.75 0.94 -9.9 18.6875 0.905 -10.43 18.6875 -0.905 F0F6F8 water
+    quad -10.43 18.6875 -0.905 -9.9 18.6875 0.905 -9.71 21.625 0.87 -10.21 21.625 -0.87 D8ECF0 water
+    quad -10.21 21.625 -0.87 -9.71 21.625 0.87 -9.71 24.5625 0.835 -10.2 24.5625 -0.835 F0F6F8 water
+    quad -10.2 24.5625 -0.835 -9.71 24.5625 0.835 -9.72 27.5 0.8 -10.18 27.5 -0.8 D8ECF0 water
 
 shape OW_ML_KNUP
     home place:MEGHALAYA | 0.006 7 24 | country
@@ -2120,15 +2123,13 @@ shape OW_LK_DRIED_FISH
 
 shape OW_SG_PIDURANGALA
     # Pidurangala: the long bare hump of rock that faces the Lion Rock, forest up to its shoulders.
-    blob 0 4 0 18 18 30 8A7A6E 0.15
-    blob 0 20 -6 11 6 13 968478 0.2
-    blob -2 19 9 9 5 11 7E706A 0.2
+    rock 0 0 0 38 31 66 8A7A6E top 968478 table 0.15 rough 0.55 seed 14
     repeat 6 0 0 9
-    blob 14 3 -23 5 5 6 2E5A28 0.4
+    blob 19 3 -23 5 5 6 2E5A28 0.4
     repeat 5 0 0 9
     blob -14 6 -18 6 6 7 38682C 0.4
-    blob 6 23 2 4 2 5 3A6A2E 0.4
-    blob 16 9 4 3 4 4 3A6A30 0.4
+    blob 6 29.33 2 4 2 5 3A6A2E 0.4 plain
+    blob 18.32 9 4 3 4 4 3A6A30 0.4 plain
 
 shape OW_SG_WEWA
     home place:SIGIRIYA | 0.005 14 60 | country

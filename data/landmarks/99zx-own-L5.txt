@@ -3183,23 +3183,21 @@ shape OW_TERJIT_GORGE
 
 shape OW_BEN_AMERA
     # The monolith of Ben Amera: one vast smooth black-brown dome of rock rising from the flat sand.
-    cyl 0 -3 0 30 24 14 18 6A4E42
-    cyl 0 11 0 24 15 11 18 70544A
-    dome 0 22 0 15 9 76584C
-    blob 6 0 24 12 16 14 74564A 0.12
-    blob -4 0 -30 9 10 10 604840 0.15
-    blob 17.07 0.6 10.38 2.2 1.6 2.2 5E463C 0.7 
-    blob 14.63 0.6 11.79 2.2 1.6 2.2 5E463C 0.7 
-    blob 15.15 0.6 7.45 2.2 1.6 2.2 5E463C 0.7 
-    blob 18.6 0.6 10.88 2.2 1.6 2.2 5E463C 0.7 
-    blob 22.96 0.6 13.3 2.2 1.6 2.2 5E463C 0.7 
-    blob 19.93 0.6 13.07 2.2 1.6 2.2 5E463C 0.7 
-    blob 13.23 0.6 7.3 2.2 1.6 2.2 5E463C 0.7 
-    blob 18.69 0.6 -28.1 2.2 1.6 2.2 5E463C 0.7 
-    blob 20.56 0.6 -17.49 2.2 1.6 2.2 5E463C 0.7 
-    blob 16.89 0.6 1.52 2.2 1.6 2.2 5E463C 0.7 
-    blob 20.11 0.6 16.98 2.2 1.6 2.2 5E463C 0.7 
-    blob 16.55 0.6 28.13 2.2 1.6 2.2 5E463C 0.7 
+    rock 0 0 0 52 32 62 6A4E42 top 76584C table 0.12 rough 0.25 seed 3
+    rock 6 0 24 24 22 28 74564A table 0.05 rough 0.35 seed 8
+    rock -4 0 -30 18 14 20 604840 table 0 rough 0.5 seed 2
+    blob 24.47 0.6 10.38 2.2 1.6 2.2 5E463C 0.7
+    blob 23.98 0.6 11.79 2.2 1.6 2.2 5E463C 0.7
+    blob 24.59 0.6 7.45 2.2 1.6 2.2 5E463C 0.7
+    blob 24.36 0.6 10.88 2.2 1.6 2.2 5E463C 0.7
+    blob 23.35 0.6 13.3 2.2 1.6 2.2 5E463C 0.7
+    blob 23.45 0.6 13.07 2.2 1.6 2.2 5E463C 0.7
+    blob 24.6 0.6 7.3 2.2 1.6 2.2 5E463C 0.7
+    blob 8.77 0.6 -28.1 2.2 1.6 2.2 5E463C 0.7
+    blob 21.48 0.6 -17.49 2.2 1.6 2.2 5E463C 0.7
+    blob 24.7 0.6 1.52 2.2 1.6 2.2 5E463C 0.7
+    blob 21.6 0.6 16.98 2.2 1.6 2.2 5E463C 0.7
+    blob 17.24 0.6 28.13 2.2 1.6 2.2 5E463C 0.7
 
 shape OW_KHAIMA
     # A Moorish khaima: a white tent of pointed peak, open and lined with blue and yellow bands.

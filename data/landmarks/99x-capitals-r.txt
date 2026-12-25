@@ -1101,27 +1101,22 @@ shape MBA_CANDLE_MARKET
 
 shape MBA_GRANITE_DOME
     # Mbabane: the great bare granite dome over the green valley, dark streaks down its face and bush round its foot.
-    blob 0 0 0 46 62 70 9A948C 0.12
-    blob -12 0 -50 30 36 34 8A847C 0.2
-    tube 30.1 40 -30 40.43 16 -28.5 0.9 4 5E5A54
-    tube 28.62 48 -14 42 24 -12.5 1.2 4 5E5A54
-    tube 26.02 52 2 41.62 28 3.5 0.9 4 5E5A54
-    tube 29.48 46 18 41.95 22 19.5 1.2 4 5E5A54
-    tube 31.06 36 34 39.81 12 35.5 0.9 4 5E5A54
-    blob 24.4 5 -70 8 7 8 3E6A34 0.6
-    blob 27.03 5 -60.6 8 7 8 3E6A34 0.6
-    blob 29.66 5 -51.2 8 7 8 3E6A34 0.6
-    blob 32.3 5 -41.8 8 7 8 3E6A34 0.6
-    blob 34.93 5 -32.4 8 7 8 3E6A34 0.6
-    blob 37.56 5 -23 8 7 8 3E6A34 0.6
-    blob 40.19 5 -13.6 8 7 8 3E6A34 0.6
-    blob 42.82 5 -4.2 8 7 8 3E6A34 0.6
-    blob 42.54 5 5.2 8 7 8 3E6A34 0.6
-    blob 39.91 5 14.6 8 7 8 3E6A34 0.6
-    blob 37.28 5 24 8 7 8 3E6A34 0.6
-    blob 34.65 5 33.4 8 7 8 3E6A34 0.6
-    blob 32.02 5 42.8 8 7 8 3E6A34 0.6
-    blob 29.38 5 52.2 8 7 8 3E6A34 0.6
+    rock -6 0 -6 92 66 146 9A948C top A29C92 table 0.08 rough 0.45 seed 4
+    rock -10 0 -56 58 38 62 8C867E table 0 rough 0.6 seed 9
+    blob 17.3 5 -70 8 7 8 3E6A34 0.6
+    blob 23.86 5 -60.6 8 7 8 3E6A34 0.6
+    blob 31.52 5 -51.2 8 7 8 3E6A34 0.6
+    blob 34.2 5 -41.8 8 7 8 3E6A34 0.6
+    blob 37.21 5 -32.4 8 7 8 3E6A34 0.6
+    blob 39.42 5 -23 8 7 8 3E6A34 0.6
+    blob 39.08 5 -13.6 8 7 8 3E6A34 0.6
+    blob 38.86 5 -4.2 8 7 8 3E6A34 0.6
+    blob 39.23 5 5.2 8 7 8 3E6A34 0.6
+    blob 38.2 5 14.6 8 7 8 3E6A34 0.6
+    blob 34.93 5 24 8 7 8 3E6A34 0.6
+    blob 32.13 5 33.4 8 7 8 3E6A34 0.6
+    blob 29.53 5 42.8 8 7 8 3E6A34 0.6
+    blob 24.87 5 52.2 8 7 8 3E6A34 0.6
     blob 26.75 5 61.6 8 7 8 3E6A34 0.6
     blob 24.12 5 71 8 7 8 3E6A34 0.6
 

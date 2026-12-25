@@ -101,10 +101,7 @@ shape TSAVO_RED_ELEPHANTS
 
 shape MUDANDA_ROCK
     # Mudanda Rock: a long whale's back of bare rock with a pool at its foot.
-    blob 0 0 0 22 17 62 7E5E50 0.18
-    blob -6 0 -34 17 13 30 72564A 0.25
-    blob 3 0 38 15 12 28 846452 0.25
-    blob -4 10 8 12 9 30 6E5244 0.2
+    rock -2 0 0 46 17 132 7E5E50 top 8A6A5A table 0.1 rough 0.45 seed 4
     cyl 27 0 6 9 9 0.08 14 5A6A5A water
     cyl 27 0 6 12 12 0.04 14 B06A40
     animal elephant 27 0 2 -90 drink scale 1.05 coat A4573A
@@ -112,10 +109,8 @@ shape MUDANDA_ROCK
 
 shape YATTA_PLATEAU
     # The Yatta Plateau: the long, dead level wall of old lava along Tsavo's horizon.
-    tbox 0 -3 0 34 190  0 30 0 18 180 6A3A2A
-    tbox 0 30 0 18 180  0 42 0 15 178 3E302C
-    blob 16 4 -90 14 10 40 7A4A30 0.4
-    blob 16 4 70 16 12 46 72442E 0.4
+    tbox 0 -3 0 34 190 -2 12 0 22 184 6A3A2A
+    cliff -5 9 0 30 33 366 5A3428 strata 3 c2 3E302C top 55502E rough 1.2 seed 8
 
 shape OLOLOKWE
     # Ololokwe: the flat-topped mountain over Samburu, sheer all round.

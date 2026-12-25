@@ -6,14 +6,14 @@
 shape OW_SEVEN_EARTHS
     # The coloured earths of Chamarel: bare rippled hummocks in bands of red, brown, violet, ochre and grey blue, a
     # low rail round them.
-    blob 0 0 -20 14 5 8 A8482A 0.25
-    blob -6 0 -12 12 7 7 8A4A6A 0.25
-    blob 3 0 -5 11 4 6 C87838 0.25
-    blob -4 0 2 13 6 7 7A3A2A 0.25
-    blob 5 0 9 10 3.5 6 9A6A7A 0.25
-    blob -7 0 16 12 7.5 8 B85A30 0.25
-    blob 2 0 22 11 4 6 6A6A72 0.25
-    blob 8 0 0 6 1.5 16 C89A48 0.3
+    dune 0 0 -20 28 5 18 A8482A c2 8A3A28 seed 1
+    dune -6 0 -12 24 7 16 8A4A6A c2 6E3C58 seed 2
+    dune 3 0 -5 22 4 14 C87838 c2 A8602E seed 3
+    dune -4 0 2 26 6 16 7A3A2A c2 643024 seed 4
+    dune 5 0 9 20 3.5 13 9A6A7A c2 7E5666 seed 5
+    dune -8 0 16 24 7.5 18 B85A30 c2 964A2A seed 6
+    dune 2 0 22 22 4 14 6A6A72 c2 56565E seed 7
+    dune 7 0 0 12 1.6 32 C89A48 c2 AA8240 seed 8
     repeat 16 0 0 3.6
     box 16 0.5 -28 0.1 0.5 0.1 6A4A30
     box 16 0.95 -1 0.06 0.06 27 8A6A48
@@ -292,8 +292,8 @@ shape OW_SK_SEAL_ROCK
 shape OW_NA_DEADVLEI
     # Deadvlei: a flat white clay pan with black skeletons of camel thorn trees under walls of red dune.
     cyl 0 0 0 20 20 0.08 22 E8E2D0
-    blob -30 0 -8 16 18 30 C8602A 0.08
-    blob -26 0 24 14 14 22 D06C30 0.08
+    dune -38 0 -8 48 32 92 C8602A c2 A04A22 seed 3
+    dune -30 0 30 30 22 60 D06C30 c2 A85026 seed 7
     repeat 4 2 0 8
     tube -8 0 -13 -7.6 3.5 -13 0.35 6 1E1614
     repeat 4 2 0 8

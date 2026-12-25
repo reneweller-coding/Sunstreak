@@ -416,9 +416,9 @@ shape SK_STONE_CAIRNS
 
 shape KH_GRANITE_TOR
     # A tor of weathered granite on the Khustain steppe: stacked rounded blocks like loaves, an ibex on top.
-    blob -2 3 -14 9 7 11 B09880 0.45 plain
-    blob -4 4 4 11 9 13 B09880 0.45 plain
-    blob -2 2 20 7 5 8 A08A74 0.45 plain
+    rock -2 0 -14 19 10 23 B09880 c2 A89078 strata 2 table 0.25 rough 0.9 seed 3
+    rock -4 0 4 23 13 27 B09880 c2 A89078 strata 2 table 0.3 rough 0.9 seed 8
+    rock -2 0 20 15 7.5 17 A08A74 table 0.2 rough 0.9 seed 5
     blob -4 14 2 7 4.5 8 B09880 0.45 plain
     blob -3 11 -13 5 3.6 6 BCA68C 0.45 plain
     blob -5 20 4 4.5 3.2 5 A08A74 0.45 plain
@@ -850,14 +850,10 @@ shape DJ_PICNIC_SHELTER
 
 shape DN_SANDSTONE_DOMES
     # Wadi Dana's rounded sandstone heads: pale domes on a foot of red and ochre cliffs.
-    tbox 0 -3 0 24 52 -4 10 0 18 44 A4603A
-    tbox -4 10 0 18 44 -6 18 0 13 38 C08450
-    blob -6 18 -22 12 15 13 E0C8A4 0.3 plain
-    blob -9 18 2 14 22 14 D4B48C 0.3 plain
-    blob -4 17 25 10 12 12 E8D4B0 0.3 plain
-    blob 4 16 -4 6 8 7 DCC09A 0.3 plain
-    box 18.4 4 0 1.4 0.5 40 8A4A30
-    box 10.6 13 0 1.4 0.5 40 8A4A30
+    cliff -8 0 0 30 19 108 A4603A c2 C08450 strata 4 rough 1.2 seed 5
+    rock -8 16 -23 24 17 28 E0C8A4 table 0 rough 0.8 seed 3
+    rock -10 16 2 28 23 30 D4B48C table 0 rough 0.8 seed 8
+    rock -6 15 26 20 14 24 E8D4B0 table 0 rough 0.8 seed 13
 
 shape DN_OLD_STONES
     # Old terraced houses of local sandstone on a spur over the wadi, as at Dana.

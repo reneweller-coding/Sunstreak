@@ -180,16 +180,13 @@ shape BERN_FIGURE_FOUNTAIN
 shape VADUZ_CASTLE
     # Vaduz: the prince's castle on its ledge above the town, the massive round bastion, the square keep and the
     # halls with red and white shutters, on rock with woods.
-    blob -4 6 0 22 16 30 7A766C 0.35
-    blob -8 14 -16 16 18 16 86827A 0.35
-    blob -6 16 16 15 16 17 706C64 0.35
-    blob -2 24 0 15 8 24 807C72 0.35
-    blob 14 6 -22 6 6 6 3E6A34 0.6
-    blob 16 5 -10 5 5 5 3E6A34 0.6
-    blob 17 4 4 6 6 6 3E6A34 0.6
-    blob 14 8 18 6.5 6.5 6.5 3E6A34 0.6
+    rock -5 0 0 40 31 66 7A766C top 4E6A38 table 0.9 rough 0.8 seed 6
+    blob 9.31 6 -22 6 6 6 3E6A34 0.6
+    blob 9.99 5 -10 5 5 5 3E6A34 0.6
+    blob 12.35 4 4 6 6 6 3E6A34 0.6
+    blob 8.75 8 18 6.5 6.5 6.5 3E6A34 0.6
     blob 8 16 28 5 5 5 3E6A34 0.6
-    blob 8 18 -28 5 5 5 3E6A34 0.6
+    blob 8 8 -27 5 5 5 3E6A34 0.6
     blob 15 4 27 4.5 4.5 4.5 3E6A34 0.6
     blob 12 12 -2 4 4 4 3E6A34 0.6
     box -4 31 0 12 2.5 20 B8AC90

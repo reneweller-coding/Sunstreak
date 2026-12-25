@@ -2044,36 +2044,34 @@ shape URC_BAZAAR_TOWER
 
 shape URC_RED_HILL
     # Urumqi: the red rock hill with its cliff to the road and the small brick pagoda of nine tiers on the crest.
-    blob -6 4 0 13 14 24 A84830 0.45 plain
-    blob -8 6 -10 10 13 13 B85438 0.5 plain
-    blob -7 2 13 11 10 14 9A4028 0.5 plain
-    blob 2 4 -16 2.6 1.8 3.2 4E7A34 0.6
-    blob 4 2 8 2.6 1.8 3.2 4E7A34 0.6
-    blob -2 13 12 2.6 1.8 3.2 4E7A34 0.6
-    blob 1 9 18 2.6 1.8 3.2 4E7A34 0.6
-    blob -4 15 -12 2.6 1.8 3.2 4E7A34 0.6
-    cyl -6 16 0 4.5 4.2 1.6 8 B8B0A0
-    cyl -6 17.6 0 2.2 2.09 1.5 8 D8D0C0
-    cyl -6 19.1 0 2.9 1.76 0.6 8 5A5A62
-    cyl -6 19.7 0 2 1.9 1.5 8 D8D0C0
-    cyl -6 21.2 0 2.7 1.6 0.6 8 5A5A62
-    cyl -6 21.8 0 1.8 1.71 1.5 8 D8D0C0
-    cyl -6 23.3 0 2.5 1.44 0.6 8 5A5A62
-    cyl -6 23.9 0 1.6 1.52 1.5 8 D8D0C0
-    cyl -6 25.4 0 2.3 1.28 0.6 8 5A5A62
-    cyl -6 26 0 1.4 1.33 1.5 8 D8D0C0
-    cyl -6 27.5 0 2.1 1.12 0.6 8 5A5A62
-    cyl -6 28.1 0 1.2 1.14 1.5 8 D8D0C0
-    cyl -6 29.6 0 1.9 0.96 0.6 8 5A5A62
-    cyl -6 30.2 0 1 0.95 1.5 8 D8D0C0
-    cyl -6 31.7 0 1.7 0.8 0.6 8 5A5A62
-    spire -6 32.3 0 0.5 2.6 8 D8A830
-    box -4 17.4 11 2 0.2 2.6 C8B8A0
-    cyl -5.6 16 9 0.22 0.22 4.6 6 B83028
-    cyl -5.6 16 13 0.22 0.22 4.6 6 B83028
-    cyl -2.4 16 9 0.22 0.22 4.6 6 B83028
-    cyl -2.4 16 13 0.22 0.22 4.6 6 B83028
-    hip -4 20.6 11 2.3 2.8 1.6 0.6 3A7A5A
+    cliff -7 0 0 24 18 54 A84830 c2 983A26 strata 4 rough 1.1 seed 7
+    blob 2.84 4 -16 2.6 1.8 3.2 4E7A34 0.6
+    blob 2.85 2 8 2.6 1.8 3.2 4E7A34 0.6
+    blob 3.48 13 12 2.6 1.8 3.2 4E7A34 0.6
+    blob 3.22 9 18 2.6 1.8 3.2 4E7A34 0.6
+    blob 2.74 15 -12 2.6 1.8 3.2 4E7A34 0.6
+    cyl -6 15.36 0 4.5 4.2 1.6 8 B8B0A0
+    cyl -6 16.96 0 2.2 2.09 1.5 8 D8D0C0
+    cyl -6 18.46 0 2.9 1.76 0.6 8 5A5A62
+    cyl -6 19.06 0 2 1.9 1.5 8 D8D0C0
+    cyl -6 20.56 0 2.7 1.6 0.6 8 5A5A62
+    cyl -6 21.16 0 1.8 1.71 1.5 8 D8D0C0
+    cyl -6 22.66 0 2.5 1.44 0.6 8 5A5A62
+    cyl -6 23.26 0 1.6 1.52 1.5 8 D8D0C0
+    cyl -6 24.76 0 2.3 1.28 0.6 8 5A5A62
+    cyl -6 25.36 0 1.4 1.33 1.5 8 D8D0C0
+    cyl -6 26.86 0 2.1 1.12 0.6 8 5A5A62
+    cyl -6 27.46 0 1.2 1.14 1.5 8 D8D0C0
+    cyl -6 28.96 0 1.9 0.96 0.6 8 5A5A62
+    cyl -6 29.56 0 1 0.95 1.5 8 D8D0C0
+    cyl -6 31.06 0 1.7 0.8 0.6 8 5A5A62
+    spire -6 31.66 0 0.5 2.6 8 D8A830
+    box -4 16.52 11 2 0.2 2.6 C8B8A0
+    cyl -5.6 15.12 9 0.22 0.22 4.6 6 B83028
+    cyl -5.6 15.12 13 0.22 0.22 4.6 6 B83028
+    cyl -2.4 15.12 9 0.22 0.22 4.6 6 B83028
+    cyl -2.4 15.12 13 0.22 0.22 4.6 6 B83028
+    hip -4 19.72 11 2.3 2.8 1.6 0.6 3A7A5A
 
 shape THI_DZONG
     # Thimphu: the great fortress monastery: long sloping white walls with a red band under golden roofs, high corner towers and the central tower above.

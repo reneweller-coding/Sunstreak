@@ -1735,10 +1735,9 @@ shape OW_TURINI_LOG_PILE
 
 shape OW_VERDON_STAR_CHAPEL
     # Moustiers: a chapel on a ledge between two cliffs, the gilded star hung on its chain from rock to rock, village roofs below.
-    blob -4 7.65 -22 9 12.75 9 A89470 0.5
-    blob -5 17 -23.1 5 6.8 5 B8A47E 0.55
-    blob -4 8.55 22 9 14.25 9 A89470 0.5
-    blob -5 19 23.1 5 7.6 5 B8A47E 0.55
+    rock -4 0 -23 18 30 20 A89470 c2 B8A47E strata 3 table 0.55 rough 1.5 seed 4
+    rock -4 0 24 18 34 20 A89470 c2 B8A47E strata 3 table 0.55 rough 1.5 seed 9
+    rock -6 0 0 16 7.5 13 968262 table 0.9 rough 0.8 seed 2
     tube -3 25.5 -19 -3 22.8 0 0.09 4 3A3630
     tube -3 22.8 0 -3 27.5 19 0.09 4 3A3630
     tri -3 23.6 0 -3 22.49 0.35 -3 22.49 -0.35 E8B830 shiny
@@ -1746,7 +1745,6 @@ shape OW_VERDON_STAR_CHAPEL
     tri -3 20.71 -0.94 -3 21.81 -0.57 -3 21.4 0 E8B830 shiny
     tri -3 20.71 0.94 -3 21.4 0 -3 21.81 0.57 E8B830 shiny
     tri -3 22.49 1.52 -3 21.81 0.57 -3 22.49 0.35 E8B830 shiny
-    blob -6 2 0 8 6 12 968262 0.35
     box -4 9.25 0 2.6 2.25 4.5 D8C09A
     gable -4 11.5 0 2.6 4.5 1.6 0.2 B0603C D8C09A
     box -1.37 9 0 0.03 1 0.6 4A3426

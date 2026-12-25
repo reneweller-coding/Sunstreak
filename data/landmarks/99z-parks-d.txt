@@ -18,10 +18,7 @@ shape CAIRNGORM_CASTLE
 
 shape CAIRNGORM_TOR
     # A granite tor on the plateau: weathered slabs stacked like the Barns of Bynack.
-    blob 0 1.5 0 5 4 6 8A8078 0.35 plain
-    blob -1 5 -1 3.6 1.6 4.2 968C82 0.3 plain
-    blob -0.6 7 0.4 3 1.3 3.4 8A8078 0.3 plain
-    blob -1 8.8 -0.2 2 1 2.4 9A9088 0.3 plain
+    rock 0 0 0 10.5 10.5 12 8A8078 c2 968C82 strata 5 table 0.62 rough 1.5 seed 7
     blob 4 0.6 6 2.4 1.6 2.6 827A70 0.5 plain
 
 shape CAIRNGORM_BOTHY

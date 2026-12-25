@@ -113,7 +113,7 @@ shape OW_HAGGHIER_PEAKS
     rock -4 6 -8 8 19 9 9C9690 strata 0 table 0.35 rough 1.6
     rock -1 4 9 8 22 10 94908A strata 0 table 0.25 rough 1.6
     rock 1 3 17 7 15 7 86827C strata 0 table 0.3 rough 1.6
-    blob -3 9 1 6 7 6 7E7A74 0.6 plain
+    rock -3 5 1 13 16 15 7E7A74 table 0.2 rough 1.8 seed 5
 
 shape OW_BOTTLE_TREE
     home place:SOCOTRA | 0.014 8 34 0.8 1.3
@@ -1063,15 +1063,14 @@ shape OW_CABBAGE_SACKS
 shape OW_NYONYANE
     # Nyonyane, the Execution Rock: a bare granite dome breaking out of the wooded ridge above the valley.
     cyl 0 -4 0 34 14 18 16 4E7A40
-    blob 0 15 2 12 12 15 9A948A 0.25 plain
-    blob 1 13 -12 8 8 8 8A847A 0.4 plain
-    blob 9 17 3 3 7 8 AAA498 0.3 plain
+    rock 0 6 2 27 22 32 9A948A top A49E92 table 0.1 rough 0.6 seed 5
+    rock 1 6 -13 17 16 17 8A847A table 0.05 rough 0.8 seed 9
     repeat 3 0 0 3
-    box 11.6 16 -1 0.3 5 0.4 6A665E
+    box 10.79 16 -1 0.3 5 0.4 6A665E
     repeat 6 0 0 8
-    blob 16 6 -20 6 4 6 3E6A32 0.7 leafy
+    blob 16 6 -20 6 4 6 3E6A32 0.7 plain
     repeat 5 0 0 8
-    blob 10 12 -18 5 3.5 5 4A7A3A 0.7 leafy
+    blob 10 12 -18 5 3.5 5 4A7A3A 0.7 plain
 
 shape OW_SHEBAS_BREASTS
     # Sheba's Breasts, the twin green peaks over the valley.

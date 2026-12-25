@@ -483,15 +483,13 @@ shape RG_REINE_DE_GUERA
     # The Queen of the Guera: a granite inselberg whose line against the sky is a woman lying on her back, head,
     # breast, knees; bare rock with boulders round its foot.
     box 0 -1.5 0 14 1.5 46 8A7A60
-    blob -2 5 0 10 9 36 9A8470 0.12 plain
-    blob -3 13 -27 6 7 7 A08A76 0.15 plain
-    blob -3 9.5 -19 4 4 4.5 9A8470 0.15 plain
-    blob -3 15 -9 5.5 5 7 A28C78 0.12 plain
-    blob -3 17 15 5 9 6 9C8672 0.15 plain
-    blob -3 9 28 4.5 5 8 948070 0.15 plain
-    blob 8 2 -18 3.6 3 4 8A7662 0.5 plain
-    blob 9 1.6 4 2.8 2.4 3.4 94806C 0.5 plain
-    blob 8 2.4 24 3.8 3.4 4.4 8A7662 0.5 plain
+    rock -2 0 0 19 14 72 9A8470 top A8927C table 0.1 rough 0.6 seed 2
+    rock -3 4 -27 14 14 16 A08A76 table 0 rough 0.4 seed 5
+    rock -3 7 -9 13 14 18 A28C78 table 0 rough 0.4 seed 7
+    rock -3 6 15 11 20 15 9C8672 table 0 rough 0.5 seed 9
+    blob 6.56 2 -18 3.6 3 4 8A7662 0.5 plain
+    blob 7.43 1.6 4 2.8 2.4 3.4 94806C 0.5 plain
+    blob 5.56 2.4 24 3.8 3.4 4.4 8A7662 0.5 plain
     blob 11 0.8 38 2 1.6 2.4 94806C 0.5 plain
     blob 11 0.8 -36 2.2 1.8 2.6 8A7662 0.5 plain
 

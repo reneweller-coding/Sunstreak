@@ -688,8 +688,8 @@ shape RG_MOURNE_PEAK
     # A dark heather summit with granite tors on it, the great wall running straight up and over and a stone tower on top.
     blob 0 -6 0 34 26 58 5E6248 0.12 plain
     blob -6 -4 26 22 18 26 66603E 0.15 plain
-    blob -2 18 -6 7 5 9 8A8680 0.7 plain
-    blob 4 14 12 4 4 5 827E78 0.8 plain
+    rock -2 17 -7 13 10 17 8A8680 table 0.3 rough 1.8 seed 3
+    rock 4 14 12 9 8 10 827E78 table 0.2 rough 1.8 seed 8
     tube 2 1.5 58 8 15.5 34 0.9 4 B0ACA4
     tube 8 15.5 34 9 20.5 8 0.9 4 B0ACA4
     tube 9 20.5 8 9 19 -16 0.9 4 B0ACA4

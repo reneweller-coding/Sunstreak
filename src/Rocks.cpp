@@ -152,8 +152,11 @@ private:
 /** @brief A horizontal cut through a rock: how high, and which layer it belongs to. */
 struct Level
 {
-    float m_t;       ///< 0 foot .. 1 top
-    int   m_layer;   ///< the stratum it belongs to
+    float m_t;             ///< 0 foot .. 1 top
+    int   m_layer;         ///< the stratum it belongs to
+    int   m_border = -1;   ///< the border between two layers it cuts (the lower layer's number); -1: none
+    float m_room = 0.0f;   ///< for a border: the thinner of its two layers (share of the height)
+    float m_thick = 0.0f;  ///< its layer's thickness (share of the height); 0: no layers
 };
 
 /**
@@ -186,13 +189,61 @@ std::vector<Level> levels( const RockSpec &spec, int plain, int least )
     for ( int k = 0; k < layers; ++k )
     {
         const float high = thick[static_cast<size_t>( k )] / sum;
-        cuts.push_back( { k == 0 ? 0.0f : t + 0.012f, k } );
+        const float below = k ? std::min( high, thick[static_cast<size_t>( k - 1 )] / sum ) : 0.0f;
+        cuts.push_back( { k == 0 ? 0.0f : t + 0.012f, k, k - 1, below, high } );
         for ( int i = 1; i <= inner; ++i )
-            cuts.push_back( { t + high * static_cast<float>( i ) / static_cast<float>( inner + 1 ), k } );
+            cuts.push_back( { t + high * static_cast<float>( i ) / static_cast<float>( inner + 1 ), k, -1, 0.0f, high } );
         t += high;
-        cuts.push_back( { k + 1 == layers ? 1.0f : t - 0.012f, k } );
+        if ( k + 1 == layers )
+            cuts.push_back( { 1.0f, k, -1, 0.0f, high } );
+        else
+            cuts.push_back( { t - 0.012f, k, k, std::min( high, thick[static_cast<size_t>( k + 1 )] / sum ), high } );
     }
     return cuts;
+}
+
+/**
+ * @brief How far the borders between thick layers wander up and down at one place round a rock or along a wall, so
+ *        that they do not look like stacked plates: up to a third of the thinner layer beside each.
+ * @param[in] spec  the line
+ * @param[in] cuts  the cuts
+ * @param[in] u     where, for the noise
+ * @param[in] v     where, for the noise
+ * @return for every cut how far it moves (share of the height); foot and top stay
+ */
+std::vector<float> wander( const RockSpec &spec, const std::vector<Level> &cuts, float u, float v )
+{
+    std::vector<float> move( cuts.size(), 0.0f );
+    for ( size_t i = 1; i + 1 < cuts.size(); ++i )
+    {
+        const Level &cut = cuts[i];
+        if ( cut.m_border < 0 ) continue;
+        const float thick = clampf( ( cut.m_room * spec.m_size.y - 1.5f ) / 2.5f, 0.0f, 1.0f );   // thin beds stay level
+        const float n = clampf( 1.7f * valueNoise( u, v, spec.m_seed + 20 + static_cast<uint64_t>( cut.m_border ) ),
+                                -1.0f, 1.0f );
+        move[i] = n * thick * cut.m_room / 3.0f;
+    }
+    // The cuts within a layer go with its borders.
+    for ( size_t i = 1, from = 0; i < cuts.size(); ++i )
+    {
+        if ( cuts[i].m_border < 0 && i + 1 < cuts.size() ) continue;
+        for ( size_t k = from + 1; k < i; ++k )
+            if ( cuts[k].m_border < 0 )
+                move[k] = lerpf( move[from], move[i], ( cuts[k].m_t - cuts[from].m_t ) / ( cuts[i].m_t - cuts[from].m_t ) );
+        from = i;
+    }
+    return move;
+}
+
+/**
+ * @brief How much of its step a layer keeps: a thick one steps less, or it looks like a plate.
+ * @param[in] spec  the line
+ * @param[in] cut   one of its cuts
+ * @return 0..1
+ */
+float stepShare( const RockSpec &spec, const Level &cut )
+{
+    return std::min( 1.0f, 4.0f / std::max( 0.01f, cut.m_thick * spec.m_size.y ) );
 }
 
 /**
@@ -297,12 +348,13 @@ void buildRock( MeshBuilder &m, const RockSpec &spec )
             if ( spec.m_strata >= 2 )
             {   // The steps come and go along the wall.
                 const float fade = valueNoise( cs * 2.2f + 3.1f * cut.m_layer, sn * 2.2f, spec.m_seed + 2 );
-                reach *= 1.0f - 0.075f * stepOf( spec, cut.m_layer ) * clampf( 1.0f + 1.2f * fade, 0.1f, 1.6f );
+                reach *= 1.0f - 0.075f * stepOf( spec, cut.m_layer ) * stepShare( spec, cut ) *
+                                    clampf( 1.0f + 1.2f * fade, 0.1f, 1.6f );
             }
             // The borders of the layers wave and tilt; foot and top stay where they are.
             const float free = std::sin( t * PI );
             const float wave = valueNoise( cs * 1.4f, sn * 1.4f, spec.m_seed + 3 ) * 0.05f + std::cos( a - dip ) * 0.025f;
-            float       y = high * clampf( t + wave * free, 0.0f, 1.0f );
+            float       y = high * clampf( t + wave * free + wander( spec, cuts, cs * 1.7f, sn * 1.7f )[i], 0.0f, 1.0f );
             if ( i == 0 ) y = -RockSink;
             if ( i + 1 == cuts.size() && table < 0.75f )
                 y = high * ( 0.9f + 0.07f * dice( spec, 1000 + i * 64 + static_cast<size_t>( c ) + 7 ) );
@@ -388,7 +440,7 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
         return h;
     };
     // The face: ribs, gullies, a slight batter, the layers' steps, the ends falling back.
-    auto face = [&]( float z, float t, int layer )
+    auto face = [&]( float z, float t, int layer, float kept )
     {
         const float u = std::abs( z / hd );
         const float a = z / spacing, b = t * high / spacing;
@@ -400,7 +452,7 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
         if ( spec.m_strata >= 2 )
         {
             const float fade = valueNoise( a * 1.3f, 5.3f * layer, spec.m_seed + 2 );
-            x -= std::min( spec.m_size.x * 0.1f, high * 0.035f ) * stepOf( spec, layer ) *
+            x -= std::min( spec.m_size.x * 0.1f, high * 0.035f ) * stepOf( spec, layer ) * kept *
                  clampf( 1.0f + 1.2f * fade, 0.1f, 1.6f );
         }
         x -= spec.m_size.x * 0.5f * std::max( 0.0f, u - 0.66f ) / 0.34f;
@@ -413,7 +465,7 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
         const float t = cuts[i].m_t;
         if ( i == 0 ) return -RockSink;
         const float wave = valueNoise( z / spacing * 0.55f, 2.7f, spec.m_seed + 3 ) * 0.055f + dip * z / hd;
-        return high * ( t + wave * std::sin( t * PI ) );
+        return high * ( t + wave * std::sin( t * PI ) + wander( spec, cuts, z / spacing * 0.6f, 6.6f )[i] );
     };
 
     // The niche's back: well behind the face in front of it.
@@ -421,7 +473,7 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
     if ( niche )
     {
         for ( int i = 0; i <= 4; ++i )
-            back = std::min( back, face( lerpf( za, zb, i * 0.25f ), 0.2f, 0 ) );
+            back = std::min( back, face( lerpf( za, zb, i * 0.25f ), 0.2f, 0, 1.0f ) );
         back = std::max( back - std::min( 0.75f * wide, spec.m_size.x * 0.5f ), -hw * 0.7f );
     }
 
@@ -440,10 +492,11 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
         const float  from = inside && !slot ? roof : -RockSink;
         const size_t n = cuts.size();
         bool         roofed = !niche || slot;
+        float        kept = 1.0f;   // how much of its step the layer keeps
         auto         push = [&]( float y, int layer )
         {
             const float x = inside && slot ? back + relief * 0.25f * valueNoise( z, y / spacing, spec.m_seed + 5 )
-                                           : face( z, clampf( y / high, 0.0f, 1.0f ), layer );
+                                           : face( z, clampf( y / high, 0.0f, 1.0f ), layer, kept );
             col.m_line.push_back( { { x, y, z }, y } );
         };
         int layer = 0;
@@ -451,6 +504,7 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
         {
             const float y = std::max( heightOf( i, z ), i ? heightOf( i - 1, z ) + 0.01f : -RockSink );
             if ( y >= col.m_crown - 0.02f * high ) break;
+            kept = stepShare( spec, cuts[i] );
             if ( !roofed && y >= roof )
             {
                 push( roof, cuts[i].m_layer );
@@ -498,7 +552,7 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
     }
 
     // The top, falling back to a plain back.
-    Line frontTop, backTop, backFoot;
+    Line frontTop, midTop, backTop, backFoot;
     for ( const Column &col : columns )
     {
         const float z = col.m_z;
@@ -507,6 +561,13 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
                                   col.m_line.back().m_p.x - 0.1f );
         frontTop.push_back( { col.m_line.back().m_p, z } );
         backTop.push_back( { { x, col.m_crown * ( u < 0.6f ? 0.93f : 0.8f ), z * 0.97f }, z } );
+        // One row of broken ground between the edge and the back, humps and hollows.
+        const Vector3 f = frontTop.back().m_p, b = backTop.back().m_p;
+        const float   hump = valueNoise( z / spacing * 1.3f, 3.9f, spec.m_seed + 9 );
+        const float   part = 0.5f + 0.25f * valueNoise( z / spacing * 0.9f, 1.7f, spec.m_seed + 10 );
+        const float   y = lerpf( f.y, b.y, part ) + std::min( 3.0f, high * 0.09f ) * ( 0.25f + 1.3f * hump ) *
+                                                        ( u < 0.66f ? 1.0f : 0.3f );
+        midTop.push_back( { { lerpf( f.x, b.x, part ), std::min( y, high ), lerpf( f.z, b.z, part ) }, z } );
     }
     for ( int i = 0; i <= 6; ++i )
     {
@@ -514,7 +575,8 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
         backFoot.push_back( { { -hw, -RockSink, z * 0.97f }, z } );
     }
     const Color last = colourOf( spec, cuts.back().m_layer );
-    faces.strip( frontTop, backTop, { 0, -high, 0 }, last );
+    faces.strip( frontTop, midTop, { 0, -high, 0 }, last );
+    faces.strip( midTop, backTop, { 0, -high, 0 }, shade( last, 0.94f ) );
     faces.strip( backTop, backFoot, { hw, 0, 0 }, spec.m_col );
     for ( int s = 0; s < 2; ++s )
     {   // The ends: a fan from the back's foot over the last column.
@@ -525,6 +587,7 @@ void buildCliff( MeshBuilder &m, const RockSpec &spec )
         for ( size_t i = 1; i < col.m_line.size(); ++i )
             faces.face( pivot, col.m_line[i - 1].m_p, col.m_line[i].m_p, inside, spec.m_col );
         faces.face( pivot, col.m_line.back().m_p, up, inside, spec.m_col );
+        faces.face( col.m_line.back().m_p, ( s ? midTop.back() : midTop.front() ).m_p, up, inside, spec.m_col );
     }
 
     if ( !niche ) return;
@@ -569,17 +632,28 @@ void buildDune( MeshBuilder &m, const RockSpec &spec )
     const float hw = spec.m_size.x * 0.5f, hd = spec.m_size.z * 0.5f, high = spec.m_size.y;
     constexpr int Stations = 16;
     const float   phase = ( dice( spec, 1 ) - 0.5f ) * 1.6f, lean = ( dice( spec, 2 ) - 0.5f ) * 0.5f;
-    std::vector<std::vector<Vector3>> cross;
+    // Height and crest of every station. The lee face falls at one slope all along, so that each of its bands is a row
+    // of flat faces: one smooth shade, no comb of stripes.
+    float heights[Stations + 1], crests[Stations + 1];
     for ( int i = 0; i <= Stations; ++i )
     {
         const float u = static_cast<float>( i ) / Stations * 2.0f - 1.0f;
         const float tall = std::pow( std::max( 0.0f, 1.0f - u * u ), 0.85f );
-        const float lump = 0.84f + 0.16f * valueNoise( u * 2.4f, 0.5f, spec.m_seed );
-        const float h = high * tall * lump;
-        const float share = h / high;
+        heights[i] = high * tall * ( 0.84f + 0.16f * valueNoise( u * 2.4f, 0.5f, spec.m_seed ) );
         // The crest swings from side to side, its ends trailing downwind.
-        const float x = hw * ( -0.04f + 0.34f * u + 0.22f * std::sin( u * 3.0f + phase ) + lean * u * u * 0.4f );
-        const float lee = std::min( h * 1.5f, ( hw - x ) ), wind = ( x + hw ) * std::pow( share, 0.45f );
+        crests[i] = hw * ( -0.04f + 0.34f * u + 0.22f * std::sin( u * 3.0f + phase ) + lean * u * u * 0.4f );
+    }
+    constexpr float Low = 0.55f / 0.43f;   // how much farther than down the foot of the lee face goes
+    float           slope = 1.5f;
+    for ( int i = 0; i <= Stations; ++i )
+        slope = std::min( slope, std::max( 0.0f, hw - crests[i] ) / ( heights[i] + RockSink * Low ) );
+    std::vector<std::vector<Vector3>> cross;
+    for ( int i = 0; i <= Stations; ++i )
+    {
+        const float u = static_cast<float>( i ) / Stations * 2.0f - 1.0f;
+        const float h = heights[i], x = crests[i];
+        const float share = h / high;
+        const float lee = slope * h, wind = ( x + hw ) * std::pow( share, 0.45f );
         const float z = u * hd;
         const float foot = -RockSink;
         const float crest = i == 0 || i == Stations ? foot : h;
@@ -591,16 +665,16 @@ void buildDune( MeshBuilder &m, const RockSpec &spec )
                            windward( 0.8f, 0.85f ),
                            { x, crest, z },
                            { x + lee * 0.45f, std::max( foot, crest * 0.43f ), z },
-                           { x + lee, foot, z } } );
+                           { x + lee + RockSink * Low * slope, foot, z } } );
     }
     Faces faces( m, spec );
-    faces.shades( 0.015f, 0.0f, 0.0f );
     for ( size_t i = 1; i < cross.size(); ++i )
         for ( size_t j = 1; j < cross[i].size(); ++j )
         {
             const Vector3 a = cross[i - 1][j - 1], b = cross[i - 1][j], c = cross[i][j], d = cross[i][j - 1];
             const Vector3 inside = { ( a.x + b.x + c.x + d.x ) * 0.25f, -high * 4.0f, ( a.z + c.z ) * 0.5f };
-            const Color   col = j > 4 ? spec.m_second : spec.m_col;
+            const Color   col = j == 6 ? shade( spec.m_second, 0.95f ) : j == 5 ? spec.m_second : spec.m_col;
+            faces.shades( j > 4 ? 0.0f : 0.015f, 0.0f, 0.0f );
             // Cut so that the faces beside the crest keep its line.
             faces.face( a, b, c, inside, col );
             faces.face( a, c, d, inside, col );

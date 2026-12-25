@@ -60,7 +60,11 @@ shape INUKSHUK
 shape FLOWERPOT_ROCKS
     # The Bay of Fundy's rocks at low tide, trees on their heads.
     repeat 4 0 0 22
-    tbox 0 0 -33 5 6 0 16 -33 7 8 A0725A
+    tbox 0 0 -33 4.6 5.6 0 7 -33 3.2 3.8 9A6A52
+    repeat 4 0 0 22
+    quad -3.6 6.9 -38 3.6 6.9 -38 3.6 6.9 -28 -3.6 6.9 -28 6E4A38
+    repeat 4 0 0 22
+    rock 0 7.2 -33 12 11 15 A0725A c2 8A604C strata 3 table 0.6 rough 1.4 seed 5
     repeat 4 0 0 22
     blob 0 18 -33 7 3 8 3E6A3A 0.4
     box 6 0.1 0 14 0.1 60 7A6A5A
