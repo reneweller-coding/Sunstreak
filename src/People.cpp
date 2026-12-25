@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "People.h"
+#include "Rockers.h"
 #include "Where.h"
 
 #include "Data.h"
@@ -746,13 +747,26 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
     return look;
 }
 
+std::array<TrunkRing, 7> figureTrunk( bool female, float fat, bool old )
+{
+    const float shoulder = female ? 0.132f : 0.154f, hip = female ? 0.172f : 0.15f, depth = female ? 0.093f : 0.10f;
+    const float waist = female ? 0.122f : 0.132f, chest = female ? 0.132f : 0.15f;
+    return { { { 0.86f, hip * 0.88f, depth * 0.9f, 0 },
+               { 0.95f, hip + fat, depth * 1.05f + fat, -0.005f },
+               { 1.08f, waist + fat, depth * 0.88f + fat, 0 },
+               { 1.26f, chest + fat, depth * ( female ? 1.14f : 1.05f ) + fat, female ? 0.01f : 0.004f },
+               { 1.38f, shoulder + fat, depth * 0.92f + fat, old ? -0.012f : 0.0f },
+               { 1.445f, shoulder * 0.70f + fat * 0.5f, depth * 0.70f + fat * 0.5f, old ? -0.006f : 0.0f },
+               { 1.49f, 0.048f, 0.048f, 0 } } };
+}
+
 void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
 {
     const bool  f = L.m_female;
     const int   lvl = static_cast<int>( detail );   // 0 up close, 1 baked into the world, 2 from afar
     // Half widths: of the torso at the shoulder, the hip and the depth; men broad above, women at the hip.
     const float shoulder = f ? 0.132f : 0.154f, hip = f ? 0.172f : 0.15f, depth = f ? 0.093f : 0.10f;
-    const float waist = f ? 0.122f : 0.132f, chest = f ? 0.132f : 0.15f;
+    const float waist = f ? 0.122f : 0.132f;
     constexpr float HipY = 0.90f, KneeY = 0.43f, ShoulderY = 1.41f, ElbowY = 1.12f, TopY = 1.49f;
     const Color skin = L.m_skin, skinDark = scaleColor( L.m_skin, 0.86f );
     const Color top = L.m_topColor, bot = L.m_bottomColor, acc = L.m_accent, white = { 232, 230, 222, 255 };
@@ -896,13 +910,8 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     // The torso, its outline at a height: half width and half depth.
     const bool  wideTop = L.m_top == TopE::JACKET || L.m_top == TopE::COAT || L.m_extras & ExtraVest;
     const float fat = wideTop ? 0.016f : 0.0f;
-    const Ring  trunk[7] = { { HipY - 0.04f, hip * 0.88f, depth * 0.9f, 0 },
-                             { 0.95f, hip + fat, depth * 1.05f + fat, -0.005f },
-                             { 1.08f, waist + fat, depth * 0.88f + fat, 0 },
-                             { 1.26f, chest + fat, depth * ( f ? 1.14f : 1.05f ) + fat, f ? 0.01f : 0.004f },
-                             { 1.38f, shoulder + fat, depth * 0.92f + fat, L.m_old ? -0.012f : 0.0f },
-                             { 1.445f, shoulder * 0.70f + fat * 0.5f, depth * 0.70f + fat * 0.5f, L.m_old ? -0.006f : 0.0f },
-                             { TopY, 0.048f, 0.048f, 0 } };
+    Ring        trunk[7];
+    for ( size_t i = 0; const TrunkRing &r : figureTrunk( f, fat, L.m_old ) ) trunk[i++] = { r.m_y, r.m_rx, r.m_rz, r.m_z };
     auto trunkAt = [&]( float y )
     {
         int i = 0;
@@ -1717,6 +1726,7 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         lathe( { { 1.93f, 0.52f, 0.52f, 0.2f }, { 2.02f, 0.38f, 0.38f, 0.2f }, { 2.08f, 0.19f, 0.19f, 0.2f }, { 2.105f, 0.012f, 0.012f, 0.2f } },
                x, umbrellas[( top.r + top.g + top.b ) % 6], 12, false );
     }
+    if ( L.m_rocker.m_on ) buildRockerExtras( L, m, detail );
 }
 
 }   // namespace sunstreak

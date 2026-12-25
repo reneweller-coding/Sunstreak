@@ -18,6 +18,8 @@
 #include "People.h"
 #include "Riders.h"
 #include "Rng.h"
+#include "Rockers.h"
+#include "Clubs.h"
 #include "Flora.h"
 #include "StreetBake.h"
 #include "Trees.h"
@@ -463,6 +465,45 @@ ModelSheet buildModelSheet( const std::string &name )
                                    v == 2 ? PI * 0.5f : 0.8f } );
             }
         return layout( items, 3, 2.3f, 2.5f );
+    }
+    if ( name == "rockers" || name == "rockers-back" || name == "rockers-front" || name == "patches" )
+    {   // The rockers: eight club members on their machines from behind or from the front; standing ones, plain and in
+        // their clubs' waistcoats; every club's patch.
+        const int n = std::max( 1, static_cast<int>( clubs().size() ) );
+        if ( name == "patches" )
+        {
+            for ( int c = 0; c < n; ++c )
+                items.push_back( { [c]( MeshBuilder &mb )
+                                   { buildClubMember( rockerLook( FleetE::EUROPE, 7 ), c, mb, FigureDetailE::NEAR ); },
+                                   PI } );
+            return layout( items, std::min( n, 9 ), 0.8f, 1.6f );
+        }
+        if ( name == "rockers" )
+        {
+            for ( int i = 0; i < 16; ++i )
+                items.push_back( { [i, n]( MeshBuilder &mb )
+                                   {
+                                       const Look look = rockerLook( FleetE::NORTH_AMERICA, static_cast<uint64_t>( i ) + 3 );
+                                       if ( i < 12 )
+                                           buildFigure( look, mb );
+                                       else
+                                           buildClubMember( look, i % n, mb, i == 15 ? FigureDetailE::FAR : FigureDetailE::NEAR );
+                                   },
+                                   i % 8 < 4 ? 0.15f : 0.7f } );
+            return layout( items, 8, 0.8f, 1.8f );
+        }
+        for ( int i = 0; i < ClubVariants; ++i )
+        {
+            const Ride ride = makeClubRide( ( i * 5 + 1 ) % n, i % 2 ? FleetE::EUROPE : FleetE::NORTH_AMERICA, i );
+            items.push_back( { [ride, i]( MeshBuilder &mb )
+                               {
+                                   Ride two = ride;
+                                   two.m_greets = i == 4 || i == 7;
+                                   buildRide( mb, two, CarDetailE::NEAR, true );
+                               },
+                               name == "rockers-back" ? PI + 0.12f : 0.4f } );
+        }
+        return layout( items, 4, 1.5f, 3.0f );
     }
     if ( name == "riders" )
     {   // The everyday two-wheelers: each kind with riders of four parts of the world, then without and from afar.
