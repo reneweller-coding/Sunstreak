@@ -403,7 +403,7 @@ rye | region:RUSSIA/CENTRAL RUSSIA, NORTHWEST RUSSIA, URALS | 6-8 | rye | 0.35
 flax | region:RUSSIA/CENTRAL RUSSIA, NORTHWEST RUSSIA | 6-7 | flax | 0.15
 oats | region:RUSSIA/SIBERIA, URALS, NORTHWEST RUSSIA, FAR EAST | 7-8 | oats | 0.35
 buckwheat | region:RUSSIA/SIBERIA, URALS, VOLGA | 7-8 | buckwheat | 0.25
-soya | region:RUSSIA/FAR EAST | 7-9 | soya | 0.45
+soya | region:RUSSIA/FAR EAST, -place:SAKHALIN, -place:YAKUTIA | 7-9 | soya | 0.45
 melons | region:RUSSIA/SOUTHERN RUSSIA | 7-9 | melons | 0.12
 rice | region:RUSSIA/NORTH CAUCASUS, SOUTHERN RUSSIA | 6-8 | rice | 0.06
 

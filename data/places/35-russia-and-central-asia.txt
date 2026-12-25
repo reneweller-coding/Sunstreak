@@ -24,6 +24,7 @@ place CHUYSKY | CHUYSKY TRAKT | RUSSIA | ALPINE | SIBERIA
     p COTTAGE 0.008 14 80
     c 7A5A40 5A5E60
     scatter RG_WOODPILE 0.004 8 30 1 1
+    landmark OW_SNEGIREV_TRUCK 16 30
 
 place ROAD_OF_BONES | ROAD OF BONES | RUSSIA | WINTER | FAR EAST
     local КОЛЫМСКАЯ ТРАССА
@@ -44,6 +45,7 @@ place ROAD_OF_BONES | ROAD OF BONES | RUSSIA | WINTER | FAR EAST
     c 9A9A9A 6A6A6A 1A1E26
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
+    landmark OW_POLE_OF_COLD 25 60
 
 place CHARYN | CHARYN CANYON | KAZAKHSTAN | DESERT | ALMATY
 park canyon
@@ -64,3 +66,5 @@ roam fox 1 1 14 40 walk 1
     p HORSE 0.006 10 80
     gorge right 11 140 240 3 C86A40 A0503A D89058 A85A38 river 6A8A70
     scatter WL_GOATS 0.014 10 30 1.1 1.3
+    landmark OW_CHARYN_CASTLE 60 150
+    once 3
