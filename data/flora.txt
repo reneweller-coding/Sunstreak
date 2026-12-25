@@ -980,3 +980,7 @@ p | PALM | place:DENKALIA | doum palm | 1
 p | BROADLEAF | place:ARSI | juniper | 1
 p | SHRUB | place:BARI_COAST | frankincense | 0.4
 p | SHRUB | place:BARI_COAST | thornbush | 0.6
+# --- Fill R25
+p | BROADLEAF | place:NEW_BRUNSWICK | sugar maple | 0.4
+p | BROADLEAF | place:NEW_BRUNSWICK | red maple | 0.3
+p | BROADLEAF | place:NEW_BRUNSWICK | birch | 0.3

@@ -326,3 +326,13 @@ dry grass | place:IFOGHAS, place:TAGANT | all | tuft_dry | 0.15
 river reeds | place:KAYES, place:UPPER_GUINEA | all | reeds | 0.4 | wet
 pond lilies | place:LIPTAKO | all | lilies | 0.4
 elephant grass | place:UPPER_GUINEA | 8-2 | pampas | 0.15
+# --- Fill R25
+lupins of the valley | place:NEW_BRUNSWICK | 6-7 | lupin_blue | 0.35
+low heath | place:LABRADOR | 6-9 | grass_brown | 0.3
+tundra flowers | place:LABRADOR | 7-8 | flowers_white | 0.2
+fireweed of the lake | place:NORTHWEST_TERRITORIES | 7-8 | flowers_pink | 0.3
+pilbara spinifex | place:PILBARA, place:FLINDERS | all | spinifex | 0.2
+rice country reeds | place:RIVERINA | all | reeds | 0.3
+billabong lilies | place:ARNHEM_LAND | all | lilies_pink | 0.5
+billabong reeds | place:ARNHEM_LAND, place:NORTHWEST_TERRITORIES | all | reeds | 0.3
+everlastings | place:GOLDFIELDS | 8-10 | flowers_white | 0.2

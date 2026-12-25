@@ -1367,3 +1367,7 @@ outfit region:NIGERIA/EDO | traditional | 30 | f | longdress scarf | headscarf:0
 outfit region:NIGERIA/RIVERS | traditional | 26 | m | shirt wrap | bowler:0.6 | - | top=ECE8DC,6A1E2A,1E3A6A,2A5A3A bottom=2A2A40,6A1E2A,1E3A6A accent=C8A030 head=1E1E22,3A2A22
 outfit region:NIGERIA/RIVERS | traditional | 30 | f | shirt wrap | turban:0.6 headscarf:0.2 | bag:0.15 | top=F4F0E4,E8506A,E8B020 bottom=8A1E2A,1E3A6A,2A6A4A accent=E8C040 head=8A1E2A,D8A030,1E5A8A
 outfit region:NIGERIA/OYO | traditional | 32 | m | widerobe | cap:0.7 | - | top=3A2A5A,6A2A2A,C8B890,2A4A6A,8A6A3A accent=C8A030 head=3A2A5A,6A2A2A,C8B890
+# --- Fill R25
+outfit region:CANADA/NORTHWEST TERRITORIES | worker | 12 | any | jacket trousers | cap:0.5 beanie:0.3 | bag:0.2 | top=A8382A,3A5A3A,2A4A7A,E8A020 bottom=2A2E36,4A4438 head=8A2A22,2A2A2E
+outfit region:CANADA/NEW BRUNSWICK | farmer | 10 | any | shirt trousers | cap:0.6 straw:0.2 | basket:0.2 | top=A83A2A,3A5A8A,4A6A4A,C8A048 bottom=3A4A6A,5A5040 head=2A4A3A,8A2A22
+outfit region:AUSTRALIA/WESTERN AUSTRALIA | worker | 10 | any | shirt trousers | hardhat:0.5 cap:0.3 | - | top=E8D010,F08018 bottom=2A3A5A,3A3A3E head=F4F2EC,E8D010

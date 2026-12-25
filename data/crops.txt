@@ -1498,3 +1498,16 @@ maize | place:UPPER_GUINEA | 6-9 | maize | 0.4
 upland rice | place:UPPER_GUINEA | 8-10 | rice | 0.3
 cassava | place:UPPER_GUINEA | all | cassava | 0.2
 dry fields | place:UPPER_GUINEA | 1-5 | stubble | 0.5
+# --- Fill R25
+flooded rice bays | place:RIVERINA | 10-12 | rice_flooded | 1.0
+standing rice | place:RIVERINA | 1-2 | rice | 1.0
+ripe rice | place:RIVERINA | 3-4 | rice_gold | 1.0
+rice stubble | place:RIVERINA | 5-9 | rice_stubble | 0.6
+canola in flower | place:RIVERINA | 8-10 | rapeseed | 0.6
+irrigated lucerne | place:RIVERINA | all | alfalfa | 0.25
+Hunter vines | place:HUNTER | 10-3 | vines | 1.0
+Hunter vines in autumn | place:HUNTER | 4-5 | vines_autumn | 1.0
+pruned vines | place:HUNTER | 6-9 | vines_bare | 1.0
+stud pasture | place:HUNTER | all | meadow | 0.7
+thin crop | place:FLINDERS | 6-10 | stubble_straw | 0.3
+grazed stubble | place:FLINDERS | 11-5 | stubble | 0.5

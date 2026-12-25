@@ -527,3 +527,10 @@ church_bells   | place:CAMPINAS, place:PORTO_ALEGRE | town | day,dusk | 0.15 | 0
 # --- Fill M15
 tram_bell | place:NIZHNY_NOVGOROD, place:SAMARA, place:UFA, place:PERM, place:SARATOV, place:CHELYABINSK, place:KRASNODAR | town | dawn,day,dusk | 0.25 | 0.50 | 300
 ship_horn | place:NIZHNY_NOVGOROD, place:SAMARA, place:SARATOV, place:PERM | town | any | 0.08 | 0.40 | 900
+# --- Fill R25
+desert_wind    | place:PILBARA, place:GOLDFIELDS, place:FLINDERS | field | day,dusk,night | 0.45 | 0.45 | 500
+parrots        | place:PILBARA, place:RIVERINA, place:HUNTER, place:FLINDERS, place:ARNHEM_LAND, place:GOLDFIELDS | village,field | dawn,day,dusk | 0.35 | 0.45 | 220
+frogs          | place:ARNHEM_LAND, place:RIVERINA | village,field | dusk,night | 0.45 | 0.45 | 300
+sheep_bells    | place:RIVERINA | field | dawn,day | 0.15 | 0.35 | 200
+seagulls       | place:LABRADOR, place:NEW_BRUNSWICK | coast | dawn,day,dusk | 0.5 | 0.45 | 300
+dogs           | place:NORTHWEST_TERRITORIES | village | dawn,day,dusk | 0.3 | 0.45 | 250

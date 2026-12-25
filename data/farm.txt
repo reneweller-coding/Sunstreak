@@ -366,3 +366,6 @@ HERD_GOATS | place:BARI_COAST, place:DENKALIA | all | any | 0.06 | scatter
 # --- Fill R17
 HERD_ZEBU | place:LIPTAKO | all | any | 0.08 | edge
 HERD_CAMELS | place:IFOGHAS, place:TIBESTI, place:TAGANT | all | any | 0.06 | edge
+# --- Fill R25
+HERD_STUD_HORSES | place:HUNTER | all | meadow | 0.30 | edge
+HERD_WHITE_ZEBU | place:PILBARA, place:ARNHEM_LAND | all | any | 0.03 | edge

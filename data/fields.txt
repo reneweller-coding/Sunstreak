@@ -621,3 +621,9 @@ place:KAYES                        | patchwork | 30-60   | 40-80   | 0.45 | none
 place:LIPTAKO                      | patchwork | 40-80   | 50-100  | 0.20 | fence
 place:MARITIME_GUINEA              | paddies   | 20-40   | 20-45   | 0.60 | bund
 place:UPPER_GUINEA                 | patchwork | 30-70   | 40-90   | 0.50 | trees
+# --- Fill R25
+wild | place:LABRADOR, place:NORTHWEST_TERRITORIES, place:PILBARA, place:ARNHEM_LAND, place:GOLDFIELDS
+place:NEW_BRUNSWICK                | patchwork | 80-180  | 120-260 | 0.60 | trees
+place:RIVERINA                     | open      | 140-260 | 180-320 | 0.88 | ditch
+place:HUNTER                       | patchwork | 60-130  | 80-200  | 0.70 | fence
+place:FLINDERS                     | open      | 200-400 | 200-400 | 0.10 | fence
