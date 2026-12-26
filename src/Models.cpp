@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Models.h"
+#include "StartLog.h"
 #include "Animals.h"
 #include "Where.h"
 #include "PlateDraw.h"
@@ -440,8 +441,11 @@ void Models::buildRoundProps()
 
 void Models::buildPropModels()
 {
+    m_propsBuilt = true;
     buildProps();
+    startMark( "  compiled props" );
     buildFarProps();
+    startMark( "  far props" );
     buildRoundProps();
 }
 
@@ -642,18 +646,20 @@ size_t Models::lazyShape( PropKindE kind, size_t index ) const
 
 void Models::buildFarProps()
 {
+    struct Job
+    {
+        size_t m_kind, m_variant;   ///< whose far model
+    };
+    std::vector<Job> jobs;
     for ( size_t k = 0; k < m_props.size(); ++k )
     {
         m_propsFar[k].clear();
+        m_propsFar[k].resize( m_props[k].size() );
         m_footprint[k] = 0.0f;
         for ( size_t v = 0; v < m_props[k].size(); ++v )
         {
             const auto kind = static_cast<PropKindE>( k );
-            if ( lazyShape( kind, v ) != NotLazy )
-            {   // Its place stays empty: the cache holds it once it is asked for.
-                m_propsFar[k].emplace_back();
-                continue;
-            }
+            if ( lazyShape( kind, v ) != NotLazy ) continue;   // empty: the cache holds it once it is asked for
             const MeshBuilder &m = m_props[k][v];
             const Vector3      e = m.extent();
             m_footprint[k] = std::max( m_footprint[k], 2.0f * std::max( e.x, e.z ) );
@@ -662,14 +668,21 @@ void Models::buildFarProps()
                 m_landmarkFootprint.resize( m_props[k].size() );
                 m_landmarkFootprint[v] = 2.0f * std::max( e.x, e.z );
             }
-            const long shape = static_cast<long>( v ) -
-                               static_cast<long>( m_props[k].size() ) + static_cast<long>( dataShapes().size() );
-            m_propsFar[k].push_back( farModel( m, v < m_parts[k].size() ? &m_parts[k][v] : nullptr,
-                                               kind == PropKindE::LANDMARK && shape >= 0
-                                                   ? &dataShapes()[static_cast<size_t>( shape )]
-                                                   : nullptr ) );
+            jobs.push_back( { k, v } );
         }
     }
+    const std::vector<DataShape> &shapes = dataShapes();
+    inParallel( jobs.size(),
+                [&]( size_t i )
+                {
+                    const auto [k, v] = jobs[i];
+                    const long shape = static_cast<long>( v ) - static_cast<long>( m_props[k].size() ) +
+                                       static_cast<long>( shapes.size() );
+                    m_propsFar[k][v] = farModel( m_props[k][v], v < m_parts[k].size() ? &m_parts[k][v] : nullptr,
+                                                 static_cast<PropKindE>( k ) == PropKindE::LANDMARK && shape >= 0
+                                                     ? &shapes[static_cast<size_t>( shape )]
+                                                     : nullptr );
+                } );
 }
 
 void Models::buildProps()
@@ -2041,6 +2054,19 @@ void buildForkSign( MeshBuilder &out, std::string_view left, std::string_view ri
     }
 }
 
+const Mesh &Models::playerCar( int car, int paint, bool far ) const
+{
+    Mesh &m = m_playerCars[static_cast<size_t>( car )][static_cast<size_t>( paint )][far ? 1 : 0];
+    if ( m.vaoId == 0 )
+    {
+        const Color colour = PaintColors[paint], keys[3] = { colour, colour, colour };
+        MeshBuilder out;
+        out.append( m_carShapes[static_cast<size_t>( car )][far ? 1 : 0], Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1.0f, keys );
+        m = out.upload();
+    }
+    return m;
+}
+
 void Models::buildVehicles()
 {
     // Each car's shape is built once in a key colour and painted over for every paint: the same triangles.
@@ -2064,13 +2090,10 @@ void Models::buildVehicles()
         MeshBuilder &near = own[static_cast<size_t>( car ) * 2], &far = own[static_cast<size_t>( car ) * 2 + 1];
         near.tagWheels();
         far.tagWheels();
-        for ( int p = 0; p < PaintCount; ++p )
-        {
-            m_playerCars[car][p] = painted( near, PaintColors[p] ).upload();
-            m_playerCarsFar[car][p] = painted( far, PaintColors[p] ).upload();
-        }
+        m_carShapes[static_cast<size_t>( car )] = { std::move( near ), std::move( far ) };
     }
 
+    startMark( "  player cars" );
     uploadParts();
     // Traffic: hatchback, saloon, van and lorry in everyday paints.
     const Color paints[8] = { rgb( 150, 150, 156 ), rgb( 40, 44, 52 ),  rgb( 120, 30, 34 ),  rgb( 34, 70, 120 ),
@@ -2197,8 +2220,10 @@ void Models::buildVehicles()
             m_traffic.back().m_paint = v.m_paint;
         }
     };
+    startMark( "  everyday traffic" );
     addRegional( false );
     addRegional( true );
+    startMark( "  regional vehicles" );
 
     // ---- Animals that cross the road ---------------------------------------------------------------------------
     const std::pair<PropKindE, Vector2> beasts[] = {
@@ -2228,28 +2253,40 @@ void Models::buildVehicles()
 
     // ---- And the parks' roaming animals ("roam"), which cross like them ----------------------------------------
     m_roamModel.clear();
+    std::vector<const RoamRule *> roaming;   // one of each species, in the places' order
+    std::unordered_set<std::string> seen;
     for ( int b = 0; b < biomeCount(); ++b )
         for ( const RoamRule &r : biomeDef( static_cast<BiomeE>( b ) ).m_roam )
-        {
-            if ( m_roamModel.count( r.m_species ) ) continue;
-            AnimalSpec spec;
-            spec.m_kind = r.m_species;
-            spec.m_pose = AnimalPoseE::WALK;
-            MeshBuilder mb;
-            if ( !buildAnimal( mb, spec, AnimalDetailE::NEAR ) ) continue;
-            const Vector3 e = mb.extent();
-            VehicleModel  vm;
-            vm.m_mesh = mb.upload();
-            vm.m_length = std::max( 0.5f, e.z * 2.0f );
-            vm.m_width = std::max( 0.4f, e.x * 2.0f );
-            vm.m_animal = PropKindE::LANDMARK;
-            vm.m_fleets = ~0u;
-            vm.m_pace = r.m_gait == GaitE::RUN ? 3.5f : 1.4f;
-            m_roamModel.emplace( r.m_species, static_cast<int>( m_traffic.size() ) );
-            m_traffic.push_back( vm );
-        }
+            if ( seen.insert( r.m_species ).second ) roaming.push_back( &r );
+    std::vector<MeshBuilder> shapes( roaming.size() );
+    std::vector<char>        sound( roaming.size(), 0 );
+    inParallel( roaming.size(),
+                [&]( size_t i )
+                {
+                    AnimalSpec spec;
+                    spec.m_kind = roaming[i]->m_species;
+                    spec.m_pose = AnimalPoseE::WALK;
+                    sound[i] = buildAnimal( shapes[i], spec, AnimalDetailE::NEAR ) ? 1 : 0;
+                } );
+    for ( size_t i = 0; i < roaming.size(); ++i )
+    {
+        if ( !sound[i] ) continue;
+        const RoamRule &r = *roaming[i];
+        const Vector3   e = shapes[i].extent();
+        VehicleModel    vm;
+        vm.m_mesh = shapes[i].upload();
+        vm.m_length = std::max( 0.5f, e.z * 2.0f );
+        vm.m_width = std::max( 0.4f, e.x * 2.0f );
+        vm.m_animal = PropKindE::LANDMARK;
+        vm.m_fleets = ~0u;
+        vm.m_pace = r.m_gait == GaitE::RUN ? 3.5f : 1.4f;
+        m_roamModel.emplace( r.m_species, static_cast<int>( m_traffic.size() ) );
+        m_traffic.push_back( vm );
+    }
 
+    startMark( "  animals" );
     buildCreatures();
+    startMark( "  creatures" );
     for ( ParkedModel &pm : m_parked ) pm.m_ends = plateEnds( pm.m_full );
 
     // ---- The speed camera --------------------------------------------------------------------------------------
@@ -2595,6 +2632,16 @@ int Models::clubModel( int club, FleetE fleet, int variant ) const
     return m_clubModel[at][static_cast<size_t>( variant ) % m_clubModel[at].size()];
 }
 
+void uploadLater( const VehicleModel &vm )
+{
+    const DataShape &shape = dataShapes()[static_cast<size_t>( vm.m_later )];
+    MeshBuilder      rounded, plain;
+    buildDataShape( rounded, shape, nullptr, true );
+    buildDataShape( plain, shape, nullptr, false );
+    vm.m_mesh = rounded.upload();
+    vm.m_far = plain.upload();
+}
+
 void Models::buildCreatures()
 {
     // The data shapes wanted here, built at once on several threads; the police's twice, rounded and plain.
@@ -2650,7 +2697,7 @@ void Models::buildCreatures()
     {
         const std::string &name = dataShapes()[i].m_name;
         if ( !police( name ) ) continue;
-        MeshBuilder &shape = roundOf[i], &plain = plainOf[i];
+        MeshBuilder  &shape = roundOf[i];
         const Vector3 e = shape.extent();
         VehicleModel  vm;
         vm.m_length = std::max( 1.0f, e.z * 2.0f );
@@ -2664,8 +2711,7 @@ void Models::buildCreatures()
         vm.m_lamps = static_cast<uint8_t>( ( shape.centreOf( red, unused ) ? 1 : 0 ) |
                                            ( shape.centreOf( blue, unused ) ? 2 : 0 ) );
         vm.m_light = shape.centreOf( lamp, light ) ? Vector3{ 0.0f, light.y, light.z } : Vector3{ 0.0f, e.y, -0.2f };
-        vm.m_mesh = shape.upload();
-        vm.m_far = plain.upload();
+        vm.m_later = static_cast<int>( i );
         m_policeModel[i] = static_cast<int>( m_traffic.size() );
         m_traffic.push_back( vm );
     }
@@ -2776,9 +2822,11 @@ void Models::buildScenery()
 
 void Models::build()
 {
-    buildPropModels();
+    if ( !m_propsBuilt ) buildPropModels();
+    startMark( "prop models" );
     const double began = GetTime();
     buildVehicles();
+    startMark( "vehicle models" );
     for ( VehicleModel &vm : m_traffic )
         if ( !vm.m_ridden )   // the two-wheelers know theirs
             vm.m_mass = vm.m_animal != PropKindE::COUNT ? animalMass( vm.m_animal )
@@ -2803,10 +2851,13 @@ void Models::build()
 void Models::unload()
 {
     m_late.reset();   // ends the builder threads
-    for ( auto *cars : { &m_playerCars, &m_playerCarsFar } )
-        for ( auto &car : *cars )
-            for ( auto &m : car )
+    for ( auto &car : m_playerCars )
+        for ( auto &paint : car )
+            for ( Mesh &m : paint )
+            {
                 if ( m.vaoId ) UnloadMesh( m );
+                m = Mesh{};
+            }
     if ( m_liveryFar.vaoId ) UnloadMesh( m_liveryFar );
     m_liveryFar = Mesh{};
     if ( m_livery.vaoId ) UnloadMesh( m_livery );

@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Biome.h"
+#include "StartLog.h"
 #include "Data.h"
 
 #include "MathUtil.h"
@@ -574,9 +575,11 @@ const std::vector<BiomeDef> &biomeTable()
     return cache.get(
         []
         {
+            startMark( "  (before places)" );
             g_building = true;
             std::vector<BiomeDef> table = makeBiomes();
             g_building = false;
+            startMark( "  (places built)" );
             return table;
         } );
 }

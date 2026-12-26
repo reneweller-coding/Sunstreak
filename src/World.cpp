@@ -1021,6 +1021,76 @@ double World::keptBehind( const Track &track, double s )
     return KeepBehind;
 }
 
+void World::bakeAhead( Track &track, long from, long to )
+{
+    // Helpers bake all but the last, each on a copy of the track, as the worker has one, while this thread sends what is
+    // ready to the card, in order. The last is baked here on the track itself, which so grows as far as when it baked
+    // them all. The helpers live as long as the call: what a baking thread remembers (thread_local) is not found anew.
+    const long count = to - from - 1;   // the helpers' share
+    const long hands = std::clamp<long>( static_cast<long>( std::thread::hardware_concurrency() ) - 1, 1, 4 );
+    const long helpers = std::min( hands, std::max( 0L, count ) );
+    auto       bakeOne = [&]( Track &on, BakedChunk &b, long index )
+    {
+        b.m_index = index;
+        const auto t0 = std::chrono::steady_clock::now();
+        buildChunk( on, b );
+        boundChunk( b );
+        b.m_ms = std::chrono::duration<float, std::milli>( std::chrono::steady_clock::now() - t0 ).count();
+    };
+    auto send = [&]( BakedChunk &&b )
+    {
+        startUpload( std::move( b ) );
+        size_t all = SIZE_MAX;
+        finishUpload( all );
+    };
+    if ( to <= from ) return;
+    std::vector<std::unique_ptr<BakedChunk>> ready( static_cast<size_t>( std::max( 0L, count ) ) );
+    std::mutex                               lock;
+    std::condition_variable                  changed;
+    long                                     taken = 0, sent = 0;
+    std::vector<Track>                       copies( static_cast<size_t>( helpers ), track );
+    std::vector<std::thread>                 threads;
+    for ( long h = 0; h < helpers; ++h )
+        threads.emplace_back(
+            [&, h]
+            {
+                for ( ;; )
+                {
+                    long i = 0;
+                    {   // Not far ahead of the card: what waits for it takes memory.
+                        std::unique_lock<std::mutex> l( lock );
+                        changed.wait( l, [&] { return taken >= count || taken < sent + hands + 1; } );
+                        if ( taken >= count ) return;
+                        i = taken++;
+                    }
+                    auto b = std::make_unique<BakedChunk>();
+                    bakeOne( copies[static_cast<size_t>( h )], *b, from + i );
+                    const std::lock_guard<std::mutex> l( lock );
+                    ready[static_cast<size_t>( i )] = std::move( b );
+                    changed.notify_all();
+                }
+            } );
+    for ( long i = 0; i < count; ++i )
+    {
+        std::unique_ptr<BakedChunk> b;
+        {
+            std::unique_lock<std::mutex> l( lock );
+            changed.wait( l, [&] { return ready[static_cast<size_t>( i )] != nullptr; } );
+            b = std::move( ready[static_cast<size_t>( i )] );
+        }
+        send( std::move( *b ) );
+        {
+            const std::lock_guard<std::mutex> l( lock );
+            sent = i + 1;
+        }
+        changed.notify_all();
+    }
+    for ( std::thread &t : threads ) t.join();
+    BakedChunk last;
+    bakeOne( track, last, to - 1 );
+    send( std::move( last ) );
+}
+
 void World::update( Track &track, double s, int maxBuilds )
 {
     const auto t0 = std::chrono::steady_clock::now();
@@ -1061,7 +1131,9 @@ void World::update( Track &track, double s, int maxBuilds )
     if ( !hasWorker )
     {
         // A new track: bake what is wanted now, then give the worker its copy.
-        for ( int built = 0; next <= lastWanted && built < maxBuilds; ++built, ++next ) bakeHere( next );
+        const long end = std::min( lastWanted + 1, next + static_cast<long>( maxBuilds ) );
+        bakeAhead( track, next, end );
+        next = std::max( next, end );
         std::lock_guard<std::mutex> lock( m_mutex );
         m_workerTrack = std::make_unique<Track>( track );
         m_requested = next - 1;

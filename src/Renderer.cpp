@@ -659,14 +659,14 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
                       poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin ) );
     for ( const CarDraw &c : in.m_cars )
         if ( c.m_alpha >= 1.0f && std::abs( c.m_s - playerS ) < ShadowExtent )
-            DrawMesh( in.m_models->m_playerCarsFar[c.m_car][c.m_paint], m_depthMaterial,
+            DrawMesh( in.m_models->playerCar( c.m_car, c.m_paint, true ), m_depthMaterial,
                       poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin ) );
     if ( in.m_player && in.m_models->m_bike.m_on )
         drawBike( in.m_models->m_bike, *in.m_player, poseMatrix( in.m_player->pose( track ), origin ), false,
                   in.m_pillion, in.m_greeting, m_depthMaterial );
     else if ( in.m_player )
         DrawMesh( in.m_models->m_liveryFar.vaoId ? in.m_models->m_liveryFar
-                                                 : in.m_models->m_playerCarsFar[in.m_car][in.m_paint],
+                                                 : in.m_models->playerCar( in.m_car, in.m_paint, true ),
                   m_depthMaterial, poseMatrix( in.m_player->pose( track ), origin ) );
     rlEnableBackfaceCulling();
     EndMode3D();
@@ -1531,8 +1531,8 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, c.m_s ) );
         // A rival, a local hero, a thief: its wheels turn as it rolls.
         setF( s, "wheelRoll", static_cast<float>( std::fmod( c.m_s, 4096.0 ) ) + 0.001f );
-        const auto &cars = std::abs( c.m_s - playerS ) > CarFar ? models.m_playerCarsFar : models.m_playerCars;
-        DrawMesh( cars[c.m_car][c.m_paint], m_material, poseMatrix( p, origin ) );
+        const bool far = std::abs( c.m_s - playerS ) > CarFar;
+        DrawMesh( models.playerCar( c.m_car, c.m_paint, far ), m_material, poseMatrix( p, origin ) );
         setF( s, "wheelRoll", 0.0f );
         shadows.push_back( { p, carSpec( c.m_car ).m_width, carSpec( c.m_car ).m_length } );
     }
@@ -1578,7 +1578,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         }
         else
         {
-            DrawMesh( models.m_livery.vaoId ? models.m_livery : models.m_playerCars[in.m_car][in.m_paint], m_material,
+            DrawMesh( models.m_livery.vaoId ? models.m_livery : models.playerCar( in.m_car, in.m_paint, false ), m_material,
                       poseMatrix( playerPose, origin ) );
         }
         setSplash( s, 0.0f, 0.0f, 0.0f, 0.0f );
@@ -1635,7 +1635,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setF( s, "objectAlpha", c.m_alpha );
         setF( s, "objectShade", 1.0f );
         const Matrix at = poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin );
-        DrawMesh( c.m_mesh ? *c.m_mesh : models.m_playerCars[c.m_car][c.m_paint], m_material,
+        DrawMesh( c.m_mesh ? *c.m_mesh : models.playerCar( c.m_car, c.m_paint, false ), m_material,
                   c.m_lean == 0.0f ? at : MatrixMultiply( MatrixRotateZ( c.m_lean ), at ) );
     }
     // The glass of undersea tunnels: tinted panes, shiny, seen through.

@@ -245,7 +245,11 @@ private:
      * @param[in] far  from afar, or into the shadow map
      * @return its far mesh if asked for and there is one, else its near one
      */
-    static const Mesh &vehicleMesh( const VehicleModel &vm, bool far ) { return far && vm.m_far.vaoId ? vm.m_far : vm.m_mesh; }
+    static const Mesh &vehicleMesh( const VehicleModel &vm, bool far )
+    {
+        if ( vm.m_later >= 0 && vm.m_mesh.vaoId == 0 ) uploadLater( vm );
+        return far && vm.m_far.vaoId ? vm.m_far : vm.m_mesh;
+    }
 
     /**
      * @brief The mesh of a game's ball (centred on itself), built when first wanted.

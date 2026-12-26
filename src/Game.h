@@ -289,6 +289,12 @@ public:
      */
     Game( Settings &settings, const LaunchOptions &options );
 
+    /**
+     * @brief What init() would do first and needs no window: parses the places and builds the props. Runs on a thread of
+     *        its own while the window opens; nothing else may touch the game meanwhile.
+     */
+    void prewarm();
+
     /** @brief Loads models, shaders, sound and records (needs the window). */
     void init();
 

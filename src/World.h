@@ -322,6 +322,14 @@ private:
     };
 
     /**
+     * @brief Bakes the chunks of a new track and sends them to the card, on several threads.
+     * @param[in,out] track  the track
+     * @param[in]     from   the first chunk
+     * @param[in]     to     behind the last
+     */
+    void bakeAhead( Track &track, long from, long to );
+
+    /**
      * @brief Makes the buffers of a baked chunk; finishUpload() fills them.
      * @param[in,out] baked  the triangles (moved from)
      */
