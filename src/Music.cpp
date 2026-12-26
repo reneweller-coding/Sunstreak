@@ -203,7 +203,7 @@ enum LayerE : uint16_t
 /** @brief What an instrument is like. */
 struct InstInfo
 {
-    int   m_base;        ///< MIDI note of the melody's degree 0 in C
+    int   m_base;        ///< MIDI note near which the melody's tonic lies
     bool  m_sustained;   ///< held while the key is down (else it rings out)
     float m_attackMs;    ///< attack
     float m_releaseMs;   ///< release
@@ -782,12 +782,62 @@ void drive( std::array<Style, ClassicStations> &st )
     st[5].m_motor = 0.045f;
 }
 
+/**
+ * @brief Balances the parts, by measured stems: the drums no longer cover the tune, the chords and the arpeggio.
+ * @param[in,out] st  the styles
+ */
+void balance( std::array<Style, ClassicStations> &st )
+{
+    /** @brief Decibels more or less for one station's parts. */
+    struct Mix
+    {
+        int   m_station;   ///< which
+        float m_drums;     ///< kick, snare, hats
+        float m_bass;      ///< bass
+        float m_arp;       ///< arpeggio and motor
+        float m_lead;      ///< tune and counter line
+        float m_chords;    ///< chords
+    };
+    static const Mix mixes[] = {
+        { 0, -1.4f, -0.3f, 6.0f, 6.5f, 0.5f },
+        { 1, -2.5f, 3.3f, 8.4f, 11.1f, 12.0f },
+        { 2, -2.4f, 3.0f, 6.5f, 8.9f, 6.5f },
+        { 3, -2.5f, 5.4f, 8.5f, 12.0f, 1.5f },
+        { 4, -0.3f, -2.6f, 8.6f, 4.3f, 2.0f },
+        { 5, 1.0f, -3.2f, 1.9f, 6.7f, 0.0f },
+        { 6, -0.4f, -2.8f, 9.0f, 9.3f, 12.0f },
+        { 8, -1.2f, -1.3f, 8.6f, 11.2f, 1.4f },
+        { 23, -2.5f, 4.4f, 9.1f, 6.6f, 0.0f },
+        { 25, -1.8f, 2.0f, 7.8f, 5.8f, -2.4f },
+        { 26, -2.5f, 4.7f, 10.6f, 12.0f, 2.0f },
+        { 9, 0.0f, 0.0f, 0.0f, 6.0f, 0.0f },
+        { 15, 0.0f, 0.0f, 0.0f, 1.5f, 0.0f },
+        { 16, 0.0f, 0.0f, 0.0f, 2.5f, 0.0f },
+        { 18, 0.0f, 0.0f, 0.0f, 3.0f, 0.0f },
+        { 21, 0.0f, 0.0f, 0.0f, 6.0f, 0.0f },
+        { 27, 0.0f, 0.0f, 0.0f, 7.0f, 0.0f },
+        { 28, 0.0f, 0.0f, 0.0f, 6.0f, 0.0f },
+        { 29, 0.0f, 0.0f, 0.0f, 0.0f, -3.0f },
+        { 30, 0.0f, 0.0f, 0.0f, 3.5f, 0.0f }
+    };
+    auto gain = []( float db ) { return std::pow( 10.0f, db / 20.0f ); };
+    for ( const Mix &m : mixes )
+    {
+        Style &s = st[static_cast<size_t>( m.m_station )];
+        s.m_kick *= gain( m.m_drums ), s.m_snare *= gain( m.m_drums ), s.m_hat *= gain( m.m_drums );
+        s.m_bassLevel *= gain( m.m_bass );
+        s.m_arpLevel *= gain( m.m_arp ), s.m_motor *= gain( m.m_arp );
+        s.m_leadLevel *= gain( m.m_lead );
+        s.m_chordLevel *= gain( m.m_chords );
+    }
+}
+
 /** @brief What brings every station to the same loudness (the median of the eight genre stations, about -16 LUFS). */
 const float Trims[ClassicStations] = {
-    1.16f, 0.95f, 0.91f, 0.99f, 1.02f, 1.77f, 1.03f, 1.21f, 0.96f, 1.50f,
-    1.38f, 1.08f, 1.14f, 1.31f, 1.41f, 1.44f, 1.42f, 1.44f, 1.40f, 1.33f,
-    0.98f, 1.55f, 1.27f, 1.07f, 1.31f, 1.52f, 0.96f, 1.50f, 1.23f, 1.34f,
-    1.21f };
+    1.11f, 0.95f, 0.92f, 0.93f, 1.12f, 1.83f, 1.03f, 1.24f, 0.99f, 1.57f,
+    1.40f, 1.14f, 1.15f, 1.34f, 1.39f, 1.47f, 1.42f, 1.42f, 1.42f, 1.36f,
+    0.99f, 1.60f, 1.30f, 1.00f, 1.33f, 1.47f, 0.90f, 1.53f, 1.27f, 1.39f,
+    1.18f };
 
 /**
  * @brief Builds the stations.
@@ -995,6 +1045,7 @@ std::array<Style, ClassicStations> buildStyles()
     s->m_reverb = 0.25f, s->m_kick = 0.85f, s->m_percLevel = 0.4f, s->m_bassLevel = 0.42f, s->m_chordLevel = 0.07f;
     electrify( st );
     drive( st );
+    balance( st );
     for ( int i = 0; i < ClassicStations; ++i ) st[static_cast<size_t>( i )].m_trim = Trims[i];
     return st;
 }
@@ -1701,7 +1752,7 @@ void MusicSynth::onStep()
         m_chordTones[3] = m_sevenths ? seventh : 12;
         for ( int i = 0; i < 4; ++i )
         {
-            int m = ( st.m_dance ? 57 : 55 ) + m_key + m_root + m_chordTones[i];
+            int m = 57 + m_key + m_root + m_chordTones[i];
             while ( m > 72 ) m -= 12;
             while ( m < 52 ) m += 12;
             m_padF[i] = mtof( static_cast<float>( m ) );
@@ -1923,9 +1974,8 @@ void MusicSynth::onStep()
         if ( d >= 0 )
         {
             const int   prev = line[( idx + 63 ) % 64];
-            // The dance stations take the bass's tonic (A) in the instrument's octave, so that all parts share a key.
-            const int base = st.m_dance ? 57 + 12 * static_cast<int>( std::lround( ( Insts[inst].m_base - 57 ) / 12.0f ) )
-                                        : Insts[inst].m_base;
+            // The bass's tonic (A) in the instrument's octave, so that all parts share a key.
+            const int base = 57 + 12 * static_cast<int>( std::lround( static_cast<float>( Insts[inst].m_base - 57 ) / 12.0f ) );
             const float f = mtof( static_cast<float>( base + m_key + semitones( d ) ) + octave );
             noteOn( v, inst, f, s16 % 4 == 0 ? 1.0f : 0.8f, prev >= 0 || prev == -2 );
         }
@@ -1966,8 +2016,7 @@ void MusicSynth::onStep()
     if ( ( m_layers & L_DRONE ) && st.m_drone == DroneE::TANPURA && s16 % 4 == 0 )
     {
         static const int notes[4] = { -5, 12, 12, 0 };
-        const int sa = st.m_dance ? 45 : 48;
-        noteOn( m_tanpura, SITAR, mtof( static_cast<float>( sa + m_key + notes[s16 / 4] ) ), 0.6f );
+        noteOn( m_tanpura, SITAR, mtof( static_cast<float>( 45 + m_key + notes[s16 / 4] ) ), 0.6f );
     }
 }
 
@@ -2132,8 +2181,7 @@ float MusicSynth::renderDrone()
         return st.m_drone == DroneE::TANPURA ? render( m_tanpura ) * st.m_droneLevel : 0.0f;
     const float dt = 1.0f / SampleRate;
     m_droneT += dt;
-    const float base = mtof( static_cast<float>( ( st.m_dance ? 33 : 36 ) + m_key ) );
-    const float didge = st.m_dance ? 1.0f : 1.06f;
+    const float base = mtof( static_cast<float>( 33 + m_key ) );
     float       y = 0.0f;
     switch ( st.m_drone )
     {
@@ -2142,10 +2190,10 @@ float MusicSynth::renderDrone()
     {
         // A low buzz through a mouth that opens and closes with the beat.
         const float rate = m_bpm / 60.0f * 0.5f;
-        const float x = saw( m_dronePh[0], base * didge ) * ( 1.0f + 0.2f * std::sin( Pi2 * 31.0f * m_droneT ) );
+        const float x = saw( m_dronePh[0], base ) * ( 1.0f + 0.2f * std::sin( Pi2 * 31.0f * m_droneT ) );
         m_droneF1.set( 420.0f + 260.0f * std::sin( Pi2 * rate * m_droneT ), 3.0f );
         m_droneF2.set( 1100.0f, 2.0f );
-        y = ( m_droneF1.band( x ) + 0.5f * m_droneF2.band( x ) ) * 1.2f + osc( m_dronePh[1], base * didge ) * 0.3f;
+        y = ( m_droneF1.band( x ) + 0.5f * m_droneF2.band( x ) ) * 1.2f + osc( m_dronePh[1], base ) * 0.3f;
         break;
     }
     case DroneE::BAGPIPE:
