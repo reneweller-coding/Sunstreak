@@ -102,7 +102,7 @@ void buildShell( MeshBuilder &mb, const Shell &s, CarDetailE detail )
 {
     if ( s.m_levels.size() < 2 ) return;
     const bool far = detail == CarDetailE::FAR, near = detail == CarDetailE::PLAYER || detail == CarDetailE::NEAR;
-    const int  seg = far ? 2 : near ? 4 : 3, across = far ? 2 : near ? 6 : 4;
+    const int  seg = far ? 2 : 3, across = far ? 2 : near ? 4 : 3;   // (memory: every paint has its own body)
     std::vector<float> cuts;
     for ( const auto &[a, b] : s.m_posts )
     {
