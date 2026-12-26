@@ -632,7 +632,22 @@ Vector3 poseVertex( const FigurePose &f, Vector3 p, int limb )
             return hung;
         // Sitting, squatting, kneeling or riding the cloth follows the legs: over the lap, then down in front of the
         // shins. Each vertex goes with the two legs' points at its height, the nearer one the more.
-        const float   w = clampf( p.x / 0.15f + 0.5f, 0.0f, 1.0f );
+        // The cloth is drawn close round the pair of legs: a soft oval, round at the sides, with a shallow hollow
+        // between the thighs, a little wider towards the hem. What lay outside the skirt (an apron) stays outside.
+        const float low = clampf( ( HipY - p.y ) / 0.14f, 0.0f, 1.0f );
+        const float radius = std::hypot( p.x, p.z / 0.8f );
+        if ( radius > 1e-4f )
+        {
+            const float c = p.x / radius, s = p.z / 0.8f / radius;
+            const float hemward = clampf( ( KneeY - p.y ) / KneeY, 0.0f, 1.0f ), outer = 0.12f * std::max( 0.0f, radius - 0.15f );
+            const float wide = 0.184f + 0.04f * hemward + outer;
+            float       deep = 0.104f + 0.028f * hemward + outer;
+            const float x = std::copysign( std::pow( std::abs( c ), 0.8f ), c ) * wide;
+            if ( s > 0.0f ) deep *= 1.0f - 0.16f * std::exp( -( x * x ) / ( 0.04f * 0.04f ) );
+            p.x = lerpf( p.x, x, low );
+            p.z = lerpf( p.z, std::copysign( std::pow( std::abs( s ), 0.8f ), s ) * deep, low );
+        }
+        const float   w = clampf( p.x / 0.17f + 0.5f, 0.0f, 1.0f );
         const Vector3 a = poseVertex( f, Vector3{ -0.083f, p.y, p.z }, 0 ), b = poseVertex( f, Vector3{ 0.083f, p.y, p.z }, 1 );
         Vector3       on = Vector3Lerp( a, b, w );
         on.x += p.x - lerpf( -0.083f, 0.083f, w );
@@ -808,7 +823,7 @@ const MeshBuilder &figureOf( const Look &look, FigureDetailE detail = FigureDeta
     const uint64_t                                         key = hash64( lookKey( look ) + static_cast<uint64_t>( detail ) );
     const auto                                             found = cache.find( key );
     if ( found != cache.end() ) return found->second;
-    if ( cache.size() > 120 ) cache.clear();
+    if ( cache.size() > 48 ) cache.clear();   // (round figures are not small)
     MeshBuilder mb;
     buildFigure( look, mb, detail );
     return cache.emplace( key, std::move( mb ) ).first->second;
@@ -1075,7 +1090,7 @@ bool Stage::person( float u, float v, float theta, const Who &w, bool play )
     Vector3          at = pt( u, v, w.m_lift );
     if ( w.m_wade > 0.0f && m_site.m_waterY > -1e8f ) at.y = m_site.m_waterY - w.m_wade;
     // Beside the road people are seen as close as what drives; farther out a lighter figure does.
-    const FigureDetailE seen = m_site.m_fromRoad + v > 15.0f ? FigureDetailE::MIDDLE : FigureDetailE::BAKED;
+    const FigureDetailE seen = m_site.m_fromRoad + v > 9.0f ? FigureDetailE::MIDDLE : FigureDetailE::BAKED;
     m_out.m_people->appendPosed( figureOf( look, seen ), move, at, yaw( theta ), scale );
     if ( w.m_hold != HoldE::NONE )
     {
@@ -3203,9 +3218,9 @@ namespace
  */
 void wheelOf( MeshBuilder &m, Vector3 centre, float radius, Color tyre )
 {
-    for ( int i = 0; i < 16; ++i )   // round, as the wheels of the cars are
+    for ( int i = 0; i < 20; ++i )   // round, as the wheels of the cars are
     {
-        const float a0 = Tau * static_cast<float>( i ) / 16.0f, a1 = Tau * static_cast<float>( i + 1 ) / 16.0f;
+        const float a0 = Tau * static_cast<float>( i ) / 20.0f, a1 = Tau * static_cast<float>( i + 1 ) / 20.0f;
         m.tube( Vector3{ centre.x, centre.y + std::cos( a0 ) * radius, centre.z + std::sin( a0 ) * radius },
                 Vector3{ centre.x, centre.y + std::cos( a1 ) * radius, centre.z + std::sin( a1 ) * radius }, 0.022f, 4, tyre );
     }
@@ -3560,24 +3575,34 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
                                         : look.m_full != FullE::DRESS && look.m_full != FullE::SHUKA && look.m_full != FullE::DIRNDL;
             const Vector3 l = poseVertex( f, Vector3{ -0.083f * build, KneeY, 0.0f }, 0 ),
                           r = poseVertex( f, Vector3{ 0.083f * build, KneeY, 0.0f }, 1 );
-            const float   waist = HipY - f.m_drop + 0.11f, front = std::max( l.z, r.z ) + 0.09f, up = 0.09f;
-            const Vector3 ring[6] = { { -0.15f * build, waist, -f.m_back + 0.11f },
-                                      { 0.15f * build, waist, -f.m_back + 0.11f },
-                                      { r.x + 0.08f, r.y + up, r.z - 0.02f },
-                                      { 0.14f, r.y + 0.04f, front },
-                                      { -0.14f, l.y + 0.04f, front },
-                                      { l.x - 0.08f, l.y + up, l.z - 0.02f } };
-            const Vector3 mid = { 0.0f, std::max( l.y, r.y ) + up, 0.5f * ( front - f.m_back ) };
-            MeshBuilder   lap;
-            for ( int i = 0; i < 6; ++i )
+            const float   waist = HipY - f.m_drop + 0.11f, front = std::max( l.z, r.z ) + 0.09f, up = 0.105f;
+            // An oval from the waist out over both knees, lofted: a shallow hollow in the middle, rounded over the
+            // knees, falling in a curve to a little above the ground, or onto it where the garment is long.
+            const float   back = -f.m_back + 0.06f, knees = std::max( l.y, r.y ) + up;
+            const float   halfX = std::max( std::abs( l.x ), std::abs( r.x ) ) + 0.09f, halfZ = 0.5f * ( front - back );
+            const float   hang = longOne ? 0.012f : std::max( 0.012f, knees - up - 0.08f );
+            const int     sides = how == FigureDetailE::NEAR ? 28 : how == FigureDetailE::BAKED ? 14 : 8;
+            struct Step { float m_of, m_y; };
+            const Step    steps[] = { { 1.04f, hang },          { 1.02f, lerpf( hang, knees, 0.45f ) },
+                                      { 0.96f, knees - 0.045f }, { 0.84f, knees - 0.008f }, { 0.62f, knees },
+                                      { 0.32f, knees - 0.018f }, { 0.04f, knees - 0.028f } };
+            std::vector<std::vector<Vector3>> rings;
+            for ( const Step &step : steps )
             {
-                const Vector3 a = ring[i], b = ring[( i + 1 ) % 6];
-                lap.tri( mid, b, a, c );
-                // Its edge hangs: a little, or to the ground where the garment is long enough to cover the shins.
-                const Vector3 ad = { a.x, longOne ? 0.012f : std::max( 0.012f, a.y - 0.08f ), a.z },
-                              bd = { b.x, longOne ? 0.012f : std::max( 0.012f, b.y - 0.08f ), b.z };
-                lap.quad( a, b, bd, ad, scaleColor( c, 0.85f ) );
+                std::vector<Vector3> round;
+                for ( int i = 0; i < sides; ++i )
+                {
+                    const float a = Tau * static_cast<float>( i ) / static_cast<float>( sides );
+                    const float sn = std::sin( a ), cs = std::cos( a );
+                    // Over the lap behind, the cloth rises to the waist.
+                    const float rise = cs < 0.0f ? ( waist - step.m_y ) * cs * cs * ( 1.0f - 0.4f * step.m_of ) : 0.0f;
+                    round.push_back( Vector3{ sn * halfX * step.m_of, step.m_y + std::max( 0.0f, rise ),
+                                              back + halfZ + cs * halfZ * step.m_of } );
+                }
+                rings.push_back( std::move( round ) );
             }
+            MeshBuilder lap;
+            lap.loft( rings, c, {}, 75.0f, false );
             body.appendPosed( lap, []( Vector3 v, int, float ) { return v; }, spec.m_pos, spec.m_yaw, spec.m_scale );
         }
         if ( spec.m_act == ActE::THUMB && how != FigureDetailE::FAR )   // a round thumb, held up

@@ -1058,12 +1058,22 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         if ( lvl == 0 )
             for ( float y : { y0 + 0.025f, KneeY + 0.11f, y1 - 0.06f } )
                 if ( y > y0 + 0.02f && y < y1 - 0.02f ) at.push_back( y );
+        // And close about the knee, so that it bends there in a curve.
+        if ( !mid && lvl < 2 )
+            for ( float y : { KneeY - 0.05f, KneeY + 0.05f } )
+                if ( y > y0 + 0.02f && y < y1 - 0.02f ) at.push_back( y );
         std::sort( at.begin(), at.end() );
         std::vector<Ring> rs;
         for ( float y : at )
         {
             const float t = clampf( ( y - y0 ) / std::max( 0.01f, y1 - y0 ), 0.0f, 1.0f ), r = skirtR( y, y0, r0, y1, r1 );
             rs.push_back( { y, r, r * lerpf( 0.88f, 0.72f, t ), 0.0f, 0.0f, foldAt( y, y0, r0, y1 ) } );
+        }
+        // The top turns in to the trunk: no gap round the waist, seen from above.
+        if ( lvl < 2 )
+        {
+            const Ring w = trunkAt( y1 + 0.008f );
+            rs.push_back( { y1 + 0.008f, std::min( w.m_rx, r1 ) * 0.96f, std::min( w.m_rz, r1 * 0.72f ) * 0.96f, w.m_z } );
         }
         lathe( rs, 0.0f, c, q( 28, 14, 10, 4 ), false, 1.0f, lvl < 2 );
     };

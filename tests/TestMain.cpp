@@ -5511,7 +5511,7 @@ int main( int argc, char **argv )
             };
             Group groups[] = { { "player's cars", 8000 }, { "cars up close", 3700 }, { "cars parked", 2800 },
                                { "cars from afar", 600 },  { "lorries and buses", 3850 }, { "lorries from afar", 1400 },
-                               { "other vehicles", 3750 }, { "other from afar", 800 },    { "figures up close", 5600 },
+                               { "other vehicles", 3750 }, { "other from afar", 800 },    { "figures up close", 5800 },
                                { "figures baked", 2100 },  { "figures from afar", 340 },  { "figures middle", 900 } };
             bool wheels = true;
             for ( int car = 0; car < CarCount; ++car )
@@ -6124,7 +6124,7 @@ int main( int argc, char **argv )
                 }
             std::printf( "      the largest figure: %zu triangles, mean %zu\n", most, sum / ( 12 * 40 ) );
             // (Round heads, hands and shoes; the mean is near 4000, only the most laden come near this.)
-            check( sound && most <= 5600, "every figure builds in a person's size" );
+            check( sound && most <= 5800, "every figure builds in a person's size" );
         }
         {   // The street: pavements on both sides of a stretch, a zebra crossing, the car passing at 20 m/s.
             TrackParams p;
