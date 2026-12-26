@@ -140,9 +140,11 @@ void passWater( MeshBuilder &ground, const Serpentine &pass, const Cross &foot, 
     constexpr int Rows = 9, Columns = 20;
     const float   along[Rows] = { 120.0f, shore + 20.0f, shore - 40.0f,  shore - 180.0f, shore - 380.0f,
                                   shore - 640.0f, shore - 980.0f, shore - 1500.0f, shore - 2500.0f };
-    const Color   tone[Rows] = { shallow, shallow, lerpColor( shallow, sea, 0.6f ), sea, lerpColor( sea, deep, 0.5f ),
-                                 deep, deep, deep, deep };
-    const Mat     water = { foot.m_surface.m_waterGlow, foot.m_sea.m_gloss };
+    // (Darker and duller than the water beside a road: seen from high up through the air it would else pale into the sky.)
+    const Color   dark = scaleColor( deep, 0.72f ), open = scaleColor( sea, 0.8f );
+    const Color   tone[Rows] = { shallow, shallow, lerpColor( shallow, open, 0.6f ), open, lerpColor( open, dark, 0.5f ),
+                                 dark, dark, dark, dark };
+    const Mat     water = { foot.m_surface.m_waterGlow, foot.m_sea.m_gloss * 0.4f };
     const float   y = static_cast<float>( static_cast<double>( pass.m_sheet ) - origin.m_y ) - 0.25f;
     auto          spot = [&]( int r, int k )
     {
@@ -3007,20 +3009,32 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         if ( tunnel )
         {
             const float wa = A.m_hw + RumbleWidth + 0.6f, wb = B.m_hw + RumbleWidth + 0.6f;
-            const Color concrete = { 140, 138, 132, 255 };
-            const Color skirt = { 90, 92, 96, 255 };
-            props.setShade( 0.1f );
-            const Vector3 a[6] = { at( A, -wa, 0.0f ),        at( A, -wa, 5.0f ), at( A, -wa * 0.55f, 7.2f ),
-                                   at( A, wa * 0.55f, 7.2f ), at( A, wa, 5.0f ),  at( A, wa, 0.0f ) };
-            const Vector3 b[6] = { at( B, -wb, 0.0f ),        at( B, -wb, 5.0f ), at( B, -wb * 0.55f, 7.2f ),
-                                   at( B, wb * 0.55f, 7.2f ), at( B, wb, 5.0f ),  at( B, wb, 0.0f ) };
+            const bool  hewn = bridgeBiome( seg ).m_shortTunnels > 0;
+            const Color concrete = hewn ? scaleColor( sf.m_shoulder, 0.8f ) : Color{ 140, 138, 132, 255 };
+            const Color skirt = hewn ? scaleColor( concrete, 0.75f ) : Color{ 90, 92, 96, 255 };
+            props.setShade( hewn ? 0.22f : 0.1f );
+            Vector3 a[6] = { at( A, -wa, 0.0f ),        at( A, -wa, 5.0f ), at( A, -wa * 0.55f, 7.2f ),
+                             at( A, wa * 0.55f, 7.2f ), at( A, wa, 5.0f ),  at( A, wa, 0.0f ) };
+            Vector3 b[6] = { at( B, -wb, 0.0f ),        at( B, -wb, 5.0f ), at( B, -wb * 0.55f, 7.2f ),
+                             at( B, wb * 0.55f, 7.2f ), at( B, wb, 5.0f ),  at( B, wb, 0.0f ) };
+            if ( hewn )   // bare rock, broken out unevenly (the same at a segment's end as at the next one's start)
+                for ( int k = 1; k < 5; ++k )
+                {
+                    const float ra = hashFloat( seed + 301, static_cast<uint64_t>( j * 8 + k ) ),
+                                rb = hashFloat( seed + 301, static_cast<uint64_t>( ( j + 1 ) * 8 + k ) );
+                    a[k] = Vector3Add( a[k], Vector3{ 0.0f, 1.1f * ra - 0.4f, 0.0f } );
+                    b[k] = Vector3Add( b[k], Vector3{ 0.0f, 1.1f * rb - 0.4f, 0.0f } );
+                }
             for ( int k = 0; k < 5; ++k )
-                props.quad( a[k], b[k], b[k + 1], a[k + 1], k == 2 ? scaleColor( concrete, 0.8f ) : concrete );
+                props.quad( a[k], b[k], b[k + 1], a[k + 1],
+                            hewn ? scaleColor( concrete, 0.75f + 0.45f * hashFloat( seed + 302, static_cast<uint64_t>( j * 8 + k ) ) )
+                            : k == 2 ? scaleColor( concrete, 0.8f )
+                                     : concrete );
             for ( float side : { -1.0f, 1.0f } )
                 props.quad( at( A, side * wa * 0.99f, 0.0f ), at( B, side * wb * 0.99f, 0.0f ),
                             at( B, side * wb * 0.99f, 1.0f ), at( A, side * wa * 0.99f, 1.0f ), skirt );
             // Lights every 10 m on both slopes: they rush past.
-            if ( j % 2 == 0 )
+            if ( j % 2 == 0 && !hewn )
             {
                 for ( float side : { -1.0f, 1.0f } )
                 {
@@ -3055,7 +3069,76 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 buildPortal( props, site, mouths.m_portal, mouths.m_portalColour );
             }
         }
-        if ( seg.m_gallery != 0 && !tunnel && !bridge )
+        if ( bridgeBiome( seg ).m_shortTunnels > 0 && !tunnel && ( track.segment( j + 7 ).m_flags & SEG_TUNNEL ) &&
+             !( track.segment( j + 6 ).m_flags & SEG_TUNNEL ) )
+        {
+            // "Sound your horn": a blue disc with a white horn on it, a few metres before each mouth.
+            const float   l = A.m_edge - 0.3f;
+            const Vector3 foot = at( A, l, 0.0f ), back = Vector3Scale( A.m_forward, 0.08f );
+            const Vector3 mid = { foot.x, foot.y + 2.7f, foot.z };
+            props.cylinder( foot, 0.07f, 0.07f, 2.3f, 6, Color{ 150, 150, 154, 255 } );
+            auto rim = [&]( int k, float r, float out )
+            {
+                const float t = Tau * static_cast<float>( k ) / 12.0f;
+                return Vector3Add( Vector3Add( mid, Vector3Scale( A.m_right, r * std::cos( t ) ) ),
+                                   Vector3Add( { 0.0f, r * std::sin( t ), 0.0f }, Vector3Scale( A.m_forward, -out ) ) );
+            };
+            for ( int k = 0; k < 12; ++k )
+                props.tri( Vector3Subtract( mid, back ), rim( k, 0.55f, 0.08f ), rim( k + 1, 0.55f, 0.08f ),
+                           Color{ 36, 88, 170, 255 }, Mat{ 0.15f, 0.3f } );
+            auto on = [&]( float x, float y )
+            {
+                return Vector3Add( Vector3Add( mid, Vector3Scale( A.m_right, x ) ),
+                                   Vector3Add( { 0.0f, y, 0.0f }, Vector3Scale( A.m_forward, -0.11f ) ) );
+            };
+            const Color white = { 236, 238, 240, 255 };
+            props.quad( on( -0.3f, -0.07f ), on( -0.05f, -0.07f ), on( -0.05f, 0.07f ), on( -0.3f, 0.07f ), white,
+                        Mat{ 0.3f, 0.3f } );
+            props.quad( on( -0.05f, -0.07f ), on( 0.3f, -0.24f ), on( 0.3f, 0.24f ), on( -0.05f, 0.07f ), white,
+                        Mat{ 0.3f, 0.3f } );
+        }
+        if ( seg.m_gallery != 0 && !tunnel && !bridge && bridgeBiome( seg ).m_rockGallery )
+        {
+            // A gallery hewn along a cliff: rock behind and above, and on the valley side rock with windows to the drop,
+            // square ones and rounder ones by turns as they were blasted.
+            const float m = static_cast<float>( seg.m_gallery );
+            const float wa = A.m_hw + RumbleWidth + 0.7f, wb = B.m_hw + RumbleWidth + 0.7f;
+            const Color rock = scaleColor( sf.m_shoulder, 0.85f );
+            const auto  tone = [&]( int k )
+            { return scaleColor( rock, 0.82f + 0.3f * hashFloat( seed + 311, static_cast<uint64_t>( j * 8 + k ) ) ); };
+            auto v = [&]( float t, float h )   // on the valley side: along the segment, up
+            {
+                const Vector3 p = at( A, -m * wa, h ), q = at( B, -m * wb, h );
+                return Vector3{ p.x + ( q.x - p.x ) * t, p.y + ( q.y - p.y ) * t, p.z + ( q.z - p.z ) * t };
+            };
+            auto face = [&]( float t0, float t1, float h0, float h1, int k )
+            { props.quad( v( t0, h0 ), v( t1, h0 ), v( t1, h1 ), v( t0, h1 ), tone( k ) ); };
+            props.setShade( 0.5f );
+            props.quad( at( A, m * wa, 0.0f ), at( B, m * wb, 0.0f ), at( B, m * wb, 5.6f ), at( A, m * wa, 5.6f ), tone( 0 ) );
+            props.quad( at( A, m * wa, 5.6f ), at( B, m * wb, 5.6f ), at( B, -m * wb, 5.2f ), at( A, -m * wa, 5.2f ),
+                        scaleColor( tone( 1 ), 0.75f ) );
+            props.setShade( 0.75f );
+            face( 0.0f, 0.3f, 0.0f, 5.2f, 2 );    // the pier
+            face( 0.3f, 1.0f, 0.0f, 1.0f, 3 );    // the sill
+            face( 0.3f, 1.0f, 4.0f, 5.2f, 4 );    // the lintel
+            const bool round = hashFloat( seed + 312, static_cast<uint64_t>( j ) ) < 0.55f;
+            const float ct = round ? 0.28f : 0.08f, ch = round ? 1.2f : 0.4f;
+            props.tri( v( 0.3f, 4.0f ), v( 0.3f + ct, 4.0f ), v( 0.3f, 4.0f - ch ), tone( 5 ) );
+            props.tri( v( 1.0f, 4.0f ), v( 1.0f - ct, 4.0f ), v( 1.0f, 4.0f - ch ), tone( 5 ) );
+            props.tri( v( 0.3f, 1.0f ), v( 0.3f + ct, 1.0f ), v( 0.3f, 1.0f + ch ), tone( 6 ) );
+            props.tri( v( 1.0f, 1.0f ), v( 1.0f - ct, 1.0f ), v( 1.0f, 1.0f + ch ), tone( 6 ) );
+            props.setShade( 1.0f );
+            // The mountain goes on over the roof and hangs out beyond the windows.
+            const float na = 0.6f + 1.2f * hashFloat( seed + 313, static_cast<uint64_t>( j ) ),
+                        nb = 0.6f + 1.2f * hashFloat( seed + 313, static_cast<uint64_t>( j + 1 ) );
+            props.quad( v( 0.0f, 5.2f ), v( 1.0f, 5.2f ), at( B, -m * ( wb + nb ), 7.4f ), at( A, -m * ( wa + na ), 7.4f ),
+                        tone( 7 ) );
+            props.quad( at( A, -m * ( wa + na ), 7.4f ), at( B, -m * ( wb + nb ), 7.4f ), at( B, m * ( wb + 3.0f ), 10.5f ),
+                        at( A, m * ( wa + 3.0f ), 10.5f ), sf.m_groundFar );
+            props.quad( at( A, m * wa, 5.6f ), at( B, m * wb, 5.6f ), at( B, m * ( wb + 3.0f ), 10.5f ),
+                        at( A, m * ( wa + 3.0f ), 10.5f ), tone( 1 ) );
+        }
+        else if ( seg.m_gallery != 0 && !tunnel && !bridge )
         {
             // An avalanche gallery: a concrete roof from the mountain's wall over the road onto pillars on the valley
             // side, the slope going on over it.

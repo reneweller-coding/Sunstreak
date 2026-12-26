@@ -558,7 +558,51 @@ void Track::planFeature()
 {
     const size_t from = m_pendingFlags.size();
     planShape();
+    planShortTunnels( from );
     decorate( from );
+}
+
+void Track::planShortTunnels( size_t from )
+{
+    const long      first = endIndex() + static_cast<long>( from );
+    const long      end = endIndex() + static_cast<long>( m_pendingFlags.size() );
+    const double    s0 = static_cast<double>( first ) * SegmentLength;
+    const BiomeMix  mix = biomeMix( s0 + 100.0 );
+    const BiomeDef &here = biomeDef( mix.m_t < 0.5f ? mix.m_from : mix.m_to );
+    if ( here.m_shortTunnels == 0 ) return;
+    const int stage = stageAt( s0 );
+    if ( stage != m_shortStage )
+    {
+        m_shortStage = stage;
+        m_shortCount = 0;
+        m_shortNext = std::max( stageStart( stage ), static_cast<double>( m_params.m_startLine ) ) + 700.0;
+    }
+    while ( m_shortCount < here.m_shortTunnels )
+    {
+        const long     at = std::max( first, static_cast<long>( std::ceil( m_shortNext / SegmentLength ) ) );
+        const uint64_t h = hash64( m_seed ^ 0x570Cull ^ ( static_cast<uint64_t>( at ) * 2654435761ull ) );
+        const long     length = 5 + static_cast<long>( h % 10 );   // 25..70 m
+        if ( at + length + 2 >= end ) return;                      // (it will begin in a later feature)
+        const double s = static_cast<double>( at ) * SegmentLength, t = s + static_cast<double>( length ) * SegmentLength;
+        bool         fits = s <= stageStart( stage + 1 ) - 400.0 && !inForkZone( s, 150.0 ) && !inForkZone( t, 150.0 ) &&
+                    !nearSeaPortal( s, 150.0 ) && !( m_params.m_length > 0.0 && t > m_params.m_length - 100.0 );
+        for ( long j = at - 2; j < at + length + 2 && fits; ++j )
+        {
+            const size_t i = static_cast<size_t>( std::max( first, j ) - endIndex() );
+            fits = std::abs( m_pendingCurve[i] ) < 1.0f / 90.0f &&
+                   !( m_pendingFlags[i] & ( SEG_JUMP | SEG_ROADWORKS | SEG_BRIDGE | SEG_TUNNEL ) );
+        }
+        if ( !fits )
+        {
+            m_shortNext = s + 40.0;
+            continue;
+        }
+        for ( long j = at; j < at + length; ++j ) m_pendingFlags[static_cast<size_t>( j - endIndex() )] |= SEG_TUNNEL;
+        m_lastSpecial = at + length;
+        ++m_shortCount;
+        // 60 to 250 m of daylight between two; after some ten of them the gorge opens for a long stretch.
+        m_shortNext = t + ( m_shortCount % 11 == 0 ? 1800.0 : 60.0 + static_cast<double>( ( h >> 20 ) % 190 ) );
+    }
 }
 
 void Track::decorate( size_t from )
@@ -582,7 +626,16 @@ void Track::decorate( size_t from )
     if ( length >= 120.0f && maxCurve < 1.0f / 220.0f && m_rng.chance( here.m_tunnels ) )
     {
         const size_t last = from + std::min<size_t>( n - 1, 140 );
-        for ( size_t i = from + 1; i < last; ++i ) m_pendingFlags[i] |= SEG_TUNNEL;
+        if ( here.m_rockGallery )
+        {
+            // The tunnel as a gallery along the cliff: the same stretch and the same draws, the back wall on the higher side.
+            const int8_t side = here.m_terrain.m_wallLeft >= here.m_terrain.m_wallRight ? -1 : 1;
+            for ( size_t i = from + 1; i < last; ++i ) m_pendingBend[i].m_gallery = side;
+        }
+        else
+        {
+            for ( size_t i = from + 1; i < last; ++i ) m_pendingFlags[i] |= SEG_TUNNEL;
+        }
         m_lastSpecial = first;
     }
     else if ( here.m_galleries > 0.0f && length >= 100.0f && maxCurve < 1.0f / 120.0f &&

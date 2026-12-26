@@ -603,6 +603,13 @@ private:
      */
     void decorate( size_t from );
 
+    /**
+     * @brief Lays a place's short tunnels ("shorttunnels") into a planned feature: in clusters of about ten, by the seed
+     *        and the distance alone (no draws of the planner's generator), in straights and gentle bends.
+     * @param[in] from  the first pending segment of the feature
+     */
+    void planShortTunnels( size_t from );
+
     /** @brief Appends one segment from the pending queues. */
     void appendSegment();
 
@@ -656,6 +663,9 @@ private:
     float                   m_hillPhase[3]{};         ///< phases of the rolling hills
     long                    m_lastJump = -1000;       ///< segment of the last crest
     long                    m_lastWorks = -1000;      ///< segment of the last roadworks
+    double                  m_shortNext = 0.0;        ///< where the next short tunnel may begin
+    int                     m_shortStage = -1;        ///< the stage whose short tunnels are being laid
+    int                     m_shortCount = 0;         ///< how many it has
     long                    m_lastSpecial = -1000;    ///< segment of the last tunnel or bridge
 
     /** @brief The world tour's way: the route position of every stage and the choices at its forks (shared by copies). */
