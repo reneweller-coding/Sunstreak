@@ -63,17 +63,17 @@ shape FL_LOE_GULLY_PILLARS
 shape FL_LOE_BRICK_PAGODA
     # An old octagonal brick pagoda on a loess knoll above the valley.
     cyl 0 0 0 9 6 5 10 B08A54
-    cyl 0 5 0 3.4 3.3 1.4 8 9A8A70
-    cyl 0 6.4 0 2.8 2.6 4 8 B89A70
-    cyl 0 10.4 0 3.2 2.6 0.45 8 6A6258
-    cyl 0 10.85 0 2.45 2.3 3.2 8 B89A70
-    cyl 0 14.05 0 2.85 2.3 0.45 8 6A6258
-    cyl 0 14.5 0 2.15 2.0 3.0 8 B89A70
-    cyl 0 17.5 0 2.5 2.0 0.4 8 6A6258
-    cyl 0 17.9 0 1.85 1.7 2.8 8 B89A70
-    cyl 0 20.7 0 2.2 1.7 0.4 8 6A6258
-    cyl 0 21.1 0 1.55 1.4 2.6 8 B89A70
-    cyl 0 23.7 0 1.9 0.3 1.0 8 6A6258
+    cyl 0 5 0 3.4 3.3 1.4 8 9A8A70 facet
+    cyl 0 6.4 0 2.8 2.6 4 8 B89A70 facet
+    cyl 0 10.4 0 3.2 2.6 0.45 8 6A6258 facet
+    cyl 0 10.85 0 2.45 2.3 3.2 8 B89A70 facet
+    cyl 0 14.05 0 2.85 2.3 0.45 8 6A6258 facet
+    cyl 0 14.5 0 2.15 2.0 3.0 8 B89A70 facet
+    cyl 0 17.5 0 2.5 2.0 0.4 8 6A6258 facet
+    cyl 0 17.9 0 1.85 1.7 2.8 8 B89A70 facet
+    cyl 0 20.7 0 2.2 1.7 0.4 8 6A6258 facet
+    cyl 0 21.1 0 1.55 1.4 2.6 8 B89A70 facet
+    cyl 0 23.7 0 1.9 0.3 1.0 8 6A6258 facet
     spire 0 24.7 0 0.4 2.2 6 4A4A48
     repeat 5 0 3.6 0
     box 2.55 8 0 0.08 0.55 0.35 3A2E24
@@ -932,7 +932,7 @@ shape FL_HNN_SONGYUE_PAGODA
     cyl 0 25.6 0 0.9 0.5 1.0 10 A89A80
     repeat 4 0 0.6 0
     cyl 0 26.6 0 0.75 0.4 0.35 10 8A765A
-    spire 0 29 0 0.4 1.6 8 A89A80
+    spire 0 29 0 0.4 1.6 8 A89A80 facet
 
 shape FL_HNN_PAIFANG
     # A stone memorial archway of three bays with tiled caps, standing at the village lane.

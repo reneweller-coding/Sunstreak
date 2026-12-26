@@ -1050,7 +1050,7 @@ std::array<Mesh *, 9> meshesOf( Chunk &c )
  * @param[in] c  the baked chunk
  * @return the builders
  */
-std::array<const MeshBuilder *, 9> buildersOf( const BakedChunk &c )
+std::array<MeshBuilder *, 9> buildersOf( BakedChunk &c )
 {
     return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair, &c.m_tide };
 }
@@ -1069,9 +1069,13 @@ void unload( Chunk &c )
 void boundChunk( BakedChunk &c )
 {
     c.m_bounds = Bounds{};
-    for ( const MeshBuilder *m :
-          { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair, &c.m_tide } )
+    for ( MeshBuilder *m :
+          { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair,
+            &c.m_tide } )
+    {
         c.m_bounds.add( m->bounds() );
+        m->weld();   // (on the baking thread: the upload only copies)
+    }
 }
 
 World::~World()
@@ -4596,8 +4600,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
                 else
                 {
-                    scenery.append( car.m_full, spot, yawP, 1.0f );
-                    sceneryFar.append( car.m_far, spot, yawP, 1.0f );
+                    const std::array<Color, 3> tint = car.keys();
+                    scenery.append( *car.m_full, spot, yawP, 1.0f, 1.0f, car.m_keyed ? tint.data() : nullptr );
+                    sceneryFar.append( *car.m_far, spot, yawP, 1.0f, 1.0f, car.m_keyed ? tint.data() : nullptr );
                 }
                 // As dirty as the cars that pass it (a two-wheeler not at all).
                 if ( length > 2.4f )
@@ -7021,6 +7026,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             site.m_ctx = p.m_ctx;
             site.m_seed = p.m_seed;
             site.m_waterY = waterY;
+            site.m_fromRoad = off;
             site.m_tone = A0.m_surface.m_groundA;
             site.m_models = &models;
             if ( sc.m_place == LifePlaceE::VILLAGE || sc.m_place == LifePlaceE::FIELD )

@@ -528,13 +528,32 @@ public:
      */
     Bounds bounds() const;
 
-    /** @brief The vertex buffers of a mesh: position, material, normal, colour, shade and sway. */
-    static constexpr size_t Streams = 5;
+    /** @brief The buffers of a mesh: position, material, normal, colour, shade and sway, and the index list. */
+    static constexpr size_t Streams = 6;
+
+    /**
+     * @brief Which vertices the card gets: corners that are alike in every value as it is sent go up once and are named
+     *        by an index list, so that a smooth body takes a third of the memory. The picture is the same, triangle for
+     *        triangle. A mesh with more distinct vertices than an index of 16 bits names (raylib draws no other), or
+     *        that would gain nothing, goes up as it is.
+     */
+    struct Weld
+    {
+        std::vector<uint32_t> m_from;       ///< per vertex that goes up, the one it is taken from (empty: as it is)
+        std::vector<uint16_t> m_index;      ///< three a triangle
+        size_t                m_of = 0;     ///< the vertex count it was made for
+    };
+
+    /** @brief Works the sharing out beforehand (on the thread that built a finished mesh); else upload() does. */
+    void weld();
+
+    /** @return which vertices of this mesh are alike */
+    Weld welded() const;
 
     /**
      * @brief The bytes of one of the vertex buffers.
      * @param[in] stream  which, below Streams
-     * @return the bytes
+     * @return the bytes (after weld() or reserve(), of what goes up)
      */
     size_t streamBytes( size_t stream ) const;
 
@@ -543,7 +562,11 @@ public:
      *        fill() brings the data over, in as many slices as wanted.
      * @return the mesh (empty if there is no triangle)
      */
-    Mesh reserve() const { return make( false ); }
+    Mesh reserve()
+    {
+        weld();
+        return make( false, m_weld.get() );
+    }
 
     /**
      * @brief Copies a slice of one vertex buffer's data to the GPU.
@@ -763,24 +786,27 @@ private:
     /**
      * @brief Makes a mesh's vertex buffers.
      * @param[in] filled  with their data; else empty, for fill()
+     * @param[in] share   which vertices go up (nullptr: all)
      * @return the mesh (empty if there is no triangle)
      */
-    Mesh make( bool filled ) const;
+    Mesh make( bool filled, const Weld *share ) const;
 
     /**
      * @brief A slice of one stream's data as the card wants it.
      * @param[in] stream  which buffer
      * @param[in] offset  the first byte
      * @param[in] bytes   how many
-     * @return them (the normals packed into a buffer that the next call overwrites; main thread only)
+     * @param[in] share   which vertices go up (nullptr: all)
+     * @return them (packed into a buffer that the next call overwrites; main thread only)
      */
-    const void *streamData( size_t stream, size_t offset, size_t bytes ) const;
+    const void *streamData( size_t stream, size_t offset, size_t bytes, const Weld *share ) const;
 
     std::vector<float>         m_pos;            ///< xyz per vertex
     std::vector<float>         m_nrm;            ///< normal per vertex
     std::vector<unsigned char> m_col;            ///< rgba per vertex
     std::vector<float>         m_uv;             ///< emissive, gloss per vertex
     std::vector<float>         m_uv2;            ///< shade, sway per vertex
+    std::shared_ptr<const Weld> m_weld;          ///< weld()
     float                      m_shade = 1.0f;   ///< shade for new vertices
     bool                       m_nearOnly = false;   ///< append() takes no far figures along
     bool                       m_foliage = false;    ///< leaves, dark ones too (see foliage())

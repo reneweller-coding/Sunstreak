@@ -108,6 +108,12 @@ Roads with habits (surface.txt)
 
 Speed bumps at the ends of villages, fords and opening bridges, each by WHERE; described at the top of the file.
 
+ROUND THINGS (data/landmarks, data/animals.txt)
+-----------------------------------------------
+cyl, spire, tube, hoop and halo written with 7 sides or more are drawn close by with the sides their size asks
+for; the word "facet" at the end of such a line keeps the corners as written (pagodas, octagonal towers). A species
+of data/animals.txt names what its legs stand on with "foot hoof|paw|web|none".
+
 ROCKS, CLIFFS AND DUNES (data/landmarks)
 ----------------------------------------
 Three words of the shape language build grown stone and sand (all their words: data/landmarks/00-language.txt).

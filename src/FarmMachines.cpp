@@ -92,7 +92,7 @@ void worker( Job &job, ActE act, Vector3 at, uint64_t key, float seat = -1.0f, f
     who.m_bottomColor = look.m_bottomColor;
     who.m_accent = look.m_accent;
     who.m_headColor = look.m_headColor;
-    buildPerson( job.m_mb, who, FigureDetailE::FAR );
+    buildPerson( job.m_mb, who, FigureDetailE::MIDDLE );
 }
 
 /**

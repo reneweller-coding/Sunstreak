@@ -87,7 +87,7 @@ constexpr float VestOff = 0.02f;   ///< how far a waistcoat stands off the cloth
 /** @brief The trunk of one figure in a garment: its size at every height, the front and the back. */
 struct Trunk
 {
-    std::array<TrunkRing, 7> m_rings;   ///< from below
+    std::array<TrunkRing, TrunkRings> m_rings;   ///< from below
 
     /**
      * @brief The trunk of a look, under a garment that stands off it.
@@ -110,7 +110,7 @@ struct Trunk
     TrunkRing at( float y ) const
     {
         size_t i = 0;
-        while ( i < 5 && y > m_rings[i + 1].m_y ) ++i;
+        while ( i < TrunkRings - 2 && y > m_rings[i + 1].m_y ) ++i;
         const float t = clampf( ( y - m_rings[i].m_y ) / ( m_rings[i + 1].m_y - m_rings[i].m_y ), 0.0f, 1.0f );
         return { y, lerpf( m_rings[i].m_rx, m_rings[i + 1].m_rx, t ), lerpf( m_rings[i].m_rz, m_rings[i + 1].m_rz, t ),
                  lerpf( m_rings[i].m_z, m_rings[i + 1].m_z, t ) };
@@ -148,7 +148,7 @@ struct Trunk
                 heights.push_back( r.m_y );
         heights.push_back( y1 );
         std::vector<std::vector<Vector3>> rings;
-        const int                         n = far ? 6 : 14;
+        const int                         n = far ? 8 : 18;
         for ( float y : heights )
         {
             const TrunkRing      r = at( y );
@@ -180,11 +180,18 @@ void waistcoat( MeshBuilder &mb, const Look &look, Color color, bool far )
     const float ys[3] = { 0.985f, 1.26f, 1.445f }, half[3] = { 0.026f, 0.045f, 0.055f };
     for ( int i = 0; i < 2; ++i )
     {
-        const Vector3 a = trunk.surface( -half[i], ys[i], 1.0f, 0.013f ), b = trunk.surface( half[i], ys[i], 1.0f, 0.013f ),
-                      c = trunk.surface( half[i + 1], ys[i + 1], 1.0f, 0.013f ),
-                      d = trunk.surface( -half[i + 1], ys[i + 1], 1.0f, 0.013f );
-        faceTri( mb, a, b, c, { 0.0f, 0.0f, 1.0f }, look.m_topColor, Cloth );
-        faceTri( mb, a, c, d, { 0.0f, 0.0f, 1.0f }, look.m_topColor, Cloth );
+        // In strips across, so that the shirt follows the round chest.
+        const int    n = far ? 1 : 4;
+        const size_t first = mb.vertexCount();
+        for ( int k = 0; k < n; ++k )
+        {
+            const float u0 = static_cast<float>( k ) / static_cast<float>( n ), u1 = static_cast<float>( k + 1 ) / static_cast<float>( n );
+            auto        p = [&]( float u, int j )
+            { return trunk.surface( lerpf( -half[j], half[j], u ), ys[j], 1.0f, 0.013f ); };
+            faceTri( mb, p( u0, i ), p( u1, i ), p( u1, i + 1 ), { 0.0f, 0.0f, 1.0f }, look.m_topColor, Cloth );
+            faceTri( mb, p( u0, i ), p( u1, i + 1 ), p( u0, i + 1 ), { 0.0f, 0.0f, 1.0f }, look.m_topColor, Cloth );
+        }
+        mb.smoothNormals( first, 55.0f );
     }
 }
 
@@ -211,7 +218,7 @@ struct Dome
  */
 void dome( MeshBuilder &mb, const Dome &d, Color col, Mat mat, bool far )
 {
-    const int around = far ? 6 : 12, down = far ? 2 : 4;
+    const int around = far ? 8 : 18, down = far ? 2 : 5;
     auto      at = [&]( int i, int j )
     {
         const float a = Tau * static_cast<float>( i % around ) / static_cast<float>( around );   // 0 ahead
@@ -239,7 +246,7 @@ void dome( MeshBuilder &mb, const Dome &d, Color col, Mat mat, bool far )
  */
 void faceBand( MeshBuilder &mb, float y0, float y1, Vector2 r0, Vector2 r1, float half, Color col, Mat mat )
 {
-    constexpr int n = 7;
+    constexpr int n = 10;
     auto          at = [&]( int i, int j )
     {
         const float   a = -half + 2.0f * half * static_cast<float>( i ) / static_cast<float>( n );
@@ -271,8 +278,8 @@ void headOf( MeshBuilder &mb, const Look &look, bool far )
         break;
     case RockHairE::PONYTAIL:
         dome( mb, { 0.101f, 0.109f, 1.773f, 1.715f, 1.645f, 1.59f }, hair, Cloth, far );
-        mb.limb( { 0.0f, 1.65f, -0.11f }, { 0.0f, 1.565f, -0.155f }, 0.03f, 0.036f, far ? 3 : 7, hair, Cloth, 0 );
-        mb.limb( { 0.0f, 1.565f, -0.155f }, { 0.0f, 1.455f, -0.148f }, 0.036f, 0.01f, far ? 3 : 7, hair, Cloth, 0 );
+        mb.limb( { 0.0f, 1.65f, -0.11f }, { 0.0f, 1.565f, -0.155f }, 0.03f, 0.036f, far ? 4 : 12, hair, Cloth, 0 );
+        mb.limb( { 0.0f, 1.565f, -0.155f }, { 0.0f, 1.455f, -0.148f }, 0.036f, 0.01f, far ? 4 : 12, hair, Cloth, 0 );
         if ( !far ) mb.ball( { 0.0f, 1.64f, -0.118f }, { 0.033f, 0.02f, 0.026f }, Strap, 0, Cloth );
         break;
     }
@@ -312,9 +319,9 @@ void headOf( MeshBuilder &mb, const Look &look, bool far )
         for ( int k = 0; k < 4; ++k )
         {
             std::vector<Vector3> ring;
-            for ( int i = 0; i < 8; ++i )
+            for ( int i = 0; i < 14; ++i )
             {
-                const float a = Tau * ( static_cast<float>( i ) + 0.5f ) / 8.0f;
+                const float a = Tau * ( static_cast<float>( i ) + 0.5f ) / 14.0f;
                 ring.push_back( { rx[k] * std::cos( a ), ys[k], z[k] + rz[k] * std::sin( a ) } );
             }
             rings.push_back( std::move( ring ) );
@@ -327,7 +334,7 @@ void headOf( MeshBuilder &mb, const Look &look, bool far )
         {
             const float t = static_cast<float>( k );
             mb.ball( { k % 2 ? 0.008f : -0.008f, 1.522f - 0.036f * t, 0.092f + 0.013f * t },
-                     { 0.033f - 0.004f * t, 0.025f, 0.023f - 0.002f * t }, hair, 0, Cloth );
+                     { 0.033f - 0.004f * t, 0.025f, 0.023f - 0.002f * t }, hair, 1, Cloth );
         }
         mb.ball( { 0.0f, 1.345f, 0.154f }, { 0.017f, 0.011f, 0.015f }, Strap, 0, Cloth );
         mb.ball( { 0.0f, 1.322f, 0.156f }, { 0.016f, 0.02f, 0.012f }, hair, 0, Cloth );
@@ -385,7 +392,7 @@ void arms( MeshBuilder &mb, const Look &look )
                                 { 1.03f, 0.027f, 0.042f, 0.020f }, { ElbowY, 0.018f, 0.038f, 0.0f },
                                 { 1.20f, 0.012f, 0.045f, 0.0f },   { 1.29f, 0.006f, 0.051f, 0.0f },
                                 { 1.38f, -0.004f, 0.051f, 0.0f } };
-    constexpr int sides = 8, count = 7;
+    constexpr int sides = 10, count = 7;
     for ( int side = 0; side < 2; ++side )
     {
         const float  sx = side == 0 ? -1.0f : 1.0f;
@@ -421,8 +428,8 @@ void gloves( MeshBuilder &mb, const Look &look, bool far )
     {
         const float  sx = side == 0 ? -1.0f : 1.0f;
         const size_t first = mb.vertexCount();
-        mb.ball( { sx * handX, 0.822f, 0.062f }, { 0.04f, 0.044f, 0.052f }, Boot, 0, Cloth );
-        if ( !far ) mb.limb( { sx * handX, 0.86f, 0.058f }, { sx * handX, 0.83f, 0.062f }, 0.031f, 0.031f, 6, Strap, Leather, 0 );
+        mb.ball( { sx * handX, 0.818f, 0.063f }, { 0.030f, 0.046f, 0.048f }, Boot, far ? 0 : 1, Cloth );
+        if ( !far ) mb.limb( { sx * handX, 0.86f, 0.058f }, { sx * handX, 0.83f, 0.062f }, 0.031f, 0.031f, 12, Strap, Leather, 0 );
         mb.tagLimb( first, 2 + side, ShoulderY );
     }
 }
@@ -435,7 +442,7 @@ void gloves( MeshBuilder &mb, const Look &look, bool far )
 void chaps( MeshBuilder &mb, Color color )
 {
     static const float ys[6] = { 0.27f, KneeY, 0.56f, 0.74f, 0.86f, 0.92f }, rs[6] = { 0.072f, 0.066f, 0.073f, 0.086f, 0.093f, 0.093f };
-    constexpr int      n = 7;
+    constexpr int      n = 9;
     for ( int side = 0; side < 2; ++side )
     {
         const float  x = side == 0 ? -0.083f : 0.083f;
@@ -842,7 +849,7 @@ void buildBoots( MeshBuilder &figure, Color color, bool far )
     {
         const float  x = side == 0 ? -0.083f : 0.083f;
         const size_t first = figure.vertexCount();
-        figure.limb( { x, 0.29f, -0.008f }, { x, 0.06f, 0.008f }, 0.068f, 0.058f, far ? 4 : 8, color, Mat{ 0.0f, 0.55f }, 0 );
+        figure.limb( { x, 0.29f, -0.008f }, { x, 0.06f, 0.008f }, 0.068f, 0.058f, far ? 5 : 10, color, Mat{ 0.0f, 0.55f }, 0 );
         if ( !far ) figure.ball( { x, 0.048f, 0.04f }, { 0.062f, 0.054f, 0.13f }, color, 1, Mat{ 0.0f, 0.55f } );
         figure.tagLimb( first, side, HipY );
     }
@@ -936,7 +943,7 @@ Look rockerPerson( FleetE fleet, uint64_t seed, bool female )
 void buildRockerExtras( const Look &look, MeshBuilder &mesh, FigureDetailE detail )
 {
     const RockerStyle &r = look.m_rocker;
-    const bool         far = detail != FigureDetailE::NEAR;
+    const bool         far = detail == FigureDetailE::FAR || detail == FigureDetailE::MIDDLE;
     buildBoots( mesh, Boot, far );
     gloves( mesh, look, far );
     if ( !far )
@@ -967,14 +974,14 @@ void buildClubMember( const Look &look, int club, MeshBuilder &mesh, FigureDetai
     Look        plain = look;
     plain.m_rocker.m_vest = false;   // the club's own instead
     buildFigure( plain, mesh, detail );
-    const bool far = detail != FigureDetailE::NEAR;
+    const bool far = detail == FigureDetailE::FAR || detail == FigureDetailE::MIDDLE;
     waistcoat( mesh, look, c.m_vest, far );
     patches( mesh, look, c, !far );
 }
 
 void buildRockerHelmet( const Look &look, Color color, MeshBuilder &figure, FigureDetailE detail )
 {
-    const bool   far = detail != FigureDetailE::NEAR, open = look.m_rocker.m_goggles;
+    const bool   far = detail == FigureDetailE::FAR || detail == FigureDetailE::MIDDLE, open = look.m_rocker.m_goggles;
     const Mat    matt{ 0.0f, 0.18f };
     const size_t first = figure.vertexCount();
     if ( open )

@@ -1278,6 +1278,7 @@ shape DUR_CITY_HALL
     fronds 13 9.2 18 9 3.6 1.6 3E7A34
 
 shape DUR_RICKSHAW
+    vehicle
     # Durban: a beach-front rickshaw, bright painted cart on two great wheels, its puller in a tall headdress of horns, beads and feathers.
     box 0 0.95 -0.6 0.65 0.08 0.55 D82828
     box 0 1.35 -1.15 0.65 0.4 0.07 2A58B8

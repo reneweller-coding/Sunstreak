@@ -5,6 +5,7 @@
  */
 #include "Game.h"
 #include "Sled.h"
+#include "MemLog.h"
 #include "Seat.h"
 #include "StartLog.h"
 
@@ -2335,6 +2336,7 @@ void Game::seatFrame( float dt )
 
 void Game::frame( float dt )
 {
+    memLog( m_models, m_renderer, m_world, m_time );
     prepareVehicles();
     m_frameStart = GetTime();
     m_dt = dt;

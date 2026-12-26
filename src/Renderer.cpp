@@ -39,7 +39,8 @@ constexpr float ShadowExtent = 160.0f;   ///< the shadow map's side (m)
 constexpr int   ShadowSlot = 10;         ///< texture unit of the shadow map
 constexpr double CarFar = 45.0;          ///< beyond this a vehicle is drawn with its far mesh
 constexpr double PlateNear = 60.0;       ///< beyond this a number plate is bars, not letters
-constexpr double FigureNear = 35.0;      ///< within this a person is drawn with all of their shape
+constexpr double FigureClose = 11.0;     ///< within this a person is drawn with all of their shape
+constexpr double FigureNear = 35.0;      ///< and up to here still round
 
 /**
  * @brief A render target, optionally half-float and with depth.
@@ -781,9 +782,13 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
 
 const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
 {
-    const FigureDetailE detail = std::abs( dist ) * m_figureScale > PedestrianFar ? FigureDetailE::FAR
-                                 : std::abs( dist ) * m_figureScale > FigureNear  ? FigureDetailE::BAKED
-                                                                  : FigureDetailE::NEAR;
+    // The finest mesh only right beside the car, where its faces and fingers show; then the round baked one, which
+    // costs a third of the memory.
+    const double        seen = std::abs( dist ) * m_figureScale;
+    const FigureDetailE detail = seen > PedestrianFar ? FigureDetailE::FAR
+                                 : seen > FigureNear  ? FigureDetailE::MIDDLE
+                                 : seen > FigureClose ? FigureDetailE::BAKED
+                                                      : FigureDetailE::NEAR;
     auto ready = [&]( FigureDetailE how, int as ) -> const Mesh *
     {
         const auto found = m_figures.find( hash64( look.m_key + static_cast<uint64_t>( how ) * 0x1000000ull +
@@ -795,7 +800,7 @@ const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
     if ( const Mesh *mesh = ready( detail, ride ) ) return mesh;
     if ( m_figureMs >= FigureBudgetMs )
     {   // No time left this frame: as they were a moment ago, more or less fine, or in the pose before.
-        for ( FigureDetailE how : { FigureDetailE::BAKED, FigureDetailE::FAR, FigureDetailE::NEAR } )
+        for ( FigureDetailE how : { FigureDetailE::BAKED, FigureDetailE::MIDDLE, FigureDetailE::FAR, FigureDetailE::NEAR } )
             if ( const Mesh *mesh = ready( how, ride ) ) return mesh;
         if ( ride >= FigureThrown )
             for ( int as = FigureThrown + ( ride - FigureThrown ) % 2; as < FigureThrown + 2 * FigurePoses; as += 2 )
@@ -805,11 +810,11 @@ const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
     const uint64_t key = hash64( look.m_key + static_cast<uint64_t>( detail ) * 0x1000000ull +
                                  static_cast<uint64_t>( ride ) * 0x10000ull );
     const double   began = GetTime();
-    if ( m_figures.size() > 400 )
+    if ( m_figures.size() > 48 )
         std::erase_if( m_figures,
                        [&]( auto &entry )
                        {   // those not drawn for a while; the ones in view stay
-                           if ( m_figureFrame - entry.second.m_used < 120 ) return false;
+                           if ( m_figureFrame - entry.second.m_used < 60 ) return false;
                            UnloadMesh( entry.second.m_mesh );
                            return true;
                        } );

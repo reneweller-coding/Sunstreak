@@ -411,7 +411,7 @@ ModelSheet buildModelSheet( const std::string &name )
             some.push_back( { [one]( MeshBuilder &mb )
                               {
                                   for ( const DataShape &d : dataShapes() )
-                                      if ( d.m_name == one ) buildDataShape( mb, d );
+                                      if ( d.m_name == one ) buildDataShape( mb, d, nullptr, vehicleShape( d ) );
                               },
                               -1.1f + PI } );
         const int cols = std::min( 4, static_cast<int>( some.size() ) );
@@ -780,6 +780,15 @@ ModelSheet buildModelSheet( const std::string &name )
         everyday( vanShape(), reds[0], PI + 0.7f );
         add( "beetle", PI + 0.7f );
         return layout( items, 4, 5.8f, 5.6f );
+    }
+    if ( name.rfind( "one:", 0 ) == 0 )
+    {   // one:NAME,NAME ... (underscores for spaces): vehicles of the regions side by side, large.
+        for ( std::string one : splitLine( name.substr( 4 ), ',' ) )
+        {
+            std::replace( one.begin(), one.end(), '_', ' ' );
+            add( one, 0.95f );
+        }
+        return layout( items, std::max( 1, static_cast<int>( items.size() ) ), 9.0f, 9.0f );
     }
     if ( name == "trucks" )
     {

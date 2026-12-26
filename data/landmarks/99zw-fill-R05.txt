@@ -548,7 +548,7 @@ shape FL_XX_MIAO_STONE_HOUSE
 
 shape FL_XX_WANMING_PAGODA
     # The pale Wanming pagoda of Fenghuang: seven slender storeys with upturned dark eaves beside the river.
-    cyl 0 -2 0 7 7 2.6 8 8A8880
+    cyl 0 -2 0 7 7 2.6 8 8A8880 facet
     
     cyl 0 0.60 0 3.40 3.25 2.4 6 E4E2DA
     cyl 0 3.00 0 4.50 3.00 0.6 6 34383E
@@ -1087,45 +1087,45 @@ shape FL_LZ_WOK_GABLE_HOUSE
 
 shape FL_LZ_SANYUAN_PAGODA
     # The Sanyuan Pagoda of Leizhou: an octagonal brick tower of nine storeys.
-    cyl 0 -2 0 11 11 3 8 8A8478
+    cyl 0 -2 0 11 11 3 8 8A8478 facet
     
-    cyl 0 1.00 0 7.20 7.00 4.8 8 B86A48
-    cyl 0 5.80 0 8.00 6.80 0.8 8 E4DCC8
+    cyl 0 1.00 0 7.20 7.00 4.8 8 B86A48 facet
+    cyl 0 5.80 0 8.00 6.80 0.8 8 E4DCC8 facet
     box 6.50 2.80 0 0.2 1.3 0.90 3A2418
     
-    cyl 0 6.60 0 6.75 6.55 4.8 8 B86A48
-    cyl 0 11.40 0 7.55 6.35 0.8 8 E4DCC8
+    cyl 0 6.60 0 6.75 6.55 4.8 8 B86A48 facet
+    cyl 0 11.40 0 7.55 6.35 0.8 8 E4DCC8 facet
     box 6.08 8.40 0 0.2 1.3 0.85 3A2418
     
-    cyl 0 12.20 0 6.30 6.10 4.8 8 B86A48
-    cyl 0 17.00 0 7.10 5.90 0.8 8 E4DCC8
+    cyl 0 12.20 0 6.30 6.10 4.8 8 B86A48 facet
+    cyl 0 17.00 0 7.10 5.90 0.8 8 E4DCC8 facet
     box 5.66 14.00 0 0.2 1.3 0.80 3A2418
     
-    cyl 0 17.80 0 5.85 5.65 4.8 8 B86A48
-    cyl 0 22.60 0 6.65 5.45 0.8 8 E4DCC8
+    cyl 0 17.80 0 5.85 5.65 4.8 8 B86A48 facet
+    cyl 0 22.60 0 6.65 5.45 0.8 8 E4DCC8 facet
     box 5.24 19.60 0 0.2 1.3 0.75 3A2418
     
-    cyl 0 23.40 0 5.40 5.20 4.8 8 B86A48
-    cyl 0 28.20 0 6.20 5.00 0.8 8 E4DCC8
+    cyl 0 23.40 0 5.40 5.20 4.8 8 B86A48 facet
+    cyl 0 28.20 0 6.20 5.00 0.8 8 E4DCC8 facet
     box 4.82 25.20 0 0.2 1.3 0.70 3A2418
     
-    cyl 0 29.00 0 4.95 4.75 4.8 8 B86A48
-    cyl 0 33.80 0 5.75 4.55 0.8 8 E4DCC8
+    cyl 0 29.00 0 4.95 4.75 4.8 8 B86A48 facet
+    cyl 0 33.80 0 5.75 4.55 0.8 8 E4DCC8 facet
     box 4.40 30.80 0 0.2 1.3 0.65 3A2418
     
-    cyl 0 34.60 0 4.50 4.30 4.8 8 B86A48
-    cyl 0 39.40 0 5.30 4.10 0.8 8 E4DCC8
+    cyl 0 34.60 0 4.50 4.30 4.8 8 B86A48 facet
+    cyl 0 39.40 0 5.30 4.10 0.8 8 E4DCC8 facet
     box 3.98 36.40 0 0.2 1.3 0.60 3A2418
     
-    cyl 0 40.20 0 4.05 3.85 4.8 8 B86A48
-    cyl 0 45.00 0 4.85 3.65 0.8 8 E4DCC8
+    cyl 0 40.20 0 4.05 3.85 4.8 8 B86A48 facet
+    cyl 0 45.00 0 4.85 3.65 0.8 8 E4DCC8 facet
     box 3.56 42.00 0 0.2 1.3 0.55 3A2418
     
-    cyl 0 45.80 0 3.60 3.40 4.8 8 B86A48
-    cyl 0 50.60 0 4.40 3.20 0.8 8 E4DCC8
+    cyl 0 45.80 0 3.60 3.40 4.8 8 B86A48 facet
+    cyl 0 50.60 0 4.40 3.20 0.8 8 E4DCC8 facet
     box 3.14 47.60 0 0.2 1.3 0.50 3A2418
     
-    spire 0 51.4 0 3.4 3.4 8 6A4A3A
+    spire 0 51.4 0 3.4 3.4 8 6A4A3A facet
     spire 0 54.0 0 0.5 4.0 6 C8A050
 
 shape FL_LZ_STONE_DOG_GROUP
