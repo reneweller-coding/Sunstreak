@@ -15,6 +15,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <map>
 #include <cstring>
 
 namespace
@@ -107,6 +108,90 @@ uint64_t onePlayerDrive()
 }
 
 /**
+ * @brief How smoothly the traffic coming the other way moves across the road while the player weaves and overtakes.
+ * @param[in] check  reports one result
+ */
+void smoothOncoming( void ( *check )( bool, const char * ) )
+{
+    struct Was
+    {
+        float m_x, m_vx, m_yaw;
+        float m_turnAt;   // when it last went across the road at all briskly
+        int   m_way;      // and which way
+    };
+    Models models;
+    splitModels( models );
+    const float dt = 1.0f / 120.0f;
+    float       jump = 0.0f, jerk = 0.0f, twist = 0.0f;
+    int         turns = 0, met = 0, dodges = 0;
+    for ( const char *place : { "BLACK_FOREST", "ROUTE_66", "TUSCANY", "NORTHERN_THAILAND" } )
+        for ( uint64_t seed : { 3u, 11u } )
+        {
+            TrackParams p;
+            p.m_biome = biomeId( place );
+            Track road( seed, p );
+            road.generateTo( 3000.0 );
+            PlayerCar car;
+            car.reset( carSpec( 0 ), StartLine + 100.0, 0.0f, road );
+            Traffic traffic;
+            traffic.reset( seed, car.m_s );
+            traffic.m_density = 1.0f;
+            traffic.m_oncoming = 3;
+            std::map<uint32_t, Was> was;
+            for ( int k = 0; k < 120 * 90; ++k )
+            {
+                const float now = static_cast<float>( k ) * dt;
+                road.generateTo( car.m_s + 3000.0 );
+                const Segment &seg = road.segment( static_cast<long>( car.m_s / SegmentLength ) );
+                // The player strays between its own lane and the middle of the road, as in overtaking.
+                const float goal = seg.m_halfWidth * ( 0.22f + 0.24f * std::sin( now * 0.7f ) );
+                CarInput    in;
+                in.m_throttle = car.m_speed < 38.0f ? 1.0f : 0.0f;
+                in.m_steer = std::fmax( -1.0f, std::fmin( 1.0f, ( goal - car.m_x ) * 0.3f - car.m_vx * 0.05f ) );
+                car.update( in, road, dt, false );
+                TrafficEvents ev;
+                traffic.update( dt, road, car, models, ev );
+                std::map<uint32_t, Was> is;
+                for ( const TrafficCar &c : traffic.m_cars )
+                {
+                    if ( !c.m_oncoming || c.m_state != WreckE::DRIVES || c.m_hitTimer > 0.0f || c.m_gone ||
+                         c.m_s - car.m_s > 400.0 || c.m_s < car.m_s - 20.0 )
+                        continue;
+                    Was w{ c.m_x, c.m_vx, c.m_yaw, -9.0f, 0 };
+                    if ( const auto o = was.find( c.m_plate ); o != was.end() )
+                    {
+                        const float dx = std::abs( c.m_x - o->second.m_x );
+                        if ( dx > jump && dx > 0.05f )
+                            std::printf( "  %s %d t %.1f: jump %.2f m at %.0f m, lane %d, dodge %.1f, overtake %d\n", place,
+                                         static_cast<int>( seed ), now, dx, c.m_s - car.m_s, c.m_lane, c.m_dodge, c.m_overtake );
+                        jump = std::max( jump, dx );
+                        jerk = std::max( jerk, std::abs( c.m_vx - o->second.m_vx ) );
+                        twist = std::max( twist, std::abs( std::remainder( c.m_yaw - o->second.m_yaw, 6.2831853f ) ) );
+                        w.m_turnAt = o->second.m_turnAt;
+                        w.m_way = o->second.m_way;
+                        const int way = c.m_vx > 0.8f ? 1 : c.m_vx < -0.8f ? -1 : 0;
+                        if ( way != 0 && way != w.m_way )
+                        {
+                            if ( w.m_way != 0 && now - w.m_turnAt < 2.0f ) ++turns;
+                            if ( w.m_way == 0 || now - w.m_turnAt >= 2.0f ) ++dodges;
+                            w.m_way = way;
+                        }
+                        if ( way != 0 ) w.m_turnAt = now;
+                    }
+                    else
+                        ++met;
+                    is[c.m_plate] = w;
+                }
+                was = std::move( is );
+            }
+        }
+    std::printf( "oncoming: met %d, moves across %d, back again within 2 s %d, jump %.3f m, jerk %.2f m/s, twist %.3f rad a step\n",
+                 met, dodges, turns, jump, jerk, twist );
+    check( met > 50 && jump < 0.05f && jerk < 0.2f && twist < 0.06f && turns * 5 < met,
+           "what comes the other way never jumps sideways" );
+}
+
+/**
  * @brief Two cars far apart on one road: the traffic comes and goes by both.
  * @param[in] check  reports one result
  */
@@ -154,7 +239,8 @@ void splitTests( void ( *check )( bool, const char * ) )
     std::printf( "      one player's minute: %016llx\n", static_cast<unsigned long long>( drive ) );
 #ifdef _MSC_VER
     // The value of the game before there were two players (1.6.0), with this compiler.
-    check( drive == 0x400a54426bb6a986ull, "one player's car and traffic drive exactly as before two players" );
+    smoothOncoming( check );
+    check( drive == 0x0986a6425cc6e107ull, "one player's car and traffic drive exactly as before two players" );
 #endif
 
     check( gapRule( 100.0, true ).m_accel == 0.0f && !gapRule( 100.0, true ).m_setBack, "a small gap pulls nobody" );

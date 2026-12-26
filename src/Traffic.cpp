@@ -1913,14 +1913,18 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         const float reach = ( c.m_width + by.m_spec.m_width ) * 0.5f;
         const float apart = std::abs( by.m_x - c.m_x );
+        // Whether it makes room is asked from its place in the lane, not from where it has moved to: else it would be
+        // back as soon as it had made way, and over again, to and fro.
+        const float homeX = c.m_signalWait > 0.0f || c.m_overtake == 2 ? c.m_x : seg.laneX( c.m_lane ) + c.m_xOff;
+        const float apartHome = std::min( apart, std::abs( by.m_x - homeX ) );
         if ( c.m_oncoming && !c.m_blind && !seg.divided() )
         {
             // The player near its half, coming at it: it keeps to its edge to leave room. In its lane: it flashes its
             // lights and sounds its horn; and it brakes for a car that stands in its way.
             const double gap = c.m_s - by.m_s;
             const float  closing = c.m_speed + std::max( 0.0f, by.m_speed );
-            if ( gap > 0.0 && gap < std::max( 70.0, 3.0 * static_cast<double>( closing ) ) && apart < reach + 1.3f )
-                c.m_dodge = 0.8f;
+            if ( gap > 0.0 && gap < std::max( 70.0, 3.0 * static_cast<double>( closing ) ) && apartHome < reach + 1.3f )
+                c.m_dodge = 1.2f;
             if ( gap > 0.0 && gap < std::max( 50.0, 2.2 * static_cast<double>( closing ) ) && apart < reach + 0.2f )
             {
                 if ( c.m_flash <= 0.0f ) c.m_flash = 1.2f;
@@ -1949,8 +1953,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         {
             // The player squeezing past between it and what comes the other way: it keeps to its edge too.
             const double ds = by.m_s - c.m_s;
-            if ( ds > -30.0 && ds < 12.0 && ( c.m_x - by.m_x ) * slowSide > 0.8f && apart < reach + 1.6f )
-                c.m_dodge = 0.8f;
+            if ( ds > -30.0 && ds < 12.0 && ( c.m_x - by.m_x ) * slowSide > 0.8f && apartHome < reach + 1.6f )
+                c.m_dodge = 1.2f;
         }
         if ( c.m_flash > 0.0f ) c.m_flash -= dt;
         if ( c.m_stun > 0.0f )
@@ -2104,9 +2108,13 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             }
         }
         if ( round < 1e8f ) target = round;
-        // Making room it moves over smartly.
-        const float quick = c.m_dodge > 0.0f || round < 1e8f ? 2.0f : 1.0f;
-        c.m_vx = clampf( ( target - c.m_x ) * 1.3f * quick, -2.6f * quick, 2.6f * quick );
+        // Making room it moves over smartly, round something in its way quicker still; but nothing on wheels starts or
+        // stops moving across the road from one moment to the next.
+        const bool  swerve = round < 1e8f;
+        const float quick = swerve ? 2.0f : c.m_dodge > 0.0f ? 1.5f : 1.0f;
+        const float across = clampf( ( target - c.m_x ) * 1.3f * quick, -2.6f * quick, 2.6f * quick );
+        const float gather = ( swerve ? 16.0f : c.m_dodge > 0.0f ? 7.0f : 4.5f ) * dt;
+        c.m_vx += clampf( across - c.m_vx, -gather, gather );
         c.m_x += ( c.m_vx + c.m_shove ) * dt;
         c.m_shove -= clampf( c.m_shove, -SlideFriction * dt, SlideFriction * dt );
         // A two-wheeler that was touched wobbles.
