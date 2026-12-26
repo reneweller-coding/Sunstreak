@@ -701,3 +701,5 @@ sheep_bells    | country:ISLE OF MAN | field | dawn,day,dusk | 0.20 | 0.45 | 200
 desert_wind    | place:PANLONG, place:STUART_HIGHWAY, place:BEARTOOTH | field | any | 0.50 | 0.50 | 400
 sheep_bells    | place:PANLONG | field | dawn,day,dusk | 0.20 | 0.40 | 250
 tropical_birds | place:KELOK_44 | field | dawn,day,dusk | 0.60 | 0.50 | 250
+# --- Legends sea
+seagulls       | place:PASSAGE_DU_GOIS | any | dawn,day,dusk | 0.90 | 0.50 | 300

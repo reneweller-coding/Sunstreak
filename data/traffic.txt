@@ -404,3 +404,6 @@ mix place:KELOK_44 | - | - | two 42 moto:70 scooter:30
 mix place:CANON_DEL_PATO | pickup:34 flatbed:22 van:24 suv:12 saloon:8 | - | trucks 8 | two 5 enduro:60 moto:40
 mix place:BEARTOOTH | - | - | two 22 tourer:35 chopper:20 bagger:25 adventure:20
 mix place:STUART_HIGHWAY | - | - | two 2 tourer:50 adventure:50
+# --- Legends sea
+# On the ice no lorries and nothing on two wheels.
+mix place:HIIUMAA_ICE_ROAD | - | - | trucks 0 | two 0

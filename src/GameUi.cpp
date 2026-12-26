@@ -4036,6 +4036,7 @@ void Game::drawHud()
     }
 
     drawPackRing();
+    tideHud();
     drawGuide();
     drawPopups();
 }

@@ -1118,7 +1118,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                     fauna.push_back( found->second );
         }
         const Segment &seg = track.segment( static_cast<long>( m_animalS / SegmentLength ) );
-        if ( !fauna.empty() && !( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) ) && m_animalS > StartLine + 300.0 &&
+        if ( !fauna.empty() && !spawnPlace.m_ice && !spawnPlace.m_tide && !( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) ) && m_animalS > StartLine + 300.0 &&
              !motorwayAlong( track, m_animalS - 100.0, m_animalS + 50.0 ) )
         {
             const int model = fauna[static_cast<size_t>( m_rng.rangeInt( 0, static_cast<int>( fauna.size() ) - 1 ) )];

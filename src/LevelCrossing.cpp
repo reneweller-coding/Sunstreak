@@ -116,7 +116,7 @@ std::vector<int> fitting( const BiomeDef &place )
 bool openLand( const BiomeDef &d )
 {
     return d.m_terrain.m_waterLeft <= 0.3f && d.m_terrain.m_waterRight <= 0.3f && d.m_relief[0].m_type == ReliefE::NONE &&
-           d.m_relief[1].m_type == ReliefE::NONE && !d.m_underwater && d.m_crossing == CrossingE::NONE &&
+           d.m_relief[1].m_type == ReliefE::NONE && !d.m_underwater && !d.m_ice && !d.m_tide && d.m_crossing == CrossingE::NONE &&
            d.m_surface.m_lineGlow <= 0.0f;
 }
 
