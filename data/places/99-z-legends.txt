@@ -1,0 +1,131 @@
+# Legendary roads added after 1.6.0. (This file stays the last: the places' numbers are in saves and track codes.)
+
+place PASSAGE_DU_GOIS | PASSAGE DU GOIS | FRANCE | OVERCAST | VENDEE
+    sea 1 0 -1
+    land 8A8A62 7E8258 9A9470
+    hills 1 0 0
+    drive 2 0.1 0.6 1
+    bends 0.2 0.15 0.0
+    legend THE ROAD THE TIDE TAKES TWICE A DAY
+
+place HIIUMAA_ICE_ROAD | HIIUMAA ICE ROAD | ESTONIA | ARCTIC | HIIUMAA
+    sea 1 0 -1
+    land E4ECF2 DCE6EE EEF3F7
+    hills 1 0 0
+    drive 2 0.1 0.6 1
+    bends 0.2 0.15 0.0
+    legend OVER THE FROZEN SEA
+
+place SAN_BOLDO | PASSO SAN BOLDO | ITALY | MORNING | VENETO
+    serpentine 18 TORNANTE
+    summit 706 PASSO SAN BOLDO
+    legend HAIRPINS INSIDE THE ROCK
+    land 5E9048 548640 6E9850
+    hills 50 40 20
+    drive 2 0.25 0.96 4
+    bends 1.0 1.0 0.95
+    p BROADLEAF 0.3 5 150
+    p ROCK 0.08 3 60
+
+place TREMOLA | TREMOLA | SWITZERLAND | ALPINE | URI
+    serpentine 24
+    summit 2106 GOTTHARD PASS
+    legend 24 COBBLED HAIRPINS OF THE OLD GOTTHARD ROAD
+    land 7A9858 6E8C50 8A8C80
+    ranges 5E6676 F2F4F8 15
+    hills 60 50 -10
+    drive 2 0.3 0.98 4
+    bends 1.0 1.0 1.0
+    snowwalls 3
+    p ROCK 0.2 3 60
+
+place LYSEVEGEN | LYSEVEGEN | NORWAY | ALPINE | ROGALAND
+    serpentine 27
+    legend 27 HAIRPINS DOWN TO THE LYSEFJORD
+    land 7A8268 6E785E 868A7C
+    ranges 5E646C D8DEE6 14
+    hills 60 60 -60
+    drive 2 0.2 0.96 6
+    bends 1.0 1.0 1.0
+    snowwalls 4
+    p ROCK 0.25 2 70
+
+place SNAEFELL | SNAEFELL MOUNTAIN ROAD | ISLE OF MAN | MORNING
+    sea 0.35 0 -6
+    land 5E9A46 6AA24E 7E8E52
+    hills 28 12 8
+    drive 2 0.25 0.96 5
+    bends 0.7 0.6 0.5
+    summit 422 BUNGALOW
+    legend THE MOUNTAIN COURSE OF THE MOTORCYCLE RACES
+    p STONE_WALL 0.6 2 2 1 1
+
+place DEREBASI | DEREBASI BENDS | TURKEY | MIST | BAYBURT
+    serpentine 13
+    summit 2330 SOGANLI PASS
+    legend THE D915, THIRTEEN HAIRPINS WITHOUT A RAIL
+    fog 0.0012 D0D6DA
+    land 6E8A4E 648046 82885C
+    ranges 6A7078 E8ECF0 14
+    hills 60 60 -60
+    drive 2 0.1 0.85 12
+    bends 1.0 1.0 1.0
+    posts 0
+    p ROCK 0.15 3 60
+
+place PANLONG | PANLONG ANCIENT ROAD | CHINA | ALPINE | XINJIANG
+    local 盘龙古道
+    serpentine 40
+    summit 4216 WAQIA PASS
+    legend A ROAD COILED LIKE A DRAGON IN THE PAMIR
+    land A08A66 94805C AC9874
+    ranges 7A7470 F0F2F6 16
+    hills 50 40 10
+    drive 2 0.2 0.96 4
+    bends 1.0 1.0 0.9
+    p ROCK 0.1 3 80
+
+place KELOK_44 | KELOK 44 | INDONESIA | MORNING | WEST SUMATRA
+    serpentine 44 KELOK
+    legend 44 NUMBERED BENDS DOWN TO LAKE MANINJAU
+    land 3E8434 38782E 4E8E3E
+    hills 50 50 -50
+    drive 2 0.3 0.95 5
+    bends 1.0 1.0 0.95
+    p JUNGLE_TREE 0.3 6 150
+    p PALM 0.08 5 90
+    p FERN 0.12 1 20
+
+place CANON_DEL_PATO | CANON DEL PATO | PERU | GOLDEN | ANCASH
+    gorge 8 220 260
+    tunnels 0.5
+    legend THIRTY-FIVE TUNNELS CUT BY HAND
+    fog 0.0007 D8C8B0
+    land 8A7458 7E6A50 968064
+    hills 40 30 15
+    drive 2 0.12 0.85 10
+    bends 0.8 0.7 0.5
+    posts 0
+    p ROCK 0.15 3 60
+
+place BEARTOOTH | BEARTOOTH HIGHWAY | USA | ALPINE | WYOMING
+    serpentine 12
+    summit 3337 BEARTOOTH PASS
+    legend THE PLATEAU ROAD AT 10 947 FEET
+    land 7E8E5E 728254 8E9070
+    ranges 666E7A F2F4F8 15
+    hills 50 30 20
+    drive 2 0.2 0.98 4
+    bends 0.9 0.85 0.9
+    snowwalls 5
+    p ROCK 0.2 3 70
+
+place STUART_HIGHWAY | STUART HIGHWAY | AUSTRALIA | GOLDEN | NORTHERN TERRITORY
+    land B8683E AC6038 C47A4A
+    hills 6 1 1
+    drive 2 0.15 0.96 4
+    bends 0.15 0.1 0.05
+    legend THE TRACK FROM COAST TO COAST
+    p SHRUB 0.2 2 90 0.5 1
+    c 8A8A58
+    p GRASS_TUFT 0.35 1 60
