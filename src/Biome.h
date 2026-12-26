@@ -941,6 +941,14 @@ struct SwimRule
     bool  m_circle = false;    ///< circles over the tunnel (sharks)
 };
 
+/** @brief What a groomed track lies on (the word after "piste"). */
+enum class PisteE : uint8_t
+{
+    SNOW,     ///< snow all round
+    GRAVEL,   ///< frozen gravel with rows of stones (the dry valleys)
+    MIXED,    ///< dirty snow over dark volcanic ground
+};
+
 /** @brief What kind of national park a place is ("park KIND"; data/README.txt). */
 enum class ParkE : uint8_t
 {
@@ -1122,6 +1130,8 @@ struct BiomeDef
     float       m_snowWalls = 0.0f;   ///< walls of snow this high line its road in winter and spring (m; 0 none)
     bool        m_fresh = false;      ///< the water beside its road (the "sea" step) is a river or a lake, not the sea
     float       m_silt = -1.0f;       ///< 0..1 how silty its rivers are (-1: as its climate and height say)
+    bool        m_piste = false;             ///< no road but a groomed track of packed snow (Antarctica, Piste.h)
+    PisteE      m_pisteKind = PisteE::SNOW;  ///< and what that lies on
     float       m_plastic = -1.0f;    ///< its own plastic score 0..100 (-1: as its country says, else its water pollution)
     float       m_taint = 1.0f;       ///< 0..1 how much of the water pollution shows in its inland water (0: none)
     float       m_waterPollution = -1.0f;   ///< its own water pollution 0..100 (-1: as its country says, else the air's)

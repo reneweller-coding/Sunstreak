@@ -1,0 +1,4 @@
+# The travel guide: Antarctica, the islands and the peninsula (PLACE | SENTENCE, see data/README.txt).
+KING_GEORGE_ISLAND | Stations of many countries stand close together here, and a little wooden church keeps watch on a rock.
+DECEPTION_ISLAND | Ships sail into this flooded volcano through a narrow gap; rusty whaling tanks still line the black beach.
+ANTARCTIC_PENINSULA | At Port Lockroy, a small black hut serves as a post office among the gentoo penguins.

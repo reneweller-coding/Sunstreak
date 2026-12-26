@@ -52,7 +52,8 @@ bool levelEnough( const Track &track, long from, int side )
 
 long parkGate( const Track &track, int stage )
 {
-    if ( biomeDef( track.stageBiome( stage ) ).m_park == ParkE::NONE ) return -1;
+    const BiomeDef &place = biomeDef( track.stageBiome( stage ) );
+    if ( place.m_park == ParkE::NONE || place.m_piste ) return -1;   // (no gate and no lay-by beside a track)
     const long first = track.stageSegment( stage ), length = track.stageSegments( stage );
     for ( long j = first + ParkGateAt; j < first + std::min( length, ParkGateAt + 200 ); ++j )
     {
@@ -68,7 +69,8 @@ bool parkViewAt( const Track &track, long segment, ParkView &out )
 {
     if ( segment < 0 ) return false;
     const int stage = track.stageAt( static_cast<double>( segment ) * SegmentLength );
-    if ( biomeDef( track.stageBiome( stage ) ).m_park == ParkE::NONE ) return false;
+    const BiomeDef &place = biomeDef( track.stageBiome( stage ) );
+    if ( place.m_park == ParkE::NONE || place.m_piste ) return false;
     const long first = track.stageSegment( stage ), length = track.stageSegments( stage ), local = segment - first;
     constexpr long Lead = 60;   // the first behind the gate
     if ( local < Lead ) return false;
@@ -139,7 +141,10 @@ void Roamers::spawn( const Track &track, long cell )
     const long     j = static_cast<long>( std::floor( s / SegmentLength ) );
     if ( j < 8 ) return;
     const BiomeDef &place = biomeDef( track.stageBiome( track.stageAt( s ) ) );
-    if ( place.m_park == ParkE::NONE || place.m_roam.empty() || !rng.chance( parkRoamChance( place.m_park ) ) ) return;
+    // (The penguins and seals of a track's places roam as well, without a park: never onto the track.)
+    if ( ( place.m_park == ParkE::NONE && !place.m_piste ) || place.m_roam.empty() ||
+         !rng.chance( place.m_piste ? 0.5f : parkRoamChance( place.m_park ) ) )
+        return;
     const Segment &seg = track.segment( j );
     if ( !plain( seg ) ) return;
     float total = 0.0f;

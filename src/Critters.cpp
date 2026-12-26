@@ -212,7 +212,7 @@ void Critters::spawn( const Track &track, long cell, const CritterWorld &world )
          seg.m_runway != 0.0f )
         return;
     const BiomeDef &d = biomeDef( track.stageBiome( track.stageAt( s ) ) );
-    if ( d.m_underwater || d.m_climate == ClimateE::NONE || !d.m_country ) return;
+    if ( d.m_underwater || d.m_climate == ClimateE::NONE || !d.m_country || d.m_piste ) return;
     const bool      town = hasStreetLamps( d );
     const bool      coast = d.m_terrain.m_waterLeft > 0.5f || d.m_terrain.m_waterRight > 0.5f;
     const BirdKindE kind = town    ? BirdKindE::PIGEON

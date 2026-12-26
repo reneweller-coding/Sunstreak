@@ -1103,7 +1103,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
 
     // Animals of the place cross the road now and then, out in the country.
     if ( m_animalS < carLead.m_s + 500.0 ) m_animalS = carLead.m_s + 500.0 + m_rng.range( 300.0f, 1200.0f );
-    if ( m_density > 0.0f && carLead.m_s + 800.0 > m_animalS )
+    if ( m_density > 0.0f && carLead.m_s + 800.0 > m_animalS && !spawnPlace.m_piste )
     {
         std::vector<int> fauna;
         if ( spawnPlace.m_lanes <= 2 && spawnPlace.m_country )
@@ -1345,7 +1345,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         return model;
     };
-    while ( m_density > 0.0f && m_spawnS < carLead.m_s + 1050.0 )
+    while ( m_density > 0.0f && m_spawnS < carLead.m_s + 1050.0 && !spawnPlace.m_piste )
     {
         m_spawnS += static_cast<double>( lerpf( 200.0f, 60.0f, std::min( 1.0f, density / 1.8f ) ) *
                                          m_rng.range( 0.55f, 1.45f ) * m_spawnThin );
@@ -1439,7 +1439,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     // Where much of the traffic rides (Vietnam, Indonesia, India, Benin), riders keep to the kerb besides, slower than the
     // cars: the street is full of them, and the other lanes stay as free as before.
     m_kerbS = std::max( m_kerbS, carLead.m_s + 220.0 );
-    while ( m_density > 0.0f && m_kerbS < carLead.m_s + 1040.0 )
+    while ( m_density > 0.0f && m_kerbS < carLead.m_s + 1040.0 && !spawnPlace.m_piste )
     {
         if ( !here || m_wintry || here->m_two <= KerbRidersFrom || spawnPlace.m_park != ParkE::NONE )
         {

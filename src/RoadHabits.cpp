@@ -305,7 +305,7 @@ bool stageDrawbridge( const Track &track, int stage, Drawbridge &bridge )
         const PlaceHabits &rule = placeHabits( biome );
         const uint64_t     key = track.seed() ^ 0xB41D9Eull;
         const uint64_t     st = static_cast<uint64_t>( stage );
-        if ( rule.m_draw == DrawE::NONE || def.m_underwater || ( habits < 2 && hashFloat( key, st ) >= 0.3f ) )
+        if ( rule.m_draw == DrawE::NONE || def.m_underwater || def.m_piste || ( habits < 2 && hashFloat( key, st ) >= 0.3f ) )
         {
             m.m_done = true;
             return false;
@@ -352,7 +352,7 @@ bool bumpAt( const Track &track, long j, Bump &bump )
     const BiomeE    biome = track.stageBiome( stage );
     const BiomeDef &def = biomeDef( biome );
     const BumpE     kind = placeHabits( biome ).m_bump;
-    if ( kind == BumpE::NONE || def.m_underwater || def.m_town || def.m_park != ParkE::NONE || !placeHasHouses( def ) )
+    if ( kind == BumpE::NONE || def.m_underwater || def.m_piste || def.m_town || def.m_park != ParkE::NONE || !placeHasHouses( def ) )
         return false;
     const double into = s - track.stageStart( stage );
     if ( into < 600.0 || into > track.stageLength( stage ) - 150.0 ) return false;

@@ -416,7 +416,7 @@ bool stageCamera( const Track &track, int stage, double &s, int &limit, bool &mp
 {
     const BiomeDef    &place = biomeDef( track.stageBiome( stage ) );
     const RoadCustoms &c = roadCustoms( place );
-    if ( !c.m_cameras || place.m_underwater || hash64( track.seed() * 977 + static_cast<uint64_t>( stage ) ) % 3 == 0 )
+    if ( place.m_piste || !c.m_cameras || place.m_underwater || hash64( track.seed() * 977 + static_cast<uint64_t>( stage ) ) % 3 == 0 )
         return false;
     // The first clear spot from CameraAt on, the limit sign clear before it.
     for ( int k = 0; k < 6; ++k )
@@ -434,7 +434,7 @@ bool stageToll( const Track &track, int stage, double &s )
 {
     const BiomeDef    &place = biomeDef( track.stageBiome( stage ) );
     const RoadCustoms &c = roadCustoms( place );
-    if ( !c.m_tolls || place.m_underwater || hash64( track.seed() * 991 + static_cast<uint64_t>( stage ) ) % 3 == 0 )
+    if ( place.m_piste || !c.m_tolls || place.m_underwater || hash64( track.seed() * 991 + static_cast<uint64_t>( stage ) ) % 3 == 0 )
         return false;
     // The first clear spot from TollAt on.
     for ( int k = 0; k < 6; ++k )
@@ -448,7 +448,7 @@ bool stageToll( const Track &track, int stage, double &s )
 double policeBase( const Track &track, int stage )
 {
     const BiomeDef &place = biomeDef( track.stageBiome( stage ) );
-    if ( stage < 0 || !place.m_country || place.m_underwater || place.m_surface.m_lineGlow > 0.0f ) return -1.0;
+    if ( stage < 0 || !place.m_country || place.m_underwater || place.m_piste || place.m_surface.m_lineGlow > 0.0f ) return -1.0;
     const uint64_t h = hash64( track.seed() * 1013 + static_cast<uint64_t>( stage ) * 7 + 5 );
     if ( h % 3 != 0 ) return -1.0;   // one stage in three
     return track.stageStart( stage ) + PoliceAt + static_cast<double>( ( h >> 8 ) % 7000 );

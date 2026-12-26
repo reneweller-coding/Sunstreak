@@ -50,7 +50,7 @@ int shapeModel( const Models &models, const std::string &name, uint64_t paint )
 int Traffic::timedPick( const Models &models, const Track &track, const BiomeDef &place, BiomeE id, bool wide,
                         double s ) const
 {
-    if ( !m_calendar.m_on || !place.m_country || models.m_signatureModel.empty() ) return -1;
+    if ( !m_calendar.m_on || !place.m_country || place.m_piste || models.m_signatureModel.empty() ) return -1;
     Moment moment = m_calendar.at( track, s );
     moment.m_winter = moment.m_winter || m_snowNow || seasonAt( id, m_calendar.m_seasons.phaseAt( s ) ).m_winter > 0.4f;
     const std::vector<SignaturePick> picks = timedMix( drivePlace( place, id, wide ), moment );
@@ -85,7 +85,7 @@ void Traffic::weddingSpawn( const Track &track, const PlayerCar &player, const M
     if ( !( WeekendDays & ( 1u << moment.m_day ) ) && !forced ) return later();
     const BiomeE       id = track.stageBiome( track.stageAt( at ) );
     const BiomeDef    &place = biomeDef( id );
-    const WeddingLine *line = place.m_country ? weddingAt( drivePlace( place, id, false ).m_is ) : nullptr;
+    const WeddingLine *line = place.m_country && !place.m_piste ? weddingAt( drivePlace( place, id, false ).m_is ) : nullptr;
     if ( !line || place.m_park != ParkE::NONE ) return later();
     // Its slow lane, and another of its direction beside it to pass on: no motorway, no crossing, no roadworks.
     const Segment &seg = track.segment( static_cast<long>( at / SegmentLength ) );

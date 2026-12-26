@@ -436,6 +436,18 @@ public:
     }
 
     /**
+     * @brief Makes the road a groomed track of packed snow between flags.
+     * @param[in] kind  what it lies on
+     * @return this
+     */
+    W &piste( PisteE kind )
+    {
+        m_d.m_piste = true;
+        m_d.m_pisteKind = kind;
+        return *this;
+    }
+
+    /**
      * @brief Sets how much of the water pollution shows in its inland water (a mountain river stays clear).
      * @param[in] amount  0 (none) .. 1 (all of it)
      * @return this

@@ -4245,8 +4245,8 @@ void Game::emitParticles( float dt )
         // Marks on the asphalt where the rear tyres slide (a drift, hard braking, wheelspin), in pieces of 60 cm, kept
         // for 40 seconds.
         const bool  driving = !m_car.m_airborne && m_car.m_aquaplane <= 0.0f && m_state == StateE::RACE && !m_demo;
-        const bool  icy = biomeDef( track.stageBiome( track.stageAt( m_car.m_s ) ) ).m_ice;
-        const bool  tarmac = driving && m_car.m_offroad < 0.2f && !m_car.m_unpaved && env.m_snow < 0.3f && !icy;
+        const BiomeDef &under = biomeDef( track.stageBiome( track.stageAt( m_car.m_s ) ) );
+        const bool  tarmac = driving && m_car.m_offroad < 0.2f && !m_car.m_unpaved && env.m_snow < 0.3f && !under.m_ice && !under.m_piste;
         const float slide = std::max( m_car.m_driftAmount, m_car.m_slip > 0.45f ? m_car.m_slip : 0.0f );
         // Black where the tyres slide on asphalt; on snow, sand, gravel and the verge every wheel leaves its rut.
         Color tone = { 14, 14, 16, static_cast<unsigned char>( 170.0f * std::min( 1.0f, slide ) ) };
@@ -4254,7 +4254,9 @@ void Game::emitParticles( float dt )
         if ( driving && !mark && m_car.m_speed > 3.0f )
         {
             mark = true;
-            if ( m_car.m_offroad > 0.5f )
+            if ( under.m_piste )
+                tone = under.m_pisteKind == PisteE::GRAVEL ? Color{ 70, 58, 48, 100 } : Color{ 138, 156, 190, 120 };
+            else if ( m_car.m_offroad > 0.5f )
                 tone = env.m_snow > 0.3f ? Color{ 150, 158, 176, 150 } : Color{ 52, 42, 30, 120 };
             else if ( env.m_snow > 0.3f )
                 tone = Color{ 62, 68, 82, 130 };   // down to the wet asphalt
@@ -4568,7 +4570,7 @@ void Game::emitParticles( float dt )
             const double away = c.m_s - m_car.m_s;
             if ( away < -40.0 || away > 160.0 ) continue;
             const BiomeDef &here = biomeDef( track.stageBiome( track.stageAt( c.m_s ) ) );
-            const bool      dusty = !wetRoad && env.m_snow < 0.3f &&
+            const bool      dusty = !wetRoad && env.m_snow < 0.3f && !here.m_piste &&
                                ( here.m_unpaved || ( here.m_gravel > 0.0f && gravelAt( track, c.m_s ) > 0.5f ) );
             if ( !wetRoad && !dusty ) continue;
             const Pose    cp = roadPose( track, c.m_s, c.m_x, c.m_yaw );
@@ -4885,7 +4887,7 @@ void Game::updateAudio()
             const bool        placed = placeLocation( mix.m_t < 0.5f ? mix.m_from : mix.m_to, where );
             const float       phase = seasonClock().phaseAt( m_car.m_s );
             const float winter = phase >= 0.0f ? seasonAt( mix.m_t < 0.5f ? mix.m_from : mix.m_to, phase ).m_winter : 0.0f;
-            const bool  mild = winter < 0.2f && env.m_snow < 0.05f && env.m_rain < 0.2f && !city &&
+            const bool  mild = winter < 0.2f && env.m_snow < 0.05f && env.m_rain < 0.2f && !city && !def.m_piste &&
                               !( flags & SEG_TUNNEL ) && !def.m_underwater;
             const bool  warm = def.m_climate == ClimateE::ARID || def.m_climate == ClimateE::TROPICAL ||
                               ( placed && std::abs( where.m_lat ) < 46.0f );

@@ -703,3 +703,10 @@ sheep_bells    | place:PANLONG | field | dawn,day,dusk | 0.20 | 0.40 | 250
 tropical_birds | place:KELOK_44 | field | dawn,day,dusk | 0.60 | 0.50 | 250
 # --- Legends sea
 seagulls       | place:PASSAGE_DU_GOIS | any | dawn,day,dusk | 0.90 | 0.50 | 300
+
+# --- Antarctica A: wind, skuas over the colonies, the ship's horn.
+desert_wind    | place:KING_GEORGE_ISLAND, place:DECEPTION_ISLAND, place:ANTARCTIC_PENINSULA | any | any | 0.40 | 0.40 | 300
+seagulls       | place:KING_GEORGE_ISLAND, place:ANTARCTIC_PENINSULA | shape:AN_KG_GENTOOS,shape:AN_AP_GENTOOS,shape:AN_KG_CHINSTRAPS | dawn,day,dusk | 0.60 | 0.45 | 250
+seagulls       | place:DECEPTION_ISLAND | coast | dawn,day,dusk | 0.25 | 0.35 | 300
+ship_horn      | place:ANTARCTIC_PENINSULA | shape:AN_AP_SHIP,shape:AN_AP_LANDING | any | 0.10 | 0.40 | 900
+ship_horn      | place:DECEPTION_ISLAND | shape:AN_DI_SHIP | any | 0.10 | 0.40 | 900

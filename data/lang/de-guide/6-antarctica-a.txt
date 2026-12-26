@@ -1,0 +1,4 @@
+# Antarktis: die Inseln und die Halbinsel.
+KING_GEORGE_ISLAND | Stationen vieler Länder stehen hier dicht beisammen, auf einem Felsen wacht eine kleine Holzkirche.
+DECEPTION_ISLAND | Durch eine enge Lücke fahren Schiffe in den gefluteten Vulkan; am schwarzen Strand rosten Walölkessel.
+ANTARCTIC_PENINSULA | In Port Lockroy dient eine kleine schwarze Hütte zwischen Eselspinguinen als Postamt.
