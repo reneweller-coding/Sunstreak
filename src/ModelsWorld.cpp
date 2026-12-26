@@ -1309,7 +1309,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 if ( rounded && least >= 0.035f )
                     into->roundBox( at, half, std::min( 0.12f, 0.5f * least ), col( 7 ), mat,
                                     ( cab.x > 0.0f || shell > 0.0f ) && least >= 0.2f && !scenery ? 2 : 1 );
-                else if ( least >= 0.18f && std::abs( at.x - keel.x ) <= deck.x && std::abs( at.z - keel.z ) <= deck.y &&
+                else if ( scenery && least >= 0.18f && std::abs( at.x - keel.x ) <= deck.x && std::abs( at.z - keel.z ) <= deck.y &&
                           half.x <= deck.x + 0.1f )
                     into->roundBox( at, half, std::min( 0.14f, 0.5f * least ), col( 7 ), mat, 1 );   // a cabin aboard
                 else

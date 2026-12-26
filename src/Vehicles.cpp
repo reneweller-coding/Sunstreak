@@ -604,8 +604,10 @@ void shellBody( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, Color roo
 {
     const float yb = mid.y - half.y, yt = mid.y + half.y, z0 = mid.z - half.z, z1 = mid.z + half.z;
     const bool  lengthy = half.z > 6.0f;   // a train's coach: what is joined on at its ends has to meet it
-    const float low = std::min( 0.11f, half.y * 0.4f ), in = std::min( 0.07f, half.x * 0.1f );
-    const float e = std::min( 0.28f, half.y * 0.45f );
+    // A train's coach has a broad arch to its roof and its sides drawn in underneath, as its nose has.
+    const float low = lengthy ? std::min( 0.3f, half.y * 0.24f ) : std::min( 0.11f, half.y * 0.4f );
+    const float in = lengthy ? std::min( 0.18f, half.x * 0.14f ) : std::min( 0.07f, half.x * 0.1f );
+    const float e = lengthy ? std::min( 0.55f, half.y * 0.42f ) : std::min( 0.28f, half.y * 0.45f );
     Shell       s;
     s.m_front = s.m_rear = std::min( { lengthy ? 0.22f : 0.36f, half.x * 0.4f, half.z * 0.35f } );
     if ( !lengthy ) s.m_bowFront = std::min( 0.06f, half.x * 0.06f ), s.m_bowRear = s.m_bowFront * 0.5f;
