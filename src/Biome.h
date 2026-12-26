@@ -1103,6 +1103,8 @@ struct BiomeDef
     bool                  m_tide = false;                 ///< a causeway the tide takes: flats beside it, the sea rises ("tide")
     bool                  m_ice = false;                  ///< an ice road over the frozen sea, winter all the year ("ice")
     uint8_t               m_bendTunnels = 0;              ///< so many of its hairpins lie in tunnels, 255 all ("bendtunnels")
+    uint8_t               m_shortTunnels = 0;             ///< so many short, rough, unlit tunnels in its stage ("shorttunnels")
+    bool                  m_rockGallery = false;          ///< its tunnels are galleries in the cliff with windows ("rockgallery")
     bool                  m_kerbs = false;           ///< it paints its own kerbs (the rest take their country's edges)
     float                 m_laneWidth = 3.7f;        ///< metres per lane
     float                 m_wear = 0.0f;             ///< 0..1 how worn the road is: faded markings, patches, potholes

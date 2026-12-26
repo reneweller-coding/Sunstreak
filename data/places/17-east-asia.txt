@@ -460,6 +460,8 @@ place GUOLIANG | GUOLIANG TUNNEL | CHINA | MORNING | HENAN
     drive 2 0.25 0.95 9
     bends 0.65 0.6 0.7
     tunnels 0.6
+    rockgallery
+    gorge right 7 130 160 2 8A7C6A 6C6254 A0907C
     posts 0
     p COTTAGE 0.02 8 60
     c A89A88 6A6A6A
