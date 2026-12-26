@@ -10,11 +10,11 @@
 
 An arcade racer in the spirit of *Lotus III: The Ultimate Challenge*, round the whole world: a low camera, a road that
 bends, climbs and throws you over crests, traffic to slice through and a clock that only checkpoints refill. The road
-is generated as you drive, five metres at a time, and it carries you through 2,010 places in all 202 countries and
+is generated as you drive, five metres at a time, and it carries you through 2,031 places in 204 countries and
 territories, every member of the United Nations among them, the big countries state by state and province by
 province, through the seasons and their festivals. At the borders the road forks and you choose where to go next;
 between continents and to the islands you drive along the sea floor in a glass tunnel, or onto a ferry or the car
-train under the Channel.
+train under the Channel. In Antarctica there are no roads: there you ride a snowmobile.
 
 **Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. Everything you see and hear is made by
 the program itself: the low-poly world, the sky, the stroke font, the engines and fifty radio stations that
@@ -87,7 +87,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 ## Highlights
 
-- **The whole world.** 2,010 places, from the white cliffs of Dover to the moai, each with its own landscape,
+- **The whole world.** 2,031 places, from the white cliffs of Dover to the moai, each with its own landscape,
   landmarks, houses, roadside stands and wildlife, its weather from thirty years of real climate (NASA POWER), its
   sun where it really stands, and its smog through the year.
 - **Every country drives its own way:** the side of the road, the markings, the signs (place names in their own
@@ -113,8 +113,11 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 - **Number plates** of the country, with its colours, bands and mixture of letters and digits, most of them with the code
   of the town you drive through, at their true size.
 - **Real heights.** The road climbs and falls between the places to how high they really lie, from the Dead Sea
-  400 m below the sea to the Himalaya above 5000 m. Twenty-eight legendary roads, from the Stelvio to the Road of
-  Bones, each with its signature: the passes climb in numbered hairpins to the height on their sign.
+  400 m below the sea to the Himalaya above 5000 m. Fifty-six legendary roads, from the Stelvio to the Road of
+  Bones, each with its signature: the passes climb in numbered hairpins to the height on their sign, the tide comes
+  over a causeway in France, an ice road crosses the frozen Baltic, and on the Isle of Man it is the mountain course.
+- **Antarctica.** Nine places from the South Shetland Islands to the South Pole, on a snowmobile along a flagged track:
+  research stations, penguins, seals and humpbacks, whiteouts and the southern lights.
 - **Two ways round the world.** The world tour follows the map from neighbour to neighbour; the random tour leaps to
   another part of the world after every stage, each country once a round. Between landmasses: a glass tunnel on the
   sea floor, a ferry, the car train.
@@ -130,7 +133,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   cars that give chase, fast trains to race along their viaducts, airliners landing across the road, festivals from
   Holi to the Christmas markets, monsoon floods and snow walls.
 - **A journey that leaves its traces.** The car takes on the land's own dirt until a roadside wash makes it shine, every
-  country driven through leaves its sticker at the back, and a souvenir from each of 202 countries can stand on the
+  country driven through leaves its sticker at the back, and a souvenir from each of 204 countries and territories can stand on the
   shelf in the passport. A travel guide says a sentence about nearly every place.
 - **Roads with habits of their own.** Level crossings with the barriers and bells of their country, speed bumps, fords,
   lifting bridges, road works, guard rails and petrol stations as they look there; wedding convoys at weekends, stalls
@@ -138,6 +141,11 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 - **Fifty radio stations,** every track composed from its own seed (koto, bollywood, samba, tango, gamelan,
   flamenco, bhangra, zydeco, soukous ...), engines of four, eight and twelve cylinders with the Doppler of the traffic, 75 awards, a
   championship, rallies and journeys, a Track Lab whose codes friends can share, ghosts of your best drives.
+- **Round shapes.** People, animals, bicycles, motorcycles, lorries, buses, tractors and the small things by the road
+  are built as smoothly as the cars.
+- **Alone, or two at one screen.** A championship of three divisions against rivals with names and habits, a courier
+  career with a workshop, journeys of your own between any two places, a duel or a tour on a split screen, and the whole
+  game in English or German.
 - **Drifts and slipstreams.** Taken near the limit, a bend turns the car's nose in, its tail out, smokes the outer
   tyre and leaves black marks on the asphalt; a drift scores and, with its feel on, fills the boost.
   Close behind a car the slipstream pulls you along. Brake lights, a body that dips and squats, wheels that turn and
@@ -149,7 +157,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 - **Steam Deck ready:** Gaming Mode, gamepad glyphs and rumble, performance profiles; about 2 ms a frame on a
   desktop PC and about 3 ms on the Deck.
 
-Beside the endless run there is a championship against eleven rivals, a Track Lab that turns any setting into a
+Beside the endless run there are a championship, a courier career, two players on one screen, a Track Lab that turns any setting into a
 shareable track code, a ghost of your best drive on every code and a top ten.
 
 The manual is [docs/manual/Sunstreak-Manual.pdf](docs/manual/Sunstreak-Manual.pdf) (and `.html`), with pictures
@@ -281,14 +289,21 @@ VIBRATION; on the Deck through Steam Input).
   keeps the run as it stands, the place on the road, the clock and the score; RESUME on the title drives on from there.
   GARAGE in the pause menu, here and in TRAVEL, changes the vehicle in the middle of a drive: out of the car and on with
   the chopper, at the same place on the road.
-- **Achievements** (PASSPORT > AWARDS, in sheets of 32): 69 of them, from the first stamp to every country of Africa,
+- **Achievements** (PASSPORT > AWARDS, in sheets of 32): 83 of them, from the first stamp to every country of Africa,
   Europe, the Americas, Asia, the steppe or the islands, every place of the tour, the random tour to every country,
   getting away from the police of every livery, hitchhikers from 50 countries, the festivals, 10000 overtakes, a
   marathon run, the daily challenge on 30 days, 40075 km. They are announced when earned and kept with the records.
 - **Travel**: the world tour without a clock, on and on from where the last tour stopped, for the places, the passport
   and the postcards. Speed cameras and the police still fine you, in points.
-- **Championship**: five races on generated tracks against eleven rivals, from the back of the grid; points
-  10-8-6-5-4-3-2-1 per race, the standings after each. Rivals draft in your slipstream and you in theirs.
+- **Championship**: a league for cars and one for motorcycles, each season eight races of 8 to 15 km at real places on
+  at least five continents, through three divisions with promotion and relegation, against rivals with names and ways of
+  driving. The SHORT CUP is five races on generated tracks against eleven rivals. Rivals draft in your slipstream and you
+  in theirs.
+- **Career**: a home in one of twelve towns, a small car or a 125, goods to carry from each region (247 kinds), a
+  workshop for brakes, engine, suspension, tyres and vehicles, and seven ranks up to world courier. It touches no other
+  mode.
+- **Two players**: one computer, the screen split top and bottom or side by side. DUEL is a race over 5, 10 or 20 km,
+  TOUR TOGETHER the world tour without a clock; CATCH-UP pulls the car behind gently along.
 - **Track Lab**: mode (time attack or a race against the eleven), scenery (the world tour, all mixed, or one place:
   the eight classics and every place you have driven through), curves, sharpness, hills, traffic and obstacles (0..9
   or AUTO), length (2.5..37.5 km, or endless in time attack) and the seed. Every combination is a code of fifteen
@@ -302,7 +317,8 @@ VIBRATION; on the Deck through Steam Input).
 - **Journeys** (in the rallies' menu): from one place of the world tour to another against the clock, London - Paris,
   Venice - Rome, Osaka - Tokyo and more, up to Lisbon - Tokyo, half the world. The forks choose the way: before each
   the screen shows how many stages the goal is either way, the shorter in gold; the other may be a detour or a
-  shortcut. Each journey keeps its best time and its ghost.
+  shortcut. Each journey keeps its best time and its ghost. YOUR OWN JOURNEY picks a start and a destination on a world
+  map and proposes three ways: direct, scenic, or by the legendary roads; every journey has a code to pass on.
 - **Replay and photo mode**: after a run, WATCH REPLAY plays the last minute again from roadside cameras, a helicopter
   and the chase camera. PHOTO MODE (pause menu) stops the game and lets the camera roam round the car; a photo is saved
   in the settings folder's `photos` and becomes the place's postcard.
@@ -359,10 +375,10 @@ Difficulty (Settings: EASY, NORMAL, HARD) scales the grip, the clock, the traffi
 is in `tuning.ini` beside the settings (written with comments on the first start): steer, centrifugal, accel, brake,
 boost, grip, crash_keep, time, traffic, rivals. Change a value and restart; delete the file for the defaults.
 
-835 biomes. The world tour (Settings > SCENERY) runs east from Ireland: the British Isles, France, Germany and the
+The world tour (Settings > SCENERY) runs east from Ireland: the British Isles with the Isle of Man, France, Germany and the
 Alps, Italy, Iberia, Morocco, West, East and Southern Africa, Arabia, Egypt and the Levant, Turkey, Greece and the
 Balkans, Central and Eastern Europe, Central Asia, India and the Himalaya, Southeast and East Asia, Australia, New
-Zealand and the Pacific, South and Central America, Mexico, the United States and Canada, Russia, the Baltic,
+Zealand and the Pacific, South America with Antarctica, Central America, Mexico, the United States and Canada, Russia, the Baltic,
 Scandinavia, Greenland and Iceland, and back to Ireland. The road lies as high as each place's roads do
 (data/altitudes.txt, from the ASTER elevation model by `tools/make_altitudes.py`): it climbs and falls towards the
 next place at up to 8 %, already before the border where no fork comes first, from the Dead Sea at -400 m to La Paz at
@@ -381,12 +397,19 @@ Armenian, Hebrew, Arabic and Persian, the scripts of India by state, Sinhala, Th
 Ge'ez, Chinese, Japanese and Korean. The famous roads have their own: the Stelvio, the Transfagarasan, the Atlantic
 Road, Trollstigen, the Nordschleife, the Yungas Road, the Road of Bones, the Dalton Highway beside its pipeline, the
 Nullarbor with its kangaroo, camel and cow signs, Bonneville, the Tail of the Dragon and the Road to Hana.
-Twenty-eight of them are legendary roads: a banner when they begin, your best time over each from end to end, and
+Fifty-six places are legendary roads: a banner when they begin, your best time over each from end to end, and
 their signature. The passes climb in hairpins, numbered on the outside and counting down to the top where the pass's
 name and height stand (48 TORNANTE up to the Passo dello Stelvio at 2757 m, 36 KEHRE up the Grossglockner,
 Trollstigen, the Transfagarasan, Irohazaka, Pikes Peak, Tianmen, the Gata Loops), on one mountainside whose land lies
 the same seen from every leg; the legs below stay in sight. Other high mountains climb in hairpins now and then too.
-The Atlantic Road has its humped bridges over the sea that seem to end in the air. Traffic slows for the hairpins, and
+The Atlantic Road has its humped bridges over the sea that seem to end in the air. On the Passage du Gois the tide
+comes over the causeway while you drive (be across first for a bonus; wading is slower and ends nothing), the Hiiumaa ice
+road in Estonia runs over the frozen Baltic, and the Snaefell Mountain Road on the Isle of Man is the mountain course of
+the motorcycle races.
+
+Antarctica has no roads. After the ferry across the Drake Passage you ride a snowmobile, in your paint and one of three
+designs, along a track of groomed snow (gravel in the Dry Valleys) marked with flags, through nine places to the South
+Pole, and fly home on a plane with skis; at the first road you are back in your own vehicle. Penguins stay off the track. Traffic slows for the hairpins, and
 the checkpoint time counts them in. The roads follow their country: yellow down the middle in the Americas,
 Scandinavia, China, Korea and mainland Southeast Asia, a yellow edge on the centre side in Arabia and on the outer
 edge in Ireland and southern Africa; lanes from 3.65 m wide in North America to 3 m in Japan; paved shoulders, the
