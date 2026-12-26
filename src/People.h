@@ -294,6 +294,8 @@ struct TrunkRing
     float m_z;    ///< its middle
 };
 
+constexpr size_t TrunkRings = 11;   ///< how many level cuts the trunk of a figure has
+
 /**
  * @brief The trunk of the figure buildFigure() builds, from the hips to the neck.
  * @param[in] female  a woman's build
@@ -301,7 +303,7 @@ struct TrunkRing
  * @param[in] old     a little bent
  * @return its rings, from below
  */
-std::array<TrunkRing, 7> figureTrunk( bool female, float fat, bool old );
+std::array<TrunkRing, TrunkRings> figureTrunk( bool female, float fat, bool old );
 
 /** @brief One person's look: everything their figure's mesh depends on. */
 struct Look
@@ -408,8 +410,9 @@ int peopleLineErrors( const std::string &text );
 enum class FigureDetailE
 {
     NEAR,    ///< up close
-    BAKED,   ///< in the middle distance, and baked into the world
+    BAKED,   ///< baked into the world beside the road: seen as close as what drives, so round too
     FAR,     ///< from afar
+    MIDDLE,  ///< in the middle distance, and baked into the world away from the road
 };
 
 /**

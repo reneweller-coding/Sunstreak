@@ -88,7 +88,7 @@ void driver( MeshBuilder &mb, Vector3 at, float seat, uint64_t key )
     who.m_seat = seat;
     who.m_top = TopE::SHIRT;
     who.m_head = HeadE::CAP;
-    buildPerson( mb, who, FigureDetailE::FAR );
+    buildPerson( mb, who, FigureDetailE::MIDDLE );
 }
 
 }   // namespace
@@ -350,7 +350,7 @@ void buildTractor( MeshBuilder &mb, TractorE form, Color body, CarDetailE d, boo
             if ( far )
                 mb.box( Vector3{ 0.0f, 0.85f, -1.2f }, Vector3{ 0.2f, 0.85f, 0.18f }, Color{ 90, 100, 130, 255 } );
             else
-                buildPerson( mb, who, FigureDetailE::FAR );
+                buildPerson( mb, who, FigureDetailE::MIDDLE );
         }
         return;
     }

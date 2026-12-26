@@ -26,7 +26,7 @@ constexpr float  FieldWorkClear = 12.0f;   ///< metres a machine keeps beyond th
 constexpr float  FieldWorkDeep = 40.0f;    ///< metres of a field's depth a machine works (so that it stays to be seen)
 constexpr double FieldWorkSight = 250.0;   ///< metres ahead a machine is drawn
 constexpr int    FieldWorkMost = 4;        ///< machines in sight at once
-constexpr int    MachineNearBudget = 900;  ///< the most triangles of a machine close by
+constexpr int    MachineNearBudget = 1400;  ///< the most triangles of a machine close by
 constexpr int    MachineFarBudget = 200;   ///< and from afar
 
 /** @brief What works on a field: the machines first, then the beasts and the people (from OX_PLOUGH on). */

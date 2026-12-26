@@ -144,6 +144,7 @@ struct LifeSite
     LifeContext    m_ctx;                                 ///< where and when
     uint64_t       m_seed = 1;                            ///< what varies
     float          m_waterY = -1e9f;                      ///< water scenes: the water's height (chunk coordinates)
+    float          m_fromRoad = 0.0f;                     ///< how far the anchor lies beyond the road's edge (m)
     Color          m_tone{ 120, 140, 80, 255 };           ///< the ground's colour there
     const Models  *m_models = nullptr;                    ///< for the animals' models (nullptr: none)
 };

@@ -2179,7 +2179,8 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
     const bool  kit = !rocker && geared( ride ) && !( lvl == OWN && seat == 1 );
     const float armX = look.m_female ? 0.142f : 0.163f, clear = look.m_female ? 0.016f : 0.0f, handX = armX + 0.04f + clear;
     MeshBuilder         figure;
-    const FigureDetailE fine = far ? FigureDetailE::FAR : FigureDetailE::NEAR;
+    // The player's own rider with all of their shape; in traffic as round as the figures beside the road.
+    const FigureDetailE fine = far ? FigureDetailE::FAR : lvl == OWN ? FigureDetailE::NEAR : FigureDetailE::BAKED;
     if ( ride.m_club >= 0 )
         buildClubMember( look, ride.m_club, figure, fine );
     else
@@ -2198,9 +2199,17 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
         if ( !far && ( ride.m_kind == TwoE::SPORT || lvl == OWN ) )
         {   // A lighter band across the shoulders.
             const Color light = ColorBrightness( look.m_topColor, 0.55f );
-            const float back = look.m_female ? -0.118f : -0.128f;
-            figure.quad( { -0.15f, 1.31f, back }, { 0.15f, 1.31f, back }, { 0.15f, 1.355f, back }, { -0.15f, 1.355f, back }, light,
-                         Gloss );
+            // Laid round the back in strips, so that it lies on it and stands off nowhere.
+            const float back = look.m_female ? -0.110f : -0.120f;
+            auto        at = [back]( int i, float y )
+            {
+                const float x = -0.15f + 0.05f * static_cast<float>( i );
+                return Vector3{ x, y, back * std::pow( 1.0f - ( x / 0.19f ) * ( x / 0.19f ), 0.45f ) - 0.006f };
+            };
+            const size_t band = figure.vertexCount();
+            for ( int i = 0; i < 6; ++i )
+                figure.quad( at( i, 1.31f ), at( i + 1, 1.31f ), at( i + 1, 1.355f ), at( i, 1.355f ), light, Gloss );
+            figure.smoothNormals( band, 60.0f );
         }
     }
     CrownE crown = CrownE::NOTHING;
@@ -2211,7 +2220,7 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
         else
             crown = !chopperKind( ride.m_kind ) && geared( ride ) && !( lvl == OWN && seat == 1 ) ? CrownE::FULL : CrownE::OPEN;
     }
-    const int sub = far ? 0 : 1;
+    const int sub = far ? 0 : lvl == OWN ? 2 : 1;
     if ( crown == CrownE::FULL )
     {
         figure.ball( { 0.0f, 1.675f, 0.0f }, { 0.132f, 0.135f, 0.152f }, helmet, sub, Gloss );
@@ -2270,12 +2279,20 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
     mb.appendPosed( figure,
                     [&]( Vector3 p, int limb, float )
                     {
-                        if ( limb == 2 || limb == 3 ) return arms[limb - 2].move( p, p.y >= ElbowY - 0.002f );
+                        // Close to a knee or an elbow a point goes part of the way with both bones: a soft bend.
+                        auto soft = [&p]( const Bend &b, float joint )
+                        {
+                            const float t = clampf( ( p.y - ( joint - 0.045f ) ) / 0.09f, 0.0f, 1.0f );
+                            if ( t <= 0.0f ) return b.move( p, false );
+                            if ( t >= 1.0f ) return b.move( p, true );
+                            return Vector3Lerp( b.move( p, false ), b.move( p, true ), t * t * ( 3.0f - 2.0f * t ) );
+                        };
+                        if ( limb == 2 || limb == 3 ) return soft( arms[limb - 2], ElbowY );
                         if ( limb < 0 ) return seated( p, pose );
                         const Bend &b = legs[limb % 2];
                         if ( p.y < AnkleY + 0.02f )   // the foot stays level on its peg
                             return Vector3Add( b.m_to[1], Vector3Subtract( p, b.m_to[0] ) );
-                        return b.move( p, p.y >= KneeY - 0.002f );
+                        return soft( b, KneeY );
                     },
                     { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
     if ( !greets ) return;

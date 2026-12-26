@@ -1276,12 +1276,15 @@ Vector3 astride( Vector3 p, int limb, float lean )
     };
     if ( limb == 0 || limb == 1 || limb == 4 || limb == 5 )
     {
-        if ( p.y < KneeY ) p = turn( p, KneeY, Knee );
+        // A share of the bend close to the joint: a soft curve, no corner.
+        const float knee = clampf( ( KneeY + 0.045f - p.y ) / 0.09f, 0.0f, 1.0f );
+        if ( knee > 0.0f ) p = turn( p, KneeY, Knee * knee );
         p = turn( p, HipY, -Thigh );
     }
     else if ( limb == 2 || limb == 3 )
     {
-        if ( p.y < ElbowY ) p = turn( p, ElbowY, -Elbow );
+        const float elbow = clampf( ( ElbowY + 0.045f - p.y ) / 0.09f, 0.0f, 1.0f );
+        if ( elbow > 0.0f ) p = turn( p, ElbowY, -Elbow * elbow );
         p = turn( turn( p, ShoulderY, -Arm ), HipY, lean );
     }
     else if ( p.y > HipY )
@@ -1296,7 +1299,7 @@ void seatRider( MeshBuilder &mb, const Look &look, Color helmet, Vector3 shift, 
 {
     const bool  far = detail == CarDetailE::FAR;
     MeshBuilder figure;
-    buildFigure( look, figure, far ? FigureDetailE::FAR : FigureDetailE::NEAR );
+    buildFigure( look, figure, far ? FigureDetailE::FAR : FigureDetailE::BAKED );
     mb.appendPosed( figure,
                     [&]( Vector3 p, int limb, float )
                     {   // The legs go round a motorcycle's tank and engine.
