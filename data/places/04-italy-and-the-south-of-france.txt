@@ -67,6 +67,7 @@ place VIA_APPIA | VIA APPIA | ITALY | NOON | LAZIO
     landmark OW_APPIA_METELLA 28 60
 
 place AMALFI | AMALFI COAST | ITALY | NOON | CAMPANIA
+    legend FIFTY KILOMETRES OF BENDS ABOVE THE SEA
     sea 1 0 -30
     water 1E6A9A
     land 6E9A4E 64904A 7A8A5C
@@ -101,6 +102,12 @@ place AMALFI | AMALFI COAST | ITALY | NOON | CAMPANIA
     scatter CO_AMALFI_LEMON_PERGOLA 0.008 8 20 1 1
     scatter CO_AMALFI_MULE_STEPS 0.004 8 14 1 1
     # --- end of country
+    # --- Legends raise
+    landmark LG_AMALFI_WATCHTOWER 14 40
+    once 3
+    landmark LG_AMALFI_LEMON_TERRACES 12 24
+    once 4
+    scatter LG_AMALFI_TILE_PILLAR 0.05 3 4 1 1
 
 place SICILY | SICILY | ITALY | NOON | SICILY
     peak broad -10 28 11 4A424C F4F6FA 0.72 smoke

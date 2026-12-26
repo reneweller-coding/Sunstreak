@@ -182,6 +182,8 @@ place HA_LONG_BAY | HA LONG BAY | VIETNAM | MIST | QUANG NINH
     scatter CO_HA_LONG_KARST_BLOCKS 0.01 7 30 1 1
 
 place HAI_VAN_PASS | HAI VAN PASS | VIETNAM | HAZE | THUA THIEN HUE
+    summit 496 HAI VAN PASS
+    legend THE PASS OF CLOUDS, FROM THE SEA TO 496 M AND BACK
     sea 1 0 -40
     water 2A7AA0
     hills 40 0 30
@@ -198,6 +200,12 @@ place HAI_VAN_PASS | HAI VAN PASS | VIETNAM | HAZE | THUA THIEN HUE
     scatter FISH_DRYING_RACKS 0.003 8 30 1 1
     landmark OW_HAI_VAN_GATE 22 55
     once 1
+    # --- Legends raise
+    landmark LG_HAIVAN_RAILWAY 16 30
+    once 3
+    landmark LG_HAIVAN_CLOUDBANK 60 100
+    once 3
+    scatter LG_HAIVAN_MILESTONE 0.02 2 4 1 1
 
 place BORNEO | BORNEO | MALAYSIA | HAZE | SABAH
     fields 0.3 78A048 90B058 68943C
@@ -340,6 +348,8 @@ place BANGKOK | BANGKOK | THAILAND | NIGHT | BANGKOK
     c 7A5A3A 6A5030
 
 place HA_GIANG | HA GIANG LOOP | VIETNAM | MIST | HA GIANG
+    serpentine 9
+    legend THE HAPPINESS ROAD, HIGH ABOVE THE NHO QUE RIVER
     land 6A9A48 609040 6A8A58
     verge 9A9690
     ranges 4A5A5A 8A9A9A 9
@@ -360,6 +370,11 @@ place HA_GIANG | HA GIANG LOOP | VIETNAM | MIST | HA GIANG
     once 1
     landmark OW_VUONG_PALACE 40 85
     once 1
+    # --- Legends raise
+    landmark LG_HAGIANG_RIVER_CANYON 45 80
+    once 2
+    scatter LG_HAGIANG_MILESTONE 0.02 2 3 1 1
+    scatter LG_HAGIANG_BUCKWHEAT 0.035 5 14 1 1
 
 place KUALA_LUMPUR | KUALA LUMPUR | MALAYSIA | HAZE | KUALA LUMPUR
     town
