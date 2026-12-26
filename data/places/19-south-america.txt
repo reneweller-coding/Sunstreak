@@ -6,6 +6,8 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place CARRETERA_AUSTRAL | CARRETERA AUSTRAL | CHILE | RAIN | AYSEN
+    serpentine 12
+    legend FJORDS, HANGING ICE AND GIANT LEAVES TO THE SOUTH
     rain 0.3
     land 4E8A44 467E3E 4A7A48
     hills 40 14 10 0.2
@@ -24,6 +26,8 @@ place CARRETERA_AUSTRAL | CARRETERA AUSTRAL | CHILE | RAIN | AYSEN
     once 3
     landmark OW_MARBLE_CAVE_ROCK 50 90
     once 2
+    # --- Legends raise
+    scatter LG_AUSTRAL_NALCA 0.08 3 14 1 1
 
 place PATAGONIA | PATAGONIA | ARGENTINA | ALPINE | CHUBUT
     peak massif -8 22 13 6E6470 F6F8FC 0.74
@@ -399,6 +403,7 @@ roam fox 1 2 14 40 walk 1
     floating
 
 place RUTA_40 | RUTA 40 | ARGENTINA | DESERT | SALTA
+    legend ARGENTINA FROM END TO END, SOME 5000 KM OF ONE ROAD
     peak cone -12 18 11 586488 F6F8FC 0.52
     clouds 0.25
     land B8A878 AC9C70 A89A74
@@ -422,6 +427,10 @@ place RUTA_40 | RUTA 40 | ARGENTINA | DESERT | SALTA
     scatter OW_PEPPER_CARPET 0.006 6 24 1 1
     scatter OW_SPICE_STALL 0.004 3 6 1 1
     scatter OW_ROUTE_FORTY_STONE 0.0015 2 5 1 1
+    # --- Legends raise
+    landmark LG_RUTA40_HIGH_SIGN 6 10
+    scatter LG_RUTA40_SHIELD 0.02 2 4 1 1
+    scatter LG_RUTA40_CARDON 0.075 6 30 1 1
 
 place VALPARAISO | VALPARAISO | CHILE | MORNING | VALPARAISO
     town
@@ -446,6 +455,9 @@ place VALPARAISO | VALPARAISO | CHILE | MORNING | VALPARAISO
     landmark OW_VALPARAISO_CLOCK_BUILDING 26 45
 
 place CARACOLES | PASO LOS CARACOLES | CHILE | ALPINE | VALPARAISO
+    serpentine 29 CURVA
+    summit 2880 PORTILLO
+    legend A STACK OF 29 HAIRPINS UP TO PORTILLO
     land 9A8A70 8E7E66 8A8070
     verge 8A8070
     ranges 5A5A64 F0F2F6 15
@@ -463,6 +475,12 @@ place CARACOLES | PASO LOS CARACOLES | CHILE | ALPINE | VALPARAISO
     once 1
     landmark OW_ANDES_STONE_REFUGE 30 60
     once 3
+    # --- Legends raise
+    landmark LG_CARACOLES_SNOWSHED 8 12
+    once 2
+    landmark LG_CARACOLES_LORRY_QUEUE 4 6
+    once 3
+    scatter LG_CARACOLES_CHAIN_POST 0.035 2 3 1 1
 
 place BUENOS_AIRES | BUENOS AIRES | ARGENTINA | GOLDEN | BUENOS AIRES CITY
     town
@@ -699,6 +717,9 @@ place SURINAME_RIVER | SURINAME RIVER | SURINAME | HAZE
     p PALM 0.08 3 11
 
 place RIO_DO_RASTRO | SERRA DO RIO DO RASTRO | BRAZIL | MIST | SANTA CATARINA
+    serpentine 26
+    summit 1460 MIRANTE
+    legend 284 BENDS COILED UP A GREEN MOUNTAIN WALL
     fog 0.003
     land 5E9A44 56903E 5E8A4A
     verge 8A8278
@@ -721,6 +742,10 @@ place RIO_DO_RASTRO | SERRA DO RIO DO RASTRO | BRAZIL | MIST | SANTA CATARINA
     scatter OW_TAIPA_CORRAL 0.004 10 30 1 1
     scatter OW_FUJI_APPLE_STALL 0.004 3 6 1 1
     scatter OW_COATI_ROCKS 0.004 3 8 1 1
+    # --- Legends raise
+    landmark LG_RASTRO_COILED_WALL 30 55
+    once 3
+    scatter LG_RASTRO_BEND_LAMP 0.04 2 3 1 1
 
 place SAO_PAULO | SAO PAULO | BRAZIL | HAZE | SAO PAULO
     town

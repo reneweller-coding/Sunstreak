@@ -419,7 +419,7 @@ bool fieldAt( const Track &track, const SeasonClock &seasons, uint64_t seed, lon
     const BiomeE    biome = track.stageBiome( stage );
     const BiomeDef &d = biomeDef( biome );
     const float     own = d.m_surface.m_fields;   // the share its "fields" step gives
-    if ( d.m_underwater || d.m_town || ( !d.m_country && own <= 0.0f ) ) return false;
+    if ( d.m_underwater || d.m_ice || d.m_tide || d.m_town || ( !d.m_country && own <= 0.0f ) ) return false;
     const bool wild = fieldWild( d.m_is );
     if ( wild && own <= 0.0f ) return false;
     const FieldRule *rule = fieldRule( d.m_is );

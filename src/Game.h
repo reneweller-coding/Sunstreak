@@ -15,6 +15,8 @@
  */
 #pragma once
 
+#include "Tide.h"
+
 #include "Audio.h"
 #include "Haptics.h"
 #include "Car.h"
@@ -456,6 +458,15 @@ private:
      * @param[in] h  seconds
      */
     void levelStep( float h );
+
+    /**
+     * @brief The tide over a causeway (GameTide.cpp): its clock, the water round the car, what beating it brings.
+     * @param[in] h  the step (s)
+     */
+    void tideStep( float h );
+
+    /** @brief The line that says how long the tide still leaves. */
+    void tideHud();
 
     /**
      * @brief The demo driver stops before a closed crossing.
@@ -1443,6 +1454,7 @@ private:
     HabitWatch             m_habits;               ///< the opening bridge and the points for speed bumps
     bool                   m_habitTest = false;    ///< --find bump|ford|drawbridge: wherever a place has them
     bool                   m_wasInFord = false;    ///< in a ford at the last step (the splash going in)
+    TideRun                m_tide;                 ///< the tide of the causeway driven on (Tide.h)
     int                    m_bumpEvent = 0;        ///< this frame's speed bump: 1 rocked over, 2 hopped
     float                  m_greetBack = 0.0f;     ///< seconds the player's rider still greets
     float                  m_greetRest = 0.0f;     ///< seconds until they greet again

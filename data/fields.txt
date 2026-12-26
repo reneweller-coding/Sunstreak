@@ -734,3 +734,12 @@ place:ALSACE | strips | 60-120 | 120-260 | 0.75 | track
 place:PERIGORD | patchwork | 50-110 | 60-140 | 0.55 | trees
 place:RIAS_BAIXAS | patchwork | 25-55 | 30-70 | 0.45 | wall
 place:MAESTRAZGO | terraces | 25-60 | 30-70 | 0.30 | wall
+# --- Legends europe: nothing is farmed beside these bends
+wild | place:TREMOLA, LYSEVEGEN, DEREBASI, SAN_BOLDO
+
+# --- Legends man
+country:ISLE OF MAN | hedged | 50-100 | 60-120 | 0.6 | wall
+
+# --- Legends far
+wild | place:PANLONG, CANON_DEL_PATO, BEARTOOTH, STUART_HIGHWAY
+place:KELOK_44 | terraces | 20-40 | 15-30 | 0.50 | bund

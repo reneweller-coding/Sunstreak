@@ -152,3 +152,7 @@ PAMPA | place:BUENOS_AIRES | 70 | 8 | ground towns single engine halt:HALT_LATIN
 AU_GRAIN | place:SYDNEY, MELBOURNE, BRISBANE, PERTH, ADELAIDE | 70 | 16 | ground single freight engine halt:HALT_OUTBACK
 NZ_LOGS | place:AUCKLAND, WELLINGTON | 70 | 14 | ground single narrow freight engine halt:HALT_OUTBACK
 UK_UNIT | place:COTSWOLDS, YORKSHIRE_DALES, CAIRNGORMS, IRONBRIDGE, NORFOLK_BROADS, SNOWDONIA | 110 | 3 | ground towns halt:HALT_BRITAIN
+
+# --- Legends man
+MANX_ELECTRIC | ISLE OF MAN | 30 | 0 | ground single narrow wires halt:HALT_BRITAIN
+MANX_STEAM | ISLE OF MAN | 40 | 2 | ground single narrow engine halt:HALT_BRITAIN

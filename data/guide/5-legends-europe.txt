@@ -1,0 +1,5 @@
+# The travel guide: the legendary roads of Europe added after 1.6.0 (PLACE | SENTENCE, see data/README.txt).
+SAN_BOLDO | Army engineers cut these bends into a rock face in 1918, in about a hundred days.
+TREMOLA | Granite setts still pave the old Gotthard road, stacked bend upon bend on walls of cut stone.
+LYSEVEGEN | Twenty-seven hairpins tie the bare granite heights to the fjord; snow shuts the road all winter.
+DEREBASI | Gravel bends without a rail climb from the green valleys of the Black Sea to the high pastures.

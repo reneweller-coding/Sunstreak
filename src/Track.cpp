@@ -1053,6 +1053,17 @@ bool Track::planSerpentine( double s )
             pin.push_back( 0 );
         }
     };
+    // Which hairpins of the climb lie inside the rock ("bendtunnels"): every other one, so that they stand one above
+    // the other in the same face; a lone one is the second from the foot.
+    const int tunnels = std::min( static_cast<int>( place.m_bendTunnels ), up + down );
+    const int apart = tunnels * 2 < up ? 2 : 1;
+    const int firstTunnel = tunnels >= up ? 0 : 1;
+    auto      inRock = [&]( int k )
+    {
+        const int from = k - firstTunnel;
+        return place.m_bendTunnels == 255 || ( from >= 0 && from % apart == 0 && from / apart < tunnels );
+    };
+    std::vector<std::pair<size_t, size_t>> rock;   // the bends in tunnels, first and one past the last segment
     const float h0 = m_genHeading;
     float       d = h0 > 0.05f ? 1.0f : h0 < -0.05f ? -1.0f : m_rng.sign();
     if ( std::abs( d * Theta - h0 ) > 0.02f )
@@ -1071,13 +1082,19 @@ bool Track::planSerpentine( double s )
         {
             leg( k < up ? legUp : legDown );
         }
+        const size_t bendFrom = curve.size();
         bendBy( -d, Radius, 2.0f * Theta, 0.18f, numbered && k < up ? up - k : 0 );
+        if ( inRock( k ) ) rock.emplace_back( bendFrom, curve.size() );
         d = -d;
     }
     leg( legDown );
     const size_t descentTo = curve.size();
     bendBy( -d, Turn, Theta, 0.32f, 0 );
     const size_t n = curve.size();
+    // A tunnel begins before its bend and ends after it, leaving daylight on the legs between two of them.
+    const size_t lead = static_cast<size_t>( clampf( std::min( legUp, legDown ) / SegmentLength / 3.0f, 2.0f, 6.0f ) );
+    for ( const auto &[from, to] : rock )
+        for ( size_t i = from - std::min( from, lead ); i < std::min( n, to + lead ); ++i ) flags[i] |= SEG_TUNNEL;
 
     // The grades: into the climb, up, over the summit, down to where it began, out of it. The descent is as steep as
     // it must be to come down again (within reason; the rest the road loses afterwards).

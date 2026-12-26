@@ -730,3 +730,6 @@ look | place:PARAMARIBO | lang=nl signs=PAINTED*2,GILT,ENAMEL colours=F8F6F0/1E4
 speak | place:SAN_JUAN | lang=es
 # --- Package 104, point four
 speak | country:GREENLAND | lang=da
+
+# --- Legends man
+speak | country:ISLE OF MAN | lang=uken

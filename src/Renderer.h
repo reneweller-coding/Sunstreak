@@ -157,6 +157,8 @@ struct SceneInput
     std::vector<PoliceDraw> m_police;            ///< the police
     std::vector<ScenePiece> m_puddles;           ///< the puddles the rain left (m_mesh unused: the models' puddle)
     float                   m_slush = 0.0f;      ///< 0..1 slush on the road (snow)
+    int                     m_tideStage = -1;    ///< the stage whose tide the clock runs (-1: none)
+    float                   m_tideLevel = -1.5f; ///< how high its water stands over the road (m, Tide.h)
     bool                    m_shadows = true;    ///< real-time sun shadows
     float                   m_lensRain = 0.0f;   ///< 0..1 drops on the lens
     const std::deque<SkidMark> *m_skids = nullptr;   ///< the tyres' marks on the road

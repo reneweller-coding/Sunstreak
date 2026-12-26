@@ -483,6 +483,7 @@ Pavement pavementAt( const Track &track, const Models &models, uint64_t seed, lo
 }
 
 constexpr float TunnelLift = 18.0f;    ///< height of the hill over a tunnel
+constexpr float BendLift = 9.5f;       ///< and over a hairpin's ("bendtunnels"), under the leg above
 constexpr float ValleyDepth = 22.0f;   ///< depth of the valley under a bridge
 constexpr int   RampSegments = 7;      ///< segments over which the hill rises and the valley falls
 
@@ -500,6 +501,75 @@ float tunnelCover( const Track &track, long index )
             best =
                 std::max( best, 1.0f - static_cast<float>( std::abs( d ) ) / static_cast<float>( RampSegments + 1 ) );
     return best;
+}
+
+/**
+ * @brief How much of a segment belongs to places of a kind (crossfaded at a border).
+ * @param[in] seg   the segment
+ * @param[in] what  the kind: BiomeDef::m_tide or m_ice
+ * @return 0..1
+ */
+float placeShare( const Segment &seg, bool BiomeDef::*what )
+{
+    const float a = biomeDef( static_cast<BiomeE>( seg.m_biome ) ).*what ? 1.0f : 0.0f;
+    const float b = biomeDef( static_cast<BiomeE>( seg.m_biomeTo ) ).*what ? 1.0f : 0.0f;
+    return lerpf( a, b, seg.m_blend );
+}
+
+/**
+ * @brief What lies on one segment's stretch of the frozen sea: drifts of snow, and dark cracks running off.
+ * @param[in,out] out    the ground's triangles
+ * @param[in]     A      the segment's start
+ * @param[in]     B      its end
+ * @param[in]     j      its number
+ * @param[in]     side   -1 left, 1 right
+ * @param[in]     seed   the road's seed
+ * @param[in]     ya     the ice's height over the road at the start
+ * @param[in]     yb     and at the end
+ * @param[in]     ice    the ice's colour
+ */
+void iceSheet( MeshBuilder &out, const Cross &A, const Cross &B, long j, float side, uint64_t seed, float ya, float yb,
+               Color ice )
+{
+    const uint64_t key = seed ^ ( side < 0.0f ? 0x1CE1ull : 0x1CE2ull );
+    auto           roll = [&]( int k ) { return hashFloat( key + static_cast<uint64_t>( k ), static_cast<uint64_t>( j ) ); };
+    // A point on the ice, t along the segment, off the road's edge.
+    auto spot = [&]( float t, float off )
+    {
+        return Vector3Lerp( at( A, side * ( A.m_edge + off ), ya + 0.03f ), at( B, side * ( B.m_edge + off ), yb + 0.03f ),
+                            t );
+    };
+    const Mat  matt = { 0.0f, 0.1f }, shine = { 0.0f, 0.6f };
+    auto       lay = [&]( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col, Mat m )
+    {
+        // (Wound so that both sides of the road show it from above.)
+        if ( side > 0.0f )
+            out.quad( a, b, c, d, col, m );
+        else
+            out.quad( d, c, b, a, col, m );
+    };
+    for ( int k = 0; k < 3; ++k )
+    {
+        // A drift: a low, ragged patch of snow, longer than wide, some near the lane and most far out.
+        if ( roll( k * 5 ) > 0.6f ) continue;
+        const float off = 7.0f + roll( k * 5 + 1 ) * roll( k * 5 + 1 ) * 130.0f, wide = 0.8f + 3.0f * roll( k * 5 + 2 );
+        const float t0 = roll( k * 5 + 3 ) * 0.4f, t1 = t0 + 0.3f + 0.7f * roll( k * 5 + 4 );
+        const Color snow = scaleColor( Color{ 226, 234, 242, 255 }, 0.95f + 0.05f * roll( k * 5 + 2 ) );
+        lay( spot( t0, off ), spot( t0 + 0.2f, off + wide ), spot( t1, off + wide * 0.8f ), spot( t1 + 0.15f, off - 0.3f ),
+             snow, matt );
+    }
+    if ( roll( 40 ) < 0.4f )
+    {
+        // A crack in three kinks.
+        float off = 6.0f + roll( 41 ) * 40.0f, t = roll( 42 ) * 0.5f;
+        for ( int k = 0; k < 3; ++k )
+        {
+            const float next = off + ( roll( 43 + k ) - 0.35f ) * 9.0f, on = t + 0.35f + 0.3f * roll( 47 + k );
+            lay( spot( t, off ), spot( t, off + 0.16f ), spot( on, next + 0.1f ), spot( on, next ), scaleColor( ice, 0.62f ),
+                 shine );
+            off = next, t = on;
+        }
+    }
 }
 
 /**
@@ -818,7 +888,12 @@ float World::plainHeight( const Track &track, long index, float lateral, const T
         const float    rough =
             6.0f * ( valueNoise( x * 0.012, z * 0.012, seed + 31 ) - 0.5f ) * smoothstepf( 15.0f, 70.0f, a );
         const float side = static_cast<float>( sp->height( x, z ) ) - road + rough;
-        return lerpf( -0.35f * smoothstepf( 0.0f, 4.0f, a ), side, smoothstepf( 2.0f, 9.0f, a ) );
+        const float h = lerpf( -0.35f * smoothstepf( 0.0f, 4.0f, a ), side, smoothstepf( 2.0f, 9.0f, a ) );
+        // Over a hairpin in the rock the mountain closes above the tube.
+        const float cover = tunnelCover( track, index );
+        if ( cover <= 0.0f ) return h;
+        const float lid = BendLift * cover * smoothstepf( 0.0f, 3.0f, a ) * ( 1.0f - smoothstepf( 30.0f, 80.0f, a ) );
+        return std::max( h, lid );
     }
     // Round a fork the land lies flat and level with the road, far out to where the other carriageway goes; so does the
     // land of a landing plane's runway, on its side.
@@ -832,7 +907,18 @@ float World::plainHeight( const Track &track, long index, float lateral, const T
     const float hills = fbm( s * 0.0035, lateral * 0.005, seed + 23 ) * 0.5f + 0.5f;
     h += terrain.m_hills * keep * smoothstepf( 30.0f, 220.0f, a ) * hills * 1.6f;
     const float water = ( left ? terrain.m_waterLeft : terrain.m_waterRight ) * keep;
-    if ( water > 0.0f ) h = lerpf( h, terrain.m_seaLevel - 4.5f, water * smoothstepf( 4.0f, 22.0f, a ) );
+    // Under an ice road's frozen sea the ground lies just below the ice, so that what stands out there stands on it.
+    const float ice = placeShare( track.segment( index ), &BiomeDef::m_ice );
+    if ( water > 0.0f )
+        h = lerpf( h, terrain.m_seaLevel - lerpf( 4.5f, 0.15f, ice ), water * smoothstepf( 4.0f, 22.0f, a ) );
+    if ( const float tide = placeShare( track.segment( index ), &BiomeDef::m_tide ); tide > 0.0f )
+    {
+        // Tidal flats: falling very gently from the causeway, rippled, with shallow pools and channels.
+        const float ripple = valueNoise( s * 0.045, lateral * 0.07, seed + 71 ) - 0.5f;
+        const float flats = -0.35f * smoothstepf( 0.0f, 4.0f, a ) - 0.2f * smoothstepf( 4.0f, 14.0f, a ) -
+                            1.55f * smoothstepf( 14.0f, 260.0f, a ) + 0.45f * ripple * smoothstepf( 6.0f, 20.0f, a );
+        h = lerpf( h, flats, tide );
+    }
     const float cover = tunnelCover( track, index );
     if ( cover > 0.0f )
         h += TunnelLift * cover * smoothstepf( 0.0f, 6.0f, a ) * ( 1.0f - smoothstepf( 60.0f, 140.0f, a ) );
@@ -869,13 +955,13 @@ namespace
 {
 
 /**
- * @brief The eight meshes of a chunk, in the order their data is copied.
+ * @brief The nine meshes of a chunk, in the order their data is copied.
  * @param[in] c  the chunk
  * @return the meshes
  */
-std::array<Mesh *, 8> meshesOf( Chunk &c )
+std::array<Mesh *, 9> meshesOf( Chunk &c )
 {
-    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair };
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair, &c.m_tide };
 }
 
 /**
@@ -883,9 +969,9 @@ std::array<Mesh *, 8> meshesOf( Chunk &c )
  * @param[in] c  the baked chunk
  * @return the builders
  */
-std::array<const MeshBuilder *, 8> buildersOf( const BakedChunk &c )
+std::array<const MeshBuilder *, 9> buildersOf( const BakedChunk &c )
 {
-    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair };
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair, &c.m_tide };
 }
 
 /**
@@ -903,7 +989,7 @@ void boundChunk( BakedChunk &c )
 {
     c.m_bounds = Bounds{};
     for ( const MeshBuilder *m :
-          { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair } )
+          { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair, &c.m_tide } )
         c.m_bounds.add( m->bounds() );
 }
 
@@ -973,6 +1059,7 @@ void World::startUpload( BakedChunk &&baked )
     p.m_chunk.m_index = p.m_baked.m_index;
     p.m_chunk.m_origin = p.m_baked.m_origin;
     p.m_chunk.m_bounds = p.m_baked.m_bounds;
+    p.m_chunk.m_tideStage = p.m_baked.m_tideStage;
     const auto meshes = meshesOf( p.m_chunk );
     const auto builders = buildersOf( p.m_baked );
     for ( size_t i = 0; i < meshes.size(); ++i )
@@ -2044,7 +2131,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const BiomeDef *rule = nullptr;
         p.m_ctx = lifeContext( j, fs, rule );
         // (No village life and no work on the fields in a national park.)
-        if ( !rule->m_country || rule->m_underwater || rule->m_park != ParkE::NONE ) return p;
+        if ( !rule->m_country || rule->m_underwater || rule->m_park != ParkE::NONE || rule->m_ice || rule->m_tide )
+            return p;
         // The road there: nothing on a bridge, in a tunnel or a gallery, at a fork, a crossing, a runway, a rail, a
         // checkpoint, or where the land beyond belongs to the next leg of a pass.
         for ( long q = j - 4; q <= j + 4; ++q )
@@ -2791,8 +2879,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const Color deep = lerpColor( lerpColor( scaleColor( sea, 0.62f ), Color{ 16, 40, 96, 255 }, 0.25f ),
                                           scaleColor( sea, 0.8f ), lake );
             const float outs[4] = { 0.0f, 30.0f, 140.0f, 1200.0f };
-            const Color tones[4] = { shallow, lerpColor( shallow, sea, 0.6f ), sea, deep };
-            const Mat   water = { sf.m_waterGlow, A.m_sea.m_gloss };
+            const bool  frozen = bridgeBiome( seg ).m_ice, tidal = bridgeBiome( seg ).m_tide;
+            const Color tones[4] = { frozen ? scaleColor( sea, 1.08f ) : shallow,
+                                     frozen ? sea : lerpColor( shallow, sea, 0.6f ), frozen ? scaleColor( sea, 0.96f ) : sea,
+                                     frozen ? scaleColor( sea, 0.9f ) : deep };
+            // (Ice shines, but no swell runs over it.)
+            const Mat   water = { sf.m_waterGlow, frozen ? 0.55f : A.m_sea.m_gloss };
             const Mat   waters[4] = { water, water, water, water };
             const float canal = front ? landRow( j ).m_front[s]->m_canal : 0.0f;
             if ( canal > 0.0f )
@@ -2808,9 +2900,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const Color   col[4] = { tones[k], tones[k + 1], tones[k + 1], tones[k] };
                 ground.quadV( q, col, waters );
             }
-            if ( A.m_flotsam > 0.0f && !tunnel )
+            if ( frozen )
+                iceSheet( ground, A, B, j, s, seed, ya, yb, sea );
+            if ( A.m_flotsam > 0.0f && !tunnel && !frozen )
                 drift( A, B, j, s, side * wa, side * ( wa + 14.0f ), ya, A.m_flotsam );
-            if ( w > 0.95f && !tunnel && lake < 0.5f && !front )
+            if ( w > 0.95f && !tunnel && lake < 0.5f && !front && !frozen && !tidal )
             {
                 // The surf: white on the beach's edge, thinning out over the first metres of water; broken here and there.
                 const float broken = hashFloat( seed + 47 + static_cast<uint64_t>( s ), static_cast<uint64_t>( j ) );
@@ -2861,8 +2955,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // The hill's lid over the tube, and the portals.
             const float ea = A.m_edge + 6.0f, eb = B.m_edge + 6.0f;
             const Color lid = sf.m_groundFar;
-            props.quad( at( A, -ea, TunnelLift ), at( B, -eb, TunnelLift ), at( B, eb, TunnelLift ),
-                        at( A, ea, TunnelLift ), lid );
+            const float lift = track.serpentineAt( j ) ? BendLift : TunnelLift;
+            props.quad( at( A, -ea, lift ), at( B, -eb, lift ), at( B, eb, lift ), at( A, ea, lift ), lid );
             const bool entry = !( track.segment( j - 1 ).m_flags & SEG_TUNNEL );
             const bool exit = !( track.segment( j + 1 ).m_flags & SEG_TUNNEL );
             const RoadCustoms mouths = roadCustoms( bridgeBiome( seg ) );
@@ -2875,7 +2969,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 site.m_out = Vector3Scale( X.m_forward, end == 0 ? -1.0f : 1.0f );
                 site.m_half = X.m_hw + RumbleWidth + 0.6f;
                 site.m_edge = X.m_edge + 6.0f;
-                site.m_top = TunnelLift;
+                site.m_top = lift;
                 site.m_slope = lid;
                 buildPortal( props, site, mouths.m_portal, mouths.m_portalColour );
             }
@@ -3941,7 +4035,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
             }
             // The poles of the overhead lines beside the country road (data/roadside.txt), every 60 m on the right.
-            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && side > 0 && !tunnel && !bridge && !forkClear &&
+            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && !rule.m_ice && !rule.m_tide && side > 0 && !tunnel && !bridge && !forkClear &&
                  j % std::max( 2L, static_cast<long>( 60.0f / SegmentLength + 0.5f ) ) == 0 )
             {
                 const float l = A.m_hw + RumbleWidth + 5.5f;
@@ -3950,7 +4044,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
             // The wires between the poles: from the insulators of this segment's end to the next one's, sagging between
             // two poles; a pair more on the pole where the data says the line carries six conductors or more.
-            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && side > 0 && !tunnel && !bridge && !forkClear )
+            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && !rule.m_ice && !rule.m_tide && side > 0 && !tunnel && !bridge && !forkClear )
             {
                 const long  span = std::max( 2L, static_cast<long>( 60.0f / SegmentLength + 0.5f ) );
                 const float u0 = static_cast<float>( j % span ) / static_cast<float>( span ),
@@ -4729,7 +4823,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 // How far from the road's edge something may stand on a side with water: not far out on the water
                 // (the places keep the sea off their land), but what stands by the sea (a lighthouse, a tower) goes as
                 // far as the land does, less its reach (set below) and 2 m.
-                float landLimit = 12.0f, coastDist = -1.0f;
+                float landLimit = rule.m_ice || rule.m_tide ? 1e9f : 12.0f, coastDist = -1.0f;
                 if ( pr.m_coast && !pr.m_shore && !pr.m_onWater && waterSide > 0.5f && shoreLevel >= -8.0f )
                 {
                     const float edge = waterLine();
@@ -5797,7 +5891,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // a town, on a village's plots, under snow; at fresh water and at ponds their own plants.
             {
                 VergeSpot &vs = vergeSpots[static_cast<size_t>( ( j - i0 ) * 2 + ( side > 0.0f ? 1 : 0 ) )];
-                const bool common = rule.m_country && !rule.m_underwater && !tunnel && !bridge && !viaduct && !hasRunway &&
+                const bool common = rule.m_country && !rule.m_underwater && !rule.m_ice && !rule.m_tide && !tunnel && !bridge && !viaduct && !hasRunway &&
                                     !forkLand && seg.m_gallery == 0 && reachHere <= 0.0f;
                 vs.m_land = common && !wet && !railed && !street && !built && A.m_season.m_winter < 0.4f &&
                             landRow( j ).m_snowCover < 0.3f && !floraWhiteGround( rule );
@@ -6697,6 +6791,28 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     c.m_decals = std::move( decals );
     c.m_life = std::move( lifeMesh );
     c.m_lifeFair = std::move( lifeFairMesh );
+    // The tide's water (Tide.h): a flat sheet at the road's height, which the renderer draws as high as the water
+    // stands. At the causeway's ends it dips away under the flats.
+    for ( long j = i0; j < i0 + ChunkSegments; ++j )
+    {
+        const Segment &seg = track.segment( j );
+        const float    share = placeShare( seg, &BiomeDef::m_tide ), next = placeShare( track.segment( j + 1 ), &BiomeDef::m_tide );
+        if ( share <= 0.0f && next <= 0.0f ) continue;
+        if ( c.m_tideStage < 0 ) c.m_tideStage = seg.m_stage;
+        const Cross  &A = landRow( j ).m_cross, &B = landRow( j + 1 ).m_cross;
+        const Color   muddy = lerpColor( A.m_sea.m_color, Color{ 150, 160, 140, 255 }, 0.35f );
+        constexpr float Across[] = { -600.0f, -260.0f, -130.0f, -60.0f, -26.0f, -9.0f, 0.0f,
+                                     9.0f,    26.0f,   60.0f,   130.0f, 260.0f, 600.0f };
+        auto spot = []( const Cross &X, float l, float w )
+        {
+            Vector3 p = Vector3Add( at( X, 0.0f, 0.0f ), Vector3Scale( X.m_right, l ) );
+            p.y += ( w - 1.0f ) * 4.0f;
+            return p;
+        };
+        for ( size_t k = 0; k + 1 < std::size( Across ); ++k )
+            c.m_tide.quad( spot( A, Across[k], share ), spot( B, Across[k], next ), spot( B, Across[k + 1], next ),
+                           spot( A, Across[k + 1], share ), muddy, Mat{ 0.0f, 0.95f } );
+    }
     placeFarm( track, m_seasons, models, c );
 }
 

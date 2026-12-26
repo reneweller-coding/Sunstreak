@@ -810,3 +810,6 @@ TILES    | place:JINHUA | B87458 8A503C | size=0.4
 SLABS    | place:BELFAST | A49E94 7E786E | size=0.7
 CONCRETE | place:NUUK | 8A8A86 6C6C68 | size=2.0
 TILES    | place:PAPEETE | D8CCB0 B89878 | size=0.4
+
+# --- Legends man
+SLABS    | country:ISLE OF MAN | A8A49C 8A867E | size=0.75 | kerb=8E8C88,86847E

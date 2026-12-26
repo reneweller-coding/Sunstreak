@@ -1946,3 +1946,15 @@ outfit place:LAS_VEGAS | everyday | 14 | any | shirt trousers | cap:0.1 | bag:0.
 outfit place:YOSEMITE,GRAND_CANYON,ZION,TORRES_DEL_PAINE,BANFF,RAINBOW_MOUNTAIN | everyday | 22 | any | jacket trousers | beanie:0.25 cap:0.2 | backpack:0.75 | top=C8302A,2A5A8A,E86A10,3A7A4A,303038,E8B820,2AA8A0 bottom=3A3A42,6A5A44,5A5A48,1E1E24 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=C8302A,2A2A30,2A5A8A,E8B820
 outfit place:YOSEMITE,GRAND_CANYON,ZION,TORRES_DEL_PAINE,BANFF,RAINBOW_MOUNTAIN | everyday | 14 | any | shirt trousers vest | hat:0.35 cap:0.2 | backpack:0.6 camera:0.2 | top=C8B890,5A7A9A,8A3A3A,6A8A5A bottom=6A5A44,5A5A48,3A3A42 accent=2A2A30,C8302A,3A5A3A head=8A6A3A,C8B070,3A4A3A
 outfit place:YOSEMITE,GRAND_CANYON,ZION,TORRES_DEL_PAINE,BANFF,RAINBOW_MOUNTAIN | everyday | 10 | any | tshirt shorts | cap:0.3 hat:0.2 | backpack:0.7 | top=C8302A,2A5A8A,E86A10,3A7A4A,303038,E8B820,2AA8A0 bottom=6A5A44,5A5A48,3A3A42 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=8A6A3A,C8B070,3A4A3A
+
+# --- Legends man
+skin country:ISLE OF MAN | F6D6BC F6D6BC F2CFAE F2CFAE EAC09C E4BA96 D2A07C 8A5A3C
+hair country:ISLE OF MAN | 2E2218 4A3420 5E4026 5E4026 8A6A3A C8A860 A8582E 9A968E
+outfit country:ISLE OF MAN | everyday | 18 | any | jacket trousers | beanie:0.1 flatcap:0.08 | bag:0.1 backpack:0.1 | top=1E2A44,2A4A3A,8A2A2A,6A6A70 bottom=3A4A6A,2A2A30
+outfit country:ISLE OF MAN | everyday | 14 | any | coat trousers | flatcap:0.1 | shopping:0.2 | top=2A2A30,5A4A3A,3A4A5A,7A6A4A bottom=3A4A6A,2A2A30
+outfit country:ISLE OF MAN | everyday | 14 | any | tshirt trousers | cap:0.1 | backpack:0.15 | top=C8302A,F2F0E8,2A4AA8,1E1E24 bottom=3A4A6A,4A4A4A
+outfit country:ISLE OF MAN | everyday | 14 | any | jacket trousers | - | - | top=1A1A1C,1A1A1C,8A1C1C,1C3A78 bottom=1A1A1C,222226
+outfit country:ISLE OF MAN | everyday | 8 | f | shirt skirt | - | bag:0.4 | top=E8E4D8,8A3A5A,4A7A8A bottom=1E1E24,3A4A6A
+# --- Legends far
+outfit place:PANLONG | traditional | 30 | m | coat trousers | cap:0.7 | - | top=2A2A30,3A3A44,4A3A2A bottom=2A2A30,3A3A44 head=2A2A30,4A4A50
+outfit place:PANLONG | traditional | 35 | f | longdress | fez:0.6 headscarf:0.4 | - | top=A8282A,C8302A,8A2A4A accent=E8E4D8,C8A030 head=B8303A,A8282A,E8E4D8

@@ -1,0 +1,6 @@
+# Reiseführer: die legendären Straßen, Paket far.
+PANLONG | Eine neue Straße, in Hunderten Kurven an kahlen Pamirhängen hinauf, im Land der Tadschiken.
+KELOK_44 | Jede der vierundvierzig Kehren trägt eine Nummer, durch den Wald hinab zum Kratersee Maninjau.
+CANON_DEL_PATO | Eine schmale Straße in tiefer Schlucht, durch rund fünfunddreißig Tunnel im nackten Fels.
+BEARTOOTH | Sie steigt über die Baumgrenze auf eine Hochfläche voller kleiner Seen, mit Schnee bis in den Sommer.
+STUART_HIGHWAY | Sie quert den ganzen Kontinent entlang der alten Überland-Telegrafenlinie.

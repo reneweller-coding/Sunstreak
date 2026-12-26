@@ -1,0 +1,849 @@
+# Legendary roads: shapes of the fifteen places raised to legendary (package raise).
+# +x faces the road, z along it, metres.
+
+shape LG_AMALFI_WATCHTOWER
+    # A round watchtower of pale stone on its rock, merlons round the top: the coast's old lookouts.
+    cyl 0 0 0 4.6 3.8 3 10 8A7A66
+    cyl 0 3 0 3.6 3.2 7 12 C2AC88
+    cyl 0 10 0 3.6 3.7 0.6 12 A8906C
+    ring 10 3.3 0
+    box 0 11 0 0.35 0.45 0.45 B8A07C
+    cyl 0 10.6 0 2.4 2.4 0.3 12 7A6A56
+    box 3.34 7.4 0 0.12 0.6 0.4 2A201A
+    box 3.42 4.2 0 0.14 0.9 0.6 3A2A1E
+    tbox 3.9 0 3 1.4 0.5 3.6 4 3 0.3 0.5 9A8A70
+    blob -2 1 3.2 2.2 1.6 2 7A6A58 0.7
+    blob 1.5 0.6 -4 1.8 1.2 1.6 8A7A64 0.7
+
+shape LG_AMALFI_LEMON_TERRACES
+    # Three terraces of dry stone one above another, lemons hanging from chestnut pergolas.
+    box 3.95 1.1 0 0.18 1.1 9 A89474
+    box 2.5 2.14 0 1.6 0.08 9 7A6A44
+    repeat 7 0 0 2.8
+    cyl 3.4 2.2 -8.4 0.07 0.07 1.7 4 7A5A3A
+    tube 3.4 3.9 -8.6 3.4 3.9 8.6 0.05 3 7A5A3A
+    blob 2.5 3.95 -7.5 1.1 0.4 1.3 2E5A24 leafy
+    blob 2.5 3.95 -4.5 1.1 0.4 1.3 3A6A2A leafy
+    blob 2.5 3.95 -1.5 1.1 0.4 1.3 2E5A24 leafy
+    blob 2.5 3.95 1.5 1.1 0.4 1.3 3A6A2A leafy
+    blob 2.5 3.95 4.5 1.1 0.4 1.3 2E5A24 leafy
+    blob 2.5 3.95 7.5 1.1 0.4 1.3 3A6A2A leafy
+    blob 3.5 3.35 -8 0.2 0.27 0.2 F8D820 plain
+    blob 3.5 3.25 -6 0.2 0.27 0.2 F8D820 plain
+    blob 3.5 3.35 -4 0.2 0.27 0.2 F8D820 plain
+    blob 3.5 3.25 -2 0.2 0.27 0.2 F8D820 plain
+    blob 3.5 3.35 0 0.2 0.27 0.2 F8D820 plain
+    blob 3.5 3.25 2 0.2 0.27 0.2 F8D820 plain
+    blob 3.5 3.35 4 0.2 0.27 0.2 F8D820 plain
+    blob 3.5 3.25 6 0.2 0.27 0.2 F8D820 plain
+    blob 3.5 3.35 8 0.2 0.27 0.2 F8D820 plain
+    box 0.75 3.3 0 0.18 1.1 9 A89474
+    box -0.7 4.34 0 1.6 0.08 9 7A6A44
+    repeat 7 0 0 2.8
+    cyl 0.2 4.4 -8.4 0.07 0.07 1.7 4 7A5A3A
+    tube 0.2 6.1 -8.6 0.2 6.1 8.6 0.05 3 7A5A3A
+    blob -0.7 6.15 -7.5 1.1 0.4 1.3 2E5A24 leafy
+    blob -0.7 6.15 -4.5 1.1 0.4 1.3 3A6A2A leafy
+    blob -0.7 6.15 -1.5 1.1 0.4 1.3 2E5A24 leafy
+    blob -0.7 6.15 1.5 1.1 0.4 1.3 3A6A2A leafy
+    blob -0.7 6.15 4.5 1.1 0.4 1.3 2E5A24 leafy
+    blob -0.7 6.15 7.5 1.1 0.4 1.3 3A6A2A leafy
+    blob 0.3 5.55 -8 0.2 0.27 0.2 F8D820 plain
+    blob 0.3 5.45 -6 0.2 0.27 0.2 F8D820 plain
+    blob 0.3 5.55 -4 0.2 0.27 0.2 F8D820 plain
+    blob 0.3 5.45 -2 0.2 0.27 0.2 F8D820 plain
+    blob 0.3 5.55 0 0.2 0.27 0.2 F8D820 plain
+    blob 0.3 5.45 2 0.2 0.27 0.2 F8D820 plain
+    blob 0.3 5.55 4 0.2 0.27 0.2 F8D820 plain
+    blob 0.3 5.45 6 0.2 0.27 0.2 F8D820 plain
+    blob 0.3 5.55 8 0.2 0.27 0.2 F8D820 plain
+    box -2.45 5.5 0 0.18 1.1 9 A89474
+    box -3.9 6.54 0 1.6 0.08 9 7A6A44
+    repeat 7 0 0 2.8
+    cyl -3 6.6 -8.4 0.07 0.07 1.7 4 7A5A3A
+    tube -3 8.3 -8.6 -3 8.3 8.6 0.05 3 7A5A3A
+    blob -3.9 8.35 -7.5 1.1 0.4 1.3 2E5A24 leafy
+    blob -3.9 8.35 -4.5 1.1 0.4 1.3 3A6A2A leafy
+    blob -3.9 8.35 -1.5 1.1 0.4 1.3 2E5A24 leafy
+    blob -3.9 8.35 1.5 1.1 0.4 1.3 3A6A2A leafy
+    blob -3.9 8.35 4.5 1.1 0.4 1.3 2E5A24 leafy
+    blob -3.9 8.35 7.5 1.1 0.4 1.3 3A6A2A leafy
+    blob -2.9 7.75 -8 0.2 0.27 0.2 F8D820 plain
+    blob -2.9 7.65 -6 0.2 0.27 0.2 F8D820 plain
+    blob -2.9 7.75 -4 0.2 0.27 0.2 F8D820 plain
+    blob -2.9 7.65 -2 0.2 0.27 0.2 F8D820 plain
+    blob -2.9 7.75 0 0.2 0.27 0.2 F8D820 plain
+    blob -2.9 7.65 2 0.2 0.27 0.2 F8D820 plain
+    blob -2.9 7.75 4 0.2 0.27 0.2 F8D820 plain
+    blob -2.9 7.65 6 0.2 0.27 0.2 F8D820 plain
+    blob -2.9 7.75 8 0.2 0.27 0.2 F8D820 plain
+
+shape LG_AMALFI_TILE_PILLAR
+    # A whitewashed parapet pillar with a panel of painted tiles and a pot of red flowers.
+    box 0 0.45 0 0.28 0.45 1.3 ECE6D8
+    box 0 0.95 0 0.34 0.06 1.36 C8704A
+    box 0.3 0.45 0 0.02 0.32 0.8 F4F2EA
+    box 0.33 0.45 0 0.01 0.24 0.66 2A6AB0
+    blob 0.34 0.45 -0.2 0.04 0.14 0.18 F0C830 plain
+    blob 0.34 0.45 0.22 0.04 0.14 0.18 F0C830 plain
+    cyl 0 1.0 0.8 0.16 0.22 0.3 8 C8704A
+    blob 0 1.42 0.8 0.26 0.2 0.26 D8382A leafy
+
+shape LG_CALOBRA_KNOT
+    # The necktie knot: the road crosses a stone arch and turns three quarters of a circle to pass under itself.
+    box 0 2.2 -5.2 2.2 2.2 1.6 B8A888
+    box 0 2.2 5.2 2.2 2.2 1.6 B8A888
+    arch 2.2 0 0 7.4 4.2 0.4 10 9A8A70
+    arch -2.2 0 0 7.4 4.2 0.4 10 9A8A70
+    box 0 4.7 0 2.3 0.35 7 C8BA9A
+    box 0 5.12 0 2.0 0.08 7 56524E
+    quad -2 5.2 7 -2.24 4.92 8.81 1.63 4.92 9.85 2 5.2 7 56524E
+    quad 2 5.7 7 1.63 5.42 9.85 1.63 3.32 9.85 2 3.6 7 B8A888
+    quad -2 5.2 7 -2 0 7 -2.24 0 8.81 -2.24 4.92 8.81 A89878
+    quad -2.24 4.92 8.81 -2.94 4.64 10.5 0.53 4.64 12.5 1.63 4.92 9.85 56524E
+    quad 1.63 5.42 9.85 0.53 5.14 12.5 0.53 3.04 12.5 1.63 3.32 9.85 B8A888
+    quad -2.24 4.92 8.81 -2.24 0 8.81 -2.94 0 10.5 -2.94 4.64 10.5 A89878
+    quad -2.94 4.64 10.5 -4.05 4.37 11.95 -1.22 4.37 14.78 0.53 4.64 12.5 56524E
+    quad 0.53 5.14 12.5 -1.22 4.87 14.78 -1.22 2.77 14.78 0.53 3.04 12.5 B8A888
+    quad -2.94 4.64 10.5 -2.94 0 10.5 -4.05 0 11.95 -4.05 4.37 11.95 A89878
+    quad -4.05 4.37 11.95 -5.5 4.09 13.06 -3.5 4.09 16.53 -1.22 4.37 14.78 56524E
+    quad -1.22 4.87 14.78 -3.5 4.59 16.53 -3.5 2.49 16.53 -1.22 2.77 14.78 B8A888
+    quad -4.05 4.37 11.95 -4.05 0 11.95 -5.5 0 13.06 -5.5 4.09 13.06 A89878
+    quad -5.5 4.09 13.06 -7.19 3.81 13.76 -6.15 3.81 17.63 -3.5 4.09 16.53 56524E
+    quad -3.5 4.59 16.53 -6.15 4.31 17.63 -6.15 2.21 17.63 -3.5 2.49 16.53 B8A888
+    quad -5.5 4.09 13.06 -5.5 0 13.06 -7.19 0 13.76 -7.19 3.81 13.76 A89878
+    quad -7.19 3.81 13.76 -9 3.53 14 -9 3.53 18 -6.15 3.81 17.63 56524E
+    quad -6.15 4.31 17.63 -9 4.03 18 -9 1.93 18 -6.15 2.21 17.63 B8A888
+    quad -7.19 3.81 13.76 -7.19 0 13.76 -9 0 14 -9 3.53 14 A89878
+    quad -9 3.53 14 -10.81 3.26 13.76 -11.85 3.26 17.63 -9 3.53 18 56524E
+    quad -9 4.03 18 -11.85 3.76 17.63 -11.85 1.66 17.63 -9 1.93 18 B8A888
+    quad -9 3.53 14 -9 0 14 -10.81 0 13.76 -10.81 3.26 13.76 A89878
+    quad -10.81 3.26 13.76 -12.5 2.98 13.06 -14.5 2.98 16.53 -11.85 3.26 17.63 56524E
+    quad -11.85 3.76 17.63 -14.5 3.48 16.53 -14.5 1.38 16.53 -11.85 1.66 17.63 B8A888
+    quad -10.81 3.26 13.76 -10.81 0 13.76 -12.5 0 13.06 -12.5 2.98 13.06 A89878
+    quad -12.5 2.98 13.06 -13.95 2.7 11.95 -16.78 2.7 14.78 -14.5 2.98 16.53 56524E
+    quad -14.5 3.48 16.53 -16.78 3.2 14.78 -16.78 1.1 14.78 -14.5 1.38 16.53 B8A888
+    quad -12.5 2.98 13.06 -12.5 0 13.06 -13.95 0 11.95 -13.95 2.7 11.95 A89878
+    quad -13.95 2.7 11.95 -15.06 2.42 10.5 -18.53 2.42 12.5 -16.78 2.7 14.78 56524E
+    quad -16.78 3.2 14.78 -18.53 2.92 12.5 -18.53 0.82 12.5 -16.78 1.1 14.78 B8A888
+    quad -13.95 2.7 11.95 -13.95 0 11.95 -15.06 0 10.5 -15.06 2.42 10.5 A89878
+    quad -15.06 2.42 10.5 -15.76 2.14 8.81 -19.63 2.14 9.85 -18.53 2.42 12.5 56524E
+    quad -18.53 2.92 12.5 -19.63 2.64 9.85 -19.63 0.54 9.85 -18.53 0.82 12.5 B8A888
+    quad -15.06 2.42 10.5 -15.06 0 10.5 -15.76 0 8.81 -15.76 2.14 8.81 A89878
+    quad -15.76 2.14 8.81 -16 1.87 7 -20 1.87 7 -19.63 2.14 9.85 56524E
+    quad -19.63 2.64 9.85 -20 2.37 7 -20 0.27 7 -19.63 0.54 9.85 B8A888
+    quad -15.76 2.14 8.81 -15.76 0 8.81 -16 0 7 -16 1.87 7 A89878
+    quad -16 1.87 7 -15.76 1.59 5.19 -19.63 1.59 4.15 -20 1.87 7 56524E
+    quad -20 2.37 7 -19.63 2.09 4.15 -19.63 0 4.15 -20 0.27 7 B8A888
+    quad -16 1.87 7 -16 0 7 -15.76 0 5.19 -15.76 1.59 5.19 A89878
+    quad -15.76 1.59 5.19 -15.06 1.31 3.5 -18.53 1.31 1.5 -19.63 1.59 4.15 56524E
+    quad -19.63 2.09 4.15 -18.53 1.81 1.5 -18.53 0 1.5 -19.63 0 4.15 B8A888
+    quad -15.76 1.59 5.19 -15.76 0 5.19 -15.06 0 3.5 -15.06 1.31 3.5 A89878
+    quad -15.06 1.31 3.5 -13.95 1.03 2.05 -16.78 1.03 -0.78 -18.53 1.31 1.5 56524E
+    quad -18.53 1.81 1.5 -16.78 1.53 -0.78 -16.78 0 -0.78 -18.53 0 1.5 B8A888
+    quad -15.06 1.31 3.5 -15.06 0 3.5 -13.95 0 2.05 -13.95 1.03 2.05 A89878
+    quad -13.95 1.03 2.05 -12.5 0.76 0.94 -14.5 0.76 -2.53 -16.78 1.03 -0.78 56524E
+    quad -16.78 1.53 -0.78 -14.5 1.26 -2.53 -14.5 0 -2.53 -16.78 0 -0.78 B8A888
+    quad -13.95 1.03 2.05 -13.95 0 2.05 -12.5 0 0.94 -12.5 0.76 0.94 A89878
+    quad -12.5 0.76 0.94 -10.81 0.48 0.24 -11.85 0.48 -3.63 -14.5 0.76 -2.53 56524E
+    quad -14.5 1.26 -2.53 -11.85 0.98 -3.63 -11.85 0 -3.63 -14.5 0 -2.53 B8A888
+    quad -12.5 0.76 0.94 -12.5 0 0.94 -10.81 0 0.24 -10.81 0.48 0.24 A89878
+    quad -10.81 0.48 0.24 -9 0.2 0 -9 0.2 -4 -11.85 0.48 -3.63 56524E
+    quad -11.85 0.98 -3.63 -9 0.7 -4 -9 0 -4 -11.85 0 -3.63 B8A888
+    quad -10.81 0.48 0.24 -10.81 0 0.24 -9 0 0 -9 0.2 0 A89878
+    car 0 5.2 -3 0 hatch C8382A
+    blob -9 2 7 5 5 5 A8A294 0.6
+    blob 1 1.4 11 3 2.6 3 9C968A 0.7
+    blob -18 3 -4 5 6 6 B0AA9C 0.7
+
+shape LG_CALOBRA_PINNACLES
+    # Grey limestone needles split by the rain, a dark holm oak between them.
+    rock 0 -0.5 0 4 13 4 B0AA9E strata 3 c2 9C968C table -0.6 rough 1.8
+    rock -2 -0.5 4 5 8 4.5 A8A296 table -0.3 rough 1.8 seed 4
+    rock 1 -0.5 -4 3.5 6 3.5 BAB4A6 table -0.4 rough 1.6 seed 7
+    cyl 1.8 0 3 0.2 0.14 1.4 5 5A4A38
+    blob 1.8 2.2 3 1.5 1.1 1.5 3E5A2E leafy
+
+shape LG_CALOBRA_GOAT_WALL
+    # A dry stone parapet with a wild goat standing on it, as they do on this road.
+    box 0 0.35 0 0.3 0.35 2.6 A8A294
+    repeat 6 0 0 0.9
+    blob 0 0.78 -2.3 0.34 0.2 0.4 BAB4A6 0.7
+    animal goat 0 0.9 0 -20 stand coat 6A4A2E 2A2018 scale 1
+
+shape LG_PAMIR_KM_POST
+    # A concrete kilometre post of the high road, white with a red cap, stones heaped against it.
+    box 0 0.75 0 0.14 0.75 0.3 E8E4D8
+    box 0 1.6 0 0.15 0.12 0.31 C03428
+    text 0.16 1.15 0 0.26 1A1A1A M41
+    blob 0.1 0.12 0.45 0.3 0.2 0.3 7A7068 0.8
+    blob -0.1 0.1 -0.45 0.26 0.18 0.26 8A8078 0.8
+
+shape LG_PAMIR_OLD_FENCE
+    # Leaning posts and sagging wire that follow the high road for hours.
+    tube 0 0 -12 0.12 1.3 -11.88 0.07 4 9A948A
+    tube 0 0 -9 -0.08 1.3 -9.08 0.07 4 9A948A
+    tube 0 0 -6 0.05 1.3 -5.95 0.07 4 9A948A
+    tube 0 0 -3 0.2 1.3 -2.8 0.07 4 9A948A
+    tube 0 0 0 -0.15 1.3 -0.15 0.07 4 9A948A
+    tube 0 0 3 0 1.3 3 0.07 4 9A948A
+    tube 0 0 6 0.1 1.3 6.1 0.07 4 9A948A
+    tube 0 0 9 -0.05 1.3 8.95 0.07 4 9A948A
+    tube 0 0 12 0.08 1.3 12.08 0.07 4 9A948A
+    tube 0.04 0.55 -12 0.04 0.5 12 0.01 3 4A4038
+    tube 0.04 0.9 -12 0.04 0.85 12 0.01 3 4A4038
+    tube 0.04 1.2 -12 0.04 1.15 12 0.01 3 4A4038
+
+shape LG_GUOLIANG_WINDOWS
+    # Rough windows hewn in the red rock: pillars, a sill and the cliff resting on them.
+    rock 0 -0.3 -13.5 2.2 5.4 3.2 A4503A strata 4 c2 B46046 table 0.9 rough 1.1 seed 2
+    rock 0 -0.3 -4.5 2.2 5.4 3.6 A4503A strata 4 c2 B46046 table 0.9 rough 1.1 seed 3
+    rock 0 -0.3 4.5 2.2 5.4 3.2 A4503A strata 4 c2 B46046 table 0.9 rough 1.1 seed 4
+    rock 0 -0.3 13.5 2.2 5.4 3.6 A4503A strata 4 c2 B46046 table 0.9 rough 1.1 seed 5
+    box 0 0.45 0 0.8 0.45 14 9A4834
+    tbox -0.3 4.7 0 1.5 15 -0.6 6.4 0 1.9 15.4 AA5640
+    rock -1.2 6 -7 3.4 4.5 12 A04C36 strata 3 table 0.8 rough 1 seed 9
+    rock -1.4 6 8 3.6 5.5 13 AC5A40 strata 3 table 0.8 rough 1 seed 12
+    blob -1 10.6 -6 1.8 1 2.6 4A7A34 0.6 leafy
+    blob -1.4 11.5 9 1.6 0.9 2.2 568438 0.6 leafy
+
+shape LG_GUOLIANG_CORN_RACK
+    # Maize cobs and chillies hung to dry on a mountain village rack.
+    box 0 1.2 -1.7 0.08 1.2 0.08 5A4030
+    box 0 1.2 1.7 0.08 1.2 0.08 5A4030
+    box 0 2.4 0 0.07 0.07 1.9 5A4030
+    box 0 1.6 0 0.05 0.05 1.8 5A4030
+    cyl 0.06 1.8 -1.5 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1.8 -1.2 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1.8 -0.9 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1.8 -0.6 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1.8 -0.3 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1.8 0 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1.8 0.3 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1.8 0.6 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1.8 0.9 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1.8 1.2 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1.8 1.5 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1 -1.5 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1 -1.2 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1 -0.9 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1 -0.6 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1 -0.3 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1 0 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1 0.3 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1 0.6 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1 0.9 0.04 0.1 0.36 5 D89010
+    cyl 0.06 1 1.2 0.04 0.1 0.36 5 E8A818
+    cyl 0.06 1 1.5 0.04 0.1 0.36 5 D89010
+    repeat 6 0 0 0.5
+    blob 0.55 0.14 -1.3 0.14 0.1 0.26 C83A20 plain
+    rock -0.2 0 2.6 0.9 0.6 0.9 9A5038 seed 3
+
+shape LG_HAGIANG_RIVER_CANYON
+    # The emerald river deep between two limestone walls, a long boat on it.
+    cliff -16 -2 0 10 30 64 8A8E86 strata 5 c2 767A72 top 4A6E36 rough 1.6
+    cliff 8 -2 -12 5 9 30 90948C strata 3 top 547A3A rough 1.6 seed 8
+    quad -11 0.15 -32 -11 0.15 32 5 0.15 32 5 0.15 -32 1FA890 water
+    rock -10 -0.5 -30 6 20 8 80847C table -0.5 rough 1.8 seed 3
+    rock -9 -0.5 28 7 15 9 8A8E84 table -0.4 rough 1.8 seed 5
+    blob -13 28.4 -12 4 2 9 3E6A30 0.6 leafy
+    blob -14 28.2 14 3.5 1.8 8 4A7438 0.6 leafy
+    hull -2 0.1 1 0.7 4 -2 0.9 9 1.0 4.6 8A4A2A
+    person -2 0.3 4 0 stand man top jacket E8B830 bottom trousers 2A2A3A hat conical D8C890
+
+shape LG_HAGIANG_MILESTONE
+    # A roadside milestone, white with a yellow cap, the road's number on it.
+    box 0 0.45 0 0.2 0.45 0.34 EEEAE0
+    cyl 0 0.9 0 0.34 0.34 0.02 3 E8B818
+    box 0 0.98 0 0.21 0.1 0.35 E8B818
+    dome 0 1.06 0 0.3 0.16 E8B818
+    text 0.22 0.55 0 0.24 1A1A1A QL4C
+    blob 0 0.08 0.6 0.3 0.2 0.3 8A8E86 0.8
+
+shape LG_HAGIANG_BUCKWHEAT
+    # A pink patch of buckwheat in flower between grey rocks.
+    blob 0.59 0.3 1.93 0.5 0.22 0.6 E890B8 plain
+    blob 1.42 0.3 3.54 0.5 0.22 0.6 D870A0 plain
+    blob 1.15 0.3 3.38 0.5 0.22 0.6 F0B0CC plain
+    blob -2.26 0.3 -0.28 0.5 0.22 0.6 E890B8 plain
+    blob 2.13 0.3 1.19 0.5 0.22 0.6 D870A0 plain
+    blob 1.92 0.3 -3.09 0.5 0.22 0.6 F0B0CC plain
+    blob -0.15 0.3 -2.03 0.5 0.22 0.6 E890B8 plain
+    blob 0.21 0.3 0.59 0.5 0.22 0.6 D870A0 plain
+    blob -2.34 0.3 -2.27 0.5 0.22 0.6 F0B0CC plain
+    blob -1.06 0.3 3.33 0.5 0.22 0.6 E890B8 plain
+    blob 1.28 0.3 -2.72 0.5 0.22 0.6 D870A0 plain
+    blob 1.43 0.3 -2.89 0.5 0.22 0.6 F0B0CC plain
+    blob 0.56 0.3 -2.99 0.5 0.22 0.6 E890B8 plain
+    blob -2.39 0.3 2.97 0.5 0.22 0.6 D870A0 plain
+    blob -1.39 0.3 -2.28 0.5 0.22 0.6 F0B0CC plain
+    blob 2.32 0.3 2.98 0.5 0.22 0.6 E890B8 plain
+    blob -1.01 0.3 3.69 0.5 0.22 0.6 D870A0 plain
+    blob 0.19 0.3 1.42 0.5 0.22 0.6 F0B0CC plain
+    blob -1.42 0.3 3.53 0.5 0.22 0.6 E890B8 plain
+    blob 0.92 0.3 3.73 0.5 0.22 0.6 D870A0 plain
+    blob 1.89 0.3 -1.61 0.5 0.22 0.6 F0B0CC plain
+    blob -0.67 0.3 -2.67 0.5 0.22 0.6 E890B8 plain
+    blob -1.7 0.3 -3.48 0.5 0.22 0.6 D870A0 plain
+    blob -0.95 0.3 0.82 0.5 0.22 0.6 F0B0CC plain
+    blob -2.38 0.3 1.42 0.5 0.22 0.6 E890B8 plain
+    blob -0.78 0.3 -1.52 0.5 0.22 0.6 D870A0 plain
+    rock -1 0 -2 1.2 1.1 1.4 8A8E86 rough 1.8 seed 2
+    rock 1.2 0 2.4 0.9 0.8 1 90948C rough 1.8 seed 6
+    person 0.3 0 0.5 0 bend woman top jacket 2A2A5A bottom midiskirt 8A2A4A hat scarf D84A6A carry basket
+
+shape LG_HAIVAN_RAILWAY
+    # The coast railway below the pass: a stone viaduct with a train winding along it.
+    tbox 0 0 -30 1.6 1.1 0 5 -30 1.3 0.9 9A8A78
+    arch 1.2 1.8 -25 7.8 3 0.4 7 8A7A68
+    tbox 0 0 -20 1.6 1.1 0 5 -20 1.3 0.9 9A8A78
+    arch 1.2 1.8 -15 7.8 3 0.4 7 8A7A68
+    tbox 0 0 -10 1.6 1.1 0 5 -10 1.3 0.9 9A8A78
+    arch 1.2 1.8 -5 7.8 3 0.4 7 8A7A68
+    tbox 0 0 0 1.6 1.1 0 5 0 1.3 0.9 9A8A78
+    arch 1.2 1.8 5 7.8 3 0.4 7 8A7A68
+    tbox 0 0 10 1.6 1.1 0 5 10 1.3 0.9 9A8A78
+    arch 1.2 1.8 15 7.8 3 0.4 7 8A7A68
+    tbox 0 0 20 1.6 1.1 0 5 20 1.3 0.9 9A8A78
+    arch 1.2 1.8 25 7.8 3 0.4 7 8A7A68
+    tbox 0 0 30 1.6 1.1 0 5 30 1.3 0.9 9A8A78
+    box 0 5.3 0 1.8 0.35 31.6 A89884
+    box 0 6.0 -9 1.25 0.35 6.9 2A2A2A
+    busbody 0 6.35 -9 1.35 1.15 7 C83428 E8E4D8
+    boxwindows 0 7.0 -9 1.36 6.6 0.6
+    busbody 0 6.35 5.8 1.35 1.15 7 2A5A9A E8E4D8
+    boxwindows 0 7.0 5.8 1.36 6.6 0.6
+    trainnose 0 6.35 12.8 1.35 1.15 2 C83428 1A2A3A E8B830
+    repeat 30 0 0 2.1
+    box 0 5.72 -30.5 1.1 0.05 0.25 5A4636
+    windscreen 0 7.0 -1.94 1.0 0.4 0.1
+    headlamps 0 6.6 -1.98 0.8
+    taillamps 0 6.6 -16.04 0.9
+    taillamps 0 6.6 -1.24 0.9
+    headlamps 0 6.6 14.84 0.7
+    windscreen 0 7.0 -16.02 1.0 0.4 -0.1
+    blob 0 1 -34 4 3 4 6A6A62 0.7
+    blob 0 1 34 4 3 4 72726A 0.7
+
+shape LG_HAIVAN_CLOUDBANK
+    # Cloud lying on a wooded spur: why it is called the pass of clouds.
+    blob 0.48 16.73 -26.1 5.16 2.81 5.17 D4DAE4 plain
+    blob 0.1 15.7 -22.63 5.98 2.31 4.61 E4E8EE plain
+    blob 2.48 15.93 -18.82 4.1 3.38 5.93 D4DAE4 plain
+    blob 0.92 14.05 -13.69 4.04 2.83 4.12 E4E8EE plain
+    blob -2.06 13.61 -10.62 5.16 2.73 5.68 D4DAE4 plain
+    blob 1.12 15.25 -5.96 5.66 2.75 4.56 E4E8EE plain
+    blob 3.97 16.44 -1 5.77 2.58 4.46 D4DAE4 plain
+    blob -3.44 16.18 1.58 5 3.22 4.77 E4E8EE plain
+    blob 2.78 13.5 6.92 4.52 3.29 4.94 D4DAE4 plain
+    blob -0.82 13.76 10.96 5.57 3.13 4.54 E4E8EE plain
+    blob -1.34 16.87 13.17 5.9 2.34 4.49 D4DAE4 plain
+    blob -3.52 16.29 17.2 4.44 2.87 4.89 E4E8EE plain
+    blob 1.86 13.96 21.38 5.61 2.34 4.84 D4DAE4 plain
+    blob -1.84 16.9 25.43 6.01 2.56 5.77 E4E8EE plain
+    rock 0 -0.5 -10 14 12 18 5A6A50 top 3E6A30 table -0.2 rough 1.6
+    rock 2 -0.5 12 12 9 16 627258 top 4A7438 table -0.1 rough 1.6 seed 5
+
+shape LG_HAIVAN_MILESTONE
+    # A milestone of the old coast road, white with a red cap.
+    box 0 0.45 0 0.2 0.45 0.34 EEEAE0
+    box 0 0.98 0 0.21 0.1 0.35 C8342A
+    dome 0 1.06 0 0.3 0.16 C8342A
+    text 0.22 0.55 0 0.24 1A1A1A QL1
+    person -0.5 0 1.1 0 stand woman top jacket D87898 bottom trousers 3A3A44 hat conical E0D0A0 carry basket
+
+shape LG_HAKONE_DAIKANZAN
+    # The lookout deck at the top of the turnpike, sports cars and motorcycles drawn up before the view.
+    box 0 1.6 0 5 0.25 11 8A7A64
+    repeat 5 0 0 5
+    box 4.4 0.7 -10 0.25 0.8 0.25 6A5A48
+    railing 4.9 1.85 -11 0 1 22 1.05 4A4A50 16
+    box -2.5 3.4 -7 2 1.6 3.4 E8E2D4
+    hip -2.5 5.03 -7 2.2 3.6 1.4 0.6 3A4A54
+    boxwindows -2.5 3 -7 2.05 3.45 1.1
+    moto 6.8 0 -4 20 sport C8382A
+    moto 6.8 0 -2.2 25 naked 2A6A9A
+    car 7.5 0 4 0 sports F0C020
+    car 7.5 0 9.6 0 hatch E8E8EC
+    person 3.8 1.85 0 0 watch man top jacket 2A2A34 bottom trousers 4A4A54
+    person 3.8 1.85 1.4 0 armup woman top jacket D8506A bottom skirt 2A2A2A long
+    person 3.6 1.85 6 0 stand man top shirt 3A7A5A bottom trousers 2A2A2A
+    box 3.4 2.6 -2.6 0.06 0.75 0.06 3A3A3A
+    box 3.4 3.45 -2.6 0.08 0.35 1.3 2A5A3A
+    text 3.5 3.45 -2.6 0.28 F0ECE0 DAIKANZAN
+
+shape LG_HAKONE_BLACK_EGG
+    # The giant black egg of the steaming valley, where eggs boil black in the springs.
+    cyl 0 0 0 0.9 0.8 0.4 10 8A8478
+    blob 0 1.4 0 0.82 1.15 0.82 1A1A1C plain
+    box 0.95 0.55 0 0.04 0.2 0.6 E8E0CC
+    text 1.0 0.55 0 0.2 1A1A1A OWAKUDANI
+    blob -1.2 1.5 -0.8 0.3 0.45 0.3 E8E8EC plain
+    blob -1.3 2.3 -1 0.45 0.55 0.45 F0F0F4 plain
+    blob 0.3 0.15 1.3 0.4 0.3 0.4 9A9678 0.8
+
+shape LG_IF_SNOWCOACH
+    # The great six-wheeled coach that takes visitors out on the ice, on tyres taller than a child.
+    tyre -1.9 0.95 -4.2 0.95 0.8 10
+    tyre 1.9 0.95 -4.2 0.95 0.8 10
+    tyre -1.9 0.95 0 0.95 0.8 10
+    tyre 1.9 0.95 0 0.95 0.8 10
+    tyre -1.9 0.95 4.2 0.95 0.8 10
+    tyre 1.9 0.95 4.2 0.95 0.8 10
+    busbody 0 1.6 0 1.6 1.45 6.4 C8382A F0EEE8
+    boxwindows 0 2.9 -0.4 1.62 5.6 1.0
+    windscreen 0 3.0 6.42 1.3 0.6 0.1
+    headlamps 0 2.0 6.45 1.0
+    taillamps 0 2.0 -6.45 1.0
+    person 3.4 0 -3 0 stand man top jacket E8B830 bottom trousers 2A2A3A hat beanie 3A6A9A
+    person 3.4 0 -1.8 -30 watch woman top jacket 2A6AC8 bottom trousers 2A2A2A hat beanie C8382A
+
+shape LG_IF_ICEFALL
+    # A tongue of blue ice hanging between dark walls, meltwater at its foot.
+    rock -14 -1 0 16 30 34 4A4E5A strata 5 c2 565A66 table 0.7 rough 1.5
+    rock -12 -1 -24 14 24 22 52525E table -0.2 rough 1.7 seed 3
+    rock -12 -1 25 14 26 22 484A56 table -0.3 rough 1.7 seed 6
+    tbox -6 6 0 1.5 6 -9 30 0 2.5 9 8FCBE4
+    tbox -3 0 0 1.5 3 -6 6 0 1.5 6 A8D8EC
+    box -5.6 29 0 2.6 1.4 9.4 DCEEF6
+    tube -2.4 6 -4.56 -6.4 29 -6.72 0.18 3 3A78A8
+    tube -2.5 6 -3.04 -6.4 29 -4.48 0.18 3 3A78A8
+    tube -2.4 6 -1.52 -6.4 29 -2.24 0.18 3 3A78A8
+    tube -2.5 6 0 -6.4 29 0 0.18 3 3A78A8
+    tube -2.4 6 1.52 -6.4 29 2.24 0.18 3 3A78A8
+    tube -2.5 6 3.04 -6.4 29 4.48 0.18 3 3A78A8
+    tube -2.4 6 4.56 -6.4 29 6.72 0.18 3 3A78A8
+    blob 0 0.4 -5 3 1.6 4 8A8884 0.8
+    blob 1 0.3 4 2.6 1.3 3.5 7A7874 0.8
+    quad -3 0.1 8 -3 0.1 20 5 0.1 18 4 0.1 9 38B0C0 water
+
+shape LG_IF_MARKER
+    # A brown park board with the pass's glacier on it, a stone base.
+    box 0 0.25 0 0.4 0.25 1.3 8A8478
+    box -0.1 0.9 -1 0.1 0.6 0.1 5A3A22
+    box -0.1 0.9 1 0.1 0.6 0.1 5A3A22
+    box 0 1.6 0 0.08 0.55 1.25 6A4424
+    text 0.1 1.35 0 0.22 F4F0E4 ICEFIELD
+    tri 0.1 1.62 -0.8 0.1 1.62 0.8 0.1 2.05 0 9FD4EC
+
+shape LG_CABOT_LOOKOFF
+    # A look-off on the headland: a low wall over red rock, a brown board, people facing the sea.
+    box 0 0.1 0 4 0.12 12 6A665E
+    box -3.6 0.5 0 0.35 0.5 10 A8603A
+    repeat 11 0 0 2
+    box -3.6 1.12 -10 0.42 0.14 0.7 B8B0A0
+    box -1.5 1.7 -6 0.08 0.9 0.08 5A3A22
+    box -1.5 1.7 -3.4 0.08 0.9 0.08 5A3A22
+    box -1.45 2.2 -4.7 0.08 0.55 1.6 6A4424
+    text -1.33 2.2 -4.7 0.4 F4F0E4 CAP ROUGE
+    person -2.8 0.22 1 180 watch man top jacket 2A5A3A bottom trousers 3A3A44
+    person -2.8 0.22 2.4 180 armup woman top jacket E8B830 bottom trousers 2A2A3A long
+    car 1.6 0.2 5 0 estate 2A6AB8
+    rock -9 -1 -6 8 5 12 A84A32 strata 4 c2 C0603E table 0.8 seed 2
+    rock -10 -1 8 9 4 14 B05238 strata 3 table 0.7 seed 4
+
+shape LG_CABOT_TRAP_STACK
+    # Lobster traps stacked for the winter, painted floats beside them.
+    tube 0 0.2 -1.75 0 0.2 -0.65 0.23 7 9A7A4A
+    box 0.24 0.2 -1.2 0.02 0.1 0.34 3A2A1A
+    tube 0 0.2 -0.55 0 0.2 0.55 0.23 7 9A7A4A
+    box 0.24 0.2 0 0.02 0.1 0.34 3A2A1A
+    tube 0 0.2 0.65 0 0.2 1.75 0.23 7 9A7A4A
+    box 0.24 0.2 1.2 0.02 0.1 0.34 3A2A1A
+    tube 0 0.65 -1.15 0 0.65 -0.05 0.23 7 9A7A4A
+    box 0.24 0.65 -0.6 0.02 0.1 0.34 3A2A1A
+    tube 0 0.65 0.05 0 0.65 1.15 0.23 7 9A7A4A
+    box 0.24 0.65 0.6 0.02 0.1 0.34 3A2A1A
+    tube 0 1.1 -0.55 0 1.1 0.55 0.23 7 9A7A4A
+    box 0.24 1.1 0 0.02 0.1 0.34 3A2A1A
+    blob 0.5 0.2 1.6 0.15 0.2 0.15 E84A20 plain
+    blob 0.5 0.2 1.9 0.15 0.2 0.15 F0E8D0 plain
+    blob 0.5 0.2 2.2 0.15 0.2 0.15 2A6AB8 plain
+    blob 0.5 0.2 1.6 0.15 0.2 0.15 E8C020 plain
+    blob 0.5 0.2 1.9 0.15 0.2 0.15 D8302A plain
+
+shape LG_CABOT_ACADIAN_POLE
+    # A roadside pole in the Acadian colours, blue, white and red with a yellow star, as the villages paint them.
+    cyl 0 0 0 0.16 0.16 1.6 8 24408A
+    cyl 0 1.6 0 0.16 0.16 1.6 8 F2F0E8
+    cyl 0 3.2 0 0.16 0.16 1.6 8 C8302A
+    blob 0.14 0.95 0 0.08 0.2 0.2 F8D020 plain
+    tube 0 4.8 0 0 6.2 0 0.04 4 8A8A8A
+    box 0 5.8 0.35 0.02 0.35 0.35 F2F0E8
+    box 0 5.8 0.12 0.03 0.35 0.12 24408A
+    box 0 5.8 0.6 0.03 0.35 0.12 C8302A
+
+shape LG_BLUE_LINN_COVE
+    # The viaduct that snakes round the mountain's flank on a few slim piers, so the rocks stay untouched.
+    quad -3 9 -49 -0.83 9 -42 5.17 9 -42 3 9 -49 6A665E
+    quad 3 9.5 -49 5.17 9.5 -42 5.17 8.1 -42 3 8.1 -49 C8C2B4
+    quad 3 8.1 -49 5.17 8.1 -42 3.57 7 -42 1.4 7 -49 A8A296
+    quad -3 9.5 -49 -3 8.1 -49 -0.83 8.1 -42 -0.83 9.5 -42 C8C2B4
+    quad -0.83 9 -42 0.91 9 -35 6.91 9 -35 5.17 9 -42 6A665E
+    quad 5.17 9.5 -42 6.91 9.5 -35 6.91 8.1 -35 5.17 8.1 -42 C8C2B4
+    quad 5.17 8.1 -42 6.91 8.1 -35 5.31 7 -35 3.57 7 -42 A8A296
+    quad -0.83 9.5 -42 -0.83 8.1 -42 0.91 8.1 -35 0.91 9.5 -35 C8C2B4
+    quad 0.91 9 -35 1.87 9 -28 7.87 9 -28 6.91 9 -35 6A665E
+    quad 6.91 9.5 -35 7.87 9.5 -28 7.87 8.1 -28 6.91 8.1 -35 C8C2B4
+    quad 6.91 8.1 -35 7.87 8.1 -28 6.27 7 -28 5.31 7 -35 A8A296
+    quad 0.91 9.5 -35 0.91 8.1 -35 1.87 8.1 -28 1.87 9.5 -28 C8C2B4
+    quad 1.87 9 -28 1.87 9 -21 7.87 9 -21 7.87 9 -28 6A665E
+    quad 7.87 9.5 -28 7.87 9.5 -21 7.87 8.1 -21 7.87 8.1 -28 C8C2B4
+    quad 7.87 8.1 -28 7.87 8.1 -21 6.27 7 -21 6.27 7 -28 A8A296
+    quad 1.87 9.5 -28 1.87 8.1 -28 1.87 8.1 -21 1.87 9.5 -21 C8C2B4
+    quad 1.87 9 -21 0.91 9 -14 6.91 9 -14 7.87 9 -21 6A665E
+    quad 7.87 9.5 -21 6.91 9.5 -14 6.91 8.1 -14 7.87 8.1 -21 C8C2B4
+    quad 7.87 8.1 -21 6.91 8.1 -14 5.31 7 -14 6.27 7 -21 A8A296
+    quad 1.87 9.5 -21 1.87 8.1 -21 0.91 8.1 -14 0.91 9.5 -14 C8C2B4
+    quad 0.91 9 -14 -0.83 9 -7 5.17 9 -7 6.91 9 -14 6A665E
+    quad 6.91 9.5 -14 5.17 9.5 -7 5.17 8.1 -7 6.91 8.1 -14 C8C2B4
+    quad 6.91 8.1 -14 5.17 8.1 -7 3.57 7 -7 5.31 7 -14 A8A296
+    quad 0.91 9.5 -14 0.91 8.1 -14 -0.83 8.1 -7 -0.83 9.5 -7 C8C2B4
+    quad -0.83 9 -7 -3 9 0 3 9 0 5.17 9 -7 6A665E
+    quad 5.17 9.5 -7 3 9.5 0 3 8.1 0 5.17 8.1 -7 C8C2B4
+    quad 5.17 8.1 -7 3 8.1 0 1.4 7 0 3.57 7 -7 A8A296
+    quad -0.83 9.5 -7 -0.83 8.1 -7 -3 8.1 0 -3 9.5 0 C8C2B4
+    quad -3 9 0 -5.17 9 7 0.83 9 7 3 9 0 6A665E
+    quad 3 9.5 0 0.83 9.5 7 0.83 8.1 7 3 8.1 0 C8C2B4
+    quad 3 8.1 0 0.83 8.1 7 -0.77 7 7 1.4 7 0 A8A296
+    quad -3 9.5 0 -3 8.1 0 -5.17 8.1 7 -5.17 9.5 7 C8C2B4
+    quad -5.17 9 7 -6.91 9 14 -0.91 9 14 0.83 9 7 6A665E
+    quad 0.83 9.5 7 -0.91 9.5 14 -0.91 8.1 14 0.83 8.1 7 C8C2B4
+    quad 0.83 8.1 7 -0.91 8.1 14 -2.51 7 14 -0.77 7 7 A8A296
+    quad -5.17 9.5 7 -5.17 8.1 7 -6.91 8.1 14 -6.91 9.5 14 C8C2B4
+    quad -6.91 9 14 -7.87 9 21 -1.87 9 21 -0.91 9 14 6A665E
+    quad -0.91 9.5 14 -1.87 9.5 21 -1.87 8.1 21 -0.91 8.1 14 C8C2B4
+    quad -0.91 8.1 14 -1.87 8.1 21 -3.47 7 21 -2.51 7 14 A8A296
+    quad -6.91 9.5 14 -6.91 8.1 14 -7.87 8.1 21 -7.87 9.5 21 C8C2B4
+    quad -7.87 9 21 -7.87 9 28 -1.87 9 28 -1.87 9 21 6A665E
+    quad -1.87 9.5 21 -1.87 9.5 28 -1.87 8.1 28 -1.87 8.1 21 C8C2B4
+    quad -1.87 8.1 21 -1.87 8.1 28 -3.47 7 28 -3.47 7 21 A8A296
+    quad -7.87 9.5 21 -7.87 8.1 21 -7.87 8.1 28 -7.87 9.5 28 C8C2B4
+    quad -7.87 9 28 -6.91 9 35 -0.91 9 35 -1.87 9 28 6A665E
+    quad -1.87 9.5 28 -0.91 9.5 35 -0.91 8.1 35 -1.87 8.1 28 C8C2B4
+    quad -1.87 8.1 28 -0.91 8.1 35 -2.51 7 35 -3.47 7 28 A8A296
+    quad -7.87 9.5 28 -7.87 8.1 28 -6.91 8.1 35 -6.91 9.5 35 C8C2B4
+    quad -6.91 9 35 -5.17 9 42 0.83 9 42 -0.91 9 35 6A665E
+    quad -0.91 9.5 35 0.83 9.5 42 0.83 8.1 42 -0.91 8.1 35 C8C2B4
+    quad -0.91 8.1 35 0.83 8.1 42 -0.77 7 42 -2.51 7 35 A8A296
+    quad -6.91 9.5 35 -6.91 8.1 35 -5.17 8.1 42 -5.17 9.5 42 C8C2B4
+    quad -5.17 9 42 -3 9 49 3 9 49 0.83 9 42 6A665E
+    quad 0.83 9.5 42 3 9.5 49 3 8.1 49 0.83 8.1 42 C8C2B4
+    quad 0.83 8.1 42 3 8.1 49 1.4 7 49 -0.77 7 42 A8A296
+    quad -5.17 9.5 42 -5.17 8.1 42 -3 8.1 49 -3 9.5 49 C8C2B4
+    tbox 2.17 -0.5 -42 1.5 0.9 2.17 7.2 -42 1.2 0.7 B0AA9C
+    tbox 4.87 -0.5 -21 1.5 0.9 4.87 7.2 -21 1.2 0.7 B0AA9C
+    tbox 0 -0.5 0 1.5 0.9 0 7.2 0 1.2 0.7 B0AA9C
+    tbox -4.87 -0.5 21 1.5 0.9 -4.87 7.2 21 1.2 0.7 B0AA9C
+    tbox -2.17 -0.5 42 1.5 0.9 -2.17 7.2 42 1.2 0.7 B0AA9C
+    car 3.91 9.05 -14 0 classic 2A6A4A
+    rock -12 -1 -16 14 17 26 7A766E strata 2 table 0.2 rough 1.7
+    rock -12 -1 18 13 13 24 86827A table 0.1 rough 1.7 seed 5
+    blob -9 13 -14 4 3.4 5 3E6A30 leafy
+    blob -10 10 18 5 3.6 6 4A7A36 leafy
+    blob 6 1.6 -20 3 2.8 3 46703A leafy
+    blob 7 1.4 12 2.8 2.4 3 D87A9A leafy
+    blob -4 1.6 30 3.4 2.8 3.4 3E6A30 leafy
+
+shape LG_BLUE_MILEPOST
+    # The parkway's weathered wooden milepost.
+    box 0 0.6 0 0.13 0.6 0.13 7A5A3A
+    tbox 0 1.2 0 0.13 0.13 0 1.34 0 0.02 0.02 6A4A2E
+    box 0.14 0.85 0 0.01 0.24 0.1 E8E0C8
+    text 0.17 0.85 0 0.14 2A2018 304
+    blob 0 0.2 0.5 0.4 0.3 0.4 3E6A30 leafy
+    blob 0.1 0.35 0.55 0.18 0.14 0.18 D87A9A plain
+
+shape LG_KEYS_OLD_RAIL_BRIDGE
+    # The old railway bridge beside the new one: worn piers, a span missing, anglers and pelicans.
+    tbox 0 -1 -40 1.6 1 0 3.4 -40 1.3 0.8 C0B49C
+    arch 1.3 1 -35 7.8 2.4 0.35 6 A89C86
+    tbox 0 -1 -30 1.6 1 0 3.4 -30 1.3 0.8 C0B49C
+    arch 1.3 1 -25 7.8 2.4 0.35 6 A89C86
+    tbox 0 -1 -20 1.6 1 0 3.4 -20 1.3 0.8 C0B49C
+    arch 1.3 1 -15 7.8 2.4 0.35 6 A89C86
+    tbox 0 -1 -10 1.6 1 0 3.4 -10 1.3 0.8 C0B49C
+    arch 1.3 1 -5 7.8 2.4 0.35 6 A89C86
+    tbox 0 -1 0 1.6 1 0 3.4 0 1.3 0.8 C0B49C
+    tbox 0 -1 10 1.6 1 0 3.4 10 1.3 0.8 C0B49C
+    arch 1.3 1 15 7.8 2.4 0.35 6 A89C86
+    tbox 0 -1 20 1.6 1 0 3.4 20 1.3 0.8 C0B49C
+    arch 1.3 1 25 7.8 2.4 0.35 6 A89C86
+    tbox 0 -1 30 1.6 1 0 3.4 30 1.3 0.8 C0B49C
+    arch 1.3 1 35 7.8 2.4 0.35 6 A89C86
+    tbox 0 -1 40 1.6 1 0 3.4 40 1.3 0.8 C0B49C
+    box 0 3.75 -21.25 1.9 0.35 19.75 B0A48C
+    tube -1.8 5 -41 -1.8 5 -1.5 0.07 3 8A4A2C
+    repeat 16 0 0 2.63
+    tube -1.8 4.1 -41 -1.8 5 -41 0.06 3 8A4A2C
+    tube 1.8 5 -41 1.8 5 -1.5 0.07 3 8A4A2C
+    repeat 16 0 0 2.63
+    tube 1.8 4.1 -41 1.8 5 -41 0.06 3 8A4A2C
+    box 0 3.75 25.25 1.9 0.35 15.75 B0A48C
+    tube -1.8 5 9.5 -1.8 5 41 0.07 3 8A4A2C
+    repeat 13 0 0 2.62
+    tube -1.8 4.1 9.5 -1.8 5 9.5 0.06 3 8A4A2C
+    tube 1.8 5 9.5 1.8 5 41 0.07 3 8A4A2C
+    repeat 13 0 0 2.62
+    tube 1.8 4.1 9.5 1.8 5 9.5 0.06 3 8A4A2C
+    animal pelican 0 4.1 -20 0 stand
+    animal pelican 0 4.1 24 40 stand
+    animal pelican 4 9 4 0 fly
+    person 1.2 4.1 -10 0 stand man top tshirt D8602A bottom shorts 3A4A6A hat cap E8E4D8 carry stick
+    bicycle 0.4 4.1 -7 10 3A8AC8
+
+shape LG_KEYS_MILE_MARKER
+    # A little green mile marker: every address on the Keys is counted by these.
+    cyl 0 0 0 0.06 0.06 1.5 6 9A9A9A
+    box 0 1.75 0 0.04 0.42 0.26 1E7A46
+    text 0.06 1.98 0 0.16 F4F4F0 MILE
+    text 0.06 1.62 0 0.3 F4F4F0 47
+
+shape LG_KEYS_PELICAN_POST
+    # Weathered pilings at the water's edge, a pelican on the tallest.
+    cyl 0 0 0 0.2 0.17 1.7 7 7A6A54
+    cyl 0.5 0 0.4 0.19 0.16 1.1 7 6A5A46
+    cyl -0.3 0 0.6 0.18 0.15 0.8 7 7A6A54
+    tube 0 1.3 0 0.5 0.9 0.4 0.04 4 C8B888
+    animal pelican 0 1.7 0 -10 stand
+
+shape LG_CARACOLES_SNOWSHED
+    # A concrete snow shed under the slope, on a row of slim columns.
+    box 3.4 2.2 -17.5 0.3 2.2 0.35 B8B4AA
+    box 3.4 2.2 -12.5 0.3 2.2 0.35 B8B4AA
+    box 3.4 2.2 -7.5 0.3 2.2 0.35 B8B4AA
+    box 3.4 2.2 -2.5 0.3 2.2 0.35 B8B4AA
+    box 3.4 2.2 2.5 0.3 2.2 0.35 B8B4AA
+    box 3.4 2.2 7.5 0.3 2.2 0.35 B8B4AA
+    box 3.4 2.2 12.5 0.3 2.2 0.35 B8B4AA
+    box 3.4 2.2 17.5 0.3 2.2 0.35 B8B4AA
+    box -3.4 2.4 0 0.8 2.4 19 9A968C
+    tbox -0.2 4.4 0 3.9 19 -0.8 5.4 0 3.2 19 C0BCB2
+    tbox -1.8 5.4 0 2.4 19 -3.4 8.4 0 0.6 18 E8ECF2
+    box -0.1 0.05 0 3.2 0.06 19 4A4A4E
+    box 3.72 4.7 0 0.04 0.35 19 E8B818
+    rock -10 -1 0 11 17 34 7A6E62 strata 4 table 0.4 rough 1.6
+
+shape LG_CARACOLES_LORRY_QUEUE
+    # Three long-haul lorries waiting in a lay-by for the pass to open.
+    tyre -1 0.55 -11.6 0.55 0.45 8
+    tyre -1 0.55 -10.3 0.55 0.45 8
+    tyre -1 0.55 -6.6 0.55 0.45 8
+    tyre 1 0.55 -11.6 0.55 0.45 8
+    tyre 1 0.55 -10.3 0.55 0.45 8
+    tyre 1 0.55 -6.6 0.55 0.45 8
+    box 0 0.85 -9 0.85 0.2 3.6 2A2A2E
+    busbody 0 1.05 -10 1.25 1.25 2.7 D8D4CA
+    cabfront 0 1 -6.4 1.2 1.15 0.85 C8382A
+    windscreen 0 2.6 -5.53 1 0.4 0.1
+    headlamps 0 1.3 -5.5 0.8
+    taillamps 0 1.2 -12.75 0.9
+    tyre -1 0.55 -2.6 0.55 0.45 8
+    tyre -1 0.55 -1.3 0.55 0.45 8
+    tyre -1 0.55 2.4 0.55 0.45 8
+    tyre 1 0.55 -2.6 0.55 0.45 8
+    tyre 1 0.55 -1.3 0.55 0.45 8
+    tyre 1 0.55 2.4 0.55 0.45 8
+    box 0 0.85 0 0.85 0.2 3.6 2A2A2E
+    busbody 0 1.05 -1 1.25 1.25 2.7 B8602A
+    cabfront 0 1 2.6 1.2 1.15 0.85 2A5AA8
+    windscreen 0 2.6 3.47 1 0.4 0.1
+    headlamps 0 1.3 3.5 0.8
+    taillamps 0 1.2 -3.75 0.9
+    tyre -1 0.55 6.4 0.55 0.45 8
+    tyre -1 0.55 7.7 0.55 0.45 8
+    tyre -1 0.55 11.4 0.55 0.45 8
+    tyre 1 0.55 6.4 0.55 0.45 8
+    tyre 1 0.55 7.7 0.55 0.45 8
+    tyre 1 0.55 11.4 0.55 0.45 8
+    box 0 0.85 9 0.85 0.2 3.6 2A2A2E
+    busbody 0 1.05 8 1.25 1.25 2.7 4A7A5A
+    cabfront 0 1 11.6 1.2 1.15 0.85 E8B020
+    windscreen 0 2.6 12.47 1 0.4 0.1
+    headlamps 0 1.3 12.5 0.8
+    taillamps 0 1.2 5.25 0.9
+    person 1.9 0 4 0 stand man top jacket E86A20 bottom trousers 2A2A3A hat beanie 3A3A3A
+
+shape LG_CARACOLES_CHAIN_POST
+    # A snow pole in red and yellow with a chain bay sign, the slope's loose stone round it.
+    cyl 0 0 0 0.09 0.09 0.8 6 E8B818
+    cyl 0 0.8 0 0.09 0.09 0.8 6 C8302A
+    cyl 0 1.6 0 0.09 0.09 0.8 6 E8B818
+    cyl 0 2.4 0 0.09 0.09 0.6 6 C8302A
+    box 0 1.3 0.9 0.04 0.4 0.55 2A5AA8
+    box -0.05 0.5 0.9 0.05 0.5 0.05 8A8A8A
+    text 0.06 1.3 0.9 0.2 F4F4F0 CADENAS
+    blob 0.2 0.15 -0.8 0.6 0.35 0.7 8A7E6C 0.8
+    blob -0.1 0.1 1.9 0.4 0.3 0.4 9A8C78 0.8
+
+shape LG_AUSTRAL_NALCA
+    # The giant leaves of the nalca, taller than a person, along every wet verge of the road.
+    tube 0 0 0 1.5 1.3 0 0.07 4 8A6A3A
+    blob 1.5 1.4 0 0.95 0.14 0.95 3A8A36 leafy
+    tube 0 0 0 0.46 1.65 1.43 0.07 4 8A6A3A
+    blob 0.46 1.75 1.43 0.95 0.14 0.95 2E7A30 leafy
+    tube 0 0 0 -1.21 1.3 0.88 0.07 4 8A6A3A
+    blob -1.21 1.4 0.88 0.95 0.14 0.95 3A8A36 leafy
+    tube 0 0 0 -1.21 1.65 -0.88 0.07 4 8A6A3A
+    blob -1.21 1.75 -0.88 0.95 0.14 0.95 2E7A30 leafy
+    tube 0 0 0 0.46 1.3 -1.43 0.07 4 8A6A3A
+    blob 0.46 1.4 -1.43 0.95 0.14 0.95 3A8A36 leafy
+    spire 0 0 0 0.2 1 6 A8502A
+    tube -1.4 0 2.2 -0.31 1.04 2.71 0.06 4 8A6A3A
+    blob -0.31 1.14 2.71 0.76 0.11 0.76 3A8A36 leafy
+    tube -1.4 0 2.2 -1.55 1.32 3.39 0.06 4 8A6A3A
+    blob -1.55 1.42 3.39 0.76 0.11 0.76 2E7A30 leafy
+    tube -1.4 0 2.2 -2.58 1.04 2.43 0.06 4 8A6A3A
+    blob -2.58 1.14 2.43 0.76 0.11 0.76 3A8A36 leafy
+    tube -1.4 0 2.2 -1.98 1.32 1.15 0.06 4 8A6A3A
+    blob -1.98 1.42 1.15 0.76 0.11 0.76 2E7A30 leafy
+    tube -1.4 0 2.2 -0.58 1.04 1.32 0.06 4 8A6A3A
+    blob -0.58 1.14 1.32 0.76 0.11 0.76 3A8A36 leafy
+    spire -1.4 0 2.2 0.16 0.8 6 A8502A
+    tube -0.6 0 -2.4 0.27 1.17 -1.37 0.06 4 8A6A3A
+    blob 0.27 1.27 -1.37 0.85 0.13 0.85 3A8A36 leafy
+    tube -0.6 0 -2.4 -1.32 1.48 -1.26 0.06 4 8A6A3A
+    blob -1.32 1.58 -1.26 0.85 0.13 0.85 2E7A30 leafy
+    tube -0.6 0 -2.4 -1.91 1.17 -2.73 0.06 4 8A6A3A
+    blob -1.91 1.27 -2.73 0.85 0.13 0.85 3A8A36 leafy
+    tube -0.6 0 -2.4 -0.69 1.48 -3.75 0.06 4 8A6A3A
+    blob -0.69 1.58 -3.75 0.85 0.13 0.85 2E7A30 leafy
+    tube -0.6 0 -2.4 0.65 1.17 -2.91 0.06 4 8A6A3A
+    blob 0.65 1.27 -2.91 0.85 0.13 0.85 3A8A36 leafy
+    spire -0.6 0 -2.4 0.18 0.9 6 A8502A
+
+shape LG_RUTA40_SHIELD
+    # The route's black and white shield on its post, the number every traveller photographs.
+    cyl -0.08 0 -0.45 0.05 0.05 1.7 6 9A9A9A
+    cyl -0.08 0 0.45 0.05 0.05 1.7 6 9A9A9A
+    box 0 2.15 0 0.04 0.5 0.68 F4F4F0
+    tri 0 1.65 -0.68 0 1.25 0 0 1.65 0.68 F4F4F0
+    dome 0 2.62 0 0.03 0.02 F4F4F0
+    box 0.06 2.55 0 0.01 0.14 0.6 1A1A1A
+    text 0.09 2.55 0 0.17 F4F4F0 RUTA NAC
+    text 0.09 1.95 0 0.6 141414 40
+    blob 0.1 0.12 0.8 0.35 0.2 0.35 90844B leafy
+    blob -0.2 0.1 -0.8 0.3 0.18 0.3 B8A888 0.8
+
+shape LG_RUTA40_CARDON
+    # The tall candelabra cactus of the high valleys, in bloom at its tip.
+    cyl 0 0 0 0.32 0.28 5.4 9 4E6A3A
+    dome 0 5.4 0 0.28 0.3 4E6A3A
+    tube 0 2.2 0 0 2.2 0.85 0.2 7 4E6A3A
+    cyl 0 2.1 0.85 0.22 0.2 2.4 8 587442
+    dome 0 4.5 0.85 0.2 0.22 587442
+    tube 0 2.8 0 0 2.8 -0.85 0.2 7 4E6A3A
+    cyl 0 2.7 -0.85 0.22 0.2 2 8 587442
+    dome 0 4.7 -0.85 0.2 0.22 587442
+    tube 0 1.6 0 0 1.6 1.5 0.2 7 4E6A3A
+    cyl 0 1.5 1.5 0.22 0.2 1.4 8 587442
+    dome 0 2.9 1.5 0.2 0.22 587442
+    spire 0 5.66 0 0.16 0.22 6 F4F0E0
+    blob 0.5 0.25 -0.6 0.5 0.4 0.55 90844B leafy
+    blob -0.4 0.15 0.7 0.35 0.25 0.35 A89878 0.8
+
+shape LG_RUTA40_HIGH_SIGN
+    # The board at the route's highest pass on its adobe base, llamas beside it.
+    box 0 1.0 0 0.5 1.0 5 C89A68
+    repeat 4 0 0 3
+    box 0 2.15 -4.5 0.55 0.15 0.5 B8885A
+    box 0 3.2 -3.2 0.2 1.3 0.2 7A5A3A
+    box 0 3.2 3.2 0.2 1.3 0.2 7A5A3A
+    box 0 4.55 0 0.24 0.18 3.8 7A5A3A
+    box 0.1 3.7 0 0.08 0.65 2.9 6A4424
+    text 0.2 4.0 0 0.45 F4F0E4 ABRA DEL ACAY
+    text 0.2 3.45 0 0.4 F4F0E4 4895 M
+    animal llama 2.4 0 4.6 0 stand
+    animal llama 2.8 0 6.2 40 graze
+    moto 2.6 0 -3.4 20 adventure D8602A
+    person 2.4 0 -1.8 0 armup man top jacket 2A2A34 bottom trousers 3A3A44 helmet E8E4D8
+
+shape LG_RASTRO_COILED_WALL
+    # The green wall with the road coiled up it: concrete legs one above another, white barriers and lamps.
+    rock -16 -1 0 22 34 60 4E7A3A strata 6 c2 5A5A4E top 3E6A30 table 0.7 rough 1.3
+    quad -3.1 1 -22 0.1 1 -22 0.1 7 22 -3.1 7 22 C4C0B6
+    quad 0.1 1.6 -22 0.1 7.6 22 0.1 5.4 22 0.1 -0.6 -22 8A867C
+    tube 0.2 1.8 -22 0.2 7.8 22 0.18 4 F4F2EA
+    cyl -3.1 6.7 22 2.8 2.8 0.3 10 C4C0B6
+    tube 0 2 -14.67 0 4.4 -14.67 0.07 3 5A5A5E
+    blob 0 4.5 -14.67 0.28 0.28 0.28 FFD890 glow
+    tube 0 3 -7.33 0 5.4 -7.33 0.07 3 5A5A5E
+    blob 0 5.5 -7.33 0.28 0.28 0.28 FFD890 glow
+    tube 0 4 0 0 6.4 0 0.07 3 5A5A5E
+    blob 0 6.5 0 0.28 0.28 0.28 FFD890 glow
+    tube 0 5 7.33 0 7.4 7.33 0.07 3 5A5A5E
+    blob 0 7.5 7.33 0.28 0.28 0.28 FFD890 glow
+    tube 0 6 14.67 0 8.4 14.67 0.07 3 5A5A5E
+    blob 0 8.5 14.67 0.28 0.28 0.28 FFD890 glow
+    quad -5.3 7 22 -2.1 7 22 -2.1 13 -22 -5.3 13 -22 C4C0B6
+    quad -2.1 7.6 22 -2.1 13.6 -22 -2.1 11.4 -22 -2.1 5.4 22 8A867C
+    tube -2 7.8 22 -2 13.8 -22 0.18 4 F4F2EA
+    cyl -5.3 12.7 -22 2.8 2.8 0.3 10 C4C0B6
+    tube -2.2 8 14.67 -2.2 10.4 14.67 0.07 3 5A5A5E
+    blob -2.2 10.5 14.67 0.28 0.28 0.28 FFD890 glow
+    tube -2.2 9 7.33 -2.2 11.4 7.33 0.07 3 5A5A5E
+    blob -2.2 11.5 7.33 0.28 0.28 0.28 FFD890 glow
+    tube -2.2 10 0 -2.2 12.4 0 0.07 3 5A5A5E
+    blob -2.2 12.5 0 0.28 0.28 0.28 FFD890 glow
+    tube -2.2 11 -7.33 -2.2 13.4 -7.33 0.07 3 5A5A5E
+    blob -2.2 13.5 -7.33 0.28 0.28 0.28 FFD890 glow
+    tube -2.2 12 -14.67 -2.2 14.4 -14.67 0.07 3 5A5A5E
+    blob -2.2 14.5 -14.67 0.28 0.28 0.28 FFD890 glow
+    quad -7.5 13 -22 -4.3 13 -22 -4.3 19 22 -7.5 19 22 C4C0B6
+    quad -4.3 13.6 -22 -4.3 19.6 22 -4.3 17.4 22 -4.3 11.4 -22 8A867C
+    tube -4.2 13.8 -22 -4.2 19.8 22 0.18 4 F4F2EA
+    cyl -7.5 18.7 22 2.8 2.8 0.3 10 C4C0B6
+    tube -4.4 14 -14.67 -4.4 16.4 -14.67 0.07 3 5A5A5E
+    blob -4.4 16.5 -14.67 0.28 0.28 0.28 FFD890 glow
+    tube -4.4 15 -7.33 -4.4 17.4 -7.33 0.07 3 5A5A5E
+    blob -4.4 17.5 -7.33 0.28 0.28 0.28 FFD890 glow
+    tube -4.4 16 0 -4.4 18.4 0 0.07 3 5A5A5E
+    blob -4.4 18.5 0 0.28 0.28 0.28 FFD890 glow
+    tube -4.4 17 7.33 -4.4 19.4 7.33 0.07 3 5A5A5E
+    blob -4.4 19.5 7.33 0.28 0.28 0.28 FFD890 glow
+    tube -4.4 18 14.67 -4.4 20.4 14.67 0.07 3 5A5A5E
+    blob -4.4 20.5 14.67 0.28 0.28 0.28 FFD890 glow
+    quad -9.7 19 22 -6.5 19 22 -6.5 25 -22 -9.7 25 -22 C4C0B6
+    quad -6.5 19.6 22 -6.5 25.6 -22 -6.5 23.4 -22 -6.5 17.4 22 8A867C
+    tube -6.4 19.8 22 -6.4 25.8 -22 0.18 4 F4F2EA
+    cyl -9.7 24.7 -22 2.8 2.8 0.3 10 C4C0B6
+    tube -6.6 20 14.67 -6.6 22.4 14.67 0.07 3 5A5A5E
+    blob -6.6 22.5 14.67 0.28 0.28 0.28 FFD890 glow
+    tube -6.6 21 7.33 -6.6 23.4 7.33 0.07 3 5A5A5E
+    blob -6.6 23.5 7.33 0.28 0.28 0.28 FFD890 glow
+    tube -6.6 22 0 -6.6 24.4 0 0.07 3 5A5A5E
+    blob -6.6 24.5 0 0.28 0.28 0.28 FFD890 glow
+    tube -6.6 23 -7.33 -6.6 25.4 -7.33 0.07 3 5A5A5E
+    blob -6.6 25.5 -7.33 0.28 0.28 0.28 FFD890 glow
+    tube -6.6 24 -14.67 -6.6 26.4 -14.67 0.07 3 5A5A5E
+    blob -6.6 26.5 -14.67 0.28 0.28 0.28 FFD890 glow
+    quad -11.9 25 -22 -8.7 25 -22 -8.7 31 22 -11.9 31 22 C4C0B6
+    quad -8.7 25.6 -22 -8.7 31.6 22 -8.7 29.4 22 -8.7 23.4 -22 8A867C
+    tube -8.6 25.8 -22 -8.6 31.8 22 0.18 4 F4F2EA
+    cyl -11.9 30.7 22 2.8 2.8 0.3 10 C4C0B6
+    tube -8.8 26 -14.67 -8.8 28.4 -14.67 0.07 3 5A5A5E
+    blob -8.8 28.5 -14.67 0.28 0.28 0.28 FFD890 glow
+    tube -8.8 27 -7.33 -8.8 29.4 -7.33 0.07 3 5A5A5E
+    blob -8.8 29.5 -7.33 0.28 0.28 0.28 FFD890 glow
+    tube -8.8 28 0 -8.8 30.4 0 0.07 3 5A5A5E
+    blob -8.8 30.5 0 0.28 0.28 0.28 FFD890 glow
+    tube -8.8 29 7.33 -8.8 31.4 7.33 0.07 3 5A5A5E
+    blob -8.8 31.5 7.33 0.28 0.28 0.28 FFD890 glow
+    tube -8.8 30 14.67 -8.8 32.4 14.67 0.07 3 5A5A5E
+    blob -8.8 32.5 14.67 0.28 0.28 0.28 FFD890 glow
+    car -3.7 9.4 -6 0 hatch E8E8EC
+    car -8.1 19.9 4 180 hatch C8382A
+    blob -2 1 -26 4 3.6 4 3E6A30 leafy
+    blob -1 1 27 4.4 3.8 4.4 46743A leafy
+    quad -13 30 -30 -13 30 -27 -6 2 -27 -6 2 -31 D8ECF4 water
+
+shape LG_RASTRO_BEND_LAMP
+    # A lamp of the lit bends on its white barrier with the yellow chevrons.
+    box 0 0.4 0 0.18 0.4 1.8 EEECE4
+    box 0.2 0.45 -1.0 0.02 0.22 0.3 E8B818
+    box 0.2 0.45 0 0.02 0.22 0.3 E8B818
+    box 0.2 0.45 1.0 0.02 0.22 0.3 E8B818
+    cyl -0.1 0.8 0 0.09 0.06 3.6 6 5A5A5E
+    tube -0.1 4.4 0 0.8 4.6 0 0.05 4 5A5A5E
+    blob 0.85 4.5 0 0.3 0.18 0.24 FFD890 plain glow
+    blob -0.7 0.3 1.6 0.6 0.5 0.7 46743A leafy

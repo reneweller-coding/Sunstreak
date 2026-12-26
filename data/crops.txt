@@ -59,7 +59,7 @@ ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY
 soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:SERTAO, -place:RECONCAVO, -place:ACRE, -place:MARAJO, -place:PAMPA_GAUCHO, -place:PARANA_PINES, -place:SANTA_CATARINA, -place:MINAS_COFFEE, -place:GOIAS | 12-3 | soya | 0.45
 ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:SERTAO, -place:RECONCAVO, -place:ACRE, -place:MARAJO, -place:PAMPA_GAUCHO, -place:PARANA_PINES, -place:SANTA_CATARINA, -place:MINAS_COFFEE, -place:GOIAS | 3-5 | soya_ripe | 0.40
 soya | country:CHINA | 6-9 | soya | 0.15
-potatoes | country:IRELAND, country:NORTHERN IRELAND, country:ENGLAND, country:SCOTLAND, country:GERMANY, country:POLAND, country:BELARUS, country:RUSSIA, country:NETHERLANDS, country:BELGIUM, country:DENMARK, country:LITHUANIA, country:LATVIA, country:ESTONIA | 6-9 | potatoes | 0.20
+potatoes | country:IRELAND, country:NORTHERN IRELAND, country:ISLE OF MAN, country:ENGLAND, country:SCOTLAND, country:GERMANY, country:POLAND, country:BELARUS, country:RUSSIA, country:NETHERLANDS, country:BELGIUM, country:DENMARK, country:LITHUANIA, country:LATVIA, country:ESTONIA | 6-9 | potatoes | 0.20
 potatoes | region:CANADA/PRINCE EDWARD ISLAND, region:USA/IDAHO, region:USA/MAINE | 6-9 | potatoes | 0.35
 potatoes | country:PERU, country:BOLIVIA, country:ECUADOR, country:COLOMBIA | 11-4 | potatoes | 0.30 | above=2000
 
@@ -182,7 +182,7 @@ rice stubble | region:IRAN/GILAN | 9-3 | rice_stubble | 0.60
 # --- Europe
 sugar beet | country:GERMANY, FRANCE, BELGIUM, NETHERLANDS, POLAND, DENMARK, CZECHIA, AUSTRIA, UKRAINE, ENGLAND, SWEDEN, SERBIA | 6-10 | sugar_beet | 0.14
 rye | country:GERMANY, POLAND, BELARUS, RUSSIA, LITHUANIA, LATVIA, ESTONIA, DENMARK, FINLAND | 5-7 | rye | 0.14
-oats | country:SCOTLAND, IRELAND, NORTHERN IRELAND, FINLAND, SWEDEN, NORWAY, POLAND, RUSSIA, WALES, ICELAND | 6-8 | oats | 0.18
+oats | country:SCOTLAND, IRELAND, NORTHERN IRELAND, ISLE OF MAN, FINLAND, SWEDEN, NORWAY, POLAND, RUSSIA, WALES, ICELAND | 6-8 | oats | 0.18
 peas | country:ENGLAND, BELGIUM, FRANCE, LITHUANIA | 5-7 | peas | 0.08
 flax | region:FRANCE/NORMANDY, HAUTS-DE-FRANCE | 6 | flax | 0.30
 flax | country:BELGIUM, NETHERLANDS, BELARUS, LITHUANIA | 6 | flax | 0.10

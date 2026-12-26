@@ -493,3 +493,6 @@ wall | place:JINHUA | PLAIN=4 WINDOWS=4
 # --- Fill M45
 wall | place:CARDIFF | PLAIN=3 WINDOWS=4 GHOST=2 IVY=1
 wall | place:BELFAST | PLAIN=4 WINDOWS=4 GHOST=1 IVY=1
+
+# --- Legends man
+wall | country:ISLE OF MAN | PLAIN=4 WINDOWS=4 IVY=1

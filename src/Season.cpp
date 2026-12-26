@@ -91,6 +91,12 @@ SeasonLook seasonAt( BiomeE place, float phase )
 {
     SeasonLook      look;
     const BiomeDef &d = biomeDef( place );
+    if ( d.m_ice )
+    {
+        // The ice road is there only in winter.
+        look.m_winter = look.m_bare = 1.0f;
+        return look;
+    }
     if ( phase < 0.0f || d.m_underwater || d.m_climate == ClimateE::NONE ) return look;
     // Where the data knows the place's climate, that decides; elsewhere the latitude does.
     if ( const PlaceClimate *c = placeClimate( place ) ) return climateSeason( *c, phase );

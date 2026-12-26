@@ -235,7 +235,9 @@ void Game::careerStep( float h )
 {
     Career &c = m_cp.m_c;
     // The vehicle as the workshop made it, on what is under it now.
-    const bool    snow = m_lastEnv.m_snow > 0.3f;
+    // (Winter tyres count on an ice road as on snow.)
+    const bool    snow = m_lastEnv.m_snow > 0.3f ||
+                      biomeDef( m_track->stageBiome( m_track->stageAt( m_car.m_s ) ) ).m_ice;
     const GroundE ground = m_car.m_unpaved ? GroundE::LOOSE
                            : snow          ? GroundE::SNOW
                            : ( m_lastEnv.m_rain > 0.2f || m_car.m_weatherGrip < 0.93f ) ? GroundE::WET

@@ -1076,12 +1076,12 @@ shape OW_MULE_DRIVER
 
 shape OW_HAIRPIN_NUMBER_BOARD
     home place:CARACOLES | 0.012 7 12
-    # The yellow board that counts the hairpins of the pass.
+    # The yellow board that says how many hairpins the pass has (the boards at the bends count them).
     mirror
     cyl 0 0 0.9 0.07 0.07 1.6 5 8A8E90
     box 0 2.0 0 0.06 0.65 1.2 F0C010
-    text 0.1 2.25 0 0.4 141414 HAIRPIN
-    text 0.1 1.65 0 0.45 141414 17 OF 29
+    text 0.1 2.25 0 0.4 141414 29
+    text 0.1 1.65 0 0.4 141414 HAIRPINS
 
 shape OW_CHAIN_UP_LAYBY
     home place:CARACOLES | 0.008 8 16

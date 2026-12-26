@@ -1,0 +1,475 @@
+# The legendary road of the Isle of Man: the mountain course (place SNAEFELL, data/places/99-z-legends.txt).
+
+shape LG_LAXEY_WHEEL
+    # The great red and white water wheel of the mines, turning slowly, its stair tower and water course.
+    box 0 1.2 0 1.8 1.2 12.6 8A847A
+    box 0 2.55 0 1.9 0.18 12.7 EEEBE0
+    box 1.75 3.0 0 0.2 0.5 12.2 EEEBE0
+    box 1.75 3.56 0 0.24 0.07 12.25 C0281E
+    at 0 13 0
+    part turn 0 0 0 1 0 0 2.5
+    vring 24 10.5
+    box -0.85 0 0 0.18 0.28 1.4 C0281E
+    vring 20 9.0
+    box -0.85 0 0 0.08 0.1 1.43 EEEBE0
+    vring 16 0
+    tube -0.85 0 0 -0.85 10.4 0 0.11 3 C0281E
+    vring 24 10.5
+    box 0.85 0 0 0.18 0.28 1.4 C0281E
+    vring 20 9.0
+    box 0.85 0 0 0.08 0.1 1.43 EEEBE0
+    vring 16 0
+    tube 0.85 0 0 0.85 10.4 0 0.11 3 C0281E
+    vring 24 9.9
+    box 0 0 0 0.85 0.09 0.42 EEEBE0
+    box 0 0 0 1.25 0.45 0.45 1C1C1E
+    end
+    at 0 0 0
+    tbox -1.6 2.7 0 0.28 2.2  -1.6 13.2 0 0.25 0.6 EEEBE0
+    box -1.6 13.3 0 0.3 0.14 0.75 C0281E
+    tbox 1.6 2.7 0 0.28 2.2  1.6 13.2 0 0.25 0.6 EEEBE0
+    box 1.6 13.3 0 0.3 0.14 0.75 C0281E
+    box 0 24.0 0 1.35 0.12 2.6 EEEBE0
+    railing 1.35 24.1 -2.6 0 1 5.2 1.0 C0281E 8
+    railing -1.35 24.1 -2.6 0 1 5.2 1.0 C0281E 8
+    cyl 0 0 -14.5 2.1 1.8 23.4 12 EEEBE0
+    cyl 0 23.4 -14.5 2.2 2.2 0.35 12 C0281E
+    halo 0 24.4 -14.5 2.05 0.06 12 C0281E
+    dome 0 23.75 -14.5 1.1 1.4 EEEBE0
+    box 2.15 1.50 -14.50 0.35 0.1 0.35 C0281E
+    box 1.75 2.70 -13.25 0.35 0.1 0.35 C0281E
+    box 0.70 3.90 -12.47 0.35 0.1 0.35 C0281E
+    box -0.61 5.10 -12.44 0.35 0.1 0.35 C0281E
+    box -1.70 6.30 -13.18 0.35 0.1 0.35 C0281E
+    box -2.15 7.50 -14.41 0.35 0.1 0.35 C0281E
+    box -1.80 8.70 -15.68 0.35 0.1 0.35 C0281E
+    box -0.78 9.90 -16.50 0.35 0.1 0.35 C0281E
+    box 0.53 11.10 -16.58 0.35 0.1 0.35 C0281E
+    box 1.64 12.30 -15.89 0.35 0.1 0.35 C0281E
+    box 2.14 13.50 -14.68 0.35 0.1 0.35 C0281E
+    box 1.85 14.70 -13.40 0.35 0.1 0.35 C0281E
+    box 0.86 15.90 -12.53 0.35 0.1 0.35 C0281E
+    box -0.44 17.10 -12.40 0.35 0.1 0.35 C0281E
+    box -1.58 18.30 -13.04 0.35 0.1 0.35 C0281E
+    box -2.13 19.50 -14.23 0.35 0.1 0.35 C0281E
+    box -1.89 20.70 -15.52 0.35 0.1 0.35 C0281E
+    box -0.95 21.90 -16.43 0.35 0.1 0.35 C0281E
+    tube 0 23.9 -13 0 24.0 -2.6 0.3 5 EEEBE0
+    box -0.2 6 6.5 0.5 6 0.5 EEEBE0
+    box -0.2 6 10.5 0.5 6 0.5 EEEBE0
+    box -0.2 6 14.5 0.5 6 0.5 EEEBE0
+    box -0.2 6 18.5 0.5 6 0.5 EEEBE0
+    box -0.2 12.4 12.5 0.75 0.45 6.6 EEEBE0
+    box -0.2 12.92 12.5 0.82 0.09 6.65 C0281E
+    arch -0.2 9.6 8.5 3.2 2.0 0.3 6 EEEBE0
+    arch -0.2 9.6 12.5 3.2 2.0 0.3 6 EEEBE0
+    arch -0.2 9.6 16.5 3.2 2.0 0.3 6 EEEBE0
+
+shape LG_GRANDSTAND
+    # The long grandstand at the start: stepped benches under a roof, a few spectators.
+    from ISLE OF MAN
+    box 0 0.6 0 2.6 0.6 16 8A847A
+    box 1.8 1.4 0 0.55 0.2 16 3A5A48
+    box 0.7 1.95 0 0.55 0.2 16 3A5A48
+    box -0.4 2.5 0 0.55 0.2 16 3A5A48
+    box -1.5 3.05 0 0.55 0.2 16 3A5A48
+    box -2.55 3.2 0 0.12 2.6 16 E8E4D8
+    repeat 7 0 0 5.2
+    cyl 2.4 1.2 -15.6 0.09 0.09 4.6 6 EEEBE0
+    quad 3.0 5.7 -16.4 3.0 5.7 16.4 -2.7 6.3 16.4 -2.7 6.3 -16.4 5A6068
+    quad -2.7 6.28 -16.4 -2.7 6.28 16.4 3.0 5.68 16.4 3.0 5.68 -16.4 3A3E44
+    box 3.0 5.5 0 0.06 0.22 16.4 EEEBE0
+    railing 2.55 1.2 -16 0 1 32 1.0 EEEBE0 24
+person 1.8 1.2 -13 0 sit seat 0.4 top jacket C8302A
+person 0.7 1.75 -9.5 0 sit seat 0.4 top jacket 2A4AA8
+person -0.4 2.3 -6 0 sit seat 0.4 top jacket 1E1E24
+person 1.8 1.2 -2.5 0 sit seat 0.4 top jacket E8E4D8
+person 0.7 1.75 1.5 0 sit seat 0.4 top jacket 3A7A5A
+person -0.4 2.3 5 0 sit seat 0.4 top jacket C8302A
+person 1.8 1.2 9 0 sit seat 0.4 top jacket 2A4AA8
+person 0.7 1.75 12.5 0 sit seat 0.4 top jacket 1E1E24
+
+shape LG_SCOREBOARD
+    # The hand-worked scoreboard opposite the grandstand: rows of numbers, a clock dial for each starter.
+    from ISLE OF MAN
+    repeat 4 0 0 5.2
+    box -0.25 1.6 -7.8 0.12 1.6 0.12 3A3A3E
+    box 0 3.9 0 0.18 2.5 8.6 1F2A24
+    box 0 6.5 0 0.3 0.12 8.8 EEEBE0
+    box 0 1.35 0 0.3 0.12 8.8 EEEBE0
+    gable 0 6.62 0 0.45 8.9 0.5 0.1 4A5058 4A5058
+    repeat 12 0 0 1.38
+    box 0.2 2.3 -7.6 0.02 0.3 0.46 EEEBE0
+    repeat 12 0 0 1.38
+    box 0.23 2.3 -7.6 0.01 0.17 0.07 1C1C1E
+    repeat 12 0 0 1.38
+    box 0.2 3.3 -7.6 0.02 0.3 0.46 EEEBE0
+    repeat 12 0 0 1.38
+    box 0.23 3.3 -7.6 0.01 0.17 0.07 1C1C1E
+    repeat 12 0 0 1.38
+    box 0.2 4.3 -7.6 0.02 0.3 0.46 EEEBE0
+    repeat 12 0 0 1.38
+    box 0.23 4.3 -7.6 0.01 0.17 0.07 1C1C1E
+    repeat 8 0 0 2.0
+    tube 0.2 5.55 -7 0.3 5.55 -7 0.42 10 EEEBE0
+    repeat 8 0 0 2.0
+    box 0.32 5.7 -7 0.01 0.17 0.025 1C1C1E
+    repeat 8 0 0 2.0
+    box 0.32 5.55 -6.88 0.01 0.025 0.13 C0281E
+    box 1.3 0.35 0 0.45 0.05 8.6 6A5A44
+    railing 1.75 0.0 -8.6 0 1 17.2 0.9 EEEBE0 16
+person 1.2 0.4 -4 180 armup child top shirt 3A6A4A bottom shorts 3A4A3A vest D8A030 hand 0.3 2.6 -4
+person 1.2 0.4 3 180 stand child top shirt 3A6A4A bottom shorts 3A4A3A vest D8A030
+
+shape LG_RIDERS_INN
+    # A whitewashed inn at a corner, motorcycles parked in a row, their riders in leathers.
+    from ISLE OF MAN
+    box -3.5 2.6 0 2.8 2.6 8 EEEBE0
+    gable -3.5 5.2 0 2.9 8.1 1.9 0.35 4A505A EEEBE0
+    box -3.5 6.9 -7.6 0.45 0.9 0.35 EEEBE0
+    box -3.5 6.9 7.6 0.45 0.9 0.35 EEEBE0
+    box -3.5 7.85 -7.6 0.5 0.08 0.4 1C1C1E
+    box -3.5 7.85 7.6 0.5 0.08 0.4 1C1C1E
+    casements -0.68 0.9 -7 0 1 14 1.5 5 1 1.3 1.3 2A3A30 sill 8A847A
+    casements -0.68 3.3 -7 0 1 14 1.5 6 1 1.1 1.2 2A3A30 sill 8A847A
+    box -0.66 1.15 0 0.05 1.15 0.65 7A1C18
+    box -0.6 2.85 0 0.04 0.35 3.2 1C1C1E
+    text -0.53 2.85 0 0.42 E8D8A0 THE MOUNTAIN INN
+    box 1.0 0.35 0 1.7 0.35 9 6E6A64
+    moto 1.6 0.7 -6.2 70 sport B8221C
+    moto 1.6 0.7 -4.4 82 naked 1C3A78
+    moto 1.6 0.7 -2.6 94 sport E8E8E4
+    moto 1.6 0.7 2.8 70 tourer 2A2A30
+    moto 1.6 0.7 4.7 82 adventure D87018
+    moto 1.6 0.7 6.5 94 sport 1F6A3A
+person 0.4 0.7 -5.4 20 stand man top jacket 1A1A1C bottom trousers 1A1A1C shoe 101012 hand 0.55 1.1 -5.3
+person 0.3 0.7 -1.4 70 hold man top jacket 8A1C1C bottom trousers 1A1A1C shoe 101012
+person 0.3 0.7 -0.6 -90 watch woman long top jacket 1A1A1C bottom trousers 1A1A1C shoe 101012
+person 0.5 0.7 3.8 -20 stand man elder top jacket 1C3A78 bottom trousers 1C3A78 shoe 101012
+    box -0.2 0.45 -8 0.25 0.45 0.25 6A4A30
+    blob -0.2 1.1 -8 0.45 0.35 0.45 C83A6A
+
+shape LG_BALLAUGH_BRIDGE
+    # The humped village bridge: a stone parapet that rises and falls, black-capped posts and its name.
+    box 0 0.45 -10 0.32 0.45 1.02 888072
+    box 0 0.98 -10 0.4 0.1 1.02 EEEBE0
+    box 0 0.575 -8 0.32 0.575 1.02 766E60
+    box 0 1.23 -8 0.4 0.1 1.02 EEEBE0
+    box 0 0.8 -6 0.32 0.8 1.02 888072
+    box 0 1.68 -6 0.4 0.1 1.02 EEEBE0
+    box 0 1.1 -4 0.32 1.1 1.02 766E60
+    box 0 2.28 -4 0.4 0.1 1.02 EEEBE0
+    box 0 1.3 -2 0.32 1.3 1.02 888072
+    box 0 2.68 -2 0.4 0.1 1.02 EEEBE0
+    box 0 1.375 0 0.32 1.375 1.02 766E60
+    box 0 2.83 0 0.4 0.1 1.02 EEEBE0
+    box 0 1.3 2 0.32 1.3 1.02 888072
+    box 0 2.68 2 0.4 0.1 1.02 EEEBE0
+    box 0 1.1 4 0.32 1.1 1.02 766E60
+    box 0 2.28 4 0.4 0.1 1.02 EEEBE0
+    box 0 0.8 6 0.32 0.8 1.02 888072
+    box 0 1.68 6 0.4 0.1 1.02 EEEBE0
+    box 0 0.575 8 0.32 0.575 1.02 766E60
+    box 0 1.23 8 0.4 0.1 1.02 EEEBE0
+    box 0 0.45 10 0.32 0.45 1.02 888072
+    box 0 0.98 10 0.4 0.1 1.02 EEEBE0
+    box 0.42 0.12 0 0.08 0.12 11 EEEBE0
+    repeat 2 0 0 20
+    cyl 0 0 -10.9 0.45 0.4 1.5 8 EEEBE0
+    repeat 2 0 0 20
+    dome 0 1.5 -10.9 0.45 0.3 1C1C1E
+    box 0 2.1 -10.9 0.04 0.6 0.04 1C1C1E
+    box 0 2.85 -10.9 0.08 0.3 1.5 EEEBE0
+    text 0.1 2.85 -10.9 0.3 1C1C1E BALLAUGH BRIDGE
+
+shape LG_FAIRY_BRIDGE
+    # The little bridge where one says hello: ribbons and notes left for the fairies.
+    box 0 0.45 0 0.3 0.45 4 8A847A
+    box 0 0.98 0 0.38 0.08 4.1 EEEBE0
+    repeat 2 0 0 8.6
+    cyl 0 0 -4.3 0.42 0.36 1.35 8 EEEBE0
+    repeat 2 0 0 8.6
+    dome 0 1.35 -4.3 0.42 0.35 8A847A
+    box 0.1 1.6 -5.6 0.06 0.6 0.06 3A3A3E
+    box 0.1 2.35 -5.6 0.06 0.35 1.25 EEEBE0
+    text 0.18 2.35 -5.6 0.34 1C1C1E FAIRY BRIDGE
+    tube -1.6 0 5.4 -1.3 2.2 5.2 0.16 5 5A4230
+    blob -1.3 3.0 5.2 1.4 1.1 1.5 3E6A2A 0.3
+    box 0.05 2 3.9 0.03 0.2 0.06 D83A4A
+    box 0.34 0.55 -3.2 0.02 0.11 0.16 D83A4A
+    box 0.07 2.11 4.32 0.03 0.2 0.06 F0D040
+    box 0.34 0.65 -2.3 0.02 0.11 0.16 F2F0E8
+    box 0.05 2.22 4.74 0.03 0.2 0.06 3A8AC8
+    box 0.34 0.75 -1.4 0.02 0.11 0.16 3A8AC8
+    box 0.07 2.33 5.16 0.03 0.2 0.06 F2F0E8
+    box 0.34 0.55 -0.5 0.02 0.11 0.16 F2F0E8
+    box 0.05 2 5.58 0.03 0.2 0.06 C83A8A
+    box 0.34 0.65 0.4 0.02 0.11 0.16 C83A8A
+    box 0.07 2.11 6 0.03 0.2 0.06 48A858
+    box 0.34 0.75 1.3 0.02 0.11 0.16 F2F0E8
+    box 0.05 2.22 6.42 0.03 0.2 0.06 E87A20
+    box 0.34 0.55 2.2 0.02 0.11 0.16 E87A20
+    box 0.07 2.33 6.84 0.03 0.2 0.06 8A4AC8
+    box 0.34 0.65 3.1 0.02 0.11 0.16 F2F0E8
+    tube 0.05 2.3 3.6 0.05 2.3 7.4 0.015 3 6A5A40
+
+shape LG_CORNER_BALES
+    # Straw bales and padded posts set up at a corner for the races.
+    box 0 0.25 -2.1 0.32 0.25 0.5 B89A50
+    box 0 0.25 -1.05 0.32 0.25 0.5 C4A85A
+    box 0 0.25 0 0.32 0.25 0.5 B29448
+    box 0 0.25 1.05 0.32 0.25 0.5 C0A254
+    box 0 0.72 -1.55 0.3 0.22 0.48 C4A85A
+    box 0 0.72 0.55 0.3 0.22 0.48 B89A50
+    repeat 4 0 0 1.4
+    box 0.33 0.25 -2.1 0.008 0.26 0.03 4A5A78
+    cyl 0.1 0 2.4 0.24 0.22 1.35 10 C0281E
+    cyl 0.1 0.45 2.4 0.245 0.24 0.3 10 EEEBE0
+    dome 0.1 1.35 2.4 0.22 0.12 C0281E
+    cyl 0.1 0 3.4 0.24 0.22 1.35 10 EEEBE0
+    cyl 0.1 0.45 3.4 0.245 0.24 0.3 10 1C1C1E
+    dome 0.1 1.35 3.4 0.22 0.12 EEEBE0
+
+shape LG_SOD_BANK
+    # A grassy sod bank faced with stone, gorse and heather along its top.
+    tbox -0.6 0 0 0.75 6  -0.7 1.05 0 0.42 5.8 56702F
+    box 0.08 0.22 -5.2 0.09 0.2 0.5 7E786C
+    box 0.08 0.27 -3.9 0.09 0.2 0.5 928C80
+    box 0.08 0.22 -2.6 0.09 0.2 0.5 6E695E
+    box 0.08 0.27 -1.3 0.09 0.2 0.5 7E786C
+    box 0.08 0.22 0 0.09 0.2 0.5 928C80
+    box 0.08 0.27 1.3 0.09 0.2 0.5 6E695E
+    box 0.08 0.22 2.6 0.09 0.2 0.5 7E786C
+    box 0.08 0.27 3.9 0.09 0.2 0.5 928C80
+    box 0.08 0.22 5.2 0.09 0.2 0.5 6E695E
+    blob -0.7 1.25 -3.6 0.5 0.35 1.0 4A6428 0.4
+    blob -0.7 1.3 0.4 0.45 0.4 0.8 4A6428 0.4
+    blob -0.65 1.5 0.5 0.3 0.22 0.45 E0B410 0.5
+    blob -0.6 1.45 -3.3 0.28 0.2 0.4 E8BC18 0.5
+    blob -0.75 1.2 3.8 0.4 0.3 0.9 7A5A68 0.4
+
+shape LG_MILE_29
+    # The board at mile 29: black figures on white, read from both ways.
+    box 0 0.55 0 0.06 0.55 0.06 1C1C1E
+    box 0 1.45 0 0.42 0.34 0.06 EEEBE0
+    box 0 1.82 0 0.46 0.04 0.07 C0281E
+    box 0 1.08 0 0.46 0.04 0.07 C0281E
+    box 0.170 1.650 -0.075 0.110 0.030 0.008 1C1C1E
+    box 0.060 1.550 -0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.450 -0.075 0.110 0.030 0.008 1C1C1E
+    box 0.280 1.350 -0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.250 -0.075 0.110 0.030 0.008 1C1C1E
+    box -0.170 1.650 -0.075 0.110 0.030 0.008 1C1C1E
+    box -0.280 1.550 -0.075 0.030 0.100 0.008 1C1C1E
+    box -0.060 1.550 -0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.450 -0.075 0.110 0.030 0.008 1C1C1E
+    box -0.280 1.350 -0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.250 -0.075 0.110 0.030 0.008 1C1C1E
+    box -0.170 1.650 0.075 0.110 0.030 0.008 1C1C1E
+    box -0.060 1.550 0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.450 0.075 0.110 0.030 0.008 1C1C1E
+    box -0.280 1.350 0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.250 0.075 0.110 0.030 0.008 1C1C1E
+    box 0.170 1.650 0.075 0.110 0.030 0.008 1C1C1E
+    box 0.280 1.550 0.075 0.030 0.100 0.008 1C1C1E
+    box 0.060 1.550 0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.450 0.075 0.110 0.030 0.008 1C1C1E
+    box 0.280 1.350 0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.250 0.075 0.110 0.030 0.008 1C1C1E
+
+shape LG_MILE_31
+    # The board at mile 31: black figures on white, read from both ways.
+    box 0 0.55 0 0.06 0.55 0.06 1C1C1E
+    box 0 1.45 0 0.42 0.34 0.06 EEEBE0
+    box 0 1.82 0 0.46 0.04 0.07 C0281E
+    box 0 1.08 0 0.46 0.04 0.07 C0281E
+    box 0.170 1.650 -0.075 0.110 0.030 0.008 1C1C1E
+    box 0.060 1.550 -0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.450 -0.075 0.110 0.030 0.008 1C1C1E
+    box 0.060 1.350 -0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.250 -0.075 0.110 0.030 0.008 1C1C1E
+    box -0.280 1.550 -0.075 0.030 0.100 0.008 1C1C1E
+    box -0.280 1.350 -0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.650 0.075 0.110 0.030 0.008 1C1C1E
+    box -0.060 1.550 0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.450 0.075 0.110 0.030 0.008 1C1C1E
+    box -0.060 1.350 0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.250 0.075 0.110 0.030 0.008 1C1C1E
+    box 0.280 1.550 0.075 0.030 0.100 0.008 1C1C1E
+    box 0.280 1.350 0.075 0.030 0.100 0.008 1C1C1E
+
+shape LG_MILE_33
+    # The board at mile 33: black figures on white, read from both ways.
+    box 0 0.55 0 0.06 0.55 0.06 1C1C1E
+    box 0 1.45 0 0.42 0.34 0.06 EEEBE0
+    box 0 1.82 0 0.46 0.04 0.07 C0281E
+    box 0 1.08 0 0.46 0.04 0.07 C0281E
+    box 0.170 1.650 -0.075 0.110 0.030 0.008 1C1C1E
+    box 0.060 1.550 -0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.450 -0.075 0.110 0.030 0.008 1C1C1E
+    box 0.060 1.350 -0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.250 -0.075 0.110 0.030 0.008 1C1C1E
+    box -0.170 1.650 -0.075 0.110 0.030 0.008 1C1C1E
+    box -0.280 1.550 -0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.450 -0.075 0.110 0.030 0.008 1C1C1E
+    box -0.280 1.350 -0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.250 -0.075 0.110 0.030 0.008 1C1C1E
+    box -0.170 1.650 0.075 0.110 0.030 0.008 1C1C1E
+    box -0.060 1.550 0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.450 0.075 0.110 0.030 0.008 1C1C1E
+    box -0.060 1.350 0.075 0.030 0.100 0.008 1C1C1E
+    box -0.170 1.250 0.075 0.110 0.030 0.008 1C1C1E
+    box 0.170 1.650 0.075 0.110 0.030 0.008 1C1C1E
+    box 0.280 1.550 0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.450 0.075 0.110 0.030 0.008 1C1C1E
+    box 0.280 1.350 0.075 0.030 0.100 0.008 1C1C1E
+    box 0.170 1.250 0.075 0.110 0.030 0.008 1C1C1E
+
+shape LG_HORSE_TRAM
+    # The horse tram: an open car of benches on its rails, a grey horse walking before it.
+    from ISLE OF MAN
+    box 0.62 0.03 0 0.04 0.03 9 6A6A6E
+    box -0.62 0.03 0 0.04 0.03 9 6A6A6E
+    box 0 0.75 -2.6 0.95 0.12 2.2 6A1C18
+    box 0 0.45 -2.6 0.6 0.18 1.9 2A2A2E
+    repeat 2 0 0 2.6
+    box 0 0.32 -3.9 0.7 0.24 0.3 1C1C1E
+    box 0 1.25 -2.6 0.96 0.4 2.2 E8DCB8
+    box 0 1.68 -2.6 0.99 0.05 2.25 7A1C18
+    repeat 6 0 0 0.84
+    box 0 2.2 -4.75 0.92 0.5 0.035 7A4A28
+    tbox 0 2.7 -2.6 1.1 2.4  0 2.98 -2.6 0.8 2.2 E8E2D0
+person 0.2 0.87 -0.75 90 stand man top coat 1E2A44 bottom trousers 1E2A44 hat cap 1E2A44
+person 0.45 0.45 -2.2 0 sit seat 0.85 woman top coat 3A6A4A
+person 0.45 0.45 -3.4 0 sit seat 0.85 child top jacket C8302A
+    animal horse 0 0 1.6 90 walk coat E4E0D8 scale 1.08
+    tube 0.45 1.05 -0.4 0.35 1.15 1.9 0.025 3 2A1C14
+    tube -0.45 1.05 -0.4 -0.35 1.15 1.9 0.025 3 2A1C14
+
+shape LG_LOAGHTAN_FLOCK
+    # Brown four-horned sheep behind a low wall, two tailless cats sitting on it.
+    from ISLE OF MAN
+    animal loaghtan 0.4 0 -2.6 60 graze
+    animal loaghtan -1.4 0 -0.8 200 stand
+    animal loaghtan 1.0 0 1.2 110 graze
+    animal loaghtan -0.6 0 2.8 20 stand scale 0.7
+    box 3.2 0.45 0 0.28 0.45 3.6 8A847A
+    box 3.2 0.93 0 0.33 0.06 3.65 9C968A
+    animal manxcat 3.2 0.99 -1.4 0 sit scale 1.15
+    animal manxcat 3.2 0.99 1.6 -40 stand scale 1.1 coat C87830
+
+shape SOUVENIR_ISLE_OF_MAN
+    # a little red and white water wheel
+    box 0 0.04 0 0.2 0.04 0.34 4A4640
+    tbox 0 0.08 0 0.07 0.1 0 0.36 0 0.05 0.03 EEEBE0
+    at 0 0.36 0
+    hoop 0.09 0 0 0.26 0.02 16 C0281E
+    vring 12 0
+    tube 0.09 0 0 0.09 0.25 0 0.009 3 C0281E
+    tube 0 0 0 0.12 0 0 0.04 8 1C1C1E
+
+shape HERD_LOAGHTAN
+    # Manx Loaghtan sheep behind a dry stone wall.
+    from ISLE OF MAN
+    animal loaghtan 0.6 0 -3.4 60 graze
+    animal loaghtan -1.2 0 -2 200 stand
+    animal loaghtan 1.4 0 -0.4 100 graze
+    box 3.4 0.45 0 0.24 0.45 6 8E8A80
+
+shape TRAIN_MANX_STEAM
+    # The island's narrow-gauge steam train: a red-brown engine, crimson and cream coaches: front.
+    box 0 0.792 7.05 0.783 0.144 5.25 1C1C1E
+    tube 0 1.692 3.76 0 1.692 11.6 0.706 9 7A3A28
+    tube 0 1.692 11.55 0 1.692 12.2 0.734 8 1C1C1E
+    box 0 1.692 12.22 0.508 0.508 0.03 26262A
+    tube 0 1.692 5.34 0 1.692 5.5 0.741 8 D8B040
+    tube 0 1.692 8.86 0 1.692 9.02 0.741 8 D8B040
+    cyl 0 2.292 11.52 0.173 0.259 0.792 6 1C1C1E
+    cyl 0 2.292 9.72 0.324 0.324 0.288 6 D8B040
+    box 0 1.368 2.852 0.96 0.432 1.052 7A3A28
+    mirrorx
+    box 0.835 2.178 3.779 0.12 0.378 0.125 7A3A28
+    mirrorx
+    box 0.835 2.178 1.925 0.12 0.378 0.125 7A3A28
+    box 0 2.088 3.844 0.731 0.288 0.06 7A3A28
+    box 0 2.646 2.852 1.044 0.09 1.252 2A2A2E
+    box 0 0.774 12.435 0.992 0.162 0.165 B8281E
+    box 0 2.448 12.05 0.16 0.16 0.12 FFF2D0 glow
+    mirrorx
+    tube 0.814 0.72 10.728 0.814 0.72 11.736 0.259 6 1C1C1E
+    mirrorx
+    tube 0.585 0.54 4.336 0.752 0.54 4.336 0.54 6 1C1C1E
+    mirrorx
+    tube 0.585 0.54 5.524 0.752 0.54 5.524 0.54 6 1C1C1E
+    mirrorx
+    tube 0.585 0.54 6.712 0.752 0.54 6.712 0.54 6 1C1C1E
+    mirrorx
+    box 0.825 0.486 5.524 0.04 0.07 1.26 B0B4B8 shiny
+    busbody 0 1.785 -6.1 1.1 1.165 6.3 6A1C24 D8D0B8
+    box 0 0.962 -6.1 1.112 0.307 6.27 E8DCB8
+    box 0 2.088 -6.1 1.125 0.256 5.5 1E2630 glass
+    repeat 3 0 0 2.75
+    box 0 2.088 -8.85 1.145 0.276 0.11 6A1C24
+    box 0 1.71 -12.465 0.6 0.89 0.115 2A2A2E
+    box 0 0.46 -6.1 0.88 0.21 1.764 3A3A3E
+    box 0 0.3 -10.2 0.8 0.22 1.1 2A2A2E
+    mirrorx
+    repeat 2 0 0 1.21
+    box 0.8 0.36 -10.805 0.07 0.32 0.36 141416
+    box 0 0.3 -2 0.8 0.22 1.1 2A2A2E
+    mirrorx
+    repeat 2 0 0 1.21
+    box 0.8 0.36 -2.605 0.07 0.32 0.36 141416
+
+shape TRAIN_MANX_STEAM_COACH
+    # The island's narrow-gauge steam train: a red-brown engine, crimson and cream coaches: a car behind.
+    busbody 0 1.785 -6.475 1.1 1.165 6.125 6A1C24 D8D0B8
+    box 0 0.962 -6.475 1.112 0.307 6.095 E8DCB8
+    box 0 2.088 -6.475 1.125 0.256 5.325 1E2630 glass
+    repeat 3 0 0 2.662
+    box 0 2.088 -9.137 1.145 0.276 0.11 6A1C24
+    box 0 1.71 -12.665 0.6 0.89 0.115 2A2A2E
+    box 0 0.46 -6.475 0.88 0.21 1.715 3A3A3E
+    box 0 0.3 -10.4 0.792 0.22 1.2 2A2A2E
+    mirrorx
+    repeat 2 0 0 1.32
+    box 0.792 0.36 -11.06 0.07 0.32 0.36 141416
+    box 0 0.3 -2.55 0.792 0.22 1.2 2A2A2E
+    mirrorx
+    repeat 2 0 0 1.32
+    box 0.792 0.36 -3.21 0.07 0.32 0.36 141416
+    busbody 0 1.785 6.475 1.1 1.165 6.125 6A1C24 D8D0B8
+    box 0 0.962 6.475 1.112 0.307 6.095 E8DCB8
+    box 0 2.088 6.475 1.125 0.256 5.325 1E2630 glass
+    repeat 3 0 0 2.662
+    box 0 2.088 3.812 1.145 0.276 0.11 6A1C24
+    box 0 1.71 0.285 0.6 0.89 0.115 2A2A2E
+    box 0 0.46 6.475 0.88 0.21 1.715 3A3A3E
+    box 0 0.3 2.55 0.792 0.22 1.2 2A2A2E
+    mirrorx
+    repeat 2 0 0 1.32
+    box 0.792 0.36 1.89 0.07 0.32 0.36 141416
+    box 0 0.3 10.4 0.792 0.22 1.2 2A2A2E
+    mirrorx
+    repeat 2 0 0 1.32
+    box 0.792 0.36 9.74 0.07 0.32 0.36 141416
+
+shape TRAIN_MANX_ELECTRIC
+    # The electric mountain car: red and white with teak window frames, two bow collectors on its roof.
+    box 0 0.45 0 0.8 0.2 4.8 2A2A2E
+    repeat 2 0 0 6
+    box 0 0.3 -3 0.75 0.22 0.9 141416
+    busbody 0 1.95 0 1.05 1.25 5.6 B8281E EDE8DA
+    box 0 2.35 0 1.07 0.52 5.3 EDE8DA
+    box 0 2.38 0 1.09 0.38 4.9 1E2630 glass
+    repeat 8 0 0 1.4
+    box 0 2.38 -4.9 1.11 0.42 0.09 8A5A30
+    box 0 3.3 0 0.75 0.12 4.6 EDE8DA
+    repeat 2 0 0 6
+    tube 0 3.4 -3 0 4.3 -3 0.04 4 3A3A3E
+    repeat 2 0 0 6
+    tube -0.8 4.3 -3 0.8 4.3 -3 0.04 4 3A3A3E
+    mirrorx
+    box 0.55 1.5 5.62 0.14 0.1 0.04 FFF2D0 glow
+    mirrorx
+    box 0.55 1.5 -5.62 0.14 0.1 0.04 C02018 glow

@@ -72,3 +72,6 @@ air | place:PARIS | dust=D4D0CC:0.22 haze=1.08 sunwarm=0.1
 air | place:MUMBAI, place:DELHI, place:KOLKATA | dust=D4B490:0.4 haze=1.35 saturation=0.93 glow=0.6
 air | place:HONG_KONG, place:CHONGQING, place:BANGKOK | dust=C0C8CC:0.28 haze=1.2 glow=0.45
 air | place:NEW_YORK | dust=C4CCD8:0.14 haze=0.95 skyblue=0.15 contrast=1.04
+
+# --- Legends man
+air | country:ISLE OF MAN | haze=1.0 skyblue=0.2 sunwarm=-0.1

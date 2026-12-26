@@ -101,7 +101,9 @@ uint64_t onePlayerDrive()
             h.add( c.m_s );
             h.add( c.m_x );
             h.add( c.m_speed );
-            h.add( c.m_model );
+            // Counted from the everyday models: a new shape in the data changes nobody's driving.
+            const int shapes = static_cast<int>( dataShapes().size() );
+            h.add( c.m_model >= shapes ? c.m_model - shapes : -1 );
         }
     }
     return h.m_h;
@@ -240,8 +242,9 @@ void splitTests( void ( *check )( bool, const char * ) )
     smoothOncoming( check );
 #ifdef _MSC_VER
     // With this compiler. (It was 400a54426bb6a986 in 1.6.0 and stayed so when the second player came; since then the
-    // traffic moves across the road more smoothly.)
-    check( drive == 0x0986a6425cc6e107ull, "one player's car and traffic drive as they always did" );
+    // traffic moves across the road more smoothly: 0986a6425cc6e107. The same drive has the number below since the
+    // models are counted from the everyday ones.)
+    check( drive == 0xf9f847bf91d1cf2bull, "one player's car and traffic drive as they always did" );
 #endif
 
     check( gapRule( 100.0, true ).m_accel == 0.0f && !gapRule( 100.0, true ).m_setBack, "a small gap pulls nobody" );

@@ -237,3 +237,6 @@ sticker ZW | ZIMBABWE
 # ---------------------------------------------------------------- souvenirs
 counts ALASKA | USA
 counts HAWAII | USA
+
+# --- Legends man
+sticker GBM | ISLE OF MAN

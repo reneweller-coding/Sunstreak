@@ -126,7 +126,7 @@ bool stageTrain( const Track &track, int stage, TrainStretch &out )
 {
     if ( stage < 0 ) return false;
     const BiomeDef &place = biomeDef( track.stageBiome( stage ) );
-    if ( !place.m_country || place.m_underwater || place.m_crossing != CrossingE::NONE ||
+    if ( !place.m_country || place.m_underwater || place.m_ice || place.m_tide || place.m_crossing != CrossingE::NONE ||
          place.m_surface.m_lineGlow > 0.0f )
         return false;
     if ( place.m_altitude > 2800.0f ) return false;   // no fast train on the roof of the world
@@ -177,7 +177,7 @@ bool stageRail( const Track &track, int stage, RailStretch &out )
 {
     if ( stage < 0 ) return false;
     const BiomeDef &place = biomeDef( track.stageBiome( stage ) );
-    if ( !place.m_country || place.m_underwater || place.m_crossing != CrossingE::NONE ||
+    if ( !place.m_country || place.m_underwater || place.m_ice || place.m_tide || place.m_crossing != CrossingE::NONE ||
          place.m_surface.m_lineGlow > 0.0f || place.m_park != ParkE::NONE || mayClimbHairpins( place ) ||
          place.m_humps > 0 )
         return false;
