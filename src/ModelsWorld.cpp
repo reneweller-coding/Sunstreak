@@ -14,6 +14,7 @@
 #include "Animals.h"
 #include "Architecture.h"
 #include "CarBody.h"
+#include "Coachwork.h"
 
 #include "Data.h"
 #include "FieldDraw.h"
@@ -403,50 +404,51 @@ struct DataCar
  * @param[in]  half     half that box's size
  * @param[in]  col      its colour
  * @param[in]  windows  side windows per flank (1: the door's alone)
+ * @param[in]  detail   how finely
  */
-void cabFront( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, int windows )
+void cabFront( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, int windows, CarDetailE detail )
 {
-    const Color glass{ 42, 58, 74, 255 }, dark{ 34, 34, 38, 255 };
-    const Mat   paint{ 0.0f, 0.55f }, pane{ 0.0f, 0.95f }, dull{ 0.0f, 0.05f };
+    const Color dark{ 34, 34, 38, 255 };
+    const bool  far = detail == CarDetailE::FAR;
     const float z0 = mid.z - half.z, z1 = mid.z + half.z, yb = mid.y - half.y, top = mid.y + half.y;
-    const float rake = std::min( 0.34f, half.z ), belt = top - std::min( 0.8f, half.y * 1.0f );
-    const float roof = std::max( 0.05f, half.x - 0.07f );
-    // The outline seen from the side, and how wide the cab is at each of its corners.
-    const Vector3 line[6] = { { half.x, yb, z0 },           { half.x, yb, z1 },
-                              { half.x, belt, z1 },         { roof, top - 0.09f, z1 - rake },
-                              { roof - 0.05f, top, z1 - rake - 0.14f }, { roof - 0.05f, top, z0 } };
-    auto p = [&]( int i, float side ) { return Vector3{ mid.x + side * line[i].x, line[i].y, line[i].z }; };
-    const size_t first = mb.vertexCount();
-    for ( int i = 0; i < 6; ++i ) mb.quad( p( i, -1 ), p( i, 1 ), p( ( i + 1 ) % 6, 1 ), p( ( i + 1 ) % 6, -1 ), col, paint );
-    for ( float side : { -1.0f, 1.0f } )
-        for ( int i = 1; i + 1 < 6; ++i ) mb.tri( p( 0, side ), p( i, side ), p( i + 1, side ), col, paint );
-    mb.smoothNormals( first, 38.0f );
-    // The windscreen on the raked face.
-    const float w0 = half.x - 0.09f, w1 = roof - 0.07f, ya = belt + 0.05f, yz = top - 0.15f;
-    auto        zAt = [&]( float y ) { return z1 - rake * ( y - belt ) / std::max( 0.1f, top - 0.09f - belt ) + 0.018f; };
-    mb.quad( { mid.x - w0, ya, zAt( ya ) }, { mid.x + w0, ya, zAt( ya ) }, { mid.x + w1, yz, zAt( yz ) },
-             { mid.x - w1, yz, zAt( yz ) }, glass, pane );
-    // The side windows, the foremost following the windscreen's slope.
+    const float rake = std::min( 0.34f, half.z ), belt = top - std::min( 0.8f, half.y );
     const int   n = std::max( 1, windows );
-    const float front = z1 - 0.1f, back = n > 1 ? z0 + 0.18f : std::max( z0 + 0.1f, z1 - rake - 0.55f );
-    const float step = ( front - back ) / static_cast<float>( n );
-    for ( int i = 0; i < n; ++i )
-        for ( float side : { -1.0f, 1.0f } )
-        {
-            const float a = back + step * ( static_cast<float>( i ) + 0.07f ),
-                        b = back + step * ( static_cast<float>( i ) + 0.93f );
-            auto x = [&]( float y )
-            { return mid.x + side * ( lerpf( half.x, roof, clampf( ( y - belt ) / std::max( 0.1f, top - 0.09f - belt ), 0.0f, 1.0f ) ) + 0.012f ); };
-            const float top1 = std::min( b, zAt( yz ) - 0.06f );
-            const float low = std::min( b, zAt( ya ) - 0.08f );
-            if ( top1 > a ) mb.quad( { x( ya ), ya, a }, { x( ya ), ya, low }, { x( yz ), yz, top1 }, { x( yz ), yz, a }, glass, pane );
-        }
-    // Grille, lamps, bumper.
-    mb.box( { mid.x, yb + 0.33f, z1 + 0.02f }, { half.x * 0.45f, 0.13f, 0.008f }, dark, Mat{ 0.0f, 0.75f } );
+    MeshBuilder cab;
+    buildCabShell( cab, { 0.0f, mid.y, mid.z }, half, belt, top - 0.15f, rake * 0.8f, n,
+                   n > 1 ? z0 + 0.18f : z1 - rake - 0.7f, col, detail );
+    const float bow = std::min( 0.08f, half.x * 0.07f );
+    // Grille, lamps, a bumper bent round the nose.
+    if ( far )
+        cab.box( { 0.0f, yb + 0.33f, z1 }, { half.x * 0.45f, 0.13f, 0.012f }, dark, Mat{ 0.0f, 0.75f } );
+    else
+        cab.roundBox( { 0.0f, yb + 0.33f, z1 - 0.022f }, { half.x * 0.45f, 0.13f, 0.035f }, 0.03f, dark, Mat{ 0.0f, 0.75f } );
     for ( float side : { -1.0f, 1.0f } )
-        mb.roundBox( { mid.x + side * half.x * 0.72f, yb + 0.34f, z1 + 0.01f }, { 0.13f, 0.085f, 0.025f }, 0.022f,
-                     Color{ 255, 246, 224, 255 }, Mat{ 0.7f, 0.3f } );
-    mb.roundBox( { mid.x, yb + 0.07f, z1 + 0.02f }, { half.x * 1.01f, 0.09f, 0.06f }, 0.035f, dark, dull );
+    {
+        const float x = side * half.x * 0.7f;
+        const Vector3 at{ x, yb + 0.34f, bowed( z1, bow, x, half.x ) - 0.028f };
+        if ( far )
+            cab.box( at, { 0.12f, 0.08f, 0.045f }, Color{ 255, 246, 224, 255 }, Mat{ 0.7f, 0.3f } );
+        else
+            cab.roundBox( at, { 0.13f, 0.085f, 0.045f }, 0.04f, Color{ 255, 246, 224, 255 }, Mat{ 0.7f, 0.3f } );
+    }
+    // A bus (four windows or more) has its tail lamps here; a lorry's cab has its load behind it.
+    for ( float side : { -1.0f, 1.0f } )
+        if ( n >= 4 )
+            cab.box( { side * half.x * 0.7f, yb + 0.34f, z0 + 0.012f }, { 0.11f, 0.07f, 0.032f }, Color{ 214, 40, 34, 255 },
+                     Mat{ 0.5f, 0.3f } );
+    if ( far )
+    {
+        cab.box( { 0.0f, yb + 0.07f, z1 - 0.06f }, { half.x * 1.012f, 0.09f, 0.11f }, dark );
+        mb.append( cab, { mid.x, 0.0f, 0.0f }, 0.0f, 1.0f );
+        return;
+    }
+    Shell bumper;
+    bumper.m_front = std::min( 0.3f, half.x * 0.3f ), bumper.m_rear = 0.02f, bumper.m_bowFront = bow;
+    const float a = z1 - 0.24f, b = z1 + 0.075f, h = half.x * 1.012f;
+    bumper.m_levels = { { yb - 0.02f, a, b - 0.05f, h - 0.05f, dark, {} }, { yb + 0.03f, a, b, h, dark, {} },
+                        { yb + 0.13f, a, b, h, dark, {} }, { yb + 0.17f, a, b - 0.04f, h - 0.04f, dark, {} } };
+    buildShell( cab, bumper, detail );
+    mb.append( cab, { mid.x, 0.0f, 0.0f }, 0.0f, 1.0f );
 }
 
 /**
@@ -461,8 +463,19 @@ void cabFront( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, int window
  */
 void buildHull( MeshBuilder &mb, Vector3 bottom, Vector2 hb, Vector3 top, Vector2 ht, Color col, bool far )
 {
-    const float                       sheer = std::min( 0.45f * ( top.y - bottom.y ), 0.11f * ht.y );
-    const int                         n = far ? 5 : 10;
+    const float sheer = std::min( 0.45f * ( top.y - bottom.y ), 0.11f * ht.y );
+    const int   n = far ? 5 : 10;
+    // Down one flank from the deck's edge to the keel: how far from the bottom's width to the deck's, and how high.
+    // A round bilge, even where the sides stand upright.
+    struct Turn
+    {
+        float m_out, m_width, m_up;
+    };
+    static const Turn fine[] = { { 1.0f, 1.0f, 1.0f },   { 1.0f, 0.97f, 0.86f }, { 0.99f, 0.84f, 0.55f },
+                                 { 0.96f, 0.62f, 0.28f }, { 0.86f, 0.3f, 0.08f }, { 0.55f, 0.0f, -0.02f } };
+    static const Turn coarse[] = { { 1.0f, 1.0f, 1.0f }, { 0.99f, 0.8f, 0.45f }, { 0.8f, 0.2f, 0.05f } };
+    const Turn *turn = far ? coarse : fine;
+    const int   m = far ? 3 : 6;
     std::vector<std::vector<Vector3>> rings;
     for ( int i = 0; i <= n; ++i )
     {
@@ -472,15 +485,17 @@ void buildHull( MeshBuilder &mb, Vector3 bottom, Vector2 hb, Vector3 top, Vector
         const float yt = top.y + sheer * u * u, yb = bottom.y + 0.35f * ( top.y - bottom.y ) * u * u * u * u;
         const float zt = top.z + ht.y * u, zb = bottom.z + hb.y * u * ( u > 0.0f ? 0.94f : 1.0f );
         const float tw = ht.x * w, bw = hb.x * w * w;
-        const float mw = lerpf( bw, tw, 0.82f ), ym = lerpf( yb, yt, 0.45f ), zm = lerpf( zb, zt, 0.6f );
-        rings.push_back( { { top.x + tw, yt, zt },
-                           { top.x, yt - 0.01f, zt },
-                           { top.x - tw, yt, zt },
-                           { top.x - mw, ym, zm },
-                           { bottom.x - bw, yb, zb },
-                           { bottom.x, yb - 0.06f, zb },
-                           { bottom.x + bw, yb, zb },
-                           { top.x + mw, ym, zm } } );
+        auto point = [&]( const Turn &q, float side )
+        {
+            const float up = std::max( 0.0f, q.m_up );
+            return Vector3{ lerpf( bottom.x, top.x, up ) + side * lerpf( bw, tw, q.m_width ) * q.m_out,
+                            yb + ( yt - yb ) * q.m_up, lerpf( zb, zt, up ) };
+        };
+        std::vector<Vector3> ring{ point( turn[0], 1.0f ), { top.x, yt - 0.01f, zt } };
+        for ( int k = 0; k < m; ++k ) ring.push_back( point( turn[k], -1.0f ) );
+        ring.push_back( { bottom.x, yb - 0.06f, zb } );
+        for ( int k = m - 1; k > 0; --k ) ring.push_back( point( turn[k], 1.0f ) );
+        rings.push_back( std::move( ring ) );
     }
     mb.loft( rings, col, Mat{ 0.0f, 0.35f }, 50.0f );
 }
@@ -908,6 +923,10 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
     if ( driven ) car.m_cell = rounded ? 0.3f : 1.2f;
     float    flank = 0.0f;   // after `cabfront`: the half width of the widest box
     Vector3  cab = { 0, 0, 0 };   // the cab: its half width, rear and front z
+    Vector3  keel{};              // after `hull`: the middle of its deck
+    Vector2  deck{ -1.0f, -1.0f }; // and half its width and length
+    float    shell = 0.0f;        // after `busbody`: its half width
+    Color    shellCol{};          // and its colour (the pillars of its windows)
     for ( char ch : shape.m_name ) seed = hash64( seed * 131 + static_cast<unsigned char>( ch ) );
     // Where its people are from: one of the places of its "home" line, always the same one.
     std::string homeCountry, homeRegion;
@@ -1374,7 +1393,11 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 // A vehicle's thick boxes get round edges; its thin stripes and panes stay as they are.
                 const float most = std::max( { half.x, half.y, half.z } );
                 if ( rounded && least >= 0.035f )
-                    into->roundBox( at, half, std::min( 0.12f, 0.5f * least ), col( 7 ), mat );
+                    into->roundBox( at, half, std::min( 0.12f, 0.5f * least ), col( 7 ), mat,
+                                    ( cab.x > 0.0f || shell > 0.0f ) && least >= 0.2f && !scenery ? 2 : 1 );
+                else if ( scenery && least >= 0.18f && std::abs( at.x - keel.x ) <= deck.x && std::abs( at.z - keel.z ) <= deck.y &&
+                          half.x <= deck.x + 0.1f )
+                    into->roundBox( at, half, std::min( 0.14f, 0.5f * least ), col( 7 ), mat, 1 );   // a cabin aboard
                 else if ( fine && !house && least >= 0.14f && most <= 0.9f && least >= 0.25f * most && at.y - half.y < 1.3f )
                 {   // A thing by the road no bigger than a person (a bin, a machine, a case, a bale): its edges are
                     // soft close by. Walls, steps and planks are long and thin or large and stay sharp.
@@ -1391,11 +1414,43 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 }
                 else
                     into->box( at, half, col( 7 ), mat );
+                // A long strip of glass along a rounded body is a row of windows: pillars in the body's colour.
+                if ( rounded && shell > 0.0f && w.size() > 8 && w[8] == "glass" && std::abs( at.x ) < 0.01f && half.x > shell - 0.01f &&
+                     half.z > 0.9f && half.y > 0.15f && half.y < 0.8f )
+                {
+                    const int panes = std::max( 2, static_cast<int>( std::lround( 2.0f * half.z / 1.45f ) ) );
+                    for ( int i = 1; i < panes; ++i )
+                    {
+                        const float z = at.z - half.z + 2.0f * half.z * static_cast<float>( i ) / static_cast<float>( panes );
+                        for ( float side : { -1.0f, 1.0f } )
+                            into->box( { side * ( half.x + 0.004f ), at.y, z }, { 0.006f, half.y + 0.012f, 0.055f }, shellCol );
+                    }
+                }
             }
             else if ( op == "tbox" && need( 12 ) )
-                into->taperedBox( p( 1 ), Vector2{ f( 4 ), f( 5 ) }, p( 6 ), Vector2{ f( 9 ), f( 10 ) }, col( 11 ), mat );
+            {
+                const Vector3 lo = p( 1 ), hi = p( 6 );
+                const Vector3 half{ f( 4 ), 0.5f * std::abs( hi.y - lo.y ), f( 5 ) };
+                const float   least = std::min( { half.x, half.y, half.z } );
+                // One that does not taper is a box: on a vehicle its edges are round.
+                if ( rounded && least >= 0.035f && f( 4 ) == f( 9 ) && f( 5 ) == f( 10 ) && std::abs( lo.x - hi.x ) < 0.001f &&
+                     std::abs( lo.z - hi.z ) < 0.001f )
+                    into->roundBox( { lo.x, 0.5f * ( lo.y + hi.y ), lo.z }, half, std::min( 0.1f, 0.6f * least ), col( 11 ), mat );
+                else
+                    into->taperedBox( lo, Vector2{ f( 4 ), f( 5 ) }, hi, Vector2{ f( 9 ), f( 10 ) }, col( 11 ), mat );
+            }
             else if ( op == "cyl" && need( 9 ) )
-                drum( p( 1 ), f( 4 ), f( 5 ), f( 6 ), std::max( 3, static_cast<int>( f( 7 ) ) ), col( 8 ) );
+            {   // On a vehicle a tank, a drum or a pipe is round.
+                if ( rounded && std::max( f( 4 ), f( 5 ) ) > 0.25f && f( 7 ) >= 8.0f )
+                {
+                    const size_t first = into->vertexCount();
+                    into->cylinder( p( 1 ), f( 4 ), f( 5 ), f( 6 ), std::max( scenery ? 14 : 20, static_cast<int>( f( 7 ) ) ),
+                                    col( 8 ), mat );
+                    into->smoothNormals( first, 45.0f );
+                }
+                else
+                    drum( p( 1 ), f( 4 ), f( 5 ), f( 6 ), std::max( 3, static_cast<int>( f( 7 ) ) ), col( 8 ) );
+            }
             else if ( op == "spire" && need( 8 ) )
                 drum( p( 1 ), f( 4 ), 0.0f, f( 5 ), std::max( 3, static_cast<int>( f( 6 ) ) ), col( 7 ) );
             else if ( op == "tube" && need( 10 ) && rounded && f( 7 ) > 0.2f )
@@ -1413,17 +1468,18 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                         mid.x = side * ( at + 0.04f - wide * 0.5f );
                         wheelArch( *into, { side * at, mid.y, mid.z }, side, f( 7 ) );
                     }
-                    placeWheel( *into, mid, f( 7 ), Color{ 170, 172, 178, 255 }, scenery ? 0 : 1, wide, 5,
-                                scenery ? 10 : 0 );
+                    placeWheel( *into, mid, f( 7 ), Color{ 170, 172, 178, 255 }, 1, wide, 5, scenery ? 14 : 20 );
                 }
                 else
-                    into->limb( a, b, f( 7 ), f( 7 ), 16, c, mat, 0 );
+                    into->limb( a, b, f( 7 ) - 0.006f, f( 7 ) - 0.006f, scenery ? 16 : f( 7 ) > 0.45f ? 24 : 18, c, mat, 0 );
             }
             else if ( op == "tube" && need( 10 ) )
             {
                 const Vector3 a = p( 1 ), b = p( 4 );
                 const float   r = f( 7 );
-                const int     written = std::max( 3, static_cast<int>( f( 8 ) ) );
+                // A dark rod across is a wheel: never fewer than twelve sides, from however far.
+                const bool    wheel = r > 0.2f && col( 9 ).r < 48 && f( 2 ) == f( 5 ) && f( 3 ) == f( 6 );
+                const int     written = std::max( wheel ? 12 : 3, static_cast<int>( f( 8 ) ) );
                 const Color   c = col( 9 );
                 const bool    smooth = fine && !facet && written > FacetsMost;
                 finely( 2.0f * r, Vector3Distance( a, b ), written,
@@ -1501,7 +1557,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const Vector3 half = { f( 4 ), f( 5 ), f( 6 ) };
                 flank = std::max( flank, std::abs( p( 1 ).x ) + half.x );
                 cab = { half.x, p( 1 ).z - half.z, p( 1 ).z + half.z };
-                cabFront( *into, p( 1 ), half, col( 7 ), w.size() > 8 ? static_cast<int>( f( 8 ) ) : 1 );
+                cabFront( *into, p( 1 ), half, col( 7 ), w.size() > 8 ? static_cast<int>( f( 8 ) ) : 1,
+                          scenery ? CarDetailE::PARKED : rounded ? CarDetailE::NEAR : CarDetailE::FAR );
             }
             else if ( ( op == "car" && need( 7 ) ) || ( ( op == "scooter" || op == "motorbike" || op == "bicycle" ) &&
                                                         need( 6 ) ) )
@@ -1531,20 +1588,54 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 hoodShell( *into, p( 1 ), f( 4 ), f( 5 ), f( 6 ), col( 7 ), mat );
             else if ( op == "tyre" && need( 6 ) )
             {   // tyre x y z r width [SIDES]; with SIDES a plain wheel of so many, for what has a dozen of them
-                const int sides = w.size() > 6 ? static_cast<int>( f( 6 ) ) : 0;
+                const int     sides = w.size() > 6 ? static_cast<int>( f( 6 ) ) : 0;
                 const Vector3 at = p( 1 );
-                const float   r = f( 4 ), wide = f( 5 );
+                const float   r = f( 4 ), wide = f( 5 ), side = at.x < 0.0f ? -1.0f : 1.0f;
+                const bool    big = r >= 0.4f && cab.x > 0.0f;   // a lorry's or a bus's
                 const int     level = !sides && fine ? 1 : 0;
                 // Close by sixteen sides at least. The plain form is only seen from hundreds of metres (LodDistance).
-                const int     near = fine ? std::max( sides ? sides : 18, 16 ) : 8;
-                if ( !split )
-                    placeWheel( *into, at, r, rgb( 176, 178, 184 ), level, wide, 5, near );
-                else
+                const int near = fine ? std::max( sides ? sides : 18, 16 ) : 8;
+                if ( split )
                 {
                     MeshBuilder close, lite;
                     placeWheel( close, at, r, rgb( 176, 178, 184 ), level, wide, 5, near );
                     placeWheel( lite, at, r, rgb( 176, 178, 184 ), 0, wide, 5, 8 );
                     into->stood( close, lite );
+                }
+                else if ( r < 0.25f || ( r < 0.45f && cab.x <= 0.0f ) )   // a bin's or a handcart's little wheel
+                    placeWheel( *into, at, r, rgb( 176, 178, 184 ), level, wide, 5, near );
+                else if ( !rounded && !scenery )
+                    bigWheel( *into, at, r, rgb( 176, 178, 184 ), wide, CarDetailE::FAR );
+                else
+                    placeWheel( *into, at, r, rgb( 176, 178, 184 ), rounded || !sides ? 1 : 0, wide, 5,
+                                big && !scenery ? 20 : std::max( 16, sides ) );
+                // Up close it stands in an arch under the cab, under a mudguard behind it.
+                if ( rounded && !scenery && big && std::abs( at.x ) > 0.6f )
+                {
+                    if ( at.z > cab.y && at.z < cab.z + 0.2f )
+                    {   // Never in one plane with the tyre's face: there the well stands further in.
+                        const float outer = std::abs( at.x ) + wide * 0.5f;
+                        const float wall = std::abs( outer - cab.x - 0.018f ) < 0.015f ? outer - 0.038f : cab.x;
+                        wheelWell( *into, { side * wall, at.y, at.z }, r, rgb( 40, 40, 44 ), CarDetailE::NEAR );
+                    }
+                    else
+                    {
+                        const float  x0 = std::abs( at.x ) - wide * 0.5f, x1 = std::abs( at.x ) + wide * 0.5f + 0.03f;
+                        const size_t first = into->vertexCount();
+                        auto         q = [&]( int i, float x, float rad )
+                        {
+                            const float a = PI * ( 0.14f + 0.72f * static_cast<float>( i ) / 8.0f );
+                            return Vector3{ side * x, at.y + std::sin( a ) * rad, at.z - std::cos( a ) * rad };
+                        };
+                        for ( int i = 0; i < 8; ++i )
+                        {
+                            into->quad( q( i, x0, r + 0.08f ), q( i + 1, x0, r + 0.08f ), q( i + 1, x1, r + 0.075f ),
+                                        q( i, x1, r + 0.075f ), rgb( 34, 34, 38 ) );
+                            into->quad( q( i, x1, r + 0.075f ), q( i + 1, x1, r + 0.075f ), q( i + 1, x1, r + 0.03f ),
+                                        q( i, x1, r + 0.03f ), rgb( 34, 34, 38 ) );
+                        }
+                        into->smoothNormals( first, 45.0f );
+                    }
                 }
             }
             else if ( op == "wheel" && need( 6 ) )
@@ -1565,6 +1656,24 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const Color   lamp = head ? Color{ 255, 246, 224, 255 } : Color{ 255, 24, 24, 255 };
                 for ( float side : { -1.0f, 1.0f } )
                 {
+                    if ( rounded && cab.x > 0.0f && head )
+                    {   // A lamp with a body, reaching back into a face that bows.
+                        into->roundBox( { at.x + side * f( 4 ), at.y, at.z - 0.018f }, { 0.11f, 0.07f, 0.05f }, 0.045f, lamp,
+                                        Mat{ 0.7f, 0.3f } );
+                        continue;
+                    }
+                    if ( rounded && cab.x > 0.0f )
+                    {   // A tail lamp's sides reach in to a back that draws in at the corners; open behind.
+                        const float cx = at.x + side * f( 4 ), z1 = at.z + 0.065f;
+                        const Vector3 o[4] = { { cx - 0.1f, at.y - 0.06f, at.z }, { cx + 0.1f, at.y - 0.06f, at.z },
+                                               { cx + 0.1f, at.y + 0.06f, at.z }, { cx - 0.1f, at.y + 0.06f, at.z } };
+                        for ( int k = 0; k < 4; ++k )
+                        {
+                            const Vector3 a = o[k], b = o[( k + 1 ) % 4];
+                            into->quad( a, b, { b.x * 0.96f + cx * 0.04f, b.y, z1 }, { a.x * 0.96f + cx * 0.04f, a.y, z1 }, lamp,
+                                        Mat{ 0.5f, 0.3f } );
+                        }
+                    }
                     const float x0 = at.x + side * f( 4 ) - 0.1f, x1 = x0 + 0.2f, y0 = at.y - 0.06f, y1 = at.y + 0.06f;
                     into->quad( { head ? x0 : x1, y0, at.z }, { head ? x1 : x0, y0, at.z }, { head ? x1 : x0, y1, at.z },
                                 { head ? x0 : x1, y1, at.z }, lamp, Mat{ 0.7f, 0.3f } );
@@ -1580,12 +1689,16 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 else
                 {
                     buildShellBody( *into, at, half, paint, w.size() > 8 ? col( 8 ) : paint, detail );
+                    shell = half.x, shellCol = paint;
                     flank = std::max( flank, std::abs( at.x ) + half.x );
                 }
             }
             else if ( op == "hull" && need( 12 ) )
+            {
                 buildHull( *into, p( 1 ), Vector2{ f( 4 ), f( 5 ) }, p( 6 ), Vector2{ f( 9 ), f( 10 ) }, col( 11 ),
                            !rounded );
+                keel = p( 6 ), deck = { f( 9 ), f( 10 ) };
+            }
             else if ( op == "trainnose" && need( 10 ) )
                 buildTrainNose( *into, p( 1 ), f( 4 ), f( 5 ), f( 6 ), col( 7 ), col( 8 ), col( 9 ), !rounded );
             else if ( op == "tri" && need( 11 ) )
