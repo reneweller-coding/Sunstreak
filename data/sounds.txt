@@ -691,3 +691,10 @@ seagulls       | place:CARDIFF, place:BELFAST, place:NUUK, place:PAPEETE | town 
 ship_horn      | place:BELFAST, place:NUUK, place:PAPEETE | town | any | 0.08 | 0.45 | 900
 church_bells   | place:NUUK | town | dawn,day,dusk | 0.15 | 0.70 | 500
 market         | place:BELFAST, place:PAPEETE | town | day,dusk | 0.25 | 0.45 | 200
+
+# --- Antarctica A: wind, skuas over the colonies, the ship's horn.
+desert_wind    | place:KING_GEORGE_ISLAND, place:DECEPTION_ISLAND, place:ANTARCTIC_PENINSULA | any | any | 0.40 | 0.40 | 300
+seagulls       | place:KING_GEORGE_ISLAND, place:ANTARCTIC_PENINSULA | shape:AN_KG_GENTOOS,shape:AN_AP_GENTOOS,shape:AN_KG_CHINSTRAPS | dawn,day,dusk | 0.60 | 0.45 | 250
+seagulls       | place:DECEPTION_ISLAND | coast | dawn,day,dusk | 0.25 | 0.35 | 300
+ship_horn      | place:ANTARCTIC_PENINSULA | shape:AN_AP_SHIP,shape:AN_AP_LANDING | any | 0.10 | 0.40 | 900
+ship_horn      | place:DECEPTION_ISLAND | shape:AN_DI_SHIP | any | 0.10 | 0.40 | 900
