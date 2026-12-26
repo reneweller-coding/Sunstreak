@@ -1,0 +1,32 @@
+# Windy City Acid: the 909 four to the floor, the 303 in front with its accents and slides, house piano, a clap.
+
+station ACIDHOUSE | WINDY CITY ACID | GENRE
+tempo 120 126
+metre 4 16
+swing 0.08
+order CLUB
+scale "0 2 3 5 7 8 10"
+chords "0m 0m 10 10"
+chords "0m7 0m7 5m7 0m7"
+chords "8M7 10 0m7 0m7"
+
+kick NINE 1.0 "9...9...9...9..."
+snare CLAP 1.0 "....9.......9..." "....9.......9..5"
+hat 0.6 "4474447444744474" "4.744.744.744.74"
+openhat 0.7 "..7...7...7...7."
+crash 0.8
+bass ACID 0.87 36 "r.Or~o.rR.r.F~r." "rrO.r~-oR.rf~OrT"
+pad STRINGS 0.6 55
+stab HOUSEPIANO 1.0 60 "x-.x..x-...x.x.." "...x-.x....x-.x."
+synth SQUARE 0.96 72
+pump 0.45
+drive 0.35
+
+motif "x..x..x.x--....."
+motif "x.x..x..x.x--..."
+motif "..x..x.x-..x-..."
+hook "x..x..x...x..x.."
+
+reverb 0.22
+echo 0.22 3
+trim 0.91

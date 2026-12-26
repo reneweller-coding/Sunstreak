@@ -1,23 +1,36 @@
-# Iran: a reng in six, the hammered santur with its rolls, tombak, a bowed fiddle answers over a drone; the
-# dastgah's neutral tones.
+# Santur Garden: house in triplets, a bass that rolls two thirds of every beat, glass arpeggios, the hammered
+# santur and the tombak; neutral second.
 
 station PERSIA | SANTUR GARDEN | ASIA
-tempo 88 108
-metre 6 12
-order CLASSIC
-tune CLASSIC
+tempo 118 126
+metre 3 12
+order BREAKS
 scale "0 1.5 3 5 7 8 10"
-scale "0 1.5 4 5 7 8.5 11"
-chords "0p 0p 0p 0p"
-chords "0p 5p 0p 0p"
-lead SANTUR 64 0.14 0.0 1.0
-second FIDDLE ANSWER 0.10
-rhythm "x.xxx.x.xxx." "x---x.x---x." "x.x.xxx-----"
-comp SANTUR 64 0.050 -0.4 "0.1.2.4.2.1." "0...2.4...2."
-acousticbass UPRIGHT 0.16 "r.....r....." "r.....F....."
-perc TombakLow 0.34 0.0 "9.....7..7.." "9..7..7....."
-perc TombakRim 0.17 0.25 "...5.5..5.55" ".35..5.35.55"
-drone 0.045
-reverb 0.35
-echo 0.12 3
-trim 2.83
+chords "0p 0p 10p 0p"
+chords "0p 8 10p 0p"
+chords "5p 3 10p 0p"
+
+kick HOUSE 1.0 "9..9..9..9.."
+snare SNAP 0.7 "...8.....8.." "...8.....8.5"
+hat 0.5 "634634634634" "644644644644"
+openhat 0.3 "........6..."
+crash 0.7
+bass ROLL 1.0 36 ".rr.rr.rr.rr" ".rr.rr.ro.rf"
+arp GLASS 0.9 72 "0..1..2..3.." "3.2.1.0.1.2."
+pad STRINGS 0.8 55
+synth WHISTLE 0.6 72
+pump 0.45
+drive 0.20
+
+lead SANTUR 64 0.65 0.0 1.0
+second FIDDLE ANSWER 0.35
+motif "x.xxx.x.xxx."
+motif "x--x.x.x--.."
+motif "xxxx..x.x..."
+hook "x.xx.x..x..."
+perc TombakLow 0.45 -0.15 "9.....7..7.." "9..7..7....."
+perc TombakRim 0.30 0.3 "...5.5..5.55" ".35..5.35.55"
+
+reverb 0.32
+echo 0.18 2
+trim 0.93

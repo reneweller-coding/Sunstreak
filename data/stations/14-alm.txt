@@ -1,22 +1,36 @@
-# The Alps: a slow waltz of the Laendler kind, tuba and brass for oom-pah-pah, two flugelhorns in thirds, the
+# Alm and Brass: house with the bass on every off-beat, a wide super saw, two fluegelhorns in thirds and the
 # zither's broken chords.
 
 station ALPINE | ALM AND BRASS | EUROPE
-tempo 148 168
-metre 4 12
-order CLASSIC
-tune CLASSIC
+tempo 126 134
+metre 4 16
+order CLUB
 scale "0 2 4 5 7 9 11"
-chords "0 0 7 7 7 7 0 0"
+chords "0 0 7 7"
 chords "0 5 7 0"
-lead FLUGEL 67 0.11
-second FLUGEL THIRDS 0.075
-rhythm "x--.x.x.x---" "x.x.x---x.x." "x---x.--x---"
-comp FLUGEL 55 0.035 0.3 "....c...c..." "....c...c.c."
-comp2 ZITHER 67 0.085 -0.45 "0.1.2.4.2.1." "0.2.4.5.6.4."
-acousticbass TUBA 0.30 "r--.........f--........." "r--.........F--........."
-perc Kick 0.22 0.0 "9..........." "9..........."
-perc Snare 0.11 0.15 "....5...5..." "....5...5.34"
-reverb 0.3
-echo 0.04 3
-trim 3.31
+chords "9m 5 0 7"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare CLAP 0.9 "....9.......9..." "....9.......9..."
+hat 0.6 "6.4.6.4.6.4.6.4." "6.446.446.446.44"
+openhat 0.6 "..7...7...7...7."
+ride 0.3 "....5.......5..."
+crash 0.9
+bass OCTAVE 1.36 36 "..r...r...r...f." "..r...r...o...ff"
+pad SAW 0.7 48
+stab HOUSEPIANO 0.6 60 "x..x..x........." "........x..x..x."
+synth SUPER 1.41 72
+pump 0.60
+drive 0.20
+
+lead FLUGEL 67 0.25
+second FLUGEL THIRDS 0.18
+motif "x--.x.x.x---...."
+motif "x.x.x---x.x.x---"
+motif "x---x.x-x---...."
+hook "x--x--x-x.x-...."
+comp ZITHER 67 0.45 -0.45 "0.1.2.4.0.1.2.4." "0.2.4.5.6.4.2.1."
+
+reverb 0.28
+echo 0.10 3
+trim 1.09

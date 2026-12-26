@@ -1,21 +1,35 @@
-# Forro (baiao): the zabumba's syncope, the triangle without a break, accordion in the north-east's mode.
+# Forro do Sertao: house with the baiao's figure of the zabumba in kick and bass, the triangle without a break, a
+# plucked arpeggio and the accordion in the north-east's mode.
 
 station FORRO | FORRO DO SERTAO | AMERICA
-tempo 104 120
+tempo 112 122
 metre 4 16
-order CLASSIC
-tune CLASSIC
+order CLUB
 scale "0 2 4 6 7 9 10"
-scale "0 2 4 5 7 9 10"
-chords "0 0 0 0"
-chords "0 5 0 10"
-lead ACCORDION 69 0.14 0.15 1.0
-rhythm "x.xxx.x.xxx.x.x." "x..x..x-x..x..x-" "xxx.x.x.x-------"
-comp ACCORDION 57 0.030 -0.3 "...x..x....x..x." "..x...x...x...x."
-acousticbass UPRIGHT 0.26 "r..r....f..f...." "r..F....r..F...."
-perc Zabumba 0.38 0.0 "9..9....9..9...." "9..9..4.9..9..4."
-perc ZabumbaStick 0.14 0.15 "......8.......8." "..5...8...5...8."
-perc Triangle 0.10 0.45 "55o455o455o455o4" "54o454o454o454o4"
+chords "0 0 2 0"
+chords "0 2 0 7m"
+chords "0 9m 2 0"
+
+kick HOUSE 1.0 "9..9....9..9...." "9..9....9..9..7."
+snare RIM 0.8 "......8.......8." "......8.....5.8."
+hat 0.4 "4.4.4.4.4.4.4.4." "4.444.444.444.44"
+crash 0.7
+bass OCTAVE 1.62 36 "r..r..o.r..f..o." "r..r..o.f..r.ft."
+arp PLUCK 0.60 60 "0.12.1320.12.453" "3.21.3243.21.012"
+pad SAW 0.47 48
+stab BRASS 0.40 60 "............x.x." "....x-.........."
+synth SUPER 1.62 72
+pump 0.40
+drive 0.20
+
+lead ACCORDION 69 0.25 0.15 1.0
+motif "x.xxx.x.xxx.x..."
+motif "x..x..x-x..x..x-"
+motif "xxx.x.x.x---...."
+hook "x..x..x-x.x-...."
+perc Triangle 0.15 0.45 "55o455o455o455o4" "54o454o454o454o4"
+perc Zabumba 0.20 -0.1 "9..9....9..9...." "9..9..4.9..9..4."
+
 reverb 0.22
-echo 0.06 3
-trim 1.85
+echo 0.08 3
+trim 1.05
