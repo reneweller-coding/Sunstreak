@@ -190,7 +190,7 @@ DriveRun windingDrive( const sunstreak::CarSpec &spec )
     TrackParams p;   // (one winding place, whatever places the world has)
     p.m_biome = biomeId( "TUSCANY" );
     p.m_curvy = 7;
-    p.m_sharp = 4;
+    p.m_sharp = 2;
     Track     t( 4242, p );
     PlayerCar c;
     c.reset( spec, StartLine, 0.0f, t );
