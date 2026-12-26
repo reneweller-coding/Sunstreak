@@ -734,3 +734,5 @@ place:ALSACE | strips | 60-120 | 120-260 | 0.75 | track
 place:PERIGORD | patchwork | 50-110 | 60-140 | 0.55 | trees
 place:RIAS_BAIXAS | patchwork | 25-55 | 30-70 | 0.45 | wall
 place:MAESTRAZGO | terraces | 25-60 | 30-70 | 0.30 | wall
+# --- Legends europe: nothing is farmed beside these bends
+wild | place:TREMOLA, LYSEVEGEN, DEREBASI, SAN_BOLDO
