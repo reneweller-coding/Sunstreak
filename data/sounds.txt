@@ -691,3 +691,8 @@ seagulls       | place:CARDIFF, place:BELFAST, place:NUUK, place:PAPEETE | town 
 ship_horn      | place:BELFAST, place:NUUK, place:PAPEETE | town | any | 0.08 | 0.45 | 900
 church_bells   | place:NUUK | town | dawn,day,dusk | 0.15 | 0.70 | 500
 market         | place:BELFAST, place:PAPEETE | town | day,dusk | 0.25 | 0.45 | 200
+
+# --- Legends far
+desert_wind    | place:PANLONG, place:STUART_HIGHWAY, place:BEARTOOTH | field | any | 0.50 | 0.50 | 400
+sheep_bells    | place:PANLONG | field | dawn,day,dusk | 0.20 | 0.40 | 250
+tropical_birds | place:KELOK_44 | field | dawn,day,dusk | 0.60 | 0.50 | 250

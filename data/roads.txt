@@ -1000,3 +1000,7 @@ portal TIMBER | region:CANADA/BRITISH COLUMBIA
 portal ROCK | region:AUSTRALIA/TASMANIA
 parapet STEEL C8402E | region:USA/CALIFORNIA
 parapet BALUSTRADE D8CDB4 | region:ITALY/LIGURIA, CAMPANIA
+
+# --- Legends far
+width 2.5 | place:CANON_DEL_PATO
+width 3.0 | place:KELOK_44
