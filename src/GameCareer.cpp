@@ -7,6 +7,7 @@
 #include "Game.h"
 
 #include "Climate.h"
+#include "Lang.h"
 #include "Passenger.h"
 #include "Rng.h"
 #include "RoutePlan.h"
@@ -68,6 +69,22 @@ const char *shortName( BiomeE place )
 {
     const char *name = biomeDef( place ).m_name;
     return name ? name : "";
+}
+
+/**
+ * @brief Who asks, in the language shown. The job keeps it in English (the save does too), so it is worded here: a
+ *        special contract's line stands in the table as a whole, a board job's is "ASKED BY name, a calling".
+ * @param[in] who  as the job has it
+ * @return the line to draw
+ */
+std::string whoAsks( const std::string &who )
+{
+    const std::string lead = "ASKED BY ";
+    const size_t      comma = who.find( ", " );
+    if ( lang::tr( who ) != who || who.rfind( lead, 0 ) != 0 || comma == std::string::npos ) return who;
+    // (A name is nobody's to translate; only what they do is.)
+    return format( "ASKED BY %s, %s", who.substr( lead.size(), comma - lead.size() ).c_str(),
+                   lang::text( who.substr( comma + 2 ) ).c_str() );
 }
 
 /**
@@ -211,7 +228,7 @@ void Game::careerDrive()
     m_code = "CAREER";
     m_ghost.load( configDirectory() + "/ghosts", m_code );   // (none is ever saved for a job)
     m_raceTime = c.m_elapsed;
-    popup( c.m_job.m_goods, "FOR " + nameOf( c.m_job.m_path.back() ), Gold, 1.0f, 3.5f );
+    popup( c.m_job.m_goods, format( "FOR %s", lang::text( nameOf( c.m_job.m_path.back() ) ).c_str() ), Gold, 1.0f, 3.5f );
 }
 
 void Game::careerStep( float h )
@@ -484,8 +501,9 @@ void Game::drawCareer()
                 sideW = 444.0f * u;
     const int   rank = careerRank( c.m_reputation );
     panel( left, 20.0f * u, 1100.0f * u, 78.0f * u );
-    fitText( "AT " + nameOf( c.m_at ), left + 20.0f * u, 34.0f * u, 24.0f * u, 640.0f * u, Accent );
-    drawText( format( "DAY %d     %d DELIVERIES     %s", c.m_day, c.m_jobs, carSpec( c.m_vehicle ).m_name ),
+    fitText( format( "AT %s", lang::text( nameOf( c.m_at ) ).c_str() ), left + 20.0f * u, 34.0f * u, 24.0f * u, 640.0f * u, Accent );
+    drawText( format( "DAY %d     %d %s     %s", c.m_day, c.m_jobs,
+                      lang::text( c.m_jobs == 1 ? "DELIVERY" : "DELIVERIES" ).c_str(), carSpec( c.m_vehicle ).m_name ),
               left + 20.0f * u, 72.0f * u, 12.0f * u, Dim );
     drawText( cr( c.m_money ), left + 1080.0f * u, 32.0f * u, 28.0f * u, Gold, AlignE::RIGHT );
     drawText( careerRankName( rank ), left + 1080.0f * u, 68.0f * u, 13.0f * u, Ink, AlignE::RIGHT );
@@ -527,15 +545,20 @@ void Game::drawCareer()
             const bool  heavy = job->m_kind == GoodsKindE::HEAVY && carSpec( c.m_vehicle ).m_bike;
             const bool  going = rows[i] == static_cast<int>( CareerRowE::CONTINUE );
             const Color name = heavy ? Dim : special ? Gold : Ink;
-            fitText( ( going ? "GO ON: " : special ? "SPECIAL: " : "" ) + job->m_goods, left + 24.0f * u, y + 10.0f * u,
+            const std::string goods = lang::text( job->m_goods );
+            fitText( going     ? format( "GO ON: %s", goods.c_str() )
+                     : special ? format( "SPECIAL: %s", goods.c_str() )
+                               : goods,
+                     left + 24.0f * u, y + 10.0f * u,
                      17.0f * u, 470.0f * u, name );
             drawText( cr( job->m_pay ), left + listW - 24.0f * u, y + 10.0f * u, 17.0f * u, heavy ? Dim : Gold,
                       AlignE::RIGHT );
-            const std::string facts = format( "%d %s   %d KM   %s", job->legs(), job->legs() == 1 ? "STAGE" : "STAGES",
+            const std::string facts = format( "%d %s   %d KM   %s", job->legs(), lang::text( job->legs() == 1 ? "STAGE" : "STAGES" ).c_str(),
                                               static_cast<int>( std::lround( careerKm( *job ) ) ),
-                                              goodsKindName( job->m_kind ) );
+                                              lang::text( goodsKindName( job->m_kind ) ).c_str() );
             const BiomeE end = job->destination();
-            fitText( std::string( "TO " ) + shortName( end ) + ", " + biomeDef( end ).m_country, left + 24.0f * u,
+            fitText( format( "TO %s, %s", lang::text( shortName( end ) ).c_str(), lang::text( biomeDef( end ).m_country ).c_str() ),
+                     left + 24.0f * u,
                      y + 37.0f * u, 11.0f * u, listW - 68.0f * u - textWidth( facts, 11.0f * u ), sel ? Ink : Dim );
             drawText( facts, left + listW - 24.0f * u, y + 37.0f * u, 11.0f * u, sel ? Accent : Dim, AlignE::RIGHT );
         }
@@ -565,7 +588,7 @@ void Game::drawCareer()
             fitText( line, x, ty, 11.0f * u, room, Ink );
             ty += 20.0f * u;
         }
-        fitText( shown->m_who, x, ty + 4.0f * u, 10.0f * u, room, Dim );
+        fitText( whoAsks( shown->m_who ), x, ty + 4.0f * u, 10.0f * u, room, Dim );
         ty += 34.0f * u;
         fitText( goodsKindName( shown->m_kind ), x, ty, 15.0f * u, room, Cyan );
         fitText( goodsKindRule( shown->m_kind ), x, ty + 24.0f * u, 11.0f * u, room, Ink );
@@ -579,7 +602,7 @@ void Game::drawCareer()
         for ( size_t i = 1; i + 1 < shown->m_path.size(); ++i )
         {
             const int id = std::max( 0, biomeId( shown->m_path[i] ) );
-            way += ( way.empty() ? "" : ", " ) + std::string( shortName( static_cast<BiomeE>( id ) ) );
+            way += ( way.empty() ? "" : ", " ) + lang::text( shortName( static_cast<BiomeE>( id ) ) );
         }
         fitText( way.empty() ? std::string( "THE ROAD NEXT DOOR" ) : way, x, ty + 18.0f * u, 11.0f * u, room, Ink );
     }
@@ -597,7 +620,7 @@ void Game::drawWorkshop()
     const float left = W * 0.5f - 550.0f * u, listW = 640.0f * u, sideX = left + listW + 16.0f * u,
                 sideW = 444.0f * u;
     panel( left, 20.0f * u, 1100.0f * u, 78.0f * u );
-    fitText( std::string( "WORKSHOP IN " ) + shortName( here ), left + 20.0f * u, 34.0f * u, 24.0f * u, 700.0f * u, Accent );
+    fitText( format( "WORKSHOP IN %s", lang::text( shortName( here ) ).c_str() ), left + 20.0f * u, 34.0f * u, 24.0f * u, 700.0f * u, Accent );
     drawText( "PARTS AND VEHICLES FOR THE CAREER ONLY", left + 20.0f * u, 72.0f * u, 12.0f * u, Dim );
     drawText( cr( c.m_money ), left + 1080.0f * u, 40.0f * u, 28.0f * u, Gold, AlignE::RIGHT );
 
@@ -629,7 +652,7 @@ void Game::drawWorkshop()
         {
             const TyreE t = static_cast<TyreE>( m_cp.m_shopTyre );
             static const char *does[] = { "AS EVER", "BETTER IN THE WET", "BETTER ON SNOW", "BETTER ON GRAVEL AND SAND" };
-            name = std::string( "< " ) + careerTyreName( t ) + " >";
+            name = "< " + lang::text( careerTyreName( t ) ) + " >";
             state = does[m_cp.m_shopTyre];
             price = m_cp.m_shopTyre == c.m_tyre                 ? std::string( "FITTED" )
                     : ( c.m_tyres & ( 1u << m_cp.m_shopTyre ) ) ? std::string( "FIT" )
@@ -638,8 +661,9 @@ void Game::drawWorkshop()
         else if ( i == parts + 1 )
         {
             const int v = m_cp.m_shopVehicle;
-            name = std::string( "< " ) + carSpec( v ).m_name + " >";
-            state = std::string( carSpec( v ).m_bike ? "MOTORCYCLE, " : "CAR, " ) + carSpec( v ).m_engine;
+            name = "< " + lang::text( carSpec( v ).m_name ) + " >";
+            state = format( "%s, %s", lang::text( carSpec( v ).m_bike ? "MOTORCYCLE" : "CAR" ).c_str(),
+                            lang::text( carSpec( v ).m_engine ).c_str() );
             price = v == c.m_vehicle              ? std::string( "YOURS NOW" )
                     : ( c.m_owned & ( 1u << v ) ) ? std::string( "TAKE IT" )
                                                   : cr( careerPrice( here, careerVehicleList( v ) ) );
@@ -714,13 +738,13 @@ void Game::drawDelivery()
     panel( x, y, w, 570.0f * u );
     drawTextFx( "DELIVERED", mid, y + 20.0f * u, 36.0f * u, Gold, AlignE::CENTER, 0.8f );
     fitText( job.m_goods, mid, y + 72.0f * u, 17.0f * u, w - 40.0f * u, Ink, AlignE::CENTER );
-    fitText( "TO " + placeName( to ), mid, y + 98.0f * u, 12.0f * u, w - 40.0f * u, Accent, AlignE::CENTER );
+    fitText( format( "TO %s", lang::text( placeName( to ) ).c_str() ), mid, y + 98.0f * u, 12.0f * u, w - 40.0f * u, Accent, AlignE::CENTER );
     static const char *thanks[] = { "THANK YOU, WE HAVE BEEN WAITING FOR THIS.", "NOT A SCRATCH. COME AGAIN!",
                                     "YOU ARE A FRIEND OF THE HOUSE NOW.", "JUST IN TIME FOR SUPPER. SIT DOWN!" };
     const char *said = m_cp.m_doneCondition < 0.5f ? "WELL, MOST OF IT ARRIVED. THANK YOU."
                        : thanks[( job.m_path.size() + static_cast<size_t>( r.m_total ) ) % 4];
     const char *native = thanksIn( biomeDef( to ).m_country );
-    fitText( std::string( native ) + "!  " + said, mid, y + 126.0f * u, 12.0f * u, w - 40.0f * u, Pink, AlignE::CENTER );
+    fitText( std::string( native ) + "!  " + lang::text( said ), mid, y + 126.0f * u, 12.0f * u, w - 40.0f * u, Pink, AlignE::CENTER );
     float      ly = y + 164.0f * u;
     const auto line = [&]( const std::string &label, const std::string &value, Color col )
     {
@@ -740,10 +764,10 @@ void Game::drawDelivery()
     line( "PAID", cr( r.m_total ), Gold );
     line( "REPUTATION", format( "+%d", r.m_reputation ), Cyan );
     if ( r.m_rankUp >= 0 )
-        drawTextFx( std::string( "NOW: " ) + careerRankName( r.m_rankUp ), mid, y + 466.0f * u, 18.0f * u, Gold, AlignE::CENTER, 0.6f );
+        drawTextFx( format( "NOW: %s", lang::text( careerRankName( r.m_rankUp ) ).c_str() ), mid, y + 466.0f * u, 18.0f * u, Gold, AlignE::CENTER, 0.6f );
     chosen( x + 120.0f * u, y + 510.0f * u, w - 240.0f * u, 40.0f * u, m_time );
     drawText( "TO THE BOARD", mid, y + 520.0f * u, 20.0f * u, Ink, AlignE::CENTER );
-    drawHint( m_input.m_gamepad ? "[A] ON" : "[ENTER] ON", mid, y + 590.0f * u, 13.0f * u, Color{ 220, 224, 235, 200 },
+    drawHint( m_input.m_gamepad ? "[A] CONTINUE" : "[ENTER] CONTINUE", mid, y + 590.0f * u, 13.0f * u, Color{ 220, 224, 235, 200 },
               AlignE::CENTER );
 }
 
@@ -759,7 +783,7 @@ void Game::drawCareerHud()
     const float ts = textScale(), x = 28.0f * u;
     const auto  row = [&]( float y ) { return ( 14.0f + ( y - 14.0f ) * ts ) * u; };
     fitText( c.m_job.m_goods, x, row( 14.0f ), 17.0f * u * ts, 390.0f * u, Gold );
-    fitText( "TO " + nameOf( c.m_job.m_path.back() ), x, row( 40.0f ), 12.0f * u * ts, 390.0f * u, Accent );
+    fitText( format( "TO %s", lang::text( nameOf( c.m_job.m_path.back() ) ).c_str() ), x, row( 40.0f ), 12.0f * u * ts, 390.0f * u, Accent );
     const float bw = 220.0f * u;
     DrawRectangle( static_cast<int>( x ), static_cast<int>( row( 62.0f ) ), static_cast<int>( bw ), static_cast<int>( 9.0f * u ),
                    Color{ 0, 0, 0, 110 } );
@@ -767,14 +791,15 @@ void Game::drawCareerHud()
                    static_cast<int>( 9.0f * u ), conditionColour( c.m_condition ) );
     drawText( format( "%d %%", static_cast<int>( std::lround( c.m_condition * 100.0f ) ) ), x + bw + 10.0f * u,
               row( 60.0f ), 13.0f * u * ts, conditionColour( c.m_condition ) );
-    drawText( format( "%.1f KM LEFT   %s", std::max( 0.0, m_cp.m_length - m_car.m_s ) / 1000.0, goodsKindName( c.m_job.m_kind ) ),
+    drawText( format( "%.1f KM LEFT   %s", std::max( 0.0, m_cp.m_length - m_car.m_s ) / 1000.0,
+                      lang::text( goodsKindName( c.m_job.m_kind ) ).c_str() ),
               x, row( 80.0f ), 14.0f * u * ts, Ink );
     const BiomeE place = m_track->stageBiome( m_track->stageAt( m_car.m_s ) );
     drawText( placeName( place ), x, row( 104.0f ), 11.0f * u * ts, Dim );
     m_tickerTop = std::max( m_tickerTop, row( 104.0f ) + 24.0f * ts * u );
     drawText( cr( c.m_money ), W - 28.0f * u, 14.0f * u, 16.0f * u, Gold, AlignE::RIGHT );
     if ( c.m_repairs > 0 )
-        drawText( "COSTS " + cr( c.m_repairs ), W - 28.0f * u, 40.0f * u, 12.0f * u, Red, AlignE::RIGHT );
+        drawText( format( "COSTS %s", cr( c.m_repairs ).c_str() ), W - 28.0f * u, 40.0f * u, 12.0f * u, Red, AlignE::RIGHT );
 }
 
 void Game::careerHook()
