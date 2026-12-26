@@ -79,12 +79,20 @@ std::vector<Vector3> outline( const Shell &s, const Level &q, const std::vector<
     face( half - cf, q.m_z1 );
     corner( -half + cf, q.m_z1 - cf, cf, 1, false );
     if ( sides ) sides->back() = SideE::FLANK;
-    for ( size_t i = cuts.size(); i-- > 0; ) add( -half, flankZ( cuts[i] ), SideE::FLANK );
+    // (the flanks are not bowed: their cuts stay where the posts are)
+    auto flank = [&]( float x, float z )
+    {
+        if ( z > mid && s.m_taper > 0.0f )
+            x *= 1.0f - s.m_taper * clampf( ( z - mid ) / std::max( 0.01f, q.m_z1 - mid ), 0.0f, 1.0f );
+        ring.push_back( { x, q.m_y, z } );
+        if ( sides ) sides->push_back( SideE::FLANK );
+    };
+    for ( size_t i = cuts.size(); i-- > 0; ) flank( -half, flankZ( cuts[i] ) );
     corner( -half + cr, q.m_z0 + cr, cr, 2, true );
     face( -half + cr, q.m_z0 );
     corner( half - cr, q.m_z0 + cr, cr, 3, false );
     if ( sides ) sides->back() = SideE::FLANK;
-    for ( float z : cuts ) add( half, flankZ( z ), SideE::FLANK );
+    for ( float z : cuts ) flank( half, flankZ( z ) );
     return ring;
 }
 
