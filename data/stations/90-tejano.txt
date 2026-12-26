@@ -1,0 +1,36 @@
+# Lone Star Tejano: synth cumbia. A walking two-step bass under the cumbia's scraper, the twelve strings on the
+# off beats and the button accordion.
+
+station TEJANO | LONE STAR TEJANO | AMERICA
+tempo 108 116
+metre 4 16
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "0 0 7 7 7 7 0 0"
+chords "5 0 7 0"
+chords "0 5 7 5"
+
+kick SOFT 1.0 "9...9...9...9..."
+snare SNAP 0.8 "....8.......8..." "....8.......8.77"
+hat 0.6 "..7...7...7...7."
+openhat 0.3 "..............5."
+crash 0.7
+bass SQUARE 1.0 36 "r...f.f.r...f.F." "r...f.f.r.t.f.o."
+arp PULSE 0.45 60 "0.1.2.1.0.1.2.1." "2.1.0.1.2.3.2.1."
+pad ORGAN 0.5 52
+synth BRASS 0.90 72
+pump 0.3
+drive 0.15
+
+lead ACCORDION 67 0.25 0.25 2.0
+motif "x.xx..x.x-x.x---"
+motif "xxx.x-x.x---...."
+motif "x-x.xxx-..x.x.x."
+hook "x..x.x..x.xx...."
+comp TWELVE 55 0.38 -0.35 "..D...D...D...DU" "..D...DU..D...D."
+perc Scraper 0.35 0.35 "9.669.669.669.66"
+perc CongaLow 0.3 -0.3 "......77......77"
+
+reverb 0.22
+echo 0.12 3
+trim 0.96

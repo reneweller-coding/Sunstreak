@@ -1,0 +1,35 @@
+# Cairo Voltage: street electro of the big weddings' loudspeakers. A long 808, a square bass that stutters, the
+# maqsum on the darbuka, and the mizmar shouting over square leads.
+
+station MAHRAGAN | CAIRO VOLTAGE | AFRICA
+tempo 108 112
+metre 4 16
+order CLUB
+scale "0 1 4 5 7 8 10"
+chords "0 0 1 0"
+chords "0 1 10m 0"
+chords "0 5m 1 0"
+
+kick EIGHT 1.0 "9.....7.9......." "9.....7.9..7...."
+snare CLAP 0.9 "....9.......9..." "....9.......9.77"
+hat 0.8 "7474747474747474" "747474747474D4DD"
+openhat 0.3 "..............6."
+crash 0.8
+bass SQUARE 0.85 36 "r.rr..r.r.rr..o." "r.rr..r.f.ff.to."
+arp PULSE 0.6 60 "0.2.1.2.0.3.2.1." "0.0.2.1.0.0.3.2."
+pad SAW 0.6 48
+synth SQUARE 0.9 72
+pump 0.4
+drive 0.35
+
+lead MIZMAR 67 0.45 0.45 1.0
+motif "x.xxx.x-x.x.x---"
+motif "xx.xx.x-....x.x."
+motif "x---xxx.x---x.x."
+hook "x.x...x.x.xx...."
+perc DarbukaDum 0.45 0.0 "9.......9......." "9.......9.9....."
+perc DarbukaTek 0.34 -0.35 "..8...8.....8..." "..8...8...5.8.55"
+
+reverb 0.22
+echo 0.16 3
+trim 1.12

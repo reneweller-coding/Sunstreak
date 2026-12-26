@@ -1,0 +1,36 @@
+# Balafon Heat: coupe-decale. A jumping kick, snaps off the beat, a hollow bass that answers, and the balafon.
+
+station BALAFON | BALAFON HEAT | AFRICA
+tempo 124 132
+metre 4 16
+order BREAKS
+scale "0 2 4 7 9"
+chords "0 0 9m 9m"
+chords "0 2s 7s 9m"
+chords "9m 0 2s 7s"
+
+kick HOUSE 1.0 "9...9...9...9.9." "9...9...9..99..."
+snare SNAP 0.9 "...7..8....7..8." "....9..7....9..7"
+hat 0.8 "8.558.558.558.55" "8555855585558555"
+openhat 0.4 "..6...........6."
+tom 0.5 "............7.65"
+crash 0.8
+bass FM 1.0 36 "r..r..r...o.r.f." "r..r..r.r...o.o."
+arp GLASS 0.6 72 "0...2...1...3.2." "0..1..2...3.2..."
+stab BRASS 0.6 60 "......x.......x." "..........x.x..."
+pad SAW 0.5 48
+synth WHISTLE 0.7 72
+pump 0.4
+drive 0.25
+
+lead BALAFON 67 0.36
+motif "x.xx.xx.x.xx.x.."
+motif "xx.x..x.xx.x..x."
+motif "x..xx.x.x..xx.x."
+hook "xx.x..x...x.x..."
+perc Cowbell 0.2 0.45 "9..9..9...9.9..." "9..9..9.9...9..."
+perc CongaHigh 0.25 -0.4 "......88......88" "...8..88...8..88"
+
+reverb 0.2
+echo 0.12 3
+trim 0.94

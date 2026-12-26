@@ -1,0 +1,37 @@
+# Bamboo Tube Techno: the bass is a row of bamboo tubes slapped at the mouth, doubled by a square wave; slit drums
+# talk across it.
+
+station BAMBOO | BAMBOO TUBE TECHNO | OCEANIA
+tempo 124 132
+metre 4 16
+order BREAKS
+scale "0 2 4 7 9"
+chords "0 0 9m 7s"
+chords "0 2s 9m 0"
+chords "9m 9m 2s 7s"
+
+kick NINE 1.0 "9...9...9...9..."
+snare CLAP 0.6 "....8.......8..." 
+hat 0.8 "..8...8...8...8." "4484448444844484"
+openhat 0.4 "..6...6...6...6."
+crash 0.7
+bass SQUARE 0.58 36 "r.or.rf.r.or.fo." "r.ro.fr.o.rf.or."
+arp PLUCK 0.88 60 "0..1..2.0..3..2." "2..1..0.3..2..1."
+pad PWM 0.85 52
+synth WHISTLE 0.6 72
+pump 0.4
+drive 0.25
+
+acousticbass TUBEBASS 0.43 "r.or.rF.r.or.Fo." "r.ro.Fr.o.rF.or."
+lead HIGHSINE 67 0.25 0.3 2.0
+motif "x..x..x.x-..x-.."
+motif "x.x.x--.x.x.x---"
+motif "x--x.x..x--x.x.."
+hook "x..x.x..x..x...."
+perc SlitHigh 0.25 0.45 "..7..7....7..7.7"
+perc SlitMid 0.3 -0.45 "9..6...99..6...." "9..6...99..6..66"
+perc SlitLow 0.3 0.1 "......9.......9." "...9..9....9..9."
+
+reverb 0.26
+echo 0.18 3
+trim 0.78

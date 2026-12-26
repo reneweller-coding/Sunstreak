@@ -1,0 +1,37 @@
+# Toere Speed: hard percussion trance. A hard kick, a rolling bass, three slit drums at full tilt and the ukulele's
+# fast strum.
+
+station TOERE | TOERE SPEED | OCEANIA
+tempo 140 148
+metre 4 16
+order BREAKS
+scale "0 2 4 5 7 9 11"
+chords "0 7 2m 9m"
+chords "0 0 5 5"
+chords "9m 5 2m 7"
+
+kick HARD 0.75 "9...9...9...9..."
+snare NOISE 0.7 "....8.......8..." "....8.......8..."
+hat 0.8 "..8...8...8...8." "..86..86..86..86"
+openhat 0.5 "..6...6...6...6."
+crash 1.0
+bass ROLL 1.0 36 ".rrr.rrr.rrr.rrr" ".rrr.rrr.rro.rrf"
+arp SQUELCH 1.08 60 "0.2.3.2.0.3.4.3." "0.1.2.4.3.2.1.2."
+pad SAW 1.02 52
+synth SUPER 1.98 72
+pump 0.55
+drive 0.3
+
+lead UKULELE 72 1.20
+motif "x.x.x-x.x.x.x---"
+motif "x--x--x-x.x.x.x."
+motif "xxx-x.x-....x.x."
+hook "x..x..x.x.x-...."
+comp UKULELE 60 0.3 0.35 "D.DU.UDUD.DU.UDU"
+perc SlitHigh 0.22 -0.5 "9.99.9999.99.999" "99.99.9999.9DD99"
+perc SlitMid 0.22 0.5 "9..9..9.9..9..9." 
+perc SlitLow 0.26 0.0 "....9.....9..9.." "..9...9...9..999"
+
+reverb 0.22
+echo 0.14 3
+trim 0.73

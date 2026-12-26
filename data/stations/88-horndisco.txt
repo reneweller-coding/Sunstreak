@@ -1,0 +1,36 @@
+# Horn Coast Disco: eighties disco funk of the Somali coast. Open hats off the beat, a bouncing octave bass, organ
+# stabs and the oud in five tones.
+
+station HORNDISCO | HORN COAST DISCO | AFRICA
+tempo 110 116
+metre 4 16
+swing 0.06
+order CLUB
+scale "0 3 5 7 10"
+chords "0m7 3 5s 10s"
+chords "0m7 10s 0m7 3"
+chords "5s 3 10s 0m"
+
+kick EIGHTIES 1.0 "9...9...9...9..."
+snare GATED 0.8 "....9.......9..." "....9.......9..."
+hat 0.8 "7474747474747474"
+openhat 0.55 "..7...7...7...7."
+crash 0.8
+bass OCTAVE 0.85 36 "r.o.r.o.r.o.r.to" "r.or.ro.f.r.o.r."
+arp PULSE 0.45 60 "..3...3...3...43" "0.1.2.1.0.1.2.3."
+pad ORGAN 0.5 52
+stab ORGAN 0.7 60 "..x...x-..x...x-" "...x..x....x..x."
+synth SUPER 1.05 72
+pump 0.35
+drive 0.2
+
+lead OUD 60 0.6 0.35 2.0
+motif "x.xx..x.x-..x.x."
+motif "x--x.x.xx.x-...."
+motif "..xxx.x-..xxx.x-"
+hook "x..xx...x.x..x.."
+perc CongaHigh 0.3 0.35 "...7..7....7..77" "..7..7....7..7.."
+
+reverb 0.26
+echo 0.18 3
+trim 1.22

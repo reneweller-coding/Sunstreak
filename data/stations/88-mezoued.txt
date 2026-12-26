@@ -1,0 +1,35 @@
+# Medina Pipe: dry techno with an acid line, the darbuka and the goatskin bagpipe of the mezoued.
+
+station MEZOUED | MEDINA PIPE | AFRICA
+tempo 122 130
+metre 4 16
+order BREAKS
+scale "0 2 3 5 7 8 10"
+chords "0m 0m 10 0m"
+chords "0m 10 8 10"
+chords "0m 5m 10 0m"
+
+kick NINE 1.0 "9...9...9...9..."
+snare SNAP 0.8 "....9.......9..." "....9.......9.6."
+hat 0.8 "..8...8...8...8." "..85..8...85..85"
+openhat 0.4 "..6...6...6...6."
+ride 0.3 "4...4...4...4..."
+crash 0.8
+bass ACID 1.0 36 "..rR..r...rO.r~o" "..Rr..f~r.rr.O.T"
+arp SQUELCH 0.6 60 "0.0.1.0.2.0.1.0." "0.1.0.2.0.1.3.2."
+pad PWM 0.6 48
+synth SYNC 1.01 72
+pump 0.45
+drive 0.35
+
+lead GOATPIPE 67 0.26 0.5 2.0
+motif "x-x.x.x-x.xxx---"
+motif "xxx.x.x.x-x-x---"
+motif "x---x.x.xxx.x-.."
+hook "x.xx..x.x..x...."
+perc DarbukaDum 0.35 0.0 "9......9..9....." "9..9......9....."
+perc DarbukaTek 0.28 0.4 "...6.55....6.55." "..66...6..66..6."
+
+reverb 0.24
+echo 0.2 3
+trim 0.92

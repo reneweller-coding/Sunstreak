@@ -1,0 +1,37 @@
+# Delta Slide: big beat. A heavy broken beat, a distorted bass riff, the bottleneck guitar and a harmonica.
+
+station DELTA | DELTA SLIDE | AMERICA
+tempo 118 128
+metre 4 16
+swing 0.12
+order BREAKS
+scale "0 3 4 5 7 9 10"
+chords "07 07 07 07"
+chords "07 07 57 07"
+chords "07 3 57 07"
+
+kick BREAK 1.0 "9.9.......99...." "9.9......9.9...."
+snare BREAK 1.0 "....9..5.5..9..." "....9..5....9.55"
+hat 0.8 "8.6.8.6.8.6.8.6." "8565856585658565"
+openhat 0.4 "..............7."
+crash 1.0
+bass DRIVE 1.0 36 "r.r..trf..r.o.s." "r..ro.s.f..t.r.r"
+arp PULSE 0.4 60 "0.0.2.0.3.0.2.0." "0.0.3.0.2.0.1.0."
+stab ORGAN 0.6 60 "..x...x...x...x." "......x-......x-"
+pad SAW 0.45 48
+synth SYNC 0.60 72
+pump 0.25
+drive 0.5
+vinyl 0.15
+
+lead BOTTLENECK 60 0.55 0.55 2.0
+second HARMONICA ANSWER 0.3
+motif "x--x-.x.x---x-.."
+motif "x.x-x.x-x-......"
+motif "..xxx---x.x.x---"
+hook "x..x..x-..x.x..."
+perc Jingles 0.2 0.4 "....8.......8..."
+
+reverb 0.22
+echo 0.18 3
+trim 1.27

@@ -1,0 +1,37 @@
+# Sega Lagoon: house in the sega's rolling triplets. The cane rattle leads the way, the triangle beside it, a deep
+# sub bass and the accordion.
+
+station SEGA | SEGA LAGOON | AFRICA
+tempo 116 126
+metre 3 12
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "0 0 7 7"
+chords "0 9m 5 7"
+chords "5 7 0 9m"
+
+kick HOUSE 1.0 "9..9..9..9.."
+snare CLAP 0.7 "...9.....9.." "...9.....9.7"
+hat 0.6 "737737737737"
+openhat 0.45 "..6..6..6..6"
+crash 0.7
+bass SUB 1.0 36 "r.f..or.f..f" "r.r..fo.r.ft"
+arp PLUCK 0.6 60 "0.12.10.23.2" "3.21.20.12.1"
+pad STRINGS 0.6 52
+synth SQUARE 0.7 72
+pump 0.45
+drive 0.15
+
+lead ACCORDION 67 0.25 0.2 2.0
+motif "x.xx.xx-.x.x"
+motif "xxx.x.x-...."
+motif "x.xx-.x.xx-."
+hook "x.xx.x..x.x."
+comp UKULELE 60 0.35 -0.35 "..U..U..U..U" "..UD.U..UD.U"
+perc Shaker 0.5 0.3 "959959959959" "969969969D9D"
+perc Triangle 0.15 0.5 "..5..8..5..8"
+perc FrameDrum 0.3 -0.2 "9.6..69.6..6" "9.6.6.9.6.6."
+
+reverb 0.24
+echo 0.12 3
+trim 0.96

@@ -1,0 +1,38 @@
+# Five Borough Breaks: electro funk. The 808 in its broken electro step, a gliding 808 bass, choirs chopped by a
+# gate, scratches, and tracker arpeggios.
+
+station BRONX | FIVE BOROUGH BREAKS | AMERICA
+tempo 112 122
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 9 10"
+chords "0m7 0m7 5 5"
+chords "0m 10 5 5"
+chords "0m7 3M7 2m7 0m7"
+
+kick EIGHT 1.0 "9.....9...9....." "9.....9...9..7.."
+snare CLAP 1.0 "....9.......9..." "....9.......9..7"
+hat 0.8 "8484848484848484" "84848484848484T4"
+openhat 0.3 "..........6....."
+crash 0.8
+bass EIGHT 1.0 36 "r..r......r..o~r" "r..r..r...f.t~r."
+arp TRACKER 0.55 60 "0...0.0.....0..." "..0...0...0.0..."
+pad CHOIR 0.8 55 "x.x...x.....x..." "x..x..x...x....."
+stab ORGAN 0.4 60 "..........x.x..." "......x........."
+synth SQUARE 0.9 72
+pump 0.2
+drive 0.3
+crush 0.15
+vinyl 0.1
+
+lead SYNTH 67 0.27 0.2 2.0
+motif "x.x..x.x..x.x---"
+motif "xx..x.x.x-......"
+motif "x..x..xxx.x-...."
+hook "x.x...x..x.x...."
+perc Scratch 0.45 0.35 "..............77" "......7.7.....Q."
+perc Cowbell 0.16 -0.45 "......6.......6."
+
+reverb 0.2
+echo 0.2 3
+trim 0.83

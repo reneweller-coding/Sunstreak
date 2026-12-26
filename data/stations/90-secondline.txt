@@ -1,0 +1,38 @@
+# Second Line Bounce: New Orleans bounce. The 808 in the second line's step, the parade snare rolling, a gliding sub
+# and marching brass.
+
+station SECONDLINE | SECOND LINE BOUNCE | AMERICA
+tempo 108 112
+metre 4 16
+swing 0.14
+order CLUB
+scale "0 2 4 5 7 9 10"
+chords "0 0 5 0"
+chords "07 10 5 07"
+chords "0 5 10 5"
+
+kick EIGHT 1.0 "9..9..9...9.9..." "9..9..9...9..9.."
+snare CLAP 0.9 "....9.......9..." "....9..7....9.7."
+hat 0.8 "8484848484848484" "848484848484D4T4"
+openhat 0.3 "......6........."
+crash 0.9
+bass EIGHT 1.30 36 "r.....r...f.o..." "r..r..o...r.F~r."
+arp PLUCK 0.45 60 "0.2.0.3.0.2.0.4." "3.2.0.2.3.4.3.2."
+stab BRASS 0.60 60 "x.x..x....x.x..." "..x..x-...x..x-."
+pad ORGAN 0.4 52
+synth BRASS 1.05 72
+pump 0.25
+drive 0.3
+
+lead TRUMPET 67 0.33 0.3 2.0
+motif "x.x.xx.x..x.x---"
+motif "xx.x..x.x-x-...."
+motif "..x.xx.xx.x-x-.."
+hook "x.x..x..x.xx...."
+comp TUBA 36 0.30 0.0 "0.....0...0....." "0.....0.2.....0."
+perc MarchSnare 0.35 0.25 "d.d9..d9..d9d.9D" "..d9..9dd..9.T99"
+perc Cowbell 0.15 -0.4 "9...9...9...9..."
+
+reverb 0.22
+echo 0.1 3
+trim 0.96

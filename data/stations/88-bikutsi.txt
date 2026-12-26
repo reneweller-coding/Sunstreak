@@ -1,0 +1,36 @@
+# Forest Six: techno in triplets after the bikutsi. Twelve steps a bar, the kick on the four beats, the rattle
+# counting twos across them, and a guitar damped until it knocks like a balafon.
+
+station BIKUTSI | FOREST SIX | AFRICA
+tempo 120 130
+metre 3 12
+order CLUB
+scale "0 3 5 7 10"
+chords "0m 0m 10s 0m"
+chords "0m 3 5s 10s"
+chords "0m 5s 3 0m"
+
+kick NINE 1.0 "9..9..9..9.."
+snare CLAP 0.8 "...9.....9.." "...9.....9.7"
+hat 0.8 "847847847847" "848484848484"
+openhat 0.4 "..6.....6..."
+crash 0.8
+bass SQUARE 0.80 36 "r.rr.or.ro.f" "r.r.ofr.rf.o"
+arp PULSE 0.5 60 "012012123123" "021021132132"
+pad SAW 0.5 48
+synth SYNC 1.02 72
+pump 0.45
+drive 0.3
+
+lead DAMPGTR 67 1.01
+motif "xxx.xxx.xx.x"
+motif "x.xx.xx.x.x."
+motif "xx.xx.xxx-.."
+hook "x.x.x.xx.x.."
+perc Shaker 0.3 0.4 "9.6.6.9.6.6."
+perc Block 0.2 -0.4 "9.99.9.99.9." "9..9.99..9.9"
+perc CongaLow 0.25 -0.15 "..7..7..7.77" "..7....7.7.."
+
+reverb 0.22
+echo 0.14 2
+trim 0.98

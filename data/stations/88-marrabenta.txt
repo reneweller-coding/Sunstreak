@@ -1,0 +1,35 @@
+# Marrabenta Wire: quick sunny house with the tin guitar of Maputo strumming off the beat, and claps.
+
+station MARRABENTA | MARRABENTA WIRE | AFRICA
+tempo 128 134
+metre 4 16
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "0 5 7 0"
+chords "0 2m 7 0"
+chords "0 0 2m 7 5 7 0 0"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare CLAP 0.9 "....9.......9..." "....9.....7.9..."
+hat 0.8 "7.8.7.8.7.8.7.8." "4.8.4.8.4.8.4.8."
+openhat 0.5 "..6...6...6...6."
+crash 0.8
+bass FM 1.0 36 "r..r..f.r..r..f." "r..t..f.o..f..t."
+arp TRACKER 0.35 60 "0.......0......." "0...........0..."
+pad ORGAN 0.55 52
+synth SUPER 1.26 72
+pump 0.45
+drive 0.2
+
+lead TINGTR 72 0.66 0.2 2.0
+motif "x.x.xx.xx.x.x---"
+motif "xx.xx.x.x-..x.x."
+motif "x-x.x.xx.xx.x-.."
+hook "x.x.x..xx.x....."
+comp TINGTR 60 0.45 -0.4 "..DU..DU..DU.UDU" "..D..UDU..D..UDU"
+perc Palmas 0.3 0.35 "....8..8....8..8" "..8....8..8.8..."
+perc Shaker 0.2 -0.45 "6385638563856385"
+
+reverb 0.2
+echo 0.12 3
+trim 0.95

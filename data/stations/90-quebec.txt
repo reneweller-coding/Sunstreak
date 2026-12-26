@@ -1,0 +1,34 @@
+# Tapping Feet: house with a quick fiddle, spoons in the gaps and the seated fiddler's feet.
+
+station QUEBEC | TAPPING FEET | AMERICA
+tempo 124 134
+metre 4 16
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "0 9m 2m 7"
+chords "0 7 0 5 0 7 5 0"
+chords "9m 5 0 7"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare SNAP 0.7 "....8.......8..." "....8.......8..."
+hat 0.6 "..7...7...7...7."
+openhat 0.45 "..6...6...6...6."
+crash 0.8
+bass OCTAVE 1.15 36 "..r...o...f...o." "..r.r.o...f...tf"
+arp PULSE 0.55 60 "0.1.2.3.4.3.2.1." "0.2.1.3.2.4.3.5."
+pad SAW 0.66 52
+synth SQUARE 0.6 72
+pump 0.5
+drive 0.2
+
+lead FIDDLE 67 0.28 0.2 2.0
+motif "x.xxx.xxx.x.x.x."
+motif "xxx.x.x.xxx.x---"
+motif "x.x.xxxxx.x.x-.."
+hook "x.xx..x.x.xx...."
+perc Spoons 0.3 0.35 "..99..9...99..9." "..9d..99..9d.9.9"
+perc FootTap 0.4 -0.1 "9...6.6.9...6.6."
+
+reverb 0.22
+echo 0.12 3
+trim 1.01
