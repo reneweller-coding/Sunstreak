@@ -245,7 +245,11 @@ void Game::init()
             std::erase( m_codeText, '-' );
             m_state = StateE::CODE_ENTRY;
         }
-        if ( m_options.m_screen == "two" ) openTwoSetup();
+    }
+    if ( m_options.m_screen == "two" )
+    {   // (testing: also after --play)
+        startDemo();
+        openTwoSetup();
     }
     if ( !m_options.m_two.empty() )
     {

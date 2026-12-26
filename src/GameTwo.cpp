@@ -454,12 +454,12 @@ void Game::drawSeatHud( int seat, const Rectangle &r )
     if ( duel && !m_race.m_rivals.empty() )
     {
         const int place = m_finished ? m_place : m_race.position( m_car ) + ( gap < 0.0 ? 1 : 0 );
-        drawTextFx( format( "P %d/%d", place, static_cast<int>( m_race.m_rivals.size() ) + 2 ), x, y + 18.0f * u,
+        drawTextFx( format( "P %d/%d", place, static_cast<int>( m_race.m_rivals.size() ) + 2 ), x, y + 23.0f * u,
                     30.0f * u, Ink, AlignE::LEFT, 0.3f );
-        drawText( gapText, x, y + 54.0f * u, 14.0f * u, gap >= 0.0 ? Green : Red );
+        drawText( gapText, x, y + 59.0f * u, 14.0f * u, gap >= 0.0 ? Green : Red );
     }
     else
-        drawTextFx( gapText, x, y + 18.0f * u, 30.0f * u, gap >= 0.0 ? Green : Red, AlignE::LEFT, 0.3f );
+        drawTextFx( gapText, x, y + 23.0f * u, 30.0f * u, gap >= 0.0 ? Green : Red, AlignE::LEFT, 0.3f );
     // Time and the way to go, top right.
     if ( duel )
     {
