@@ -17,7 +17,7 @@ namespace sunstreak
 bool stageHitchhiker( const Track &track, int stage, double &s, float &side )
 {
     const BiomeDef &place = biomeDef( track.stageBiome( stage ) );
-    if ( stage < 0 || place.m_underwater || place.m_surface.m_lineGlow > 0.0f ) return false;
+    if ( stage < 0 || place.m_underwater || place.m_piste || place.m_surface.m_lineGlow > 0.0f ) return false;
     const uint64_t h = hash64( track.seed() * 2029 + static_cast<uint64_t>( stage ) * 13 + 3 );
     if ( stage > 0 && h % 3 == 0 ) return false;   // two stages in three, and the first
     side = place.m_country && countryInfo( place.m_country ).m_left ? -1.0f : 1.0f;

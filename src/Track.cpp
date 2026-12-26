@@ -930,6 +930,13 @@ void Track::appendSegment()
         }
     }
     if ( ( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) ) || seg.m_gallery != 0 ) seg.m_flags |= SEG_RAIL_L | SEG_RAIL_R;
+    if ( rails.m_piste )
+    {
+        // A track over the ice has no works, puddles, boards at its bends, tunnels or bridges.
+        seg.m_flags &= static_cast<uint16_t>(
+            ~( SEG_ROADWORKS | SEG_PUDDLE | SEG_CHEVRON_L | SEG_CHEVRON_R | SEG_TUNNEL | SEG_BRIDGE ) );
+        seg.m_blockedLanes = 0;
+    }
     seg.m_bank = clampf( seg.m_curve * 28.0f, -0.09f, 0.09f );
     seg.m_stage = stageAt( s );
     seg.m_pos = m_genPos;

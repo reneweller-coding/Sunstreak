@@ -128,7 +128,7 @@ const ClubData &clubData()
             for ( int b = 0; b < biomeCount(); ++b )
             {
                 const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
-                if ( !place.m_country ) continue;
+                if ( !place.m_country || place.m_piste ) continue;
                 LifeContext ctx;
                 lifeHere( ctx, place );
                 ctx.m_climate = place.m_climate;

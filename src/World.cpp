@@ -37,6 +37,7 @@
 #include "Motorway.h"
 #include "Local.h"
 #include "Park.h"
+#include "Piste.h"
 #include "Pedestrians.h"
 #include "Verge.h"
 #include "Flora.h"
@@ -1245,6 +1246,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         Surface          sa = a.m_surface, sb = b.m_surface;
         seasonSurface( sa, la );
         seasonSurface( sb, lb );
+        if ( a.m_piste ) pisteSurface( sa, a.m_pisteKind );   // a groomed track, not a road
+        if ( b.m_piste ) pisteSurface( sb, b.m_pisteKind );
         x.m_surface = blendSurface( sa, sb, seg.m_blend );
         x.m_season =
             SeasonLook{ lerpf( la.m_autumn, lb.m_autumn, seg.m_blend ), lerpf( la.m_winter, lb.m_winter, seg.m_blend ),
@@ -2044,7 +2047,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const BiomeDef *rule = nullptr;
         p.m_ctx = lifeContext( j, fs, rule );
         // (No village life and no work on the fields in a national park.)
-        if ( !rule->m_country || rule->m_underwater || rule->m_park != ParkE::NONE ) return p;
+        if ( !rule->m_country || rule->m_underwater || rule->m_piste || rule->m_park != ParkE::NONE ) return p;
         // The road there: nothing on a bridge, in a tunnel or a gallery, at a fork, a crossing, a runway, a rail, a
         // checkpoint, or where the land beyond belongs to the next leg of a pass.
         for ( long q = j - 4; q <= j + 4; ++q )
@@ -2354,7 +2357,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         };
         const bool  peeling = fork.m_exists && fork.m_chosen != 0 && u >= ForkMedian && u < ForkMedian + ForkPeel;
         const Color roadCol = band ? sf.m_road : sf.m_roadAlt;
-        const bool  marked = here.m_country && sf.m_lineGlow <= 0.0f && !here.m_unpaved;
+        const bool  marked = here.m_country && sf.m_lineGlow <= 0.0f && !here.m_unpaved && !here.m_piste;
         // Two carriageways, or one widening to them: everything is measured from the strip between them.
         const bool  parting = seg.m_wide > 0.0f;
         const bool  motorway = seg.divided() && here.m_road == RoadE::MOTORWAY;
@@ -2733,13 +2736,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float slope = std::max( std::abs( h[1] - h[0] ), std::abs( h[2] - h[3] ) ) / run;
                 if ( slope > 0.7f ) col = lerpColor( col, sf.m_shoulder, smoothstepf( 0.7f, 1.4f, slope ) * 0.85f );
                 // High up rock and snow, and snow where the road runs between banks of it.
-                col = highTone( col, j,
-                                static_cast<float>( c.m_origin.m_y ) + ( at( A, la0, h[0] ).y + at( A, la1, h[1] ).y +
-                                                                          at( B, lb1, h[2] ).y + at( B, lb0, h[3] ).y ) *
-                                                                            0.25f,
-                                slope );
+                if ( here.m_piste )
+                    col = pisteLandTone( col, here.m_pisteKind, seed, j, s == 0 ? -k - 1 : k + 1 );
+                else
+                    col = highTone( col, j,
+                                    static_cast<float>( c.m_origin.m_y ) + ( at( A, la0, h[0] ).y + at( A, la1, h[1] ).y +
+                                                                              at( B, lb1, h[2] ).y + at( B, lb0, h[3] ).y ) *
+                                                                                0.25f,
+                                    slope );
                 Field &field = fieldOfChunk( j, s, std::min( k, FieldLastBand ) );
-                if ( k >= FieldFirstBand && k <= FieldLastBand && fieldAt( track, m_seasons, seed, j, s == 0 ? -1 : 1, k, field ) )
+                if ( !here.m_piste && k >= FieldFirstBand && k <= FieldLastBand && fieldAt( track, m_seasons, seed, j, s == 0 ? -1 : 1, k, field ) )
                 {
                     const Color colours[3] = { sf.m_fieldA, sf.m_fieldB, sf.m_fieldC };
                     // (A life scene brings its own crop: no crop of the field's on its patch.)
@@ -2749,7 +2755,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                        sf.m_fields > 0.0f ? colours : nullptr, !kept );
                     continue;
                 }
-                if ( pondAt( j, s, k ) )
+                if ( !here.m_piste && pondAt( j, s, k ) )
                 {
                     const float   y = std::min( { h[0], h[1], h[2], h[3] } ) - 0.15f;
                     const Vector3 p[4] = { at( A, la0, y ), at( A, la1, y ), at( B, lb1, y ), at( B, lb0, y ) };
@@ -3218,9 +3224,35 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
         }
 
+        // A groomed track over the ice (Piste.h): its ribs and ruts, the banks, the flags and what stands beside it.
+        if ( here.m_piste && !bridge && !tunnel )
+        {
+            PisteSite site;
+            site.m_j = j;
+            site.m_seed = seed;
+            site.m_kind = here.m_pisteKind;
+            site.m_hwA = A.m_hw;
+            site.m_hwB = B.m_hw;
+            site.m_heading = A.m_heading;
+            site.m_tall[0] = seg.m_flags & SEG_RAIL_L;
+            site.m_tall[1] = seg.m_flags & SEG_RAIL_R;
+            site.m_land[0] = A.m_terrain.m_waterLeft < 0.5f;
+            site.m_land[1] = A.m_terrain.m_waterRight < 0.5f;
+            site.m_flags = !( seg.m_flags & ( SEG_CHECKPOINT | SEG_START | SEG_FINISH | SEG_FORK ) );
+            site.m_things = site.m_flags && xc.m_type == CrossingE::NONE;
+            site.m_road = [&]( float t, float l, float h ) { return Vector3Lerp( at( A, l, h ), at( B, l, h ), t ); };
+            site.m_ground = [&]( float along, float l, float lift ) { return onGround( j, 0.0f, l, along, lift ); };
+            site.m_solid = [&]( float along, float l, float radius )
+            { c.m_colliders.push_back( { static_cast<double>( j ) * SegmentLength + along, l, radius } ); };
+            site.m_floor = &ground;
+            site.m_props = &props;
+            bakePiste( site );
+        }
+
         // Guard rails, or tall sound walls.
         for ( float side : { -1.0f, 1.0f } )
         {
+            if ( here.m_piste ) break;   // (a bank of snow keeps the car off the water there)
             // (A noise barrier has its rail in front, whatever the place says.)
             if ( !( seg.m_flags & ( side < 0 ? SEG_RAIL_L : SEG_RAIL_R ) ) &&
                  ( !seg.motorway() || motorwayWall( track, j, side ).m_kind == SoundWallE::NONE ) )
@@ -3390,7 +3422,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             int                limit = 0;
             bool               mph = false;
             const bool         camera = local < stageSegs / 2 && stageCamera( track, stage, cs, limit, mph );
-            const bool         sign = ( local == limitSignSegment( track, stage ) && place.m_country && !place.m_underwater && !tunnel && !bridge &&
+            const bool         sign = ( local == limitSignSegment( track, stage ) && place.m_country && !place.m_underwater && !place.m_piste && !tunnel && !bridge &&
                                         xc.m_type == CrossingE::NONE ) ||
                                       ( camera && j == static_cast<long>( ( cs - LimitAt ) / SegmentLength ) );
             if ( sign )
@@ -3575,8 +3607,21 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         // the other carriageway turns away into the fields.
         if ( fork.m_exists )
         {
-            const Color concrete = { 196, 194, 186, 255 };
-            if ( seg.m_flags & SEG_MEDIAN )
+            const Color concrete = here.m_piste ? Color{ 196, 210, 232, 255 } : Color{ 196, 194, 186, 255 };
+            if ( ( seg.m_flags & SEG_MEDIAN ) && here.m_piste )
+            {
+                // Where the two ways part, a ridge of snow with a black flag now and then.
+                const Vector3 mid = Vector3Lerp( at( A, 0.0f, 0.0f ), at( B, 0.0f, 0.0f ), 0.5f );
+                props.blob( Vector3{ mid.x, mid.y, mid.z }, Vector3{ 0.5f, 0.5f, 3.2f }, concrete, static_cast<unsigned>( j ),
+                            0.25f );
+                if ( j % 3 == 0 || u < SegmentLength )
+                {
+                    const Vector3 top{ mid.x, mid.y + 1.9f, mid.z };
+                    props.tube( mid, top, 0.04f, 4, Color{ 168, 138, 80, 255 } );
+                    props.blob( top, Vector3{ 0.22f, 0.16f, 0.22f }, Color{ 28, 28, 34, 255 }, 1, 0.0f );
+                }
+            }
+            else if ( seg.m_flags & SEG_MEDIAN )
             {
                 const Vector3 a0 = at( A, 0.0f, 0.0f ), b0 = at( B, 0.0f, 0.0f );
                 const Vector3 mid = Vector3Lerp( a0, b0, 0.5f );
@@ -3600,8 +3645,21 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 std::string left, right;
                 forkNames( fork.m_left, fork.m_right, track.stageBiome( seg.m_stage ), left, right );
                 MeshBuilder sign;
-                buildForkSign( sign, left, right, A.m_hw );
-                props.append( sign, onGround( j, 0.0f, 0.0f, 0.0f, 0.0f ), A.m_heading, 1.0f );
+                if ( here.m_piste )
+                {
+                    // A board at either side of the track, each with the place that way.
+                    for ( float side : { -1.0f, 1.0f } )
+                    {
+                        MeshBuilder board;
+                        buildPlaceSign( board, side < 0.0f ? left : right, 0, 0.42f, 1.4f );
+                        props.append( board, onGround( j, 0.0f, side * ( A.m_edge + 1.5f ), 0.0f, 0.0f ), A.m_heading, 1.0f );
+                    }
+                }
+                else
+                {
+                    buildForkSign( sign, left, right, A.m_hw );
+                    props.append( sign, onGround( j, 0.0f, 0.0f, 0.0f, 0.0f ), A.m_heading, 1.0f );
+                }
             }
             if ( peeling )
             {
@@ -3805,7 +3863,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     w.m_busy = static_cast<uint8_t>( clampf( rule.m_traffic / 1.6f, 0.0f, 1.0f ) * 255.0f );
                     c.m_walkways.push_back( w );
                 }
-                else if ( rule.m_country && rule.m_park == ParkE::NONE && !seg.motorway() && !railed && !tunnel && !bridge && seg.m_gallery == 0 &&
+                else if ( rule.m_country && !rule.m_piste && rule.m_park == ParkE::NONE && !seg.motorway() && !railed && !tunnel && !bridge && seg.m_gallery == 0 &&
                           !( seg.m_flags & SEG_FORK ) && seg.m_lanes <= 3 && seg.m_runway == 0.0f &&
                           ( side < 0.0f ? seg.m_reachL : seg.m_reachR ) <= 0.0f &&
                           ( side < 0.0f ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight ) < 0.5f &&
@@ -3835,9 +3893,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const BiomeDef    *last =
                     stage > 0 ? &biomeDef( track.stageBiome( static_cast<int>( stage - 1 ) ) ) : nullptr;
                 const char *before = last ? shownCountry( *last ) : nullptr;
-                const bool  border = shownCountry( place ) && before && std::strcmp( place.m_country, before ) != 0;
+                // (No border posts on the ice: the continent belongs to nobody.)
+                const bool  border = !place.m_piste && !( last && last->m_piste ) && shownCountry( place ) && before &&
+                                    std::strcmp( place.m_country, before ) != 0;
                 // A state or province line inside a country: its name on a board.
-                const bool regionBorder = !border && place.m_region && last &&
+                const bool regionBorder = !border && !place.m_piste && place.m_region && last &&
                                           ( !last->m_region || std::strcmp( place.m_region, last->m_region ) != 0 );
                 if ( regionBorder && local == 5 && side == driver )
                 {
@@ -3984,7 +4044,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                               A.m_heading, 1.0f );
                 c.m_colliders.push_back( { static_cast<double>( j ) * SegmentLength, l, 0.5f } );
             }
-            if ( ( seg.m_flags & SEG_JUMP ) && !tunnel )
+            if ( ( seg.m_flags & SEG_JUMP ) && !tunnel && !rule.m_piste )
                 props.append( models.m_jumpSign[std::min<size_t>( signs.m_warn, 3 )],
                               onGround( j, 0.0f, side * ( A.m_edge + 1.2f ), 0.0f, 0.0f ), A.m_heading, 1.0f );
 
@@ -5797,7 +5857,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // a town, on a village's plots, under snow; at fresh water and at ponds their own plants.
             {
                 VergeSpot &vs = vergeSpots[static_cast<size_t>( ( j - i0 ) * 2 + ( side > 0.0f ? 1 : 0 ) )];
-                const bool common = rule.m_country && !rule.m_underwater && !tunnel && !bridge && !viaduct && !hasRunway &&
+                const bool common = rule.m_country && !rule.m_underwater && !rule.m_piste && !tunnel && !bridge && !viaduct && !hasRunway &&
                                     !forkLand && seg.m_gallery == 0 && reachHere <= 0.0f;
                 vs.m_land = common && !wet && !railed && !street && !built && A.m_season.m_winter < 0.4f &&
                             landRow( j ).m_snowCover < 0.3f && !floraWhiteGround( rule );
@@ -5809,7 +5869,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
 
         // Overhead sign gantries. On a divided road the signs hang over the car's own carriageway, over the other one
         // the backs of those for what comes the other way.
-        if ( const long k = gantryEvery( track, j ); k > 0 && !tunnel )
+        if ( const long k = gantryEvery( track, j ); k > 0 && !tunnel && !here.m_piste )
         {
             if ( j % k == k / 3 && !( seg.m_flags & ( SEG_CHECKPOINT | SEG_START ) ) )
             {
@@ -5917,7 +5977,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             c.m_colliders.push_back( { static_cast<double>( j ) * SegmentLength, span, 0.8f } );
             // A chequered line across the road.
             MeshBuilder line;
-            const int   n = static_cast<int>( A.m_hw * 2.0f / 0.8f );
+            const int   n = here.m_piste ? 0 : static_cast<int>( A.m_hw * 2.0f / 0.8f );
             const float sq = A.m_hw * 2.0f / static_cast<float>( n );
             for ( int row = 0; row < 2; ++row )
                 for ( int q = 0; q < n; ++q )

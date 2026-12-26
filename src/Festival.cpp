@@ -196,7 +196,7 @@ int festivalAt( BiomeE place, float phase )
 {
     if ( phase < 0.0f ) return -1;
     const BiomeDef &d = biomeDef( place );
-    if ( !d.m_country || d.m_underwater ) return -1;   // the seas and the fantasy biomes keep no festivals
+    if ( !d.m_country || d.m_underwater || d.m_piste ) return -1;   // the seas and the fantasy biomes keep no festivals
     const int   day = static_cast<int>( phase * 365.0f ) % 365;
     const auto &all = festivals();
     for ( size_t i = 0; i < all.size(); ++i )

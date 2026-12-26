@@ -88,6 +88,13 @@ of its traffic are the vehicles with a "drives ... park" line. A gate stands whe
 a view every 600 to 900 m (data/landmarks/99z-park.txt).
 
 
+A track over the ice (a word of a place block in data/places)
+  piste [gravel|mixed]   no road but a groomed track between flags: packed snow (gravel: frozen gravel between rows of
+                         stones, on bare ground; mixed: snow worn thin over dark rock). Nothing that belongs to a road
+                         stands or happens there (posts, rails, signs by the table, gantries, lamps, tolls, cameras,
+                         police, houses, crops, festivals, parked cars, everyday traffic); "roam" animals may be given
+                         without "park".
+
 Roads with habits (surface.txt)
 -------------------------------
 

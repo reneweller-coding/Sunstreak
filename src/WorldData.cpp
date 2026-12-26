@@ -21,6 +21,7 @@
 #include "Peaks.h"
 #include "Rng.h"
 #include "WorldBuilder.h"
+#include "Piste.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -924,6 +925,14 @@ const std::unordered_map<std::string, StepT> &steps()
         { "water", []( W &w, const Args &a ) { w.water( a.c( 0 ), a.f( 1, 0.95f ) ); } },
         { "fresh", []( W &w, const Args & ) { w.fresh(); } },
         { "silt", []( W &w, const Args &a ) { w.silt( a.f( 0 ) ); } },
+        { "piste",
+          []( W &w, const Args &a )
+          {
+              // piste [gravel|mixed]: a groomed track of packed snow instead of a road (Piste.h).
+              const std::string kind = a.s( 0 );
+              if ( !kind.empty() && kind != "gravel" && kind != "mixed" ) ++g_errors;
+              w.piste( kind == "gravel" ? PisteE::GRAVEL : kind == "mixed" ? PisteE::MIXED : PisteE::SNOW );
+          } },
         { "plastic", []( W &w, const Args &a ) { w.plastic( a.f( 0 ) ); } },
         { "taint", []( W &w, const Args &a ) { w.taint( a.f( 0 ) ); } },
         { "waterpollution", []( W &w, const Args &a ) { w.waterPollution( a.f( 0 ) ); } },
@@ -1513,6 +1522,8 @@ struct Home
  */
 bool homeFits( const Home &h, const BiomeDef &d, bool named )
 {
+    // A track across Antarctica takes only what names that very place.
+    if ( d.m_piste && !named ) return false;
     // A national park takes only what is tagged for it, and what names that very place.
     if ( d.m_park != ParkE::NONE )
     {
@@ -1880,7 +1891,7 @@ void strewLitter( std::vector<BiomeDef> &table )
     {
         // Nothing at an index of 35, the full chance from 85.
         const float amount = clampf( ( d.m_pollution - 35.0f ) / 50.0f, 0.0f, 1.0f );
-        if ( !d.m_country || d.m_underwater || d.m_park != ParkE::NONE || amount <= 0.0f ) continue;   // (parks are kept clean)
+        if ( !d.m_country || d.m_underwater || d.m_park != ParkE::NONE || d.m_piste || amount <= 0.0f ) continue;   // (parks and the ice are kept clean)
         for ( const Litter &l : litter )
         {
             if ( !whereFits( l.m_where, d.m_is ) ) continue;
@@ -1994,6 +2005,7 @@ void addDataPlaces( std::vector<BiomeDef> &table )
                 step->second( w, args );
         }
         w.fieldTones();
+        pisteDefaults( target[slot] );
         state[i] = 2;
     };
     for ( size_t i = 0; i < models.size(); ++i ) build( true, i );

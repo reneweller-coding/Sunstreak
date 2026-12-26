@@ -27,7 +27,9 @@
 #include "SnowPlough.h"
 #include "Customs.h"
 #include "Drives.h"
+#include "Festival.h"
 #include "Fields.h"
+#include "Local.h"
 #include "Everyday.h"
 #include "Game.h"
 #include "Hero.h"
@@ -1276,6 +1278,34 @@ static void parallelBakeTests()
         for ( std::thread &t : threads ) t.join();
         check( one == many, "chunks baked at once on copies of the track are those baked one after the other" );
     }
+}
+
+/** @brief Antarctica's places are groomed tracks: nothing that belongs to a road stands or happens on them. */
+static void pisteTests()
+{
+    using namespace sunstreak;
+    int places = 0;
+    for ( int b = 0; b < biomeCount(); ++b )
+    {
+        const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+        if ( !d.m_piste ) continue;
+        ++places;
+        check( d.m_postSpacing == 0.0f && d.m_lampSpacing == 0.0f && d.m_gantrySpacing == 0.0f && d.m_tunnels == 0.0f && d.m_bridges == 0.0f, "a piste has no road furniture" );
+        check( festivalAt( static_cast<BiomeE>( b ), 0.5f ) < 0, "no festival on a piste" );
+        TrackParams params;
+        params.m_biome = b;
+        Track track( 3, params );
+        track.generateTo( StageLength );
+        unsigned flags = 0;
+        for ( long i = track.firstIndex(); i < track.endIndex(); ++i ) flags |= track.segment( i ).m_flags;
+        check( !( flags & ( SEG_ROADWORKS | SEG_PUDDLE | SEG_CHEVRON_L | SEG_CHEVRON_R | SEG_TUNNEL | SEG_BRIDGE ) ),
+               "a piste has no works, puddles, chevrons, tunnels or bridges" );
+        double at = 0.0;
+        int    limit = 0;
+        bool   mph = false;
+        check( !stageCamera( track, 0, at, limit, mph ) && !stageToll( track, 0, at ), "no camera, no toll on a piste" );
+    }
+    check( places == 9, "the nine places of Antarctica are pistes" );
 }
 
 /**
@@ -9260,6 +9290,7 @@ int main( int argc, char **argv )
     routePlanTests( check );
     careerTests( check );
     parallelBakeTests();
+    pisteTests();
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }

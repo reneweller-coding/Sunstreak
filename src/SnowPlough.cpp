@@ -145,7 +145,7 @@ void Traffic::ploughForce( const Track &track, const PlayerCar &player, const Mo
     m_ploughNext = at + 150.0;   // not here: a little further on
     const BiomeE    id = track.stageBiome( stage );
     const BiomeDef &place = biomeDef( id );
-    if ( !place.m_country || place.m_park != ParkE::NONE ) return;
+    if ( !place.m_country || place.m_park != ParkE::NONE || place.m_piste ) return;
     // The place's own plough.
     Moment moment = m_calendar.at( track, at );
     moment.m_on = true;

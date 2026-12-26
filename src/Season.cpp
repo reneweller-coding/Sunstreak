@@ -91,7 +91,7 @@ SeasonLook seasonAt( BiomeE place, float phase )
 {
     SeasonLook      look;
     const BiomeDef &d = biomeDef( place );
-    if ( phase < 0.0f || d.m_underwater || d.m_climate == ClimateE::NONE ) return look;
+    if ( phase < 0.0f || d.m_underwater || d.m_climate == ClimateE::NONE || d.m_piste ) return look;   // (ice the year round)
     // Where the data knows the place's climate, that decides; elsewhere the latitude does.
     if ( const PlaceClimate *c = placeClimate( place ) ) return climateSeason( *c, phase );
     if ( d.m_climate != ClimateE::TEMPERATE && d.m_climate != ClimateE::COLD ) return look;
