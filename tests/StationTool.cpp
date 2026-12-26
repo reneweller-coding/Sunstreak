@@ -11,16 +11,36 @@
 #include <raylib.h>
 
 #include <algorithm>
-#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <string>
 
+#ifdef _WIN32
+// (declared by hand: windows.h and raylib.h name some functions alike)
+extern "C" __declspec( dllimport ) void *__stdcall GetCurrentThread();
+extern "C" __declspec( dllimport ) int __stdcall GetThreadTimes( void *thread, unsigned long long *created,
+                                                                 unsigned long long *ended, unsigned long long *kernel,
+                                                                 unsigned long long *user );
+#endif
+
 namespace
 {
+
+/** @brief Seconds of computing this thread has used: other programs on the machine do not count. */
+double computedSeconds()
+{
+#ifdef _WIN32
+    unsigned long long created = 0, ended = 0, kernel = 0, user = 0;
+    GetThreadTimes( GetCurrentThread(), &created, &ended, &kernel, &user );
+    return static_cast<double>( kernel + user ) * 1e-7;
+#else
+    return static_cast<double>( std::clock() ) / CLOCKS_PER_SEC;
+#endif
+}
 
 /** @brief The parts' names, by StemE. */
 const char *const StemNames[] = { "drums", "hats", "bass", "chords", "lead", "comp", "synth", "perc" };
@@ -89,9 +109,9 @@ int stationTool( int argc, char **argv )
         ++found;
         const std::string stem = dir + "/" + key + "-" + std::to_string( seed );
         std::string       log;
-        const auto        from = std::chrono::steady_clock::now();
+        const double      from = computedSeconds();
         std::vector<float> wave = renderStation( seed, station, seconds, ~0u, mine >= 0 ? &log : nullptr, drive );
-        const double       took = std::chrono::duration<double>( std::chrono::steady_clock::now() - from ).count();
+        const double       took = computedSeconds() - from;
         ok = writeWav( stem + ".wav", wave ) && ok;
         float trim = 1.0f;
         if ( mine >= 0 ) trim = bank.m_stations[static_cast<size_t>( mine )].m_trim;
