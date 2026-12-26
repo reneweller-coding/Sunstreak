@@ -1,0 +1,36 @@
+# Log Drum City: amapiano. A soft bass drum, the log drum that carries the bass, house piano in sevenths, shakers that
+# never stop, a rim, the thumb piano and a whistle.
+
+station AMAPIANO | LOG DRUM CITY | AFRICA
+tempo 110 114
+metre 4 16
+swing 0.10
+order CLUB
+scale "0 2 3 5 7 9 10"
+chords "0m7 5 0m7 5"
+chords "0m7 10 3M7 5"
+chords "0m7 0m7 5 7m7"
+
+kick SOFT 1.0 "9...9...9...9..."
+snare RIM 0.8 "......7.....7..." "...6.....6....7."
+hat 0.5 "4263426342634263"
+openhat 0.3 "..5.......5....."
+crash 0.6
+bass LOG 1.0 36 "r..r..r...o.r..." "..r..f.r..r.o.t." 
+pad SAW 0.7 48
+stab HOUSEPIANO 1.0 60 "x--...x-..x.x-.." "..x-..x--.x-...."
+synth WHISTLE 0.8 72
+pump 0.25
+drive 0.2
+
+lead KALIMBA 72 0.55
+motif "x.x..x.x..x.x..."
+motif "x..x..x.x..x.x.."
+motif "..x.x..x.x..x.x."
+hook "x.....x..x..x..."
+perc Shaker 0.55 0.4 "6385638563856385" "7474747474747474"
+perc Jingles 0.25 -0.5 "....5.......5..5"
+
+reverb 0.26
+echo 0.14 3
+trim 1.0

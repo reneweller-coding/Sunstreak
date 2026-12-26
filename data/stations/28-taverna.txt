@@ -1,0 +1,25 @@
+# Greek taverna: nine eighths (2+2+2+3) or seven (3+2+2), the bouzouki's tremolo with a second one a third below,
+# guitar, bass and goblet drum.
+
+station REBETIKO | TAVERNA NINE | EUROPE
+tempo 118 140
+metre 4 18 14
+order CLASSIC
+tune CLASSIC
+scale "0 1 4 5 7 8 10"
+scale "0 2 3 5 7 8 11"
+chords "0 0 5m 0"
+chords "0m 5m 7 0m"
+lead BOUZOUKI 67 0.13 0.2 1.0
+second BOUZOUKI THIRDS 0.070
+rhythm  "x.x.x.x.x.x.x-x.x." "x---x.x.x---x.x.x." "x.x.x.x.x-x-x-----"
+rhythmB "x.x.x.x.x.x.x." "x---x.x-x.x-x." "x.x.x.x-------"
+comp NYLON 55 0.080 -0.4 "....D...D...D.U.U." "....D.U...D..."
+comp2 BOUZOUKI 67 0.040 0.45 "..c...c...c.....c." "..c.c...c...c."
+acousticbass UPRIGHT 0.30 "r...f...r...F....." "r.....f...F..."
+perc FrameDrum 0.30 0.0 "9...7...9...9....." "9.....8...8..."
+perc TombakRim 0.15 0.25 "..5...5...5...5.5." "..5.5...5...55"
+perc Jingles 0.09 0.5 "....6.......6...6." "......6.....6."
+reverb 0.28
+echo 0.08 3
+trim 2.87

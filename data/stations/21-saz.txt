@@ -1,0 +1,23 @@
+# Anatolia: davul with its switch, the baglama's tremolo and drone strums, a kaval answers; the scale's second
+# and sixth sit a quarter tone low.
+
+station ANATOLIA | ANATOLIAN SAZ | ASIA
+tempo 108 128
+metre 4 16
+order CLASSIC
+tune CLASSIC
+scale "0 1.6 3 5 7 8.6 10"
+scale "0 1 4 5 7 8 10"
+chords "0p 0p 0p 0p"
+chords "0p 0p 10p 0p"
+lead SAZ 64 0.14 0.2 1.0
+second KAVAL ANSWER 0.11
+rhythm "x.xxx.x.x.xxx.x." "x---x.x.x.x.x-.." "x.x.xxx.x-------"
+comp SAZ 52 0.050 -0.35 "D.D.DUD.D.D.DUDU" "D..UD.D.D..UD.DU"
+strum 0.008
+acousticbass UPRIGHT 0.22 "r.......r.....F." "r.....r.r......."
+perc Davul 0.44 0.0 "9.....7...9....." "9.......9..7...."
+perc Switch 0.15 0.3 "..5.5.5...5.5.55" "..55..5...55.555"
+reverb 0.28
+echo 0.1 3
+trim 2.07

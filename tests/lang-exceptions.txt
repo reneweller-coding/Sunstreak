@@ -14,6 +14,10 @@ file Upkeep.cpp
 file LevelCrossing.cpp
 file EndWall.cpp
 file MusicRegions.cpp
+file BandVoices.cpp
+file CoreKit.cpp
+file StationData.cpp
+file StationTool.cpp
 file Local.cpp
 file Motorway.cpp
 file Models.cpp

@@ -1,0 +1,23 @@
+# Tarantella: six eighths to two beats, mandolins with tremolo in thirds, tambourine and castanets.
+
+station TARANTELLA | TARANTELLA SOLE | EUROPE
+tempo 132 152
+metre 6 12
+order CLASSIC
+tune CLASSIC
+scale "0 2 3 5 7 8 11"
+scale "0 2 4 5 7 9 11"
+chords "0m 0m 7 7 7 7 0m 0m"
+chords "0m 5m 7 0m"
+lead MANDOLIN 69 0.13
+second MANDOLIN THIRDS 0.075
+rhythm "x.x.x.x.x.x." "x---x.x---x." "x.x.x.x-----"
+comp NYLON 55 0.090 -0.35 "..x.x...x.x." "..D.U...D.U."
+comp2 ACCORDION 57 0.028 0.4 "x.......c..." "x...c.x...c."
+acousticbass UPRIGHT 0.30 "r.....f....." "r.....f...F."
+perc FrameDrum 0.28 0.0 "9.....8....." "9...4.8...4."
+perc Jingles 0.17 0.3 "9.5.6.8.5.6." "946486946486"
+perc Clave 0.09 -0.5 "....5.....5." "..5.5...5.55"
+reverb 0.28
+echo 0.08 3
+trim 2.44

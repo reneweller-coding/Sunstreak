@@ -95,6 +95,7 @@ enum class SettingE
     MUSIC,          ///< music volume
     EFFECTS,        ///< effects volume
     RADIO,          ///< radio station
+    RADIO_AREA,     ///< the radio's area: steps to the first station of the next one
     LANGUAGE,       ///< the screen's language
     RESET,          ///< every setting to its default
     ERASE,          ///< forget everything driven
@@ -733,9 +734,10 @@ private:
 
     /**
      * @brief The station the radio should play now (the biome's in automatic mode).
-     * @return 0..StationCount-1, StationCount for the music files
+     * @param[in] seed  the track about to begin (a place may have several stations)
+     * @return 0..stationCount()-1, stationCount() for the music files
      */
-    int wantedStation() const;
+    int wantedStation( uint64_t seed ) const;
 
     /**
      * @brief Starts a track and shows what plays.

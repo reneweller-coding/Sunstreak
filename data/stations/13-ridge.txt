@@ -1,0 +1,23 @@
+# Bluegrass: banjo rolls in sixteenths, the mandolin's chop off the beat, upright bass in two, fiddle and no
+# drums.
+
+station BLUEGRASS | RIDGE PICKERS | AMERICA
+tempo 128 150
+metre 4 16
+order CLASSIC
+tune CLASSIC
+scale "0 2 4 7 9"
+scale "0 2 4 5 7 9 10"
+chords "0 0 5 0 0 0 7 0"
+chords "0 5 0 7"
+chords "0 0 10 0"
+lead FIDDLE 69 0.11 0.35 2.0
+second MANDOLIN ANSWER 0.13
+rhythm "x.x.xxx.x.x.xxx." "x---x.x.xxxxx.x." "x.x.xxx.x-------"
+comp BANJO 60 0.13 -0.35 "0241624102416241" "2640264026406241"
+comp2 MANDOLIN 62 0.050 0.45 "....c.......c..." "..c...c...c...c."
+acousticbass UPRIGHT 0.34 "r.......f......." "r.......f...F.l."
+perc Brush 0.12 0.1 "....6.......6..." "..4.6...4...6..."
+reverb 0.16
+echo 0.05 3
+trim 3.51

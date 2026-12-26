@@ -50,6 +50,15 @@ The radio (radio.txt)
   WHERE | STATION          the station a place plays in AUTO, where it is another than its country's (countries.txt) or
                            its genre; the most particular line wins, motorways keep theirs
 
+The regional stations (stations/*.txt)
+--------------------------------------
+
+Read in the order of their names: 00-instruments.txt (instruments and drums), then one station a file. Every station is
+an electronic core (drum machine, synth bass, arpeggio, pad, stabs, synth lead) with a region's own instruments, scale
+and drums on top. The KEY of a station is the word radio.txt and countries.txt name it by; its number (kept in the
+players' settings) is its place in the file order, so a released file is never renamed and new ones come behind.
+The format, the mix levels and how to try a station: stations/README.txt.
+
 A mountain on the horizon (a step of a place block in data/places)
 ------------------------------------------------------------------
 

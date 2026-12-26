@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Game.h"
+#include "RadioPlaces.h"
 #include "Sled.h"
 #include "Seat.h"
 #include "StartLog.h"
@@ -1657,7 +1658,7 @@ void Game::startDemo()
     m_car.m_speed = 42.0f;
     m_car.m_gear = 3;
     m_musicStage = m_track->stageAt( m_car.m_s );
-    playMusic( hash64( seed ), wantedStation() );
+    playMusic( hash64( seed ), wantedStation( hash64( seed ) ) );
 }
 
 void Game::startTrack( const TrackSetup &setup, ModeE mode )
@@ -2055,7 +2056,7 @@ void Game::beginCountdown()
     m_state = StateE::COUNTDOWN;
     m_stateTime = 0.0f;
     m_musicStage = m_stage;
-    playMusic( hash64( m_seed + 7 ), wantedStation() );
+    playMusic( hash64( m_seed + 7 ), wantedStation( hash64( m_seed + 7 ) ) );
 }
 
 void Game::popup( const std::string &text, const std::string &sub, Color color, float size, float life, bool minor )
@@ -2085,12 +2086,12 @@ void Game::toggleFullscreen()
     settingsChanged();
 }
 
-int Game::wantedStation() const
+int Game::wantedStation( uint64_t seed ) const
 {
-    if ( m_settings.m_station >= StationCount ) return m_audio.hasFileMusic() ? StationCount : 0;
+    if ( m_settings.m_station >= stationCount() ) return m_audio.hasFileMusic() ? stationCount() : 0;
     if ( m_settings.m_station >= 0 ) return m_settings.m_station;
     if ( !m_track ) return 0;
-    return biomeDef( m_track->stageBiome( m_track->stageAt( m_car.m_s ) ) ).m_station;
+    return placeStation( biomeDef( m_track->stageBiome( m_track->stageAt( m_car.m_s ) ) ), seed );
 }
 
 void Game::playMusic( uint64_t seed, int station )
@@ -2099,23 +2100,23 @@ void Game::playMusic( uint64_t seed, int station )
     m_playingStation = station;
     m_trackSeed = seed;
     m_nowTimer = 0.0f;
-    m_nowPlaying = station >= StationCount ? std::string( "MY MUSIC" )
+    m_nowPlaying = station >= stationCount() ? std::string( "MY MUSIC" )
                                            : std::string( stationName( station ) ) + "  -  " + trackTitle( seed );
 }
 
 std::string Game::radioName() const
 {
     if ( m_settings.m_station < 0 ) return "AUTO";
-    if ( m_settings.m_station >= StationCount ) return "MY MUSIC";
+    if ( m_settings.m_station >= stationCount() ) return "MY MUSIC";
     return stationName( m_settings.m_station );
 }
 
 void Game::nextStation()
 {
-    const int last = m_audio.hasFileMusic() ? StationCount : StationCount - 1;
+    const int last = m_audio.hasFileMusic() ? stationCount() : stationCount() - 1;
     m_settings.m_station = m_settings.m_station >= last ? -1 : m_settings.m_station + 1;
     settingsChanged();
-    playMusic( hash64( m_trackSeed + 101 ), wantedStation() );
+    playMusic( hash64( m_trackSeed + 101 ), wantedStation( hash64( m_trackSeed + 101 ) ) );
 }
 
 void Game::settingsChanged()
@@ -2629,7 +2630,10 @@ void Game::frame( float dt )
                         m_state == StateE::CODE_ENTRY || m_state == StateE::PLATE_ENTRY || m_state == StateE::INITIALS;
     if ( m_input.m_nextStation && !typing ) nextStation();   // (M and N are letters while something is typed)
     if ( m_input.m_nextTrack && !typing )
-        playMusic( hash64( m_trackSeed + 31 ), m_playingStation );
+        {   // In AUTO the next song may come from another of the place's stations.
+        const uint64_t next = hash64( m_trackSeed + 31 );
+        playMusic( next, m_settings.m_station < 0 ? wantedStation( next ) : m_playingStation );
+    }
     m_nowTimer += dt;
     seatFrame( dt );
     if ( m_two )
@@ -2814,8 +2818,9 @@ void Game::simulate( float dt, bool autopilotOn )
     if ( musicStage != m_musicStage )
     {
         m_musicStage = musicStage;
-        if ( m_settings.m_station < 0 && wantedStation() != m_playingStation )
-            playMusic( hash64( m_seed * 31 + musicStage ), wantedStation() );
+        const uint64_t next = hash64( m_seed * 31 + musicStage );
+        if ( m_settings.m_station < 0 && wantedStation( next ) != m_playingStation )
+            playMusic( next, wantedStation( next ) );
     }
     emitParticles( dt );
     if ( m_two )
@@ -3677,7 +3682,7 @@ void Game::timeAttackRules( float h )
         if ( stage > 0 && shownCountry( now ) && !m_demo &&
              ( differ( now.m_country, was.m_country ) || differ( now.m_region, was.m_region ) ) )
         {
-            const int station = wantedStation();
+            const int station = m_playingStation;
             m_audio.play( SfxE::JINGLE, 0.8f + 0.1f * static_cast<float>( std::max( 0, station ) % 4 ) );
             m_nowTimer = 0.0f;
             m_nowPlaying = lang::text( "LIVE FROM" ) + " " +

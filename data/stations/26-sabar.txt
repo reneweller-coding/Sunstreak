@@ -1,0 +1,25 @@
+# Mbalax: sabar drums crossing each other, the talking drum, a balafon-like keyboard, guitar, voice given to the
+# saxophone.
+
+station MBALAX | SABAR DAKAR | AFRICA
+tempo 118 134
+metre 4 16
+order CLASSIC
+tune CLASSIC
+scale "0 2 3 5 7 9 10"
+scale "0 2 4 5 7 9 10"
+chords "0m 10 0m 10"
+chords "0m 5 10 5"
+lead SAX 67 0.10 0.35 2.0
+rhythm "x.x-..xxx.x-...." "..xx.x-...xx.x-." "x.xx.x.xx-------"
+comp BALAFON 62 0.075 -0.35 "x..x..x.x..x.x.." "0.2..1.20..2.1.."
+comp2 CLEAN 57 0.055 0.4 "..1..2....1..2.." ".0..2..1.0..2..1"
+acousticbass SYNBASS 0.24 "r..r.o....F..r.." "r.....r..F..t.o."
+perc SabarLow 0.34 0.0 "9.....9..9......" "9..9.....9..6..."
+perc Sabar 0.22 -0.4 "9..6.9..6.9..6.." "96..9.6.96..9.66"
+perc Sabar 0.14 0.5 "..58..5...85.5.8" ".5..85..5..58..5"
+perc Talking 0.18 0.25 "....7..7......77" "..........7..7.7"
+perc Shaker 0.08 0.6 "7555755575557555" "7555755575557555"
+reverb 0.22
+echo 0.1 3
+trim 2.11

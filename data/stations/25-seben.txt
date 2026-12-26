@@ -1,0 +1,23 @@
+# Congolese rumba and soukous: two clean guitars that interlock, a bouncing bass, the kick on every beat.
+
+station SOUKOUS | SEBEN SOUKOUS | AFRICA
+tempo 126 142
+metre 4 16
+order CLASSIC
+tune CLASSIC
+scale "0 2 4 5 7 9 11"
+chords "0 5 7 5"
+chords "0 0 7 7 5 5 7 7"
+lead CLEAN 72 0.10 0.25 2.0
+second SAX ANSWER 0.08
+rhythm "x.xx.xx.x.xx.xx." "xx.xx.x.xx.xx.x." "x.x.xx.xx-------"
+comp CLEAN 60 0.095 -0.5 "1.24.1.24.24.1.2" "0.42.40.42.40.42"
+comp2 CLEAN 67 0.070 0.5 ".0..2..1.0..2.1." "..2.0..2..1.0..2"
+acousticbass UPRIGHT 0.32 "r..f..o.r..f..F." "r.....F.o..F..t."
+perc Kick 0.32 0.0 "9...9...9...9..." "9...9...9...9..."
+perc Rim 0.15 0.15 "...7..7...7.7..." "..7..7..7..7..7."
+perc Shaker 0.10 0.4 "7575757575757575" "7.557.557.557.55"
+perc CongaLow 0.13 -0.25 "..5...55..5...55" "......5.......55"
+reverb 0.22
+echo 0.12 3
+trim 1.93

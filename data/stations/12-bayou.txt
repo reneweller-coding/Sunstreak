@@ -1,0 +1,24 @@
+# Zydeco and cajun: the accordion leads and pumps, the rubboard on the chest, a walking bass, a shuffle.
+
+station ZYDECO | BAYOU SQUEEZEBOX | AMERICA
+tempo 122 140
+metre 4 16
+swing 0.12
+order CLASSIC
+tune CLASSIC
+scale "0 2 4 5 7 9 10"
+scale "0 3 4 5 7 9 10"
+chords "0 0 0 0 5 5 0 0"
+chords "0 5 0 7"
+lead ACCORDION 67 0.13 0.2 1.0
+second FIDDLE ANSWER 0.10
+rhythm "x.xx..x.x.xx..x." "..x.x.x-..x.x.x." "x.x.x.x.x-------"
+comp ACCORDION 55 0.040 -0.3 "..x...x...x...x." "..x..xx...x..xx."
+comp2 CLEAN 55 0.055 0.4 "....c.......c..." "..c.c.c...c.c.c."
+acousticbass UPRIGHT 0.30 "r...t...F...t..." "r...F...o...F.l."
+perc Kick 0.34 0.0 "9...8...9...8..." "9...7...9..68..."
+perc Snare 0.18 0.0 "....8.......8..." "....8.......8.5."
+perc Rubboard 0.26 -0.45 "4494439444944494" "4.944.944.944.94"
+reverb 0.18
+echo 0.06 3
+trim 1.79

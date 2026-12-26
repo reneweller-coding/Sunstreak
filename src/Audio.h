@@ -186,7 +186,7 @@ public:
     /**
      * @brief Starts a track: a generated one on a radio station (crossfading), or the next music file.
      * @param[in] seed     the track's seed
-     * @param[in] station  0..StationCount-1 a generated station, StationCount the music files
+     * @param[in] station  0..stationCount()-1 a generated station, stationCount() the music files
      */
     void startMusic( uint64_t seed, int station );
 

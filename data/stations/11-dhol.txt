@@ -1,0 +1,24 @@
+# Bhangra: the dhol's shuffled chaal, the one-string tumbi's riff, synth bass.
+
+station BHANGRA | DHOL DHAMAKA | ASIA
+tempo 92 106
+metre 4 16
+swing 0.2
+order CLASSIC
+tune CLASSIC
+scale "0 2 4 5 7 9 10"
+scale "0 1 4 5 7 8 11"
+chords "0 0 10 0"
+chords "0 0 5 0"
+lead TUMBI 72 0.10 0.15 2.0
+second ACCORDION ANSWER 0.11
+rhythm "x.xx.xx.x.xx.x.." "x..x..x.x.x.x..." "x.xx.x.xx-------"
+comp ACCORDION 57 0.035 0.35 "......x.......x." "..x...x...x...x."
+acousticbass SYNBASS 0.24 "r.....r.r.....F." "r..r..r...o...F."
+perc Dhol 0.48 0.0 "9......6..9....." "9.....6...9..6.."
+perc DholStick 0.20 0.3 "7..57.5.7..57.5." "7.557.557.557.55"
+perc Palmas 0.20 -0.3 "....7.......7..." "....7.......7.7."
+perc Shaker 0.10 0.6 "4.6.4.6.4.6.4.6." "4464446444644464"
+reverb 0.2
+echo 0.15 3
+trim 2.11

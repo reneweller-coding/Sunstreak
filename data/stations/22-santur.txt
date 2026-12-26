@@ -1,0 +1,23 @@
+# Iran: a reng in six, the hammered santur with its rolls, tombak, a bowed fiddle answers over a drone; the
+# dastgah's neutral tones.
+
+station PERSIA | SANTUR GARDEN | ASIA
+tempo 88 108
+metre 6 12
+order CLASSIC
+tune CLASSIC
+scale "0 1.5 3 5 7 8 10"
+scale "0 1.5 4 5 7 8.5 11"
+chords "0p 0p 0p 0p"
+chords "0p 5p 0p 0p"
+lead SANTUR 64 0.14 0.0 1.0
+second FIDDLE ANSWER 0.10
+rhythm "x.xxx.x.xxx." "x---x.x---x." "x.x.xxx-----"
+comp SANTUR 64 0.050 -0.4 "0.1.2.4.2.1." "0...2.4...2."
+acousticbass UPRIGHT 0.16 "r.....r....." "r.....F....."
+perc TombakLow 0.34 0.0 "9.....7..7.." "9..7..7....."
+perc TombakRim 0.17 0.25 "...5.5..5.55" ".35..5.35.55"
+drone 0.045
+reverb 0.35
+echo 0.12 3
+trim 2.83

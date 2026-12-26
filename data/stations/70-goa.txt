@@ -1,0 +1,36 @@
+# Goa Sunrise: psytrance. The bass rolls three sixteenths between the bass drums, squelching arpeggios change their
+# face over the bars, Phrygian dominant, a sitar-like string and a drone.
+
+station GOA | GOA SUNRISE | GENRE
+tempo 142 148
+metre 4 16
+order BREAKS
+key -4 3
+scale "0 1 4 5 7 8 10"
+chords "0 0 0 0"
+chords "0 0 1 0"
+chords "0 1 0 10m"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare CLAP 0.6 "....8.......8..." 
+hat 0.8 "..7...7...7...7." "..74..74..74..74"
+openhat 0.5 "..6...6...6...6."
+ride 0.4 "....5.......5..."
+crash 0.9
+bass ROLL 1.0 36 ".rrr.rrr.rrr.rrr" ".rrr.rrr.rro.rrf"
+arp SQUELCH 1.0 60 "0120120134523450" "0321032143205420"
+pad SAW 0.8 48
+synth SYNC 1.2 72
+pump 0.55
+drive 0.35
+
+lead SITAR 60 0.80 0.35 2.0
+motif "x-x.xxx.x-x.xxx."
+motif "x--x--x-xxxxx---"
+motif "x.xxx-..x.xxx-.."
+hook "x..x..x.x.xx...."
+drone 0.12
+
+reverb 0.24
+echo 0.26 3
+trim 0.85

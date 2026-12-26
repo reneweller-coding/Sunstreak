@@ -50,9 +50,9 @@ int main( int argc, char **argv )
         bool       ok = Audio::renderTest( options.m_audioTest, 22.0f );
         const auto dot = options.m_audioTest.rfind( '.' );
         const auto stem = options.m_audioTest.substr( 0, dot );
-        for ( int s = 0; s < StationCount; ++s )
+        for ( int s = 0; s < stationCount(); ++s )
             ok = Audio::renderTest( stem + "-station" + std::to_string( s ) + ".wav", 50.0f, s ) && ok;
-        ok = Audio::renderTest( stem + "-adaptive.wav", 40.0f, StationCount ) && ok;
+        ok = Audio::renderTest( stem + "-adaptive.wav", 40.0f, stationCount() ) && ok;
         ok = Audio::renderTest( stem + "-ambience.wav", 35.0f, -2 ) && ok;
         return ok ? 0 : 1;
     }

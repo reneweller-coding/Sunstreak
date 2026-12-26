@@ -1080,8 +1080,8 @@ bool Audio::renderTest( const std::string &path, float seconds, int station )
     const unsigned     frames = static_cast<unsigned>( seconds * SampleRate );
     std::vector<float> buf( static_cast<size_t>( frames ) * 2 );
     // Stations past the last one test the adaptive soundtrack: tension from 15 to 32 s, cues held for the beat.
-    const bool adaptive = station >= StationCount;
-    const int  style = std::max( 0, station ) % StationCount;
+    const bool adaptive = station >= stationCount();
+    const int  style = std::max( 0, station ) % stationCount();
     synth->m_music.request( 4711 + static_cast<uint64_t>( style ), style );
     const bool drive = station == -1;
     const bool ambience = station == -2;
@@ -1443,7 +1443,7 @@ void Audio::startMusic( uint64_t seed, int station )
 {
     if ( !m_ok ) return;
     m_musicOn = true;
-    m_fileMode = station >= StationCount && !m_files.empty();
+    m_fileMode = station >= stationCount() && !m_files.empty();
     if ( m_fileMode )
     {
         g_synth->m_musicCmd = 2;
@@ -1461,7 +1461,7 @@ void Audio::startMusic( uint64_t seed, int station )
     }
     if ( m_musicLoaded ) StopMusicStream( m_music );
     g_synth->m_musicSeed = seed;
-    g_synth->m_musicStation = std::clamp( station, 0, StationCount - 1 );
+    g_synth->m_musicStation = std::clamp( station, 0, stationCount() - 1 );
     g_synth->m_musicCmd = 1;
 }
 
@@ -1476,7 +1476,7 @@ void Audio::update()
 {
     if ( !m_musicLoaded ) return;
     UpdateMusicStream( m_music );
-    if ( m_musicOn && m_fileMode && !IsMusicStreamPlaying( m_music ) ) startMusic( 0, StationCount );
+    if ( m_musicOn && m_fileMode && !IsMusicStreamPlaying( m_music ) ) startMusic( 0, stationCount() );
 }
 
 }   // namespace sunstreak

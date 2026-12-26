@@ -7,6 +7,7 @@
 
 #include "Biome.h"
 
+#include <cstdint>
 #include <string_view>
 #include <vector>
 
@@ -25,6 +26,39 @@ int stationByName( std::string_view name );
  * @param[in,out] table  the places, their numbers (m_is) set
  */
 void applyRadio( std::vector<BiomeDef> &table );
+
+/**
+ * @brief Reads a line's stations: one key or several, blanks between them.
+ *
+ * @param[in]  text  e.g. "FLAMENCO GOA"
+ *
+ * @param[out] out   their numbers
+ *
+ * @return false if one is unknown or there is none
+ */
+bool parseRadioStations( std::string_view text, std::vector<int> &out );
+
+/**
+ * @brief One of several stations for a track: the first about half of the time, the others share the rest.
+ *
+ * @param[in] stations  at least one
+ *
+ * @param[in] seed      the track's
+ *
+ * @return a station
+ */
+int radioPick( const std::vector<int> &stations, uint64_t seed );
+
+/**
+ * @brief The station a place plays for a track.
+ *
+ * @param[in] place  the place
+ *
+ * @param[in] seed   the track's
+ *
+ * @return its station, one of its line's where radio.txt names several
+ */
+int placeStation( const BiomeDef &place, uint64_t seed );
 
 /**
  * @brief The lines of radio.txt that could not be read: a wrong WHERE or station.

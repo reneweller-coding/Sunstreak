@@ -1,0 +1,34 @@
+# Musette Filter: French filter house. A looped chord whose low-pass opens and shuts, a hollow bass, claps, and the
+# musette accordion with its reeds a little out of tune with each other.
+
+station MUSETTE | MUSETTE FILTER | EUROPE
+tempo 120 126
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 8 10"
+chords "0m 8 3 7"
+chords "0m7 5m7 7 0m"
+chords "5m 0m 7 0m"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare CLAP 0.9 "....9.......9..." "....9.......9.3."
+hat 0.8 "..8...8...8...8." "4.8.4.8.4.8.4.8."
+openhat 0.5 "..6...6...6...6."
+crash 0.8
+bass FM 1.0 36 "..r...o...r..ro." "r..r..o...r.f.o."
+arp PULSE 0.5 60 "0.1.2.3.2.1.0.1."
+pad STRINGS 0.6 48
+stab FILTER 0.75 60 "x-.x-.x-..x-.x-." "x--x--x-x--x--x-"
+synth SQUARE 0.8 72
+pump 0.6
+drive 0.3
+
+lead MUSETTE 60 0.30 0.2 1.0
+motif "x.x.x.x-x.x.x---"
+motif "x--x.x.x.x-..x.."
+motif "x.xxx.x-....x.x."
+hook "x..x..x.x..x...."
+
+reverb 0.22
+echo 0.14 3
+trim 1.0

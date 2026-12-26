@@ -1,0 +1,21 @@
+# Forro (baiao): the zabumba's syncope, the triangle without a break, accordion in the north-east's mode.
+
+station FORRO | FORRO DO SERTAO | AMERICA
+tempo 104 120
+metre 4 16
+order CLASSIC
+tune CLASSIC
+scale "0 2 4 6 7 9 10"
+scale "0 2 4 5 7 9 10"
+chords "0 0 0 0"
+chords "0 5 0 10"
+lead ACCORDION 69 0.14 0.15 1.0
+rhythm "x.xxx.x.xxx.x.x." "x..x..x-x..x..x-" "xxx.x.x.x-------"
+comp ACCORDION 57 0.030 -0.3 "...x..x....x..x." "..x...x...x...x."
+acousticbass UPRIGHT 0.26 "r..r....f..f...." "r..F....r..F...."
+perc Zabumba 0.38 0.0 "9..9....9..9...." "9..9..4.9..9..4."
+perc ZabumbaStick 0.14 0.15 "......8.......8." "..5...8...5...8."
+perc Triangle 0.10 0.45 "55o455o455o455o4" "54o454o454o454o4"
+reverb 0.22
+echo 0.06 3
+trim 1.85

@@ -9,7 +9,8 @@
  * instruments and an arrangement of 32 to 64 bars with fills, crashes and risers; the arrangement loops until the next
  * track. A request crossfades to a new track.
  *
- * The nineteen behind those are the musical manners of single regions; MusicRegions.h plays them.
+ * The stations behind those are the regions' own and the newer ones; data/stations/ describes them and
+ * MusicRegions.h plays them.
  *
  * Runs on the audio thread; nothing here allocates after the constructor.
  *
@@ -30,9 +31,11 @@ namespace sunstreak
 {
 
 constexpr int ClassicStations = 31;   ///< the stations of this file's kit
-constexpr int StationCount = 50;      ///< generated stations: those and the regional ones of MusicRegions.h
 
 class RegionBand;
+
+/** @brief The generated stations: these and those of data/stations/ (MusicRegions.cpp). @return how many */
+int stationCount();
 
 /** @name Stations with a region (the biomes' AUTO choice) */
 ///@{
@@ -63,7 +66,7 @@ constexpr int StationAfrobeat = 30;    ///< West Africa: Afrobeat, horns, organ,
 
 /**
  * @brief A station's name.
- * @param[in] station  0..StationCount-1
+ * @param[in] station  0..stationCount()-1
  * @return its name
  */
 const char *stationName( int station );
@@ -140,7 +143,7 @@ public:
      * @brief The band of the regional stations, for the tests.
      * @return it
      */
-    const RegionBand &regionBand() const { return *m_band; }
+    RegionBand &regionBand() { return *m_band; }
 
     /**
      * @brief Renders one stereo sample.

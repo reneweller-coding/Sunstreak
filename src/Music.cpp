@@ -877,7 +877,7 @@ float osc( float &ph, float f )
 
 const char *stationName( int station )
 {
-    const int s = std::clamp( station, 0, StationCount - 1 );
+    const int s = std::clamp( station, 0, stationCount() - 1 );
     return s < ClassicStations ? styles()[static_cast<size_t>( s )].m_name : regionStationName( s - ClassicStations );
 }
 
@@ -982,7 +982,7 @@ void MusicSynth::compose( Rng &r, int8_t *out, int rhythm, int low, int high )
 
 void MusicSynth::start( uint64_t seed, int station )
 {
-    m_station = std::clamp( station, 0, StationCount - 1 );
+    m_station = std::clamp( station, 0, ClassicStations + static_cast<int>( stationBankNow().m_stations.size() ) - 1 );
     if ( m_station >= ClassicStations )
     {
         m_band->start( seed, m_station - ClassicStations );
@@ -2086,6 +2086,7 @@ void MusicSynth::tick( float &l, float &r )
 
 void MusicSynth::tickBand( float &l, float &r )
 {
+    m_band->setMood( m_drive );
     const BandSample b = m_band->tick();
     m_beatNow = b.m_beat;
     // The tension's hats and alarm, on the sixteenths of the band's tempo.

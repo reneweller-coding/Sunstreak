@@ -201,7 +201,7 @@ bool loadSettings( Settings &settings )
             else if ( key == "speed_blur" )
                 settings.m_speedBlur = val == "1";
             else if ( key == "radio" )
-                settings.m_station = std::clamp( std::stoi( val ), -1, 64 );
+                settings.m_station = std::clamp( std::stoi( val ), -1, 100000 );
             else if ( key == "stations" )
                 stations = std::stoi( val );
             else if ( key == "difficulty" )
@@ -274,8 +274,9 @@ bool loadSettings( Settings &settings )
             // A broken value keeps its default.
         }
     }
-    if ( stations != StationCount && settings.m_station >= stations )
-        settings.m_station = StationCount;   // my music stays my music
+    if ( stations != stationCount() && settings.m_station >= stations )
+        settings.m_station = stationCount();   // my music stays my music
+    settings.m_station = std::min( settings.m_station, stationCount() );
     return true;
 }
 
@@ -296,7 +297,7 @@ bool saveSettings( const Settings &settings )
     out << "camera=" << settings.m_camera << "\n";
     out << "speed_blur=" << ( settings.m_speedBlur ? 1 : 0 ) << "\n";
     out << "radio=" << settings.m_station << "\n";
-    out << "stations=" << StationCount << "\n";
+    out << "stations=" << stationCount() << "\n";
     out << "difficulty=" << settings.m_difficulty << "\n";
     out << "shadows=" << ( settings.m_shadows ? 1 : 0 ) << "\n";
     out << "fps_limit=" << settings.m_fpsLimit << "\n";

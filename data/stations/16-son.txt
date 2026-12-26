@@ -1,0 +1,27 @@
+# Cuban son and salsa: the son clave over two bars, the bass ahead of the beat (tumbao), piano montuno, tres,
+# conga and bell, two trumpets.
+
+station SON | SON Y CLAVE | AMERICA
+tempo 172 192
+metre 4 16
+order CLASSIC
+tune CLASSIC
+scale "0 2 3 5 7 9 10"
+scale "0 2 4 5 7 9 11"
+chords "0m 5 7 5"
+chords "0m 7 7 0m"
+chords "0 5 7 5"
+lead TRUMPET 67 0.085 0.15 1.0
+second TRUMPET THIRDS 0.055
+rhythm "x..x..x...x.x..." "..x.x..x..x-...." "x.x.x..x..x-----"
+comp PIANO 64 0.075 -0.3 "0.4.12.4.12.4.12.12.4.1.2.4.1.2." "x.0.4.1.0.2.4.0..2.4.1.0.2.4.1.."
+comp2 TRES 67 0.065 0.4 "2..1..0...2.1..." "0.2..1.2..0.2..."
+acousticbass UPRIGHT 0.34 "......F-----n---" "r.....F-----n---"
+perc CongaLow 0.24 -0.15 "..............88" "......3.......88"
+perc CongaHigh 0.16 -0.25 "3.3.833.3.3.83.." "3.3.83..3.3.83.."
+perc Clave 0.13 0.5 "9.....9.....9.......9...9......." "9.....9.......9.....9...9......."
+perc Cowbell 0.09 0.3 "9...5.5.9...5.5." "9.5.6.559.5.6.55"
+perc Shaker 0.09 0.6 "7.557.557.557.55" "7555755575557555"
+reverb 0.2
+echo 0.05 3
+trim 2.66

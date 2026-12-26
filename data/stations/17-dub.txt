@@ -1,0 +1,37 @@
+# Dub Harbour: dub techno in steppers time. A soft bass drum on every beat, a sub bass that sings, short organ chords
+# thrown into long echoes, a melodica far out over the water, a rim on three.
+
+station REGGAE | DUB HARBOUR | AMERICA
+tempo 140 148
+metre 4 16
+swing 0.08
+order CLUB
+scale "0 2 3 5 7 9 10"
+chords "0m 0m 5 5"
+chords "0m 10 0m 10"
+bars_per_chord 1
+
+kick SOFT 1.0 "9...9...9...9..."
+snare RIM 0.8 "........9......." "........9.....4."
+hat 0.6 "4.7.4.7.4.7.4.7." "4.7.437.4.7.437."
+openhat 0.4 "..............6."
+crash 0.5
+bass SUB 1.0 36 "r--.r.t-..f-....r--...t.r.f-o-.." "r.r...f-t-r-....r.r...o-f-t....."
+arp PLUCK 0.8 60 "0...........2..." "..........1....."
+pad SAW 1.0 48 "x...x...x...x..."
+stab BRASS 1.0 60 "....x.......x..." "....x.......x.x."
+synth WHISTLE 0.7 72
+pump 0.45
+vinyl 0.15
+drive 0.2
+
+lead MELODICA 60 0.32
+motif "....x.x-..x-----"
+motif "..x-x-----x-----"
+motif "x-----x-x.x-----"
+hook "x..x..x-----x---"
+perc CongaHigh 0.35 -0.5 "..........4...4." "......3.......4."
+
+reverb 0.32
+echo 0.55 3
+trim 1.0

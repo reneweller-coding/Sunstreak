@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Season.h"
+#include "StationData.h"
 #include "Climate.h"
 #include "Game.h"
 #include "Sled.h"
@@ -184,7 +185,7 @@ const char *Game::settingLabel( SettingE item ) const
                                     "SEASONS",        "POLICE",     "SPEED BUMPS",   "STEER ASSIST", "BRAKE ASSIST", "DRIFT",
                                     "ONCOMING TRAFFIC", "PEDESTRIANS", "GUIDE",      "STICKERS",     "COLOUR BLIND",
                                     "TEXT SIZE",      "GEARS",      "SPEEDOMETER",   "CAMERA",       "SPEED BLUR",
-                                    "VIBRATION",      "MUSIC",      "EFFECTS",       "RADIO",        "LANGUAGE",
+                                    "VIBRATION",      "MUSIC",      "EFFECTS",       "RADIO",        "RADIO AREA",   "LANGUAGE",
                                     "RESET SETTINGS",
                                     "ERASE PROGRESS", "BACK" };
     return labels[static_cast<int>( item )];
@@ -266,7 +267,16 @@ std::string Game::settingValue( SettingE item ) const
     case SettingE::VIBRATION: return m_settings.m_vibration ? "ON" : "OFF";
     case SettingE::MUSIC: return bar( m_settings.m_musicVolume );
     case SettingE::EFFECTS: return bar( m_settings.m_sfxVolume );
-    case SettingE::RADIO: return radioName();
+    case SettingE::RADIO:
+    {   // The station's line shows its area too.
+        const int s = m_settings.m_station;
+        return s < 0 || s >= stationCount() ? radioName() : radioName() + "  -  " + radioAreaName( stationArea( s ) );
+    }
+    case SettingE::RADIO_AREA:
+    {
+        const int s = m_settings.m_station;
+        return s < 0 || s >= stationCount() ? std::string( "-" ) : std::string( radioAreaName( stationArea( s ) ) );
+    }
     case SettingE::LANGUAGE:
     {
         for ( const lang::Language &l : lang::languages() )
@@ -400,14 +410,18 @@ void Game::changeSetting( SettingE item, int dir )
     }
     case SettingE::RADIO:
     {
-        const int last = m_audio.hasFileMusic() ? StationCount : StationCount - 1;
+        const int last = m_audio.hasFileMusic() ? stationCount() : stationCount() - 1;
         int       s = m_settings.m_station + dir;
         if ( s > last ) s = -1;
         if ( s < -1 ) s = last;
         m_settings.m_station = s;
-        playMusic( hash64( m_trackSeed + 101 ), wantedStation() );
+        playMusic( hash64( m_trackSeed + 101 ), wantedStation( hash64( m_trackSeed + 101 ) ) );
         break;
     }
+    case SettingE::RADIO_AREA:
+        m_settings.m_station = areaJump( m_settings.m_station, dir );
+        playMusic( hash64( m_trackSeed + 101 ), wantedStation( hash64( m_trackSeed + 101 ) ) );
+        break;
     default: break;
     }
 }
@@ -1000,7 +1014,10 @@ void Game::menus( const MenuInput &m )
                 m_stateTime = 0.0f;
             }
             else if ( item == "NEXT SONG" )
-                playMusic( hash64( m_trackSeed + 31 ), m_playingStation );
+                {
+                const uint64_t next = hash64( m_trackSeed + 31 );
+                playMusic( next, m_settings.m_station < 0 ? wantedStation( next ) : m_playingStation );
+            }
             else if ( item == "SETTINGS" )
             {
                 m_settingsReturn = StateE::PAUSED;

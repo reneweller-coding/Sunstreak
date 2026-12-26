@@ -1,0 +1,25 @@
+# Ethiopian jazz: a swung six, an ostinato in the bass, organ, saxophone; the qenet of five tones.
+
+station ETHIOPIA | ADDIS GROOVE | AFRICA
+tempo 90 106
+metre 6 12
+swing 0.06
+order CLASSIC
+tune CLASSIC
+scale "0 2 3 7 8"
+scale "0 4 5 7 11"
+scale "0 1 5 7 8"
+chords "0p 0p 0p 0p"
+chords "0p 0p 5p 0p"
+lead SAX 62 0.13 0.3 1.0
+second TRUMPET THIRDS 0.045
+rhythm "x---x-x-x---" "..x.x.x---.." "x-x-x-x-----"
+comp ORGAN 57 0.030 -0.35 "x---..x--..." "..x...x...x."
+comp2 CLEAN 57 0.060 0.4 "..0.2...1.2." "0..2..1..4.."
+acousticbass UPRIGHT 0.34 "r..F..o..F.." "r....rF.o.F."
+perc Kick 0.30 0.0 "9.....6....." "9....6......"
+perc Rim 0.15 0.1 "...6.....6.." "...6....6..4"
+perc Hat 0.11 0.35 "7.47.47.47.4" "749749749749"
+reverb 0.35
+echo 0.15 3
+trim 2.15

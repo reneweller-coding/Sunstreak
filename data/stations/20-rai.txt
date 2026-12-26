@@ -1,0 +1,24 @@
+# Rai: derbouka and drum machine, a synthesiser that bends its notes over pads and a synth bass.
+
+station RAI | RAI CORNICHE | AFRICA
+tempo 96 110
+metre 4 16
+order CLASSIC
+tune CLASSIC
+scale "0 1 4 5 7 8 10"
+scale "0 2 3 5 7 8 10"
+chords "0 0 10m 0"
+chords "0m 10 8 10"
+lead SYNTH 67 0.10 0.45 2.0
+second KAVAL ANSWER 0.09
+rhythm "x-xxx-..x-x.x-.." "..xxx.xxx---...." "x.x.xxx.x-------"
+comp ORGAN 55 0.024 -0.35 "x.....x.....x..." "..x...x...x...x."
+comp2 NYLON 62 0.070 0.4 "0.2.1.2.0.2.4.2." "0..1..2.0..1..2."
+acousticbass SYNBASS 0.26 "r..r..r.r..r..o." "r.....r.r.F...r."
+perc Kick 0.36 0.0 "9......6..9....." "9.....6.9......."
+perc Palmas 0.24 0.1 "....8.......8..." "....8.......8..5"
+perc TombakRim 0.16 -0.35 "..55..5...55.555" "...5.55....5.55."
+perc TombakLow 0.22 -0.2 "9.....7.9..7...." "9..7......7....."
+reverb 0.3
+echo 0.25 3
+trim 2.29

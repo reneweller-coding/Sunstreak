@@ -1,11 +1,14 @@
 # Which places play which station in AUTO, where it is another than their country's (countries.txt) or their genre:
 #
-#   WHERE | STATION
+#   WHERE | STATION [STATION ...]
+#
+# Several stations: AUTO changes between them from track to track, the first about half of the time.
 #
 # WHERE as data/README.txt says (place, region, country). The most particular line wins, of equals the later one. A line
 # holds in towns as in the country; motorways keep their genre. STATION is one of the names of countries.txt's radio
 # column: FLAMENCO, BHANGRA, ZYDECO, BLUEGRASS, ALPINE, TARANTELLA, SON, REGGAE, CUMBIA, FORRO, RAI, ANATOLIA, PERSIA,
-# GUZHENG, ETHIOPIA, SOUKOUS, MBALAX, SLACKKEY, REBETIKO, or one of the older ones.
+# GUZHENG, ETHIOPIA, SOUKOUS, MBALAX, SLACKKEY, REBETIKO, the key of any other station of data/stations/, or one of
+# the older ones.
 
 # Flamenco: Andalusia and Extremadura.
 region:SPAIN/ANDALUSIA | FLAMENCO
@@ -198,3 +201,8 @@ region:MEXICO/TAMAULIPAS | POLKA
 
 # The taarab coast.
 region:TANZANIA/ZANZIBAR | DESERT
+
+# The newer stations (data/stations/). A line added later for a smaller part of these lands wins.
+country:FRANCE | MUSETTE
+country:SOUTH AFRICA, BOTSWANA, NAMIBIA, ESWATINI, LESOTHO, ZIMBABWE | AMAPIANO
+region:INDIA/GOA | GOA

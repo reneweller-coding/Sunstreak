@@ -6,6 +6,7 @@
 #include "RadioPlaces.h"
 
 #include "Data.h"
+#include "Rng.h"
 #include "Where.h"
 
 #include <string>
@@ -20,13 +21,15 @@ namespace
 struct RadioLine
 {
     Where m_where;          ///< the places
-    int   m_station = -1;   ///< their station
+    int   m_station = -1;   ///< their station, the first where there are several
+    int   m_mix = -1;       ///< the list in m_mixes where there are several
 };
 
 /** @brief The file read. */
 struct RadioData
 {
     std::vector<RadioLine> m_lines;        ///< in order
+    std::vector<std::vector<int>> m_mixes;   ///< the lines that name several stations
     int                    m_errors = 0;   ///< lines left out
 };
 
@@ -46,11 +49,17 @@ const RadioData &radio()
             {
                 const std::vector<std::string> parts = splitLine( line, '|' );
                 RadioLine                      read;
-                if ( parts.size() == 2 ) read.m_station = stationByName( parts[1] );
+                std::vector<int>               stations;
+                if ( parts.size() == 2 && parseRadioStations( parts[1], stations ) ) read.m_station = stations[0];
                 if ( read.m_station < 0 || !parseWhere( parts[0], read.m_where, "radio.txt", line ) )
                 {
                     ++out.m_errors;
                     continue;
+                }
+                if ( stations.size() > 1 )
+                {
+                    read.m_mix = static_cast<int>( out.m_mixes.size() );
+                    out.m_mixes.push_back( std::move( stations ) );
                 }
                 out.m_lines.push_back( std::move( read ) );
             }
@@ -73,8 +82,35 @@ void applyRadio( std::vector<BiomeDef> &table )
             if ( rank == 0 || rank < best ) continue;
             best = rank;
             d.m_station = line.m_station;
+            d.m_radioMix = line.m_mix;
         }
     }
+}
+
+bool parseRadioStations( std::string_view text, std::vector<int> &out )
+{
+    out.clear();
+    for ( const std::string &word : splitLine( std::string( text ), ' ' ) )
+    {
+        const int station = stationByName( word );
+        if ( station < 0 ) return false;
+        out.push_back( station );
+    }
+    return !out.empty();
+}
+
+int radioPick( const std::vector<int> &stations, uint64_t seed )
+{
+    const uint64_t h = hash64( seed * 0x9E37ull + 11 );
+    if ( stations.size() < 2 || h % 100 < 50 ) return stations[0];
+    return stations[1 + ( h >> 8 ) % ( stations.size() - 1 )];
+}
+
+int placeStation( const BiomeDef &place, uint64_t seed )
+{
+    const RadioData &data = radio();
+    const bool       mixed = place.m_radioMix >= 0 && place.m_radioMix < static_cast<int>( data.m_mixes.size() );
+    return mixed ? radioPick( data.m_mixes[static_cast<size_t>( place.m_radioMix )], seed ) : place.m_station;
 }
 
 int radioErrors()

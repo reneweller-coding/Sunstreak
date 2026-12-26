@@ -60,6 +60,7 @@
 #include "Records.h"
 #include "RadioPlaces.h"
 #include "MusicRegions.h"
+#include "StationData.h"
 #include "Music.h"
 #include "Relief.h"
 #include "Regions.h"
@@ -456,6 +457,9 @@ int printBakeHashes()
     return 0;
 }
 
+// "--station", in StationTool.cpp, where it is documented.
+int stationTool( int argc, char **argv );
+
 /**
  * @brief Renders 30 s of every regional station and of five others into WAV files, two seeds each, without any sound
  *        device, and prints what each station costs to render.
@@ -468,7 +472,7 @@ int writeRadio( const char *folder )
     std::filesystem::create_directories( folder );
     const int picked[] = { 0, 10, 13, 19, 25 };
     bool      ok = true;
-    for ( int station = 0; station < StationCount; ++station )
+    for ( int station = 0; station < stationCount(); ++station )
     {
         const bool wanted = station >= ClassicStations ||
                             std::find( std::begin( picked ), std::end( picked ), station ) != std::end( picked );
@@ -494,7 +498,7 @@ int writeRadio( const char *folder )
         }
     }
     // How many of the tunes' notes left the scale.
-    for ( int station = ClassicStations; station < StationCount; ++station )
+    for ( int station = ClassicStations; station < stationCount(); ++station )
     {
         auto synth = std::make_unique<MusicSynth>();
         synth->request( 4711 + static_cast<uint64_t>( station ), station );
@@ -1360,6 +1364,7 @@ int main( int argc, char **argv )
     if ( argc == 3 && std::strcmp( argv[1], "--regions-report" ) == 0 ) return writeRegionReport( argv[2] ) ? 0 : 1;
     if ( argc > 2 && std::strcmp( argv[1], "--bake-report" ) == 0 ) return bakeReport( argc - 2, argv + 2 );
     if ( argc == 3 && std::strcmp( argv[1], "--radio" ) == 0 ) return writeRadio( argv[2] );
+    if ( argc > 1 && std::strcmp( argv[1], "--station" ) == 0 ) return stationTool( argc - 2, argv + 2 );
     if ( argc == 2 && std::strcmp( argv[1], "--lang-report" ) == 0 )
     {   // What the tables lack or have wrong (after new texts came in).
         int n = 0;
@@ -1662,7 +1667,7 @@ int main( int argc, char **argv )
         for ( int b = 0; b < biomeCount(); ++b )
         {
             const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
-            ok = ok && d.m_name && d.m_lanes >= 2 && d.m_lanes <= 4 && d.m_station >= 0 && d.m_station < StationCount &&
+            ok = ok && d.m_name && d.m_lanes >= 2 && d.m_lanes <= 4 && d.m_station >= 0 && d.m_station < stationCount() &&
                  d.m_grip > 0.5f && d.m_env.m_fogDensity > 0.0f && !d.m_props.empty();
         }
         check( ok, "all biomes defined" );
@@ -2881,11 +2886,49 @@ int main( int argc, char **argv )
                    "one notation says where, the most particular word ranks" );
         }
         {   // The radio: every station sounds, every line of data/radio.txt names places that are and a station that is.
-            check( regionPatternErrors() == 0, "the regional stations' patterns are whole bars" );
+            for ( const std::string &e : stationBank().m_errors ) std::printf( "      %s\n", e.c_str() );
+            check( stationBank().m_errors.empty() && stationBank().m_stations.size() >= 22, "data/stations/ reads without errors" );
+            const StationBank odd = parseStations( { "station A | B | EUROPE\nscale \"0 4 7\"\nchords \"0\"\nkick HOUSE 1 \"9...\"\n"
+                                                     "arp PLUCK 1 60 \"0.0.0.0.0.0.0.0.\"\nbass NOPE 1 36 \"r...............\"\nwhat 1\n" } );
+            check( odd.m_stations.size() == 1 && odd.m_errors.size() == 3, "a wrong line of a station is noted and left out" );
             check( radioErrors() == 0 && radioLineCount() >= 120, "data/radio.txt reads without errors" );
+            std::vector<int> mix;
+            const bool       mixed = parseRadioStations( "FLAMENCO  GOA SON", mix );
+            int              firsts = 0, seconds = 0, thirds = 0;
+            for ( int k = 0; mixed && k < 3000; ++k )
+            {
+                const int s = radioPick( mix, static_cast<uint64_t>( k ) );
+                firsts += s == mix[0];
+                seconds += s == mix[1];
+                thirds += s == mix[2];
+            }
+            check( mixed && mix.size() == 3 && firsts > 1350 && firsts < 1650 && seconds > 600 && thirds > 600 &&
+                       !parseRadioStations( "FLAMENCO NOPE", mix ) && radioPick( { 7 }, 5 ) == 7,
+                   "a line of the radio may name several stations" );
+            const StationBank copy = parseStations( { "station A | B | EUROPE\nscale \"0 4 7\"\nchords \"0\"\nkick HOUSE 1 \"9...9...9...9...\"\n"
+                                                      "motif \"x...x...x...x...\"\nhook \"x.......x.......\"\narp PLUCK 0.5 60 \"0.1.2.3.2.1.0.1.\"\n"
+                                                      "station C | D | ASIA\nlike A\nkick NINE 1 \"9.......9.......\"\nmotif \"x.x.....x.......\"\n"
+                                                      "hook \"x..x....x.......\"\nstation E | F | ASIA\nlike A\n" } );
+            check( copy.m_stations.size() == 2 && copy.m_errors.size() == 1 && copy.m_stations[1].m_motifs.size() == 1 &&
+                       copy.m_stations[1].m_area == AreaE::ASIA && copy.m_stations[1].m_machine[0].m_type == static_cast<int>( KickE::NINE ),
+                   "a station may start from another, with tunes and patterns of its own" );
+            const StationBank still = parseStations( { "station A | B | EUROPE\nscale \"0 4 7\"\nchords \"0\"\n"
+                                                       "kick HOUSE 1 \"9...9...9...9...\"\n" } );
+            check( still.m_stations.empty() && still.m_errors.size() == 1, "a station without a motor is refused" );
+            {   // What 160 stations cost at the start: the files read as often as it takes, the parsing timed.
+                std::vector<std::string> texts;
+                for ( const std::string &name : dataNames( "stations/" ) )
+                    if ( name != "stations/README.txt" ) texts.push_back( dataText( name ) );
+                const auto        from = std::chrono::steady_clock::now();
+                const StationBank lot = parseStations( texts );
+                const double      ms = std::chrono::duration<double, std::milli>( std::chrono::steady_clock::now() - from ).count() *
+                                  160.0 / static_cast<double>( std::max<size_t>( 1, lot.m_stations.size() ) );
+                std::printf( "stations: 160 would be read in %.1f ms\n", ms );
+                check( ms < 25.0, "the stations are read quickly" );
+            }
             std::set<std::string> names;
             bool                  sound = true;
-            for ( int station = 0; station < StationCount; ++station )
+            for ( int station = 0; station < stationCount(); ++station )
             {
                 names.insert( stationName( station ) );
                 // The classic ones may begin with a silent bar or two: of them three seconds, for clipping and NaN only.
@@ -2906,12 +2949,12 @@ int main( int argc, char **argv )
                 if ( !fine ) std::printf( "      %s: peak %.2f\n", stationName( station ), peak );
                 sound = sound && fine;
             }
-            check( sound && names.size() == StationCount, "every station plays without clipping or a NaN" );
+            check( sound && static_cast<int>( names.size() ) == stationCount(), "every station plays without clipping or a NaN" );
             auto plays = []( const char *place, const char *station )
             { return biomeDef( static_cast<BiomeE>( biomeId( place ) ) ).m_station == stationByName( station ); };
             check( plays( "SEVILLE", "FLAMENCO" ) && plays( "NEW_ORLEANS", "ZYDECO" ) && plays( "KINGSTON", "REGGAE" ) &&
                        plays( "MUNICH", "ALPINE" ) && plays( "VIENNA", "SCHLAGER" ) && plays( "AMRITSAR", "BHANGRA" ) &&
-                       stationByName( "REBETIKO" ) == StationCount - 1,
+                       stationByName( "REBETIKO" ) == ClassicStations + 18,
                    "places play the music of their region" );
         }
         {   // The command line: a switch the game does not know is noted, so that it ends instead of opening its window.
@@ -4913,8 +4956,16 @@ int main( int argc, char **argv )
                 return settings.m_station;
             };
             const int mine = radio( "radio=31\nstations=31" ), last = radio( "radio=30\nstations=31" ),
-                      fresh = radio( "radio=31\nstations=50" );
-            check( mine == StationCount && last == 30 && fresh == 31, "the radio of an old settings file" );
+                      fresh = radio( "radio=31\nstations=50" ), music = radio( "radio=50\nstations=50" );
+            check( mine == stationCount() && last == 30 && fresh == 31 && music == stationCount(), "the radio of an old settings file" );
+            bool jumps = true;
+            for ( int station = 0, k = 0; k < static_cast<int>( AreaE::COUNT ); ++k )
+            {
+                const int next = areaJump( station, 1 );
+                jumps = jumps && stationArea( next ) != stationArea( station );
+                station = next;
+            }
+            check( jumps && areaJump( -1, 1 ) == 0, "the radio jumps from area to area" );
             set( kept );
             std::error_code ec;
             std::filesystem::remove_all( dir, ec );

@@ -18,6 +18,7 @@
 #include "Where.h"
 #include "Music.h"
 #include "RadioPlaces.h"
+#include "StationData.h"
 #include "Peaks.h"
 #include "Rng.h"
 #include "WorldBuilder.h"
@@ -743,13 +744,7 @@ const std::pair<const char *, int> StationNames[] = {
     { "GAMELAN", StationGamelan },   { "OUTBACK", StationOutback },  { "STEPPE", StationSteppe },
     { "NORDIC", StationNordic },     { "ROUTE66", StationRoute66 },  { "LOFI", StationLofi },
     { "KPOP", StationKpop },         { "FADO", StationFado },        { "SCHLAGER", StationSchlager },
-    { "POLKA", StationPolka },       { "AFROBEAT", StationAfrobeat }, { "FLAMENCO", 31 },
-    { "BHANGRA", 32 },               { "ZYDECO", 33 },               { "BLUEGRASS", 34 },
-    { "ALPINE", 35 },                { "TARANTELLA", 36 },           { "SON", 37 },
-    { "REGGAE", 38 },                { "CUMBIA", 39 },               { "FORRO", 40 },
-    { "RAI", 41 },                   { "ANATOLIA", 42 },             { "PERSIA", 43 },
-    { "GUZHENG", 44 },               { "ETHIOPIA", 45 },             { "SOUKOUS", 46 },
-    { "MBALAX", 47 },                { "SLACKKEY", 48 },             { "REBETIKO", 49 }
+    { "POLKA", StationPolka },       { "AFROBEAT", StationAfrobeat },
 };
 
 /**
@@ -1297,8 +1292,7 @@ const std::vector<CountryInfo> &countries()
                 c.m_chevrons = static_cast<uint8_t>( std::max( 0, indexOf( chevrons, std::size( chevrons ), p[5] ) ) );
                 c.m_townSign = static_cast<uint8_t>( std::max( 0, indexOf( towns, std::size( towns ), p[6] ) ) );
                 c.m_station = -1;
-                for ( const auto &[name, station] : StationNames )
-                    if ( p[7] == name ) c.m_station = station;
+                c.m_station = stationByName( p[7] );
                 c.m_flag = keep( p[8] );
                 c.m_land = keep( p.size() > 9 && !p[9].empty() ? p[9] : p[0] );
                 if ( fleet < 0 ) ++g_errors;
@@ -2106,6 +2100,10 @@ int stationByName( std::string_view name )
 {
     for ( const auto &[known, station] : StationNames )
         if ( name == known ) return station;
+    // The stations of data/stations/ stand behind, in the order of their files.
+    const std::vector<StationDef> &more = stationBank().m_stations;
+    for ( size_t i = 0; i < more.size(); ++i )
+        if ( name == more[i].m_key ) return ClassicStations + static_cast<int>( i );
     return -1;
 }
 

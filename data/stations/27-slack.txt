@@ -1,0 +1,22 @@
+# Hawaiian slack key: a thumb that alternates, fingers above, a steel guitar that slides; a gourd drum softly.
+
+station SLACKKEY | SLACK KEY SHORE | OCEANIA
+tempo 78 92
+metre 4 16
+swing 0.14
+order CLASSIC
+tune CLASSIC
+scale "0 2 4 5 7 9 11"
+chords "0 5 7 0"
+chords "0 0 5 5 7 7 0 0"
+lead SLACK 67 0.15 0.3 2.0
+second HAWAII_STEEL ANSWER 0.11
+rhythm "x..xx.x.x-..x.x." "..x.x.x.x--.x.x-" "x.x.x--.x-------"
+comp SLACK 55 0.11 -0.3 "..2...4.1.2...5." "..1.4...2...1.4."
+comp2 NYLON 62 0.040 0.4 "....D.U.....D.U." "..D.U.DU..D.U.DU"
+acousticbass UPRIGHT 0.30 "r...f...r...f..." "r...f...r...F.l."
+perc Gourd 0.18 0.0 "9.....6.9......." "9.......9.....6."
+perc Brush 0.07 0.2 "....6.......6..." "....6..4....6..."
+reverb 0.35
+echo 0.18 3
+trim 3.85

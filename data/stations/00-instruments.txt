@@ -1,0 +1,80 @@
+# The instruments and drums of the regional stations (data/stations/README.txt).
+# inst NAME KIND level bright decay extra tremolo
+inst NYLON         PLUCKED    1.00  0.55    0.9962  0.00   0.0
+inst STEEL         PLUCKED    0.80  0.80    0.9970  0.05   0.0
+inst CLEAN         PLUCKED    0.85  0.65    0.9975  0.18   0.0
+inst BANJO         PLUCKED    0.75  0.95    0.9925  0.10   0.0
+inst TUMBI         PLUCKED    0.90  1.00    0.9940  0.30   0.0
+inst MANDOLIN      PLUCKED    0.75  0.85    0.9950  0.20   0.070
+inst SAZ           PLUCKED    0.75  0.90    0.9965  0.22   0.085
+inst SANTUR        PLUCKED    0.70  0.75    0.9983  0.28   0.095
+inst ZHENG         PLUCKED    0.85  0.85    0.9986  0.08   0.0
+inst ZITHER        PLUCKED    0.70  0.90    0.9984  0.15   0.0
+inst BOUZOUKI      PLUCKED    0.80  0.88    0.9970  0.20   0.090
+inst TRES          PLUCKED    0.80  0.80    0.9955  0.35   0.0
+inst SLACK         PLUCKED    0.95  0.45    0.9988  0.06   0.0
+inst PIANO         PIANO      0.55  4000.0  2.0     0.0    0.0
+inst BALAFON       MALLET     0.70  4000.0  2.0     0.0    0.0
+inst ACCORDION     REEDS      0.55  2600.0  25.0    0.0060 0.0
+inst MELODICA      REEDS      0.55  1900.0  35.0    0.0015 0.0
+inst FIDDLE        BOWED      0.65  3200.0  45.0    0.45   0.0
+inst ERHU          BOWED      0.70  1400.0  70.0    0.90   0.0
+inst TRUMPET       BRASS      0.55  4200.0  25.0    0.003  0.0
+inst FLUGEL        BRASS      0.70  1900.0  45.0    0.002  0.0
+inst SAX           SAXO       0.65  2100.0  35.0    0.35   0.0
+inst KAVAL         FLUTE      0.75  2000.0  60.0    0.0    0.0
+inst ORGAN         ORGAN      0.45  3000.0  15.0    0.0    0.0
+inst SYNTH         SYNTH      0.50  3300.0  8.0     0.004  0.0
+inst HAWAII_STEEL  SLIDE      0.55  2500.0  30.0    0.0    0.0
+inst TUBA          TUBA       0.90  500.0   20.0    0.0    0.0
+inst UPRIGHT       UPRIGHT    0.95  700.0   2.0     0.0    0.0
+inst SUB           SUB        0.90  200.0   4.0     0.0    0.0
+inst SYNBASS       SYNBASS    0.75  900.0   2.0     0.0    0.0
+inst DRONE         DRONE      0.55  900.0   400.0   0.004  0.0
+
+# drum NAME KIND pitch bend decay tone noiseHz noise noiseDecay
+drum Cajon         SKIN    90     0.6    14     1.0    1800   0.4    45    
+drum CajonSlap     SKIN    250    0.2    30     0.4    2600   1.6    30    
+drum Palmas        CLAP    0      0      0      0      1700   2.2    55    
+drum PalmasSoft    CLAP    0      0      0      0      900    1.6    70    
+drum Dhol          SKIN    75     0.9    9      1.0    500    0.6    50    
+drum DholStick     SKIN    340    0.15   26     0.5    3200   1.3    55    
+drum Kick          SKIN    52     2.2    9      1.0    3000   0.1    200   
+drum Snare         SKIN    190    0.2    24     0.5    1900   1.4    18    
+drum Rim           WOOD    820    0      70     0.6    1800   1.2    90    
+drum Clave         WOOD    2350   0      55     0.9    3000   0.1    200   
+drum Block         WOOD    900    0      45     0.9    2000   0.2    150   
+drum Hat           SHAKE   0      0      0      0      8000   0.8    70    
+drum Shaker        SHAKE   0      0      0      0      5200   0.9    35    
+drum Brush         SHAKE   0      0      0      0      2600   0.9    18    
+drum Rubboard      SCRAPE  0      120    0      0      4200   2.2    26    
+drum Scraper       SCRAPE  0      75     0      0      3000   2.2    17    
+drum Triangle      METAL   1760   0      24     0.5    0      0      0     
+drum Cowbell       METAL   560    0      18     0.6    0      0      0     
+drum Jingles       SHAKE   0      0      0      0      7000   1.0    22    
+drum FrameDrum     SKIN    110    0.5    16     1.0    1200   0.6    40    
+drum CongaLow      SKIN    190    0.25   16     1.0    1500   0.3    80    
+drum CongaHigh     SKIN    330    0.15   28     0.8    2400   0.8    80    
+drum Davul         SKIN    68     0.7    7      1.0    400    0.7    30    
+drum Switch        WOOD    500    0      90     0.2    3600   1.8    60    
+drum TombakLow     SKIN    115    0.3    13     1.0    700    0.4    60    
+drum TombakRim     SKIN    520    0.1    45     0.6    3000   1.0    70    
+drum Sabar         SKIN    260    0.35   22     0.8    2200   1.5    45    
+drum SabarLow      SKIN    100    0.5    12     1.0    900    0.4    50    
+drum Talking       SKIN    170    -0.45  11     1.0    1800   0.3    80    
+drum Gourd         SKIN    130    0.2    14     1.0    500    0.5    50    
+drum Zabumba       SKIN    80     0.5    9      1.0    800    0.3    60    
+drum ZabumbaStick  SKIN    300    0.1    40     0.4    3500   1.4    70    
+
+# Instruments of the newer stations.
+inst MUSETTE       REEDS      0.55  3000.0  20.0    0.016  0.0      # three reeds out of tune with each other
+inst KALIMBA       MALLET     0.75  4000.0  2.0     0.0    0.0      # thumb piano
+inst SITAR         PLUCKED    0.75  0.95    0.9984  0.40   0.0
+inst DUDUK         DOUBLEREED 0.80  1100.0  90.0    0.0    0.0
+inst MONOCHORD     MONOCHORD  0.85  0.60    0.9986  2.50   0.0      # extra: how far it bends (semitones)
+inst KHAEN         MOUTHORGAN 0.55  2400.0  40.0    0.004  0.0
+inst GONG          GONG       0.80  4000.0  2.0     0.0    0.0
+inst GLASS         GLASS      0.70  6000.0  2.0     0.0    0.0
+inst UKULELE       PLUCKED    0.85  0.70    0.9940  0.08   0.0
+inst LUTEBASS      LUTEBASS   0.80  0.45    0.9975  0.0    0.0
+inst HISS          HISS       0.60  2600.0  600.0   0.0    0.0
