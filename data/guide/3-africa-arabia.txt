@@ -3,7 +3,7 @@
 ALGIERS | White houses climb from the bay, and the old Casbah is a knot of stairways and narrow lanes.
 AURES | Chaoui villagers built stone and mud houses on the cliffs of Ghoufi, high above palm gardens.
 SAOURA | A chain of palm oases follows a mostly dry river along the edge of a great sea of dunes.
-MZAB | Five old hill towns, each crowned by a minaret, share the water of palm groves in a rocky valley.
+MZAB | Five old walled hill towns, each crowned by a minaret, rise above palm groves in a rocky valley.
 TASSILI | Thousands of rock paintings and engravings show cattle herds from a time when this desert was green.
 ORAN | Rai music grew up in the cafes and cabarets of this Mediterranean port.
 HOGGAR | Black volcanic peaks rise from the Sahara here, and Tuareg camel herders know the wells between them.
@@ -76,7 +76,7 @@ OUADDAI | The sultans of Wadai once ruled from here, on caravan routes that cros
 ZAKOUMA | Elephants, buffalo and clouds of red-billed queleas crowd the waterholes in the dry season.
 TIBESTI | Volcanoes rise in the middle of the Sahara here, among them Emi Koussi, the desert's highest peak.
 # COMOROS
-KARTHALA | The island is built by Karthala, an active volcano, and its air carries cloves and ylang-ylang.
+KARTHALA | Karthala, an active volcano, looms over this island, where the air smells of cloves and ylang-ylang.
 MORONI | White mosque arcades stand beside a harbour of black lava rock and wooden boats.
 # CONGO
 BRAZZAVILLE | Sharply dressed sapeurs turn the streets into a catwalk, right across the river from Kinshasa.
@@ -86,7 +86,7 @@ NIARI | Fertile red soils make this valley a farming heartland, with sugar cane 
 BATEKE | Rolling grassland on deep sand, where rivers rise clear in steep little valleys.
 POINTE_NOIRE | Pirogues land their fish on the beach while big ships call at the deepwater port nearby.
 # DJIBOUTI
-DJIBOUTI | A hot port city at the mouth of the Red Sea, where much of Ethiopia's trade comes ashore.
+DJIBOUTI | A hot port city near the mouth of the Red Sea, where much of Ethiopia's trade comes ashore.
 LAKE_ASSAL | Far below sea level and much saltier than the ocean, the lake is ringed by a white crust of salt.
 # DR CONGO
 EQUATEUR | Swamp forest and dark rivers cover this land on the equator, and boats take the place of roads.
@@ -179,7 +179,7 @@ GILAN_HILLS | Tea bushes and rice paddies thrive on the rainy slopes beside the 
 GOLESTAN | Forested hills give way to steppe, where Turkmen families are known for horses and carpets.
 MINAB | Date palms and mango groves grow near the Strait of Hormuz; women wear embroidered face masks.
 QESHM | Canyons, salt caves and mangrove forests share this long island in the Persian Gulf.
-ISFAHAN | Blue-tiled domes ring a huge square, and old arched bridges span the Zayandeh River.
+ISFAHAN | Blue-tiled domes rise beside a huge square, and old arched bridges span the Zayandeh River.
 LUT_DESERT | Wind has carved long ridges called yardangs; the ground here gets fiercely hot.
 KERMANSHAH | At Bisotun, a king's victory and his words in three languages are carved high on a cliff.
 AHVAZ | Bridges cross the Karun River in a city where summers are among the hottest anywhere.
@@ -225,7 +225,7 @@ IRBID | A lively university city in the north, with olive groves and grain field
 WADI_RUM | Red sand and towering sandstone mountains, where Bedouin guides brew sweet tea over fires.
 AJLOUN | Oak woods and olive groves cover the hills below an old hilltop castle.
 # KENYA
-SAVANNA | Flat-topped acacias stand over long grass that turns gold in the dry season.
+SAVANNA | Umbrella thorns stand over red oat grass that turns gold in the dry season: classic safari country.
 AMBOSELI | Elephants wade through swamps fed by water from Kilimanjaro, which towers to the south.
 KERICHO | Neat carpets of tea cover the rolling hills, watered by frequent afternoon rain.
 KILIFI_COAST | Coconut palms and cashew trees back white beaches, and a deep creek cuts inland.
@@ -233,15 +233,15 @@ LAMU | Donkeys and boats do the carrying in the narrow lanes of this old Swahili
 TURKANA | A jade-green lake in dry country, where fishermen and herders share the windy shores.
 MOMBASA | Huge arches shaped like elephant tusks span a main avenue of this old island port.
 NAIROBI | Giraffes and rhinos graze in a national park with city towers on the skyline.
-LAKE_NAKURU | Flamingos, pelicans and rhinos share this soda lake and its shores.
+LAKE_NAKURU | Rhinos graze the shores of this soda lake, where pelicans fish and flamingos come and go.
 NAIVASHA | Hippos grunt in the freshwater lake, and flower farms line its shores.
 MAASAI_MARA | Vast herds of wildebeest cross the river here as they follow the rains.
-MOUNT_KENYA | Jagged remains of an ancient volcano carry small glaciers almost on the equator.
+MOUNT_KENYA | Jagged rock peaks, the core of an ancient volcano, rise above giant groundsels almost on the equator.
 SAMBURU | Reticulated giraffes and Grevy's zebras roam the dry bush along the Ewaso Ng'iro River.
 TSAVO | Elephants here often look brick red from dusting themselves with the soil.
 # KUWAIT
 JAL_AZ_ZOR | A low escarpment above Kuwait Bay, where wild flowers appear after winter rains.
-KUWAIT_CITY | Tall towers topped with blue-green spheres store water and mark the skyline.
+KUWAIT_CITY | The Kuwait Towers, slender spires strung with blue-green spheres, store water and mark the skyline.
 # LEBANON
 BEIRUT | A seaside promenade where people stroll, fish and drink coffee beside the Mediterranean.
 CEDARS | Ancient cedars, the tree on the flag, survive in groves high on the snowy mountains.
@@ -305,7 +305,7 @@ FEZ | Leather is still dyed by hand in round stone vats in the old tanneries.
 MIDDLE_ATLAS | Barbary macaques live in the cedar forests, and winter brings snow.
 ESSAOUIRA | Trade winds buffet the white walls and blue boats; Gnaoua musicians play here.
 MARRAKECH | At dusk the main square fills with storytellers, musicians and food stalls.
-RABAT | An unfinished minaret from a mosque that was never completed stands over rows of columns.
+RABAT | The great stump of the Hassan Tower looks over rows of columns from a mosque never finished.
 AGADIR | A long sheltered bay with a sandy beach, and a busy fishing port full of sardines.
 CHEFCHAOUEN | Walls, steps and doorways are washed in shades of blue.
 TANGIER | Across a narrow strait you can see the coast of Spain from this old port city.
@@ -375,7 +375,7 @@ DHOFAR | The summer monsoon turns these hills green, and frankincense trees grow
 WAHIBA_SANDS | Long ridges of orange dunes, where Bedouin families keep camels.
 # PALESTINE
 BETHLEHEM | Terraced olive groves cover the hills, and craftsmen carve olive wood.
-GAZA | A Mediterranean shore where fishing boats go out and cooks love dill and green chillies.
+GAZA | Cooks in this old Mediterranean port are known for dishes full of dill and green chillies.
 RAMALLAH | A hill town of pale stone, where the local ice cream is famously stretchy and chewy.
 # QATAR
 DOHA | Wooden dhows bob along the Corniche, facing a skyline of glass towers.
@@ -401,7 +401,7 @@ JEDDAH | Sculptures line the seafront, and a fountain shoots salt water high int
 MECCA | Pilgrims from every corner of the world gather here, the men wrapped in two plain white cloths.
 ALULA | Nabataean tombs are carved into golden sandstone outcrops above a palm oasis.
 MEDINA | Date palm groves surround the city, and its ajwa dates are especially cherished.
-NAJD | The central plateau of mud-brick towns, date farms and wheat fields drawn from deep wells.
+NAJD | A central plateau of old mud-brick towns, date farms and wheat fields watered from deep wells.
 RIYADH | A tower with a great opening at its top rises over this fast-growing desert capital.
 TABUK | Farms watered from deep underground grow fruit and even flowers in the northern desert.
 # SENEGAL
@@ -409,7 +409,7 @@ DAKAR | Mbalax, driven by quick sabar drumming, is the sound of this city on its
 NIOKOLO_KOBA | The Gambia River winds through this savanna park of antelopes, baboons and hippos.
 PINK_LAKE | Salt rakers stand chest deep in water that algae can tint pink.
 TOUBA | A great mosque with tall minarets rises at the heart of this holy city.
-SALOUM | Mangrove channels and islands built partly from heaps of shells over many centuries.
+SALOUM | Mangrove channels wind between islands partly built of shells heaped up over many centuries.
 FERLO | Fulani herders cross this dry bush from one borehole to the next.
 CASAMANCE | Rice fields, mangroves and tall kapok trees make the south the greenest part of the country.
 # SEYCHELLES
@@ -420,7 +420,7 @@ FREETOWN | Forested mountains tumble to the sea, and old wooden board houses sti
 OUTAMBA | Canoes glide past hippos on the Little Scarcies River, and chimpanzees live in the woods.
 # SOMALIA
 MOGADISHU | An old Indian Ocean trading port of whitewashed stone, where rice is often served with banana.
-BARI_COAST | Frankincense is tapped in the dry hills, while fishing boats work the cape of the Horn.
+BARI_COAST | Frankincense is tapped in the dry hills, and fishing boats work the sea off the tip of the Horn of Africa.
 JUBBA_VALLEY | Bananas, maize and sesame grow along one of Somalia's two great rivers.
 NUGAAL | A dry valley of camel and goat herders, who fall back on its wells in the dry season.
 LAAS_GEEL | Rock shelters hold bright ancient paintings of long-horned cattle.
@@ -519,7 +519,7 @@ HADHRAMAUT | Shibam's mud-brick towers rise so close together they look like ear
 SOCOTRA | Dragon's blood trees, shaped like umbrellas, grow on this remote island.
 # ZAMBIA
 CHIPATA | Ngoni people here celebrate the first fruits at the Nc'wala ceremony, with warrior dances.
-SOUTH_LUANGWA | Walking safaris thrive here, past leopards' haunts and hippo-filled river bends.
+SOUTH_LUANGWA | Walking safaris were pioneered in this valley of leopards and hippo-filled river bends.
 COPPERBELT | Towns here grew up around copper mines, amid miombo woodland.
 BANGWEULU | Shoebills stalk the floating vegetation, and black lechwe splash across the floodplains.
 LUSAKA | A high plateau capital with jacaranda-lined streets and busy open markets.

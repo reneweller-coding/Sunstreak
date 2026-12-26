@@ -1,0 +1,13 @@
+# Der Reiseführer: ein Satz zu jedem Ort, bei der Ankunft gezeigt und im Reisepass nachzulesen.
+# PLACE_ID | SATZ    UTF-8, höchstens 118 Zeichen, jeder Ort nur einmal in allen Dateien dieses Ordners.
+# Diese Datei: Orte ohne Land und ein paar Autobahnen.
+NEON | Eine Straße, die auf keiner Karte steht, unter einer Sonne, die niemals ganz untergeht.
+NEON_RAIN | Hier regnet es immer, und jede Pfütze birgt eine zweite Stadt aus buntem Licht.
+MOON | Keine Luft, kein Laut, und im Staub Spuren, die nie ein Wind verwehen wird.
+IRISH_SEA | Seit jeher bringen Fähren Menschen, Vieh und Waren zwischen Irland und Großbritannien über dieses Meer.
+NORTH_SEA | Große Teile dieses flachen Meeresgrunds waren trockenes Land, als die Eiszeit das Meer zurückhielt.
+ENGLISH_CHANNEL | Ein Bahntunnel unter dem Meeresboden verbindet England und Frankreich, und seine Züge nehmen auch Autos mit.
+GREAT_BARRIER_REEF | Winzige Korallentiere haben dieses Riff erbaut, das der Küste von Queensland über eine gewaltige Strecke folgt.
+GIBRALTAR | Nur eine schmale Meerenge trennt hier Europa von Afrika; an klaren Tagen sieht man hinüber.
+MW_DE_A8 | Vorbei an Stuttgart und München in Richtung Alpen, unterwegs hinauf über die Schwäbische Alb.
+MW_AU_HUME | Zwischen Sydney und Melbourne führt die Straße an Schafweiden und Weizenfeldern vorbei.
