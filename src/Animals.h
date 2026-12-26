@@ -100,11 +100,13 @@ float animalBack( const std::string &kind );
 float animalLegZ( const std::string &kind, bool front );
 
 /**
- * @brief The most triangles an animal's close mesh may have: 640, 280 in a herd; small ones and birds 260, 180 in a herd.
- * @param[in] spec  the animal
+ * @brief The most triangles an animal's close mesh may have: baked 1200, 520 in a herd (small ones and birds 700 and
+ *        300); a model of its own (NEAR) 3200, small ones 1600.
+ * @param[in] spec    the animal
+ * @param[in] detail  how it is drawn
  * @return the budget
  */
-int animalBudget( const AnimalSpec &spec );
+int animalBudget( const AnimalSpec &spec, AnimalDetailE detail = AnimalDetailE::BAKED );
 
 /**
  * @brief How many tails a species has.

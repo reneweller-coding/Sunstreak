@@ -32,6 +32,14 @@ namespace sunstreak
 
 class Models;
 struct LateBuild;
+struct MemTally;
+
+/**
+ * @brief Adds what waits to be uploaded and the everyday templates to a tally.
+ * @param[in,out] late  what is built where wanted (nullptr: nothing)
+ * @param[in,out] t     the tally
+ */
+void lateMemory( LateBuild *late, MemTally &t );
 struct Ride;
 struct ScriptName;
 
@@ -278,12 +286,17 @@ private:
 /** @brief A vehicle to park along a town's streets. */
 struct ParkedModel
 {
-    MeshBuilder m_full;            ///< up close
-    MeshBuilder m_far;             ///< from afar (LOD)
+    std::shared_ptr<const MeshBuilder> m_full;   ///< up close (an everyday car's is shared by its paints)
+    std::shared_ptr<const MeshBuilder> m_far;    ///< from afar (LOD)
     float       m_length = 4.0f;   ///< metres
     float       m_width = 1.8f;    ///< metres
     uint32_t    m_fleets = 0;      ///< the regions it belongs to (a bit per FleetE; 0: everywhere)
     Vector2     m_ends{};          ///< where its rear and its front plate sit (z)
+    bool        m_keyed = false;   ///< its models are in the key colours
+    Color       m_paint{};         ///< and then the paint that stands in for them
+
+    /** @return the colours to append m_full and m_far with (nullptr: as they are) */
+    std::array<Color, 3> keys() const { return { m_paint, m_paint, m_paint }; }
 };
 
 /** @brief A traffic vehicle's mesh and size. */
@@ -766,6 +779,12 @@ public:
      * @return its mesh
      */
     const Mesh &playerCar( int car, int paint, bool far ) const;
+
+    /**
+     * @brief Adds what the models take to a tally (MemLog.h).
+     * @param[in,out] t  the tally
+     */
+    void memory( MemTally &t ) const;
     std::array<std::array<MeshBuilder, 2>, CarCount>
         m_carShapes;   ///< the cars up close and from afar in the key colours, their wheels tagged
     mutable std::array<std::array<std::array<Mesh, 2>, PaintCount>, CarCount>

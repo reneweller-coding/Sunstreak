@@ -394,34 +394,34 @@ void buildWorksMachine( MeshBuilder &mb, WorksMachineE kind )
         // Two steel drums, the body between them, a canopy over the driver's seat and a beacon.
         for ( float z : { -1.25f, 1.25f } )
         {
-            mb.tube( Vector3{ -0.8f, 0.55f, z }, Vector3{ 0.8f, 0.55f, z }, 0.55f, 14, Grey, Mat{ 0.0f, 0.5f }, true );
-            mb.tube( Vector3{ -0.85f, 0.55f, z }, Vector3{ 0.85f, 0.55f, z }, 0.16f, 8, Yellow, Mat{}, true );
+            mb.tube( Vector3{ -0.8f, 0.55f, z }, Vector3{ 0.8f, 0.55f, z }, 0.55f, 24, Grey, Mat{ 0.0f, 0.5f }, true );
+            mb.tube( Vector3{ -0.85f, 0.55f, z }, Vector3{ 0.85f, 0.55f, z }, 0.16f, 14, Yellow, Mat{}, true );
             for ( float x : { -0.88f, 0.88f } )
-                mb.box( Vector3{ x, 0.75f, z }, Vector3{ 0.05f, 0.3f, 0.13f }, Yellow );
-            mb.box( Vector3{ 0, 1.16f, z * 0.85f }, Vector3{ 0.92f, 0.12f, 0.6f }, Yellow );
+                mb.roundBox( Vector3{ x, 0.75f, z }, Vector3{ 0.05f, 0.3f, 0.13f }, 0.035f, Yellow );
+            mb.roundBox( Vector3{ 0, 1.16f, z * 0.85f }, Vector3{ 0.92f, 0.12f, 0.6f }, 0.1f, Yellow, Mat{}, 2 );
         }
-        mb.box( Vector3{ 0, 1.0f, 0 }, Vector3{ 0.75f, 0.32f, 0.75f }, Yellow );
-        mb.box( Vector3{ 0, 1.55f, 0.2f }, Vector3{ 0.28f, 0.25f, 0.2f }, dark );
+        mb.roundBox( Vector3{ 0, 1.0f, 0 }, Vector3{ 0.75f, 0.32f, 0.75f }, 0.18f, Yellow, Mat{}, 2 );
+        mb.roundBox( Vector3{ 0, 1.55f, 0.2f }, Vector3{ 0.28f, 0.25f, 0.2f }, 0.09f, dark );
         for ( float x : { -0.65f, 0.65f } )
             for ( float z : { -0.55f, 0.55f } )
-                mb.tube( Vector3{ x, 1.3f, z }, Vector3{ x, 2.55f, z }, 0.04f, 4, dark );
-        mb.box( Vector3{ 0, 2.6f, 0 }, Vector3{ 0.8f, 0.07f, 0.72f }, Yellow );
+                mb.tube( Vector3{ x, 1.3f, z }, Vector3{ x, 2.55f, z }, 0.04f, 8, dark );
+        mb.roundBox( Vector3{ 0, 2.6f, 0 }, Vector3{ 0.8f, 0.07f, 0.72f }, 0.06f, Yellow, Mat{}, 2 );
         mb.cylinder( Vector3{ 0, 2.67f, 0 }, 0.1f, 0.08f, 0.16f, 8, Color{ 255, 150, 0, 255 }, Glow );
         break;
     case WorksMachineE::EXCAVATOR:
         // Two tracks, the turning house with its cab, the arm bent down to its bucket ahead.
         for ( float x : { -0.66f, 0.66f } )
         {
-            mb.box( Vector3{ x, 0.3f, -0.2f }, Vector3{ 0.22f, 0.28f, 1.15f }, Black );
+            mb.roundBox( Vector3{ x, 0.3f, -0.2f }, Vector3{ 0.22f, 0.28f, 1.43f }, 0.27f, Black, Mat{}, 2 );
             for ( float z : { -1.35f, 0.95f } )
-                mb.tube( Vector3{ x - 0.22f, 0.3f, z }, Vector3{ x + 0.22f, 0.3f, z }, 0.28f, 8, dark, Mat{}, true );
+                mb.tube( Vector3{ x - 0.22f, 0.3f, z }, Vector3{ x + 0.22f, 0.3f, z }, 0.2f, 16, dark, Mat{}, true );
         }
-        mb.box( Vector3{ 0, 0.85f, -0.45f }, Vector3{ 0.9f, 0.3f, 0.9f }, Orange );
-        mb.box( Vector3{ 0.42f, 1.75f, -0.3f }, Vector3{ 0.42f, 0.6f, 0.55f }, dark, Mat{ 0.0f, 0.9f } );
-        mb.box( Vector3{ 0.42f, 2.4f, -0.3f }, Vector3{ 0.46f, 0.06f, 0.6f }, Orange );
-        mb.box( Vector3{ -0.45f, 1.35f, -0.85f }, Vector3{ 0.42f, 0.22f, 0.48f }, Orange );
-        mb.tube( Vector3{ -0.3f, 1.1f, -0.1f }, Vector3{ -0.3f, 2.75f, 0.85f }, 0.14f, 6, Orange, Mat{}, true );
-        mb.tube( Vector3{ -0.3f, 2.75f, 0.85f }, Vector3{ -0.3f, 0.85f, 1.55f }, 0.11f, 6, Orange, Mat{}, true );
+        mb.roundBox( Vector3{ 0, 0.85f, -0.45f }, Vector3{ 0.9f, 0.3f, 0.9f }, 0.22f, Orange, Mat{}, 2 );
+        mb.roundBox( Vector3{ 0.42f, 1.75f, -0.3f }, Vector3{ 0.42f, 0.6f, 0.55f }, 0.14f, dark, Mat{ 0.0f, 0.9f }, 2 );
+        mb.roundBox( Vector3{ 0.42f, 2.4f, -0.3f }, Vector3{ 0.46f, 0.06f, 0.6f }, 0.05f, Orange );
+        mb.roundBox( Vector3{ -0.45f, 1.35f, -0.85f }, Vector3{ 0.42f, 0.22f, 0.48f }, 0.16f, Orange, Mat{}, 2 );
+        mb.tube( Vector3{ -0.3f, 1.1f, -0.1f }, Vector3{ -0.3f, 2.75f, 0.85f }, 0.14f, 12, Orange, Mat{}, true );
+        mb.tube( Vector3{ -0.3f, 2.75f, 0.85f }, Vector3{ -0.3f, 0.85f, 1.55f }, 0.11f, 12, Orange, Mat{}, true );
         mb.taperedBox( Vector3{ -0.3f, 0.25f, 1.45f }, Vector2{ 0.3f, 0.18f }, Vector3{ -0.3f, 0.85f, 1.55f },
                        Vector2{ 0.36f, 0.32f }, dark );
         mb.cylinder( Vector3{ 0.42f, 2.46f, -0.3f }, 0.09f, 0.07f, 0.14f, 8, Color{ 255, 150, 0, 255 }, Glow );
@@ -429,11 +429,11 @@ void buildWorksMachine( MeshBuilder &mb, WorksMachineE kind )
     case WorksMachineE::TAR_KETTLE:
         // A black kettle on two wheels with its chimney, the drawbar to the back, a gas bottle and a red rag.
         for ( float x : { -0.82f, 0.82f } )
-            mb.tube( Vector3{ x - 0.1f, 0.42f, 0.1f }, Vector3{ x + 0.1f, 0.42f, 0.1f }, 0.42f, 12, Black, Mat{}, true );
+            mb.tube( Vector3{ x - 0.1f, 0.42f, 0.1f }, Vector3{ x + 0.1f, 0.42f, 0.1f }, 0.42f, 20, Black, Mat{}, true );
         mb.box( Vector3{ 0, 0.62f, 0.1f }, Vector3{ 0.68f, 0.1f, 0.95f }, Yellow );
-        mb.cylinder( Vector3{ 0, 0.72f, 0.2f }, 0.66f, 0.66f, 0.85f, 12, dark, Mat{ 0.0f, 0.4f } );
-        mb.cylinder( Vector3{ 0, 1.57f, 0.2f }, 0.68f, 0.4f, 0.2f, 12, Black );
-        mb.cylinder( Vector3{ 0, 0.92f, 0.2f }, 0.675f, 0.675f, 0.16f, 12, Red, Sheen );
+        mb.cylinder( Vector3{ 0, 0.72f, 0.2f }, 0.66f, 0.66f, 0.85f, 20, dark, Mat{ 0.0f, 0.4f } );
+        mb.cylinder( Vector3{ 0, 1.57f, 0.2f }, 0.68f, 0.4f, 0.2f, 20, Black );
+        mb.cylinder( Vector3{ 0, 0.92f, 0.2f }, 0.675f, 0.675f, 0.16f, 20, Red, Sheen );
         mb.tube( Vector3{ 0.3f, 1.6f, 0.55f }, Vector3{ 0.3f, 2.5f, 0.55f }, 0.09f, 7, Black, Mat{}, true );
         mb.tube( Vector3{ 0, 0.6f, -0.85f }, Vector3{ 0, 0.45f, -1.85f }, 0.06f, 5, dark );
         mb.tube( Vector3{ 0, 0, -1.6f }, Vector3{ 0, 0.5f, -1.6f }, 0.05f, 4, dark );

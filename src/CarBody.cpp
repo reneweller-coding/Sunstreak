@@ -883,7 +883,8 @@ Color paintShade( Color paint, float k )
 void buildWheel( MeshBuilder &mb, float r, Color rims, int level, float width, int spokes, int round )
 {
     const Color tyre{ 20, 20, 22, 255 };   // tagWheels() finds the wheels by it
-    const int   sides = round > 0 ? round : level <= 0 ? 8 : level == 1 ? 12 : level == 2 ? 20 : 24;
+    // (no wheel of fewer than twelve sides: at 60 m an octagon is still one; what stands close by has sixteen)
+    const int   sides = round > 0 ? round : level <= 0 ? 12 : level == 1 ? 16 : level == 2 ? 20 : 24;
     const float w = width * 0.5f;
     auto        ring = [&]( float x, float rad, int i )
     {

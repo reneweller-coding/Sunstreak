@@ -5,6 +5,9 @@
  */
 #include "StreetBake.h"
 
+#include "MemLog.h"
+#include "PerSpecies.h"
+
 #include "Flora.h"
 
 #include "MathUtil.h"
@@ -533,30 +536,49 @@ void appendStreetTree( MeshBuilder &near, MeshBuilder &far, TreeE species, uint6
     }
 }
 
+namespace
+{
+
+/** @return the flora's species as street trees: two variants, near and far */
+PerSpecies &drawnTrees()
+{
+    static PerSpecies meshes( floraSpecies().size(), 4 );
+    return meshes;
+}
+
+const MeshBuilder              *g_treesKept = nullptr;   ///< and the others
+size_t                          g_treesCount = 0;        ///< how many
+
+}   // namespace
+
+void streetTreeMemory( MemTally &t )
+{
+    drawnTrees().built( [&]( const MeshBuilder &m ) { t.cpu( "street trees", m ); } );
+    for ( size_t i = 0; i < g_treesCount; ++i ) t.cpu( "street trees", g_treesKept[i] );
+}
+
 const MeshBuilder &streetTree( TreeE species, int variant, bool far )
 {
     constexpr size_t Species = static_cast<size_t>( TreeE::COUNT );
     if ( static_cast<size_t>( species ) >= Species )
     {   // A species of data/flora.txt, drawn in where its crown would hang over the road.
-        static const auto drawn = []
-        {
-            std::vector<MeshBuilder> out;
-            for ( int s = 0; s < static_cast<int>( floraSpecies().size() ); ++s )
-                for ( int v = 0; v < 2; ++v )
-                    for ( FloraLodE lod : { FloraLodE::NEAR, FloraLodE::FAR } )
-                    {
-                        MeshBuilder m = floraMesh( s, v, lod );
-                        Vector3     lo{}, hi{};
-                        if ( m.bounds( lo, hi ) )
-                        {
-                            const float reach = std::max( { -lo.x, hi.x, -lo.z, hi.z } );
-                            if ( reach > 3.7f ) m.narrow( 3.7f / reach );
-                        }
-                        out.push_back( std::move( m ) );
-                    }
-            return out;
-        }();
-        return drawn[( ( static_cast<size_t>( species ) - Species ) * 2 + static_cast<size_t>( variant & 1 ) ) * 2 + far];
+        const size_t s = static_cast<size_t>( species ) - Species;
+        return drawnTrees().get( s,
+                                 [&]( MeshBuilder *out )
+                                 {
+                                     for ( int v = 0; v < 2; ++v )
+                                         for ( FloraLodE lod : { FloraLodE::NEAR, FloraLodE::FAR } )
+                                         {
+                                             MeshBuilder &m = out[v * 2 + ( lod == FloraLodE::FAR ? 1 : 0 )];
+                                             m = floraMesh( static_cast<int>( s ), v, lod );
+                                             Vector3 lo{}, hi{};
+                                             if ( m.bounds( lo, hi ) )
+                                             {
+                                                 const float reach = std::max( { -lo.x, hi.x, -lo.z, hi.z } );
+                                                 if ( reach > 3.7f ) m.narrow( 3.7f / reach );
+                                             }
+                                         }
+                                 } )[static_cast<size_t>( variant & 1 ) * 2 + far];
     }
     static const auto trees = []
     {
@@ -573,6 +595,8 @@ const MeshBuilder &streetTree( TreeE species, int variant, bool far )
             }
         return out;
     }();
+    g_treesKept = trees.data();
+    g_treesCount = trees.size();
     return trees[static_cast<size_t>( species ) * 6 + static_cast<size_t>( std::clamp( variant, 0, 2 ) * 2 + far )];
 }
 

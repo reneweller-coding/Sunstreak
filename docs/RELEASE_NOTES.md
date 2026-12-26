@@ -3,7 +3,9 @@
 ## Unreleased
 
 Two at one screen, a championship with drivers who have names and habits, journeys of your own between any two places, a
-life as a courier with a workshop, and the whole game in German. It starts sooner and needs less memory.
+life as a courier with a workshop, and the whole game in German. Antarctica is on the tour, crossed by snowmobile, and
+with the Isle of Man and twelve new legendary roads it now counts 2,031 places in 204 countries and territories. People,
+animals and vehicles are rounder. It starts sooner and needs less memory.
 
 - **Two players:** one computer, one screen in two halves, top and bottom or side by side. DUEL is a race over 5, 10 or 20
   km, alone or among ten rivals; TOUR TOGETHER is the world tour without a clock, the leader choosing at the forks. Two
@@ -27,6 +29,20 @@ life as a courier with a workshop, and the whole game in German. It starts soone
   columns of Northern Ireland.
 - **Calmer traffic:** oncoming cars making room no longer twitch to the side and back; they move over smoothly and stay
   there until you are past.
+- **Twelve new legendary roads, 56 in all:** among them the Passo San Boldo with its hairpins inside the rock, the cobbled
+  Tremola, the Lysevegen, Panlong Ancient Road in the Pamir, Kelok 44 in Sumatra, the Cañón del Pato in Peru and the Stuart
+  Highway. Fifteen roads already on the tour are legendary now, several with numbered hairpins and a board on the pass.
+- **Tide and ice:** the sea comes over the Passage du Gois while you drive; be across before it for a bonus, or wade through
+  slower. On the Hiiumaa ice road in Estonia a lane runs over the frozen Baltic, more slippery than snow.
+- **The Isle of Man** is on the tour, with its plates, sheep and tailless cats. Its stage is the Snaefell Mountain Road, the
+  mountain course of the motorcycle races: stone walls, mile boards, the scoreboard, a great water wheel and many riders.
+- **Antarctica:** nine places from King George Island by Deception Island and the Peninsula over the ice shelf and the
+  Polar Plateau to the South Pole. You take the ferry across the Drake Passage, ride a snowmobile on a groomed track
+  marked with flags, and fly home from the pole on a plane with skis.
+- **Life on the ice:** research stations, penguins that never come onto the track, visitors in red parkas coming ashore,
+  whiteouts, a wind that pushes sideways and the southern lights; a passport stamp, a souvenir and two awards.
+- **Rounder everything:** people, animals, bicycles, motorcycles, lorries, buses, tractors and the small things by the road
+  are built as smoothly as the cars.
 
 ## 1.6.0
 

@@ -452,15 +452,17 @@ private:
         if ( locals.empty() ) return 0.0f;
         const ParkedModel &car = m_models.m_parked[locals[( hash >> 8 ) % locals.size()]];
         const Vector3      spot = at( d + car.m_length * 0.5f, w, 0.07f );
-        if ( car.m_full.triangleCount() > nearFree() ) return 0.0f;
+        if ( car.m_full->triangleCount() > nearFree() ) return 0.0f;
+        const std::array<Color, 3> paint = car.keys();
+        const Color               *keys = car.m_keyed ? paint.data() : nullptr;
         const size_t n0 = m_out.m_near.vertexCount();
-        m_out.m_near.append( car.m_full, spot, yaw, 1.0f );
+        m_out.m_near.append( *car.m_full, spot, yaw, 1.0f, 1.0f, keys );
         soil( m_out.m_near, n0, spot.y, hash, car.m_length );
         plate( hash, way, car.m_ends, spot, yaw );
-        if ( car.m_far.triangleCount() <= farFree() )
+        if ( car.m_far->triangleCount() <= farFree() )
         {
             const size_t f0 = m_out.m_far.vertexCount();
-            m_out.m_far.append( car.m_far, spot, yaw, 1.0f );
+            m_out.m_far.append( *car.m_far, spot, yaw, 1.0f, 1.0f, keys );
             soil( m_out.m_far, f0, spot.y, hash, car.m_length );
         }
         return car.m_length;

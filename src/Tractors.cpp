@@ -5,6 +5,8 @@
  */
 #include "Tractors.h"
 
+#include "Coachwork.h"
+
 #include "Data.h"
 #include "Life.h"
 #include "MathUtil.h"
@@ -88,7 +90,7 @@ void driver( MeshBuilder &mb, Vector3 at, float seat, uint64_t key )
     who.m_seat = seat;
     who.m_top = TopE::SHIRT;
     who.m_head = HeadE::CAP;
-    buildPerson( mb, who, FigureDetailE::FAR );
+    buildPerson( mb, who, FigureDetailE::MIDDLE );
 }
 
 }   // namespace
@@ -192,85 +194,189 @@ Color rimOf( Color paint )
 
 void buildWheelDisc( MeshBuilder &mb, Vector3 at, float r, float width, Color rim, bool far )
 {
-    const int   n = far || r < 0.5f ? 10 : 14, hub = far ? 0 : 10;
-    const float h = width * 0.5f, out = at.x < 0.0f ? -h : h;
-    auto        ring = [&]( float x, float radius, int i, int of )
+    const float h = width * 0.5f, side = at.x < 0.0f ? -1.0f : 1.0f, out = side * h;
+    auto        ring = [&]( float x, float radius, float i, int of )
     {
-        const float a = Tau * static_cast<float>( i ) / static_cast<float>( of );
+        const float a = Tau * i / static_cast<float>( of );
         return Vector3{ at.x + x, at.y + radius * std::sin( a ), at.z + radius * std::cos( a ) };
     };
-    // From afar the rim is one pale square on the outer face.
-    auto pale = [&]()
-    {
-        const float x = at.x + out * 1.06f, k = r * 0.45f;
+    if ( far )
+    {   // From afar: a round face of twelve corners and a pale square for the rim.
+        constexpr int n = 12;
+        const float   x = at.x + out * 1.06f, k = r * 0.45f;
         mb.quad( Vector3{ x, at.y - k, at.z }, Vector3{ x, at.y, at.z + k }, Vector3{ x, at.y + k, at.z },
                  Vector3{ x, at.y, at.z - k }, rim );
-    };
-    if ( far && r < 0.7f )
-    {   // A small wheel from afar: its round face alone.
-        pale();
-        for ( int i = 1; i < n - 1; ++i ) mb.tri( ring( 0.0f, r, 0, n ), ring( 0.0f, r, i, n ), ring( 0.0f, r, i + 1, n ), Tyre );
+        if ( r < 0.7f )
+        {   // A small wheel from afar: its round face alone.
+            for ( int i = 1; i < n - 1; ++i )
+                mb.tri( ring( 0.0f, r, 0, n ), ring( 0.0f, r, static_cast<float>( i ), n ),
+                        ring( 0.0f, r, static_cast<float>( i + 1 ), n ), Tyre );
+            return;
+        }
+        for ( int i = 0; i < n; ++i )
+        {
+            const float a = static_cast<float>( i ), b = static_cast<float>( i + 1 );
+            mb.quad( ring( -h, r, a, n ), ring( h, r, a, n ), ring( h, r, b, n ), ring( -h, r, b, n ), Tyre );
+            mb.tri( Vector3{ at.x + out, at.y, at.z }, ring( out, r, a, n ), ring( out, r, b, n ), Tyre );
+        }
         return;
     }
+    const int    n = r < 0.4f ? 14 : r < 0.6f ? 16 : 20;
+    const bool   lugged = r >= 0.6f && width >= 0.27f;
+    const float  tread = lugged ? r - 0.04f : r, s = std::min( 0.06f, std::min( h * 0.5f, r * 0.14f ) );
+    const float  in = r * 0.6f;
+    // The tyre: a flank that rounds off into the tread, and the same on the other side. (Few faces: every paint of
+    // every tractor has wheels of its own, and they weigh in the memory.)
+    const Vector2 profile[4] = { { -h, in }, { -h + s * 0.6f, tread }, { h - s * 0.6f, tread }, { h, in } };
+    const size_t  first = mb.vertexCount();
+    for ( int i = 0; i < n; ++i )
+        for ( int k = 0; k + 1 < 4; ++k )
+        {
+            const float a = static_cast<float>( i ), b = static_cast<float>( i + 1 );
+            mb.quad( ring( profile[k].x, profile[k].y, a, n ), ring( profile[k + 1].x, profile[k + 1].y, a, n ),
+                     ring( profile[k + 1].x, profile[k + 1].y, b, n ), ring( profile[k].x, profile[k].y, b, n ), Tyre );
+        }
+    mb.smoothNormals( first, 50.0f );
+    if ( lugged )
+    {   // A ring of blocks, slanted like the lugs of a field tyre.
+        const int m = 12;
+        for ( int i = 0; i < m; ++i )
+            for ( int half = 0; half < 2; ++half )
+            {
+                const float x0 = half ? 0.0f : -h + s * 0.5f, x1 = half ? h - s * 0.5f : 0.0f;
+                const float a = static_cast<float>( i ) + ( half ? 0.3f : 0.0f ), b = static_cast<float>( i ) + ( half ? 0.0f : 0.3f );
+                const float wide = 0.38f, low = tread - 0.01f;
+                const Vector3 p0 = ring( x0, r, a, m ), p1 = ring( x1, r, b, m ), p2 = ring( x1, r, b + wide, m ),
+                              p3 = ring( x0, r, a + wide, m );
+                mb.quad( p0, p1, p2, p3, Tyre );
+                mb.quad( ring( x0, low, a - 0.08f, m ), ring( x1, low, b - 0.08f, m ), p1, p0, Tyre );
+                mb.quad( p3, p2, ring( x1, low, b + wide + 0.08f, m ), ring( x0, low, a + wide + 0.08f, m ), Tyre );
+            }
+    }
+    // The rim on the outer face: its lip, the dished disc and the hub; the inner face stays dark.
+    const Color dish = scaleColor( rim, 0.72f );
+    auto band = [&]( float x0, float r0, float x1, float r1, Color col )
+    {
+        for ( int i = 0; i < n; ++i )
+        {
+            const float a = static_cast<float>( i ), b = static_cast<float>( i + 1 );
+            mb.quad( ring( side * x0, r0, a, n ), ring( side * x1, r1, a, n ), ring( side * x1, r1, b, n ),
+                     ring( side * x0, r0, b, n ), col, Mat{ 0.0f, 0.4f } );
+        }
+    };
+    const size_t rims = mb.vertexCount();
+    band( h, in, h + 0.02f, r * 0.53f, rim );
+    band( h + 0.02f, r * 0.53f, h - 0.02f, r * 0.2f, dish );
+    mb.smoothNormals( rims, 40.0f );
     for ( int i = 0; i < n; ++i )
     {
-        mb.quad( ring( -h, r, i, n ), ring( h, r, i, n ), ring( h, r, i + 1, n ), ring( -h, r, i + 1, n ), Tyre );
-        // The outer face only: from the other side it is seen through the tread's ring.
-        mb.tri( Vector3{ at.x + out, at.y, at.z }, ring( out, r, i, n ), ring( out, r, i + 1, n ), Tyre );
+        const float a = static_cast<float>( i ), b = static_cast<float>( i + 1 );
+        mb.tri( Vector3{ at.x + side * ( h + 0.05f ), at.y, at.z }, ring( side * ( h - 0.02f ), r * 0.2f, a, n ),
+                ring( side * ( h - 0.02f ), r * 0.2f, b, n ), rim );   // the hub
+        mb.tri( Vector3{ at.x - out, at.y, at.z }, ring( -out, in, a, n ), ring( -out, in, b, n ), Tyre );
     }
-    if ( far ) pale();
-    const float face = out * 1.06f;
-    for ( int i = 0; i < hub; ++i )
-        mb.tri( Vector3{ at.x + face, at.y, at.z }, ring( face, r * 0.52f, i, hub ), ring( face, r * 0.52f, i + 1, hub ), rim );
 }
 
 void buildRounded( MeshBuilder &mb, float z0, float z1, float bottom, float top0, float top1, float half0, float half1,
                    Color col, bool far )
 {
-    // A section: straight sides, the upper edges rounded off.
-    auto section = [&]( float z, float top, float half )
+    if ( far )
     {
-        const float high = top - bottom, c = std::min( half, high ) * 0.45f;
-        if ( far )
+        auto section = [&]( float z, float top, float half )
+        {
+            const float c = std::min( half, top - bottom ) * 0.45f;
             return std::vector<Vector3>{ { -half, bottom, z }, { -half + c * 0.5f, top, z }, { half - c * 0.5f, top, z },
                                          { half, bottom, z } };
-        return std::vector<Vector3>{ { -half, bottom, z },
-                                     { -half, top - c, z },
-                                     { -half + c * 0.3f, top - c * 0.3f, z },
-                                     { -half + c, top, z },
-                                     { half - c, top, z },
-                                     { half - c * 0.3f, top - c * 0.3f, z },
-                                     { half, top - c, z },
-                                     { half, bottom, z } };
+        };
+        mb.loft( { section( z0, top0, half0 ), section( z1, top1, half1 ) }, col, Mat{ 0.0f, 0.4f }, 50.0f, true );
+        return;
+    }
+    // A section: the lower edges eased, the upper ones well rounded, a slight crown on top.
+    auto section = [&]( float z, float top, float half, float inset )
+    {
+        const float high = top - bottom, c = std::max( 0.01f, std::min( half, high ) * 0.45f ), low = std::min( 0.05f, c * 0.4f );
+        const float h = std::max( 0.02f, half - inset ), t = top - inset, b = bottom + inset * 0.3f;
+        const float crown = std::min( 0.035f, high * 0.05f );
+        std::vector<Vector3> ring{ { -h + low, b, z }, { -h, b + low, z } };
+        for ( int i = 0; i <= 3; ++i )
+        {
+            const float a = PI * 0.5f * static_cast<float>( i ) / 3.0f;
+            ring.push_back( { -h + c - std::cos( a ) * std::min( c, h ), t - c + std::sin( a ) * c, z } );
+        }
+        ring.push_back( { 0.0f, t + crown, z } );
+        for ( int i = 3; i >= 0; --i )
+        {
+            const float a = PI * 0.5f * static_cast<float>( i ) / 3.0f;
+            ring.push_back( { h - c + std::cos( a ) * std::min( c, h ), t - c + std::sin( a ) * c, z } );
+        }
+        ring.push_back( { h, b + low, z } );
+        ring.push_back( { h - low, b, z } );
+        return ring;
     };
-    mb.loft( { section( z0, top0, half0 ), section( z1, top1, half1 ) }, col, Mat{ 0.0f, 0.4f }, 50.0f, true );
+    // Its ends drawn in: the nose (+z) rounder than the back.
+    const float len = z1 - z0, back = std::min( 0.06f, len * 0.15f ), nose = std::min( 0.14f, len * 0.22f );
+    auto        at = [&]( float z, float inset )
+    {
+        const float t = ( z - z0 ) / std::max( 0.01f, len );
+        return section( z, lerpf( top0, top1, t ), lerpf( half0, half1, t ), inset );
+    };
+    mb.loft( { at( z0, back * 0.8f ), at( z0 + back, 0.0f ), at( z1 - nose, 0.0f ), at( z1 - nose * 0.35f, nose * 0.25f ),
+               at( z1, nose * 0.75f ) },
+             col, Mat{ 0.0f, 0.4f }, 50.0f, true );
 }
 
 void buildArch( MeshBuilder &mb, Vector3 at, float r, float half, Color col, bool far )
 {
-    const int   n = far ? 2 : 5;
-    const float a0 = 0.35f, a1 = 2.8f;
+    const int    n = far ? 3 : 7;
+    const float  a0 = 0.3f, a1 = 2.85f, side = at.x < 0.0f ? -1.0f : 1.0f;
+    const size_t first = mb.vertexCount();
+    auto         p = [&]( int i, float rad, float x )
+    {
+        const float a = a0 + ( a1 - a0 ) * static_cast<float>( i ) / n;
+        return Vector3{ at.x + side * x, at.y + rad * std::sin( a ), at.z + rad * std::cos( a ) };
+    };
     for ( int i = 0; i < n; ++i )
     {
-        const float a = a0 + ( a1 - a0 ) * static_cast<float>( i ) / n, b = a0 + ( a1 - a0 ) * static_cast<float>( i + 1 ) / n;
-        const Vector3 p = { at.x, at.y + r * std::sin( a ), at.z + r * std::cos( a ) },
-                      q = { at.x, at.y + r * std::sin( b ), at.z + r * std::cos( b ) };
-        mb.quad( Vector3{ p.x - half, p.y, p.z }, Vector3{ p.x + half, p.y, p.z }, Vector3{ q.x + half, q.y, q.z },
-                 Vector3{ q.x - half, q.y, q.z }, col, Mat{ 0.0f, 0.4f } );
+        if ( far )
+        {
+            mb.quad( p( i, r, -half ), p( i, r, half ), p( i + 1, r, half ), p( i + 1, r, -half ), col, Mat{ 0.0f, 0.4f } );
+            continue;
+        }
+        // Crowned across, its outer edge turned down.
+        mb.quad( p( i, r, -half ), p( i, r + 0.025f, half * 0.55f ), p( i + 1, r + 0.025f, half * 0.55f ), p( i + 1, r, -half ),
+                 col, Mat{ 0.0f, 0.4f } );
+        mb.quad( p( i, r + 0.025f, half * 0.55f ), p( i, r, half ), p( i + 1, r, half ), p( i + 1, r + 0.025f, half * 0.55f ),
+                 col, Mat{ 0.0f, 0.4f } );
+        mb.quad( p( i, r, half ), p( i, r - 0.07f, half + 0.01f ), p( i + 1, r - 0.07f, half + 0.01f ), p( i + 1, r, half ), col,
+                 Mat{ 0.0f, 0.4f } );
     }
+    mb.smoothNormals( first, 50.0f );
 }
 
 void buildCab( MeshBuilder &mb, float y, float z, Vector2 half, float high, Color roof, bool far )
 {
-    mb.taperedBox( Vector3{ 0.0f, y, z }, half, Vector3{ 0.0f, y + high, z - 0.04f },
-                   Vector2{ half.x * 0.86f, half.y * 0.76f }, Glass, Mat{ 0.0f, 0.7f } );
-    buildRounded( mb, z - half.y * 0.9f, z + half.y * 0.86f, y + high, y + high + 0.16f, y + high + 0.14f, half.x * 0.98f,
-                  half.x * 0.94f, roof, far );
-    if ( far ) return;
-    for ( float side : { -1.0f, 1.0f } )
-        for ( float end : { -1.0f, 1.0f } )
-            mb.tube( Vector3{ side * half.x, y, z + end * half.y }, Vector3{ side * half.x * 0.87f, y + high, z + end * half.y * 0.76f },
-                     0.035f, 3, Iron );
+    if ( far )
+    {
+        mb.taperedBox( Vector3{ 0.0f, y, z }, half, Vector3{ 0.0f, y + high, z - 0.04f },
+                       Vector2{ half.x * 0.86f, half.y * 0.76f }, Glass, Mat{ 0.0f, 0.7f } );
+        buildRounded( mb, z - half.y * 0.9f, z + half.y * 0.86f, y + high, y + high + 0.16f, y + high + 0.14f, half.x * 0.98f,
+                      half.x * 0.94f, roof, far );
+        return;
+    }
+    // Painted below, glass all round with rounded corners and pillars, a roof that arches over it.
+    const Mat   paint{ 0.0f, 0.4f }, pane{ 0.0f, 0.8f };
+    const float sill = y + std::min( 0.16f, high * 0.15f ), head = y + high;
+    Shell       s;
+    s.m_front = s.m_rear = std::min( half.x, half.y ) * 0.36f;
+    s.m_bowFront = 0.05f, s.m_bowRear = 0.02f, s.m_crown = 0.03f;
+    s.m_levels = { { y, z - half.y, z + half.y, half.x, roof, paint },
+                   { sill, z - half.y * 0.98f, z + half.y * 0.98f, half.x * 0.985f, Glass, pane, true },
+                   { head, z - 0.04f - half.y * 0.76f, z - 0.04f + half.y * 0.76f, half.x * 0.86f, roof, paint },
+                   { head + 0.005f, z - half.y * 0.92f, z + half.y * 0.88f, half.x * 0.97f, roof, paint } };
+    archRoof( s, head + 0.17f, 0.11f, roof, paint );
+    s.m_post = Iron;
+    s.m_posts = { { z - 0.09f, z - 0.02f } };
+    buildShell( mb, s, CarDetailE::PARKED );
 }
 
 float tractorHitch( TractorE form )
@@ -305,7 +411,7 @@ void buildTractor( MeshBuilder &mb, TractorE form, Color body, CarDetailE d, boo
     };
     auto exhaust = [&]( float x, float z, float y0, float y1 )
     {
-        if ( !far ) mb.tube( Vector3{ x, y0, z }, Vector3{ x, y1, z }, 0.05f, 5, Iron );
+        if ( !far ) mb.limb( Vector3{ x, y0, z }, Vector3{ x, y1, z }, 0.05f, 0.05f, 10, Iron, {}, 0 );
     };
     // An open seat with its wheel, and who sits there.
     auto seat = [&]( float z, float y )
@@ -327,8 +433,9 @@ void buildTractor( MeshBuilder &mb, TractorE form, Color body, CarDetailE d, boo
         if ( far ) return;
         for ( float side : { -1.0f, 1.0f } )
         {
-            mb.box( Vector3{ side * x, y, zf + 0.012f }, Vector3{ 0.07f, 0.055f, 0.012f }, LampFront, Mat{ 0.7f, 0.3f } );
-            mb.box( Vector3{ side * xr, yr, zr - 0.012f }, Vector3{ 0.08f, 0.055f, 0.012f }, LampBack, Mat{ 0.5f, 0.3f } );
+            // Round lamps, each in a body that reaches back into its bonnet or mudguard.
+            mb.ball( Vector3{ side * x, y, zf - 0.02f }, Vector3{ 0.075f, 0.065f, 0.06f }, LampFront, 0, Mat{ 0.7f, 0.3f } );
+            mb.roundBox( Vector3{ side * xr, yr, zr }, Vector3{ 0.08f, 0.055f, 0.035f }, 0.03f, LampBack, Mat{ 0.5f, 0.3f } );
         }
     };
     switch ( form )
@@ -350,7 +457,7 @@ void buildTractor( MeshBuilder &mb, TractorE form, Color body, CarDetailE d, boo
             if ( far )
                 mb.box( Vector3{ 0.0f, 0.85f, -1.2f }, Vector3{ 0.2f, 0.85f, 0.18f }, Color{ 90, 100, 130, 255 } );
             else
-                buildPerson( mb, who, FigureDetailE::FAR );
+                buildPerson( mb, who, FigureDetailE::MIDDLE );
         }
         return;
     }
@@ -418,13 +525,23 @@ void buildTractor( MeshBuilder &mb, TractorE form, Color body, CarDetailE d, boo
         chassis( -0.8f, 1.55f, 0.62f );
         buildRounded( mb, 0.1f, 1.62f, 0.7f, 1.45f, 1.38f, 0.33f, 0.31f, body, far );
         // The plain square cab with its thick corners.
-        mb.box( Vector3{ 0.0f, 1.3f, -0.6f }, Vector3{ 0.64f, 0.32f, 0.64f }, body, Mat{ 0.0f, 0.3f } );
-        mb.box( Vector3{ 0.0f, 2.08f, -0.6f }, Vector3{ 0.58f, 0.46f, 0.58f }, Glass, Mat{ 0.0f, 0.7f } );
-        mb.box( Vector3{ 0.0f, 2.62f, -0.6f }, Vector3{ 0.66f, 0.08f, 0.66f }, body, Mat{ 0.0f, 0.3f } );
-        if ( !far )
-            for ( float x : { -0.6f, 0.6f } )
-                for ( float z : { -1.2f, 0.0f } )
-                    mb.box( Vector3{ x, 2.08f, z }, Vector3{ 0.045f, 0.46f, 0.045f }, body );
+        if ( far )
+        {
+            mb.box( Vector3{ 0.0f, 1.3f, -0.6f }, Vector3{ 0.64f, 0.32f, 0.64f }, body, Mat{ 0.0f, 0.3f } );
+            mb.box( Vector3{ 0.0f, 2.08f, -0.6f }, Vector3{ 0.58f, 0.46f, 0.58f }, Glass, Mat{ 0.0f, 0.7f } );
+            mb.box( Vector3{ 0.0f, 2.62f, -0.6f }, Vector3{ 0.66f, 0.08f, 0.66f }, body, Mat{ 0.0f, 0.3f } );
+        }
+        else
+        {   // Square as it is, but its edges and corners are soft.
+            Shell s;
+            s.m_front = s.m_rear = 0.13f;
+            s.m_levels = { { 0.98f, -1.22f, 0.02f, 0.62f, body, { 0.0f, 0.3f } }, { 1.02f, -1.24f, 0.04f, 0.64f, body, { 0.0f, 0.3f } },
+                           { 1.62f, -1.24f, 0.04f, 0.64f, Glass, { 0.0f, 0.7f }, true },
+                           { 2.54f, -1.18f, -0.02f, 0.58f, body, { 0.0f, 0.3f } }, { 2.56f, -1.26f, 0.06f, 0.66f, body, { 0.0f, 0.3f } } };
+            archRoof( s, 2.72f, 0.09f, body, { 0.0f, 0.3f } );
+            s.m_post = body;
+            buildShell( mb, s, CarDetailE::PARKED );
+        }
         exhaust( 0.2f, 1.0f, 1.4f, 2.45f );
         lamps( 1.635f, 1.15f, 0.18f, -1.46f, 1.3f, 0.5f );
         return;

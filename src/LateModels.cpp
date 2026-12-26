@@ -16,6 +16,7 @@
 #include "Data.h"
 #include "Customs.h"
 #include "Drives.h"
+#include "MemLog.h"
 #include "Riders.h"
 #include "Traffic.h"
 #include "Train.h"
@@ -282,6 +283,7 @@ struct LateBuild
                         break;
                     }
         }
+        for ( MeshBuilder &m : out->m_meshes ) m.weld();
         return out;
     }
 };
@@ -559,6 +561,16 @@ void Models::needTrain( int line )
     if ( m_late->m_items[i].m_ready ) return;
     m_late->wait( { i } );
     uploadLate( i );
+}
+
+void lateMemory( LateBuild *late, MemTally &t )
+{
+    if ( !late ) return;
+    const std::lock_guard<std::mutex> lock( late->m_mutex );
+    for ( const MeshBuilder &m : late->m_templates ) t.cpu( "late: everyday templates", m );
+    for ( const LateItem &item : late->m_items )
+        if ( item.m_built )
+            for ( const MeshBuilder &m : item.m_built->m_meshes ) t.cpu( "late: waiting for upload", m );
 }
 
 void Models::uploadLate( size_t i )

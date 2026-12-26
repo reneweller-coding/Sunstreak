@@ -324,7 +324,7 @@ shape SUGAR_TRAIN
     box 0 0.05 0 0.6 0.05 30 6A6A6A
     busbody 0 1.0 -20 0.7 0.7 2.0 E8C02A
     box 0 1.95 -21 0.6 0.3 0.8 E8C02A
-    box 0 2.0 -21 0.61 0.2 0.7 2A3A4A glass
+    box 0 2.0 -21 0.625 0.2 0.7 2A3A4A glass
     repeat 6 0 0 5.5
     busbody 0 0.75 -15 0.6 0.35 2.4 4A4A4A
     repeat 6 0 0 5.5

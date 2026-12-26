@@ -1,6 +1,6 @@
 # Welcome
 
-Sunstreak is an arcade racer in the spirit of the old 16-bit road games: a low camera, a road that bends, climbs and throws you over crests, traffic to slice through, and a clock that only the checkpoints refill. The road is never the same twice. It is generated as you drive, five metres at a time, from a seed, and it carries you round the world: [stat places] places in [stat countries] countries and territories, every member of the United Nations among them, the big countries state by state and province by province, through the seasons and their festivals, across the seas in glass tunnels on the sea floor and over the passes in numbered hairpins.
+Sunstreak is an arcade racer in the spirit of the old 16-bit road games: a low camera, a road that bends, climbs and throws you over crests, traffic to slice through, and a clock that only the checkpoints refill. The road is never the same twice. It is generated as you drive, five metres at a time, from a seed, and it carries you round the world: [stat places] places in [stat countries] countries and territories, every member of the United Nations among them, the big countries state by state and province by province, through the seasons and their festivals, across the seas in glass tunnels on the sea floor, over the passes in numbered hairpins and by snowmobile across Antarctica.
 
 Everything you see and hear is made by the program itself: the low-poly world, the sky, the stroke font, the engines with four, eight or twelve cylinders, and fifty radio stations that compose their tracks as you listen.
 
@@ -119,7 +119,7 @@ In TRAVEL there is no clock, and the fines are taken in points.
 
 ## Endless run
 
-The world tour against the clock. It continues where the last endless run stopped; NEW TOUR (left and right on the title) starts again from the beginning. SAVE AND QUIT in the pause menu keeps the run as it stands, the place on the road, the clock and the score; RESUME on the title drives on from there. With SCENERY set to RANDOM TOUR, the road forks after every stage to two countries drawn at random, each in another part of the world and never one the round has been to; across the sea between landmasses on the sea floor, a ferry or the car train. The round goes on from run to run, the stage line counts it (37 / 202 COUNTRIES), and once every country is done the next round begins. With SCENERY set to ALL MIXED, every stage is another biome, the twelve fantasy biomes included: Night Metro, Storm Marsh, Neon Horizon, Neon Rain, Dawn Expressway, Lunar Highway (with low gravity), Red Planet, Crystal Desert, Fungal Glade, Cloud Highway, Pumpkin Hollow and Total Eclipse.
+The world tour against the clock. It continues where the last endless run stopped; NEW TOUR (left and right on the title) starts again from the beginning. SAVE AND QUIT in the pause menu keeps the run as it stands, the place on the road, the clock and the score; RESUME on the title drives on from there. With SCENERY set to RANDOM TOUR, the road forks after every stage to two countries drawn at random, each in another part of the world and never one the round has been to; across the sea between landmasses on the sea floor, a ferry or the car train. The round goes on from run to run, the stage line counts it (37 / 204 COUNTRIES), and once every country is done the next round begins. With SCENERY set to ALL MIXED, every stage is another biome, the twelve fantasy biomes included: Night Metro, Storm Marsh, Neon Horizon, Neon Rain, Dawn Expressway, Lunar Highway (with low gravity), Red Planet, Crystal Desert, Fungal Glade, Cloud Highway, Pumpkin Hollow and Total Eclipse.
 
 ## Travel
 
@@ -185,7 +185,7 @@ After a run, WATCH REPLAY plays the last minute again from roadside cameras, a h
 
 ## Stages and places
 
-The tour runs east from Ireland, round the world and back: the British Isles, France, Germany and the Alps, Italy and Iberia, Africa, Arabia and the Levant, Turkey and the Balkans, Eastern Europe, Central Asia, India and the Himalaya, Southeast and East Asia, Australia and the Pacific, South and Central America, Mexico, the United States and Canada, Russia, Scandinavia, Iceland. Every 15 km a new stage begins with a new place, and the stage line names it with its region and country: HILL COUNTRY - TEXAS - USA.
+The tour runs east from Ireland, round the world and back: the British Isles with the Isle of Man, France, Germany and the Alps, Italy and Iberia, Africa, Arabia and the Levant, Turkey and the Balkans, Eastern Europe, Central Asia, India and the Himalaya, Southeast and East Asia, Australia and the Pacific, South America with Antarctica, Central America, Mexico, the United States and Canada, Russia, Scandinavia, Iceland. Every 15 km a new stage begins with a new place, and the stage line names it with its region and country: HILL COUNTRY - TEXAS - USA.
 
 Each place greets you with its name on a sign in the national style. Where the country writes in its own script, the sign is bilingual, the name in that script above the Latin one: Cyrillic, Greek, Georgian, Armenian, Hebrew, Arabic and Persian, the scripts of India state by state, Sinhala, Thaana, Thai, Lao, Khmer, Burmese, Ge'ez, Chinese, Japanese and Korean. Where a state or province begins, a board says so; where the country changes, there is a border post with both flags.
 
@@ -207,7 +207,7 @@ On arrival a sentence under the place's name says what it is known for: more tha
 
 ## Across the seas
 
-Where two places lie on different landmasses that no land joins (Africa and Asia meet at Sinai, the Americas at Panama), a stage on the sea floor lies between them, a third as long as one on land: a glass tunnel of steel ribs, the light of the sea instead of the sun, shoals, sharks, whales, mantas and jellyfish swimming along the glass, a wreck or a research station on the floor. Forty-two seas have their own floor and their own life. Seven seas are crossed aboard instead: the Channel on the car train, the Irish Sea, the Baltic, the Strait of Gibraltar, the Aegean, the Balearic Sea and the Java Sea on a ferry. You drive aboard yourself, the clock stands still on the crossing, and you drive off at the far quay.
+Where two places lie on different landmasses that no land joins (Africa and Asia meet at Sinai, the Americas at Panama), a stage on the sea floor lies between them, a third as long as one on land: a glass tunnel of steel ribs, the light of the sea instead of the sun, shoals, sharks, whales, mantas and jellyfish swimming along the glass, a wreck or a research station on the floor. Forty-five seas lie on the ways, each with a life of its own. Eight seas are crossed aboard instead: the Channel on the car train, the Irish Sea, the Baltic, the Strait of Gibraltar, the Aegean, the Balearic Sea, the Java Sea and the Drake Passage on a ferry. The ways within and out of Antarctica that cross the sea are flown. You drive aboard yourself, the clock stands still on the crossing, and you drive off at the far quay.
 
 [shot undersea] In the glass tunnel under the North Atlantic.
 
@@ -215,7 +215,15 @@ Where two places lie on different landmasses that no land joins (Africa and Asia
 
 ## Legendary roads
 
-[stat legends] of the places are legendary roads. A banner announces them when they begin, the game keeps your best time over each from end to end, and each has its signature. The passes climb in hairpins, numbered on the outside and counting down to the top, where the pass's name and height stand on a board, and the road is as high as the board says: coming from far below, a pass begins with a long climb up its valley to the foot of the hairpins. Everywhere the road lies as high as the place's roads really do: it climbs and falls between the places, from the Dead Sea 400 m below the sea to the Altiplano at almost 4000 m and the Himalaya above 5000. All the legs of a climb lie on one mountainside, and the legs below stay in sight. Other high mountains climb in hairpins now and then too. The Atlantic Road has its humped bridges over the sea that seem to end in the air.
+The tour has [stat legends] legendary roads. A banner announces them when they begin, the game keeps your best time over each from end to end, and each has its signature. The passes climb in hairpins, numbered on the outside and counting down to the top, where the pass's name and height stand on a board, and the road is as high as the board says: coming from far below, a pass begins with a long climb up its valley to the foot of the hairpins. Everywhere the road lies as high as the place's roads really do: it climbs and falls between the places, from the Dead Sea 400 m below the sea to the Altiplano at almost 4000 m and the Himalaya above 5000. All the legs of a climb lie on one mountainside, and the legs below stay in sight. Other high mountains climb in hairpins now and then too. The Atlantic Road has its humped bridges over the sea that seem to end in the air.
+
+Some have a way of their own. On the Passo San Boldo five hairpins turn inside tunnels, one above the other, and on the Lysevegen one near the foot does. The Tremola is the cobbled old Gotthard road. On Sa Calobra, the Lysevegen, Kelok 44 and others the sea, the fjord or the crater lake lies flat far below. In the Cañón del Pato one narrow lane runs through short, rough, unlit tunnels, a blue horn sign before each. The Guoliang tunnel is a gallery along the cliff with windows onto the drop. On the Stuart Highway there are great round boulders, termite mounds, road trains three trailers long, camels and kangaroos.
+
+On the **Passage du Gois** in France, a paved causeway to the island of Noirmoutier, the sea comes in while you drive: a line at the foot of the screen counts down until the water is over the road. Arrive first and you earn a bonus for beating the tide; arrive late and you drive through shallow water, a little slower. It never damages the car or ends the run. In rallies, championships and other compared drives the tide does not depend on your clock.
+
+The **Hiiumaa ice road** in Estonia is a lane ploughed across the frozen Baltic and marked with juniper. It is more slippery than snow, so brake early and steer gently. It is winter there whatever the calendar says, and the signs show the real rules: 250 m to the car ahead, and never a speed between 25 and 40 km/h.
+
+The **Snaefell Mountain Road** on the Isle of Man is the mountain course of the motorcycle races: stone walls and sod banks, black and white kerbs, mile boards, the hand-worked scoreboard, an inn full of riders, the electric mountain railway and a great red and white water wheel. Motorcycles are everywhere.
 
 [table legends]
 
@@ -226,6 +234,18 @@ Where two places lie on different landmasses that no land joins (Africa and Asia
 [shot summit] The top of the Stelvio, 2757 m.
 
 [shot hump] A humped bridge of the Atlantic Road.
+
+## Antarctica
+
+The seventh continent has no roads. The tour reaches it from Tierra del Fuego by the ferry across the Drake Passage and leads through nine places. On **King George Island** stations of many countries stand close together, with a little wooden church on its rock. On **Deception Island** you drive inside a flooded volcano, past steaming black sand and the rusty tanks of an old whaling station. The **Antarctic Peninsula** has black peaks, icebergs, seals on floes, gentoo penguins and visitors in red parkas coming ashore. On the **Ekstrom Ice Shelf** the track runs along the edge of the ice past Germany's Neumayer III station. In **Queen Maud Land** granite needles stand out of the ice. On the **Polar Plateau**, long and white, are Vostok and Concordia, traverse trains and old sledges. The **McMurdo Dry Valleys** have hardly any snow: frozen gravel, a frozen lake and the rust-red Blood Falls. On **Ross Island** a smoking volcano stands above two stations and an old expedition hut. The **South Pole Traverse** ends at the striped pole with its mirror ball, the flags and a signpost on which every arm says north.
+
+The way is a groomed track of snow (gravel in the Dry Valleys), marked with green flags on one side and red on the other. In a whiteout the horizon disappears: trust the flags. A katabatic wind pushes you sideways and drives snow across the ground. A ring with two sun dogs may stand round a low sun, and in the dark there are the southern lights. The sun follows today's date, so December has no night and June hardly any day, and the screen shows the month's air temperature.
+
+Along the track something stands every few dozen metres: ridges of wind-packed snow, blocks of blue ice, pennants, sledges with crates, weather masts, small wind generators, parked snow carriers and camps behind walls of snow blocks. Penguin colonies stand back from the track; single birds walk or slide on their bellies, and they never come onto it.
+
+**The snowmobile.** You change over aboard: after the ferry you roll off on two skis and a track, and your own car or motorcycle waits. You also sit on the snowmobile if you start a drive on the ice. It takes your paint and comes in three designs that go with it. It is a little slower than a fast car, and the clock allows for that. It slides long and softly, deep snow beside the track hardly slows it, and it leans a little into a bend. A scrape does not throw you off; a hard crash does. There is no garage in the pause menu while you are on the ice; at the first road you are back in your own seat.
+
+The way home from the South Pole is by plane, a twin-engined one on skis, to Chile. Longer journeys to Antarctica, from the Cape for example, are flown too. Duels, the championship, rallies and courier work never take you to the ice. Antarctica belongs to no one: a visit earns a passport stamp and a souvenir, the awards SEVENTH CONTINENT (all nine places) and 90 SOUTH (the South Pole), and it has its own round map on the passport's world map page.
 
 ## Cities, villages and the roadside
 
@@ -238,6 +258,8 @@ Cities stand on plots in rows some 300 m back from the road, cross streets betwe
 Where a region sells by the road, its stands stand there, built its way, as many as it has and in their season: honesty boxes at farm gates, strawberry kiosks in early summer, pumpkins in an American autumn, melon cages in Russia, chai stalls and dhabas in India, fruit stalls on bamboo in Thailand, unmanned vegetable shelves and vending machines in Japan, charcoal sacks in East Africa, fruit carts under parasols in Latin America, sixty kinds in all. Wind farms turn where the wind blows; there are landmarks once per stage (Big Ben, the Colosseum, the Statue of Liberty, the Taj Mahal, Machu Picchu and over two hundred more), and the Hill of Crosses, the towers of Svaneti, Bhutan's dzongs, Bali's meru towers, funfairs, Dutch lift bridges, truck stops and refineries along the way.
 
 Things move. The sails of the windmills and wind pumps turn, faster in a storm, a pumpjack's beam nods, and the big wheels and carousels of the funfairs, water mills, norias, prayer wheels, swings, hammocks, lanterns and carp streamers all have a moving part. They move within about 400 metres of the car; further off they stand still.
+
+People, animals, bicycles, motorcycles, lorries, buses, tractors and the small things by the road are built as smoothly as the cars. Faces stay simple and friendly. What is square or eight-sided in reality, such as many pagodas, stays that way.
 
 ## National parks and great mountains
 

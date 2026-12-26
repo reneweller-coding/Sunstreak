@@ -187,6 +187,7 @@ shape AMBASSADOR_CAR
     car 0 0 0 0 classic A
 
 shape CYCLE_RICKSHAW
+    vehicle
     home INDIA, BANGLADESH, NEPAL, PAKISTAN, MADAGASCAR, -place:BALOCHISTAN, -place:HIMALAYA, -place:KARAKORAM, -place:MUSTANG | 0.005 3 20 | town
     # A cycle rickshaw: a bicycle front pulling a padded seat for two under a folding hood painted with flowers.
     tube 0 0.35 1.0 0 1.0 0.6 0.03 3 1E1E1E
@@ -194,7 +195,7 @@ shape CYCLE_RICKSHAW
     box 0 0.9 0.3 0.06 0.03 0.12 1E1E1E
     box 0 0.85 -0.5 0.55 0.15 0.35 C82A6A
     box 0 1.2 -0.75 0.55 0.3 0.06 C82A6A
-    blob 0 1.65 -0.6 0.6 0.4 0.4 2A8AC8
+    hood 0 1.15 -0.5 0.6 0.72 0.45 2A8AC8
     blob 0.4 1.65 -0.3 0.02 0.12 0.12 F2C21E
     wheel 0 0.35 1.0 0.35 2A2A2A
     wheel -0.55 0.35 -0.5 0.35 2A2A2A

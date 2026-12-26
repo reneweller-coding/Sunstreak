@@ -234,6 +234,24 @@ private:
     float renderChords();
 
     /**
+     * @brief Renders the motor line and what speed adds to it.
+     * @return its sample
+     */
+    float renderMotor();
+
+    /**
+     * @brief Renders the synth pad and the stabs of the dance stations.
+     * @return their sample
+     */
+    float renderSynths();
+
+    /**
+     * @brief How far the current section has risen.
+     * @return 0..1
+     */
+    float riseAmount() const;
+
+    /**
      * @brief Renders the drum kit.
      * @param[out] reverbSend  the snare's share for the reverb
      * @return the drums' sample
@@ -343,6 +361,35 @@ private:
     float m_chipChord[3] = {};                  ///< chip arpeggio chord (Hz)
     float m_chipPh = 0.0f;                      ///< the chip arpeggio's phase
     float m_chipT = 9.0f;                       ///< seconds since its note
+
+    // The dance heart: synth lead and hook, pad, stabs.
+    Tone     m_synthVoice;            ///< the synth lead
+    int8_t   m_hook[32] = {};         ///< the hook: two bars of chord tones, -1 rest, -2 hold
+    float    m_synPh[8] = {};         ///< the pad's oscillators
+    float    m_synEnv = 0.0f;         ///< its envelope
+    float    m_synGate = 1.0f;        ///< its gate
+    float    m_stabPh[6] = {};        ///< the stabs' oscillators
+    float    m_synStabT = 9.0f;       ///< seconds since a stab
+    float    m_hush = 1.0f;           ///< the silence before a drop
+    float    m_hushTarget = 1.0f;     ///< where it goes
+    dsp::Svf m_synF;                  ///< the pad's low-pass
+    dsp::Svf m_synLow;                ///< what the pad leaves to the bass
+    dsp::Svf m_synCut;                ///< the stabs' low-pass
+    dsp::Svf m_droneLow;              ///< what the drone leaves to the bass
+    unsigned m_mute = 0;              ///< parts left out, for measuring stems (0 in the game)
+
+    // The motor that keeps every station driving.
+    float    m_drv = 0.0f;            ///< the game's speed, smoothed
+    float    m_motT = 9.0f;           ///< seconds since the motor's note
+    float    m_motF = 220.0f;         ///< its pitch
+    float    m_motVel = 1.0f;         ///< its velocity
+    float    m_motPh[3] = {};         ///< its oscillators (the third: the upper line)
+    float    m_mot2T = 9.0f;          ///< seconds since the upper line's note
+    float    m_mot2F = 440.0f;        ///< its pitch
+    float    m_dHatT = 9.0f;          ///< seconds since a hat of speed
+    float    m_arpLp = 0.0f;          ///< the arpeggio's low-pass that speed lifts
+    int      m_drumless = 0;          ///< bars without the kit so far
+    dsp::Svf m_motCut;                ///< the motor's low-pass
 
     // Drone.
     float m_droneT = 0.0f;     ///< seconds the drone has sounded
