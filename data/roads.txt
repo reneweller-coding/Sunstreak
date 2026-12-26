@@ -1000,3 +1000,12 @@ portal TIMBER | region:CANADA/BRITISH COLUMBIA
 portal ROCK | region:AUSTRALIA/TASMANIA
 parapet STEEL C8402E | region:USA/CALIFORNIA
 parapet BALUSTRADE D8CDB4 | region:ITALY/LIGURIA, CAMPANIA
+# --- Legends europe
+width 2.7 | place:SAN_BOLDO
+width 2.6 | place:DEREBASI
+width 2.8 | place:LYSEVEGEN
+width 3.0 | place:TREMOLA
+rail WALL C4BEAC | place:SAN_BOLDO
+rail STONES ACA498 ACA498 | place:TREMOLA
+rail STONES 7E807A 7E807A | place:LYSEVEGEN
+portal ROCK | place:SAN_BOLDO, LYSEVEGEN

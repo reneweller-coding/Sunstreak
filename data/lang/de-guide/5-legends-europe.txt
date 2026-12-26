@@ -1,0 +1,5 @@
+# Der Reiseführer: die neuen legendären Straßen Europas (PLACE | SATZ, siehe data/README.txt).
+SAN_BOLDO | 1918 schlugen Pioniere diese Kehren in etwa hundert Tagen in eine senkrechte Felswand.
+TREMOLA | Granitpflaster deckt noch die alte Gotthardstraße, Kehre über Kehre auf Mauern aus behauenem Stein.
+LYSEVEGEN | 27 Kehren verbinden kahle Granithöhen mit dem Fjord; im Winter versperrt der Schnee die Straße.
+DEREBASI | Schotterkehren ohne Leitplanke steigen aus grünen Tälern am Schwarzen Meer zu den Almen.

@@ -388,3 +388,8 @@ mix place:GARDEN_ROUTE | - | - | two 3 adventure:60 tourer:40
 mix place:PAMIR_HIGHWAY | - | - | two 4 moto:40 adventure:40 enduro:20
 mix place:KARAKORAM | - | - | two 12 moto:75 adventure:18 enduro:7
 mix place:LADAKH,MANALI | - | - | two 10 moto:70 adventure:30
+# --- Legends europe: narrow mountain roads carry no lorries
+mix place:SAN_BOLDO | - | - | trucks 0 | two 16
+mix place:TREMOLA | - | - | trucks 0 | two 22 adventure:28 tourer:22 naked:20 sport:20 supermoto:10
+mix place:LYSEVEGEN | - | - | trucks 0 | two 10 adventure:40 tourer:40 naked:20
+mix place:DEREBASI | pickup:4 hatch:2 suv:2 oldsaloon:2 | - | trucks 0 | two 8

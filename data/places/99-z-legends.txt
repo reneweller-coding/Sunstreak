@@ -20,35 +20,70 @@ place SAN_BOLDO | PASSO SAN BOLDO | ITALY | MORNING | VENETO
     serpentine 18 TORNANTE
     summit 706 PASSO SAN BOLDO
     legend HAIRPINS INSIDE THE ROCK
-    land 5E9048 548640 6E9850
+    land 4C7E36 447232 57883E
     hills 50 40 20
-    drive 2 0.25 0.96 4
+    drive 2 0.2 0.96 4
     bends 1.0 1.0 0.95
-    p BROADLEAF 0.3 5 150
-    p ROCK 0.08 3 60
+    tunnels 0.45
+    cliffs left 15 170 limestone B2AC9C 8C877A gap 0.25
+    rails
+    posts 0
+    p BROADLEAF 0.34 6 150
+    p BROADLEAF 0.1 4 30 0.5 0.8
+    p ROCK 0.06 3 50
+    landmark LG_SB_ROCK_FACE 12 20
+    once 5
+    scatter LG_SB_GALLERY 0.035 3 9 1 1
+    landmark LG_SB_TRAFFIC_LIGHT 1.5 2
+    once 2
+    landmark LG_SB_OSTERIA 9 14
 
-place TREMOLA | TREMOLA | SWITZERLAND | ALPINE | URI
+place TREMOLA | TREMOLA | SWITZERLAND | ALPINE | TICINO
     serpentine 24
-    summit 2106 GOTTHARD PASS
+    summit 2106 PASSO DEL SAN GOTTARDO
     legend 24 COBBLED HAIRPINS OF THE OLD GOTTHARD ROAD
-    land 7A9858 6E8C50 8A8C80
-    ranges 5E6676 F2F4F8 15
+    land 758A4C 6A8046 7C7E72
+    ranges 5E6676 D8DEE6 15
     hills 60 50 -10
-    drive 2 0.3 0.98 4
+    drive 2 0.2 0.98 4
     bends 1.0 1.0 1.0
+    cobbles
+    rails
+    posts 0
     snowwalls 3
-    p ROCK 0.2 3 60
+    p ROCK 0.14 3 60
+    p BOULDER 0.012 8 60
+    landmark LG_TR_TIERS 5 9
+    once 7
+    scatter LG_TR_WALL_STEP 0.04 3 8 1 1
+    scatter LG_TR_MARMOTS 0.022 3 14 1 1
+    landmark LG_TR_MAIL_COACH 3 5
+    once 2
+    landmark LG_TR_HOSPICE 8 16
 
 place LYSEVEGEN | LYSEVEGEN | NORWAY | ALPINE | ROGALAND
     serpentine 27
+    summit 950 ANDERSVATN
     legend 27 HAIRPINS DOWN TO THE LYSEFJORD
-    land 7A8268 6E785E 868A7C
-    ranges 5E646C D8DEE6 14
-    hills 60 60 -60
-    drive 2 0.2 0.96 6
+    land 79765F 6C6A56 858270
+    ranges 565C66 C8D0DA 14
+    hills 40 24 -60
+    sea 0 0.8 -55
+    water 7A9AB0
+    drive 2 0.15 0.96 6
     bends 1.0 1.0 1.0
+    rails
+    posts 0
     snowwalls 4
-    p ROCK 0.25 2 70
+    p ROCK 0.2 2 70
+    p BOULDER 0.02 8 90
+    scatter LG_LY_DOME 0.045 5 35 0.7 1.4
+    scatter LG_LY_CAIRNS 0.04 2 5 1 1
+    scatter LG_LY_TARN 0.018 6 25 1 1
+    scatter LG_LY_SHEEP 0.022 3 16 1 1
+    landmark LG_LY_CAFE 4 8
+    once 2
+    landmark LG_LY_POWER 8 18
 
 place SNAEFELL | SNAEFELL MOUNTAIN ROAD | ISLE OF MAN | MORNING
     sea 0.35 0 -6
@@ -64,14 +99,26 @@ place DEREBASI | DEREBASI BENDS | TURKEY | MIST | BAYBURT
     serpentine 13
     summit 2330 SOGANLI PASS
     legend THE D915, THIRTEEN HAIRPINS WITHOUT A RAIL
-    fog 0.0012 D0D6DA
-    land 6E8A4E 648046 82885C
-    ranges 6A7078 E8ECF0 14
+    fog 0.001 C8D0D4
+    land 58843A 4E7834 6A8A46
+    ranges 5A6670 D8E0E6 14
     hills 60 60 -60
+    road 8E785A 8E785A
     drive 2 0.1 0.85 12
     bends 1.0 1.0 1.0
     posts 0
-    p ROCK 0.15 3 60
+    p ROCK 0.08 3 60
+    p SPRUCE 0.07 14 150
+    p SHRUB 0.1 3 60
+    landmark LG_DB_BENDS 8 18
+    once 5
+    landmark LG_DB_YAYLA 8 18
+    once 4
+    scatter LG_DB_YAYLA_HOUSE 0.02 10 45 1 1
+    scatter LG_DB_SERENDER 0.012 5 20 1 1
+    scatter LG_DB_HIVES 0.03 3 12 1 1
+    landmark LG_DB_TEA 3 6
+    once 2
 
 place PANLONG | PANLONG ANCIENT ROAD | CHINA | ALPINE | XINJIANG
     local 盘龙古道
