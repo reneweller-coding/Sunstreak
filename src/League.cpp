@@ -330,7 +330,7 @@ const char *traitName( TraitE trait )
 
 const char *venueName( VenueE kind )
 {
-    static const char *names[] = { "CITY BY NIGHT", "MOUNTAIN ROAD", "WET RACE", "DESERT", "COAST", "COUNTRY" };
+    static const char *names[] = { "CITY BY NIGHT", "MOUNTAIN ROAD", "WET RACE", "DRY LANDS", "COAST", "COUNTRY" };
     return names[std::min( static_cast<int>( kind ), static_cast<int>( VenueE::COUNT ) - 1 )];
 }
 

@@ -249,7 +249,7 @@ void Game::drawLeague()
             line = "FIVE RACES ON DRAWN TRACKS, IN THE GARAGE'S VEHICLE";
         else if ( m_menuIndex == 3 )
             line = format( "%d SEASONS FINISHED", static_cast<int>( m_records.m_trophies.size() ) );
-        drawTextFx( line, mid, H * 0.16f + 320.0f * u, 15.0f * u, Ink, AlignE::CENTER, 0.6f );
+        drawTextFx( line, mid, H * 0.16f + 355.0f * u, 15.0f * u, Ink, AlignE::CENTER, 0.6f );
         return;
     }
 
@@ -260,7 +260,7 @@ void Game::drawLeague()
         drawTextFx( std::string( divisionName( m_lg.m_season.m_division ) ) + ( m_lg.m_bikes ? "  -  MOTORCYCLES" : "  -  CARS" ),
                     mid, y + 16.0f * u, 24.0f * u, Accent, AlignE::CENTER, 0.8f );
         const float head = y + 58.0f * u;
-        const float col[] = { 24.0f, 70.0f, 340.0f, 510.0f, 600.0f, 710.0f, 800.0f };
+        const float col[] = { 24.0f, 70.0f, 330.0f, 540.0f, 630.0f, 750.0f, 840.0f };
         const char *names[] = { "", "PLACE", "COUNTRY", "LENGTH", "DATE", "WEATHER", "WINNER" };
         for ( int i = 1; i < 7; ++i ) drawText( names[i], x + col[i] * u, head, 10.0f * u, Dim );
         for ( int i = 0; i < LeagueRounds; ++i )
@@ -304,9 +304,11 @@ void Game::drawLeague()
                              : leagueConditions( round ).m_night                                            ? TraitE::NIGHT_OWL
                              : leagueConditions( round ).m_mountain                                         ? TraitE::GOAT
                                                                                                             : TraitE::NONE;
-        int other = -1;
+        int  other = -1;
+        bool suited = false;
         for ( int i = 0; i < RivalCount; ++i )
             if ( i != m_lg.m_opponent && suits != TraitE::NONE && list[static_cast<size_t>( i )].m_trait == suits ) other = i;
+        suited = other >= 0;
         if ( other < 0 )
             for ( const auto &[who, points] : m_lg.m_season.table() )
                 if ( who >= 0 && who != m_lg.m_opponent )
@@ -328,7 +330,7 @@ void Game::drawLeague()
             drawText( r.m_country + "   " + carSpec( m_lg.m_bikes ? CarCount + r.m_bike : r.m_car ).m_name, x + 54.0f * u,
                       cy + 52.0f * u, 12.0f * u, Dim );
             drawText( traitName( r.m_trait ), x + w - 24.0f * u, cy + 22.0f * u, 14.0f * u, Cyan, AlignE::RIGHT );
-            drawText( k == 0 ? "YOUR OPPONENT OF THE SEASON" : "SUITS THIS RACE", x + w - 24.0f * u, cy + 48.0f * u,
+            drawText( k == 0 ? "YOUR OPPONENT OF THE SEASON" : suited ? "SUITS THIS RACE" : "BEST OF THE FIELD", x + w - 24.0f * u, cy + 48.0f * u,
                       10.0f * u, Accent, AlignE::RIGHT );
             drawText( r.m_about, x + 54.0f * u, cy + 80.0f * u, 13.0f * u, Ink );
             drawText( k == 0 ? says( r.m_name, r.m_before ) : std::string(), x + 54.0f * u, cy + 112.0f * u, 13.0f * u,
@@ -427,6 +429,7 @@ void Game::drawLeagueResults()
     {
         const Color c = who < 0 ? Accent : ( rank == 1 ? Gold : Ink );
         drawText( format( "%2d", rank ), x + 28.0f * u, ry, 14.0f * u, c );
+        DrawRectangleRec( Rectangle{ x + 65.0f * u, ry - 1.0f * u, 8.0f * u, 16.0f * u }, Color{ 255, 255, 255, 90 } );
         DrawRectangleRec( Rectangle{ x + 66.0f * u, ry, 6.0f * u, 14.0f * u }, colourOf( who ) );
         drawText( nameOf( who ), x + 84.0f * u, ry, 14.0f * u, c );
         drawText( countryOf( who ), x + 340.0f * u, ry, 12.0f * u, Dim );

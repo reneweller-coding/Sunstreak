@@ -1606,7 +1606,8 @@ void Game::draw()
     if ( menuScreen ) drawPopups();
 
     if ( m_nowTimer < 4.5f && !m_nowPlaying.empty() && m_state != StateE::PASSPORT && m_state != StateE::RALLIES &&
-         m_state != StateE::VIEWER )
+         m_state != StateE::VIEWER && m_state != StateE::CALENDAR && m_state != StateE::RIVALS &&
+         m_state != StateE::TROPHIES )
     {
         const float a = std::min( 1.0f, m_nowTimer * 4.0f ) * std::min( 1.0f, ( 4.5f - m_nowTimer ) * 1.5f );
         // Menus keep the bottom line for their hints: there the radio shows in the top left corner.
