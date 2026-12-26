@@ -473,6 +473,29 @@ private:
     void riderEvents();
 
     /**
+     * @brief Whether the place at a distance is crossed on a snowmobile (BiomeDef::m_piste).
+     * @param[in] s  distance along the road
+     * @return true if it is
+     */
+    bool pisteAt( double s ) const;
+
+    /**
+     * @brief What the player drives there: the chosen vehicle, or the snowmobile (GameSled.cpp).
+     * @param[in] s  distance along the road
+     * @return 0..DriveCount-1, or SledIndex
+     */
+    int drivenIndex( double s ) const;
+
+    /**
+     * @brief Puts the player on the snowmobile or back into their own vehicle, as the place asks.
+     * @param[in] quiet  without saying so
+     */
+    void sledCheck( bool quiet = false );
+
+    /** @brief Builds the meshes of what the player drives now. */
+    void dressDriven();
+
+    /**
      * @brief The rules of a time attack in one step.
      * @param[in] h  seconds
      */
@@ -1175,6 +1198,16 @@ private:
     /** @brief Builds what the crossing shows: the vessel, the water and the coasts, gulls, or the tunnel. */
     void buildCrossingScene();
 
+    /** @brief Builds the flight's scene: the sea, its ice, the mountains at both ends and the plane (GameSled.cpp). */
+    void buildFlightScene();
+
+    /**
+     * @brief The flight in the crossing's time: the plane on skis over ice, floes, sea and the first mountains.
+     * @param[in,out] in   the scene
+     * @param[out]    cam  the camera
+     */
+    void flightScene( SceneInput &in, CameraView &cam );
+
     /** @brief Forgets the crossing's meshes. */
     void unloadCrossingScene();
 
@@ -1556,6 +1589,8 @@ private:
     Mesh                      m_crossCoastA{};                  ///< the coast left behind
     Mesh                      m_crossCoastB{};                  ///< the coast ahead
     Mesh                      m_crossGull{};                    ///< a gull
+    Mesh                      m_crossIce{};                     ///< floes and icebergs, towards Antarctica
+    Mesh                      m_crossProps{};                   ///< the plane's propellers in their second position
     float                     m_fireworkIn = 0.0f;              ///< seconds to the next firework
     int m_albumWanted = -1;   ///< the landmark to photograph on the next frame (a LANDMARK variant)
     std::map<std::string, Texture2D> m_albumTex;       ///< photos loaded for the passport

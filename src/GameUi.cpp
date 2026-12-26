@@ -5,6 +5,7 @@
  */
 #include "Season.h"
 #include "Game.h"
+#include "Sled.h"
 #include "Seat.h"
 
 #include "Clubs.h"
@@ -1560,8 +1561,10 @@ void Game::buildScene( SceneInput &in )
         float  gx = 0.0f, gyaw = 0.0f;
         if ( m_ghost.at( m_raceTime, gs, gx, gyaw ) )
         {
-            CarDraw ghost{ gs, gx, gyaw, m_ghost.m_car, m_ghost.m_paint, 0.35f };
-            if ( const CarSpec &spec = carSpec( m_ghost.m_car ); spec.m_bike )
+            // (A ghost rides the snowmobile where the drive did: by the place, whatever its file says.)
+            const int car = pisteAt( gs ) ? SledIndex : m_ghost.m_car == SledIndex ? m_carIndex : m_ghost.m_car;
+            CarDraw   ghost{ gs, gx, gyaw, car, m_ghost.m_paint, 0.35f };
+            if ( const CarSpec &spec = carSpec( car ); spec.m_bike )
             {
                 // Its lean is what the bend asks at the speed it had.
                 double s0 = gs;
@@ -1569,7 +1572,7 @@ void Game::buildScene( SceneInput &in )
                 m_ghost.at( m_raceTime - 0.2f, s0, x0, yaw0 );
                 const float v = static_cast<float>( gs - s0 ) / 0.2f;
                 ghost.m_lean = bikeLean( spec.m_two, m_track->frameAt( gs ).m_curve * v * v, v );
-                ghost.m_mesh = &m_models.ghostBike( m_ghost.m_car, m_ghost.m_paint );
+                ghost.m_mesh = &m_models.ghostBike( car, m_ghost.m_paint );
             }
             in.m_cars.push_back( ghost );
         }
@@ -2886,6 +2889,11 @@ void Game::drawViewer()
 void Game::buildCrossingScene()
 {
     unloadCrossingScene();
+    if ( m_crossing.m_type == CrossingE::PLANE )
+    {
+        buildFlightScene();
+        return;
+    }
     const bool ferry = m_crossing.m_type == CrossingE::FERRY;
     const int  vessel = landmarkByName( ferry ? "FERRY_SHIP" : "CAR_TRAIN" );
     if ( vessel >= 0 ) m_crossVessel = m_models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( vessel ) ).upload();
@@ -2930,6 +2938,12 @@ void Game::buildCrossingScene()
                   Color{ 236, 238, 240, 255 } );
         gull.box( Vector3{ 0.0f, 0.0f, 0.0f }, Vector3{ 0.16f, 0.16f, 0.7f }, Color{ 200, 202, 206, 255 } );
         m_crossGull = gull.upload();
+        if ( from.m_piste || to.m_piste )
+        {
+            MeshBuilder ice;
+            buildIce( ice, 70, 30.0f, 330.0f, -100.0f, 620.0f );
+            m_crossIce = ice.upload();
+        }
     }
     else
     {
@@ -2966,7 +2980,7 @@ void Game::buildCrossingScene()
 
 void Game::unloadCrossingScene()
 {
-    for ( Mesh *mesh : { &m_crossVessel, &m_crossWater, &m_crossCoastA, &m_crossCoastB, &m_crossGull } )
+    for ( Mesh *mesh : { &m_crossVessel, &m_crossWater, &m_crossCoastA, &m_crossCoastB, &m_crossGull, &m_crossIce, &m_crossProps } )
     {
         if ( mesh->vaoId ) UnloadMesh( *mesh );
         *mesh = Mesh{};
@@ -2991,6 +3005,11 @@ void Game::crossingScene( SceneInput &in, CameraView &cam )
     in.m_showcase = true;
     in.m_pieces.clear();
     Vector3 target{}, pos{};
+    if ( m_crossing.m_type == CrossingE::PLANE )
+    {
+        flightScene( in, cam );
+        return;
+    }
     if ( ferry )
     {
         // The ship under way between the coasts, gulls over its stern; the camera swings round from behind.
@@ -3000,6 +3019,16 @@ void Game::crossingScene( SceneInput &in, CameraView &cam )
         in.m_pieces.push_back( { &m_crossWater, Vec3d{ 0.0, -3.0, 0.0 }, 0.0f } );
         in.m_pieces.push_back( { &m_crossCoastA, Vec3d{ 0.0, -3.0, -1300.0 }, 0.0f } );
         in.m_pieces.push_back( { &m_crossCoastB, Vec3d{ 0.0, -3.0, 2400.0 - 90.0 * t }, 0.0f } );
+        if ( m_crossIce.vertexCount )
+        {
+            // Floes and bergs come into view towards the far shore (leaving the ice, they fall behind).
+            const bool there = biomeDef( m_track->stageBiome( m_track->stageAt( m_crossing.m_land ) ) ).m_piste;
+            in.m_pieces.push_back( { &m_crossIce, Vec3d{ 0.0, -3.0, there ? 1000.0 - 100.0 * t : -200.0 - 70.0 * t }, 0.0f } );
+            // A wild sky over the passage.
+            const float wild = 0.8f;
+            in.m_env.m_cloudAmount = std::max( in.m_env.m_cloudAmount, wild );
+            in.m_env.m_fogDensity = std::max( in.m_env.m_fogDensity, 0.0011f );
+        }
         for ( int g = 0; g < 5; ++g )
         {
             const float a = t * ( 0.7f + 0.12f * static_cast<float>( g ) ) + static_cast<float>( g ) * 1.3f,
@@ -3046,7 +3075,7 @@ void Game::crossingScene( SceneInput &in, CameraView &cam )
 void Game::drawCrossing()
 {
     const float     W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() ), u = unit();
-    const bool      ferry = m_crossing.m_type == CrossingE::FERRY;
+    const bool      ferry = m_crossing.m_type == CrossingE::FERRY, plane = m_crossing.m_type == CrossingE::PLANE;
     const BiomeDef &dest = biomeDef( m_track->stageBiome( m_track->stageAt( m_crossing.m_land ) ) );
     const BiomeDef &sea = biomeDef( m_crossing.m_sea );
     const std::string to = dest.m_name ? dest.m_name : "", over = sea.m_name ? sea.m_name : "";
@@ -3058,9 +3087,9 @@ void Game::drawCrossing()
     DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( band ), Color{ 0, 0, 0, 90 } );
     for ( size_t i = 0; i < said.size(); ++i )
         drawText( said[i], W * 0.5f, 130.0f * u + step * static_cast<float>( i ), GuideSize * u, Ink, AlignE::CENTER );
-    drawTextFx( format( ferry ? "FERRY TO %s" : "CAR TRAIN TO %s", lang::text( to ).c_str() ), W * 0.5f, 34.0f * u, 30.0f * u, Ink,
+    drawTextFx( format( ferry ? "FERRY TO %s" : plane ? "PLANE TO %s" : "CAR TRAIN TO %s", lang::text( to ).c_str() ), W * 0.5f, 34.0f * u, 30.0f * u, Ink,
                 AlignE::CENTER, 0.6f );
-    drawText( format( ferry ? "ACROSS THE %s" : "UNDER THE %s", lang::text( over ).c_str() ), W * 0.5f, 78.0f * u, 14.0f * u, Accent,
+    drawText( format( ferry ? "ACROSS THE %s" : plane ? "OVER THE %s" : "UNDER THE %s", lang::text( over ).c_str() ), W * 0.5f, 78.0f * u, 14.0f * u, Accent,
               AlignE::CENTER );
     drawText( "THE CLOCK STANDS STILL", W * 0.5f, 102.0f * u, 11.0f * u, Dim, AlignE::CENTER );
     const float k = clampf( m_stateTime / CrossingTime, 0.0f, 1.0f ), bw = W * 0.4f, bx = W * 0.3f, by = H - 70.0f * u;
@@ -3929,7 +3958,8 @@ void Game::drawHud()
     const float gx = x0 - 6.0f * u;
     DrawRectangleRounded( Rectangle{ gx - 56.0f * u, H - 120.0f * u, 54.0f * u, 64.0f * u }, 0.2f, 6,
                           Color{ 8, 10, 22, 170 } );
-    drawTextFx( m_car.m_reverse ? std::string( "R" ) : format( "%d", m_car.m_gear + 1 ), gx - 29.0f * u, H - 108.0f * u,
+    // (The snowmobile's belt drive has no gears to show: forwards or backwards.)
+    drawTextFx( m_car.m_reverse ? std::string( "R" ) : m_car.m_spec.m_sled ? std::string( "D" ) : format( "%d", m_car.m_gear + 1 ), gx - 29.0f * u, H - 108.0f * u,
                 40.0f * u, m_settings.m_manualGears ? Accent : Ink, AlignE::CENTER, 0.3f );
     txt( "BOOST", x0, H - 30.0f * u, 11.0f * u, Cyan );
     const float bx = x0 + 70.0f * u, bw = right - bx;
@@ -4089,6 +4119,10 @@ void Game::drawPauseMenu()
     const bool  room = !said.empty() && fits >= 40.0f * u;
     const float y = room ? std::min( H * 0.24f, fits ) : H * 0.24f;
     drawMenu( "PAUSE", items, {}, y );
+    // Why the garage is not among them.
+    if ( m_car.m_spec.m_sled && !m_two )
+        drawText( "NO OTHER VEHICLE ON THE ICE: YOURS WAITS ABOARD", W * 0.5f, y + menu + 14.0f * u, 12.0f * u, Dim,
+                  AlignE::CENTER );
     if ( !room ) return;
     const float top = y + menu + 44.0f * u;
     float       wide = textWidth( placeName( place ), 13.0f * u );

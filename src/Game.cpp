@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Game.h"
+#include "Sled.h"
 #include "Seat.h"
 #include "StartLog.h"
 
@@ -1099,6 +1100,7 @@ void Game::finishCrossing()
     const Segment &seg = m_track->segment( static_cast<long>( s / SegmentLength ) );
     const float    x = clampf( m_car.m_x, -seg.m_halfWidth + 1.2f, seg.m_halfWidth - 1.2f );
     m_car.reset( carSpec( m_carIndex ), s, x, *m_track );
+    sledCheck();
     m_skidOn[0] = m_skidOn[1] = false;
     const float density = m_traffic.m_density;
     if ( !m_demo )
@@ -1288,7 +1290,8 @@ std::vector<std::string> Game::pauseItems() const
     if ( m_two ) return { "RESUME", "RESTART", "NEXT SONG", "SETTINGS", "QUIT TO TITLE" };
     // Another vehicle where no time and no place is at stake, and not while this one flies or lies on the road.
     if ( ( m_mode == ModeE::ENDLESS || m_mode == ModeE::TRAVEL ) && m_setup.m_params.m_length <= 0.0 && !m_demo &&
-         !m_timeUp && !m_finishedTrack && !m_car.fallen() && !m_car.m_airborne && m_car.m_crashTimer <= 0.0f )
+         !m_timeUp && !m_finishedTrack && !m_car.fallen() && !m_car.m_airborne && m_car.m_crashTimer <= 0.0f &&
+         !m_car.m_spec.m_sled )
         items.push_back( "GARAGE" );
     if ( ( m_mode == ModeE::ENDLESS || ( m_mode == ModeE::RALLY && m_planner.m_driving ) ) && !m_demo && !m_timeUp &&
          !m_finishedTrack )
@@ -1537,6 +1540,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_guideCard.arrive( m_track->stageBiome( m_track->stageAt( startS ) ) );
     m_lastS = startS;
     m_startS = startS;
+    sledCheck();
 }
 
 TrackParams Game::endlessParams() const
@@ -1730,10 +1734,11 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
     if ( m_options.m_find >= 6 && m_options.m_find <= 9 )
     {
         // Testing: start before the first undersea tunnel's portal, inside it, or before its far portal; or before the
-        // first ferry.
+        // first ferry or plane.
         Track probe( setup.m_seed, params, m_options.m_startBiome );
         for ( int st = 1; st < 400; ++st )
-            if ( m_options.m_find == 9 ? biomeDef( probe.stageBiome( st ) ).m_crossing == CrossingE::FERRY
+            if ( m_options.m_find == 9 ? biomeDef( probe.stageBiome( st ) ).m_crossing == CrossingE::FERRY ||
+                                             biomeDef( probe.stageBiome( st ) ).m_crossing == CrossingE::PLANE
                                        : biomeDef( probe.stageBiome( st ) ).m_underwater )
             {
                 const double portal = probe.stageStart( st );
@@ -2841,7 +2846,9 @@ void Game::riderEvents()
     {
         // Rider and passenger come off to the side the machine goes down to.
         m_car.m_eventFall = false;
-        const Ride  ride = playerRide( m_car.m_spec.m_two, paintColor( m_paintIndex ), paintColor( m_settings.m_decalColor ) );
+        const Ride  ride = m_car.m_spec.m_sled
+                               ? sledRide( m_paintIndex )
+                               : playerRide( m_car.m_spec.m_two, paintColor( m_paintIndex ), paintColor( m_settings.m_decalColor ) );
         const float side = m_car.m_fallSide, speed = m_car.m_speed;
         m_traffic.throwRider( ride.m_look[0], ride.m_helmet[0], m_car.m_s, m_car.m_x + side * 0.7f, speed * 0.8f,
                               side * 1.8f );
@@ -2951,6 +2958,7 @@ void Game::carStep( float h, const CarInput &in )
     if ( m_car.m_habit.m_inFord && !m_wasInFord && !m_demo ) m_audio.play( SfxE::WHOOSH, 0.9f, 0.0f, 0.6f );
     m_wasInFord = m_car.m_habit.m_inFord;
     riderEvents();
+    sledCheck();
     if ( m_car.m_driftAmount > 0.5f && m_car.m_crashTimer <= 0.0f )
     {
         // Drifting counts its metres and, with its feel on, fills the boost tank a little (LOOK ONLY leaves the drive
@@ -3087,7 +3095,7 @@ void Game::worldStep( float h )
     {
         // The police: a patrol car of the country now and then; too fast past it, a chase until caught or away.
         PoliceEvents pe;
-        const bool enabled = m_settings.m_police && !m_two && !m_demo && !m_setup.m_race &&
+        const bool enabled = m_settings.m_police && !m_two && !m_demo && !m_setup.m_race && !m_car.m_spec.m_sled &&
                              m_mode != ModeE::CAREER && m_state == StateE::RACE && !m_timeUp;
         if ( m_car.fallen() ) m_police.m_beside = 0.0f;   // nobody is stopped while they get up
         m_police.update( h, track, m_car.m_s, m_car.m_x, m_car.m_speed, m_car.m_spec.m_topSpeed, m_traffic, m_models,
@@ -3147,7 +3155,7 @@ void Game::worldStep( float h )
         // A fast train on its viaduct beside the road: pass its nose before the stretch ends.
         TrainEvents ev;
         const bool  enabled = !m_two && !m_demo && !m_setup.m_race && m_mode != ModeE::CAREER && m_state == StateE::RACE && !m_timeUp &&
-                              !m_finishedTrack;
+                              !m_finishedTrack && !m_car.m_spec.m_sled;
         m_train.update( h, track, m_car, enabled, ev );
         if ( m_train.active() ) m_models.needTrain( m_train.m_stretch.m_line );
         const std::string name = m_train.m_stretch.m_line >= 0
@@ -3177,7 +3185,7 @@ void Game::worldStep( float h )
         // The local hero: a duel to the next checkpoint, with words in their language.
         HeroEvents ev;
         const bool enabled = !m_two && !m_demo && !m_setup.m_race && m_mode != ModeE::CAREER && m_state == StateE::RACE && !m_timeUp &&
-                             !m_finishedTrack &&
+                             !m_finishedTrack && !m_car.m_spec.m_sled &&
                              m_police.m_state != PoliceStateE::CHASE && m_thief.m_state == HeroStateE::NONE;
         m_hero.update( h, track, m_car, m_traffic, enabled, ev );
         const Phrases &words = phrasesOf( m_hero.m_country.empty() ? nullptr : m_hero.m_country.c_str() );
@@ -3212,7 +3220,7 @@ void Game::worldStep( float h )
         // Hitchhikers: stop beside them, take them to the next place in time, and they thank you in their language.
         PassengerEvents pe;
         const bool enabled = !m_two && !m_demo && !m_setup.m_race && m_mode != ModeE::CAREER && m_state == StateE::RACE && !m_timeUp &&
-                             !m_finishedTrack;
+                             !m_finishedTrack && !m_car.m_spec.m_sled;
         // (A fallen rider picks nobody up, however slowly the machine slides.)
         // (While the car is washed the clocks stand.)
         m_passenger.update( m_wash.m_busy ? 0.0f : h, track, m_car.m_s, m_car.m_x, m_car.fallen() ? 100.0f : m_car.m_speed,
@@ -4215,7 +4223,28 @@ void Game::emitParticles( float dt )
 
     // In a drift the outer rear tyre smokes most (+x is the car's left; the bend pushes outwards).
     const float outerX = m_car.m_drift >= 0.0f ? wheelX : -wheelX;
-    if ( m_car.m_slip > 0.25f )
+    const bool sled = m_car.m_spec.m_sled;
+    if ( sled && m_car.m_speed > 4.0f && !m_car.m_airborne && !m_car.fallen() )
+    {
+        // The snow the track throws up: low and no wider than the machine, so that it never hides a lane.
+        const float pace = clampf( m_car.m_speed / 40.0f, 0.0f, 1.0f );
+        const float hard = std::max( { m_car.m_throttle, m_car.m_driftAmount, m_car.m_offroad } );
+        for ( int i = emitCount( ( 10.0f + 45.0f * hard ) * pace, dt, r ); i > 0; --i )
+        {
+            Particle p;
+            p.m_pos = poseLocal( pose, r.range( -0.25f, 0.25f ), 0.15f, -m_car.m_spec.m_length * 0.5f - 0.2f );
+            p.m_vel = Vector3Add( Vector3Scale( carVel, 0.55f ),
+                                  Vector3{ r.range( -0.5f, 0.5f ), r.range( 0.4f, 1.3f ), r.range( -0.5f, 0.5f ) } );
+            p.m_maxLife = r.range( 0.3f, 0.65f );
+            p.m_size = 0.14f + 0.08f * m_car.m_offroad;
+            p.m_grow = 0.9f;
+            p.m_color = Color{ 232, 240, 252, 120 };
+            p.m_drag = 1.4f;
+            p.m_gravity = 3.5f;
+            m_particles.emit( p );
+        }
+    }
+    if ( m_car.m_slip > 0.25f && !sled )
     {
         // It must not hide who is where on the road: thin outside a drift, and hardly any when the car is slow.
         const bool  drifting = m_car.m_driftAmount > 0.3f;
@@ -4244,7 +4273,13 @@ void Game::emitParticles( float dt )
         // Black where the tyres slide on asphalt; on snow, sand, gravel and the verge every wheel leaves its rut.
         Color tone = { 14, 14, 16, static_cast<unsigned char>( 170.0f * std::min( 1.0f, slide ) ) };
         bool  mark = tarmac && slide >= 0.35f;
-        if ( driving && !mark && m_car.m_speed > 3.0f )
+        if ( sled )
+        {
+            // Two shallow ruts from the skis, blue in the snow.
+            tone = Color{ 128, 146, 186, 110 };
+            mark = driving && m_car.m_speed > 3.0f;
+        }
+        else if ( driving && !mark && m_car.m_speed > 3.0f )
         {
             mark = true;
             if ( m_car.m_offroad > 0.5f )
@@ -4262,9 +4297,10 @@ void Game::emitParticles( float dt )
         const Pose  wheels = m_car.pose( track, false );
         for ( int w = 0; w < 2; ++w )
         {
-            const float x = bike ? 0.0f : ( w == 0 ? -1.0f : 1.0f ) * ( m_car.m_spec.m_width * 0.5f - 0.25f );
+            const float x = sled ? ( w == 0 ? -0.54f : 0.54f )
+                                 : bike ? 0.0f : ( w == 0 ? -1.0f : 1.0f ) * ( m_car.m_spec.m_width * 0.5f - 0.25f );
             const Vec3d at = poseLocal( wheels, x, 0.025f, rearZ );
-            if ( !mark || ( bike && w == 1 ) || m_car.fallen() )
+            if ( !mark || ( bike && !sled && w == 1 ) || m_car.fallen() )
             {
                 m_skidOn[w] = false;
                 continue;
@@ -4289,7 +4325,7 @@ void Game::emitParticles( float dt )
         while ( m_skids.size() > 1500 || ( !m_skids.empty() && m_time - m_skids.front().m_born > 40.0f ) )
             m_skids.pop_front();
     }
-    soilCar( dt, env, surf );
+    if ( !sled ) soilCar( dt, env, surf );
     if ( !m_demo && m_state == StateE::RACE && m_seatNow == 0 )
     {
         // Smoke from the chimneys of the villages near by, where it is cold.
@@ -4337,7 +4373,7 @@ void Game::emitParticles( float dt )
         }
     }
     const float dirt = std::max( m_car.m_offroad, m_car.m_unpaved && !m_car.m_airborne ? 0.75f : 0.0f );
-    if ( dirt > 0.3f && m_car.m_speed > 5.0f )
+    if ( dirt > 0.3f && m_car.m_speed > 5.0f && !sled )
     {
         // Off the road, or on gravel and sand: a cloud of the ground's colour (the road's own on a dirt track). It
         // stays low and spreads slowly: at a low speed it hangs between the car and the camera, and a cloud that rises
@@ -4426,7 +4462,7 @@ void Game::emitParticles( float dt )
     const float inClear =
         slushy > 0.0f ? clearedAt( m_traffic.m_cleared, *m_track, m_car.m_s, m_car.m_x ) : 0.0f;
     if ( ( env.m_rain > 0.4f || slushy > 0.3f || m_car.m_aquaplane > 0.0f ) && m_car.m_speed > 15.0f &&
-         !m_car.m_airborne )
+         !m_car.m_airborne && !sled )
     {
         // Spray: water in the rain, a sheet of it when the tyres float, grey slush in the snow.
         const float amount =
@@ -4666,7 +4702,7 @@ void Game::updateCamera( float dt )
         // a fallen machine the view stays level behind it.
         const Pose    p = m_car.pose( track );
         const Vector3 eyes = m_models.m_bike.m_eyes;
-        const Vector3 head = twoShape( m_car.m_spec.m_two ).m_head;
+        const Vector3 head = ( m_car.m_spec.m_sled ? sledShape() : twoShape( m_car.m_spec.m_two ) ).m_head;
         if ( fallen )
         {
             m_cam.m_pos = track.pointAt( m_car.m_s - 2.5, m_car.m_x, 1.3f );
@@ -4819,6 +4855,8 @@ EngineState Game::engineState() const
     s.m_vtwin = m_car.m_spec.m_bike && chopperKind( m_car.m_spec.m_two );
     s.m_depth = m_car.m_spec.m_two == TwoE::BAGGER ? 0.78f : 1.0f;
     s.m_loud = m_car.m_spec.m_two == TwoE::LONGFORK ? 1.3f : 1.0f;
+    s.m_sled = m_car.m_spec.m_sled;
+    if ( s.m_sled ) s.m_offroad = 0.0f;   // (no gravel under a track on snow)
     return s;
 }
 
@@ -4892,11 +4930,11 @@ void Game::updateAudio()
         if ( m_state == StateE::CROSSING )
         {
             // Waves and wind on the ferry; in the train the tunnel rushing past.
-            const bool ferry = m_crossing.m_type == CrossingE::FERRY;
+            const bool ferry = m_crossing.m_type == CrossingE::FERRY, plane = m_crossing.m_type == CrossingE::PLANE;
             a = Ambience{};
             a.m_surf = ferry ? 1.0f : 0.0f;
-            a.m_wind = ferry ? 0.4f : 0.3f;
-            a.m_tunnel = ferry ? 0.0f : 0.8f;
+            a.m_wind = ferry ? 0.4f : plane ? 0.9f : 0.3f;
+            a.m_tunnel = ferry || plane ? 0.0f : 0.8f;
         }
         // Under the sea: the world muffled behind glass and water, the tube's echo, whales.
         const float under = ( biomeDef( mix.m_from ).m_underwater ? 1.0f - mix.m_t : 0.0f ) +

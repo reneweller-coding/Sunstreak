@@ -168,7 +168,7 @@ BiomeE placeAway( BiomeE from, double lo, double hi, Rng &rng )
     double              least = 1e18;
     for ( BiomeE b : plannablePlaces() )
     {
-        if ( b == from || biomeDef( b ).m_underwater ) continue;
+        if ( b == from || biomeDef( b ).m_underwater || biomeDef( b ).m_piste ) continue;
         const double km = placeDistance( from, b );
         if ( km < 30.0 ) continue;
         if ( km >= lo && km <= hi ) in.push_back( b );
@@ -377,7 +377,7 @@ std::vector<CareerJob> careerBoard( const Career &career )
             {
                 std::vector<BiomeE> abroad;
                 for ( BiomeE b : plannablePlaces() )
-                    if ( continentOf( b ) != continentOf( from ) && !biomeDef( b ).m_underwater )
+                    if ( continentOf( b ) != continentOf( from ) && !biomeDef( b ).m_underwater && !biomeDef( b ).m_piste )
                         abroad.push_back( b );
                 if ( abroad.empty() ) break;
                 to = abroad[static_cast<size_t>( rng.rangeInt( 0, static_cast<int>( abroad.size() ) - 1 ) )];

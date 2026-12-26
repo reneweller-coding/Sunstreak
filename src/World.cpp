@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "World.h"
+#include "Sled.h"
 
 #include "RoadHabits.h"
 
@@ -2275,7 +2276,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const Crossing xc = track.crossingAt( sj );
         if ( xc.m_type != CrossingE::NONE && sj >= xc.m_board && sj < xc.m_land )
         {
-            const bool      ferry = xc.m_type == CrossingE::FERRY;
+            const bool      ferry = xc.m_type == CrossingE::FERRY, plane = xc.m_type == CrossingE::PLANE;
             const bool      out = sj < xc.m_board + xc.m_length, in = sj >= xc.m_land - xc.m_length;
             const BiomeE    shoreId = track.stageBiome(
                 track.stageAt( sj < ( xc.m_board + xc.m_land ) * 0.5 ? xc.m_board : xc.m_land ) );
@@ -2287,7 +2288,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 ground.quad( at( A, -1500.0f, -3.0f ), at( A, 1500.0f, -3.0f ), at( B, 1500.0f, -3.0f ),
                              at( B, -1500.0f, -3.0f ), open.m_color, Mat{ sh.m_waterGlow, open.m_gloss } );
             }
-            else if ( out || in )
+            else if ( plane || out || in )
             {
                 ground.quad( at( A, -40.0f, -0.25f ), at( A, 40.0f, -0.25f ), at( B, 40.0f, -0.25f ),
                              at( B, -40.0f, -0.25f ), sh.m_shoulder );
@@ -2308,11 +2309,34 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     ground.quad( at( B, -900.0f, -0.3f ), at( B, 900.0f, -0.3f ), at( B, 900.0f, 22.0f ),
                                  at( B, -900.0f, 22.0f ), scaleColor( sh.m_groundFar, 0.8f ) );
             }
-            if ( out || in )
+            if ( plane || out || in )
                 ground.quad( at( A, -A.m_hw, 0.0f ), at( A, A.m_hw, 0.0f ), at( B, B.m_hw, 0.0f ),
-                             at( B, -B.m_hw, 0.0f ), Color{ 70, 74, 80, 255 } );
+                             at( B, -B.m_hw, 0.0f ), plane && shore.m_piste ? sh.m_road : Color{ 70, 74, 80, 255 } );
+            // A plane on skis waits beside the track, red flags round it: ahead as one drives up to it, and where
+            // one has stepped out of it.
+            if ( plane )
+            {
+                for ( const double stand : { xc.m_board + 34.0, xc.m_land - 8.0 } )
+                {
+                    if ( stand < sj || stand >= sj + SegmentLength ) continue;
+                    MeshBuilder ski;
+                    buildSkiPlane( ski, 0.4f );
+                    const float side = -( A.m_hw + 13.0f );
+                    props.append( ski, onGround( j, 0.0f, side, 0.0f, 0.0f ), A.m_heading + 0.45f, 1.0f );
+                    MeshBuilder flag;
+                    flag.limb( { 0.0f, 0.0f, 0.0f }, { 0.0f, 1.3f, 0.0f }, 0.025f, 0.02f, 5, Color{ 150, 118, 70, 255 } );
+                    flag.quad( { 0.0f, 1.3f, 0.0f }, { 0.45f, 1.18f, 0.0f }, { 0.45f, 1.0f, 0.0f }, { 0.0f, 1.0f, 0.0f },
+                               Color{ 214, 46, 34, 255 } );
+                    flag.quad( { 0.0f, 1.0f, 0.0f }, { 0.45f, 1.0f, 0.0f }, { 0.45f, 1.18f, 0.0f }, { 0.0f, 1.3f, 0.0f },
+                               Color{ 214, 46, 34, 255 } );
+                    for ( int k = -3; k <= 3; ++k )
+                        props.append( flag, onGround( j, 0.0f, -( A.m_hw + 3.0f ) - 0.02f * static_cast<float>( k * k ),
+                                                      0.0f, 0.0f ),
+                                      A.m_heading, 1.0f );
+                }
+            }
             // The vessels, open towards the land; beyond the trains the mouth of their tunnel.
-            const int    vessel = landmarkByName( ferry ? "FERRY_SHIP" : "CAR_TRAIN" ),
+            const int    vessel = plane ? -1 : landmarkByName( ferry ? "FERRY_SHIP" : "CAR_TRAIN" ),
                          mouth = landmarkByName( "TUNNEL_PORTAL" );
             const double ua = sj - xc.m_board, ub = xc.m_land - sj - SegmentLength;
             if ( vessel >= 0 && ua < SegmentLength )
@@ -2321,7 +2345,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             if ( vessel >= 0 && ub >= 0.0 && ub < SegmentLength )
                 props.append( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( vessel ) ), at( B, 0.0f, 0.0f ),
                               B.m_heading + Tau * 0.5f, 1.0f );
-            if ( !ferry && mouth >= 0 )
+            if ( !ferry && !plane && mouth >= 0 )
             {
                 const double ma = ua - xc.m_length - 5.0, mb = ub - xc.m_length - 5.0;
                 if ( ma >= 0.0 && ma < SegmentLength )
@@ -3350,7 +3374,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         // crossing the far quay.
         if ( xc.m_type != CrossingE::NONE )
         {
-            const bool         ferry = xc.m_type == CrossingE::FERRY;
+            const bool         ferry = xc.m_type == CrossingE::FERRY, plane = xc.m_type == CrossingE::PLANE;
             const double       before = xc.m_board - sj, after = sj - xc.m_land;
             const BiomeDef    &dest = biomeDef( track.stageBiome( track.stageAt( xc.m_land ) ) );
             const CountryInfo &nation = countryInfo( here.m_country );
@@ -3360,14 +3384,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 {
                     MeshBuilder sign;
                     buildPlaceSign(
-                        sign, std::string( ferry ? "FERRY TO " : "CAR TRAIN TO " ) + ( dest.m_name ? dest.m_name : "" ),
+                        sign, std::string( ferry ? "FERRY TO " : plane ? "PLANE TO " : "CAR TRAIN TO " ) + ( dest.m_name ? dest.m_name : "" ),
                         3, 0.5f, 2.2f );
                     const float l = driver * ( A.m_edge + 3.0f );
                     props.append( sign, onGround( j, 0.0f, l, 0.0f, 0.0f ), A.m_heading, 1.0f );
                     c.m_colliders.push_back( { sj, l, 0.6f } );
                 }
             const int canopy = landmarkByName( "TERMINAL_CANOPY" );
-            if ( canopy >= 0 && before > 180.0 - SegmentLength && before <= 180.0 )
+            if ( !plane && canopy >= 0 && before > 180.0 - SegmentLength && before <= 180.0 )
                 props.append( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( canopy ) ), onGround( j, 0.0f, 0.0f, 0.0f, 0.0f ),
                               A.m_heading, 1.0f );
             if ( ferry && before > 0.0 && before <= SegmentLength )

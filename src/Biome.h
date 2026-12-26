@@ -985,6 +985,7 @@ enum class CrossingE : uint8_t
     NONE,    ///< a glass tunnel on the sea floor
     FERRY,   ///< aboard a ferry
     TRAIN,   ///< on a car train through a tunnel
+    PLANE,   ///< aboard a plane on skis, from a runway beside the track (to and from Antarctica)
 };
 
 /** @brief What the words of the data files ask of a place (Where.h), as numbers. */
@@ -1119,6 +1120,7 @@ struct BiomeDef
     float       m_snowWalls = 0.0f;   ///< walls of snow this high line its road in winter and spring (m; 0 none)
     bool        m_fresh = false;      ///< the water beside its road (the "sea" step) is a river or a lake, not the sea
     float       m_silt = -1.0f;       ///< 0..1 how silty its rivers are (-1: as its climate and height say)
+    bool        m_piste = false;      ///< no road but a groomed track of snow: whoever drives here sits on a snowmobile
     float       m_plastic = -1.0f;    ///< its own plastic score 0..100 (-1: as its country says, else its water pollution)
     float       m_taint = 1.0f;       ///< 0..1 how much of the water pollution shows in its inland water (0: none)
     float       m_waterPollution = -1.0f;   ///< its own water pollution 0..100 (-1: as its country says, else the air's)

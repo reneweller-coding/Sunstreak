@@ -579,3 +579,6 @@ BARQUISIMETO | A pavilion shaped like a giant flower, first shown at a world fai
 VENEZUELAN_ANDES | A very long cable car climbs from Merida into the cold high peaks.
 PARIA | Cacao grows in shady groves where rainforest hills run down to the sea.
 MARACAIBO | Lightning flickers over the lake on a great many nights of the year.
+DRAKE_PASSAGE | Between Cape Horn and the Antarctic the ocean runs round the world unchecked, and ships roll in it.
+BELLINGSHAUSEN_SEA | A cold sea off the Antarctic coast, named after a sea captain who charted these waters in the 1820s.
+SOUTHERN_OCEAN | The ocean that circles Antarctica, where the westerly winds blow all the way round the globe.

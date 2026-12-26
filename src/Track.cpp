@@ -459,7 +459,7 @@ Crossing Track::crossingAt( double s ) const
         c.m_sea = sea;
         c.m_board = b0 - CrossingQuay;
         c.m_land = b1 + CrossingQuay;
-        c.m_length = c.m_type == CrossingE::FERRY ? 170.0 : 245.0;
+        c.m_length = c.m_type == CrossingE::FERRY ? 170.0 : c.m_type == CrossingE::PLANE ? 60.0 : 245.0;
         return c;
     }
     return c;

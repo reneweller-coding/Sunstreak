@@ -1,6 +1,7 @@
 # Antarctica, crossed on a snowmobile. (This file stays the last: the places' numbers are in saves and track codes.)
 
 place KING_GEORGE_ISLAND | KING GEORGE ISLAND | ANTARCTICA | OVERCAST | SOUTH SHETLAND ISLANDS
+    piste
     sea 0.7 0 -3
     land 6E6A60 D8E0E8 5E5A50
     hills 20 6 3
@@ -9,6 +10,7 @@ place KING_GEORGE_ISLAND | KING GEORGE ISLAND | ANTARCTICA | OVERCAST | SOUTH SH
     p ROCK 0.1 3 70
 
 place DECEPTION_ISLAND | DECEPTION ISLAND | ANTARCTICA | OVERCAST | SOUTH SHETLAND ISLANDS
+    piste
     sea 1 0 -2
     land 3A3634 4A4440 C8D0D8
     hills 24 8 4
@@ -17,6 +19,7 @@ place DECEPTION_ISLAND | DECEPTION ISLAND | ANTARCTICA | OVERCAST | SOUTH SHETLA
     p ROCK 0.1 3 70
 
 place ANTARCTIC_PENINSULA | ANTARCTIC PENINSULA | ANTARCTICA | ARCTIC | GRAHAM LAND
+    piste
     sea 1 0 -4
     land E6EDF3 DDE6EE EFF4F8
     ranges 4E545C F0F4F8 18
@@ -26,12 +29,14 @@ place ANTARCTIC_PENINSULA | ANTARCTIC PENINSULA | ANTARCTICA | ARCTIC | GRAHAM L
     p ROCK 0.06 3 70
 
 place EKSTROM_ICE_SHELF | EKSTROM ICE SHELF | ANTARCTICA | ARCTIC | QUEEN MAUD LAND
+    piste
     land E6EDF3 DDE6EE EFF4F8
     hills 3 0 0
     drive 2 0.15 0.9 1
     bends 0.25 0.2 0.05
 
 place QUEEN_MAUD_LAND | QUEEN MAUD LAND | ANTARCTICA | ALPINE | QUEEN MAUD LAND
+    piste
     land E6EDF3 DDE6EE EFF4F8
     ranges 6A5A50 D8DEE6 20
     hills 24 8 6
@@ -40,12 +45,14 @@ place QUEEN_MAUD_LAND | QUEEN MAUD LAND | ANTARCTICA | ALPINE | QUEEN MAUD LAND
     p ROCK 0.05 4 80
 
 place POLAR_PLATEAU | POLAR PLATEAU | ANTARCTICA | ARCTIC | VOSTOK
+    piste
     land E6EDF3 DDE6EE EFF4F8
     hills 4 0 0
     drive 2 0.15 0.9 1
     bends 0.2 0.15 0.05
 
 place DRY_VALLEYS | MCMURDO DRY VALLEYS | ANTARCTICA | GOLDEN | VICTORIA LAND
+    piste
     land 7A6652 6A5846 8C7862
     ranges 5E4C40 E8EEF4 18
     hills 40 14 8
@@ -54,6 +61,7 @@ place DRY_VALLEYS | MCMURDO DRY VALLEYS | ANTARCTICA | GOLDEN | VICTORIA LAND
     p ROCK 0.2 2 80
 
 place ROSS_ISLAND | ROSS ISLAND | ANTARCTICA | ARCTIC | ROSS DEPENDENCY
+    piste
     sea 0.5 0 -3
     land E6EDF3 DDE6EE EFF4F8
     ranges 5E5A58 F0F4F8 16
@@ -63,8 +71,29 @@ place ROSS_ISLAND | ROSS ISLAND | ANTARCTICA | ARCTIC | ROSS DEPENDENCY
     p ROCK 0.08 3 70
 
 place SOUTH_POLE | SOUTH POLE TRAVERSE | ANTARCTICA | ARCTIC | 90 DEGREES SOUTH
+    piste
     land E6EDF3 DDE6EE EFF4F8
     hills 6 1 1
     drive 2 0.15 0.95 1
     bends 0.25 0.2 0.05
     legend A LINE OF FLAGS TO THE BOTTOM OF THE WORLD
+
+# The seas on the way there and back (crossings, not places of the route; data/seas.txt says where they lie).
+place DRAKE_PASSAGE | DRAKE PASSAGE | - | -
+    like COLD_SEA
+    crossing ferry
+    sky 4A5C6E 0A1622
+    fog 0.0068 0C2030
+    swim HUMPBACK 1 14 26
+    swim ORCA 1 6 16 1 3
+    swim SEAL 2 2 8 1 3
+
+place BELLINGSHAUSEN_SEA | BELLINGSHAUSEN SEA | - | -
+    like COLD_SEA
+    crossing plane
+    swim SEAL 1 2 8 1 2
+
+place SOUTHERN_OCEAN | SOUTHERN OCEAN | - | -
+    like COLD_SEA
+    crossing plane
+    swim HUMPBACK 1 14 26

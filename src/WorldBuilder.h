@@ -436,6 +436,16 @@ public:
     }
 
     /**
+     * @brief No road here but a groomed track of packed snow: the player crosses it on a snowmobile.
+     * @return this
+     */
+    W &piste()
+    {
+        m_d.m_piste = true;
+        return *this;
+    }
+
+    /**
      * @brief Sets how much of the water pollution shows in its inland water (a mountain river stays clear).
      * @param[in] amount  0 (none) .. 1 (all of it)
      * @return this

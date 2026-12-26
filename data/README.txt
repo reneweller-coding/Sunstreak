@@ -134,3 +134,8 @@ LANGUAGES (data/lang)
 ---------------------
 CODE.txt (ENGLISH | TRANSLATION), CODE-places.txt (PLACE_ID | NAME) and CODE-guide/*.txt (the travel guide). Their
 rules and the glossary: data/lang/README.txt. These files are UTF-8.
+
+places/*.txt, two words for Antarctica: "piste" - no road but a groomed track of snow; whoever drives here sits on a
+snowmobile (their own vehicle is theirs again at the first place without the word; duels, championship, league, rallies
+and courier offers choose no such place). "crossing plane" (a sea place of data/seas.txt, beside "ferry" and "train") -
+the tour flies over it in a plane on skis; only long ways to and from Antarctica are flown.
