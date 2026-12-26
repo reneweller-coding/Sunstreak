@@ -12,6 +12,7 @@
 #include "Where.h"
 
 #include "Animals.h"
+#include "Architecture.h"
 #include "CarBody.h"
 
 #include "Data.h"
@@ -22,6 +23,7 @@
 #include "MathUtil.h"
 #include "Rng.h"
 #include "Rocks.h"
+#include "Round.h"
 #include "Trees.h"
 #include "VectorFont.h"
 #include "Vehicles.h"
@@ -30,6 +32,8 @@
 #include <cmath>
 #include <cstdlib>
 #include <map>
+#include <mutex>
+#include <set>
 #include <string>
 #include <utility>
 
@@ -570,18 +574,28 @@ void wheelArch( MeshBuilder &mb, Vector3 at, float side, float r )
  * @param[in]  h      height
  * @param[in]  col    colour
  * @param[in]  mat    material
+ * @param[in]     sides points round it
  */
-void dome( MeshBuilder &m, Vector3 base, float r, float h, Color col, Mat mat )
+void dome( MeshBuilder &m, Vector3 base, float r, float h, Color col, Mat mat, int sides = 16 )
 {
-    const int rings = 5;
-    for ( int i = 0; i < rings; ++i )
+    const int rings = std::clamp( sides / 4, 4, 7 );
+    auto      at = [&]( int ring, int i, Vector3 &n )
     {
-        const float a0 = 0.25f * Tau * static_cast<float>( i ) / rings,
-                    a1 = 0.25f * Tau * static_cast<float>( i + 1 ) / rings;
-        const float y0 = std::sin( a0 ) * h, y1 = std::sin( a1 ) * h;
-        m.cylinder( Vector3{ base.x, base.y + y0, base.z }, std::cos( a0 ) * r, std::cos( a1 ) * r, y1 - y0, 16,
-                    i % 2 ? paintShade( col, 0.97f ) : col, mat );
-    }
+        const float up = 0.25f * Tau * static_cast<float>( ring ) / static_cast<float>( rings ),
+                    round = Tau * static_cast<float>( i % sides ) / static_cast<float>( sides );
+        const Vector3 d{ std::cos( up ) * std::cos( round ), std::sin( up ), std::cos( up ) * std::sin( round ) };
+        n = Vector3Normalize( { d.x / std::max( 1e-3f, r ), d.y / std::max( 1e-3f, h ), d.z / std::max( 1e-3f, r ) } );
+        return Vector3{ base.x + d.x * r, base.y + d.y * h, base.z + d.z * r };
+    };
+    for ( int k = 0; k < rings; ++k )
+        for ( int i = 0; i < sides; ++i )
+        {
+            Vector3       na, nb, nc, nd;
+            const Vector3 a = at( k, i, na ), b = at( k, i + 1, nb ), c = at( k + 1, i + 1, nc ), d = at( k + 1, i, nd );
+            const Color   ring = k % 2 ? paintShade( col, 0.97f ) : col;
+            m.triN( a, b, c, na, nb, nc, ring, mat );
+            if ( k + 1 < rings ) m.triN( a, c, d, na, nc, nd, ring, mat );
+        }
 }
 
 /**
@@ -783,14 +797,15 @@ void parkMotorcycle( MeshBuilder &out, const Ride &ride, Vector3 at, float yaw )
     constexpr float Lean = 0.17f;   // rad: as far as a side stand lets it
     const float     c = std::cos( Lean ), s = std::sin( Lean );
     MeshBuilder     upright, near, far;
-    buildRide( upright, ride, CarDetailE::FAR, false );
+    buildRide( upright, ride, CarDetailE::NEAR, false );
     near.appendBasis( upright, { c, s, 0.0f }, { -s, c, 0.0f }, { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } );
     const Color steel{ 70, 72, 78, 255 }, rubber{ 26, 26, 28, 255 };
-    near.tube( { -0.11f, 0.30f, -0.05f }, { -0.36f, 0.012f, 0.04f }, 0.016f, 4, steel );
-    near.box( { -0.36f, 0.008f, 0.04f }, { 0.035f, 0.008f, 0.045f }, steel );
+    roundRod( near, { -0.11f, 0.30f, -0.05f }, { -0.36f, 0.012f, 0.04f }, 0.016f, 6, steel );
+    near.roundBox( { -0.36f, 0.008f, 0.04f }, { 0.035f, 0.008f, 0.045f }, 0.008f, steel );
     const float wheel = twoShape( ride.m_kind ).m_length * 0.34f;
-    for ( float z : { -wheel, wheel } ) far.box( { -0.05f, 0.30f, z }, { 0.06f, 0.30f, 0.28f }, rubber );
-    far.box( { -0.12f, 0.66f, 0.0f }, { 0.13f, 0.17f, wheel }, ride.m_paint );
+    for ( float z : { -wheel, wheel } )
+        ringOf( far, { -0.05f, 0.30f, z }, { 0.0f, 0.0f, 1.0f }, { -s, c, 0.0f }, 0.23f, 0.07f, 12, 4, rubber );
+    far.ball( { -0.12f, 0.66f, 0.0f }, { 0.13f, 0.17f, wheel }, ride.m_paint, 0 );
     MeshBuilder placedNear, placedFar;
     placedNear.append( near, at, yaw, 1.0f );
     placedFar.append( far, at, yaw, 1.0f );
@@ -832,6 +847,32 @@ void buildRocker( MeshBuilder &out, FleetE fleet, uint64_t which, Vector3 at, fl
 
 }   // namespace
 
+namespace
+{
+
+/**
+ * @brief Whether a shape is a house of a closed row (data/architecture.txt).
+ * @param[in] name  the shape's name
+ * @return true if a line of a town's architecture names it
+ */
+bool buildingShape( const std::string &name )
+{
+    static std::mutex            lock;
+    static std::set<std::string> houses;
+    static int                   generation = -1;
+    const std::lock_guard<std::mutex> hold( lock );
+    if ( generation != dataGeneration() )
+    {
+        generation = dataGeneration();
+        houses.clear();
+        for ( const BuildingStyle *style : buildingStyles() )
+            for ( const auto &which : style->m_shapes ) houses.insert( landmarkName( which.first ) );
+    }
+    return houses.count( name ) > 0;
+}
+
+}   // namespace
+
 bool vehicleShape( const DataShape &shape )
 {
     for ( std::string_view line : shape.m_lines )
@@ -847,6 +888,12 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
     // A vehicle standing in the scenery (it is built with its parts) is a vehicle still: round boxes and wheels.
     const bool scenery = parts != nullptr && !rounded;
     rounded = rounded || ( scenery && vehicleShape( shape ) );
+    // Close by, round things get the sides their size asks for (Round.h). In the scenery the form from afar keeps what
+    // the data wrote (stood()); a vehicle's far form is a build of its own.
+    const bool   fine = rounded || scenery, split = scenery && !vehicleShape( shape );
+    // A house of a closed row keeps the sides it was written with (there are many of them and each fills its lot to
+    // the centimetre); its round things are only shaded round.
+    const bool   house = buildingShape( shape.m_name );
     MeshBuilder *into = &base;   // where the primitives go: the shape, or the part being described
     bool         inPart = false;
     int      errors = 0;
@@ -911,6 +958,44 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
         if ( op == "blob" && w.back() == "plain" ) plain = true, w.pop_back();
         bool leafy = false;   // a blob that is foliage or blossom, whatever its colour
         if ( op == "blob" && w.back() == "leafy" ) leafy = true, w.pop_back();
+        // "facet" after a round thing: its corners are meant (an octagonal minaret, a font).
+        bool facet = false;
+        if ( ( op == "cyl" || op == "spire" || op == "tube" || op == "dome" || op == "hoop" || op == "halo" ) && w.back() == "facet" )
+            facet = true, w.pop_back();
+        // One round primitive: finely close by, where that pays, and as written from afar.
+        auto finely = [&]( float across, float tall, int written, const std::function<void( MeshBuilder &, int )> &build )
+        {
+            const int sides = fine && !facet && !house ? roundSides( 0.5f * across, written ) : written;
+            if ( sides == written || !split )
+            {
+                build( *into, sides );
+                return;
+            }
+            MeshBuilder close, lite;
+            build( close, sides );
+            // (what is smaller than this is not drawn from afar at all: MeshBuilder::simplified())
+            if ( std::max( tall, across * std::sin( 0.5f * Tau / static_cast<float>( written ) ) ) >= 0.3f ) build( lite, written );
+            into->stood( close, lite );
+        };
+        // A cylinder or a cone: smooth round it, unless it is written with corners.
+        auto drum = [&]( Vector3 at, float rb, float rt, float h, int written, Color c )
+        {
+            const bool smooth = fine && !facet && written > FacetsMost;
+            // A sunshade: a flat cone high on its pole keeps its panels, their edges curved.
+            if ( smooth && !house && written <= 12 && rt < 0.12f * rb && h < 0.5f * rb && rb >= 0.55f && rb <= 1.9f && at.y > 1.3f && at.y < 3.4f )
+            {
+                sunshade( *into, at, rb, h, written, c, mat );
+                return;
+            }
+            finely( 2.0f * std::max( rb, rt ), h, written,
+                    [&]( MeshBuilder &m, int sides )
+                    {
+                        if ( smooth )
+                            roundCylinder( m, at, rb, rt, h, sides, c, mat );
+                        else
+                            m.cylinder( at, rb, rt, h, sides, c, mat );
+                    } );
+        };
         auto f = [&]( size_t i ) { return i < w.size() ? std::strtof( w[i].c_str(), nullptr ) : 0.0f; };
         auto need = [&]( size_t n )
         {
@@ -1295,9 +1380,9 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             else if ( op == "tbox" && need( 12 ) )
                 into->taperedBox( p( 1 ), Vector2{ f( 4 ), f( 5 ) }, p( 6 ), Vector2{ f( 9 ), f( 10 ) }, col( 11 ), mat );
             else if ( op == "cyl" && need( 9 ) )
-                into->cylinder( p( 1 ), f( 4 ), f( 5 ), f( 6 ), std::max( 3, static_cast<int>( f( 7 ) ) ), col( 8 ), mat );
+                drum( p( 1 ), f( 4 ), f( 5 ), f( 6 ), std::max( 3, static_cast<int>( f( 7 ) ) ), col( 8 ) );
             else if ( op == "spire" && need( 8 ) )
-                into->cylinder( p( 1 ), f( 4 ), 0.0f, f( 5 ), std::max( 3, static_cast<int>( f( 6 ) ) ), col( 7 ), mat );
+                drum( p( 1 ), f( 4 ), 0.0f, f( 5 ), std::max( 3, static_cast<int>( f( 6 ) ) ), col( 7 ) );
             else if ( op == "tube" && need( 10 ) && rounded && f( 7 ) > 0.2f )
             {
                 const Vector3 a = p( 1 ), b = p( 4 );
@@ -1320,7 +1405,21 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                     into->limb( a, b, f( 7 ), f( 7 ), 16, c, mat, 0 );
             }
             else if ( op == "tube" && need( 10 ) )
-                into->tube( p( 1 ), p( 4 ), f( 7 ), std::max( 3, static_cast<int>( f( 8 ) ) ), col( 9 ), mat, true );
+            {
+                const Vector3 a = p( 1 ), b = p( 4 );
+                const float   r = f( 7 );
+                const int     written = std::max( 3, static_cast<int>( f( 8 ) ) );
+                const Color   c = col( 9 );
+                const bool    smooth = fine && !facet && written > FacetsMost;
+                finely( 2.0f * r, Vector3Distance( a, b ), written,
+                        [&]( MeshBuilder &m, int sides )
+                        {
+                            if ( smooth )
+                                roundRod( m, a, b, r, sides, c, mat );
+                            else
+                                m.tube( a, b, r, sides, c, mat, true );
+                        } );
+            }
             else if ( op == "blob" && need( 8 ) )
             {
                 const size_t  first = into->vertexCount();
@@ -1345,6 +1444,19 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                     // A load on a vehicle, seen close by: round, finer the larger it is.
                     into->ball( p( 1 ), r, green, std::max( 0, ( widest >= 2.4f ? 2 : widest >= 0.35f ? 1 : 0 ) - ( scenery ? 1 : 0 ) ), mat );
                 }
+                else if ( fine && !house && !foliage && !great && lumpy <= 0.12f && least > 0.25f * widest && widest < 3.0f )
+                {   // A barrel's lid, a melon, a ball, a pot: nothing lumpy was meant.
+                    const Vector3 at = p( 1 );
+                    MeshBuilder   close, lite;
+                    close.ball( at, r, green, widest < 0.09f ? 0 : widest < 0.55f ? 1 : 2, mat );
+                    if ( !split )
+                        into->append( close, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                    else
+                    {
+                        if ( widest >= 0.3f ) lite.blob( at, r, green, static_cast<unsigned>( seed ), lumpy, mat );
+                        into->stood( close, lite );
+                    }
+                }
                 else
                     into->blob( p( 1 ), r, green, static_cast<unsigned>( seed ), lumpy, mat );
                 if ( foliage )
@@ -1354,7 +1466,12 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 }
             }
             else if ( op == "dome" && need( 6 ) )
-                dome( *into, p( 1 ), f( 4 ), w.size() > 6 ? f( 5 ) : f( 4 ), col( w.size() > 6 ? 6 : 5 ), mat );
+            {
+                const Vector3 at = p( 1 );
+                const float   r = f( 4 ), h = w.size() > 6 ? f( 5 ) : f( 4 );
+                const Color   c = col( w.size() > 6 ? 6 : 5 );
+                finely( 2.0f * r, h, 16, [&]( MeshBuilder &m, int sides ) { dome( m, at, r, h, c, mat, sides ); } );
+            }
             else if ( op == "quad" && need( 14 ) )
             {
                 const Vector3 c[4] = { p( 1 ), p( 4 ), p( 7 ), p( 10 ) };
@@ -1398,8 +1515,20 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             else if ( op == "tyre" && need( 6 ) )
             {   // tyre x y z r width [SIDES]; with SIDES a plain wheel of so many, for what has a dozen of them
                 const int sides = w.size() > 6 ? static_cast<int>( f( 6 ) ) : 0;
-                placeWheel( *into, p( 1 ), f( 4 ), rgb( 176, 178, 184 ), !sides && ( rounded || scenery ) ? 1 : 0, f( 5 ),
-                            5, rounded && !scenery ? ( sides ? sides : 14 ) : 8 );
+                const Vector3 at = p( 1 );
+                const float   r = f( 4 ), wide = f( 5 );
+                const int     level = !sides && fine ? 1 : 0;
+                // Close by sixteen sides at least, from afar twelve: no octagon is seen.
+                const int     near = fine ? std::max( sides ? sides : 18, 16 ) : 12;
+                if ( !split )
+                    placeWheel( *into, at, r, rgb( 176, 178, 184 ), level, wide, 5, near );
+                else
+                {
+                    MeshBuilder close, lite;
+                    placeWheel( close, at, r, rgb( 176, 178, 184 ), level, wide, 5, near );
+                    placeWheel( lite, at, r, rgb( 176, 178, 184 ), 0, wide, 5, r >= 0.25f ? 12 : 8 );
+                    into->stood( close, lite );
+                }
             }
             else if ( op == "wheel" && need( 6 ) )
                 buildSpokedWheel( *into, p( 1 ), f( 4 ), col( 5 ),
@@ -1590,7 +1719,16 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                     return op == "hoop" ? Vector3{ c.x, c.y + r * std::sin( t ), c.z + r * std::cos( t ) }
                                         : Vector3{ c.x + r * std::cos( t ), c.y, c.z + r * std::sin( t ) };
                 };
-                for ( int i = 0; i < segs; ++i ) into->tube( at( i ), at( i + 1 ), th, 5, k, mat, false );
+                if ( !fine || facet || static_cast<int>( f( 6 ) ) <= FacetsMost )
+                    for ( int i = 0; i < segs; ++i ) into->tube( at( i ), at( i + 1 ), th, 5, k, mat, false );
+                else
+                    finely( 2.0f * r, 2.0f * r, segs,
+                            [&]( MeshBuilder &m, int n )
+                            {
+                                const Vector3 u = op == "hoop" ? Vector3{ 0, 0, 1 } : Vector3{ 1, 0, 0 };
+                                const Vector3 v = op == "hoop" ? Vector3{ 0, 1, 0 } : Vector3{ 0, 0, 1 };
+                                ringOf( m, c, u, v, r, th, n, th < 0.04f ? 4 : 6, k, mat );
+                            } );
             }
             else if ( op != "box" && op != "tbox" && op != "cyl" && op != "spire" && op != "tube" && op != "blob" &&
                       op != "dome" && op != "quad" && op != "tri" && op != "gable" && op != "hip" && op != "fronds" &&

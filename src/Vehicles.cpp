@@ -9,6 +9,7 @@
 #include "MathUtil.h"
 #include "People.h"
 #include "Rng.h"
+#include "Round.h"
 
 #include <algorithm>
 #include <cmath>
@@ -242,21 +243,18 @@ void fenders( MeshBuilder &m, float half, float r, float z, Color col, CarDetail
  */
 void spokedWheel( MeshBuilder &mb, Vector3 at, float r, Color col, CarDetailE d )
 {
-    const bool  lean = d == CarDetailE::FAR || d == CarDetailE::PARKED;   // standing in the scenery: many of them
-    const int   n = d == CarDetailE::FAR ? 6 : 12, sides = lean ? 3 : 4;
+    // Standing in the scenery there are many of them: lighter, but still a ring.
+    const bool  far = d == CarDetailE::FAR, parked = d == CarDetailE::PARKED;
     const float t = std::max( 0.022f, r * 0.07f );
-    auto        p = [&]( int i, float rad )
+    ringOf( mb, at, { 0.0f, 0.0f, 1.0f }, { 0.0f, 1.0f, 0.0f }, r - t, t, far ? 12 : parked ? 18 : 24, far || parked ? 3 : 5, col );
+    if ( far ) return;
+    for ( int i = 0; i < 8; ++i )
     {
-        const float a = Tau * static_cast<float>( i ) / static_cast<float>( n );
-        return Vector3{ at.x, at.y + std::sin( a ) * rad, at.z + std::cos( a ) * rad };
-    };
-    for ( int i = 0; i < n; ++i )
-    {
-        mb.limb( p( i, r - t ), p( i + 1, r - t ), t, t, sides, col, {}, 0 );
-        if ( d != CarDetailE::FAR && i % 2 == 0 )
-            mb.limb( at, p( i, r - t ), 0.012f, 0.012f, 3, Hub, Chrome, 0 );
+        const float a = PI * 0.25f * static_cast<float>( i ) + 0.2f;
+        roundRod( mb, at, { at.x, at.y + std::sin( a ) * ( r - t ), at.z + std::cos( a ) * ( r - t ) }, parked ? 0.009f : 0.007f, 3,
+                  Hub, Chrome, false );
     }
-    if ( !lean ) mb.ball( at, { 0.05f, 0.05f, 0.05f }, Hub, 0, Chrome );
+    mb.ball( at, { 0.05f, 0.05f, 0.05f }, Hub, 0, Chrome );
 }
 
 /**
@@ -729,11 +727,11 @@ void bubbleCar( MeshBuilder &mb, Color c, bool snail, CarDetailE d )
 void motorbike( MeshBuilder &mb, Color c, CarDetailE d )
 {
     const bool  far = d == CarDetailE::FAR, parked = d == CarDetailE::PARKED;
-    const int   n = far ? 4 : parked ? 5 : 8;
+    const int   n = far ? 5 : parked ? 8 : 10;
     const Color silver = rgb( 170, 172, 178 ), seat = rgb( 34, 30, 30 );
     for ( float z : { 0.68f, -0.62f } )
-        placeWheel( mb, { 0.0f, 0.31f, z }, 0.31f, silver, far ? 0 : 1, 0.11f, 5, far ? 8 : 12 );
-    mb.ball( { 0.0f, 0.74f, 0.14f }, { 0.16f, 0.14f, 0.3f }, c, far || parked ? 0 : 1, Paint );
+        placeWheel( mb, { 0.0f, 0.31f, z }, 0.31f, silver, far ? 0 : 1, 0.11f, 5, far ? 12 : 18 );
+    mb.ball( { 0.0f, 0.74f, 0.14f }, { 0.16f, 0.14f, 0.3f }, c, far ? 0 : 1, Paint );
     mb.limb( { 0.0f, 0.74f, -0.08f }, { 0.0f, 0.77f, -0.55f }, 0.09f, 0.08f, n, seat, {}, 1 );
     mb.limb( { 0.0f, 0.72f, -0.55f }, { 0.0f, 0.78f, -0.82f }, 0.09f, 0.03f, n, c, Paint, 1 );
     block( mb, d, { 0.0f, 0.42f, 0.1f }, { 0.13f, 0.14f, 0.2f }, 0.06f, rgb( 90, 92, 98 ), Chrome );
@@ -756,17 +754,16 @@ void motorbike( MeshBuilder &mb, Color c, CarDetailE d )
  */
 void bicycle( MeshBuilder &mb, Color c, CarDetailE d )
 {
-    const bool far = d == CarDetailE::FAR;
-    const int  n = far || d == CarDetailE::PARKED ? 3 : 4;
+    const int n = d == CarDetailE::FAR ? 4 : d == CarDetailE::PARKED ? 6 : 8;
     for ( float z : { 0.56f, -0.52f } ) spokedWheel( mb, { 0.0f, 0.34f, z }, 0.34f, rgb( 60, 60, 64 ), d );
     const Vector3 rear{ 0, 0.34f, -0.52f }, crank{ 0, 0.3f, -0.05f }, saddle{ 0, 0.86f, -0.2f }, head{ 0, 0.84f, 0.38f },
         front{ 0, 0.34f, 0.56f };
     const Vector3 tubes[6][2] = { { rear, crank }, { crank, saddle }, { rear, saddle }, { saddle, head },
                                   { crank, head },  { head, front } };
-    for ( const auto &t : tubes ) mb.limb( t[0], t[1], 0.02f, 0.02f, n, c, Paint, 0 );
-    mb.limb( head, { 0, 1.02f, 0.34f }, 0.018f, 0.018f, n, c, Paint, 0 );
-    mb.limb( { -0.24f, 1.02f, 0.33f }, { 0.24f, 1.02f, 0.33f }, 0.018f, 0.018f, n, Dark, {}, 0 );
-    mb.box( { 0.0f, 0.9f, -0.22f }, { 0.05f, 0.025f, 0.12f }, Dark );
+    for ( const auto &t : tubes ) roundRod( mb, t[0], t[1], 0.02f, n, c, Paint, false );
+    roundRod( mb, head, { 0, 1.02f, 0.34f }, 0.018f, n, c, Paint, false );
+    mb.limb( { -0.24f, 1.02f, 0.33f }, { 0.24f, 1.02f, 0.33f }, 0.018f, 0.018f, n, Dark, {}, 1 );
+    mb.roundBox( { 0.0f, 0.9f, -0.22f }, { 0.05f, 0.025f, 0.12f }, 0.02f, Dark );
 }
 
 }   // namespace
@@ -1410,7 +1407,7 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
     const Mat   gloss{ 0.0f, 0.55f }, matt{ 0.0f, 0.05f }, chrome{ 0.0f, 0.75f };
     for ( float z : { 0.68f, -0.66f } )
         placeWheel( mb, Vector3{ 0.0f, 0.25f, z }, 0.25f, silver, far ? 0 : 1, 0.11f, 5,
-                    far ? 8 : parked ? 12 : 14 );
+                    far ? 12 : 18 );
     auto soft = [&]( Vector3 at, Vector3 half, float bevel, Color col, Mat mat )
     {
         if ( far || parked )

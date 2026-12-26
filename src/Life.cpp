@@ -11,6 +11,7 @@
 #include "MathUtil.h"
 #include "Models.h"
 #include "Rng.h"
+#include "Round.h"
 
 #include <algorithm>
 #include <cmath>
@@ -3186,14 +3187,14 @@ namespace
  */
 void wheelOf( MeshBuilder &m, Vector3 centre, float radius, Color tyre )
 {
-    for ( int i = 0; i < 10; ++i )
+    ringOf( m, centre, { 0.0f, 0.0f, 1.0f }, { 0.0f, 1.0f, 0.0f }, radius, 0.022f, 22, 4, tyre );
+    for ( int i = 0; i < 4; ++i )
     {
-        const float a0 = Tau * static_cast<float>( i ) / 10.0f, a1 = Tau * static_cast<float>( i + 1 ) / 10.0f;
-        m.tube( Vector3{ centre.x, centre.y + std::cos( a0 ) * radius, centre.z + std::sin( a0 ) * radius },
-                Vector3{ centre.x, centre.y + std::cos( a1 ) * radius, centre.z + std::sin( a1 ) * radius }, 0.022f, 4, tyre );
+        const float   a = Tau * static_cast<float>( i ) / 8.0f;
+        const Vector3 d{ 0.0f, std::cos( a ) * radius, std::sin( a ) * radius };
+        roundRod( m, Vector3Subtract( centre, d ), Vector3Add( centre, d ), 0.006f, 3, rgb( 190, 190, 196 ), {}, false );
     }
-    m.tube( Vector3{ centre.x, centre.y - radius, centre.z }, Vector3{ centre.x, centre.y + radius, centre.z }, 0.006f, 3, rgb( 190, 190, 196 ) );
-    m.tube( Vector3{ centre.x, centre.y, centre.z - radius }, Vector3{ centre.x, centre.y, centre.z + radius }, 0.006f, 3, rgb( 190, 190, 196 ) );
+    m.ball( centre, { 0.045f, 0.035f, 0.035f }, rgb( 190, 190, 196 ), 0 );
 }
 
 /**
@@ -3207,15 +3208,15 @@ void bicycleOf( MeshBuilder &m, Color frame, bool rack )
     const Color tyre = rgb( 34, 34, 38 ), dark = scaleColor( frame, 0.7f );
     wheelOf( m, Vector3{ 0.0f, 0.34f, 0.55f }, 0.34f, tyre );
     wheelOf( m, Vector3{ 0.0f, 0.34f, -0.55f }, 0.34f, tyre );
-    m.tube( Vector3{ 0.0f, 0.34f, -0.55f }, Vector3{ 0.0f, 0.3f, 0.0f }, 0.02f, 4, frame );
-    m.tube( Vector3{ 0.0f, 0.3f, 0.0f }, Vector3{ 0.0f, 0.34f, 0.55f }, 0.02f, 4, frame );
-    m.tube( Vector3{ 0.0f, 0.3f, 0.0f }, Vector3{ 0.0f, 0.88f, 0.42f }, 0.024f, 4, frame );
-    m.tube( Vector3{ 0.0f, 0.3f, -0.0f }, Vector3{ 0.0f, 0.78f, -0.18f }, 0.022f, 4, dark );
-    m.tube( Vector3{ 0.0f, 0.78f, -0.18f }, Vector3{ 0.0f, 0.34f, -0.55f }, 0.018f, 4, dark );
-    m.tube( Vector3{ 0.0f, 0.88f, 0.42f }, Vector3{ 0.0f, 0.34f, 0.55f }, 0.02f, 4, dark );
-    m.tube( Vector3{ 0.0f, 0.86f, 0.42f }, Vector3{ 0.0f, 1.0f, 0.4f }, 0.02f, 4, dark );
-    m.tube( Vector3{ -0.27f, 1.02f, 0.4f }, Vector3{ 0.27f, 1.02f, 0.4f }, 0.017f, 4, rgb( 60, 60, 64 ) );
-    m.box( Vector3{ 0.0f, 0.82f, -0.2f }, Vector3{ 0.055f, 0.02f, 0.11f }, rgb( 40, 36, 34 ) );
+    roundRod( m, Vector3{ 0.0f, 0.34f, -0.55f }, Vector3{ 0.0f, 0.3f, 0.0f }, 0.02f, 7, frame );
+    roundRod( m, Vector3{ 0.0f, 0.3f, 0.0f }, Vector3{ 0.0f, 0.34f, 0.55f }, 0.02f, 7, frame );
+    roundRod( m, Vector3{ 0.0f, 0.3f, 0.0f }, Vector3{ 0.0f, 0.88f, 0.42f }, 0.024f, 7, frame );
+    roundRod( m, Vector3{ 0.0f, 0.3f, -0.0f }, Vector3{ 0.0f, 0.78f, -0.18f }, 0.022f, 7, dark );
+    roundRod( m, Vector3{ 0.0f, 0.78f, -0.18f }, Vector3{ 0.0f, 0.34f, -0.55f }, 0.018f, 7, dark );
+    roundRod( m, Vector3{ 0.0f, 0.88f, 0.42f }, Vector3{ 0.0f, 0.34f, 0.55f }, 0.02f, 7, dark );
+    roundRod( m, Vector3{ 0.0f, 0.86f, 0.42f }, Vector3{ 0.0f, 1.0f, 0.4f }, 0.02f, 7, dark );
+    roundRod( m, Vector3{ -0.27f, 1.02f, 0.4f }, Vector3{ 0.27f, 1.02f, 0.4f }, 0.017f, 7, rgb( 60, 60, 64 ) );
+    m.roundBox( Vector3{ 0.0f, 0.82f, -0.2f }, Vector3{ 0.055f, 0.022f, 0.11f }, 0.02f, rgb( 40, 36, 34 ) );
     if ( rack )
     {
         m.box( Vector3{ 0.0f, 0.62f, -0.62f }, Vector3{ 0.13f, 0.015f, 0.2f }, dark );

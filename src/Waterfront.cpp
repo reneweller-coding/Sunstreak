@@ -8,6 +8,7 @@
 #include "Data.h"
 #include "MathUtil.h"
 #include "People.h"
+#include "Round.h"
 #include "StreetBake.h"
 #include "Upkeep.h"
 
@@ -498,15 +499,14 @@ struct Builder
             auto        wheel = [&]( float tt )
             {
                 const Vector3 m = at( tt, a, 0.48f );
-                for ( int k = 0; k < 8; ++k )
+                ringOf( m_o.m_near, m, Vector3Normalize( { m_s.m_forward.x, 0.0f, m_s.m_forward.z } ), { 0.0f, 1.0f, 0.0f }, 0.32f,
+                        0.025f, 18, 4, Color{ 24, 24, 26, 255 } );
+                for ( int k = 0; k < 4; ++k )
                 {
-                    const float a0 = Tau * static_cast<float>( k ) / 8.0f, a1 = Tau * static_cast<float>( k + 1 ) / 8.0f;
-                    auto        ring = [&]( float an )
-                    {
-                        return Vector3{ m.x + m_s.m_forward.x * 0.32f * std::cos( an ), m.y + 0.32f * std::sin( an ),
-                                        m.z + m_s.m_forward.z * 0.32f * std::cos( an ) };
-                    };
-                    m_o.m_near.tube( ring( a0 ), ring( a1 ), 0.025f, 3, Color{ 24, 24, 26, 255 } );
+                    const float   an = PI * 0.25f * static_cast<float>( k );
+                    const Vector3 d{ m_s.m_forward.x * 0.31f * std::cos( an ), 0.31f * std::sin( an ),
+                                     m_s.m_forward.z * 0.31f * std::cos( an ) };
+                    roundRod( m_o.m_near, Vector3Subtract( m, d ), Vector3Add( m, d ), 0.006f, 3, Color{ 190, 190, 196, 255 }, {}, false );
                 }
                 return m;
             };
@@ -515,7 +515,7 @@ struct Builder
                           crank = at( t + 0.9f * dt, a, 0.46f );
             for ( const auto &[p, q] : { std::pair{ back, seat }, std::pair{ seat, head }, std::pair{ head, crank },
                                          std::pair{ crank, back }, std::pair{ crank, seat }, std::pair{ head, front } } )
-                m_o.m_near.tube( p, q, 0.025f, 3, c );
+                roundRod( m_o.m_near, p, q, 0.025f, 6, c, {}, false );
         }
     }
 

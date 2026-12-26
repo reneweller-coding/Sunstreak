@@ -148,7 +148,7 @@ void handlebar( MeshBuilder &mb, float y, float z, float half, bool far )
 void electric( MeshBuilder &mb, Color c, bool far )
 {
     for ( float z : { 0.58f, -0.56f } )
-        placeWheel( mb, { 0.0f, 0.22f, z }, 0.22f, Silver, far ? 0 : 1, 0.11f, 5, far ? 8 : 14 );
+        placeWheel( mb, { 0.0f, 0.22f, z }, 0.22f, Silver, far ? 0 : 1, 0.11f, 5, far ? 12 : 18 );
     shell( mb, { { -0.30f, 0.15f, 0.20f, 0.34f }, { 0.34f, 0.16f, 0.20f, 0.32f }, { 0.44f, 0.12f, 0.22f, 0.36f } }, Dark,
            Matt, far );
     shell( mb, { { -0.82f, 0.07f, 0.56f, 0.70f }, { -0.66f, 0.16f, 0.44f, 0.74f }, { -0.30f, 0.17f, 0.30f, 0.75f },
@@ -851,7 +851,7 @@ void screen( MeshBuilder &mb, Vector3 foot, float halfA, Vector3 top, float half
  */
 void bikeWheel( MeshBuilder &mb, const Wheel &w, bool spoked, bool knobby, bool white, LevelE lvl )
 {
-    const int   n = steps( lvl, 8, 20, 36 );   // (the spin's marks are fewer than these)
+    const int   n = steps( lvl, 12, 20, 36 );   // (the spin's marks are fewer than these)
     const float r = w.m_r, h = w.m_half, tube = std::min( 0.095f, 0.55f * h + 0.04f ), in = r - tube;
     const float outer = knobby ? r - 0.012f : r;
     // The tyre: a section as round as a tube's, from the rim over the crown to the rim.
