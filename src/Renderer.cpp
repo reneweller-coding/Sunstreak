@@ -1304,6 +1304,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         float       m_alpha;
     };
     std::vector<Veiled> veiled;
+    float               otherBike = 1.0f;   // the second player's motorcycle: how solid it is drawn
     const bool          follows = in.m_player && in.m_drawPlayer;
     const Pose          own = in.m_player ? in.m_player->pose( track ) : Pose{};
     const auto          solid = [&]( const Pose &p, double carS, float width, float length, float height )
@@ -1818,7 +1819,10 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         const Matrix     at = poseMatrix( pose, origin );
         setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, pc.m_s ) );
         if ( in.m_otherDress && in.m_otherDress->m_bike.m_on )
-            drawBike( in.m_otherDress->m_bike, pc, at, false, false, false, m_material );
+        {
+            otherBike = solid( pose, pc.m_s, pc.m_spec.m_width, pc.m_spec.m_length, 1.7f );
+            if ( otherBike >= 1.0f ) drawBike( in.m_otherDress->m_bike, pc, at, false, false, false, m_material );
+        }
         else
         {
             const Mesh &body = in.m_otherDress && in.m_otherDress->m_livery.vaoId
@@ -1874,6 +1878,13 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setF( s, "objectAlpha", v.m_alpha );
         setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, playerS ) );
         DrawMesh( *v.m_mesh, m_material, v.m_at );
+    }
+    if ( otherBike < 1.0f )
+    {
+        setF( s, "objectAlpha", otherBike );
+        setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, playerS ) );
+        drawBike( in.m_otherDress->m_bike, *in.m_other, poseMatrix( in.m_other->pose( track ), origin ), false, false, false,
+                  m_material );
     }
     // The glass of undersea tunnels: tinted panes, shiny, seen through.
     setF( s, "objectAlpha", 0.24f );

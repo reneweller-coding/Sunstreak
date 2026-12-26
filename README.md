@@ -24,12 +24,12 @@ compose their music as you listen. No textures, no samples, no recordings: the g
 
 ## Download
 
-**[Sunstreak-1.6.0-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.6.0/Sunstreak-1.6.0-windows-x64.zip)**
+**[Sunstreak-1.7.0-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.7.0/Sunstreak-1.7.0-windows-x64.zip)**
 for Windows 10 and 11: unpack it anywhere and start `Sunstreak.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.6.0/Sunstreak-1.6.0-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.7.0/Sunstreak-1.7.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included: on the Steam Deck copy it over and add
 `Sunstreak` to Steam as a non-Steam game. The
-**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.6.0/Sunstreak-Manual.pdf)** (also in
+**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.7.0/Sunstreak-Manual.pdf)** (also in
 both archives) shows every screen and mode with pictures the game took itself. The same packages are on
 **[itch.io](https://reneweller-coding.itch.io/sunstreak)**, where the itch app installs and updates them.
 
@@ -48,6 +48,12 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 | | |
 |:---:|:---:|
+| ![Two players, one screen: a duel through Tokyo](docs/screenshots/duel-tokyo.jpg) | ![On the snowmobile across King George Island, Antarctica](docs/screenshots/antarctica-snowmobile.jpg) |
+| Two players, one screen: a duel through Tokyo | On the snowmobile across King George Island, Antarctica |
+| ![The cobbled Tremola on the way up the Gotthard](docs/screenshots/tremola-cobbles.jpg) | ![The Passo San Boldo, its hairpins inside the rock](docs/screenshots/san-boldo.jpg) |
+| The cobbled Tremola on the way up the Gotthard | The Passo San Boldo, its hairpins inside the rock |
+| ![A courier's career: the board in Lisbon](docs/screenshots/courier-career.jpg) | ![Two to watch before the first race of the season](docs/screenshots/championship-rivals.jpg) |
+| A courier's career: the board in Lisbon | Two to watch before the first race of the season |
 | ![A train crosses the road in the Rann of Kutch](docs/screenshots/level-crossing-india.jpg) | ![A wedding on its way through Cappadocia](docs/screenshots/wedding-cappadocia.jpg) |
 | A train crosses the road in the Rann of Kutch | A wedding on its way through Cappadocia |
 | ![A roadside wash in the Serengeti, stickers on the tail](docs/screenshots/wash-serengeti.jpg) | ![The souvenirs of the journey in the passport](docs/screenshots/souvenir-shelf.jpg) |

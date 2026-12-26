@@ -1,6 +1,6 @@
 # Sunstreak release notes
 
-## Unreleased
+## 1.7.0
 
 Two at one screen, a championship with drivers who have names and habits, journeys of your own between any two places, a
 life as a courier with a workshop, and the whole game in German. Antarctica is on the tour, crossed by snowmobile, and
@@ -23,7 +23,9 @@ animals and vehicles are rounder. It needs less memory.
   touches the other modes.
 - **German:** menus, messages, places, rivals, goods and the travel guide. LANGUAGE in the settings switches at once; a new
   installation takes the language of the computer.
-- **Less memory:** a sixth to a quarter less than 1.6.0, although there is more to see (Tokyo 665 instead of 879 MB).
+- **Less memory:** a sixth to a quarter less than 1.6.0, although there is more to see (Tokyo 665 instead
+  of 879 MB). A frame takes 0.1 to 0.3 ms longer in the places measured on a Windows PC. The program is 58 MB now instead
+  of 56.
 - **Snow ploughs plough:** behind one lies a cleared lane, dark and wet, with the grip of a wet road.
 - **Market day in town:** where a country keeps a market day, a row of stalls stands along one side of the street.
 - **Souvenirs told at a glance:** nine made anew, among them the Swiss Guard, the cichlids of Lake Malawi and the basalt
@@ -48,6 +50,8 @@ animals and vehicles are rounder. It needs less memory.
   eurobeat round Tokyo and gqom in Durban to maracatu in Recife and acid house in Chicago, and ten genres with psytrance, trip
   hop and hardstyle. All are about equally loud. The list is in docs/RADIO.md; RADIO AREA in the menu jumps from continent
   to continent, and a new station needs only a text file.
+- **Closed mountainsides:** the land between the hairpins of a pass no longer shows a gap, and below a steep one stands a
+  face of rock where one could look in under the mountain.
 - **Rounder everything:** people, animals, bicycles, motorcycles, lorries, buses, tractors and the small things by the road
   are built as smoothly as the cars.
 

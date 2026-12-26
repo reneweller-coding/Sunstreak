@@ -3010,6 +3010,28 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const Vector3 p[4] = { at( A, la0, h[0] ), at( A, la1, h[1] ), at( B, lb1, h[2] ), at( B, lb0, h[3] ) };
                 ground.quad( p[0], p[1], p[2], p[3], col, Mat{ GroundMat.m_emissive, sf.m_groundGloss } );
             }
+            // Where the land of a pass's leg ends before other land (the way up to its foot lies far below a steep one), a
+            // face of rock goes down from the edge: else one would look in under the mountain. Between two legs the lands
+            // meet (a strip over the narrow gap planSerpentine() leaves between them), and it stays hidden below them.
+            if ( const float ea = s == 0 ? A.m_seg->m_reachL : A.m_seg->m_reachR, eb = s == 0 ? B.m_seg->m_reachL : B.m_seg->m_reachR;
+                 first == 0 && ea > 0.0f && eb > 0.0f && track.serpentineAt( j ) )
+            {
+                constexpr float Down = 90.0f, Gap = 1.1f;
+                const float     la = ra.m_lateral[s][LandRows - 1], lb = rb.m_lateral[s][LandRows - 1];
+                const float     oa = la + side * Gap, ob = lb + side * Gap;
+                const float     ha = ra.m_height[s][LandRows - 1], hb = rb.m_height[s][LandRows - 1];
+                const float     alt = static_cast<float>( c.m_origin.m_y ) + at( A, la, ha ).y;
+                const float     patch = hashFloat( seed + static_cast<uint64_t>( ( LandRows - 2 ) * 2 + ( side > 0 ) ),
+                                                   static_cast<uint64_t>( j / 3 ) );
+                const Mat       mat{ GroundMat.m_emissive, sf.m_groundGloss };
+                ground.quad( at( A, la, ha ), at( A, oa, ha ), at( B, ob, hb ), at( B, lb, hb ),
+                             highTone( scaleColor( sf.m_groundFar, 0.92f + 0.16f * patch ), j, alt, 0.3f ), mat );
+                Color col = lerpColor( band ? sf.m_groundA : sf.m_groundB, sf.m_shoulder, 0.85f );
+                if ( const ReliefSide *rock = bendFace( bridgeBiome( seg ) ) )
+                    col = lerpColor( rock->m_colour[0], rock->m_colour[1], patch );
+                ground.quad( at( A, oa, ha ), at( A, oa, ha - Down ), at( B, ob, hb - Down ), at( B, ob, hb ),
+                             highTone( col, j, alt, 2.0f ), mat );
+            }
         }
         // Below a pass over water lies one flat sheet, the same in every chunk near it, so that from every hairpin one
         // looks down on it (the strips beside the road would stand above one another as dark slabs).
