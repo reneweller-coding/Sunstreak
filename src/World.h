@@ -119,6 +119,8 @@ struct Chunk
     Mesh                  m_decals{};       ///< soft dark patches on the ground under what stands on it (up close only)
     Mesh                  m_life{};         ///< the people of the street and village scenes (drawn when the street is busy)
     Mesh                  m_lifeFair{};     ///< those who are out in fair weather only (lifeFairWeather())
+    Mesh                  m_tide{};         ///< the tide's water, drawn as high as it stands (Tide.h)
+    int                   m_tideStage = -1; ///< the stage it belongs to (-1: none)
     std::vector<Vector3>  m_chimneys;       ///< where the village houses' smoke rises (relative to the origin)
     std::vector<Mover>    m_movers;         ///< the moving parts of the props near the road
     std::vector<Collider> m_colliders;      ///< solid props near the road
@@ -141,6 +143,8 @@ struct BakedChunk
     MeshBuilder           m_decals;       ///< soft dark patches on the ground
     MeshBuilder           m_life;         ///< the people of the street and village scenes
     MeshBuilder           m_lifeFair;     ///< those who are out in fair weather only
+    MeshBuilder           m_tide;         ///< the tide's water
+    int                   m_tideStage = -1;   ///< the stage it belongs to (-1: none)
     std::vector<Vector3>  m_chimneys;     ///< where the village houses' smoke rises
     std::vector<Mover>    m_movers;       ///< the moving parts of the props near the road
     std::vector<Collider> m_colliders;    ///< solid props near the road

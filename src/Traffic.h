@@ -490,6 +490,7 @@ public:
     float                   m_packChance = 1.0f;  ///< how likely a due pack comes: less at night, 0 in snow and heavy rain
     bool                    m_standing = false;   ///< riding with a pack: the clock stands
     std::vector<int>        m_wanted;           ///< models soon needed (Models::wantModel(), then emptied by the game)
+    float                   m_oncomingShare = 1.0f;   ///< how much of it still sets out (the tide over a causeway)
     int                     m_oncoming = 0;   ///< traffic the other way on roads of two directions: 0 off, 1 light,
                                               ///< 2 normal, 3 dense (the setting)
 

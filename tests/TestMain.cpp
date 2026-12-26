@@ -49,6 +49,7 @@
 #include "RegionDump.h"
 #include "RouteTests.h"
 #include "SplitTests.h"
+#include "SeaRoadTests.h"
 #include "Police.h"
 #include "Race.h"
 #include "League.h"
@@ -9259,6 +9260,7 @@ int main( int argc, char **argv )
     splitTests( check );
     routePlanTests( check );
     careerTests( check );
+    seaRoadTests( check );
     parallelBakeTests();
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;

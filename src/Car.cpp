@@ -4,6 +4,8 @@
  * @author Rene Weller
  */
 #include "Car.h"
+
+#include "Tide.h"
 #include "Crash.h"
 
 #include "Local.h"
@@ -495,6 +497,8 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     m_wetGrip = grip;
     if ( m_habit.m_gripLost > 0.0f ) grip *= 0.55f;   // a hard landing from a speed bump
     if ( m_habit.m_inFord && m_speed > 15.0f ) m_speed *= 1.0f - 0.18f * dt;   // the ford holds the car back a little
+    if ( m_inTide && m_speed > TideCrawl ) m_speed *= 1.0f - TideDrag * dt;     // and so does the tide
+    if ( biome.m_ice ) grip *= IceGrip;
     grip *= m_spec.m_grip * tuning().m_grip * ( 1.0f - ( bike ? trait.m_rough : 0.35f ) * m_offroad );
 
     // Reverse: the brake held at a standstill engages it; then the brake drives backwards and the throttle brakes,

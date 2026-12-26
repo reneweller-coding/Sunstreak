@@ -1040,6 +1040,10 @@ const std::unordered_map<std::string, StepT> &steps()
               if ( !w.relief( ReliefE::CLIFFS, a.m_w ) ) ++g_errors;
           } },
         { "cobbles", []( W &w, const Args & ) { w.cobbles(); } },
+        { "tide", []( W &w, const Args & ) { w.tide(); } },
+        { "ice", []( W &w, const Args & ) { w.ice(); } },
+        { "bendtunnels", []( W &w, const Args &a )
+          { w.bendTunnels( a.s( 0 ) == std::string( "ALL" ) ? 255 : static_cast<int>( a.f( 0 ) ) ); } },
         { "town", []( W &w, const Args & ) { w.town(); } },
         { "nohomes", []( W &w, const Args & ) { w.noHomes(); } },
         { "park",

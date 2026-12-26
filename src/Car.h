@@ -257,6 +257,7 @@ public:
     float   m_aquaplane = 0.0f;     ///< 0..1 the tyres float on water
     bool    m_monsoon = false;      ///< a monsoon falls: the road floods in stretches (floodAt)
     bool    m_inFlood = false;      ///< driving through a flood (fountains, a drag on the speed)
+    bool    m_inTide = false;       ///< on a causeway the tide has taken (spray, a drag on the speed)
     HabitFeel m_habit;              ///< what a speed bump or a ford does to it (RoadHabits.h)
     uint8_t m_unpaved = 0;          ///< the road under the car: 0 asphalt, 1 gravel, 2 sand
     long    m_lastPothole = -1;     ///< the segment of the last pothole it hit
