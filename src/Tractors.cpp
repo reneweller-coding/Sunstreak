@@ -221,7 +221,7 @@ void buildWheelDisc( MeshBuilder &mb, Vector3 at, float r, float width, Color ri
         }
         return;
     }
-    const int    n = r < 0.4f ? 16 : 20;
+    const int    n = r < 0.4f ? 14 : r < 0.6f ? 16 : 20;
     const bool   lugged = r >= 0.6f && width >= 0.27f;
     const float  tread = lugged ? r - 0.04f : r, s = std::min( 0.06f, std::min( h * 0.5f, r * 0.14f ) );
     const float  in = r * 0.6f;
@@ -327,7 +327,7 @@ void buildRounded( MeshBuilder &mb, float z0, float z1, float bottom, float top0
 
 void buildArch( MeshBuilder &mb, Vector3 at, float r, float half, Color col, bool far )
 {
-    const int    n = far ? 3 : 10;
+    const int    n = far ? 3 : 7;
     const float  a0 = 0.3f, a1 = 2.85f, side = at.x < 0.0f ? -1.0f : 1.0f;
     const size_t first = mb.vertexCount();
     auto         p = [&]( int i, float rad, float x )
@@ -434,7 +434,7 @@ void buildTractor( MeshBuilder &mb, TractorE form, Color body, CarDetailE d, boo
         for ( float side : { -1.0f, 1.0f } )
         {
             // Round lamps, each in a body that reaches back into its bonnet or mudguard.
-            mb.ball( Vector3{ side * x, y, zf - 0.02f }, Vector3{ 0.075f, 0.065f, 0.06f }, LampFront, 1, Mat{ 0.7f, 0.3f } );
+            mb.ball( Vector3{ side * x, y, zf - 0.02f }, Vector3{ 0.075f, 0.065f, 0.06f }, LampFront, 0, Mat{ 0.7f, 0.3f } );
             mb.roundBox( Vector3{ side * xr, yr, zr }, Vector3{ 0.08f, 0.055f, 0.035f }, 0.03f, LampBack, Mat{ 0.5f, 0.3f } );
         }
     };
