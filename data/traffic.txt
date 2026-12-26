@@ -388,3 +388,7 @@ mix place:GARDEN_ROUTE | - | - | two 3 adventure:60 tourer:40
 mix place:PAMIR_HIGHWAY | - | - | two 4 moto:40 adventure:40 enduro:20
 mix place:KARAKORAM | - | - | two 12 moto:75 adventure:18 enduro:7
 mix place:LADAKH,MANALI | - | - | two 10 moto:70 adventure:30
+
+# --- Legends man
+mix country:ISLE OF MAN | hatch:48 suv:20 estate:10 saloon:10 mpv:4 van:8 | white:20 silver:16 grey:22 black:16 red:12 blue:12 green:2 | trucks 6 | two 14 sport:30 naked:26 tourer:24 adventure:12 scooter:8
+mix place:SNAEFELL | - | - | trucks 3 | two 45 sport:38 naked:28 tourer:20 adventure:10 supermoto:4

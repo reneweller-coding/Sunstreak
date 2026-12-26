@@ -51,14 +51,40 @@ place LYSEVEGEN | LYSEVEGEN | NORWAY | ALPINE | ROGALAND
     p ROCK 0.25 2 70
 
 place SNAEFELL | SNAEFELL MOUNTAIN ROAD | ISLE OF MAN | MORNING
-    sea 0.35 0 -6
-    land 5E9A46 6AA24E 7E8E52
-    hills 28 12 8
-    drive 2 0.25 0.96 5
-    bends 0.7 0.6 0.5
+    sea 0.3 0 -48
+    clouds 0.65
+    land 57823E 66804A 847C4C
+    ranges 56685A 8A9688 7
+    peak broad -18 22 6 66724C E8ECF0 1
+    hills 30 14 8
+    drive 2 0.3 0.96 6
+    bends 0.75 0.65 0.55
     summit 422 BUNGALOW
     legend THE MOUNTAIN COURSE OF THE MOTORCYCLE RACES
-    p STONE_WALL 0.6 2 2 1 1
+    kerbs 1C1C1E EDECE4
+    p STONE_WALL 0.45 1.5 1.5 1 1
+    p SHEEP 0.015 8 60
+    p COTTAGE 0.012 8 45
+    c F4F2EA 4A4E58
+    p BUSH 0.06 4 60
+    c C8A018
+    p BROADLEAF 0.04 6 80
+    c 41702E
+    p ROCK 0.04 8 60
+    scatter LG_SOD_BANK 0.035 1.2 2
+    scatter LG_CORNER_BALES 0.012 0.6 1.4
+    scatter LG_LOAGHTAN_FLOCK 0.006 7 40
+    landmark LG_SCOREBOARD 7 10
+    landmark LG_GRANDSTAND 9 14
+    landmark LG_HORSE_TRAM 3 5
+    landmark LG_LAXEY_WHEEL 22 34
+    landmark LG_BALLAUGH_BRIDGE 0.3 0.5
+    landmark LG_FAIRY_BRIDGE 1 1.5
+    landmark LG_RIDERS_INN 2.2 2.6
+    once 2
+    landmark LG_MILE_29 0.8 1.2
+    landmark LG_MILE_31 0.8 1.2
+    landmark LG_MILE_33 0.8 1.2
 
 place DEREBASI | DEREBASI BENDS | TURKEY | MIST | BAYBURT
     serpentine 13

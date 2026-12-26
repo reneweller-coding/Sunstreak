@@ -74,7 +74,7 @@ DOURO_QUINTA | country:PORTUGAL, -place:DOURO_VALLEY | all | any | 0.020 | yard
 GREEK_MANDRA | country:GREECE, CYPRUS, MALTA | all | any | 0.057 | yard
 DALES_FIELD_BARN | country:ENGLAND | all | any | 0.030 | yard
 SUFFOLK_BLACK_BARN | country:ENGLAND | all | any | 0.030 | yard
-WHITE_LONGHOUSE | country:WALES, IRELAND, NORTHERN IRELAND | all | any | 0.035 | yard
+WHITE_LONGHOUSE | country:WALES, IRELAND, NORTHERN IRELAND, ISLE OF MAN | all | any | 0.035 | yard
 WHITE_LONGHOUSE | country:SCOTLAND | all | any | 0.051 | yard
 DALES_FIELD_BARN | country:SCOTLAND | all | any | 0.051 | yard
 STOLP_FARMHOUSE | country:NETHERLANDS | all | any | 0.024 | yard
@@ -201,7 +201,7 @@ WOODEN_WATERWHEELS | region:CHINA/GUANGXI, YUNNAN, GUIZHOU, country:VIETNAM | al
 
 # --- Herds on the grazing land (data/landmarks/95-herds.txt): the region's breed, inside a field, only where nothing grows
 # that they would trample.
-HERD_FRIESIAN | country:NETHERLANDS, DENMARK, BELGIUM, ENGLAND, IRELAND, NORTHERN IRELAND, POLAND, ESTONIA, LATVIA, LITHUANIA, NEW ZEALAND, URUGUAY, region:GERMANY/SCHLESWIG-HOLSTEIN, LOWER SAXONY, region:USA/WISCONSIN, VERMONT, NEW YORK, region:CANADA/QUEBEC, ONTARIO, NOVA SCOTIA, PRINCE EDWARD ISLAND | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.14 | edge
+HERD_FRIESIAN | country:NETHERLANDS, DENMARK, BELGIUM, ENGLAND, IRELAND, NORTHERN IRELAND, ISLE OF MAN, POLAND, ESTONIA, LATVIA, LITHUANIA, NEW ZEALAND, URUGUAY, region:GERMANY/SCHLESWIG-HOLSTEIN, LOWER SAXONY, region:USA/WISCONSIN, VERMONT, NEW YORK, region:CANADA/QUEBEC, ONTARIO, NOVA SCOTIA, PRINCE EDWARD ISLAND | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.14 | edge
 HERD_BROWN_ALPINE | country:SWITZERLAND, AUSTRIA, LIECHTENSTEIN, ANDORRA, SLOVENIA, region:GERMANY/BAVARIA, BADEN-WURTTEMBERG, region:ITALY/TRENTINO, AOSTA VALLEY, LOMBARDY, FRIULI VENEZIA GIULIA, region:FRANCE/AUVERGNE-RHONE-ALPES | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.25 | edge
 HERD_WHITE_CHAROLAIS | country:FRANCE, LUXEMBOURG, region:ITALY/TUSCANY, UMBRIA | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.16 | edge
 HERD_RED_PIED | country:SWEDEN, NORWAY, FINLAND, ICELAND, CZECHIA, SLOVAKIA, BELARUS, RUSSIA, KAZAKHSTAN, region:GERMANY/HESSE, THURINGIA, SAXONY, BRANDENBURG | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.12 | edge
@@ -248,7 +248,7 @@ MATS_MILLET | country:MALI, NIGER, BURKINA FASO, SENEGAL, CHAD, NIGERIA, SUDAN |
 MATS_MILLET | country:ETHIOPIA, ERITREA | 11-1 | any | 0.10 | edge
 CACAO_DRYING | country:GHANA, IVORY COAST, CAMEROON, SAO TOME AND PRINCIPE, TRINIDAD AND TOBAGO, GRENADA, region:BRAZIL/BAHIA, -place:NORTHERN_GHANA, -place:MOLE, -place:WAZA, -place:MANDARA, -place:ADAMAWA, -place:SENOUFO | 10-2 | any | 0.12 | edge
 COFFEE_DRYING_BEDS | country:ETHIOPIA, KENYA, RWANDA, BURUNDI | 11-2 | any | 0.10 | edge
-BALES_WHITE | country:ENGLAND, WALES, SCOTLAND, IRELAND, NORTHERN IRELAND, NORWAY, SWEDEN, FINLAND, ICELAND, DENMARK, GERMANY, NETHERLANDS, BELGIUM, FRANCE, NEW ZEALAND | 5-3 | meadow, alpine, ploughed, stubble, stubble_round | 0.10 | edge
+BALES_WHITE | country:ENGLAND, WALES, SCOTLAND, IRELAND, NORTHERN IRELAND, ISLE OF MAN, NORWAY, SWEDEN, FINLAND, ICELAND, DENMARK, GERMANY, NETHERLANDS, BELGIUM, FRANCE, NEW ZEALAND | 5-3 | meadow, alpine, ploughed, stubble, stubble_round | 0.10 | edge
 BALES_BLACK | country:IRELAND, NORTHERN IRELAND, SCOTLAND, WALES | 5-3 | meadow, ploughed, stubble | 0.10 | edge
 BALES_GREEN | country:SWITZERLAND, AUSTRIA, POLAND, LITHUANIA, LATVIA, ESTONIA, SLOVENIA | 5-10 | meadow, alpine, stubble, stubble_round | 0.10 | edge
 BALES_PINK | country:ENGLAND, IRELAND, NEW ZEALAND, NORWAY, SWEDEN | 6-9 | meadow, stubble, stubble_round | 0.02 | edge
@@ -408,3 +408,6 @@ HERD_BUFFALO | place:SAMAR | all | any | 0.06 | edge
 HERD_GEESE | place:PERIGORD | all | meadow, stubble, ploughed, orchard_bare | 0.20 | edge
 HERD_BLACKFACE_SHEEP | place:MAESTRAZGO | all | stubble, ploughed, barley | 0.20 | edge
 HERD_IBERIAN_PIGS | place:SUMADIJA | all | plums, orchard_bare, stubble | 0.10 | edge
+
+# --- Legends man
+HERD_LOAGHTAN | country:ISLE OF MAN | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed | 0.22 | edge

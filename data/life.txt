@@ -640,3 +640,8 @@ cafe | place:CARDIFF, place:BELFAST | town | any | 0.06
 anglers | place:NUUK | water | any | 0.06
 street_food | place:PAPEETE | town | any | 0.08
 bench | place:PAPEETE, place:NUUK | town | any | 0.05
+
+# --- Legends man
+shepherd | country:ISLE OF MAN | field | any | 0.04 | animal=sheep
+dogs | country:ISLE OF MAN | village | any | 0.08
+flag_pole | country:ISLE OF MAN | village | any | 0.05
