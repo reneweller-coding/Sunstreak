@@ -774,6 +774,33 @@ std::array<TrunkRing, TrunkRings> figureTrunk( bool female, float fat, bool old 
                { 1.49f, 0.05f, 0.05f, 0 } } };
 }
 
+float figureHem( const Look &L )
+{
+    switch ( L.m_full )
+    {
+    case FullE::ROBE: return 0.06f;
+    case FullE::WIDEROBE: return 0.06f;
+    case FullE::KIMONO: return 0.05f;
+    case FullE::MONK: return 0.10f;
+    case FullE::DRESS: return 0.48f;
+    case FullE::LONGDRESS: return 0.10f;
+    case FullE::HANBOK: return 0.06f;
+    case FullE::DIRNDL: return 0.36f;
+    case FullE::SARI: return 0.06f;
+    case FullE::SHUKA: return 0.42f;
+    case FullE::NONE: break;
+    }
+    switch ( L.m_bottom )
+    {
+    case BottomE::SKIRT: return 0.52f;
+    case BottomE::MIDISKIRT: return 0.34f;
+    case BottomE::LONGSKIRT: return 0.08f;
+    case BottomE::WRAP: return 0.07f;
+    case BottomE::KILT: return 0.50f;
+    default: return 0.0f;
+    }
+}
+
 void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
 {
     const bool f = L.m_female;
@@ -865,22 +892,23 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     auto cloth = [&]( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col ) { m.quad( a, b, c, d, col ); };
 
     // What the garments cover: the hem of the skirt-like lower garment, how far it flares, the sleeves.
-    float hem = 0.0f, hemR = 0.0f;
+    const float hem = figureHem( L );
+    float       hemR = 0.0f;
     Color lower = bot, upper = top, sleeveColor = top;
     int   sleeve = 2;   // 0 bare, 1 short, 2 long, 3 wide
     bool  longHem = false;
     switch ( L.m_full )
     {
-    case FullE::ROBE: hem = 0.06f, hemR = 0.27f, lower = top; break;
-    case FullE::WIDEROBE: hem = 0.06f, hemR = 0.32f, lower = top, sleeve = 3; break;
-    case FullE::KIMONO: hem = 0.05f, hemR = 0.21f, lower = top, sleeve = 3; break;
-    case FullE::MONK: hem = 0.10f, hemR = 0.26f, lower = top, sleeve = 0; break;
-    case FullE::DRESS: hem = 0.48f, hemR = 0.30f, lower = top, sleeve = 1; break;
-    case FullE::LONGDRESS: hem = 0.10f, hemR = 0.33f, lower = top, sleeve = 1; break;
-    case FullE::HANBOK: hem = 0.06f, hemR = 0.37f, lower = bot; break;
-    case FullE::DIRNDL: hem = 0.36f, hemR = 0.30f, lower = bot, sleeve = 1, sleeveColor = white; break;
-    case FullE::SARI: hem = 0.06f, hemR = 0.21f, lower = bot, sleeve = 1; break;
-    case FullE::SHUKA: hem = 0.42f, hemR = 0.27f, lower = top, sleeve = 0; break;
+    case FullE::ROBE: hemR = 0.27f, lower = top; break;
+    case FullE::WIDEROBE: hemR = 0.32f, lower = top, sleeve = 3; break;
+    case FullE::KIMONO: hemR = 0.21f, lower = top, sleeve = 3; break;
+    case FullE::MONK: hemR = 0.26f, lower = top, sleeve = 0; break;
+    case FullE::DRESS: hemR = 0.30f, lower = top, sleeve = 1; break;
+    case FullE::LONGDRESS: hemR = 0.33f, lower = top, sleeve = 1; break;
+    case FullE::HANBOK: hemR = 0.37f, lower = bot; break;
+    case FullE::DIRNDL: hemR = 0.30f, lower = bot, sleeve = 1, sleeveColor = white; break;
+    case FullE::SARI: hemR = 0.21f, lower = bot, sleeve = 1; break;
+    case FullE::SHUKA: hemR = 0.27f, lower = top, sleeve = 0; break;
     case FullE::NONE:
         switch ( L.m_top )
         {
@@ -891,11 +919,11 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         }
         switch ( L.m_bottom )
         {
-        case BottomE::SKIRT: hem = 0.52f, hemR = 0.27f; break;
-        case BottomE::MIDISKIRT: hem = 0.34f, hemR = 0.28f; break;
-        case BottomE::LONGSKIRT: hem = 0.08f, hemR = 0.32f; break;
-        case BottomE::WRAP: hem = 0.07f, hemR = 0.19f; break;
-        case BottomE::KILT: hem = 0.50f, hemR = 0.24f; break;
+        case BottomE::SKIRT: hemR = 0.27f; break;
+        case BottomE::MIDISKIRT: hemR = 0.28f; break;
+        case BottomE::LONGSKIRT: hemR = 0.32f; break;
+        case BottomE::WRAP: hemR = 0.19f; break;
+        case BottomE::KILT: hemR = 0.24f; break;
         default: break;
         }
         break;
@@ -1053,7 +1081,7 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     {
         // Rings at the knee and the hips too: there the cloth bends when its wearer sits (Life.cpp, poseVertex).
         std::vector<float> at{ y0, y1 };
-        for ( float y : { 0.24f, KneeY, 0.66f, HipY - 0.1f } )
+        for ( float y : { 0.24f, KneeY, 0.66f, HipY - 0.1f, y1 - 0.08f } )
             if ( y > y0 + 0.04f && y < y1 - 0.04f ) at.push_back( y );
         if ( lvl == 0 )
             for ( float y : { y0 + 0.025f, KneeY + 0.11f, y1 - 0.06f } )
@@ -1064,18 +1092,21 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
                 if ( y > y0 + 0.02f && y < y1 - 0.02f ) at.push_back( y );
         std::sort( at.begin(), at.end() );
         std::vector<Ring> rs;
+        const Ring        waistAt = trunkAt( y1 );
         for ( float y : at )
         {
             const float t = clampf( ( y - y0 ) / std::max( 0.01f, y1 - y0 ), 0.0f, 1.0f ), r = skirtR( y, y0, r0, y1, r1 );
-            rs.push_back( { y, r, r * lerpf( 0.88f, 0.72f, t ), 0.0f, 0.0f, foldAt( y, y0, r0, y1 ) } );
+            // At the waist the trunk's own section, half a centimetre out; below it widens in a curve, never inside the hips.
+            const float u = clampf( ( y1 - y ) / 0.2f, 0.0f, 1.0f ), out = std::sin( u * PI * 0.5f );
+            float       rx = lerpf( waistAt.m_rx + 0.005f, r, out ), rz = lerpf( waistAt.m_rz + 0.005f, r * lerpf( 0.88f, 0.72f, t ), out );
+            if ( y > HipY - 0.05f )
+            {
+                const Ring w = trunkAt( y );
+                rx = std::max( rx, w.m_rx + 0.006f ), rz = std::max( rz, w.m_rz + 0.006f );
+            }
+            rs.push_back( { y, rx, rz, lerpf( waistAt.m_z, 0.0f, out ), 0.0f, foldAt( y, y0, r0, y1 ) * out } );
         }
-        // The top turns in to the trunk: no gap round the waist, seen from above.
-        if ( lvl < 2 )
-        {
-            const Ring w = trunkAt( y1 + 0.008f );
-            rs.push_back( { y1 + 0.008f, std::min( w.m_rx, r1 ) * 0.96f, std::min( w.m_rz, r1 * 0.72f ) * 0.96f, w.m_z } );
-        }
-        lathe( rs, 0.0f, c, q( 28, 14, 10, 4 ), false, 1.0f, lvl < 2 );
+        lathe( rs, 0.0f, c, q( 28, 14, 10, 4 ), false, Square, lvl < 2 );
     };
     // A band of cloth round (part of) a skirt's front: an apron, a sash, a stripe. Angles from straight ahead; wy0 and
     // wy1 are the folds it lies on.

@@ -307,6 +307,7 @@ struct FigurePose
     float m_elbow[2] = { 0.0f, 0.0f };   ///< a forearm bent forward at the elbow
     float m_out[2] = { 0.0f, 0.0f };     ///< an arm raised sideways
     float m_spread[2] = { 0.0f, 0.0f };  ///< a leg set out sideways
+    float m_hem = 0.0f;                  ///< a skirt's or a robe's hem: above it the legs are under cloth (0 none)
 };
 
 /** @brief What a figure does. */
@@ -596,6 +597,15 @@ Vector3 poseVertex( const FigurePose &f, Vector3 p, int limb )
     if ( limb == 0 || limb == 1 || limb == 4 || limb == 5 )
     {
         const int side = limb < 4 ? limb : limb - 4;
+        if ( f.m_hem > 0.0f &&
+             ( std::min( f.m_thigh[0], f.m_thigh[1] ) > 0.6f || std::min( f.m_knee[0], f.m_knee[1] ) > 1.2f ) )
+        {
+            // Sitting, what is under the cloth is drawn in about the leg's axis: nothing of it comes through.
+            const float thin = 1.0f - 0.45f * clampf( ( p.y - f.m_hem ) / 0.05f, 0.0f, 1.0f );
+            const float axis = side ? 0.083f : -0.083f;
+            p.x = axis + ( p.x - axis ) * thin;
+            p.z *= thin;
+        }
         const float knee = jointShare( p.y, KneeY );
         if ( knee > 0.0f ) p = rotX( p, KneeY, 0.0f, f.m_knee[side] * knee );
         p = rotX( p, HipY, 0.0f, -f.m_thigh[side] );
@@ -641,7 +651,7 @@ Vector3 poseVertex( const FigurePose &f, Vector3 p, int limb )
             const float c = p.x / radius, s = p.z / 0.8f / radius;
             const float hemward = clampf( ( KneeY - p.y ) / KneeY, 0.0f, 1.0f ), outer = 0.12f * std::max( 0.0f, radius - 0.15f );
             const float wide = 0.184f + 0.04f * hemward + outer;
-            float       deep = 0.104f + 0.028f * hemward + outer;
+            float       deep = 0.122f + 0.022f * hemward + outer;
             const float x = std::copysign( std::pow( std::abs( c ), 0.8f ), c ) * wide;
             if ( s > 0.0f ) deep *= 1.0f - 0.16f * std::exp( -( x * x ) / ( 0.04f * 0.04f ) );
             p.x = lerpf( p.x, x, low );
@@ -3545,6 +3555,7 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
     FigurePose f = actPose( spec );
     f.m_lean += spec.m_lean;
     reach( spec, f );
+    f.m_hem = figureHem( look );
     auto posed = [&]( FigureDetailE how )
     {
         auto move = [&]( Vector3 v, int limb, float )

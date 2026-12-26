@@ -423,4 +423,11 @@ enum class FigureDetailE
  */
 void buildFigure( const Look &look, MeshBuilder &mesh, FigureDetailE detail = FigureDetailE::NEAR );
 
+/**
+ * @brief How far down a skirt, a robe or a dress reaches.
+ * @param[in] look  the person
+ * @return the hem's height in the standing figure, 0 without such a garment
+ */
+float figureHem( const Look &look );
+
 }   // namespace sunstreak
