@@ -1,0 +1,35 @@
+# Neon Island: loud and bright techno pop, the bass jumping between the bass drums, and the round moon lute.
+
+station TAIWAN | NEON ISLAND | ASIA
+tempo 128 136
+metre 4 16
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "0 7 9m 5"
+chords "5 7 4m 9m"
+chords "9m 5 0 7"
+
+kick NINE 1.0 "9...9...9...9..."
+snare CLAP 0.9 "....9.......9..." "....9.......9..6"
+hat 0.7 "44.444.444.444.4"
+openhat 0.55 "..7...7...7...7."
+crash 0.8
+bass OCTAVE 1.0 36 "..o...o...o...o." "..o..ro...o..fo."
+arp PULSE 0.49 72 "0123012301230123" "0321032103210321"
+pad PWM 0.45 55
+stab HOUSEPIANO 0.56 60 "x..x..x.x..x..x." "x.x...x.x.x...x."
+synth SUPER 1.62 72
+pump 0.55
+drive 0.3
+
+lead YUEQIN 67 0.60 0.2 2.0
+motif "x.x.x.x-x-x.x---"
+motif "xx.xx.x.x---..x."
+motif "x--.x.x.x.x.x-.."
+hook "x.x.x..x..x-x..."
+perc Block 0.25 0.4 "...6..6....6..6."
+perc Jingles 0.22 -0.45 "....5.......5..5"
+
+reverb 0.22
+echo 0.18 3
+trim 1.05

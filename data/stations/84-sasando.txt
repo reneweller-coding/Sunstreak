@@ -1,0 +1,34 @@
+# Palm Leaf Harp: trance arpeggios doubled by the harp in its fan of palm leaf, over an off-beat bass.
+
+station SASANDO | PALM LEAF HARP | ASIA
+tempo 110 118
+metre 4 16
+order CLUB
+scale "0 2 4 7 9 11"
+chords "0M7 4m 9m 7s"
+chords "9m 4m 0 7"
+chords "0 7 9m 4m"
+
+kick NINE 0.90 "9...9...9...9..."
+snare CLAP 0.7 "....8.......8..."
+hat 0.8 "..7...7...7...7." "..74..74..74..74"
+openhat 0.5 "..6...6...6...6."
+ride 0.3 "....4.......4..."
+crash 0.8
+bass ROLL 1.0 36 "..rr..r...rr..o." "..r...rr..r...rf"
+arp PLUCK 0.52 72 "0246024602460246" "0123432101234321"
+pad SAW 0.49 55
+synth SUPER 1.44 72
+pump 0.6
+drive 0.2
+
+lead SASANDO_HARP 72 0.98 0.15 2.0
+motif "x.x.x.x.x--.x---"
+motif "x--x--x.x.x.x---"
+motif "xxx-..x.xxx-x-.."
+hook "x..x..x..x.x.x.."
+comp SASANDO_HARP 60 0.40 -0.35 "0123456.6543210." "0.2.4.6.5.3.1..."
+
+reverb 0.32
+echo 0.24 3
+trim 1.08

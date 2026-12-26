@@ -1,0 +1,36 @@
+# Irrawaddy Harp: synthwave with the arched harp, the circle of tuned drums answering in three pitches, and the little
+# cymbals and wooden block that keep the time.
+
+station SAUNG | IRRAWADDY HARP | ASIA
+tempo 108 114
+metre 4 16
+order CLUB
+scale "0 2 4 5 7 11"
+chords "0 4m 5p 0"
+chords "0M7 7p 4m 0"
+chords "4m 5p 0 0"
+
+kick EIGHTIES 1.0 "9.....9.9......." "9.......9.9....."
+snare GATED 1.0 "....9.......9..." "....9.......9..5"
+hat 0.7 "7.4.7.447.4.7.44"
+crash 0.7
+bass OCTAVE 0.85 36 "r.rorr.or.rorr.f" "r.orr.orr.orr.of"
+arp GLASS 0.52 60 "0.2.1.3.2.4.3.5."
+pad PWM 0.45 55
+synth SQUARE 0.7 72
+pump 0.35
+drive 0.25
+
+lead SAUNG_HARP 67 1.12 0.3 2.0
+motif "x.xx.x.x-x.x-..."
+motif "x--x.x--x.x.x---"
+motif "xx.xx.x-..x.x.x."
+hook "x.x..x.x..x-x..."
+perc PatWaingHigh 0.26 -0.4 "9..7.......9.7.." "9.7........9..77"
+perc PatWaingLow 0.30 0.35 "......9.9.......9..9..9........." 
+perc SiCymbal 0.17 0.1 "....8.......8..."
+perc WaBlock 0.19 -0.1 "............7..."
+
+reverb 0.28
+echo 0.2 3
+trim 1.15

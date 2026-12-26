@@ -1,0 +1,35 @@
+# Sape River: downtempo synthwave that drifts fast enough to drive, running sixteenths, the boat lute with its drone and
+# a log drum from the long house.
+
+station SAPE | SAPE RIVER | ASIA
+tempo 100 104
+metre 4 16
+order SLOW
+scale "0 2 4 7 9"
+chords "0 2s 9m 0"
+chords "9m 0 7s 2s"
+chords "0 0 9m 7s"
+
+kick EIGHTIES 1.60 "9.......9......." "9.........9....."
+snare GATED 1.44 "....8.......8..."
+hat 0.7 "6343634363436343"
+openhat 0.3 "..............5."
+crash 0.6
+bass OCTAVE 1.40 36 "r..r..o.r..r..f." "r..r..r.o..f..o."
+arp PLUCK 0.45 60 "0121012101210121" "0123012301230123"
+pad CHOIR 0.23 55
+synth WHISTLE 0.6 72
+pump 0.3
+drive 0.15
+
+lead SAPE_LUTE 60 0.75 0.4 2.0
+motif "x.xxx-..x.x.x---"
+motif "x--x.x.x-x--x.x."
+motif "xx.x.x--..x.x-.."
+hook "x.x.x--.x..x...."
+perc Block 0.3 -0.35 "9.....6...9....." 
+perc Shaker 0.3 0.4 "..5...5...5...55"
+
+reverb 0.34
+echo 0.24 3
+trim 0.98

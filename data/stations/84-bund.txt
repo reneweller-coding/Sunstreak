@@ -1,0 +1,36 @@
+# Bund Swing: electro swing of the river front. A walking double bass under an off-beat synth bass, house piano, the
+# pipa's runs and a muted trumpet.
+
+station BUND | BUND SWING | ASIA
+tempo 116 124
+metre 4 16
+swing 0.24
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "0M7 9m7 2m7 77"
+chords "4m7 9m7 2m7 77"
+chords "5M7 4m7 2m7 77"
+
+kick HOUSE 0.9 "9...9...9...9..."
+snare SNAP 0.8 "....9.......9..." "....9.......9.4."
+hat 0.8 "7.447.447.447.44"
+ride 0.3 "8...8.6.8...8.6."
+crash 0.6
+bass OCTAVE 0.60 36 "..r...o...r...o." "..r...r...o...f."
+acousticbass UPRIGHT 0.5 "r---t---f---n---" "r---f---o---n---"
+pad STRINGS 0.5 55
+stab HOUSEPIANO 0.9 60 "x..x..x...x.x..." "..x...x..x....x."
+synth BRASS 1.20 72
+pump 0.35
+drive 0.2
+
+lead TRUMPET_MUTE 67 0.45 0.2 1.0
+motif "x.x--x.x--x.x-.."
+motif "x--xx.x.x-..x.x."
+motif "..x.x.x-x--.x---"
+hook "x.x..x..x.x-...."
+comp PIPA 60 0.55 -0.35 "0.1.2.3.4.3.2.1." "0123..2.4321..0."
+
+reverb 0.24
+echo 0.12 3
+trim 0.95

@@ -1,0 +1,35 @@
+# Koplo Express: fast dangdut electro. The bass drum leans in three, three and two, the hand drum chatters in rolls and
+# the bamboo flute bends over it.
+
+station KOPLO | KOPLO EXPRESS | ASIA
+tempo 132 140
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 8 11"
+chords "0m 5m 7 0m"
+chords "8 7 0m 0m"
+chords "0m 8 5m 7"
+
+kick HOUSE 1.15 "9..9..9.9..9..9." "9...9..99...9..9"
+snare NOISE 0.7 "....8.......8..." "....8.......8.tt"
+hat 0.8 "..8...8...8...8." "6.8.6.8.6.8.6.86"
+crash 0.8
+bass FM 1.15 36 "r..r..o.r..r..f." "r..o..r.f..f..o."
+arp PULSE 0.85 60 "0.1.2.3.0.1.2.4."
+pad STRINGS 0.60 55
+stab ORGAN 0.55 60 "..x...x...x...x."
+synth BRASS 1.36 72
+pump 0.4
+drive 0.3
+
+lead SULING 72 0.21 0.5 2.0
+motif "x--xx.x.x--.xxx."
+motif "x.xxx---x.x.x-.."
+motif "x-x--x-xx---x.x."
+hook "x..x.xx...x-x..."
+perc KendangDung 0.28 -0.25 "...9..9....9..9." "...9..99...9..9."
+perc KendangTak 0.17 0.35 "9.9..99.9.9..TtT" "9.9..99.9.99DdTT"
+
+reverb 0.22
+echo 0.14 3
+trim 0.86

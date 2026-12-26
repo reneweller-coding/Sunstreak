@@ -1,0 +1,35 @@
+# Gourd and Cloud: tropical house. A soft bass drum, a plucked figure in three, three and two, the gourd flute with its
+# drone and the bronze drum.
+
+station HULUSI | GOURD AND CLOUD | ASIA
+tempo 108 116
+metre 4 16
+order CLUB
+scale "0 2 4 7 9"
+chords "9m7 0 2s 7s"
+chords "0 9m 2s 7s"
+chords "2s 9m 0 0"
+
+kick SOFT 1.0 "9...9...9...9..."
+snare RIM 0.8 "...7..7....7..7."
+hat 0.6 "4.8.4.8.4.8.4.8." "3484348434843484"
+openhat 0.3 "......5.......5."
+crash 0.6
+bass SUB 1.30 36 "..r...r..o..r..." "..r..r....o..f.."
+arp PLUCK 0.9 72 "0..2..4.0..2..3." "3..2..0.4..2..1."
+pad SAW 0.6 55
+synth WHISTLE 0.45 72
+pump 0.45
+drive 0.15
+
+lead HULUSI_PIPE 67 0.20 0.5 2.0
+motif "x---x-x-x--.x---"
+motif "x-x-x--xx---x-.."
+motif "x--x--x-x.x.x---"
+hook "x..x--x...x.x---"
+perc BronzeDrum 0.26 -0.25 "9.........6....." "9.....6...6....."
+perc Shaker 0.23 0.45 "6385638563856385"
+
+reverb 0.3
+echo 0.2 3
+trim 1.07

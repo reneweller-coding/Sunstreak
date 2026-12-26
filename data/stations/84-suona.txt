@@ -1,0 +1,34 @@
+# Loess Horn: big beat of the yellow plateau. A distorted bass riff, the piercing shawm and the waist drums.
+
+station SUONA | LOESS HORN | ASIA
+tempo 120 130
+metre 4 16
+order BREAKS
+scale "0 2 5 7 10"
+chords "0s 10 5s 0s"
+chords "0p 0p 10 5s"
+chords "5s 10 0s 0s"
+
+kick BREAK 1.0 "9.9.....9..9...." "9.9.......99...."
+snare BREAK 1.0 "....9..4.4..9..." "....9..4.4..9..5"
+hat 0.7 "8.6.8.6.8.6.8.66"
+openhat 0.4 "..............6."
+crash 0.9
+bass DRIVE 1.0 36 "r.r.o.r.r.f.r.o." "r..rr.o.r..ff.r."
+arp PULSE 0.55 60 "0.1.0.2.0.1.0.3."
+pad ORGAN 0.5 55
+stab RAVE 0.5 60 "x-..............x-......x-.....x" "............x-.."
+synth SYNC 0.7 72
+pump 0.3
+drive 0.55
+
+lead SUONA_LOESS 67 0.34 0.5 2.0
+motif "x-----x.x--x----"
+motif "x.x.x---x.xxx-.."
+motif "x--xx.x-....x.x."
+hook "x..x.x--..x.x..."
+perc YaoGu 0.23 -0.3 "9.99..9.9.99..96" "99..9.9.99..9696"
+
+reverb 0.24
+echo 0.16 3
+trim 1.19
