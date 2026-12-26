@@ -68,6 +68,32 @@ std::vector<HintPiece> hintPieces( std::string_view text )
 constexpr float GarageMenu = 620.0f;   ///< how wide the garage's menu is (in units of the text)
 
 /**
+ * @brief The length of a UTF-8 text.
+ * @param[in] s  the text
+ * @return its characters
+ */
+size_t utf8Length( std::string_view s )
+{
+    size_t n = 0;
+    for ( const char c : s ) n += ( c & 0xC0 ) != 0x80 ? 1 : 0;
+    return n;
+}
+
+/**
+ * @brief The start of a UTF-8 text.
+ * @param[in] s     the text
+ * @param[in] most  how many characters
+ * @return them
+ */
+std::string utf8Prefix( const std::string &s, size_t most )
+{
+    size_t i = 0;
+    for ( size_t n = 0; i < s.size() && n < most; ++n )
+        for ( ++i; i < s.size() && ( s[i] & 0xC0 ) == 0x80; ++i ) {}
+    return s.substr( 0, i );
+}
+
+/**
  * @brief The width of a button glyph.
  * @param[in] name  the button
  * @param[in] size  the hint's text size
@@ -155,7 +181,8 @@ const char *Game::settingLabel( SettingE item ) const
                                     "SEASONS",        "POLICE",     "SPEED BUMPS",   "STEER ASSIST", "BRAKE ASSIST", "DRIFT",
                                     "ONCOMING TRAFFIC", "PEDESTRIANS", "GUIDE",      "STICKERS",     "COLOUR BLIND",
                                     "TEXT SIZE",      "GEARS",      "SPEEDOMETER",   "CAMERA",       "SPEED BLUR",
-                                    "VIBRATION",      "MUSIC",      "EFFECTS",       "RADIO",        "RESET SETTINGS",
+                                    "VIBRATION",      "MUSIC",      "EFFECTS",       "RADIO",        "LANGUAGE",
+                                    "RESET SETTINGS",
                                     "ERASE PROGRESS", "BACK" };
     return labels[static_cast<int>( item )];
 }
@@ -237,6 +264,12 @@ std::string Game::settingValue( SettingE item ) const
     case SettingE::MUSIC: return bar( m_settings.m_musicVolume );
     case SettingE::EFFECTS: return bar( m_settings.m_sfxVolume );
     case SettingE::RADIO: return radioName();
+    case SettingE::LANGUAGE:
+    {
+        for ( const lang::Language &l : lang::languages() )
+            if ( l.m_code == m_settings.m_language ) return l.m_name;
+        return "AUTOMATIC";
+    }
     case SettingE::RESET: return m_armed == static_cast<int>( item ) ? "PRESS AGAIN TO RESET" : "ALL TO DEFAULTS";
     case SettingE::ERASE:
         return m_armed == static_cast<int>( item ) ? "PRESS AGAIN TO ERASE" : "RECORDS, PLACES, PHOTOS";
@@ -351,6 +384,17 @@ void Game::changeSetting( SettingE item, int dir )
     case SettingE::VIBRATION: m_settings.m_vibration = !m_settings.m_vibration; break;
     case SettingE::MUSIC: m_settings.m_musicVolume = clampf( m_settings.m_musicVolume + 0.1f * dir, 0.0f, 1.0f ); break;
     case SettingE::EFFECTS: m_settings.m_sfxVolume = clampf( m_settings.m_sfxVolume + 0.1f * dir, 0.0f, 1.0f ); break;
+    case SettingE::LANGUAGE:
+    {
+        // AUTOMATIC, then every language there is.
+        std::vector<std::string> codes = { "auto" };
+        for ( const lang::Language &l : lang::languages() ) codes.push_back( l.m_code );
+        const auto at = std::find( codes.begin(), codes.end(), m_settings.m_language );
+        const int  i = at == codes.end() ? 0 : static_cast<int>( at - codes.begin() ), n = static_cast<int>( codes.size() );
+        m_settings.m_language = codes[static_cast<size_t>( ( i + n + dir ) % n )];
+        lang::setLanguage( m_settings.m_language );
+        break;
+    }
     case SettingE::RADIO:
     {
         const int last = m_audio.hasFileMusic() ? StationCount : StationCount - 1;
@@ -1690,16 +1734,21 @@ void Game::drawTitle()
     const int   tourAt = m_records.m_tourAt.empty() ? -1 : biomeId( m_records.m_tourAt );
     const int   savedAt = m_savedPlace.empty() ? -1 : biomeId( m_savedPlace );
     const bool  continues = tourAt >= 0 && endlessParams().m_biome == SceneryWorld;
-    auto        shorten = []( const std::string &lead, const std::string &name )
-    { return lead.size() + name.size() <= 20 ? lead + name : name.substr( 0, 20 ); };
+    auto        shorten = []( const char *lead, const std::string &english )
+    {
+        // As many characters as fit beside the label: with the lead, else the name alone (cut between characters).
+        const std::string name = lang::text( english ), full = format( lead, name.c_str() );
+        if ( utf8Length( full ) <= 22 ) return full;
+        return utf8Prefix( name, 20 );
+    };
     if ( m_endlessStart == 0 && savedAt >= 0 )
-        tour = shorten( "RESUME ", biomeDef( static_cast<BiomeE>( savedAt ) ).m_name );
+        tour = shorten( "RESUME %s", biomeDef( static_cast<BiomeE>( savedAt ) ).m_name );
     else if ( m_endlessStart == 1 && continues )
-        tour = shorten( "FROM ", biomeDef( static_cast<BiomeE>( tourAt ) ).m_name );
+        tour = shorten( "FROM %s", biomeDef( static_cast<BiomeE>( tourAt ) ).m_name );
     else if ( savedAt >= 0 || continues )
         tour = "NEW TOUR";
     const std::string travel =
-        tourAt >= 0 ? shorten( "FROM ", biomeDef( static_cast<BiomeE>( tourAt ) ).m_name ) : std::string( "NO CLOCK" );
+        tourAt >= 0 ? shorten( "FROM %s", biomeDef( static_cast<BiomeE>( tourAt ) ).m_name ) : std::string( "NO CLOCK" );
     drawMenu( "",
               { "ENDLESS RUN", "TRAVEL", "DAILY CHALLENGE", "RALLIES", "CHAMPIONSHIP", "TRACK LAB", "GARAGE",
                 "PASSPORT", "RECORDS", "SETTINGS", "QUIT" },
@@ -1950,6 +1999,7 @@ void Game::drawRecords()
         if ( i < static_cast<int>( m_records.m_top.size() ) )
         {
             const ScoreEntry &e = m_records.m_top[static_cast<size_t>( i )];
+            const lang::Verbatim typed;
             drawText( e.m_initials, x + 80.0f * u, ry, 14.0f * u, i == 0 ? Gold : Ink );
             drawText( format( "%lld", static_cast<long long>( e.m_score ) ), x + 300.0f * u, ry, 14.0f * u, Ink,
                       AlignE::RIGHT );
@@ -2319,7 +2369,8 @@ void Game::drawStamps( float x, float y, float w, float h )
         // The name, broken into lines that fit.
         std::vector<std::string> lines( 1 );
         const float              size = 11.0f * u;
-        for ( const char *p = name; *p; )
+        const std::string shown = lang::text( name );
+        for ( const char *p = shown.c_str(); *p; )
         {
             const char       *e = std::strchr( p, ' ' );
             const std::string word( p, e ? static_cast<size_t>( e - p ) : std::strlen( p ) );
@@ -2334,7 +2385,10 @@ void Game::drawStamps( float x, float y, float w, float h )
             r.y + r.height * 0.5f - static_cast<float>( lines.size() ) * 8.0f * u - ( seen > 0 ? 6.0f * u : 0.0f );
         for ( const std::string &line : lines )
         {
-            drawText( line, r.x + r.width * 0.5f, ty, size, seen > 0 ? ink : Color{ 190, 196, 210, 110 },
+            // (A word longer than the stamp is wide is written smaller.)
+            drawText( line, r.x + r.width * 0.5f, ty,
+                      size * std::min( 1.0f, ( r.width - 8.0f * u ) / std::max( 1.0f, textWidth( line, size ) ) ),
+                      seen > 0 ? ink : Color{ 190, 196, 210, 110 },
                       AlignE::CENTER );
             ty += 16.0f * u;
         }
@@ -2400,7 +2454,7 @@ void Game::drawPostcards( float x, float y, float w, float h )
                       AlignE::RIGHT );
     }
     drawText( format( "%d %s   SHEET %d / %d", static_cast<int>( cards.size() ),
-                      cards.size() == 1 ? "POSTCARD" : "POSTCARDS", m_passportSheet + 1, sheets ),
+                      cards.size() == 1 ? lang::text( "POSTCARD" ).c_str() : lang::text( "POSTCARDS" ).c_str(), m_passportSheet + 1, sheets ),
               x + w, y + h + 8.0f * u, 11.0f * u, Dim, AlignE::RIGHT );
 }
 
@@ -2676,8 +2730,8 @@ void Game::drawViewer()
                    Color{ 0, 0, 0, 120 } );
     drawTextFx( "LANDMARK VIEWER", 28.0f * u, 22.0f * u, 13.0f * u, Accent, AlignE::LEFT, 0.3f );
     drawTextFx( name, 28.0f * u, 44.0f * u, 28.0f * u, Ink, AlignE::LEFT, 0.6f );
-    drawText( format( "%s %d / %d   %s   %.0f X %.0f X %.0f M", creature ? "CREATURE" : "LANDMARK", m_viewerIndex + 1,
-                      landmarkCount(), data ? "DATA FILES" : "BUILT IN", m_viewerSize.x * 2.0f, m_viewerSize.y,
+    drawText( format( "%s %d / %d   %s   %.0f X %.0f X %.0f M", lang::text( creature ? "CREATURE" : "LANDMARK" ).c_str(), m_viewerIndex + 1,
+                      landmarkCount(), lang::text( data ? "DATA FILES" : "BUILT IN" ).c_str(), m_viewerSize.x * 2.0f, m_viewerSize.y,
                       m_viewerSize.z * 2.0f ),
               28.0f * u, 86.0f * u, 12.0f * u, Dim );
     std::string where;
@@ -2870,9 +2924,9 @@ void Game::drawCrossing()
     DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( band ), Color{ 0, 0, 0, 90 } );
     for ( size_t i = 0; i < said.size(); ++i )
         drawText( said[i], W * 0.5f, 130.0f * u + step * static_cast<float>( i ), GuideSize * u, Ink, AlignE::CENTER );
-    drawTextFx( std::string( ferry ? "FERRY TO " : "CAR TRAIN TO " ) + to, W * 0.5f, 34.0f * u, 30.0f * u, Ink,
+    drawTextFx( format( ferry ? "FERRY TO %s" : "CAR TRAIN TO %s", lang::text( to ).c_str() ), W * 0.5f, 34.0f * u, 30.0f * u, Ink,
                 AlignE::CENTER, 0.6f );
-    drawText( std::string( ferry ? "ACROSS THE " : "UNDER THE " ) + over, W * 0.5f, 78.0f * u, 14.0f * u, Accent,
+    drawText( format( ferry ? "ACROSS THE %s" : "UNDER THE %s", lang::text( over ).c_str() ), W * 0.5f, 78.0f * u, 14.0f * u, Accent,
               AlignE::CENTER );
     drawText( "THE CLOCK STANDS STILL", W * 0.5f, 102.0f * u, 11.0f * u, Dim, AlignE::CENTER );
     const float k = clampf( m_stateTime / CrossingTime, 0.0f, 1.0f ), bw = W * 0.4f, bx = W * 0.3f, by = H - 70.0f * u;
@@ -3054,20 +3108,26 @@ void Game::drawPassport()
     drawTextFx( "PASSPORT", x + 28.0f * u, y + 18.0f * u, 28.0f * u, Accent, AlignE::LEFT, 0.8f );
     const char *tabs[7] = { "MAP", "STAMPS", "REGIONS", "POSTCARDS", "ALBUM", "AWARDS", "SOUVENIRS" };
     float       tx = x + w - 28.0f * u;
+    // (Where the names are long, the row of tabs is written smaller, so that it stays clear of the title.)
+    float row = 6.0f * 23.0f * u;
+    for ( const char *t : tabs ) row += textWidth( t, 15.0f * u );
+    const float narrow = std::min( 1.0f, ( w - 80.0f * u - textWidth( "PASSPORT", 28.0f * u ) ) / row );
     for ( int i = 6; i >= 0; --i )
     {
-        const float tw = textWidth( tabs[i], 15.0f * u );
+        const float tw = textWidth( tabs[i], 15.0f * u * narrow );
         tx -= tw;
         if ( i == m_passportPage )
             DrawRectangleRounded( Rectangle{ tx - 8.0f * u, y + 18.0f * u, tw + 16.0f * u, 30.0f * u }, 0.3f, 6,
                                   Color{ 255, 150, 40, 70 } );
-        drawText( tabs[i], tx, y + 25.0f * u, 15.0f * u, i == m_passportPage ? Ink : Dim );
-        tx -= 23.0f * u;
+        drawText( tabs[i], tx, y + 25.0f * u, 15.0f * u * narrow, i == m_passportPage ? Ink : Dim );
+        tx -= 23.0f * u * narrow;
     }
-    drawText( format( "PLACES %d / %d     COUNTRIES %d / %d     ROUND THE WORLD %d / %d     %s", m_records.seenCount(),
-                      biomeCount(), m_records.countriesSeen(), countryCount(), m_records.sectorsSeen(),
-                      LongitudeSectors, Records::pointsText( m_records.m_points ).c_str() ),
-              x + 28.0f * u, y + 62.0f * u, 12.0f * u, Dim );
+    const std::string sums =
+        format( "PLACES %d / %d     COUNTRIES %d / %d     ROUND THE WORLD %d / %d     %s", m_records.seenCount(),
+                biomeCount(), m_records.countriesSeen(), countryCount(), m_records.sectorsSeen(), LongitudeSectors,
+                Records::pointsText( m_records.m_points ).c_str() );
+    drawText( sums, x + 28.0f * u, y + 62.0f * u,
+              12.0f * u * std::min( 1.0f, ( w - 56.0f * u ) / std::max( 1.0f, textWidth( sums, 12.0f * u ) ) ), Dim );
     const float cx = x + 24.0f * u, cy = y + 90.0f * u, cw = w - 48.0f * u, ch = h - 150.0f * u;
     switch ( static_cast<PassportE>( m_passportPage ) )
     {
@@ -3135,7 +3195,7 @@ void Game::drawRallies()
     {
         names.push_back( list[i].m_name );
         const double best = i < m_records.m_rallyBest.size() ? m_records.m_rallyBest[i] : 0.0;
-        values.push_back( best > 0.0 ? "BEST " + clockText( static_cast<float>( best ) )
+        values.push_back( best > 0.0 ? format( "BEST %s", clockText( static_cast<float>( best ) ).c_str() )
                                      : format( "%d PLACES  %d KM", static_cast<int>( list[i].m_stages.size() ),
                                                static_cast<int>( list[i].m_stages.size() *
                                                                  static_cast<size_t>( StageLength / 1000.0 ) ) ) );
@@ -3147,7 +3207,7 @@ void Game::drawRallies()
         names.push_back( trips[i].m_name );
         const double best = i < m_records.m_journeyBest.size() ? m_records.m_journeyBest[i] : 0.0;
         const int    stages = routeStages( trips[i].m_from, trips[i].m_to );
-        values.push_back( best > 0.0 ? "BEST " + clockText( static_cast<float>( best ) )
+        values.push_back( best > 0.0 ? format( "BEST %s", clockText( static_cast<float>( best ) ).c_str() )
                                      : format( "JOURNEY  %d STAGES", stages ) );
     }
     names.push_back( "BACK" );
@@ -3159,7 +3219,8 @@ void Game::drawRallies()
         const Journey &j = trips[static_cast<size_t>( trip )];
         drawText( j.m_sub, W * 0.5f, H - 56.0f * u, 13.0f * u, Accent, AlignE::CENTER );
         drawText( format( "FROM %s TO %s, %d STAGES ON THE MAIN WAY; THE FORKS MAY BE SHORTER OR LONGER",
-                          biomeDef( j.m_from ).m_name, biomeDef( j.m_to ).m_name, routeStages( j.m_from, j.m_to ) ),
+                          lang::text( biomeDef( j.m_from ).m_name ).c_str(),
+                          lang::text( biomeDef( j.m_to ).m_name ).c_str(), routeStages( j.m_from, j.m_to ) ),
                   W * 0.5f, H - 35.0f * u, 10.0f * u, Dim, AlignE::CENTER );
     }
     if ( m_menuIndex < static_cast<int>( list.size() ) )
@@ -3654,7 +3715,8 @@ void Game::drawHud()
             const float km = static_cast<float>( std::max( 0.0, m_passenger.m_destS - m_car.m_s ) / 1000.0 );
             const char *to = biomeDef( m_passenger.m_to ).m_name;
             static const char *const what[] = { "PASSENGER TO", "FRAGILE PARCEL FOR", "ORGAN FOR THE HOSPITAL IN", "" };
-            drawTextFx( format( "%s %s  %.1f KM  %s", what[static_cast<int>( m_passenger.m_job ) % 4], to ? to : "", km,
+            drawTextFx( format( "%s %s  %.1f KM  %s", lang::text( what[static_cast<int>( m_passenger.m_job ) % 4] ).c_str(),
+                                lang::text( to ? to : "" ).c_str(), km,
                                 clockText( m_passenger.m_timeLeft ).c_str() ),
                         28.0f * u, status( 142.0f ), 12.0f * u, hurry ? Red : Accent, AlignE::LEFT, 0.3f );
         }
@@ -3662,7 +3724,7 @@ void Game::drawHud()
                   m_passenger.m_s > m_car.m_s - 10.0 )
         {
             static const char *const who[] = { "HITCHHIKER", "COURIER", "PARAMEDIC", "POLICE OFFICER" };
-            drawTextFx( format( "%s AHEAD  %d M", who[static_cast<int>( m_passenger.m_job ) % 4],
+            drawTextFx( format( "%s AHEAD  %d M", lang::text( who[static_cast<int>( m_passenger.m_job ) % 4] ).c_str(),
                                 static_cast<int>( std::max( 0.0, m_passenger.m_s - m_car.m_s ) ) ),
                         28.0f * u, status( 142.0f ), 15.0f * u, Pink, AlignE::LEFT, 0.3f );
         }
@@ -3750,7 +3812,7 @@ void Game::drawHud()
             auto         whereOf = [motorway]( const BiomeDef &d )
             {
                 const char       *country = shownCountry( d );
-                const std::string land = d.m_region && country ? std::string( d.m_region ) + " - " + country
+                const std::string land = d.m_region && country ? lang::text( d.m_region ) + " - " + lang::text( country )
                                          : country             ? std::string( country )
                                                                : std::string();
                 if ( !motorway ) return land;
@@ -3801,13 +3863,13 @@ void Game::drawHud()
                 const int      viaL = routeStagesFrom( fork.m_leftPos, j.m_to ),
                                viaR = routeStagesFrom( fork.m_rightPos, j.m_to );
                 const bool     shorterL = viaL > 0 && ( viaR <= 0 || viaL <= viaR );
-                drawTextFx( format( "%d %s", viaL, viaL == 1 ? "STAGE" : "STAGES" ), W * 0.5f - gap * 0.5f - 16.0f * u,
+                drawTextFx( format( "%d %s", viaL, viaL == 1 ? lang::text( "STAGE" ).c_str() : lang::text( "STAGES" ).c_str() ), W * 0.5f - gap * 0.5f - 16.0f * u,
                             y + bh + 30.0f * u, 15.0f * u, shorterL ? Gold : Ink, AlignE::RIGHT,
                             shorterL ? 0.5f : 0.0f );
-                drawTextFx( format( "%d %s", viaR, viaR == 1 ? "STAGE" : "STAGES" ), W * 0.5f + gap * 0.5f + 16.0f * u,
+                drawTextFx( format( "%d %s", viaR, viaR == 1 ? lang::text( "STAGE" ).c_str() : lang::text( "STAGES" ).c_str() ), W * 0.5f + gap * 0.5f + 16.0f * u,
                             y + bh + 30.0f * u, 15.0f * u, shorterL ? Ink : Gold, AlignE::LEFT,
                             shorterL ? 0.0f : 0.5f );
-                drawTextFx( std::string( "TO " ) + biomeDef( j.m_to ).m_name, W * 0.5f, y + bh + 54.0f * u, 13.0f * u,
+                drawTextFx( format( "TO %s", lang::text( biomeDef( j.m_to ).m_name ).c_str() ), W * 0.5f, y + bh + 54.0f * u, 13.0f * u,
                             Gold, AlignE::CENTER, 0.3f );
             }
         }
@@ -3980,7 +4042,7 @@ void Game::drawMenu( const char *title, const std::vector<std::string> &items, c
         else
         {
             drawText( items[i], x + 40.0f * u, ry, 18.0f * u, c, AlignE::LEFT );
-            const std::string v = sel ? "< " + values[i] + " >" : values[i];
+            const std::string v = sel ? "< " + lang::text( values[i] ) + " >" : values[i];
             // (A long country's name beside its label is written smaller.)
             const float room = w - 100.0f * u - textWidth( items[i], 18.0f * u );
             const float size = 18.0f * u * std::min( 1.0f, room / std::max( 1.0f, textWidth( v, 18.0f * u ) ) );

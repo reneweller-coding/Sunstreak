@@ -5,6 +5,8 @@
  */
 #include "Guide.h"
 
+#include "Lang.h"
+
 #include "Data.h"
 #include "VectorFont.h"
 
@@ -27,18 +29,26 @@ struct GuideTable
 
 /**
  * @brief Whether every character of a sentence is one the game's font draws.
- * @param[in] text  the sentence
+ * @param[in]  text        the sentence
+ * @param[in]  translated  a translation: letters beyond ASCII are allowed
+ * @param[out] length      its characters
  * @return true if it is
  */
-bool drawable( const std::string &text )
+bool drawable( const std::string &text, bool translated, size_t &length )
 {
     std::vector<std::pair<Vector2, Vector2>> strokes;
-    for ( char c : text )
+    length = 0;
+    for ( size_t i = 0; i < text.size(); ++length )
     {
-        if ( c == ' ' ) continue;
+        size_t end = i + 1;
+        while ( end < text.size() && ( text[end] & 0xC0 ) == 0x80 ) ++end;
+        const std::string_view one = std::string_view( text ).substr( i, end - i );
+        i = end;
+        if ( one == " " ) continue;
         strokes.clear();
-        if ( c < 33 || c > 126 ) return false;
-        textStrokes( std::string_view( &c, 1 ), strokes );
+        // The English sentences are plain ASCII; a translation has its language's letters.
+        if ( !translated && ( one[0] < 33 || one[0] > 126 ) ) return false;
+        textStrokes( one, strokes );
         if ( strokes.empty() ) return false;
     }
     return true;
@@ -49,8 +59,9 @@ bool drawable( const std::string &text )
  * @param[in]     text   the file
  * @param[in]     file   its name, for the log
  * @param[in,out] table  the sentences so far
+ * @param[in]     translated  a file of a translation (longer sentences, letters beyond ASCII)
  */
-void readInto( const std::string &text, const std::string &file, GuideTable &table )
+void readInto( const std::string &text, const std::string &file, GuideTable &table, bool translated = false )
 {
     for ( const std::string &line : dataLines( text ) )
     {
@@ -61,10 +72,10 @@ void readInto( const std::string &text, const std::string &file, GuideTable &tab
             wrong = "not PLACE_ID | SENTENCE";
         else if ( place < 0 )
             wrong = "unknown place";
-        else if ( parts[1].size() > GuideMost )
-            wrong = "too long";
-        else if ( !drawable( parts[1] ) )
+        else if ( size_t length = 0; !drawable( parts[1], translated, length ) )
             wrong = "a character the font cannot draw";
+        else if ( length > ( translated ? GuideMostTranslated : GuideMost ) )
+            wrong = "too long";
         else if ( !table.m_sentences[static_cast<size_t>( place )].empty() )
             wrong = "a second sentence for the place";
         if ( wrong )
@@ -100,6 +111,28 @@ const GuideTable &guideTable()
     return cache.get( build );
 }
 
+/**
+ * @brief The sentences of the language shown (data/lang/CODE-guide/), read again when it or the data changes.
+ * @return them (empty in English)
+ */
+const GuideTable &translatedTable()
+{
+    static GuideTable  table;
+    static std::string code;
+    static int         generation = -1;
+    if ( code != lang::current() || generation != dataGeneration() )
+    {
+        code = lang::current();
+        generation = dataGeneration();
+        table = {};
+        table.m_sentences.resize( static_cast<size_t>( biomeCount() ) );
+        if ( code != "en" )
+            for ( const std::string &name : dataNames( "lang/" + code + "-guide/" ) )
+                readInto( dataText( name ), name, table, true );
+    }
+    return table;
+}
+
 }   // namespace
 
 const std::string &guideOf( BiomeE place )
@@ -107,6 +140,9 @@ const std::string &guideOf( BiomeE place )
     static const std::string none;
     const GuideTable        &table = guideTable();
     const auto               i = static_cast<size_t>( place );
+    if ( lang::current() != "en" )
+        if ( const GuideTable &other = translatedTable(); i < other.m_sentences.size() && !other.m_sentences[i].empty() )
+            return other.m_sentences[i];
     return i < table.m_sentences.size() ? table.m_sentences[i] : none;
 }
 
@@ -115,11 +151,11 @@ int guideErrors()
     return guideTable().m_errors;
 }
 
-int guideLineErrors( const std::string &text )
+int guideLineErrors( const std::string &text, bool translated )
 {
     GuideTable table;
     table.m_sentences.resize( static_cast<size_t>( biomeCount() ) );
-    readInto( text, "a test", table );
+    readInto( text, "a test", table, translated );
     return table.m_errors;
 }
 

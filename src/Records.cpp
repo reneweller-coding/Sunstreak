@@ -5,6 +5,7 @@
  */
 #include "Records.h"
 
+#include "Lang.h"
 #include "Clubs.h"
 
 #include "Data.h"
@@ -310,7 +311,7 @@ std::string groupedPoints( int64_t points )
         if ( i > 0 && ( digits.size() - i ) % 3 == 0 ) out += ' ';
         out += digits[i];
     }
-    return out + " POINTS";
+    return out + " " + lang::text( "POINTS" );
 }
 
 }   // namespace
@@ -626,7 +627,7 @@ std::string Records::rimsRequirement( int rims )
 
 std::string Records::decalRequirement( int decal )
 {
-    if ( decal == DecalCount - 1 ) return std::to_string( GlobeCountries ) + " COUNTRIES";
+    if ( decal == DecalCount - 1 ) return std::to_string( GlobeCountries ) + " " + lang::text( "COUNTRIES" );
     const int64_t p = DecalPoints[std::clamp( decal, 0, DecalCount - 1 )];
     return p > 0 ? pointsText( p ) : "";
 }

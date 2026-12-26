@@ -110,3 +110,9 @@ WHAT THE JOURNEY LEAVES ON THE CAR (data/traces.txt)
 Dirt colours, car washes, country stickers and souvenirs; its words are described at its top.
 The souvenirs and the washes themselves are shapes (data/landmarks/99zs-*.txt and
 99zt-*.txt).
+
+
+LANGUAGES (data/lang)
+---------------------
+CODE.txt (ENGLISH | TRANSLATION), CODE-places.txt (PLACE_ID | NAME) and CODE-guide/*.txt (the travel guide). Their
+rules and the glossary: data/lang/README.txt. These files are UTF-8.

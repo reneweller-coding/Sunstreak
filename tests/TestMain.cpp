@@ -42,6 +42,8 @@
 #include "Phrases.h"
 #include "PlaceSounds.h"
 #include "PlateDraw.h"
+#include "Lang.h"
+#include "LangTest.h"
 #include "RegionDump.h"
 #include "Police.h"
 #include "Race.h"
@@ -996,6 +998,18 @@ int main( int argc, char **argv )
     if ( argc == 3 && std::strcmp( argv[1], "--regions-report" ) == 0 ) return writeRegionReport( argv[2] ) ? 0 : 1;
     if ( argc > 2 && std::strcmp( argv[1], "--bake-report" ) == 0 ) return bakeReport( argc - 2, argv + 2 );
     if ( argc == 3 && std::strcmp( argv[1], "--radio" ) == 0 ) return writeRadio( argv[2] );
+    if ( argc == 2 && std::strcmp( argv[1], "--lang-report" ) == 0 )
+    {   // What the tables lack or have wrong (after new texts came in).
+        int n = 0;
+        for ( const sunstreak::lang::Language &l : sunstreak::lang::languages() )
+        {
+            if ( l.m_code == "en" ) continue;
+            for ( const std::string &s : missingTranslations( l.m_code ) ) n += std::printf( "%s missing: %s\n", l.m_code.c_str(), s.c_str() ) > 0;
+            for ( const std::string &s : translationErrors( l.m_code ) ) n += std::printf( "%s wrong: %s\n", l.m_code.c_str(), s.c_str() ) > 0;
+        }
+        std::printf( "%d\n", n );
+        return n ? 1 : 0;
+    }
 
     {   // Equal seeds give equal tracks, different seeds different ones.
         Track a( 12345 ), b( 12345 ), c( 54321 );
@@ -4829,6 +4843,27 @@ int main( int argc, char **argv )
         check( locals > 200 && traced == locals && scriptNameErrors() == 0, "place names in their own script" );
     }
 
+    {   // The languages (data/lang/): every text of the game has its German, and the lines are sound.
+        const std::vector<std::string> missing = missingTranslations( "de" ), wrong = translationErrors( "de" );
+        for ( size_t i = 0; i < missing.size() && i < 40; ++i ) std::printf( "      missing: %s\n", missing[i].c_str() );
+        for ( size_t i = 0; i < wrong.size() && i < 40; ++i ) std::printf( "      wrong: %s\n", wrong[i].c_str() );
+        check( missing.empty(), "every text of the game has a German entry (SunstreakTests --lang-report lists them)" );
+        check( wrong.empty(), "the German tables read without errors" );
+        check( lang::pieces( "  STAGE 3  -  BAVARIA,  GERMANY " ).size() == 3 && lang::pieces( "A - B" ).size() == 2 &&
+                   lang::text( "BACK" ) == "BACK",
+               "a line is taken apart at two spaces and dashes; English stays as it is" );
+        lang::setLanguage( "de" );
+        std::string buffer;
+        const bool  german = lang::text( "BACK" ) == "ZURÜCK" && lang::text( "  BACK  -  NOWHERE AT ALL" ) == "  ZURÜCK  -  NOWHERE AT ALL" &&
+                            std::string( lang::trFormat( "STAGE %d" ) ) == "ETAPPE %d" &&
+                            textWidth( "BACK", 10.0f ) == textWidth( "ZURÜCK", 10.0f ) && !guideOf( static_cast<BiomeE>( 0 ) ).empty() &&
+                            guideLineErrors( "NEON | Ein schöner Satz.\n", true ) == 0;
+        {
+            const lang::Verbatim typed;
+            check( german && lang::tr( "BACK" ) == "BACK", "German is looked up, but not what must stand as it is" );
+        }
+        lang::setLanguage( "en" );
+    }
     {   // The travel guide (data/guide/): the reader, every sentence in its box, the card on the road screen.
         check( guideErrors() == 0, "data/guide reads without errors" );
         const std::string long110( 111, 'a' );
