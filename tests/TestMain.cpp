@@ -5687,6 +5687,28 @@ int main( int argc, char **argv )
             for ( int v = 0; v < 3; ++v )
                 buildScooter( *put( "scooter", 1.9f, 0.8f, 0.7f, false ), RED, CarDetailE::NEAR, v );
 
+            // Its lamps, its plates and what it hits lie at half its length before and behind its origin: there it must end.
+            // (The forms from afar carry no lamps that
+            // would reach there by themselves; data shapes are centred by buildDriven().)
+            std::string outside;
+            const auto  ends = [&]( const std::string &name, const MeshBuilder &mesh, float length )
+            {
+                Vector3 lo{}, hi{};
+                if ( !mesh.bounds( lo, hi ) ) return;
+                const float front = hi.z - 0.5f * length, back = -lo.z - 0.5f * length;
+                if ( std::max( std::abs( front ), std::abs( back ) ) > 0.8f )   // (a tractor's lamps stand on arms)
+                    outside += name + " (" + std::to_string( front ) + ", " + std::to_string( back ) + ") ";
+            };
+            for ( bool second : { false, true } )
+                for ( const VehicleSpec &v : regionalVehicles( second ) )
+                {
+                    MeshBuilder far;
+                    v.m_build( far, CarDetailE::FAR );
+                    ends( v.m_name, far, v.m_length );
+                }
+            if ( !outside.empty() ) std::printf( "      not as long as they say: %s\n", outside.c_str() );
+            check( outside.empty(), "every vehicle of the traffic lies in the middle of its length" );
+
             auto sound = []( const MeshBuilder &m, size_t &zero, size_t &edge )
             {
                 const std::vector<float> &n = m.normals(), &mat = m.materials();

@@ -342,14 +342,19 @@ void schoolBus( MeshBuilder &mb, bool chicken, CarDetailE d )
  */
 void pickup( MeshBuilder &mb, Color c, CarDetailE d ) { buildPickup( mb, c, c, 5.08f, d ); }
 
+constexpr float RigNose = 6.78f;     ///< how far a rig's bumper is before the origin it is built round
+constexpr float RigLength = 16.9f;   ///< a long-nosed rig with its trailer
+constexpr float TrainLength = 34.0f; ///< a road train
+
 /**
  * @brief A long-nosed rig with one trailer, or a road train with three.
- * @param[out] mb     where the triangles go
+ * @param[out] out    where the triangles go, its middle over the origin
  * @param[in]  train  the road train
  * @param[in]  d      how finely
  */
-void bigRig( MeshBuilder &mb, bool train, CarDetailE d )
+void bigRig( MeshBuilder &out, bool train, CarDetailE d )
 {
+    MeshBuilder mb;
     const Color cab = train ? rgb( 200, 60, 30 ) : rgb( 30, 70, 150 );
     const bool  far = d == CarDetailE::FAR;
     Shell nose;
@@ -386,6 +391,8 @@ void bigRig( MeshBuilder &mb, bool train, CarDetailE d )
     fenders( mb, 1.2f, 0.5f, 5.5f, cab, d );
     tyres( mb, 1.2f, 0.5f, { 5.5f, 2.2f }, d );
     lights( mb, 1.1f, 0.9f, 6.68f, z + 0.8f, d );
+    // Its lamps, its plates and what it hits are measured from the middle of its length.
+    out.append( mb, Vector3{ 0.0f, 0.0f, 0.5f * ( train ? TrainLength : RigLength ) - RigNose }, 0.0f, 1.0f );
 }
 
 /**
@@ -1144,7 +1151,7 @@ std::vector<VehicleSpec> regionalVehicles( bool second )
         for ( int v = 0; v < 2; ++v )
             add(
                 v ? "road train" : "long-nose rig", [v]( MeshBuilder &mb, CarDetailE d ) { bigRig( mb, v != 0, d ); },
-                v ? 36.9f : 20.25f, 2.5f, v ? bit( FleetE::OCEANIA ) : bit( FleetE::NORTH_AMERICA ), 2, v ? 0.85f : 0.9f,
+                v ? TrainLength : RigLength, 2.5f, v ? bit( FleetE::OCEANIA ) : bit( FleetE::NORTH_AMERICA ), 2, v ? 0.85f : 0.9f,
                 true );
         add(
             "black cab",
@@ -1410,7 +1417,8 @@ void fitSignals( MeshBuilder &mb, float length, float width, float height )
             mb.box( { ( x + p.m_at.x ) * 0.5f, p.m_at.y, back + out * 0.04f },
                     { std::abs( p.m_at.x - x ) * 0.5f, 0.022f, 0.025f }, board );
         const float deep = x != p.m_at.x ? 0.09f : std::abs( face - back );
-        mb.box( { p.m_at.x, p.m_at.y, face - out * deep * 0.5f }, { p.m_half, 0.05f, deep * 0.5f }, board );
+        mb.roundBox( { p.m_at.x, p.m_at.y, face - out * deep * 0.5f }, { p.m_half, 0.05f, deep * 0.5f },
+                     std::min( 0.03f, deep * 0.45f ), board, Mat{ 0.0f, 0.4f } );
         mb.box( { p.m_at.x, p.m_at.y, p.m_at.z - out * 0.012f }, { p.m_half * 0.85f, 0.038f, 0.004f }, p.m_col,
                 Mat{ 0.0f, 0.75f } );
     }

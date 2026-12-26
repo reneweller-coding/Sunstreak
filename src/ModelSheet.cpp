@@ -762,6 +762,15 @@ ModelSheet buildModelSheet( const std::string &name )
         add( "beetle", PI + 0.7f );
         return layout( items, 4, 5.8f, 5.6f );
     }
+    if ( name.rfind( "one:", 0 ) == 0 )
+    {   // one:NAME,NAME ... (underscores for spaces): vehicles of the regions side by side, large.
+        for ( std::string one : splitLine( name.substr( 4 ), ',' ) )
+        {
+            std::replace( one.begin(), one.end(), '_', ' ' );
+            add( one, 0.95f );
+        }
+        return layout( items, std::max( 1, static_cast<int>( items.size() ) ), 9.0f, 9.0f );
+    }
     if ( name == "trucks" )
     {
         items.push_back(
