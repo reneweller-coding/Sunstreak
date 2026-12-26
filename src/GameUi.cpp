@@ -608,11 +608,9 @@ void Game::menus( const MenuInput &m )
         {
         case LabE::CODE:
         {
-            m_codeText = encodeTrack( m_lab );
-            std::erase( m_codeText, '-' );
-            m_codeCursor = 0;
-            m_codeError.clear();
-            m_state = StateE::CODE_ENTRY;
+            std::string code = encodeTrack( m_lab );
+            std::erase( code, '-' );
+            openCodeEntry( code, false );
             break;
         }
         case LabE::START:
@@ -680,42 +678,62 @@ void Game::menus( const MenuInput &m )
     }
     case StateE::CODE_ENTRY:
     {
-        static const char *alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+        static const char *alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ ";   // (the blank ends a code)
+        constexpr int      last = 15;
         bool               typed = false;
         for ( int c = GetCharPressed(); c > 0; c = GetCharPressed() )
         {
             char ch = static_cast<char>( std::toupper( c ) );
             if ( ch == 'O' ) ch = '0';
             if ( ch == 'I' || ch == 'L' ) ch = '1';
-            if ( ch && std::strchr( alphabet, ch ) )
+            if ( ch && ch != ' ' && std::strchr( alphabet, ch ) )
             {
+                // Typing from the first place on a code that stood there begins anew.
+                if ( m_planner.m_codeFresh && m_codeCursor == 0 ) m_codeText.assign( last + 1, ' ' );
+                m_planner.m_codeFresh = false;
                 m_codeText[static_cast<size_t>( m_codeCursor )] = ch;
-                m_codeCursor = std::min( 11, m_codeCursor + 1 );
+                m_codeCursor = std::min( last, m_codeCursor + 1 );
                 typed = true;
             }
         }
         const bool backspace = IsKeyPressed( KEY_BACKSPACE );
         if ( backspace )
         {
-            m_codeCursor = std::max( 0, m_codeCursor - 1 );
+            if ( m_codeText[static_cast<size_t>( m_codeCursor )] == ' ' ) m_codeCursor = std::max( 0, m_codeCursor - 1 );
+            m_codeText[static_cast<size_t>( m_codeCursor )] = ' ';
             typed = true;
         }
         if ( !typed )
         {
             if ( m.m_left ) m_codeCursor = std::max( 0, m_codeCursor - 1 );
-            if ( m.m_right ) m_codeCursor = std::min( 11, m_codeCursor + 1 );
+            if ( m.m_right ) m_codeCursor = std::min( last, m_codeCursor + 1 );
             if ( m.m_up || m.m_down )
             {
                 const char *pos = std::strchr( alphabet, m_codeText[static_cast<size_t>( m_codeCursor )] );
                 int         idx = pos ? static_cast<int>( pos - alphabet ) : 0;
-                idx = ( idx + ( m.m_up ? 1 : 31 ) ) % 32;
+                idx = ( idx + ( m.m_up ? 1 : 32 ) ) % 33;
                 m_codeText[static_cast<size_t>( m_codeCursor )] = alphabet[idx];
             }
         }
         if ( m.m_accept && !typed )
         {
+            // A journey's code or a track's: their lengths tell them apart.
+            RouteRequest      route;
+            const RouteCodeE  journey = decodeRoute( m_codeText, route );
             TrackSetup setup;
-            if ( decodeTrack( m_codeText, setup ) )
+            if ( journey == RouteCodeE::OK )
+            {
+                openPlanner();
+                m_planner.m_request = route;
+                plannerProposals();
+                m_audio.play( SfxE::SELECT );
+            }
+            else if ( journey == RouteCodeE::UNKNOWN_PLACE )
+            {
+                m_codeError = "THAT JOURNEY HAS A PLACE THIS GAME DOES NOT KNOW";
+                m_audio.play( SfxE::WARNING );
+            }
+            else if ( decodeTrack( m_codeText, setup ) )
             {
                 m_lab = setup;
                 m_state = StateE::LAB;
@@ -724,14 +742,19 @@ void Game::menus( const MenuInput &m )
             }
             else
             {
-                m_codeError = "THAT CODE IS NOT A TRACK";
+                m_codeError = "THAT CODE IS NEITHER A TRACK NOR A JOURNEY";
                 m_audio.play( SfxE::WARNING );
             }
         }
         if ( m.m_back && !backspace )
         {
-            m_state = StateE::LAB;
-            m_menuIndex = static_cast<int>( LabE::CODE );
+            if ( m_planner.m_codeFromPlanner )
+                openPlanner();
+            else
+            {
+                m_state = StateE::LAB;
+                m_menuIndex = static_cast<int>( LabE::CODE );
+            }
         }
         break;
     }
@@ -788,9 +811,11 @@ void Game::menus( const MenuInput &m )
             m_menuIndex = static_cast<int>( TitleE::RECORDS );
         }
         break;
+    case StateE::PLANNER: plannerStep( m ); break;
     case StateE::RALLIES:
     {
-        const int count = static_cast<int>( rallies().size() + journeys().size() ) + 1;
+        // The first line is the planner, then the rallies, the journeys and BACK.
+        const int count = static_cast<int>( rallies().size() + journeys().size() ) + 2;
         move( count );
         if ( m.m_back || ( m.m_accept && m_menuIndex == count - 1 ) )
         {
@@ -798,11 +823,16 @@ void Game::menus( const MenuInput &m )
             m_state = StateE::TITLE;
             m_menuIndex = static_cast<int>( TitleE::RALLIES );
         }
+        else if ( m.m_accept && m_menuIndex == 0 )
+        {
+            m_audio.play( SfxE::SELECT );
+            openPlanner();
+        }
         else if ( m.m_accept && carReady() )
         {
             m_audio.play( SfxE::SELECT );
-            const int rallyCount = static_cast<int>( rallies().size() );
-            m_menuIndex < rallyCount ? startRally( m_menuIndex ) : startJourney( m_menuIndex - rallyCount );
+            const int rallyCount = static_cast<int>( rallies().size() ), line = m_menuIndex - 1;
+            line < rallyCount ? startRally( line ) : startJourney( line - rallyCount );
         }
         break;
     }
@@ -929,7 +959,7 @@ void Game::menus( const MenuInput &m )
             else if ( item == "GARAGE" )
                 openGarage();
             else if ( item == "SAVE AND QUIT" )
-                saveRun();
+                m_mode == ModeE::RALLY ? savePlanned() : saveRun();
             else
                 startDemo();
         }
@@ -945,7 +975,9 @@ void Game::menus( const MenuInput &m )
             const std::string &item =
                 items[static_cast<size_t>( std::clamp( m_menuIndex, 0, static_cast<int>( items.size() ) - 1 ) )];
             if ( item == "RETRY" || item == "RETRY SAME TRACK" )
-                m_mode == ModeE::RALLY   ? ( m_journey >= 0 ? startJourney( m_journey ) : startRally( m_rally ) )
+                m_mode == ModeE::RALLY   ? ( m_planner.m_driving ? restart()
+                                             : m_journey >= 0      ? startJourney( m_journey )
+                                                                   : startRally( m_rally ) )
                 : m_mode == ModeE::DAILY ? startDaily()
                                          : restart();
             else if ( item == "NEW TRACK" )
@@ -955,12 +987,17 @@ void Game::menus( const MenuInput &m )
                 s.m_params = endlessParams();
                 startTrack( s, ModeE::ENDLESS );
             }
+            else if ( item == "PLANNER" )
+            {
+                startDemo();
+                openPlanner();
+            }
             else if ( item == "TRACK LAB" || item == "RALLIES" )
             {
                 startDemo();
                 m_state = item == "RALLIES" ? StateE::RALLIES : StateE::LAB;
-                m_menuIndex = item == "RALLIES" ? ( m_journey >= 0 ? static_cast<int>( rallies().size() ) + m_journey
-                                                                   : std::max( 0, m_rally ) )
+                m_menuIndex = item == "RALLIES" ? 1 + ( m_journey >= 0 ? static_cast<int>( rallies().size() ) + m_journey
+                                                                       : std::max( 0, m_rally ) )
                                                 : 0;
             }
             else if ( item == "WATCH REPLAY" )
@@ -1051,6 +1088,18 @@ void Game::menus( const MenuInput &m )
     }
     default: break;
     }
+}
+
+void Game::openCodeEntry( const std::string &text, bool fromPlanner )
+{
+    m_codeText = text;
+    std::erase( m_codeText, '-' );
+    m_codeText.resize( 16, ' ' );
+    m_codeCursor = 0;
+    m_codeError.clear();
+    m_planner.m_codeFresh = true;
+    m_planner.m_codeFromPlanner = fromPlanner;
+    m_state = StateE::CODE_ENTRY;
 }
 
 void Game::draw()
@@ -1542,6 +1591,10 @@ void Game::draw()
         drawPlateEntry();
         break;
     case StateE::RALLIES: drawRallies(); break;
+    case StateE::PLANNER:
+        drawPlanner();
+        drawPopups();
+        break;
     case StateE::REPLAY:
     {
         const float pulse = 0.6f + 0.4f * std::sin( m_time * 3.0f );
@@ -1575,6 +1628,7 @@ void Game::draw()
     if ( menuScreen ) drawPopups();
 
     if ( m_nowTimer < 4.5f && !m_nowPlaying.empty() && m_state != StateE::PASSPORT && m_state != StateE::RALLIES &&
+         m_state != StateE::PLANNER &&
          m_state != StateE::VIEWER )
     {
         const float a = std::min( 1.0f, m_nowTimer * 4.0f ) * std::min( 1.0f, ( 4.5f - m_nowTimer ) * 1.5f );
@@ -1711,6 +1765,11 @@ void Game::drawTitle()
 
 void Game::drawResults()
 {
+    if ( m_mode == ModeE::RALLY && m_planner.m_driving && m_finishedTrack )
+    {
+        drawPlannedResults();
+        return;
+    }
     drawHud();
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = unit();
@@ -1852,23 +1911,24 @@ void Game::drawCodeEntry()
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = unit();
     DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( H ), Color{ 0, 0, 0, 140 } );
-    const float w = 720.0f * u, h = 260.0f * u;
+    const float w = 780.0f * u, h = 260.0f * u;
     const float x = W * 0.5f - w * 0.5f, y = H * 0.25f;
     panel( x, y, w, h );
-    drawTextFx( "ENTER A TRACK CODE", W * 0.5f, y + 22.0f * u, 26.0f * u, Accent, AlignE::CENTER, 0.8f );
-    const float box = 40.0f * u, gap = 8.0f * u, groupGap = 30.0f * u;
-    const float total = 12.0f * box + 9.0f * gap + 2.0f * groupGap;
+    drawTextFx( "ENTER A CODE", W * 0.5f, y + 22.0f * u, 26.0f * u, Accent, AlignE::CENTER, 0.8f );
+    drawText( "A TRACK'S OR A JOURNEY'S", W * 0.5f, y + 58.0f * u, 12.0f * u, Dim, AlignE::CENTER );
+    const float box = 36.0f * u, gap = 6.0f * u, groupGap = 22.0f * u;
+    const float total = 16.0f * box + 12.0f * gap + 3.0f * groupGap;
     float       bx = W * 0.5f - total * 0.5f;
-    for ( int i = 0; i < 12; ++i )
+    for ( int i = 0; i < 16; ++i )
     {
-        if ( i == 4 || i == 8 ) bx += groupGap - gap;
+        if ( i == 4 || i == 8 || i == 12 ) bx += groupGap - gap;
         const bool sel = i == m_codeCursor;
         DrawRectangleRounded(
             Rectangle{ bx, y + 90.0f * u, box, box * 1.3f }, 0.2f, 6,
             sel ? Color{ 255, 150, 40, static_cast<unsigned char>( 120 + 80 * std::sin( m_time * 8.0f ) ) }
                 : Color{ 255, 255, 255, 30 } );
         drawText(
-            std::string( 1, m_codeText.size() > static_cast<size_t>( i ) ? m_codeText[static_cast<size_t>( i )] : '0' ),
+            std::string( 1, m_codeText.size() > static_cast<size_t>( i ) ? m_codeText[static_cast<size_t>( i )] : ' ' ),
             bx + box * 0.5f, y + 98.0f * u, 30.0f * u, Ink, AlignE::CENTER );
         bx += box + gap;
     }
@@ -3130,7 +3190,7 @@ void Game::drawRallies()
     const float u = unit();
     DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( H ), Color{ 0, 0, 0, 110 } );
     const auto              &list = rallies();
-    std::vector<std::string> names, values;
+    std::vector<std::string> names{ "YOUR OWN JOURNEY" }, values{ "PICK ANY TWO PLACES" };
     for ( size_t i = 0; i < list.size(); ++i )
     {
         names.push_back( list[i].m_name );
@@ -3153,7 +3213,8 @@ void Game::drawRallies()
     names.push_back( "BACK" );
     values.push_back( "" );
     drawMenu( "RALLIES AND JOURNEYS", names, values, H * 0.02f, 1.0f, 58.0f * u );
-    const int trip = m_menuIndex - static_cast<int>( list.size() );
+    const int line = m_menuIndex - 1;   // (the planner's line stands before the rallies)
+    const int trip = line - static_cast<int>( list.size() );
     if ( trip >= 0 && trip < static_cast<int>( trips.size() ) )
     {
         const Journey &j = trips[static_cast<size_t>( trip )];
@@ -3162,9 +3223,9 @@ void Game::drawRallies()
                           biomeDef( j.m_from ).m_name, biomeDef( j.m_to ).m_name, routeStages( j.m_from, j.m_to ) ),
                   W * 0.5f, H - 35.0f * u, 10.0f * u, Dim, AlignE::CENTER );
     }
-    if ( m_menuIndex < static_cast<int>( list.size() ) )
+    if ( line >= 0 && line < static_cast<int>( list.size() ) )
     {
-        const Rally &r = list[static_cast<size_t>( m_menuIndex )];
+        const Rally &r = list[static_cast<size_t>( line )];
         std::string  route;
         for ( size_t i = 0; i < r.m_stages.size(); ++i )
             route += ( i ? "  -  " : "" ) + std::string( biomeDef( r.m_stages[i] ).m_name );

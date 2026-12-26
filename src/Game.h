@@ -37,6 +37,7 @@
 #include "Spectacle.h"
 #include "Train.h"
 #include "Passenger.h"
+#include "PlannerScreen.h"
 #include "Critters.h"
 #include "FieldWork.h"
 #include "Games.h"
@@ -180,6 +181,7 @@ enum class StateE
     VIEWER,        ///< every landmark and creature, one at a time (F6)
     CROSSING,      ///< aboard a ferry or a car train, the clock standing still
     PLATE_ENTRY,   ///< typing the number plate
+    PLANNER,       ///< planning a journey of one's own
 };
 
 /** @brief What is being played. */
@@ -742,6 +744,86 @@ private:
     /** @brief Draws the garage. */
     void drawGarage();
 
+    /** @brief Opens the planner on its first page. */
+    void openPlanner();
+    /** @brief Frees the planner's painted world. */
+    void closePlannerMap();
+    /** @brief Paints the world for the planner, if it is not there. */
+    void ensurePlannerMap();
+    /** @brief Plans the three proposals for what is asked and shows them. */
+    void plannerProposals();
+    /** @brief Draws two places by lot and shows their proposals. */
+    void plannerSurprise();
+    /**
+     * @brief The lines of the planner's first page.
+     * @return them
+     */
+    std::vector<std::string> plannerHomeItems() const;
+    /**
+     * @brief Goes to the map to pick.
+     * @param[in] goal  the destination, else the start
+     */
+    void plannerPick( bool goal );
+    /**
+     * @brief A place was picked, on the map or in the lists.
+     * @param[in] place  which
+     */
+    void plannerChosen( BiomeE place );
+    /**
+     * @brief One frame of the planner.
+     * @param[in] m  the menu input
+     */
+    void plannerStep( const MenuInput &m );
+    /**
+     * @brief One frame of picking on the map.
+     * @param[in] m  the menu input
+     */
+    void plannerMapStep( const MenuInput &m );
+    /**
+     * @brief Whether vehicle and paint are unlocked; says so if not.
+     * @return true if they are
+     */
+    bool drivingAllowed();
+    /** @brief Draws the planner. */
+    void drawPlanner();
+    /** @brief Draws the three proposals. */
+    void drawProposals();
+    /**
+     * @brief Drives a planned journey.
+     * @param[in] request  which
+     * @param[in] places   its chain where it is kept from before (nullptr: planned now)
+     */
+    void startPlanned( const RouteRequest &request, const std::vector<BiomeE> *places = nullptr );
+    /**
+     * @brief A stage of a planned journey begins: the next place is announced.
+     * @param[in] stage  the stage
+     */
+    void plannedStage( int stage );
+    /** @brief A planned journey is finished: its best time. */
+    void plannedFinished();
+    /** @brief Saves the planned journey where it stands and goes to the title. */
+    void savePlanned();
+    /**
+     * @brief Goes on with the saved journey.
+     * @return false if there is none that can be driven
+     */
+    bool resumePlanned();
+    /** @brief Draws the results of a planned journey. */
+    void drawPlannedResults();
+    /**
+     * @brief Opens the code screen.
+     * @param[in] text         what stands there at first (dashes left out)
+     * @param[in] fromPlanner  it goes back to the planner
+     */
+    void openCodeEntry( const std::string &text, bool fromPlanner );
+
+    /**
+     * @brief The journey --plan asks for.
+     * @param[out] request  it
+     * @return false without a usable --plan
+     */
+    bool requestFromOptions( RouteRequest &request ) const;
+
     /** @brief Draws the rally list. */
     void drawRallies();
 
@@ -1168,7 +1250,7 @@ private:
 
     // Track Lab, code entry, initials.
     TrackSetup  m_lab;               ///< the lab's setup
-    std::string m_codeText;          ///< the code being typed (12 characters)
+    std::string m_codeText;          ///< the code being typed (16 places, the unused ones blank)
     std::string m_plateEdit;         ///< the plate being typed (PlateLength characters)
     int         m_plateCursor = 0;   ///< where in it
 
@@ -1176,6 +1258,7 @@ private:
     void drawPlateEntry();
     int         m_codeCursor = 0;      ///< the character being edited
     std::string m_codeError;           ///< why a code was refused
+    PlannerScreen m_planner;             ///< the planner, and the planned journey driven
     std::string m_initials = "AAA";    ///< the name being entered
     int         m_initialCursor = 0;   ///< the letter being edited
 

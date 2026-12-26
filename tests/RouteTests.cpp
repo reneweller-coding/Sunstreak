@@ -6,7 +6,10 @@
 #include "RouteTests.h"
 
 #include "Rng.h"
+#include "Records.h"
+#include "RouteCode.h"
 #include "RoutePlan.h"
+#include "Track.h"
 
 #include <chrono>
 #include <cstdio>
@@ -85,5 +88,53 @@ void routePlanTests( void ( *check )( bool, const char * ) )
             std::printf( "\n" );
         }
         check( scenic <= direct * 1.6 + 100.0, "the scenic way is at most 60 % longer" );
+    }
+    {   // Codes: every place has a number of its own, and a journey comes back from its code.
+        std::set<uint32_t> hashes;
+        for ( BiomeE b : all ) hashes.insert( placeHash( b ) );
+        check( hashes.size() == all.size(), "no two places share their number in journey codes" );
+        int back = 0, refused = 0;
+        for ( int i = 0; i < 300; ++i )
+        {
+            const RouteRequest r{ all[static_cast<size_t>( rng.rangeInt( 0, static_cast<int>( all.size() ) - 1 ) )],
+                                  all[static_cast<size_t>( rng.rangeInt( 0, static_cast<int>( all.size() ) - 1 ) )],
+                                  static_cast<PlanStyleE>( i % 3 ), RouteLengths[i % RouteLengthCount] };
+            std::string  code = encodeRoute( r );
+            RouteRequest got;
+            back += decodeRoute( code, got ) == RouteCodeE::OK && got.m_from == r.m_from && got.m_to == r.m_to &&
+                    got.m_style == r.m_style && got.m_stages == r.m_stages;
+            TrackSetup track;
+            refused += !decodeTrack( code, track );
+            code[static_cast<size_t>( i % 4 )] = code[static_cast<size_t>( i % 4 )] == '7' ? '8' : '7';
+            back -= decodeRoute( code, got ) == RouteCodeE::OK && got.m_from == r.m_from && got.m_to == r.m_to &&
+                    got.m_style == r.m_style && got.m_stages == r.m_stages;
+        }
+        check( back == 300, "journey codes round-trip" );
+        check( refused == 300, "and no journey code is a track code" );
+        RouteRequest got;
+        check( decodeRoute( encodeTrack( TrackSetup() ), got ) == RouteCodeE::NOT_A_CODE, "a track code is no journey" );
+    }
+    {   // A journey over the sea: the chain's sea stages are short, the road dips or goes aboard, rallies keep theirs.
+        const RoutePlan p = planRoute( place( "LONDON" ), place( "DUBLIN" ), PlanStyleE::DIRECT, 0 );
+        TrackParams     params;
+        params.m_biome = SceneryWorld;
+        params.m_chainSeas = true;
+        for ( BiomeE b : planStages( p ) ) params.m_stages.push_back( static_cast<uint16_t>( b ) );
+        Track      t( 99, params );
+        int        short_ = 0, crossed = 0;
+        const auto n = static_cast<int>( params.m_stages.size() );
+        for ( int k = 0; k < n; ++k )
+        {
+            const BiomeDef &d = biomeDef( t.stageBiome( k ) );
+            const bool      sea = d.m_underwater || d.m_crossing != CrossingE::NONE;
+            short_ += sea && t.stageLength( k ) == SeaStageLength;
+            if ( !sea ) continue;
+            const double mid = t.stageStart( k ) + 0.5 * t.stageLength( k );
+            t.generateTo( mid + 1000.0 );
+            crossed += t.crossingAt( mid ).m_type != CrossingE::NONE || t.seaDip( mid ) > 0.0f;
+            check( t.stageAt( mid ) == k, "a stage of a journey is found where it lies" );
+        }
+        check( p.m_km < 650.0, "London to Dublin goes straight across, not round by the west of Ireland" );
+        check( p.m_seas > 0 && short_ == p.m_seas && crossed == p.m_seas, "a planned journey crosses its seas" );
     }
 }

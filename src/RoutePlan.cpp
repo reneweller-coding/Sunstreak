@@ -27,7 +27,7 @@ constexpr size_t Neighbours = 8;         ///< roads from a place to its nearest
 constexpr double Reach = 900.0;          ///< and no further (km; the spanning tree joins the rest)
 constexpr double CrossingReachKm = 1500.0;   ///< crossings so long are offered besides those the map needs
 constexpr size_t Ports = 6;              ///< at most so many crossings between two landmasses
-constexpr double PortSpread = 250.0;     ///< with their ends so far apart (km)
+constexpr double PortSpread = 130.0;     ///< with one end at least so far from the others' (km)
 constexpr double HopCost = 60.0;         ///< what a stage costs besides its way: long hops before many short ones
 constexpr double SeaCost = 200.0;        ///< and a crossing besides that
 constexpr double ScenicDetour = 1.6;     ///< the scenic way is at most so much longer than the direct one
@@ -354,7 +354,7 @@ Graph buildGraph()
                 [&]( const Port &t )
                 {
                     return between( g.m_nodes[static_cast<size_t>( t.m_a )].m_at,
-                                    g.m_nodes[static_cast<size_t>( p.m_a )].m_at ) < PortSpread ||
+                                    g.m_nodes[static_cast<size_t>( p.m_a )].m_at ) < PortSpread &&
                            between( g.m_nodes[static_cast<size_t>( t.m_b )].m_at,
                                     g.m_nodes[static_cast<size_t>( p.m_b )].m_at ) < PortSpread;
                 } );
@@ -515,17 +515,31 @@ std::vector<int> legendaryWay( const Graph &g, int from, int to, const std::vect
 
     const double most = std::max( length( g, direct ) * LegendDetour, length( g, direct ) + 800.0 );
     const auto   liking = []( const Node &n ) { return n.m_legend ? 0.5 : n.m_worth > 3.0f ? 0.9 : 1.0; };
+    // The order that makes the shortest round of them (six at most: every order can be tried), so that the way does
+    // not run back and forth.
+    auto ordered = [&]( std::vector<int> order )
+    {
+        std::sort( order.begin(), order.end() );
+        std::vector<int> best;
+        double           least = 1e18;
+        do
+        {
+            double km = 0.0;
+            int    at = from;
+            for ( int s : order )
+            {
+                km += between( g.m_nodes[static_cast<size_t>( at )].m_at, g.m_nodes[static_cast<size_t>( s )].m_at );
+                at = s;
+            }
+            km += between( g.m_nodes[static_cast<size_t>( at )].m_at, b.m_at );
+            if ( km < least ) least = km, best = order;
+        } while ( std::next_permutation( order.begin(), order.end() ) );
+        return best;
+    };
     // Fewer stops until the legs meet without a place twice and the way is not too long (the last one always stays).
     while ( !stops.empty() )
     {
-        std::vector<int> order = stops;
-        auto             along = [&]( int i )
-        {
-            const double d0 = between( a.m_at, g.m_nodes[static_cast<size_t>( i )].m_at );
-            const double d1 = between( b.m_at, g.m_nodes[static_cast<size_t>( i )].m_at );
-            return d0 / std::max( 1.0, d0 + d1 );
-        };
-        std::sort( order.begin(), order.end(), [&]( int x, int y ) { return along( x ) < along( y ); } );
+        std::vector<int> order = ordered( stops );
         order.push_back( to );
         std::vector<bool> used( g.m_nodes.size(), false );
         for ( int s : order ) used[static_cast<size_t>( s )] = true;

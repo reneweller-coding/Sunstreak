@@ -425,6 +425,18 @@ void Records::load( const std::string &path )
                         m_legendBest.emplace_back( item.substr( 0, bar ), std::atof( item.c_str() + bar + 1 ) );
                 }
             }
+            else if ( key == "planned" )
+            {
+                std::stringstream ss( val );
+                std::string       item;
+                m_planned.clear();
+                while ( std::getline( ss, item, ',' ) )
+                {
+                    const auto bar = item.find( '|' );
+                    if ( bar != std::string::npos )
+                        m_planned.emplace_back( item.substr( 0, bar ), std::atof( item.c_str() + bar + 1 ) );
+                }
+            }
             else if ( key == "escaped" || key == "hitchfrom" || key == "achieved" || key == "festivals" ||
                       key == "randomtour" || key == "patches" || key == "stickers" || key == "souvenirs" )
             {
@@ -499,6 +511,10 @@ void Records::save( const std::string &path ) const
     out << "daily=" << m_dailyDate << "|" << m_dailyBest << "|" << m_dailyDays << "\n";
     for ( size_t i = 0; i < m_rallyBest.size(); ++i )
         if ( m_rallyBest[i] > 0.0 ) out << "rally15=" << i << "|" << m_rallyBest[i] << "\n";
+    out << "planned=";
+    for ( size_t i = 0; i < m_planned.size(); ++i )
+        out << ( i ? "," : "" ) << m_planned[i].first << "|" << m_planned[i].second;
+    out << "\n";
     out << "seen3=";
     writeNames( out, m_seen );
     if ( !m_tourAt.empty() ) out << "tourat=" << m_tourAt << "\n";

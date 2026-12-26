@@ -53,7 +53,19 @@ Track::Track( uint64_t seed, const TrackParams &params, int startBiome )
     : m_seed( seed ), m_params( params ), m_rng( seed ^ 0x5EED5EEDull )
 {
     for ( int i = 0; i < 3; ++i ) m_hillPhase[i] = hashFloat( seed, 101 + i ) * Tau;
-    if ( m_params.m_biome == SceneryWorld )
+    if ( m_params.m_chainSeas && !m_params.m_stages.empty() )
+    {
+        // A planned journey: a chain of places with the seas between them, no tour behind it.
+        double at = 0.0;
+        for ( uint16_t b : m_params.m_stages )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            m_chainStart.push_back( at );
+            at += d.m_underwater || d.m_crossing != CrossingE::NONE ? SeaStageLength : StageLength;
+        }
+        m_chainStart.push_back( at );
+    }
+    else if ( m_params.m_biome == SceneryWorld )
     {
         // The world tour starts somewhere on the route, or at the requested place; one off the map goes first.
         const bool wanted = startBiome >= 0 && startBiome < biomeCount();
@@ -73,12 +85,12 @@ Track::Track( uint64_t seed, const TrackParams &params, int startBiome )
         m_tour->m_sea.push_back( -1 );
         m_tour->m_start.push_back( static_cast<double>( m_stageBiomes.size() ) * StageLength );
     }
-    else
+    else if ( m_chainStart.empty() )
     {
         // The first bag of stages decides the start; a requested biome is swapped to the front.
         stageBiome( 0 );
     }
-    if ( m_params.m_biome != SceneryWorld && startBiome >= 0 && startBiome < biomeCount() )
+    if ( m_chainStart.empty() && m_params.m_biome != SceneryWorld && startBiome >= 0 && startBiome < biomeCount() )
     {
         const auto want = static_cast<uint16_t>( startBiome );
         // (With one fixed place for the whole road there is no bag to look in.)
@@ -166,6 +178,13 @@ void Track::growTour( size_t steps ) const
 
 int Track::stageAt( double s ) const
 {
+    if ( !m_chainStart.empty() )
+    {
+        const double end = m_chainStart.back();
+        if ( s >= end ) return static_cast<int>( m_chainStart.size() - 1 ) + static_cast<int>( ( s - end ) / StageLength );
+        const auto at = std::upper_bound( m_chainStart.begin(), m_chainStart.end(), s );
+        return std::max( 0, static_cast<int>( at - m_chainStart.begin() ) - 1 );
+    }
     const double begin = m_tour ? static_cast<double>( m_stageBiomes.size() ) * StageLength : 0.0;
     if ( !m_tour || s < begin ) return static_cast<int>( s / StageLength );
     std::lock_guard<std::mutex> lock( m_tour->m_mutex );
@@ -177,6 +196,12 @@ int Track::stageAt( double s ) const
 
 double Track::stageStart( int stage ) const
 {
+    if ( !m_chainStart.empty() && stage > 0 )
+    {
+        const int last = static_cast<int>( m_chainStart.size() ) - 1;
+        return stage <= last ? m_chainStart[static_cast<size_t>( stage )]
+                             : m_chainStart.back() + static_cast<double>( stage - last ) * StageLength;
+    }
     const int detour = m_tour ? static_cast<int>( m_stageBiomes.size() ) : 0;
     if ( !m_tour || stage <= detour ) return static_cast<double>( stage ) * StageLength;
     std::lock_guard<std::mutex> lock( m_tour->m_mutex );
@@ -395,7 +420,7 @@ void Track::setTourChoices( const std::vector<int8_t> &choices )
 float Track::seaDip( double s, float *trench ) const
 {
     if ( trench ) *trench = 0.0f;
-    if ( !m_tour || s < 0.0 ) return 0.0f;
+    if ( !hasSeas() || s < 0.0 ) return 0.0f;
     auto sea = [this]( int stage )
     {
         if ( stage < 0 ) return false;
@@ -420,7 +445,7 @@ float Track::seaDip( double s, float *trench ) const
 Crossing Track::crossingAt( double s ) const
 {
     Crossing c;
-    if ( !m_tour || s < 0.0 ) return c;
+    if ( !hasSeas() || s < 0.0 ) return c;
     // The neighbours are asked only near them: the next stage is known for sure once the fork before it is behind.
     const int stage = stageAt( s );
     for ( int k : { stage, stage + 1, stage - 1 } )
@@ -442,7 +467,7 @@ Crossing Track::crossingAt( double s ) const
 
 bool Track::nearSeaPortal( double s, double margin ) const
 {
-    if ( !m_tour ) return false;
+    if ( !hasSeas() ) return false;
     // The nearer boundary: the start of this stage or of the next.
     const int    stage = stageAt( s );
     const double b0 = stageStart( stage ), b1 = stageStart( stage + 1 );
@@ -794,7 +819,7 @@ void Track::appendSegment()
         clampf( static_cast<float>( ( heightGoal( s ) - m_genPos.m_y ) / 600.0 ), -steepest, steepest );
     seg.m_grade = bend.m_fixed ? extraGrade : clampf( hillGrade( s, hilly ) + toward, -0.12f, 0.12f ) + extraGrade;
     if ( s < m_params.m_startLine + 60.0 ) seg.m_grade *= static_cast<float>( s / ( m_params.m_startLine + 60.0 ) );
-    if ( m_tour )
+    if ( hasSeas() )
     {
         // Down into an undersea tunnel's portal and up out of the other one; the land beside stays where it was.
         float       trench = 0.0f;
@@ -885,7 +910,7 @@ void Track::appendSegment()
         if ( seg.m_blockedLanes )
             seg.m_blockedLanes = static_cast<uint8_t>( worksSide == 1 ? 1u : 1u << ( seg.m_lanes - 1 ) );
     }
-    if ( m_tour )
+    if ( hasSeas() )
     {
         const Crossing xc = crossingAt( s );
         if ( xc.m_type != CrossingE::NONE && s > xc.m_board - 300.0 && s < xc.m_land + 300.0 )
@@ -980,7 +1005,7 @@ bool Track::planSerpentine( double s )
     for ( double t = s; t < end + 200.0; t += 200.0 )
     {
         if ( nearSeaPortal( t, 200.0 ) ) return false;
-        if ( m_tour )
+        if ( hasSeas() )
         {
             const Crossing xc = crossingAt( t );
             if ( xc.m_type != CrossingE::NONE && t > xc.m_board - 400.0 && t < xc.m_land + 400.0 ) return false;

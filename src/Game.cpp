@@ -179,6 +179,25 @@ void Game::init()
     {
         startJourney( m_options.m_journey );
     }
+    else if ( m_options.m_screen.rfind( "plan", 0 ) == 0 )
+    {
+        // Testing: the planner's pages, with or without --play; --plan gives the places (--screen planner, plan-map,
+        // plan-list, plan-routes, plan-mine).
+        startDemo();
+        openPlanner();
+        RouteRequest wanted;
+        const bool   given = requestFromOptions( wanted );
+        if ( given ) m_planner.m_request = wanted;
+        if ( m_options.m_screen == "plan-map" || m_options.m_screen == "plan-list" ) plannerPick( given );
+        if ( m_options.m_screen == "plan-list" ) m_planner.m_page = PlannerPageE::LIST;
+        if ( m_options.m_screen == "plan-routes" ) plannerProposals();
+        if ( m_options.m_screen == "plan-mine" ) m_planner.m_page = PlannerPageE::MINE;
+        if ( m_options.m_screen == "plan-resume" ) resumePlanned();
+    }
+    else if ( RouteRequest asked; m_options.m_screen.empty() && requestFromOptions( asked ) )
+    {
+        startPlanned( asked );
+    }
     else if ( m_options.m_resume && resumeRun() )
     {
     }
@@ -242,7 +261,7 @@ void Game::init()
         {
             m_codeText = encodeTrack( m_lab );
             std::erase( m_codeText, '-' );
-            m_state = StateE::CODE_ENTRY;
+            openCodeEntry( m_codeText, false );
         }
     }
 }
@@ -592,7 +611,7 @@ std::vector<std::string> Game::gameOverItems() const
     {
     case ModeE::ENDLESS: return { "RETRY SAME TRACK", "NEW TRACK", "WATCH REPLAY", "TITLE" };
     case ModeE::DAILY: return { "RETRY", "WATCH REPLAY", "TITLE" };
-    case ModeE::RALLY: return { "RETRY", "RALLIES", "WATCH REPLAY", "TITLE" };
+    case ModeE::RALLY: return { "RETRY", m_planner.m_driving ? "PLANNER" : "RALLIES", "WATCH REPLAY", "TITLE" };
     default: return { "RETRY", "TRACK LAB", "WATCH REPLAY", "TITLE" };
     }
 }
@@ -1173,7 +1192,9 @@ std::vector<std::string> Game::pauseItems() const
     if ( ( m_mode == ModeE::ENDLESS || m_mode == ModeE::TRAVEL ) && m_setup.m_params.m_length <= 0.0 && !m_demo &&
          !m_timeUp && !m_finishedTrack && !m_car.fallen() && !m_car.m_airborne && m_car.m_crashTimer <= 0.0f )
         items.push_back( "GARAGE" );
-    if ( m_mode == ModeE::ENDLESS && !m_demo && !m_timeUp && !m_finishedTrack ) items.push_back( "SAVE AND QUIT" );
+    if ( ( m_mode == ModeE::ENDLESS || ( m_mode == ModeE::RALLY && m_planner.m_driving ) ) && !m_demo && !m_timeUp &&
+         !m_finishedTrack )
+        items.push_back( "SAVE AND QUIT" );
     items.push_back( "QUIT TO TITLE" );
     return items;
 }
@@ -1237,6 +1258,7 @@ void Game::eraseProgress()
     for ( const char *dir : { "/postcards", "/album", "/photos", "/ghosts" } )
         std::filesystem::remove_all( configDirectory() + dir, ec );
     std::filesystem::remove( runPath(), ec );
+    std::filesystem::remove( configDirectory() + "/journey.txt", ec );
     m_savedPlace.clear();
     unloadPostcards();
     // The unlocks are gone: back to the first car in its first dress.
@@ -1456,6 +1478,8 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
     m_mode = mode;
     m_setup = setup;
     m_code = encodeTrack( setup );
+    m_planner.m_driving = false;
+    closePlannerMap();
     TrackParams params = setup.m_params;
     if ( setup.m_race )
     {
@@ -1752,7 +1776,12 @@ void Game::startRound( int round )
 
 void Game::restart()
 {
-    if ( m_mode == ModeE::CHAMPIONSHIP )
+    if ( m_mode == ModeE::RALLY && m_planner.m_driving )
+    {
+        const std::vector<BiomeE> places = m_planner.m_way.m_places;
+        startPlanned( m_planner.m_driven, &places );
+    }
+    else if ( m_mode == ModeE::CHAMPIONSHIP )
         startRound( m_race.m_round );
     else
         startTrack( m_setup, m_mode );
@@ -2031,12 +2060,14 @@ void Game::frame( float dt )
     case StateE::GARAGE:
     case StateE::PASSPORT:
     case StateE::RALLIES:
+    case StateE::PLANNER:
     {
         const StateE before = m_state;
         menus( mi );
         if ( m_state == before || m_state == StateE::SETTINGS || m_state == StateE::LAB || m_state == StateE::TITLE ||
              m_state == StateE::RECORDS || m_state == StateE::CODE_ENTRY || m_state == StateE::GARAGE ||
-             m_state == StateE::PLATE_ENTRY || m_state == StateE::PASSPORT || m_state == StateE::RALLIES )
+             m_state == StateE::PLATE_ENTRY || m_state == StateE::PASSPORT || m_state == StateE::RALLIES ||
+             m_state == StateE::PLANNER )
             if ( m_demo ) simulate( dt, true );
         break;
     }
@@ -2117,11 +2148,13 @@ void Game::frame( float dt )
             if ( m_options.m_action == "replay" ) startReplay( StateE::GAMEOVER );
             if ( m_options.m_action == "photo" ) m_state = StateE::PHOTO;
             if ( m_options.m_action == "reload" ) reloadGameData();
-            if ( m_options.m_action == "save" ) saveRun();
+            if ( m_options.m_action == "save" ) m_mode == ModeE::RALLY ? savePlanned() : saveRun();
             if ( m_options.m_action == "siren" ) m_traffic.sirenNow();
             if ( m_options.m_action == "oncoming" ) m_traffic.oncomingNow();
             if ( m_options.m_action == "overtaker" ) m_traffic.oncomingNow( 900.0 );
             if ( m_options.m_action == "garage" ) m_state = StateE::GARAGE;
+            if ( m_options.m_action == "rallies" ) m_state = StateE::RALLIES, m_menuIndex = 0;
+            if ( m_options.m_action == "code" ) openCodeEntry( "GD9Q-CMC1B-X32B1", false );
             if ( m_options.m_action == "records" ) m_state = StateE::RECORDS;
             if ( m_options.m_action == "pause" )
             {
@@ -2219,7 +2252,8 @@ void Game::frame( float dt )
         break;
     }
     }
-    const bool typing = m_state == StateE::CODE_ENTRY || m_state == StateE::PLATE_ENTRY || m_state == StateE::INITIALS;
+    const bool typing = ( m_state == StateE::PLANNER && m_planner.m_page == PlannerPageE::LIST ) ||
+                        m_state == StateE::CODE_ENTRY || m_state == StateE::PLATE_ENTRY || m_state == StateE::INITIALS;
     if ( m_input.m_nextStation && !typing ) nextStation();   // (M and N are letters while something is typed)
     if ( m_input.m_nextTrack && !typing )
         playMusic( hash64( m_trackSeed + 31 ), m_playingStation );
@@ -2371,6 +2405,7 @@ void Game::endTimeAttack()
             m_newRecord = true;
         }
     }
+    if ( m_mode == ModeE::RALLY && m_finishedTrack && m_planner.m_driving ) plannedFinished();
     saveSettings( m_settings );
     saveRecords();
     m_state = m_rank >= 0 ? StateE::INITIALS : StateE::GAMEOVER;
@@ -3209,6 +3244,7 @@ void Game::timeAttackRules( float h )
                    ( place.m_legend ? std::string( "  -  " ) + place.m_legend : std::string() ),
                place.m_legend ? Gold : Accent, 1.0f, place.m_legend ? 4.5f : 3.0f );
         bonusText.clear();
+        plannedStage( stage );
         // A new region or country: the radio's jingle, and where it plays from.
         const BiomeDef &now = biomeDef( track.stageBiome( stage ) );
         const BiomeDef &was = biomeDef( track.stageBiome( std::max( 0, stage - 1 ) ) );

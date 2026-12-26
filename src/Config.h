@@ -114,6 +114,7 @@ struct LaunchOptions
     int  m_timeOfDay = -1;   ///< the time of day for this start (Settings::m_timeOfDay; -1: the settings')
     int  m_rally = -1;       ///< start this rally (0-based; -1: none)
     int  m_journey = -1;     ///< start this journey (0-based; -1: none)
+    std::string m_plan;   ///< testing (--plan FROM,TO[,STYLE[,STAGES]]): drive this planned journey, or show it (--screen plan-...)
     bool m_resume = false;   ///< continue the saved endless run
     bool m_daily = false;    ///< start the daily challenge
     bool m_travel = false;   ///< start travelling (the world tour without a clock)
