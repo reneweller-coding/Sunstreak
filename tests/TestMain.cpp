@@ -3028,8 +3028,8 @@ int main( int argc, char **argv )
             check( sound && static_cast<int>( names.size() ) == stationCount(), "every station plays without clipping or a NaN" );
             auto plays = []( const char *place, const char *station )
             { return biomeDef( static_cast<BiomeE>( biomeId( place ) ) ).m_station == stationByName( station ); };
-            check( plays( "SEVILLE", "FLAMENCO" ) && plays( "NEW_ORLEANS", "ZYDECO" ) && plays( "KINGSTON", "REGGAE" ) &&
-                       plays( "MUNICH", "ALPINE" ) && plays( "VIENNA", "SCHLAGER" ) && plays( "AMRITSAR", "BHANGRA" ) &&
+            check( plays( "SEVILLE", "FLAMENCO" ) && plays( "NEW_ORLEANS", "SECONDLINE" ) && plays( "KINGSTON", "REGGAE" ) &&
+                       plays( "MUNICH", "ALPINE" ) && plays( "VIENNA", "VIENNA" ) && plays( "AMRITSAR", "BHANGRA" ) &&
                        stationByName( "REBETIKO" ) == ClassicStations + 18,
                    "places play the music of their region" );
         }
