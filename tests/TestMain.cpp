@@ -43,6 +43,7 @@
 #include "PlaceSounds.h"
 #include "PlateDraw.h"
 #include "RegionDump.h"
+#include "SplitTests.h"
 #include "Police.h"
 #include "Race.h"
 #include "Records.h"
@@ -996,6 +997,12 @@ int main( int argc, char **argv )
     if ( argc == 3 && std::strcmp( argv[1], "--regions-report" ) == 0 ) return writeRegionReport( argv[2] ) ? 0 : 1;
     if ( argc > 2 && std::strcmp( argv[1], "--bake-report" ) == 0 ) return bakeReport( argc - 2, argv + 2 );
     if ( argc == 3 && std::strcmp( argv[1], "--radio" ) == 0 ) return writeRadio( argv[2] );
+    if ( argc == 2 && std::strcmp( argv[1], "--split" ) == 0 )
+    {   // Only the tests of two players.
+        std::setvbuf( stdout, nullptr, _IONBF, 0 );
+        splitTests( check );
+        return 0;
+    }
 
     {   // Equal seeds give equal tracks, different seeds different ones.
         Track a( 12345 ), b( 12345 ), c( 54321 );
@@ -8885,6 +8892,7 @@ int main( int argc, char **argv )
     }
     motorcycleTests();
     packTests();
+    splitTests( check );
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }

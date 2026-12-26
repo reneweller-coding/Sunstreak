@@ -94,7 +94,7 @@ if( SUNSTREAK_BIN_DIR )
 endif()
 
 enable_testing()
-add_executable( SunstreakTests tests/TestMain.cpp tests/RegionDump.cpp )
+add_executable( SunstreakTests tests/TestMain.cpp tests/RegionDump.cpp tests/SplitTests.cpp )
 target_link_libraries( SunstreakTests PRIVATE sunstreak_core )
 if( MSVC )
     # The tests are one long main; what it calls needs more than the usual megabyte beside it.
