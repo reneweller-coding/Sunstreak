@@ -201,6 +201,12 @@ void Game::init()
         endless.m_seed = m_options.m_seed ? ( ( m_options.m_seed & 0x1FFFFFFFull ) | 1ull ) : randomSeed();
         endless.m_params = endlessParams();
         startTrack( endless, ModeE::ENDLESS );
+        if ( m_options.m_shelfSheet > 0 )
+        {   // Testing: the souvenir shelf straight away.
+            m_state = StateE::PASSPORT;
+            m_passportPage = static_cast<int>( PassportE::SOUVENIRS );
+            m_passportSheet = m_options.m_shelfSheet - 1;
+        }
     }
     else
     {

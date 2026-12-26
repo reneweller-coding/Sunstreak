@@ -401,6 +401,19 @@ ModelSheet plateSheet( int page )
 
 ModelSheet buildModelSheet( const std::string &name )
 {
+    if ( name.rfind( "shapes:", 0 ) == 0 )
+    {   // Data shapes by name, large (the souvenirs): shapes:A,B,...; their fronts (+x) half towards the eye.
+        std::vector<Item> some;
+        for ( const std::string &one : splitLine( name.substr( 7 ), ',' ) )
+            some.push_back( { [one]( MeshBuilder &mb )
+                              {
+                                  for ( const DataShape &d : dataShapes() )
+                                      if ( d.m_name == one ) buildDataShape( mb, d );
+                              },
+                              -1.1f } );
+        const int cols = std::min( 4, static_cast<int>( some.size() ) );
+        return layout( some, std::max( 1, cols ), 1.5f, 1.6f );
+    }
     if ( name.rfind( "plates", 0 ) == 0 ) return plateSheet( std::atoi( name.c_str() + 6 ) );
     std::vector<Item> items;
     const Color       reds[4] = {
