@@ -77,4 +77,16 @@ void ringOf( MeshBuilder &m, Vector3 centre, Vector3 u, Vector3 v, float radius,
  */
 void sunshade( MeshBuilder &m, Vector3 base, float r, float h, int panels, Color col, Mat mat = {} );
 
+/**
+ * @brief A folding hood: an arched cover from behind the seat (-z) up and forwards, a little lower at its sides.
+ * @param[in,out] m       where it goes
+ * @param[in]     centre  the middle of its arch
+ * @param[in]     hx      half its width
+ * @param[in]     ry      how high the arch stands over the middle
+ * @param[in]     rz      how far it reaches back and forwards
+ * @param[in]     col     its colour
+ * @param[in]     mat     its material
+ */
+void hoodShell( MeshBuilder &m, Vector3 centre, float hx, float ry, float rz, Color col, Mat mat = {} );
+
 }   // namespace sunstreak

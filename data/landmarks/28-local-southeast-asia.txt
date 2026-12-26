@@ -331,11 +331,12 @@ shape JOGLO_PAVILION
     hip 0 4 0 1.8 1.8 2.4 0.3 8A3A2A
 
 shape BECAK
+    vehicle
     home region:INDONESIA/YOGYAKARTA, region:INDONESIA/CENTRAL JAVA, region:INDONESIA/JAKARTA, region:INDONESIA/EAST JAVA | 0.006 3 20 | town
     # A becak: a cycle rickshaw with the passenger seat in front under a folding hood, the rider pedalling behind.
     box 0 0.7 0.6 0.5 0.15 0.35 C83A2A
     box 0 1.0 0.35 0.5 0.3 0.05 C83A2A
-    blob 0 1.4 0.5 0.55 0.35 0.4 2A6AC8
+    hood 0 1.0 0.55 0.55 0.65 0.45 2A6AC8
     tube 0 0.6 0.3 0 1.0 -0.8 0.03 3 2A2A2A
 person 0 0 -0.9 90 ride man seat 0.85 top shirt E8E0D0 bottom shorts 4A4A4A hat conical D8C080 hand 0.2 1.05 -0.45 hand -0.2 1.05 -0.45
     box 0 1.05 -0.85 0.08 0.03 0.12 1E1E1E

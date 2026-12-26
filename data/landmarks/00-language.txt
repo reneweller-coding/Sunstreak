@@ -50,6 +50,7 @@
 #                                                      leafy: it is, whatever its colour (blossom, autumn). One over 3 m
 #                                                      wide that stands free of the ground is a great tree's crown
 #   dome x y z r [height] COLOUR                       a half sphere standing on its rim
+#   hood x y z hx ry rz COLOUR                         a folding hood: an arch from behind (-z) up and forwards
 #   Round things written with 7 sides or more (cyl, spire, tube, hoop, halo), domes, balls (blob, lumpy at most 0.12)
 #   and tyres get, close by, the sides their size asks for, shaded smooth; 3 to 6 sides stay square or hexagonal. A
 #   flat cone with 7 to 12 sides high on a pole is a sunshade with curved panels. The word "facet" after cyl, spire,

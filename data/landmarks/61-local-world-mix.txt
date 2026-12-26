@@ -21,11 +21,12 @@ shape TROLLEYBUS
     box 1.252 0.7 0 0.008 0.3 5.35 C82A2A
 
 shape CYCLO
+    vehicle
     home VIETNAM, CAMBODIA | 0.006 1 12 | town
     # A cyclo: a three-wheeled pedicab with the passenger seat in front under a folding hood and the driver pedalling from behind.
     box 0 0.55 0.5 0.45 0.12 0.35 C82A2A
     box 0 0.85 0.25 0.45 0.25 0.06 C82A2A
-    blob 0 1.15 0.35 0.48 0.35 0.3 2A2A2A
+    hood 0 0.8 0.42 0.48 0.6 0.4 2A2A2A
     mirrorx
     wheel 0.5 0.3 0.6 0.3 3A3A3A
     wheel 0 0.33 -0.7 0.33 3A3A3A

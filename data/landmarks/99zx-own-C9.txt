@@ -225,6 +225,7 @@ shape OW_KURASHIKI_IVY_MILL
     person 5 0 5 0 walk man top shirt 8AA8C8 bottom trousers 3A3A42
 
 shape DT_KURASHIKI_RICKSHAW
+    vehicle
     # Kurashiki: a rickshaw waiting by the canal, its puller in indigo jacket and black, the red blanket on the seat.
     home place:KURASHIKI | 0.01 1.5 6
     wheel -0.68 0.55 -0.2 0.55 1E1C1A

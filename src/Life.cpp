@@ -3700,13 +3700,13 @@ void buildRider( MeshBuilder &out, const Look &look, uint8_t ride, FigureDetailE
     {
         // The passengers' carriage behind: a seat under a hood on two wheels.
         const Color body = Paints[( h >> 8 ) % 8], wood = { 120, 90, 60, 255 };
-        out.box( Vector3{ 0.0f, 0.55f, -1.6f }, Vector3{ 0.55f, 0.05f, 0.7f }, body );
-        out.box( Vector3{ 0.0f, 0.85f, -2.2f }, Vector3{ 0.55f, 0.3f, 0.04f }, body );
-        out.box( Vector3{ 0.0f, 0.78f, -1.7f }, Vector3{ 0.5f, 0.08f, 0.35f }, rgb( 90, 60, 56 ) );
-        out.taperedBox( Vector3{ 0.0f, 1.55f, -1.2f }, Vector2{ 0.6f, 0.0f }, Vector3{ 0.0f, 1.55f, -2.3f }, Vector2{ 0.6f, 0.0f }, body, Mat{}, false );
-        out.box( Vector3{ 0.0f, 1.6f, -1.75f }, Vector3{ 0.62f, 0.04f, 0.6f }, scaleColor( body, 1.1f ) );
-        for ( float sx : { -0.5f, 0.5f } ) out.tube( Vector3{ sx, 0.55f, -1.2f }, Vector3{ sx, 1.6f, -1.3f }, 0.02f, 4, wood );
-        out.tube( Vector3{ 0.0f, 0.34f, -0.55f }, Vector3{ 0.0f, 0.55f, -1.0f }, 0.025f, 4, wood );
+        out.roundBox( Vector3{ 0.0f, 0.55f, -1.6f }, Vector3{ 0.55f, 0.08f, 0.7f }, 0.08f, body );
+        out.roundBox( Vector3{ 0.0f, 0.88f, -2.18f }, Vector3{ 0.55f, 0.32f, 0.07f }, 0.07f, body );
+        out.roundBox( Vector3{ 0.0f, 0.73f, -1.75f }, Vector3{ 0.5f, 0.1f, 0.35f }, 0.09f, rgb( 90, 60, 56 ) );
+        for ( float sx : { -0.53f, 0.53f } ) roundRod( out, { sx, 0.84f, -2.1f }, { sx, 0.78f, -1.3f }, 0.05f, 8, body );
+        hoodShell( out, { 0.0f, 1.0f, -1.7f }, 0.6f, 0.78f, 0.55f, scaleColor( body, 1.1f ) );
+        for ( float sx : { -0.55f, 0.55f } ) roundRod( out, { sx, 0.55f, -1.75f }, { sx, 1.05f, -1.7f }, 0.022f, 6, wood );
+        roundRod( out, { 0.0f, 0.34f, -0.55f }, { 0.0f, 0.55f, -1.0f }, 0.025f, 6, wood );
         for ( float sx : { -0.6f, 0.6f } ) wheelOf( out, Vector3{ sx, 0.34f, -1.7f }, 0.34f, rgb( 34, 34, 38 ) );
     }
 }

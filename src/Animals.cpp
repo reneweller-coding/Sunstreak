@@ -178,6 +178,7 @@ struct Species
     bool                 m_water = false;           ///< lives in the water: its origin is its middle
     bool                 m_small = false;           ///< few triangles
     FootE                m_foot = FootE::NONE;      ///< what its legs stand on
+    bool                 m_flippers = false;        ///< its fins are a seal's: lobes and paddles, a whiskered muzzle
 };
 
 /** @brief Every species, read once from data/animals.txt. */
@@ -395,6 +396,8 @@ Zoo readZoo()
                 s->m_pattern = static_cast<PatternE>( found - std::begin( names ) );
             if ( w.size() > 2 ) s->m_grain = f( 2 );
         }
+        else if ( op == "flippers" )
+            s->m_flippers = true;
         else if ( op == "foot" && w.size() >= 2 )
         {
             static const char *const names[] = { "none", "hoof", "paw", "web" };
@@ -697,6 +700,30 @@ private:
      * @return it
      */
     Skin surf( float s, float th ) const;
+
+    /**
+     * @brief The triangles of one side's ear or palm as one curved plate with a round edge (horn: round tines).
+     * @param[in,out] m        where it goes
+     * @param[in]     corners  three for each triangle; the first one is the root
+     * @param[in]     slot     its colour
+     */
+    void plate( MeshBuilder &m, const std::vector<Vector3> &corners, int slot ) const;
+
+    /**
+     * @brief A seal's flipper from its root a-b to its end t: a soft lobe behind, a curved paddle in front.
+     * @param[in,out] m    where it goes
+     * @param[in]     a    one end of the root
+     * @param[in]     b    the other
+     * @param[in]     t    the end
+     * @param[in]     col  its colour
+     */
+    void flipper( MeshBuilder &m, Vector3 a, Vector3 b, Vector3 t, Color col ) const;
+
+    /**
+     * @brief Whisker pads and a nose at the end of the head.
+     * @param[in,out] m  where they go
+     */
+    void muzzle( MeshBuilder &m ) const;
 
     /**
      * @brief The point of a mesh nearest to one.
@@ -1919,6 +1946,10 @@ void Maker::extras( MeshBuilder &m, int part )
     const bool compound = std::count_if( m_sp.m_fins.begin(), m_sp.m_fins.end(), []( const Fin &f ) { return f.m_head; } ) >= 3;
     float      held = 1e9f;   // how far off the head the nearest corner of such a one is
     const size_t sheets = m.vertexCount();
+    // Close by, an elephant's ear or a moose's palm is one curved plate with a soft edge, a seal's fin a flipper.
+    const bool                          plated = m_level.m_sides >= 12 && !m_level.m_bare;
+    std::array<std::vector<Vector3>, 2> plates;   // the corners of each side's triangles
+    int                                 plateSlot = COAT;
     for ( const Fin &f : m_sp.m_fins )
     {
         if ( part == 2 || ( !f.m_head && part != 0 ) ) continue;
@@ -1945,22 +1976,31 @@ void Maker::extras( MeshBuilder &m, int part )
                 b = rooted( b, m_skin, 0.06f, 0.0f ).first;
                 m_loose = std::max( m_loose, loose / length );
             }
+            if ( compound && f.m_head && plated )
+            {
+                std::vector<Vector3> &of = plates[side > 0.0f ? 0 : 1];
+                of.insert( of.end(), { a, b, t } );
+                plateSlot = f.m_slot;
+                continue;
+            }
+            if ( m_sp.m_flippers && !f.m_head && plated )
+            {
+                flipper( m, a, b, t, colour( f.m_slot ) );
+                continue;
+            }
             if ( m_level.m_bare || ( compound && f.m_head ) )
             {   // Far off a fin is one triangle, seen from both sides; the pieces of an ear or a palm make one smooth sheet.
                 m.tri( a, b, t, colour( f.m_slot ), m_spec.m_mat );
                 m.tri( a, t, b, colour( f.m_slot ), m_spec.m_mat );
-                if ( f.m_slot == HORN && m_level.m_sides >= 14 )
-                {   // Close by an antler's palm has round edges that run out into its tines.
-                    const float rim = clampf( 0.09f * Vector3Distance( a, b ), 0.012f, 0.03f );
-                    rod( m, { Joint{ a, rim }, Joint{ t, 0.35f * rim } }, 6, f.m_slot );
-                    rod( m, { Joint{ b, rim }, Joint{ t, 0.35f * rim } }, 6, f.m_slot );
-                }
                 continue;
             }
             blade( a, b, t, std::min( thick, 0.12f ), colour( f.m_slot ), colour( f.m_slot ) );
         }
     }
-    if ( compound && !m_level.m_bare ) m.smoothNormals( sheets, 70.0f );
+    if ( compound && !m_level.m_bare && !plated ) m.smoothNormals( sheets, 70.0f );
+    for ( const std::vector<Vector3> &of : plates )
+        if ( !of.empty() ) plate( m, of, plateSlot );
+    if ( m_sp.m_flippers && plated && part != 2 ) muzzle( m );
     if ( held < 1e8f ) m_loose = std::max( m_loose, held / length );
     if ( part != 2 && !m_level.m_bare && m_sp.m_mane > 0.0f && m_move.m_neck < 90.0f )
     {   // A crest of hair along the neck, from the withers to between the ears.
@@ -2141,15 +2181,171 @@ void Maker::extras( MeshBuilder &m, int part )
                 }
                 j = fine;
             }
-            const int sides = std::max( 3, std::min( m_level.m_legSides, thickest < 0.05f ? 4 : 8 ) );
+            // (an antler close by is a round tube however thin)
+            const int sides = c.m_slot == HORN && m_level.m_sides >= 12 ? 8
+                                                                        : std::max( 3, std::min( m_level.m_legSides, thickest < 0.05f ? 4 : 8 ) );
             rod( m, j, sides, c.m_slot, c.m_tip );
         }
     }
 }
 
+void Maker::plate( MeshBuilder &m, const std::vector<Vector3> &corners, int slot ) const
+{
+    std::vector<Vector3>            v;
+    std::vector<std::array<int, 3>> tris;
+    auto                            index = [&]( Vector3 p )
+    {
+        for ( size_t i = 0; i < v.size(); ++i )
+            if ( Vector3DistanceSqr( v[i], p ) < 1e-5f ) return static_cast<int>( i );
+        v.push_back( p );
+        return static_cast<int>( v.size() ) - 1;
+    };
+    // All turned the same way: up and forwards.
+    Vector3 n{ 0.0f, 0.0f, 0.0f };
+    for ( size_t i = 0; i + 2 < corners.size(); i += 3 )
+    {
+        std::array<int, 3> t = { index( corners[i] ), index( corners[i + 1] ), index( corners[i + 2] ) };
+        Vector3 face = Vector3CrossProduct( Vector3Subtract( corners[i + 1], corners[i] ), Vector3Subtract( corners[i + 2], corners[i] ) );
+        if ( face.y + face.z < 0.0f ) std::swap( t[1], t[2] ), face = Vector3Negate( face );
+        n = Vector3Add( n, face );
+        tris.push_back( t );
+    }
+    n = Vector3Normalize( n );
+    std::map<std::pair<int, int>, int> uses;
+    auto                               key = []( int a, int b ) { return std::pair<int, int>{ std::min( a, b ), std::max( a, b ) }; };
+    for ( const auto &t : tris )
+        for ( int i = 0; i < 3; ++i ) ++uses[key( t[i], t[( i + 1 ) % 3] )];
+    std::map<int, std::vector<int>> edge;   // the neighbours of a corner along the outline
+    for ( const auto &[e, times] : uses )
+        if ( times == 1 ) edge[e.first].push_back( e.second ), edge[e.second].push_back( e.first );
+    // Four for one, the new corners of the outline on a curve through the old ones.
+    std::map<std::pair<int, int>, int> mids;
+    auto                               mid = [&]( int a, int b )
+    {
+        const auto found = mids.find( key( a, b ) );
+        if ( found != mids.end() ) return found->second;
+        Vector3 p = Vector3Scale( Vector3Add( v[a], v[b] ), 0.5f );
+        if ( uses[key( a, b )] == 1 && edge[a].size() == 2 && edge[b].size() == 2 )
+        {
+            const int before = edge[a][0] == b ? edge[a][1] : edge[a][0], after = edge[b][0] == a ? edge[b][1] : edge[b][0];
+            p = Vector3Subtract( Vector3Scale( p, 9.0f / 8.0f ), Vector3Scale( Vector3Add( v[before], v[after] ), 1.0f / 16.0f ) );
+        }
+        v.push_back( p );
+        return mids[key( a, b )] = static_cast<int>( v.size() ) - 1;
+    };
+    std::vector<std::array<int, 3>>  fine;
+    std::vector<std::pair<int, int>> rim;
+    for ( const auto &t : tris )
+    {
+        const int ab = mid( t[0], t[1] ), bc = mid( t[1], t[2] ), ca = mid( t[2], t[0] );
+        fine.insert( fine.end(), { { t[0], ab, ca }, { ab, t[1], bc }, { ca, bc, t[2] }, { ab, bc, ca } } );
+        for ( int i = 0; i < 3; ++i )
+        {
+            const int a = t[i], b = t[( i + 1 ) % 3], h = mid( a, b );
+            if ( uses[key( a, b )] == 1 ) rim.push_back( { a, h } ), rim.push_back( { h, b } );
+        }
+    }
+    // Hollow like a bowl round the root of the first triangle.
+    const Vector3 root = corners.front();
+    float         reach = 0.01f;
+    for ( const Vector3 &p : v ) reach = std::max( reach, Vector3Distance( p, root ) );
+    for ( Vector3 &p : v )
+    {
+        const float d = Vector3Distance( p, root ) / reach;
+        p = Vector3Add( p, Vector3Scale( n, 0.2f * reach * ( d * d - 0.3f ) ) );
+    }
+    const float   thick = clampf( 0.045f * reach, 0.012f, 0.05f );
+    const Vector3 half = Vector3Scale( n, 0.5f * thick );
+    const Color   c = colour( slot );
+    const size_t  first = m.vertexCount();
+    for ( const auto &t : fine )
+    {
+        m.tri( Vector3Add( v[t[0]], half ), Vector3Add( v[t[1]], half ), Vector3Add( v[t[2]], half ), c, m_spec.m_mat );
+        m.tri( Vector3Subtract( v[t[0]], half ), Vector3Subtract( v[t[2]], half ), Vector3Subtract( v[t[1]], half ), c, m_spec.m_mat );
+    }
+    // The edge is rounded: from the front face over a middle line outside to the back face.
+    std::map<int, Vector3> out;
+    for ( const auto &[a, b] : rim )
+    {
+        const Vector3 o = Vector3Normalize( Vector3CrossProduct( Vector3Subtract( v[b], v[a] ), n ) );
+        for ( int k : { a, b } ) out[k] = Vector3Add( out.count( k ) ? out[k] : Vector3{ 0.0f, 0.0f, 0.0f }, o );
+    }
+    for ( const auto &[a, b] : rim )
+    {
+        const Vector3 oa = Vector3Add( v[a], Vector3Scale( Vector3Normalize( out[a] ), 0.6f * thick ) ),
+                      ob = Vector3Add( v[b], Vector3Scale( Vector3Normalize( out[b] ), 0.6f * thick ) );
+        m.quad( Vector3Add( v[a], half ), oa, ob, Vector3Add( v[b], half ), c, m_spec.m_mat );
+        m.quad( oa, Vector3Subtract( v[a], half ), Vector3Subtract( v[b], half ), ob, c, m_spec.m_mat );
+    }
+    m.smoothNormals( first, 75.0f );
+    if ( slot != HORN ) return;
+    // A palm's points run out in round tines.
+    Vector3 centre{ 0.0f, 0.0f, 0.0f };
+    for ( const Vector3 &p : v ) centre = Vector3Add( centre, Vector3Scale( p, 1.0f / static_cast<float>( v.size() ) ) );
+    for ( const auto &[k, next] : edge )
+    {
+        if ( next.size() != 2 ) continue;
+        const float d = Vector3Distance( v[k], centre );
+        if ( d <= Vector3Distance( v[next[0]], centre ) || d <= Vector3Distance( v[next[1]], centre ) || d < 0.5f * reach ) continue;
+        rod( m, { Joint{ Vector3Lerp( centre, v[k], 0.6f ), 1.1f * thick }, Joint{ v[k], 0.8f * thick },
+                  Joint{ Vector3Lerp( centre, v[k], 1.1f ), 0.35f * thick } },
+             6, slot );
+    }
+}
+
+void Maker::flipper( MeshBuilder &m, Vector3 a, Vector3 b, Vector3 t, Color col ) const
+{
+    const Vector3 foot = Vector3Scale( Vector3Add( a, b ), 0.5f );
+    const float   len = Vector3Distance( foot, t ), root = 0.5f * Vector3Distance( a, b );
+    if ( len < 0.02f ) return;
+    const Vector3 along = Vector3Scale( Vector3Subtract( t, foot ), 1.0f / len );
+    Vector3       n = Vector3Normalize( Vector3CrossProduct( Vector3Subtract( b, a ), along ) );
+    if ( n.y < 0.0f ) n = Vector3Negate( n );
+    Vector3 across = Vector3Normalize( Vector3CrossProduct( n, along ) );
+    if ( across.z > 0.0f ) across = Vector3Negate( across );   // towards the tail
+    // A hind flipper (it runs back from the rump) is a soft lobe, a front one a curved paddle.
+    const bool  hind = along.z < -0.7f;
+    const float wide = ( hind ? 0.24f : 0.2f ) * len, sweep = hind ? 0.0f : 0.22f * len;
+    const float thick = std::max( 0.012f, 0.06f * len );
+    constexpr int Steps = 7, Round = 8;
+    std::vector<std::vector<Vector3>> rings;
+    for ( int k = 0; k <= Steps; ++k )
+    {
+        const float u = static_cast<float>( k ) / Steps;
+        // Narrow at the wrist, broad past the middle, round at the end.
+        const float w = ( root * ( 1.0f - u ) * ( 1.0f - u ) + wide * std::sqrt( std::max( 0.0f, std::sin( PI * ( 0.08f + 0.88f * u ) ) ) ) ) *
+                        ( k == Steps ? 0.5f : 1.0f );
+        const float   h = thick * ( 1.0f - 0.7f * u ) * ( k == Steps ? 0.4f : 1.0f );
+        const Vector3 at = Vector3Add( Vector3Lerp( foot, t, u ), Vector3Scale( across, sweep * u * u ) );
+        std::vector<Vector3> ring;
+        for ( int i = 0; i < Round; ++i )
+        {
+            const float turn = Tau * static_cast<float>( i ) / Round;
+            ring.push_back( Vector3Add( at, Vector3Add( Vector3Scale( across, w * std::cos( turn ) ), Vector3Scale( n, h * std::sin( turn ) ) ) ) );
+        }
+        rings.push_back( std::move( ring ) );
+    }
+    m.loft( rings, col, m_spec.m_mat, 70.0f );
+}
+
+void Maker::muzzle( MeshBuilder &m ) const
+{
+    const float last = static_cast<float>( m_sp.m_body.size() - 1 );
+    const float r = 0.6f * m_sp.m_body.back().m_w;
+    for ( float side : { -1.0f, 1.0f } )
+    {   // Two whisker pads under the nose.
+        const Skin    at = surf( last - 0.3f, 100.0f * side );
+        const Vector3 c = Vector3Subtract( at.m_p, Vector3Scale( at.m_n, 0.35f * r ) );
+        m.ball( c, { 0.75f * r, 0.65f * r, 0.8f * r }, colour( BELLY ), 1 );
+    }
+    const Skin top = surf( last - 0.05f, 0.0f );
+    m.ball( Vector3Add( top.m_p, Vector3{ 0.0f, -0.15f * r, 0.2f * r } ), { 0.5f * r, 0.38f * r, 0.4f * r }, colour( EYE ), 1 );
+}
+
 void Maker::foot( MeshBuilder &m, const Joint &end ) const
 {
-    const int   sides = std::max( 6, m_level.m_legSides );
+    // (a paw close by has points enough for its toes)
+    const int   sides = m_sp.m_foot == FootE::PAW && m_level.m_sides >= 12 ? 16 : std::max( 6, m_level.m_legSides );
     const float r = end.m_r, x = end.m_p.x, z = end.m_p.z, y = std::max( 0.0f, end.m_p.y );
     // Rings from the sole up: half width, half length, how far ahead of the joint, height.
     struct Ring { float w, l, ahead, up; };
@@ -2157,8 +2353,8 @@ void Maker::foot( MeshBuilder &m, const Joint &end ) const
     const std::array<Ring, 4> shape =
         hoof  ? std::array<Ring, 4>{ Ring{ 1.12f, 1.22f, 0.20f, 0.0f }, Ring{ 1.08f, 1.16f, 0.16f, 0.45f },
                                      Ring{ 0.90f, 0.94f, 0.04f, 1.15f }, Ring{ 0.55f, 0.55f, 0.0f, 1.40f } }
-        : paw ? std::array<Ring, 4>{ Ring{ 0.95f, 1.22f, 0.40f, 0.0f }, Ring{ 1.10f, 1.42f, 0.42f, 0.50f },
-                                     Ring{ 0.98f, 1.12f, 0.26f, 1.10f }, Ring{ 0.55f, 0.60f, 0.04f, 1.45f } }
+        : paw ? std::array<Ring, 4>{ Ring{ 1.30f, 1.60f, 0.45f, 0.0f }, Ring{ 1.45f, 1.80f, 0.48f, 0.55f },
+                                     Ring{ 1.20f, 1.40f, 0.28f, 1.15f }, Ring{ 0.92f, 0.95f, 0.0f, 1.85f } }
               : std::array<Ring, 4>{ Ring{ 2.10f, 2.60f, 1.30f, 0.0f }, Ring{ 2.20f, 2.70f, 1.30f, 0.30f },
                                      Ring{ 1.50f, 1.80f, 0.80f, 0.70f }, Ring{ 0.60f, 0.70f, 0.10f, 1.00f } };
     const Color c = colour( hoof ? HOOF : y < m_sp.m_sock || paw ? ( y < m_sp.m_sock ? m_sp.m_sockSlot : LEGS ) : BEAK );
@@ -2169,7 +2365,9 @@ void Maker::foot( MeshBuilder &m, const Joint &end ) const
         for ( int i = 0; i < sides; ++i )
         {
             const float a = Tau * static_cast<float>( i ) / static_cast<float>( sides );
-            ring.push_back( { x + q.w * r * std::sin( a ), y + q.up * r, z + q.ahead * r + q.l * r * std::cos( a ) } );
+            // Three toes hinted at: the front of a paw's two lower rings is scalloped.
+            const float toe = paw && sides == 16 && rings.size() < 2 && std::cos( a ) > 0.3f ? ( i % 2 ? 0.86f : 1.06f ) : 1.0f;
+            ring.push_back( { x + toe * q.w * r * std::sin( a ), y + q.up * r, z + q.ahead * r + toe * q.l * r * std::cos( a ) } );
         }
         rings.push_back( std::move( ring ) );
     }
@@ -2460,17 +2658,20 @@ void birdShape( Vector3 at, Vector3 ahead, Vector3 across, float length, float w
     };
     const Color dark = scaleColor( color, 0.72f ), pale = scaleColor( color, 1.12f ), back = scaleColor( color, 0.9f );
     const float hz = sitting ? 0.32f + 0.08f * peck : 0.38f, hy = sitting ? 0.27f - 0.36f * peck : 0.07f;
-    // The body in one line: tail root, hips, breast, head, face; four points round each.
+    // The body in one line: tail root, hips, breast, head, face; six points round each.
     auto ring = [&]( float a, float u, float w, float h )
-    { return std::array<Vector3, 4>{ p( a, 0, u + h ), p( a, w, u ), p( a, 0, u - h ), p( a, -w, u ) }; };
-    const std::array<std::array<Vector3, 4>, 5> body = { ring( -0.5f, 0.02f, 0.02f, 0.02f ), ring( -0.22f, 0.01f, 0.12f, 0.12f ),
+    {
+        return std::array<Vector3, 6>{ p( a, 0, u + h ),  p( a, 0.87f * w, u + 0.5f * h ),  p( a, 0.87f * w, u - 0.5f * h ),
+                                       p( a, 0, u - h ), p( a, -0.87f * w, u - 0.5f * h ), p( a, -0.87f * w, u + 0.5f * h ) };
+    };
+    const std::array<std::array<Vector3, 6>, 5> body = { ring( -0.5f, 0.02f, 0.02f, 0.02f ), ring( -0.22f, 0.01f, 0.12f, 0.12f ),
                                                          ring( 0.12f, 0.0f, 0.16f, 0.17f ), ring( hz, hy, 0.095f, 0.1f ),
                                                          ring( hz + 0.13f, hy - 0.01f, 0.02f, 0.02f ) };
     for ( size_t k = 0; k + 1 < body.size(); ++k )
-        for ( size_t i = 0; i < 4; ++i )
+        for ( size_t i = 0; i < 6; ++i )
         {
-            const Color c = i == 0 || i == 3 ? ( k == 1 ? back : color ) : pale;
-            quad( body[k][i], body[k + 1][i], body[k + 1][( i + 1 ) % 4], body[k][( i + 1 ) % 4], c );
+            const Color c = i == 0 || i == 5 ? ( k == 1 ? back : color ) : i == 2 || i == 3 ? pale : color;
+            quad( body[k][i], body[k + 1][i], body[k + 1][( i + 1 ) % 6], body[k][( i + 1 ) % 6], c );
         }
     quad( p( hz + 0.12f, -0.03f, hy ), p( hz + 0.12f, 0.03f, hy ), p( hz + 0.23f, 0, hy - 0.03f ), p( hz + 0.23f, 0, hy - 0.03f ),
           Color{ 214, 160, 60, 255 } );
@@ -2509,8 +2710,12 @@ void birdShape( Vector3 at, Vector3 ahead, Vector3 across, float length, float w
         };
         const Vector3 rootCrown = v( root, 0.02f, 0.07f ), wristCrown = v( wrist, 0.11f, 0.05f );
         const Vector3 handCrown = v( hand, 0.0f, 0.02f );
-        quad( v( root, 0.2f ), v( wrist, 0.26f ), wristCrown, rootCrown, color );
-        quad( rootCrown, wristCrown, v( wrist, -0.18f ), v( root, -0.28f ), back );
+        // The arm's edges are bowed: forwards in front, full behind.
+        const Vector3 half = Vector3Add( at, reach( a, 0.27f ) ), halfCrown = v( half, 0.08f, 0.08f );
+        quad( v( root, 0.2f ), v( half, 0.29f, 0.02f ), halfCrown, rootCrown, color );
+        quad( v( half, 0.29f, 0.02f ), v( wrist, 0.26f ), wristCrown, halfCrown, color );
+        quad( rootCrown, halfCrown, v( half, -0.27f ), v( root, -0.28f ), back );
+        quad( halfCrown, wristCrown, v( wrist, -0.18f ), v( half, -0.27f ), back );
         quad( v( wrist, 0.26f ), v( hand, 0.14f ), handCrown, wristCrown, back );
         quad( wristCrown, handCrown, v( hand, -0.21f ), v( wrist, -0.18f ), dark );
         if ( tips == BirdWingE::POINTED )
@@ -2521,7 +2726,11 @@ void birdShape( Vector3 at, Vector3 ahead, Vector3 across, float length, float w
             quad( handCrown, v( tip, -0.14f ), v( tip, -0.24f ), v( hand, -0.21f ), dark );
         }
         else
-            quad( v( hand, 0.14f ), v( tip, 0.0f ), v( tip, -0.17f ), v( hand, -0.21f ), dark );
+        {   // A round end.
+            const Vector3 last = Vector3Add( wrist, reach( b, 0.53f ) );
+            quad( v( hand, 0.14f ), v( last, 0.09f ), v( last, -0.2f ), v( hand, -0.21f ), dark );
+            quad( v( last, 0.09f ), v( tip, 0.0f ), v( tip, -0.11f ), v( last, -0.2f ), dark );
+        }
     }
 }
 
@@ -2537,8 +2746,13 @@ void skyBird( Vector3 at, Vector3 ahead, Vector3 out, float chord, float wing, f
     {
         const Vector3 elbow = p( 0.12f, w * wing * 0.52f, rise * 0.75f ), tip = p( -0.25f, w * wing, rise );
         const Vector3 c = Vector3Scale( ahead, chord );
-        quad( p( 0.4f, 0, 0 ), Vector3Add( elbow, Vector3Scale( c, 0.25f ) ), Vector3Add( elbow, Vector3Scale( c, -0.3f ) ), p( -0.45f, 0, 0 ), color );
-        quad( Vector3Add( elbow, Vector3Scale( c, 0.25f ) ), tip, tip, Vector3Add( elbow, Vector3Scale( c, -0.3f ) ), color );
+        // Three pieces to a wing, its edges bowed and its end round.
+        const Vector3 inner = p( 0.14f, w * wing * 0.27f, rise * 0.42f ), outer = p( -0.04f, w * wing * 0.8f, rise * 0.93f );
+        auto          at2 = [&]( Vector3 o, float fore ) { return Vector3Add( o, Vector3Scale( c, fore ) ); };
+        quad( p( 0.4f, 0, 0 ), at2( inner, 0.3f ), at2( inner, -0.36f ), p( -0.45f, 0, 0 ), color );
+        quad( at2( inner, 0.3f ), at2( elbow, 0.25f ), at2( elbow, -0.3f ), at2( inner, -0.36f ), color );
+        quad( at2( elbow, 0.25f ), at2( outer, 0.17f ), at2( outer, -0.2f ), at2( elbow, -0.3f ), color );
+        quad( at2( outer, 0.17f ), tip, at2( tip, -0.1f ), at2( outer, -0.2f ), color );
     }
 }
 

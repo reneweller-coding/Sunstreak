@@ -19,6 +19,7 @@
 #   paint SLOT S0 S1 TH0 TH1    a zone of another colour: stations S0..S1, degrees from the top TH0..TH1 (180: belly)
 #   sock Y [SLOT]       the legs below Y are of another colour
 #   foot hoof|paw|web|none   what the legs stand on
+#   flippers                               its fins are a seal's: lobes and paddles; a nose and whisker pads
 #   pattern patches|stripes|spots|net|speckles SIZE     painted over the coat in the colour "mark"; plain takes all off
 #   wool R              a rough, woolly coat            mane HEIGHT [HALFWIDTH [FALL]]  hair along the neck; FALL degrees: it hangs down the left
 #   wings S0 S1 TIP SPAN    a bird's wings: folded along the body from S0 back to S1 with TIP behind, spread SPAN each
@@ -2714,6 +2715,7 @@ big
 
 species seal
 water
+flippers
 st -0.95  0.05 -0.95 -0.02 0.05
 st -0.70  0.14 -0.70 -0.10 0.14
 st -0.20  0.32 -0.20 -0.28 0.31

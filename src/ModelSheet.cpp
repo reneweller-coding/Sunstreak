@@ -408,7 +408,7 @@ ModelSheet buildModelSheet( const std::string &name )
             some.push_back( { [one]( MeshBuilder &mb )
                               {
                                   for ( const DataShape &d : dataShapes() )
-                                      if ( d.m_name == one ) buildDataShape( mb, d );
+                                      if ( d.m_name == one ) buildDataShape( mb, d, nullptr, vehicleShape( d ) );
                               },
                               -1.1f + PI } );
         const int cols = std::min( 4, static_cast<int>( some.size() ) );

@@ -143,4 +143,30 @@ void sunshade( MeshBuilder &m, Vector3 base, float r, float h, int panels, Color
     }
 }
 
+void hoodShell( MeshBuilder &m, Vector3 centre, float hx, float ry, float rz, Color col, Mat mat )
+{
+    constexpr int   Along = 8, Across = 6;
+    constexpr float From = 55.0f * DEG2RAD, To = 185.0f * DEG2RAD, Thick = 0.025f;
+    auto            at = [&]( int i, int j, float in )
+    {
+        const float t = From + ( To - From ) * static_cast<float>( i ) / Along;
+        const float u = -1.0f + 2.0f * static_cast<float>( j ) / Across;
+        const float drop = 1.0f - 0.22f * u * u * u * u;   // the sides come down in a curve
+        return Vector3{ centre.x + hx * u, centre.y + ( ry * drop - in ) * std::sin( t ), centre.z + ( rz - in ) * std::cos( t ) };
+    };
+    const size_t first = m.vertexCount();
+    for ( int i = 0; i < Along; ++i )
+        for ( int j = 0; j < Across; ++j )
+        {
+            m.quad( at( i, j, 0.0f ), at( i + 1, j, 0.0f ), at( i + 1, j + 1, 0.0f ), at( i, j + 1, 0.0f ), col, mat );
+            m.quad( at( i, j, Thick ), at( i, j + 1, Thick ), at( i + 1, j + 1, Thick ), at( i + 1, j, Thick ), col, mat );
+        }
+    m.smoothNormals( first, 60.0f );
+    // The frame round its edge.
+    for ( int j = 0; j < Across; ++j )
+        for ( int i : { 0, Along } ) roundRod( m, at( i, j, 0.0f ), at( i, j + 1, 0.0f ), Thick, 6, col, mat, false );
+    for ( int i = 0; i < Along; ++i )
+        for ( int j : { 0, Across } ) roundRod( m, at( i, j, 0.0f ), at( i + 1, j, 0.0f ), Thick, 6, col, mat, false );
+}
+
 }   // namespace sunstreak

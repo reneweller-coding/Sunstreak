@@ -1527,6 +1527,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                     buildRoadsideModel( model, op, col( 5 ), Color{ 0, 0, 0, 0 }, detail );
                 into->append( model, p( 1 ), yaw, 1.0f );
             }
+            else if ( op == "hood" && need( 8 ) )
+                hoodShell( *into, p( 1 ), f( 4 ), f( 5 ), f( 6 ), col( 7 ), mat );
             else if ( op == "tyre" && need( 6 ) )
             {   // tyre x y z r width [SIDES]; with SIDES a plain wheel of so many, for what has a dozen of them
                 const int sides = w.size() > 6 ? static_cast<int>( f( 6 ) ) : 0;
@@ -1746,7 +1748,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                             } );
             }
             else if ( op != "box" && op != "tbox" && op != "cyl" && op != "spire" && op != "tube" && op != "blob" &&
-                      op != "dome" && op != "quad" && op != "tri" && op != "gable" && op != "hip" && op != "fronds" &&
+                      op != "dome" && op != "quad" && op != "hood" && op != "tri" && op != "gable" && op != "hip" && op != "fronds" &&
                       op != "merlons" && op != "windows" && op != "boxwindows" && op != "arch" && op != "hoop" &&
                       op != "halo" && op != "text" && op != "cabfront" && op != "person" && op != "car" &&
                       op != "scooter" && op != "motorbike" && op != "bicycle" && op != "wheel" && op != "busbody" &&
