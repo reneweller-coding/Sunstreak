@@ -1874,11 +1874,11 @@ void Game::drawTitle()
     drawMenu( "",
               { "ENDLESS RUN", "TRAVEL", "DAILY CHALLENGE", "RALLIES", "CHAMPIONSHIP", "CAREER", "TWO PLAYERS", "TRACK LAB",
                 "GARAGE", "PASSPORT", "RECORDS", "SETTINGS", "QUIT" },
-              { tour, travel, daily, format( "%d / %d DONE", done, static_cast<int>( rallies().size() ) ), "", "COURIER",
-                "SPLIT SCREEN", "",
+              { tour, travel, daily, format( "%d / %d DONE", done, static_cast<int>( rallies().size() ) ), "EIGHT RACES",
+                "COURIER", "SPLIT SCREEN", "OWN ROADS",
                 garageValue( GarageE::CAR ), format( "%d / %d COUNTRIES", m_records.countriesSeen(), countryCount() ),
                 "", "", "" },
-              H * 0.3f, 0.84f );
+              H * 0.3f, 0.78f );
 }
 
 void Game::drawResults()
@@ -4157,20 +4157,21 @@ void Game::drawMenu( const char *title, const std::vector<std::string> &items, c
     const float w = ( aside ? GarageMenu : values.empty() ? 460.0f : 720.0f ) * u;
     const float x = aside ? W - w - 24.0f * u : W * 0.5f - w * 0.5f;
     const float mid = x + w * 0.5f;
+    const float head = ( title[0] ? 76.0f : 36.0f ) * u;   // without a title no room for one
     // Long menus scroll: at most as many rows as fit, the selection kept in view.
-    const int   fit = std::max( 4, static_cast<int>( ( H - y - 120.0f * u - below ) / rowH ) );
+    const int   fit = std::max( 4, static_cast<int>( ( H - y - 44.0f * u - head - below ) / rowH ) );
     const int   n = static_cast<int>( items.size() );
     const int   rows = std::min( n, fit );
     const int   first = std::clamp( m_menuIndex - rows / 2, 0, n - rows );
-    const float h = 90.0f * u + rowH * static_cast<float>( rows );
+    const float h = head + 14.0f * u + rowH * static_cast<float>( rows );
     panel( x, y, w, h );
     drawTextFx( title, mid, y + 22.0f * u, 30.0f * u, Accent, AlignE::CENTER, 0.8f );
-    if ( first > 0 ) drawText( "^", mid, y + 56.0f * u, 10.0f * u, Dim, AlignE::CENTER );
+    if ( first > 0 ) drawText( "^", mid, y + head - 20.0f * u, 10.0f * u, Dim, AlignE::CENTER );
     if ( first + rows < n ) drawText( "v", mid, y + h - 18.0f * u, 10.0f * u, Dim, AlignE::CENTER );
     for ( int row = 0; row < rows; ++row )
     {
         const size_t i = static_cast<size_t>( first + row );
-        const float  ry = y + 76.0f * u + rowH * static_cast<float>( row );
+        const float  ry = y + head + rowH * static_cast<float>( row );
         const bool   sel = static_cast<int>( i ) == m_menuIndex;
         if ( sel )
         {
