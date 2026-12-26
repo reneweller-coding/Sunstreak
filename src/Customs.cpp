@@ -345,4 +345,32 @@ MarketSpot marketSpot( const Track &track, const Calendar &calendar, const Place
     return out;
 }
 
+TownMarket townMarket( const Track &track, int stage )
+{
+    const uint64_t h = hash64( track.seed() + 0x70A1ull + static_cast<uint64_t>( stage ) );
+    TownMarket     m;
+    m.m_count = 12 + static_cast<long>( h % 19 );   // 60 to 150 m
+    const long room = std::max( 0L, track.stageSegments( stage ) - m.m_count );
+    m.m_from = track.stageSegment( stage ) + room * ( 25 + static_cast<long>( ( h >> 8 ) % 50 ) ) / 100;
+    m.m_side = ( h >> 20 ) % 2 ? 1.0f : -1.0f;
+    return m;
+}
+
+MarketSpot townMarketSpot( const Track &track, const Calendar &calendar, const PlaceIs &place, long j, float side )
+{
+    MarketSpot out;
+    if ( !calendar.m_on || j < 0 ) return out;
+    const TownMarket m = townMarket( track, track.stageAt( static_cast<double>( j ) * SegmentLength ) );
+    const long       d = j - m.m_from;
+    if ( side != m.m_side || d < 0 || d >= m.m_count ) return out;
+    const MarketLine *line = marketAt( place );
+    if ( !line ) return out;
+    const Moment moment = calendar.at( track, static_cast<double>( m.m_from + m.m_count / 2 ) * SegmentLength );
+    if ( !( line->m_days & ( 1u << moment.m_day ) ) || moment.m_hour < 6.0f || moment.m_hour >= 19.0f ) return out;
+    out.m_line = line;
+    out.m_stall = d % 2 == 0;
+    out.m_index = static_cast<int>( d / 2 );
+    return out;
+}
+
 }   // namespace sunstreak

@@ -7,6 +7,7 @@
 
 #include "Achievements.h"
 #include "Biome.h"
+#include "Career.h"
 #include "Data.h"
 #include "Festival.h"
 #include "Lang.h"
@@ -228,6 +229,11 @@ std::map<std::string, std::string> wanted()
     for ( int division = 0; division < 3; ++division )
         for ( const LeagueRival &r : leagueRivals( division ) )
             for ( const std::string &line : { r.m_about, r.m_before, r.m_won, r.m_lost } ) add( line, "league.txt" );
+    for ( const Goods &g : careerGoods() )
+    {
+        add( g.m_name, "goods.txt" );
+        add( g.m_line, "goods.txt" );
+    }
     // (The 16,000 landmark shapes keep their names: the album and the viewer show them as the data call them.)
     for ( int i = 0; i < PaintCount; ++i ) add( paintName( i ), "paints" );
     for ( int i = 0; i < RimCount; ++i ) add( rimName( i ), "rims" );

@@ -6,7 +6,8 @@
 #       40 km: LEAD in front, behind it the FOLLOW shapes in turn ("car": an everyday car of the place)
 #   market WHERE | DAY,DAY | AWNING STRIPE | STALL, STALL, ... | BUYERS
 #       a village's market day (MON..SUN) from six to seven in the evening: the awnings' colours (RRGGBB), what is sold,
-#       the seller and buyers who stand at a stall
+#       the seller and buyers who stand at a stall. A town holds it too: a row of 60 to 150 m in the parking lane, on one
+#       side of one stretch a stage, their fronts to the pavement (only where that is 3 m wide or more)
 #   school WHERE | TOP, TOP, ... | BOTTOM | CAP | GUARD
 #       what pupils wear on school days from 7 to 9 and 12 to 15; CAP "-" for none; GUARD the crossing guard at a
 #       town's zebra crossings ("-" for none)

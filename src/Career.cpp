@@ -8,7 +8,6 @@
 #include "Data.h"
 #include "Rng.h"
 #include "RoutePlan.h"
-#include "Track.h"
 
 #include <algorithm>
 #include <cmath>
@@ -441,13 +440,19 @@ void careerSpecialPlaces( int special, std::string &from, std::string &to )
     to = s.m_to;
 }
 
-double careerLength( const CareerJob &job )
+TrackParams careerRoad( const CareerJob &job )
 {
     TrackParams params;
     params.m_biome = SceneryWorld;
+    params.m_chainSeas = true;   // (the seas on the way are short stages, as on a planned journey)
     for ( const std::string &key : job.m_path )
         params.m_stages.push_back( static_cast<uint16_t>( std::max( 0, biomeId( key ) ) ) );
-    const Track track( 1, params );
+    return params;
+}
+
+double careerLength( const CareerJob &job )
+{
+    const Track track( 1, careerRoad( job ) );
     double      length = ArriveInto;
     for ( int i = 0; i < job.legs(); ++i ) length += track.stageLength( i );
     return length;

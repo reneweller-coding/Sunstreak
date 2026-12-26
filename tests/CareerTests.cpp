@@ -74,7 +74,7 @@ void careerTests( void ( *check )( bool, const char * ) )
                "without parts the career's vehicle is exactly the game's" );
     }
     {
-        bool good = true, specials = true;
+        bool good = true, specials = true, arrives = true;
         for ( const std::string &home : careerHomes() )
         {
             for ( int reputation : { 0, 300, 1000 } )
@@ -92,11 +92,18 @@ void careerTests( void ( *check )( bool, const char * ) )
                            a[i].m_path.front() == home && a[i].legs() >= 1 &&
                            a[i].legs() <= std::max( 2, careerMaxLegs( careerRank( reputation ) ) ) &&
                            careerKm( a[i] ) > 1.0;
+                for ( size_t i = 0; i < a.size(); ++i )
+                {   // The board's length is the road's, whatever the seed of the drive.
+                    const Track road( 4711 + i, careerRoad( a[i] ) );
+                    arrives = arrives && road.stageAt( careerLength( a[i] ) ) == a[i].legs() &&
+                              road.stageAt( careerLength( a[i] ) - 700.0 ) == a[i].legs() - 1;
+                }
                 CareerJob special;
                 specials = specials && careerSpecial( c, special ) == ( reputation > 0 );
             }
         }
         check( good, "a board is the same twice, begins with a short plain job and keeps to the rank" );
+        check( arrives, "a job ends a little into its destination, whatever the drive's seed" );
         check( specials, "special contracts wait for the second rank" );
         Career c;
         c.m_reputation = 2000;

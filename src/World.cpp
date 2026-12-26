@@ -3982,7 +3982,31 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const long k = std::max( 2L, static_cast<long>( d.m_lampSpacing / SegmentLength + 0.5f ) );
                 return jj % k == ( side > 0 ? 0 : k / 2 );
             };
-            if ( street && !pave.m_crossing && !railed && !models.m_parked.empty() &&
+            // A town's market (data/customs.txt) takes the parking lane for its stalls, where the pavement has room for
+            // the buyers; it leaves the cross streets and their zebras free.
+            MarketSpot townStall;
+            if ( street && pave.m_width >= 3.0f && !railed && rule.m_park == ParkE::NONE &&
+                 !( festivalHere( j ) && !festivalHere( j )->m_stalls.empty() ) && !track.levelNear( sj, 60.0 ) )
+                townStall = townMarketSpot( track, m_calendar, rule.m_is, j, side );
+            if ( townStall.m_line && townStall.m_stall && !pave.m_crossing &&
+                 !pavementAt( track, models, seed, j - 1, side ).m_crossing &&
+                 !pavementAt( track, models, seed, j + 1, side ).m_crossing )
+            {
+                const MarketLine &line = *townStall.m_line;
+                const float       l = side * ( A.m_edge - 0.95f );
+                const Color       keys[3] = { line.m_a, line.m_b, Color{ 255, 224, 160, 255 } };
+                // Their fronts to the pavement, where the buyers stand: the sellers have the kerb behind them.
+                const float   yaw = A.m_heading + ( side > 0.0f ? Tau * 0.5f : 0.0f );
+                const Vector3 spot = Vector3Lerp( at( A, l, 0.0f ), at( B, l, 0.0f ), 0.5f );
+                const size_t  which = static_cast<size_t>( townStall.m_index ) % line.m_stalls.size();
+                for ( const std::string *name : { &line.m_stalls[which], &line.m_buyers } )
+                    if ( const int v = landmarkByName( *name ); v >= 0 )
+                        ( name == &line.m_buyers ? scenery : props )
+                            .append( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( v ) ), spot, yaw, 1.0f, 1.0f,
+                                     keys, &A.m_season );
+                c.m_colliders.push_back( { sj + 2.5, l, 0.9f, true } );
+            }
+            if ( street && !pave.m_crossing && !railed && !townStall.m_line && !models.m_parked.empty() &&
                  hashFloat( seed + 61 + sideKey, static_cast<uint64_t>( j ) ) < 0.3f && !lampAt( j ) &&
                  !lampAt( j + 1 ) && !pavementAt( track, models, seed, j - 1, side ).m_crossing &&
                  !pavementAt( track, models, seed, j + 1, side ).m_crossing )
@@ -4078,7 +4102,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 spot.m_season.m_winter = std::max( { A.m_season.m_winter, 0.85f * landRow( j ).m_snowCover,
                                                      snowAt( j, static_cast<float>( c.m_origin.m_y ) + A.m_center.y ) } );
                 spot.m_pave = street ? landRow( j ).m_pave[side < 0.0f ? 0 : 1] : 0.0f;
-                spot.m_reserved = ( !lifePlans.empty() && lifeReserved( side < 0.0f ? -1 : 1, sj + 2.5, 0.8f ) ) ||
+                spot.m_reserved = townStall.m_line || ( !lifePlans.empty() && lifeReserved( side < 0.0f ? -1 : 1, sj + 2.5, 0.8f ) ) ||
                                   track.levelNear( sj, 60.0 ) != nullptr;
                 // A town's scene stands against the houses; a deep one (a cafe, a stall) reaches to the kerb.
                 for ( const LifePlan &p : lifePlans )

@@ -11,6 +11,7 @@
 #pragma once
 
 #include "Models.h"
+#include "Track.h"
 #include "Where.h"
 
 #include <array>
@@ -259,6 +260,13 @@ void careerSpecialPlaces( int special, std::string &from, std::string &to );
  * @return km
  */
 double careerKm( const CareerJob &job );
+
+/**
+ * @brief The road of a job: its places stage by stage, the seas between them short ones.
+ * @param[in] job  the job
+ * @return the road's parameters, without its length
+ */
+TrackParams careerRoad( const CareerJob &job );
 
 /**
  * @brief The metres driven until the arrival: the legs, and a little into the destination.

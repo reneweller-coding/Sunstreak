@@ -2180,7 +2180,7 @@ void Game::drawRecords()
     drawText( format( "PAINTS %d/%d  RIMS %d/%d  DECALS %d/%d", paints, PaintCount, rims, RimCount, decals,
                       DecalCount ),
               x + 430.0f * u, uy + 6.0f * u, 9.5f * u, Ink );
-    drawText( "CAREER  " + Records::pointsText( m_records.m_points ), x + 430.0f * u, uy + 27.0f * u, 14.0f * u, Gold );
+    drawText( "ALL TOGETHER  " + Records::pointsText( m_records.m_points ), x + 430.0f * u, uy + 27.0f * u, 14.0f * u, Gold );
     drawText( "BACK", W * 0.5f, y + h - 34.0f * u, 14.0f * u, Accent, AlignE::CENTER );
 }
 

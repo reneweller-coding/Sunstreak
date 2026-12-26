@@ -6,6 +6,7 @@
  */
 #include "Game.h"
 
+#include "Lang.h"
 #include "UiCommon.h"
 #include "VectorFont.h"
 #include "WorldMap.h"
@@ -241,6 +242,20 @@ void drawFitted( const std::string &text, float x, float y, float size, float ro
 }
 
 /**
+ * @brief What a list is ordered and jumped through by: the line as it is shown, its umlauts as their plain letters.
+ * @param[in] english  the name
+ * @return the key
+ */
+std::string listKey( const std::string &english )
+{
+    std::string key = lang::text( english );
+    for ( const auto &[umlaut, plain] : { std::pair{ "\xC3\x84", "A" }, std::pair{ "\xC3\x96", "O" },
+                                          std::pair{ "\xC3\x9C", "U" } } )
+        for ( size_t at = key.find( umlaut ); at != std::string::npos; at = key.find( umlaut ) ) key.replace( at, 2, plain );
+    return key;
+}
+
+/**
  * @brief The lines of the planner's lists: the countries with places to choose, or a country's places.
  * @param[in] country  the country opened (empty: the countries)
  * @return names and, for places, which (else MEADOW)
@@ -255,7 +270,10 @@ std::vector<std::pair<std::string, BiomeE>> listLines( const std::string &countr
         else if ( countryOf( b ) == country )
             sorted.emplace( nameOf( b ), b );
     }
-    return { sorted.begin(), sorted.end() };
+    std::vector<std::pair<std::string, BiomeE>> lines( sorted.begin(), sorted.end() );
+    std::sort( lines.begin(), lines.end(),
+               []( const auto &a, const auto &b ) { return listKey( a.first ) < listKey( b.first ); } );
+    return lines;
 }
 
 /**
@@ -484,7 +502,7 @@ void Game::plannerStep( const MenuInput &m )
             // A typed letter goes to the next line that begins with it.
             const char ch = static_cast<char>( std::toupper( c ) );
             for ( int i = 1; i <= count; ++i )
-                if ( const int at = ( p.m_listIndex + i ) % count; lines[static_cast<size_t>( at )].first[0] == ch )
+                if ( const int at = ( p.m_listIndex + i ) % count; listKey( lines[static_cast<size_t>( at )].first )[0] == ch )
                 {
                     p.m_listIndex = at;
                     break;
@@ -495,10 +513,10 @@ void Game::plannerStep( const MenuInput &m )
                          ( padPressed( GAMEPAD_BUTTON_LEFT_TRIGGER_1 ) || IsKeyPressed( KEY_PAGE_UP ) ? 1 : 0 );
         if ( jump != 0 )
         {
-            const char was = lines[static_cast<size_t>( p.m_listIndex )].first[0];
+            const char was = listKey( lines[static_cast<size_t>( p.m_listIndex )].first )[0];
             for ( int i = 1; i < count; ++i )
                 if ( const int at = ( p.m_listIndex + jump * i + count * 2 ) % count;
-                     lines[static_cast<size_t>( at )].first[0] != was )
+                     listKey( lines[static_cast<size_t>( at )].first )[0] != was )
                 {
                     p.m_listIndex = at;
                     break;
@@ -785,7 +803,8 @@ void Game::drawPlanner()
         // What is picked, and what for.
         const float bw = 640.0f * u;
         panel( W * 0.5f - bw * 0.5f, 14.0f * u, bw, 104.0f * u, 215 );
-        drawText( p.m_goalNext ? std::string( "DESTINATION, FROM " ) + nameOf( p.m_request.m_from ) : std::string( "START" ),
+        drawText( p.m_goalNext ? std::string( format( "DESTINATION, FROM %s", lang::text( nameOf( p.m_request.m_from ) ).c_str() ) )
+                               : std::string( "PICK THE START" ),
                   W * 0.5f, 26.0f * u, 14.0f * u, Accent, AlignE::CENTER );
         drawFitted( nameOf( p.m_snap ), W * 0.5f, 50.0f * u, 28.0f * u, bw - 40.0f * u, Ink, AlignE::CENTER );
         std::string where = countryOf( p.m_snap );
@@ -856,8 +875,9 @@ void Game::drawProposals()
         drawText( StyleNames[s], mid, boxY + 14.0f * u, 22.0f * u, styleColour( s ), AlignE::CENTER );
         drawFitted( format( "%d PLACES  %d KM", static_cast<int>( plan.m_places.size() ), static_cast<int>( plan.m_km ) ), mid,
                     boxY + 46.0f * u, 15.0f * u, room, Ink, AlignE::CENTER );
-        drawFitted( format( "%d %s  %d %s", plan.m_countries, plan.m_countries == 1 ? "COUNTRY" : "COUNTRIES", plan.m_seas,
-                            plan.m_seas == 1 ? "SEA" : "SEAS" ),
+        drawFitted( format( "%d %s  %d %s", plan.m_countries,
+                            lang::text( plan.m_countries == 1 ? "COUNTRY" : "COUNTRIES" ).c_str(), plan.m_seas,
+                            lang::text( plan.m_seas == 1 ? "SEA" : "SEAS" ).c_str() ),
                     mid, boxY + 70.0f * u, 14.0f * u, room, Dim, AlignE::CENTER );
         // Three highlights: the most remarkable places between the ends, named in the order they come.
         std::vector<std::pair<float, size_t>> best;
@@ -939,7 +959,7 @@ void Game::plannedStage( int stage )
             ++passed;
     m_planner.m_passed = passed;
     if ( passed < static_cast<int>( way.size() ) )
-        popup( format( "NEXT: %s", nameOf( way[static_cast<size_t>( passed )] ) ),
+        popup( format( "NEXT: %s", lang::text( nameOf( way[static_cast<size_t>( passed )] ) ).c_str() ),
                format( "PLACE %d OF %d", passed + 1, static_cast<int>( way.size() ) ), Accent, 0.9f, 3.4f, true );
 }
 
@@ -1045,10 +1065,11 @@ void Game::drawPlannedResults()
     panel( left, 16.0f * u, W - 48.0f * u, 92.0f * u, 215 );
     drawFitted( std::string( nameOf( m_planner.m_driven.m_from ) ) + "  -  " + nameOf( m_planner.m_driven.m_to ), W * 0.5f,
                 30.0f * u, 30.0f * u, W - 80.0f * u, Gold, AlignE::CENTER );
-    drawFitted( format( "TIME %s      %d KM ON THE MAP      %d COUNTRIES", clockText( m_raceTime ).c_str(),
-                        static_cast<int>( way.m_km ), way.m_countries ) +
+    drawFitted( format( "TIME %s      %d KM ON THE MAP      %d %s", clockText( m_raceTime ).c_str(),
+                        static_cast<int>( way.m_km ), way.m_countries,
+                        lang::text( way.m_countries == 1 ? "COUNTRY" : "COUNTRIES" ).c_str() ) +
                     ( m_newRecord ? "      NEW JOURNEY RECORD"
-                                  : m_planner.m_best > 0.0 ? "      BEST " + clockText( static_cast<float>( m_planner.m_best ) )
+                                  : m_planner.m_best > 0.0 ? "      " + std::string( format( "BEST %s", clockText( static_cast<float>( m_planner.m_best ) ).c_str() ) )
                                                            : std::string() ),
                 W * 0.5f, 76.0f * u, 16.0f * u, W - 80.0f * u, Ink, AlignE::CENTER );
     const Rectangle box{ left, 120.0f * u, width, H * 0.46f };

@@ -36,6 +36,21 @@ void setFind( LaunchOptions &o, std::string what )
         o.m_pack = "any:400";   // any club of the place, 400 m ahead
         return;
     }
+    if ( what.rfind( "market", 0 ) == 0 )
+    {
+        // market[:METRES]: that far before the first town market (else 40)
+        const size_t colon = what.find( ':' );
+        o.m_find = 33;
+        o.m_findBefore = colon == std::string::npos ? 40.0f : static_cast<float>( std::atof( what.c_str() + colon + 1 ) );
+        return;
+    }
+    if ( what.rfind( "plough", 0 ) == 0 )
+    {
+        // plough[:METRES|:oncoming]: a snow plough comes at the start, this far ahead (else 60)
+        const size_t colon = what.find( ':' );
+        o.m_plough = colon == std::string::npos ? "ahead" : what.substr( colon + 1 );
+        return;
+    }
     if ( what.rfind( "roadworks", 0 ) == 0 )
     {
         // roadworks[:METRES]: start that far before the first road work (else 130)
@@ -394,6 +409,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_soundTest = next();
             if ( o.m_soundTest != "list" ) o.m_soundTestFile = next();
         }
+        else if ( a == "--shelf-sheet" )
+            o.m_shelfSheet = std::atoi( next().c_str() );
         else if ( a == "--pack" )
             o.m_pack = next();
         else if ( a == "--find" )

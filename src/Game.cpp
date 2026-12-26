@@ -233,6 +233,12 @@ void Game::init()
         endless.m_seed = m_options.m_seed ? ( ( m_options.m_seed & 0x1FFFFFFFull ) | 1ull ) : randomSeed();
         endless.m_params = endlessParams();
         startTrack( endless, ModeE::ENDLESS );
+        if ( m_options.m_shelfSheet > 0 )
+        {   // Testing: the souvenir shelf straight away.
+            m_state = StateE::PASSPORT;
+            m_passportPage = static_cast<int>( PassportE::SOUVENIRS );
+            m_passportSheet = m_options.m_shelfSheet - 1;
+        }
     }
     else
     {
@@ -269,6 +275,7 @@ void Game::init()
                                                : m_options.m_screen == "awards"  ? PassportE::AWARDS
                                                : m_options.m_screen == "shelf"   ? PassportE::SOUVENIRS
                                                                                  : PassportE::POSTCARDS );
+            if ( m_options.m_shelfSheet > 0 ) m_passportSheet = m_options.m_shelfSheet - 1;
         }
         if ( m_options.m_screen == "code" )
         {
@@ -1754,6 +1761,21 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
         if ( !foundMark ) std::fprintf( stderr, "--find: no landmark %s at this place\n", m_options.m_findName.c_str() );
         m_options.m_find = 0;
     }
+    if ( m_options.m_find == 33 )
+    {
+        // Testing: start before the first town market (SUNSTREAK_WHEN names a day and an hour of it).
+        Track probe( setup.m_seed, params, m_options.m_startBiome );
+        for ( int st = 0; st < 40; ++st )
+        {
+            probe.generateTo( probe.stageStart( st + 1 ) + 300.0 );
+            const BiomeDef &d = biomeDef( probe.stageBiome( st ) );
+            const double    at = static_cast<double>( townMarket( probe, st ).m_from ) * SegmentLength;
+            if ( !d.m_town || !marketAt( placeIs( probe.stageBiome( st ) ) ) || at < params.m_startLine + 100.0 ) continue;
+            startS = at - static_cast<double>( m_options.m_findBefore );
+            break;
+        }
+        m_options.m_find = 0;
+    }
     if ( m_options.m_find >= 30 )
     {
         // Testing: start before the first speed bump, ford or opening bridge (every stage gets those of its place).
@@ -2318,6 +2340,14 @@ void Game::frame( float dt )
                                    how == "ride" );
                 m_options.m_pack.clear();
             }
+            if ( !m_options.m_plough.empty() )
+            {
+                // Testing: --find plough[:METRES|:oncoming].
+                const bool   oncoming = m_options.m_plough == "oncoming";
+                const double ahead = std::atof( m_options.m_plough.c_str() );
+                m_traffic.ploughNow( ahead > 0.0 ? ahead : oncoming ? 220.0 : 60.0, oncoming );
+                m_options.m_plough.clear();
+            }
         }
         simulate( dt, m_options.m_autopilot );
         break;
@@ -2762,6 +2792,10 @@ void Game::simulate( float dt, bool autopilotOn )
     m_car.m_rain = env.m_rain;
     // Slush where it snows: less grip.
     m_car.m_weatherGrip *= 1.0f - 0.12f * smoothstepf( 0.05f, 0.4f, env.m_snow );
+    // Behind a plough the lane is only wet.
+    const float cleared =
+        env.m_snow > 0.05f ? clearedAt( m_traffic.m_cleared, *m_track, m_car.m_s, m_car.m_x ) : 0.0f;
+    m_car.m_weatherGrip = lerpf( m_car.m_weatherGrip, std::max( m_car.m_weatherGrip, ClearedGrip ), cleared );
     Rng &r = m_particles.m_rng;
     if ( env.m_lightning > 0.05f && r.uniform() < dt * 0.12f * env.m_lightning )
     {
@@ -4367,6 +4401,9 @@ void Game::emitParticles( float dt )
         }
     }
     const float slushy = smoothstepf( 0.05f, 0.4f, env.m_snow );
+    // (The player's own wheels throw water, not slush, on a cleared lane.)
+    const float inClear =
+        slushy > 0.0f ? clearedAt( m_traffic.m_cleared, *m_track, m_car.m_s, m_car.m_x ) : 0.0f;
     if ( ( env.m_rain > 0.4f || slushy > 0.3f || m_car.m_aquaplane > 0.0f ) && m_car.m_speed > 15.0f &&
          !m_car.m_airborne )
     {
@@ -4383,7 +4420,7 @@ void Game::emitParticles( float dt )
             p.m_maxLife = r.range( 0.5f, 0.8f );
             p.m_size = 0.45f;
             p.m_grow = 4.0f;
-            p.m_color = slushy > env.m_rain ? Color{ 168, 162, 150, 110 } : Color{ 196, 202, 212, 70 };
+            p.m_color = slushy > env.m_rain && inClear < 0.5f ? Color{ 168, 162, 150, 110 } : Color{ 196, 202, 212, 70 };
             p.m_drag = 2.0f;
             m_particles.emit( p );
         }
@@ -4471,6 +4508,30 @@ void Game::emitParticles( float dt )
                     p.m_color = Color{ 130, 130, 136, 70 };
                     m_particles.emit( p );
                 }
+            // The snow a plough's blade turns over, low and outwards, away from the other lanes.
+            if ( c.m_plough == 2 && c.m_speed > 4.0f && c.m_state == WreckE::DRIVES && env.m_snow > 0.05f &&
+                 std::abs( c.m_s - m_car.m_s ) < 250.0 )
+            {
+                const Pose    cp = roadPose( track, c.m_s, c.m_x, c.m_yaw );
+                const float   out = ( c.m_x < 0.0f ? -1.0f : 1.0f ) * ( c.m_oncoming ? -1.0f : 1.0f );   // in its own x
+                const Vector3 side = Vector3Normalize( Vector3CrossProduct( cp.m_forward, cp.m_up ) );
+                for ( int i = emitCount( 3.0f * c.m_speed, dt, r ); i > 0; --i )
+                {
+                    Particle p;
+                    p.m_pos = poseLocal( cp, out * c.m_width * r.range( 0.45f, 0.6f ), r.range( 0.15f, 0.5f ),
+                                         c.m_length * 0.5f );
+                    p.m_vel = Vector3Add( Vector3Scale( cp.m_forward, c.m_speed * 0.6f ),
+                                          Vector3Scale( side, out * r.range( 1.5f, 3.5f ) ) );
+                    p.m_vel.y += r.range( 0.4f, 1.4f );
+                    p.m_maxLife = r.range( 0.45f, 0.75f );
+                    p.m_size = 0.16f;
+                    p.m_grow = 0.9f;
+                    p.m_color = Color{ 236, 240, 250, 150 };
+                    p.m_gravity = 4.0f;
+                    p.m_drag = 1.0f;
+                    m_particles.emit( p );
+                }
+            }
             if ( c.m_animal || c.m_swim || c.m_lift > 0.5f || c.m_speed < 10.0f || c.m_state != WreckE::DRIVES ) continue;
             const double away = c.m_s - m_car.m_s;
             if ( away < -40.0 || away > 160.0 ) continue;
