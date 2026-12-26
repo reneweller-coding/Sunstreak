@@ -43,6 +43,7 @@
 #include "PlaceSounds.h"
 #include "PlateDraw.h"
 #include "RegionDump.h"
+#include "RouteTests.h"
 #include "Police.h"
 #include "Race.h"
 #include "Records.h"
@@ -8885,6 +8886,7 @@ int main( int argc, char **argv )
     }
     motorcycleTests();
     packTests();
+    routePlanTests( check );
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }
