@@ -709,6 +709,7 @@ struct PropRule
     bool      m_pastel = false;    ///< colour one changes per object (painted rows of houses)
     int16_t   m_variant = -1;      ///< one of the kind's variants (-1: any)
     uint8_t   m_perStage = 0;      ///< placed this many times per stage at fixed spots instead of by chance (landmarks)
+    float     m_goal = 0.0f;       ///< > 0: once a stage, so many metres before its end (the word "goal")
     bool      m_soft = false;      ///< nothing to crash into (litter)
     float     m_radius = 0.0f;     ///< a collision radius of its own (0: the kind's; roadside stands)
     uint8_t   m_seasons = 0;       ///< the seasons it stands in: 1 spring, 2 summer, 4 autumn, 8 winter (0: all year)
@@ -798,6 +799,8 @@ struct Environment
     float m_planetAzimuth;       ///< its direction (degrees)
     Color m_planetColor;         ///< its colour
     float m_dust;                ///< 0..1 blowing sand (a sandstorm)
+    float m_halo = 0.0f;         ///< 0..1 a ring round the low sun with a sun dog either side
+    float m_drift = 0.0f;        ///< 0..1 snow driven low across the ground
     float m_underwater = 0.0f;   ///< 0..1 in a glass tunnel on the sea floor (light shafts, bubbles)
     float m_leaves = 0.0f;       ///< 0..1 autumn leaves falling
     float m_petals = 0.0f;       ///< 0..1 blossom petals drifting

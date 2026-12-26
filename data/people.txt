@@ -1958,3 +1958,8 @@ outfit country:ISLE OF MAN | everyday | 8 | f | shirt skirt | - | bag:0.4 | top=
 # --- Legends far
 outfit place:PANLONG | traditional | 30 | m | coat trousers | cap:0.7 | - | top=2A2A30,3A3A44,4A3A2A bottom=2A2A30,3A3A44 head=2A2A30,4A4A50
 outfit place:PANLONG | traditional | 35 | f | longdress | fez:0.6 headscarf:0.4 | - | top=A8282A,C8302A,8A2A4A accent=E8E4D8,C8A030 head=B8303A,A8282A,E8E4D8
+# Antarctica: nobody's country, station people only.
+outfit country:ANTARCTICA | everyday | 60 | any | coat trousers | beanie:0.9 | - | top=D0301E,E86A10,D0301E,2A5A9A,E8B020 bottom=1E1E24,2A3040 accent=1E1E24,8A2A2A head=1E1E24,D0301E,2A5A9A
+outfit country:ANTARCTICA | everyday | 40 | any | jacket trousers | beanie:0.9 | backpack:0.4 | top=D0301E,E86A10,2A5A9A,E8B020 bottom=1E1E24,2A3040 accent=1E1E24 head=1E1E24,E86A10
+skin country:ANTARCTICA | F2CFAE EAC09C D2A07C C8936E 8A5A3C 6A4028
+hair country:ANTARCTICA | 16120F 2A2018 4A3420 8A6A3A C8A860

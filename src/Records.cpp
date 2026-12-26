@@ -694,7 +694,8 @@ const Records::Counted &Records::counted() const
     {
         if ( !m_seen.test( static_cast<size_t>( i ) ) ) continue;
         GeoPoint where;
-        if ( placeLocation( static_cast<BiomeE>( i ), where ) )
+        // (Round the Pole is no way round the world.)
+        if ( placeLocation( static_cast<BiomeE>( i ), where ) && where.m_lat > -60.0f )
             sectors.set( static_cast<size_t>( longitudeSector( where.m_lon ) ) );
         if ( const char *c = shownCountry( biomeDef( static_cast<BiomeE>( i ) ) ) ) countries.insert( c );
     }

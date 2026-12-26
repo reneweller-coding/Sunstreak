@@ -575,6 +575,10 @@ void Renderer::render( const SceneInput &in, const CameraView &cam, float render
             d.x += ( 13.0f + 4.0f * std::sin( in.m_time * 0.7f + static_cast<float>( i ) * 0.3f ) ) * in.m_dt;
             d.y += std::sin( in.m_time * 2.1f + static_cast<float>( i ) ) * 0.8f * in.m_dt;
         }
+        else if ( in.m_env.m_drift > 0.02f )
+        {
+            d.x += ( 17.0f + 5.0f * std::sin( in.m_time * 0.9f + static_cast<float>( i ) * 0.3f ) ) * in.m_dt;
+        }
         else if ( in.m_env.m_snow > in.m_env.m_rain )
         {
             d.y -= 1.6f * in.m_dt;
@@ -1046,6 +1050,7 @@ void Renderer::drawSky( const SceneInput &in, const CameraView &cam )
     const float d = static_cast<float>( ViewDistance );
     setF( s, "horizonDrop", std::atan( ( Bend * d * d + 3.0f ) / d ) );
     setF( s, "aurora", e.m_aurora );
+    setF( s, "halo", e.m_halo );
     setF( s, "rainbow", e.m_rainbow );
     setF( s, "eclipse", e.m_eclipse );
     const float pe = e.m_planetElevation * DEG2RAD, pa = e.m_planetAzimuth * DEG2RAD;
@@ -2142,6 +2147,25 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
                 billboard( p, 0.07f, Color{ 245, 248, 255, 210 } );
             else
                 ribbon( p, Vector3Subtract( p, Vector3Scale( rel, 0.03f ) ), 0.025f, Color{ 190, 200, 220, 110 } );
+        }
+        rlEnd();
+        rlDrawRenderBatchActive();
+    }
+    if ( e.m_drift > 0.02f && e.m_underwater <= 0.3f )
+    {
+        // Snow driven across the ground in thin streamers, ankle high: the track and what is on it stay in sight.
+        setF( s, "intensity", 1.15f );
+        setF( s, "roundSprite", 0.0f );
+        rlBegin( RL_QUADS );
+        const int     n = static_cast<int>( static_cast<float>( m_drops.size() ) * 0.6f * e.m_drift );
+        const Vector3 blow = Vector3Subtract( Vector3{ 19.0f, 0.0f, 0.0f }, m_camVel );
+        for ( int i = 0; i < n; ++i )
+        {
+            const Vector3 &d = m_drops[static_cast<size_t>( i )];
+            if ( std::abs( d.x ) < 3.0f && std::abs( d.z ) < 4.0f ) continue;
+            const Vector3  p{ d.x, -2.05f + 0.09f * static_cast<float>( i % 9 ), d.z };
+            ribbon( p, Vector3Subtract( p, Vector3Scale( blow, 0.08f ) ), 0.03f + 0.012f * static_cast<float>( i % 4 ),
+                    Color{ 214, 230, 255, 165 } );
         }
         rlEnd();
         rlDrawRenderBatchActive();

@@ -187,6 +187,20 @@ void boundChunk( BakedChunk &c );
 long landmarkSpot( uint64_t seed, size_t rule, int k, int of, long stage, long segments, bool &right );
 
 /**
+ * @brief Where a prop rule's spot lies in a stage: landmarkSpot(), or for a "goal" the finale before the stage's end (and
+ *        before the quay where a crossing takes the end).
+ * @param[in]  track  the track
+ * @param[in]  pr     the rule
+ * @param[in]  rule   its index in its biome
+ * @param[in]  k      which of the rule's spots
+ * @param[in]  stage  the stage
+ * @param[in]  seed   the track's seed
+ * @param[out] right  whether it stands on the right (before the water decides)
+ * @return the segment within the stage
+ */
+long propSpot( const Track &track, const PropRule &pr, size_t rule, int k, long stage, uint64_t seed, bool &right );
+
+/**
  * @brief Whether a segment lies in a village: one stretch of 250 to 550 m in roughly every other 800 m of the country.
  * @param[in] seed  the track's seed
  * @param[in] j     the segment

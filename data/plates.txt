@@ -1779,3 +1779,5 @@ plate country:ISLE OF MAN | AMN_999_A:8 AMN_99_A:2 M\AN_999:1 999_M\AN:1 | long 
 plate country:ISLE OF MAN | AMN_999_A:8 AMN_99_A:2 | long | face F2F2EC rear F7C800 ink 141414 | band left CF142B GBM; emboss | share 30
 plate country:ISLE OF MAN | AMN/999_A | small | face F7C800 ink 141414 | emboss | for two-wheeler
 visitors country:ISLE OF MAN | ENGLAND:9 NORTHERN IRELAND:3 IRELAND:3 SCOTLAND:3 GERMANY:2
+# Antarctica: nobody's country, station people only.
+plate country:ANTARCTICA | 999 | long | face F2F2EC ink 141414 rim C8102E | emboss

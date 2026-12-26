@@ -45,6 +45,7 @@
 #include "People.h"
 #include "Phrases.h"
 #include "PlaceSounds.h"
+#include "PisteFleet.h"
 #include "PlateDraw.h"
 #include "Lang.h"
 #include "LangTest.h"
@@ -1308,6 +1309,24 @@ static void pisteTests()
         check( !stageCamera( track, 0, at, limit, mph ) && !stageToll( track, 0, at ), "no camera, no toll on a piste" );
     }
     check( places == 9, "the nine places of Antarctica are pistes" );
+    {   // "goal": the finale, once, so far before the stage's end.
+        TrackParams params;
+        params.m_biome = biomeId( "SOUTH_POLE" );
+        const Track track( 3, params );
+        PropRule    finale{};
+        finale.m_perStage = 1;
+        finale.m_goal = 250.0f;
+        bool       right = false;
+        const long at = propSpot( track, finale, 0, 0, 0, 3, right );
+        check( at == track.stageSegments( 0 ) - 1 - 50, "a goal stands 250 m before the stage's end" );
+    }
+    for ( const IceSpec &ice : pisteVehicles() )
+    {
+        MeshBuilder near;
+        ice.m_spec.m_build( near, CarDetailE::NEAR );
+        check( near.triangleCount() > 200 && near.triangleCount() < 9000, "a vehicle of the ice builds, within its triangles" );
+        check( ice.m_spec.m_width <= 2.75f, "and fits its lane" );
+    }
 }
 
 /**
@@ -6404,7 +6423,7 @@ int main( int argc, char **argv )
             for ( const SignaturePick &p : signatureMix( place ) ) sum += p.m_share;
             if ( d.m_park == ParkE::NONE )
             {
-                others = others && d.m_roam.empty() && !d.m_parkName;
+                others = others && ( d.m_piste || d.m_roam.empty() ) && !d.m_parkName;
                 continue;
             }
             ++parks;

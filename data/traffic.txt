@@ -407,3 +407,6 @@ mix place:STUART_HIGHWAY | - | - | two 2 tourer:50 adventure:50
 # --- Legends sea
 # On the ice no lorries and nothing on two wheels.
 mix place:HIIUMAA_ICE_ROAD | - | - | trucks 0 | two 0
+
+# Antarctica: nobody's country, station people only.
+mix country:ANTARCTICA | suv:50 pickup:30 van:20 | red:40 yellow:30 white:30 | two 0

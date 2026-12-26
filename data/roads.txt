@@ -1028,3 +1028,10 @@ portal ARCH | ISLE OF MAN
 # --- Legends far
 width 2.5 | place:CANON_DEL_PATO
 width 3.0 | place:KELOK_44
+
+# Antarctica: nobody's country, station people only.
+quality 1.0 | ANTARCTICA
+waters 1 | ANTARCTICA
+plastic 1 | ANTARCTICA
+pollution 1 | ANTARCTICA
+rail BEAM | ANTARCTICA

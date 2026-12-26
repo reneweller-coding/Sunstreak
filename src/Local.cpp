@@ -830,7 +830,7 @@ void applyRoadCustoms( std::vector<BiomeDef> &table )
     for ( BiomeDef &d : table )
     {
         const bool neon = d.m_surface.m_lineGlow > 0.0f;
-        if ( !d.m_country || d.m_underwater || neon )
+        if ( !d.m_country || d.m_underwater || d.m_piste || neon )
         {
             d.m_gravel = std::max( 0.0f, d.m_gravel );
             continue;
@@ -893,7 +893,7 @@ void applyRoadside( std::vector<BiomeDef> &table )
     for ( size_t i = 0; i < table.size(); ++i )
     {
         BiomeDef &d = table[i];
-        if ( !d.m_country || d.m_underwater ) continue;
+        if ( !d.m_country || d.m_underwater || d.m_piste ) continue;
         const auto it = all.find( biomeKeyAt( i ) );
         if ( it == all.end() ) continue;
         const PlaceRoadside &r = it->second;

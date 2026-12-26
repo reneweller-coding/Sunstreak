@@ -1132,6 +1132,34 @@ void nature( SoundE sound, Score &s )
         }
         break;
     }
+    case SoundE::SKUA:
+    {
+        // Short harsh calls, lower than a gull's.
+        p.m_length = s.any( 2.5f, 3.5f );
+        float       at = s.any( 0.0f, 0.6f );
+        const float f = s.any( 520.0f, 680.0f );
+        for ( int k = 4 + s.of( 4 ); k > 0; --k )
+        {
+            const float dur = s.any( 0.1f, 0.18f );
+            PlaceNote   n = cry( at, dur, f, f * 1.15f, f * 0.8f, 1200.0f, 2600.0f, 0.6f );
+            n.m_q = 2.0f;
+            n.m_low = 4500.0f;
+            p.add( n );
+            at += dur + s.any( 0.05f, 0.14f );
+        }
+        break;
+    }
+    case SoundE::GENERATOR:
+    {
+        // Slow even thumps of a diesel, far off.
+        p.m_length = 5.0f;
+        for ( int k = 0; k < 40; ++k )
+        {
+            const float at = 0.12f * static_cast<float>( k );
+            p.add( s.noise( at, 0.09f, 95.0f, 80.0f, 6.0f, k % 2 ? 0.6f : 0.9f, 0.008f, 0.06f ) );
+        }
+        break;
+    }
     case SoundE::DESERT_WIND:
     {
         // A moan that rises and falls, with sand hissing.

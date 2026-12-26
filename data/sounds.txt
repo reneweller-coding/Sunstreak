@@ -720,3 +720,8 @@ ship_horn      | place:EKSTROM_ICE_SHELF | coast | any | 0.06 | 0.45 | 900
 desert_wind    | place:DRY_VALLEYS | any | any | 0.60 | 0.45 | 350
 desert_wind    | place:SOUTH_POLE | any | any | 0.50 | 0.40 | 350
 desert_wind    | place:ROSS_ISLAND | any | any | 0.30 | 0.35 | 300
+
+# Antarctica: nobody's country, station people only.
+desert_wind    | country:ANTARCTICA | any        | any           | 1.20 | 0.70 | 600
+skua           | country:ANTARCTICA | coast      | dawn,day,dusk | 0.50 | 0.55 | 350
+generator      | country:ANTARCTICA | any        | any           | 0.25 | 0.45 | 220

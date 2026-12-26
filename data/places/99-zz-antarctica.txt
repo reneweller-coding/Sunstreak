@@ -148,8 +148,10 @@ place EKSTROM_ICE_SHELF | EKSTROM ICE SHELF | ANTARCTICA | ARCTIC | QUEEN MAUD L
     landmark AN_E_CARGO 7 12
     landmark AN_E_AIRCHEM 14 30
     landmark AN_E_WINDTURBINE 18 40
-    landmark AN_E_EMPERORS 40 60
-    landmark AN_E_EMPERORS 70 110
+    landmark AN_E_EMPERORS 14 26
+    once 3
+    landmark AN_E_EMPERORS 34 60
+    roam emperor 3 8 14 60 walk 1
     landmark AN_E_CARGO 30 60
 
 place QUEEN_MAUD_LAND | QUEEN MAUD LAND | ANTARCTICA | ALPINE | QUEEN MAUD LAND
@@ -258,8 +260,7 @@ place SOUTH_POLE | SOUTH POLE TRAVERSE | ANTARCTICA | ARCTIC | 90 DEGREES SOUTH
     drive 2 0.15 0.95 1
     bends 0.25 0.2 0.05
     legend A LINE OF FLAGS TO THE BOTTOM OF THE WORLD
-    landmark AN_SOUTH_POLE 9 12
-    once 1
+    goal AN_SOUTH_POLE 9 12 250
     landmark AN_TELESCOPE 28 55
     once 1
     landmark AN_SKI_PLANE 24 40

@@ -524,7 +524,7 @@ shape AN_WIND_TURBINES
 
 shape AN_DIVE_HUT
     # A small red hut on runners over a hole in the sea ice, divers' bottles by the door.
-    busbody 0 1.45 0 1.4 1.15 2.2 C8301E F0EEE6
+    roundbox 0 1.45 0 1.4 1.15 2.2 C8301E F0EEE6
     tube 1.1 0.15 -2.4 1.1 0.15 2.4 0.12 5 6A4A2A
     tube -1.1 0.15 -2.4 -1.1 0.15 2.4 0.12 5 6A4A2A
     box 1.42 1.2 0.6 0.03 0.85 0.45 3A2420
@@ -655,7 +655,7 @@ shape AN_SOUTH_POLE
     text 4.16 1.55 12.1 0.28 F4F4F0 NORTH
     tri 4.1 1.85 11.3 4.1 1.25 11.3 4.1 1.55 10.94 E0A020
     tri 4.1 1.25 11.3 4.1 1.85 11.3 4.1 1.55 10.94 E0A020
-    busbody -19 7.5 -16 5 3.2 14 3A4A66 8A96AA
+    roundbox -19 7.5 -16 5 3.2 14 3A4A66 8A96AA
     repeat 5 0 0 6.25
     cyl -15.5 0 -28.5 0.35 0.35 4.2 8 9AA2B0
     repeat 5 0 0 6.25
@@ -663,7 +663,7 @@ shape AN_SOUTH_POLE
     repeat 11 0 0 2.27
     box -13.98 8.2 -27.9 0.03 0.5 0.55 E8C868 lit
     box -13.99 6.6 -16 0.03 0.12 14 8A96AA
-    busbody -19 7.5 15 5 3.2 14 3A4A66 8A96AA
+    roundbox -19 7.5 15 5 3.2 14 3A4A66 8A96AA
     repeat 5 0 0 6.25
     cyl -15.5 0 2.5 0.35 0.35 4.2 8 9AA2B0
     repeat 5 0 0 6.25
@@ -685,7 +685,7 @@ shape AN_TELESCOPE
     # The great dish of the telescope on its mount, a low hut beside it.
     box 0 2 0 3.2 2 3.2 D8DCE2
     cyl 0 4 0 1.6 1.2 2.4 10 9AA2B0
-    busbody -8 1.6 6 2.6 1.5 4 4A5A74 D8DCE2
+    roundbox -8 1.6 6 2.6 1.5 4 4A5A74 D8DCE2
     repeat 4 0 0 1.6
     box -5.38 1.8 3.6 0.03 0.4 0.4 E8C868 lit
     quad 1.25 8.72 0 3.49 7.49 0 3.36 7.6 0.96 1.24 8.73 0.1 E8ECF2
@@ -813,7 +813,7 @@ shape AN_TRACTOR_TRAIN
     tube -1.1 0.14 -10.4 -1.1 0.14 -4.6 0.12 5 6A6E78
     tube 1.1 0.14 -10.4 1.1 0.14 -4.6 0.12 5 6A6E78
     box 0 0.42 -7.5 1.3 0.1 2.9 7A5A38
-    busbody 0 1.75 -7.5 1.2 1.2 2.6 2A5AA8 F0EEE6
+    roundbox 0 1.75 -7.5 1.2 1.2 2.6 2A5AA8 F0EEE6
     box 1.19 1.9 -8.4 0.02 0.3 0.4 E8C868 lit
     box 1.19 1.9 -6.6 0.02 0.3 0.4 E8C868 lit
     tube 0 0 -10.2 0 4.2 -10.2 0.04 4 A88A50

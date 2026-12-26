@@ -1424,7 +1424,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                                 { head ? x0 : x1, y1, at.z }, lamp, Mat{ 0.7f, 0.3f } );
                 }
             }
-            else if ( ( op == "busbody" || op == "bonnet" ) && need( 8 ) )
+            else if ( ( op == "busbody" || op == "roundbox" || op == "bonnet" ) && need( 8 ) )
             {   // busbody x y z hw hh hd COLOUR [ROOF]: a rounded body; bonnet x y z hw hh hd COLOUR: a rounded nose
                 const CarDetailE detail = scenery ? CarDetailE::PARKED : rounded ? CarDetailE::NEAR : CarDetailE::FAR;
                 const Vector3    half = { f( 4 ), f( 5 ), f( 6 ) }, at = p( 1 );
@@ -1434,7 +1434,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 else
                 {
                     buildShellBody( *into, at, half, paint, w.size() > 8 ? col( 8 ) : paint, detail );
-                    flank = std::max( flank, std::abs( at.x ) + half.x );
+                    // (a "roundbox" is the same form on a building: no vehicle's flank)
+                    if ( op == "busbody" ) flank = std::max( flank, std::abs( at.x ) + half.x );
                 }
             }
             else if ( op == "hull" && need( 12 ) )
@@ -1596,7 +1597,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                       op != "dome" && op != "quad" && op != "tri" && op != "gable" && op != "hip" && op != "fronds" &&
                       op != "merlons" && op != "windows" && op != "boxwindows" && op != "arch" && op != "hoop" &&
                       op != "halo" && op != "text" && op != "cabfront" && op != "person" && op != "car" &&
-                      op != "scooter" && op != "motorbike" && op != "bicycle" && op != "wheel" && op != "busbody" &&
+                      op != "scooter" && op != "motorbike" && op != "bicycle" && op != "wheel" && op != "busbody" && op != "roundbox" &&
                       op != "bonnet" && op != "hull" && op != "trainnose" && op != "tyre" && op != "windscreen" &&
                       op != "headlamps" && op != "taillamps" && op != "animal" && op != "coach" && op != "load" &&
                       op != "rock" && op != "cliff" && op != "dune" )

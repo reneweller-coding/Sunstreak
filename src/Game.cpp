@@ -282,11 +282,12 @@ void Game::init()
             m_viewerIndex = std::max( 0, landmarkByName( m_options.m_shape ) );
             if ( m_options.m_shapeTour > 0 ) m_viewerYaw = 0.9f;
         }
-        if ( m_options.m_screen == "stamps" || m_options.m_screen == "regions" || m_options.m_screen == "postcards" ||
+        if ( m_options.m_screen == "map" || m_options.m_screen == "stamps" || m_options.m_screen == "regions" || m_options.m_screen == "postcards" ||
              m_options.m_screen == "album" || m_options.m_screen == "awards" || m_options.m_screen == "shelf" )
         {
             m_state = StateE::PASSPORT;
             m_passportPage = static_cast<int>( m_options.m_screen == "stamps"    ? PassportE::STAMPS
+                                               : m_options.m_screen == "map"     ? PassportE::MAP
                                                : m_options.m_screen == "regions" ? PassportE::REGIONS
                                                : m_options.m_screen == "album"   ? PassportE::ALBUM
                                                : m_options.m_screen == "awards"  ? PassportE::AWARDS
@@ -454,6 +455,7 @@ float Game::frontAt( double s, WeatherE &type ) const
         const BiomeE   stage = m_track->stageBiome( m_track->stageAt( centre ) );
         const ClimateE climate = biomeDef( stage ).m_climate;
         if ( climate == ClimateE::NONE ) continue;
+        const bool ice = biomeDef( stage ).m_piste;   // over the ice: whiteout and katabatic wind, no rain
         // Where the data knows the place's real climate, its rain of the month decides how often a front comes (a third
         // of the stretches in an average month, hardly any in the dry season) and its temperature whether it snows;
         // the deserts keep their sandstorms.
@@ -462,14 +464,22 @@ float Game::frontAt( double s, WeatherE &type ) const
         const float date = seasonClock().dateAt( centre );
         const float warmth = real ? climateTemperature( *real, date ) : 10.0f;
         const float chance =
-            real ? clampf( 34.0f * std::pow( climatePrecipitation( *real, date ) / 60.0f, 0.8f ), 3.0f, 70.0f ) : 34.0f;
+            ice    ? 40.0f
+            : real ? clampf( 34.0f * std::pow( climatePrecipitation( *real, date ) / 60.0f, 0.8f ), 3.0f, 70.0f )
+                   : 34.0f;
         if ( static_cast<float>( h % 100 ) >= chance ) continue;
-        const double half = 700.0 + static_cast<double>( ( h >> 20 ) % 900 );
+        const bool   white = ice && ( h >> 32 ) % 2 == 0;
+        const double half = ( white ? 450.0 : 700.0 ) + static_cast<double>( ( h >> 20 ) % ( white ? 300 : 900 ) );
         const float  k = 1.0f - smoothstepf( static_cast<float>( half * 0.5 ), static_cast<float>( half ),
                                              static_cast<float>( std::abs( s - centre ) ) );
         if ( k <= best ) continue;
         best = k;
         static const WeatherE temperate[4] = { WeatherE::RAIN, WeatherE::RAIN, WeatherE::FOG, WeatherE::STORM };
+        if ( ice )
+        {
+            type = white ? WeatherE::WHITEOUT : WeatherE::KATABATIC;
+            continue;
+        }
         switch ( climate )
         {
         case ClimateE::ARID: type = WeatherE::SANDSTORM; break;
@@ -510,7 +520,24 @@ Environment Game::sceneEnvironment( double s ) const
     const BiomeMix mix = m_track->biomeMix( s );
     const float    under = ( biomeDef( mix.m_from ).m_underwater ? 1.0f - mix.m_t : 0.0f ) +
                            ( biomeDef( mix.m_to ).m_underwater ? mix.m_t : 0.0f );
+    const bool ice = biomeDef( mix.m_t < 0.5f ? mix.m_from : mix.m_to ).m_piste;
     // On the sea floor the hour does not reach: the sea keeps its own light.
+    if ( ice && m_hour < 0.0f )
+    {
+        // Over the ice the sun keeps to the date even under the place's own sky: it never sets in December and never
+        // rises in June.
+        GeoPoint where;
+        if ( placeLocation( mix.m_from, where ) )
+        {
+            const float height = sunHeightAt( where.m_lat, seasonClock().dateAt( s ), 12.0f );
+            if ( height < -4.0f )
+                e = environmentAtHour( e, 23.0f );
+            else if ( height < 1.0f )
+                e = environmentAtSun( e, 10.0f, where.m_lat, seasonClock().dateAt( s ) );
+            else
+                e.m_sunElevation = std::min( e.m_sunElevation, height + 6.0f );
+        }
+    }
     if ( m_hour >= 0.0f )
     {
         // On the tour's clock the sun stands where it really stands at the place and the date (its height sets the sky
@@ -566,6 +593,21 @@ Environment Game::sceneEnvironment( double s ) const
                    ( 1.0f - e.m_rain ) * ( 1.0f - e.m_dust );
     WeatherE    type = WeatherE::NONE;
     const float k = frontAt( s, type );
+    if ( ice )
+    {
+        e.m_snow = 0.0f;
+        e.m_groundFog = 0.0f;
+        // The southern lights once it is dark; now and then ice crystals ring a low sun.
+        e.m_aurora = std::max( e.m_aurora, smoothstepf( 0.15f, 0.55f, e.m_stars ) );
+        if ( e.m_stars < 0.2f && hash64( m_seed * 31 + static_cast<uint64_t>( m_track->stageAt( s ) ) ) % 3 != 0 )
+            e.m_halo = smoothstepf( 1.0f, 4.0f, e.m_sunElevation ) * ( 1.0f - smoothstepf( 20.0f, 30.0f, e.m_sunElevation ) );
+        // (Dark, but never so that the flags cannot be found.)
+        if ( e.m_stars > 0.3f )
+        {
+            e.m_headlights = 1.0f;
+            e.m_ambientTop = lerpColor( e.m_ambientTop, Color{ 96, 122, 176, 255 }, 0.35f );
+        }
+    }
     if ( k <= 0.0f )
     {
         placePeak( e, *m_track, s, smog );
@@ -638,6 +680,32 @@ Environment Game::sceneEnvironment( double s ) const
         e.m_headlights = std::max( e.m_headlights, 0.45f * k );
         break;
     }
+    case WeatherE::WHITEOUT:
+    {
+        // One pale grey for sky, land and air; darker when the sun is down. Three pairs of flags stay in sight.
+        const float light = 0.25f + 0.75f * smoothstepf( -10.0f, 4.0f, e.m_sunElevation );
+        const Color pale = scaleColor( Color{ 210, 216, 226, 255 }, light );
+        e.m_skyZenith = toward( e.m_skyZenith, pale, 0.98f );
+        e.m_skyHorizon = toward( e.m_skyHorizon, pale, 1.0f );
+        e.m_fogColor = toward( e.m_fogColor, pale, 1.0f );
+        e.m_mountainNear = toward( e.m_mountainNear, pale, 1.0f );
+        e.m_mountainFar = toward( e.m_mountainFar, pale, 1.0f );
+        e.m_cloudColor = toward( e.m_cloudColor, pale, 1.0f );
+        e.m_cloudAmount *= 1.0f - k;
+        e.m_fogDensity = lerpf( e.m_fogDensity, 0.0085f, k );
+        e.m_sunIntensity *= 1.0f - 0.75f * k;
+        e.m_sunSize *= 1.0f - k;
+        e.m_stars *= 1.0f - k;
+        e.m_aurora *= 1.0f - k;
+        e.m_halo *= 1.0f - k;
+        e.m_drift = 0.35f * k;
+        break;
+    }
+    case WeatherE::KATABATIC:
+        e.m_drift = std::max( e.m_drift, k );
+        e.m_fogColor = toward( e.m_fogColor, Color{ 214, 224, 240, 255 }, 0.4f );
+        e.m_fogDensity *= 1.0f + 0.5f * k;
+        break;
     default: break;
     }
     // Last, so that the weather's fog and snow hide it.
@@ -978,6 +1046,8 @@ void Game::unloadPostcards()
     m_albumTex.clear();
     if ( m_mapTex.id ) UnloadTexture( m_mapTex );
     m_mapTex = Texture2D{};
+    if ( m_polarTex.id ) UnloadTexture( m_polarTex );
+    m_polarTex = Texture2D{};
     m_mapSeen = -1;
 }
 
@@ -1765,7 +1835,7 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
             if ( def.m_props[r].m_perStage > 0 && skip-- == 0 )
             {
                 bool       right = false;
-                const long local = landmarkSpot( setup.m_seed, r, 0, def.m_props[r].m_perStage, 0, probe.stageSegments( 0 ), right );
+                const long local = propSpot( probe, def.m_props[r], r, 0, 0, setup.m_seed, right );
                 startS = std::max( params.m_startLine - 9.0,
                                    static_cast<double>( local ) * SegmentLength - 260.0 - def.m_props[r].m_farthest );
                 break;
@@ -1785,7 +1855,7 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
                  landmarkName( pr.m_variant ) != m_options.m_findName )
                 continue;
             bool       right = false;
-            const long local = landmarkSpot( setup.m_seed, r, 0, pr.m_perStage, 0, probe.stageSegments( 0 ), right );
+            const long local = propSpot( probe, pr, r, 0, 0, setup.m_seed, right );
             startS = std::max( params.m_startLine - 9.0, static_cast<double>( local ) * SegmentLength -
                                                              static_cast<double>( m_options.m_findBefore ) );
             foundMark = true;
@@ -2080,7 +2150,7 @@ void Game::progress( double ds )
             for ( int k = 0; k < pr.m_perStage; ++k )
             {
                 bool       right = false;
-                const long local = landmarkSpot( m_track->seed(), r, k, pr.m_perStage, stage, m_track->stageSegments( stage ), right );
+                const long local = propSpot( *m_track, pr, r, k, stage, m_track->seed(), right );
                 const double ahead =
                     static_cast<double>( m_track->stageSegment( stage ) + local ) * SegmentLength - m_car.m_s;
                 // In view a little to the side: about as far ahead as twice its distance from the road.
@@ -2152,7 +2222,7 @@ void Game::progress( double ds )
                 const PropRule &pr = def.m_props[r];
                 const double    spot =
                     static_cast<double>( m_track->stageSegment( stage ) +
-                                         landmarkSpot( m_seed, r, 0, pr.m_perStage, stage, m_track->stageSegments( stage ), right ) ) *
+                                         propSpot( *m_track, pr, r, 0, stage, m_seed, right ) ) *
                     SegmentLength;
                 at = spot - ( ( pr.m_nearest + pr.m_farthest ) * 0.75 + 40.0 );
                 break;
@@ -2805,7 +2875,7 @@ void Game::simulate( float dt, bool autopilotOn )
     {
         m_frontShown = frontStage;
         static const char *names[] = { "",          "RAIN AHEAD", "THUNDERSTORM", "FOG BANK", "SNOW SHOWERS",
-                                       "SANDSTORM", "MONSOON" };
+                                       "SANDSTORM", "MONSOON", "WHITEOUT AHEAD", "KATABATIC WIND" };
         popup( names[static_cast<int>( front )], "", Cyan, 0.7f, 2.6f, true );
     }
     WeatherE    here = WeatherE::NONE;
@@ -2813,13 +2883,17 @@ void Game::simulate( float dt, bool autopilotOn )
     const float lose = here == WeatherE::SNOW                            ? 0.22f
                        : here == WeatherE::SANDSTORM                     ? 0.08f
                        : here == WeatherE::MONSOON                       ? 0.16f
-                       : here == WeatherE::FOG || here == WeatherE::NONE ? 0.0f
+                       : here == WeatherE::FOG || here == WeatherE::NONE || here == WeatherE::WHITEOUT || here == WeatherE::KATABATIC ? 0.0f
                                                                          : 0.12f;
     m_monsoon = here == WeatherE::MONSOON ? wet : 0.0f;
     m_car.m_monsoon = m_monsoon > 0.4f;
     m_car.m_weatherGrip = 1.0f - lose * wet;
+    // The katabatic wind pushes sideways, in gusts: felt, and steered against.
+    if ( here == WeatherE::KATABATIC && m_car.m_speed > 3.0f )
+        m_car.m_x += dt * wet * ( 0.8f + 0.55f * std::sin( static_cast<float>( m_car.m_s ) * 0.03f ) ) *
+                     std::min( 1.0f, m_car.m_speed / 25.0f );
 
-    if ( m_two ) twoWeather();
+    if ( m_two ) twoWeather( dt );
     const Environment env = sceneEnvironment( m_car.m_s + 30.0 );
     m_car.m_rain = env.m_rain;
     // Slush where it snows: less grip.

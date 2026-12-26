@@ -240,3 +240,5 @@ counts HAWAII | USA
 
 # --- Legends man
 sticker GBM | ISLE OF MAN
+# Antarctica: nobody's country, station people only.
+sticker ANT | ANTARCTICA

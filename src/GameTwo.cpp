@@ -376,7 +376,7 @@ void Game::twoLanding()
     m_camInit = false;
 }
 
-void Game::twoWeather()
+void Game::twoWeather( float dt )
 {
     SeatTurn    turn( *this );
     WeatherE    here = WeatherE::NONE;
@@ -384,9 +384,12 @@ void Game::twoWeather()
     const float lose = here == WeatherE::SNOW                            ? 0.22f
                        : here == WeatherE::SANDSTORM                     ? 0.08f
                        : here == WeatherE::MONSOON                       ? 0.16f
-                       : here == WeatherE::FOG || here == WeatherE::NONE ? 0.0f
+                       : here == WeatherE::FOG || here == WeatherE::NONE || here == WeatherE::WHITEOUT || here == WeatherE::KATABATIC ? 0.0f
                                                                          : 0.12f;
     m_monsoon = here == WeatherE::MONSOON ? wet : 0.0f;
+    if ( here == WeatherE::KATABATIC && m_car.m_speed > 3.0f )
+        m_car.m_x += dt * wet * ( 0.8f + 0.55f * std::sin( static_cast<float>( m_car.m_s ) * 0.03f ) ) *
+                     std::min( 1.0f, m_car.m_speed / 25.0f );
     m_car.m_monsoon = m_monsoon > 0.4f;
     m_car.m_weatherGrip = 1.0f - lose * wet;
     const Environment env = sceneEnvironment( m_car.m_s + 30.0 );

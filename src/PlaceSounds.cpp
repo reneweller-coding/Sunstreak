@@ -27,7 +27,8 @@ const char *const SoundNames[] = {
     "bagpipe",      "balalaika",    "andean_flute",   "didgeridoo",  "tuktuks",      "scooters",    "tram_bell",
     "train_horn",   "train_whistle", "ship_horn",     "ice_cream",   "jp_crossing",  "ped_signal",  "seagulls",
     "tropical_birds", "parrots",    "howlers",        "elephants",   "hyenas",       "wolves",      "loons",
-    "frogs",        "sheep_bells",  "rooster",        "dogs",        "wind_chimes",  "woodpecker",  "desert_wind" };
+    "frogs",        "sheep_bells",  "rooster",        "dogs",        "wind_chimes",  "woodpecker",  "desert_wind",
+    "skua",         "generator" };
 static_assert( std::size( SoundNames ) == static_cast<size_t>( SoundCount ) );
 
 /** @brief All that is read from the file. */

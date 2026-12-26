@@ -245,4 +245,53 @@ Image paintWorldMap( int w, int h, float latTop, float latBottom, const std::vec
     return img;
 }
 
+Vector2 polarPoint( const GeoPoint &g )
+{
+    const float rho = std::max( 0.0f, 90.0f + g.m_lat ) / 30.0f, a = g.m_lon * DEG2RAD;
+    return Vector2{ std::sin( a ) * rho, -std::cos( a ) * rho };
+}
+
+Image paintPolarMap( int size, const std::vector<GeoPoint> &seen )
+{
+    Canvas c;
+    c.m_w = c.m_h = size;
+    c.m_px.assign( static_cast<size_t>( size ) * static_cast<size_t>( size ), Color{ 0, 0, 0, 0 } );
+    const float r = 0.5f * static_cast<float>( size ) - 2.0f, mid = 0.5f * static_cast<float>( size );
+    auto        px = [&]( const Vector2 &v ) { return Vector2{ mid + v.x * r, mid + v.y * r }; };
+    std::vector<std::vector<Vector2>> disc( 1 );
+    for ( int k = 0; k < 96; ++k )
+    {
+        const float a = static_cast<float>( k ) / 96.0f * 2.0f * PI;
+        disc[0].push_back( px( Vector2{ std::cos( a ), std::sin( a ) } ) );
+    }
+    c.fill( disc, Color{ 18, 40, 76, 255 } );
+    const bool been = std::any_of( seen.begin(), seen.end(), []( const GeoPoint &g ) { return g.m_lat < -60.0f; } );
+    for ( const MapArea &a : mapCountries() )
+    {
+        if ( a.m_name != "ANTARCTICA" ) continue;
+        std::vector<std::vector<Vector2>> rings;
+        for ( const auto &ring : a.m_rings )
+        {
+            std::vector<Vector2> p;
+            for ( const Vector2 &v : ring ) p.push_back( px( polarPoint( GeoPoint{ v.y, v.x } ) ) );
+            rings.push_back( std::move( p ) );
+        }
+        c.fill( rings, been ? Color{ 52, 112, 118, 255 } : Color{ 36, 54, 82, 255 } );
+        for ( size_t i = 0; i < a.m_rings.size(); ++i )
+            for ( size_t k = 0; k < a.m_rings[i].size(); ++k )
+            {
+                const size_t   n = ( k + 1 ) % a.m_rings[i].size();
+                const Vector2 &u = a.m_rings[i][k], &v = a.m_rings[i][n];
+                // (not the outline's cut along the date line and round the pole)
+                if ( std::abs( u.x ) > 179.9f && std::abs( v.x ) > 179.9f ) continue;
+                if ( u.y < -89.0f || v.y < -89.0f ) continue;
+                c.line( rings[i][k], rings[i][n], 2.0f, Color{ 222, 236, 250, 200 } );
+            }
+    }
+    for ( int k = 0; k < 96; ++k ) c.line( disc[0][k], disc[0][( k + 1 ) % 96], 2.0f, Color{ 190, 196, 210, 130 } );
+    Image img = GenImageColor( size, size, BLANK );
+    std::copy( c.m_px.begin(), c.m_px.end(), static_cast<Color *>( img.data ) );
+    return img;
+}
+
 }   // namespace sunstreak

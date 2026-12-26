@@ -326,6 +326,7 @@ struct VehicleModel
     bool      m_harvest = false;      ///< on the road at harvest time only (a tractor with its loaded trailer)
     int8_t    m_tractor = -1;         ///< a tractor's form (TractorE; -1: none): spawned by data/machines.txt only
     Color     m_paint{};              ///< and its paint
+    int8_t    m_ice = -1;             ///< which vehicle of the ice (IceE; -1: none): spawned over a piste only
     PlateKindE m_plateKind = PlateKindE::CAR;   ///< whose plates it carries (lorries and two-wheelers by their flags)
 };
 
