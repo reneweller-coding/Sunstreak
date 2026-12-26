@@ -205,14 +205,14 @@ void thing( const PisteSite &s )
     const long     slot = s.m_j / PisteItemEvery;
     const uint64_t key = s.m_seed * 389 + static_cast<uint64_t>( s.m_place ) * 7919;
     const uint64_t h = hash64( key + static_cast<uint64_t>( slot ) * 131 + 5 );
-    if ( s.m_j != slot * PisteItemEvery + 7 + static_cast<long>( h % 3 ) ) return;
+    if ( s.m_j != slot * PisteItemEvery + 4 + static_cast<long>( h % 3 ) ) return;
     const PisteThingE kind = pisteThingAt( key, slot, s.m_kind == PisteE::GRAVEL );
     if ( kind == PisteThingE::COUNT ) return;
     // Left and right by turns, now and then the same side twice.
     float side = ( ( slot & 1 ) ^ static_cast<long>( ( h >> 9 ) % 5 == 0 ) ) ? 1.0f : -1.0f;
     if ( !s.m_land[side < 0.0f ? 0 : 1] ) side = -side;
     if ( !s.m_land[side < 0.0f ? 0 : 1] ) return;
-    const float    l = side * ( s.m_hwA + RumbleWidth + 5.0f + 5.5f * hashFloat( h, 1 ) );
+    const float    l = side * ( s.m_hwA + RumbleWidth + 4.0f + 4.5f * hashFloat( h, 1 ) );
     const Vector3  foot = s.m_ground( 0.0f, l, -0.03f );
     const Vector3  ahead = headingForward( s.m_heading ), right = headingRight( s.m_heading );
     const uint64_t varies = hash64( h + 3 );

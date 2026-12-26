@@ -659,7 +659,7 @@ PisteThingE pisteThingAt( uint64_t key, long slot, bool bare )
     if ( bare )
     {   // Rocks and what a field party leaves, by turns; a marker once in a kilometre.
         if ( slot % 2 == 0 ) return E::BOULDER;
-        if ( slot % 12 == 5 ) return E::MARKER;
+        if ( slot % 18 == 5 ) return E::MARKER;
         return ( h >> 8 ) % 2 ? E::PYRAMID_TENT : E::GAUGE;
     }
     // What the land makes and what people left take turns, so no kind follows itself.

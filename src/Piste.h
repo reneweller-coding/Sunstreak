@@ -16,7 +16,7 @@ namespace sunstreak
 {
 
 constexpr int PisteFlagEvery = 10;   ///< segments between two pairs of flags (50 m)
-constexpr int PisteItemEvery = 16;   ///< segments of road with one large thing beside it (70 to 90 m)
+constexpr int PisteItemEvery = 11;   ///< segments of road with one large thing beside it (50 to 60 m)
 
 /**
  * @brief Tyre grip on a track (1 dry asphalt): packed snow holds a little better than snow lying on asphalt.
