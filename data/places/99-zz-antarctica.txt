@@ -277,3 +277,23 @@ place SOUTH_POLE | SOUTH POLE TRAVERSE | ANTARCTICA | ARCTIC | 90 DEGREES SOUTH
     once 3
     scatter AN_DRUM_DEPOT 0.005 8 30 1 1
     scatter AN_CREVASSES 0.003 9 35 0.9 1.3
+
+# The seas on the way there and back (crossings, not places of the route; data/seas.txt says where they lie).
+place DRAKE_PASSAGE | DRAKE PASSAGE | - | -
+    like COLD_SEA
+    crossing ferry
+    sky 4A5C6E 0A1622
+    fog 0.0068 0C2030
+    swim HUMPBACK 1 14 26
+    swim ORCA 1 6 16 1 3
+    swim SEAL 2 2 8 1 3
+
+place BELLINGSHAUSEN_SEA | BELLINGSHAUSEN SEA | - | -
+    like COLD_SEA
+    crossing plane
+    swim SEAL 1 2 8 1 2
+
+place SOUTHERN_OCEAN | SOUTHERN OCEAN | - | -
+    like COLD_SEA
+    crossing plane
+    swim HUMPBACK 1 14 26

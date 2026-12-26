@@ -187,7 +187,11 @@ struct DriveRun
 DriveRun windingDrive( const sunstreak::CarSpec &spec )
 {
     using namespace sunstreak;
-    Track     t( 4242 );
+    TrackParams p;   // (one winding place, whatever places the world has)
+    p.m_biome = biomeId( "TUSCANY" );
+    p.m_curvy = 7;
+    p.m_sharp = 4;
+    Track     t( 4242, p );
     PlayerCar c;
     c.reset( spec, StartLine, 0.0f, t );
     DriveRun run;
@@ -1677,7 +1681,7 @@ int main( int argc, char **argv )
         for ( BiomeE r : worldRoute() )
         {
             GeoPoint g;
-            located = located && placeLocation( r, g ) && g.m_lat > -60.0f && g.m_lat < 80.0f && g.m_lon >= -180.0f &&
+            located = located && placeLocation( r, g ) && g.m_lat >= ( biomeDef( r ).m_piste ? -90.0f : -60.0f ) && g.m_lat < 80.0f && g.m_lon >= -180.0f &&
                       g.m_lon <= 180.0f;
             if ( located ) sectors.set( static_cast<size_t>( longitudeSector( g.m_lon ) ) );
         }
