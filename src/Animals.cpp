@@ -1838,7 +1838,7 @@ void Maker::extras( MeshBuilder &m, int part )
         const Vector3 n = Vector3Scale( Vector3Normalize( Vector3CrossProduct( Vector3Subtract( b, a ), Vector3Subtract( t, a ) ) ), thick );
         const Vector3 c = Vector3Scale( Vector3Add( a, Vector3Add( b, t ) ), 1.0f / 3.0f );
         const Vector3 u = Vector3Add( c, n ), d = Vector3Subtract( c, n );
-        if ( m_level.m_sides < 14 )
+        if ( m_level.m_sides < 12 )
         {
             tri( a, b, u, c, front ), tri( b, t, u, c, front ), tri( t, a, u, c, front );
             tri( a, b, d, c, back ), tri( b, t, d, c, back ), tri( t, a, d, c, back );

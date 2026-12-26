@@ -8,6 +8,7 @@
 #include "Achievements.h"
 #include "Air.h"
 #include "Animals.h"
+#include "Round.h"
 #include "Audio.h"
 #include "Architecture.h"
 #include "Streetscape.h"
@@ -210,6 +211,15 @@ DriveRun windingDrive( const sunstreak::CarSpec &spec )
         run.m_finite = run.m_finite && allFinite( c );
     }
     return run;
+}
+
+/** @brief Round things get the sides their size asks for; square and hexagonal ones keep theirs. */
+void roundTests()
+{
+    check( sunstreak::roundSides( 1.0f, 4 ) == 4 && sunstreak::roundSides( 1.0f, 6 ) == 6 && sunstreak::roundSides( 0.03f, 8 ) == 8,
+           "what is written square, hexagonal or tiny keeps its sides" );
+    check( sunstreak::roundSides( 0.2f, 8 ) >= 10 && sunstreak::roundSides( 5.0f, 8 ) == 32 && sunstreak::roundSides( 0.4f, 24 ) == 24,
+           "round things get more sides with their size, never fewer than written" );
 }
 
 /** @brief The motorcycles: how they are ridden, fall and are drawn, and that the cars drive as they did. */
@@ -9230,6 +9240,7 @@ int main( int argc, char **argv )
         check( plain.positions()[4] == 5.0f && plain.materials()[0] == 0.25f && plain.materials()[1] == 0.5f,
                "scaled, moved, its material kept" );
     }
+    roundTests();
     motorcycleTests();
     packTests();
     {   // The lane behind a snow plough.
