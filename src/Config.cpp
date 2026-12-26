@@ -411,6 +411,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_championship = true;
         else if ( a == "--language" )
             o.m_language = next();
+        else if ( a == "--menu-row" )
+            o.m_menuRow = std::max( 0, std::atoi( next().c_str() ) );
         else if ( a == "--screen" )
             o.m_screen = next();
         else if ( a == "--model-sheet" )

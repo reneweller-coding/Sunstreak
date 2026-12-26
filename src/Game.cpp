@@ -245,6 +245,7 @@ void Game::init()
             std::erase( m_codeText, '-' );
             m_state = StateE::CODE_ENTRY;
         }
+        if ( m_options.m_menuRow >= 0 ) m_menuIndex = m_options.m_menuRow;
     }
 }
 
@@ -2126,6 +2127,31 @@ void Game::frame( float dt )
             if ( m_options.m_action == "overtaker" ) m_traffic.oncomingNow( 900.0 );
             if ( m_options.m_action == "garage" ) m_state = StateE::GARAGE;
             if ( m_options.m_action == "records" ) m_state = StateE::RECORDS;
+            if ( m_options.m_action == "screen" )
+            {   // Any of the menu screens out of a drive (testing): --screen names it, --menu-row its row.
+                const std::string &s = m_options.m_screen;
+                if ( s == "title" ) startDemo();
+                if ( s == "settings" ) m_state = StateE::SETTINGS;
+                if ( s == "rallies" ) m_state = StateE::RALLIES;
+                const char *const pages[] = { "stamps", "regions", "postcards", "album", "awards", "shelf" };
+                const PassportE   ids[] = { PassportE::STAMPS, PassportE::REGIONS,  PassportE::POSTCARDS,
+                                            PassportE::ALBUM,  PassportE::AWARDS,   PassportE::SOUVENIRS };
+                for ( int i = 0; i < 6; ++i )
+                    if ( s == pages[i] )
+                    {
+                        m_state = StateE::PASSPORT;
+                        m_passportPage = static_cast<int>( ids[i] );
+                    }
+                m_menuIndex = std::max( 0, m_options.m_menuRow );
+                m_options.m_action.clear();
+            }
+            if ( m_options.m_action == "results" )
+            {   // The page at the end of a drive (testing).
+                m_finishedTrack = true;
+                m_finalDistance = m_car.m_s - m_startS;
+                m_state = StateE::GAMEOVER;
+                m_menuIndex = 0;
+            }
             if ( m_options.m_action == "pause" )
             {
                 m_pauseReturn = StateE::RACE;

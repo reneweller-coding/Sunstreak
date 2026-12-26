@@ -3108,20 +3108,26 @@ void Game::drawPassport()
     drawTextFx( "PASSPORT", x + 28.0f * u, y + 18.0f * u, 28.0f * u, Accent, AlignE::LEFT, 0.8f );
     const char *tabs[7] = { "MAP", "STAMPS", "REGIONS", "POSTCARDS", "ALBUM", "AWARDS", "SOUVENIRS" };
     float       tx = x + w - 28.0f * u;
+    // (Where the names are long, the row of tabs is written smaller, so that it stays clear of the title.)
+    float row = 6.0f * 23.0f * u;
+    for ( const char *t : tabs ) row += textWidth( t, 15.0f * u );
+    const float narrow = std::min( 1.0f, ( w - 80.0f * u - textWidth( "PASSPORT", 28.0f * u ) ) / row );
     for ( int i = 6; i >= 0; --i )
     {
-        const float tw = textWidth( tabs[i], 15.0f * u );
+        const float tw = textWidth( tabs[i], 15.0f * u * narrow );
         tx -= tw;
         if ( i == m_passportPage )
             DrawRectangleRounded( Rectangle{ tx - 8.0f * u, y + 18.0f * u, tw + 16.0f * u, 30.0f * u }, 0.3f, 6,
                                   Color{ 255, 150, 40, 70 } );
-        drawText( tabs[i], tx, y + 25.0f * u, 15.0f * u, i == m_passportPage ? Ink : Dim );
-        tx -= 23.0f * u;
+        drawText( tabs[i], tx, y + 25.0f * u, 15.0f * u * narrow, i == m_passportPage ? Ink : Dim );
+        tx -= 23.0f * u * narrow;
     }
-    drawText( format( "PLACES %d / %d     COUNTRIES %d / %d     ROUND THE WORLD %d / %d     %s", m_records.seenCount(),
-                      biomeCount(), m_records.countriesSeen(), countryCount(), m_records.sectorsSeen(),
-                      LongitudeSectors, Records::pointsText( m_records.m_points ).c_str() ),
-              x + 28.0f * u, y + 62.0f * u, 12.0f * u, Dim );
+    const std::string sums =
+        format( "PLACES %d / %d     COUNTRIES %d / %d     ROUND THE WORLD %d / %d     %s", m_records.seenCount(),
+                biomeCount(), m_records.countriesSeen(), countryCount(), m_records.sectorsSeen(), LongitudeSectors,
+                Records::pointsText( m_records.m_points ).c_str() );
+    drawText( sums, x + 28.0f * u, y + 62.0f * u,
+              12.0f * u * std::min( 1.0f, ( w - 56.0f * u ) / std::max( 1.0f, textWidth( sums, 12.0f * u ) ) ), Dim );
     const float cx = x + 24.0f * u, cy = y + 90.0f * u, cw = w - 48.0f * u, ch = h - 150.0f * u;
     switch ( static_cast<PassportE>( m_passportPage ) )
     {
