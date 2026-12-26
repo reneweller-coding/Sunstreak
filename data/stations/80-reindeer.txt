@@ -1,0 +1,35 @@
+# The far north: cold techno. A deep bass that pushes off the beat, glass arpeggios in sixteenths, the small bells
+# of the herd and a low flute.
+
+station REINDEER | NORTHERNMOST | EUROPE
+tempo 108 112
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 10"
+chords "0m 0m 10s 0m"
+chords "0m 3 10s 5s"
+chords "0m 10s 3 5s"
+
+kick NINE 1.36 "9...9...9...9..."
+snare RIM 1.09 "....8.......8..." "....8.......8.5."
+hat 0.8 "6363636363636363" "7.447.447.447.44"
+openhat 0.4 "..5...5...5...5."
+crash 0.6
+bass SUB 1.75 36 "..r...r...r..rr." "..r..r....r...o."
+arp GLASS 0.59 72 "0..2..1..3..2.4." "0.1.2.3.4.3.2.1."
+pad CHOIR 0.52 48
+synth SQUARE 1.01 72
+pump 0.45
+drive 0.2
+
+lead TUNDRAFLUTE 60 0.24 0.3 1.0
+motif "x---x-x-x---..x."
+motif "x--x--x---......"
+motif "x.x-x---x-x-...."
+hook "x.....x.x-------"
+perc SmallBell 0.16 -0.5 "7..5..6....5.4.." "6.....5..6..4..."
+perc SmallBell 0.10 0.55 "......4......5.3" "...5......4....."
+
+reverb 0.36
+echo 0.24 3
+trim 0.77

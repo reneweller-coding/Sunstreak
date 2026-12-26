@@ -1,0 +1,37 @@
+# Instruments and drums of the European stations of single regions (80-*).
+# inst NAME KIND level bright decay extra tremolo
+inst KANTELE       PLUCKED      0.80  0.82    0.9988  0.14   0.0
+inst HARDANGER     BOWED        0.65  2900.0  50.0    0.50   0.0    drone 0.55
+inst NYCKELHARPA   BOWED        0.70  2300.0  35.0    0.30   0.0    drone 0.30
+inst TUNDRAFLUTE   FLUTE        0.80  1300.0  90.0    0.0    0.0
+inst HIGHPIPES     BAGPIPE      0.50  3200.0  10.0    0.45   0.0
+inst TRIPLEHARP    HARP         0.85  0.70    0.9970  0.0    0.0
+inst BOMBARD       SHAWM        0.50  3400.0  12.0    0.0    0.0
+inst BINIOU        SHAWM        0.40  4600.0  8.0     0.0    0.0
+inst TRIKITI       REEDS        0.55  3600.0  12.0    0.0090 0.0
+inst GAITA         BAGPIPE      0.50  2700.0  15.0    0.30   0.0
+inst GUITARRA      PLUCKED      0.80  0.92    0.9972  0.45   0.120
+inst LAUNEDDA      REEDS        0.45  2400.0  8.0     0.0030 0.0
+inst GALOUBET      FLUTE        0.65  4200.0  20.0    0.0    0.0
+inst NATURHORN     ALPHORN      0.80  1500.0  70.0    0.0    0.0
+inst GORALFIDDLE   BOWED        0.60  4200.0  20.0    0.20   0.0
+inst FUJARAPIPE    OVERTONE     0.80  2200.0  80.0    0.0    0.0
+inst GADULKA       BOWED        0.60  2000.0  30.0    0.35   0.0    drone 0.40
+inst CIFTELILUTE   PLUCKED      0.80  0.93    0.9955  0.20   0.0    drone 0.45
+inst KLARNETA      REEDS        0.60  1700.0  30.0    0.0010 0.0
+inst CRETANLYRA    BOWED        0.65  3600.0  25.0    0.35   0.0    drone 0.25
+inst LAOUTO        PLUCKED      0.75  0.70    0.9970  0.20   0.0
+inst BALALAIKA     PLUCKED      0.75  0.95    0.9935  0.12   0.140
+inst KURAI         FLUTE        0.80  1800.0  80.0    0.0    0.0
+inst KHOMUS        JAWHARP      0.60  900.0   2.0     0.0    0.0
+
+# drum NAME KIND pitch bend decay tone noiseHz noise noiseDecay
+drum SmallBell     METAL   2480   0      9      0.5    0      0      0
+drum DeepBell      METAL   390    0      12     0.7    0      0      0
+drum PlankLow      WOOD    430    0      28     1.0    1500   0.5    80
+drum PlankHigh     WOOD    640    0      32     1.0    2400   0.5    90
+drum Tabor         SKIN    120    0.3    11     1.0    2200   0.8    25
+drum Anvil         METAL   1240   0      30     0.8    0      0      0
+drum SteelPipe     METAL   330    0      14     0.9    0      0      0
+drum Hoof          WOOD    700    0      55     0.7    1100   0.9    60
+drum BrushTick     SHAKE   0      0      0      0      3800   1.0    40

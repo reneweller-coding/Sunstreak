@@ -1,0 +1,34 @@
+# Norway: cosmic disco. Long open filters, a rolling octave bass, plucked sequences and the Hardanger fiddle with
+# its sounding strings in Lydian.
+
+station FJORD | FJORD COSMIC DISCO | EUROPE
+tempo 112 120
+metre 4 16
+order CLUB
+scale "0 2 4 6 7 9 11"
+chords "0M7 2 0M7 2"
+chords "0 11m 9m 2"
+chords "0 2 4m 2"
+
+kick SOFT 1.1 "9...9...9...9..."
+snare CLAP 0.8 "....9.......9..." "....9.......9..4"
+hat 0.7 "7.4.7.4.7.4.7.4." "7444744474447444"
+openhat 0.55 "..6...6...6...6."
+tom 0.5 "..........................7.6..."
+crash 0.8
+bass OCTAVE 1.23 36 "r.o.r.o.r.o.r.o." "r.o.r.o.t.o.f.o."
+arp PLUCK 0.50 60 "0.2.3.4.5.4.3.2." "0124012401240124"
+pad SAW 0.62 48
+synth SUPER 1.32 72
+pump 0.45
+drive 0.2
+
+lead HARDANGER 62 0.28 0.3 1.0
+motif "x-x.xxx-x-x.x..."
+motif "x--xx.x--x..x-x-"
+motif "x.x-x---x.x-x..."
+hook "x---x..x--x....."
+
+reverb 0.34
+echo 0.24 3
+trim 1.09
