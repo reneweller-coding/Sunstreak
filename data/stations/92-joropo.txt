@@ -1,0 +1,35 @@
+# Llano Harp: drum and bass across the plains. Threes against twos, a deep Reese, the harp that never stops and the
+# maracas.
+station JOROPO | LLANO HARP | AMERICA
+tempo 168 176
+metre 6 12
+order BREAKS
+scale "0 2 3 5 7 8 11"
+chords "0m 0m 7 7"
+chords "0m 5m 7 0m"
+chords "8 7 0m 7"
+
+kick BREAK 0.83 "9......9...." "9....9......"
+snare BREAK 0.83 "...9.....9.." "...9.....9.4"
+hat 0.7 "8.6.8.8.6.8." "866866866866"
+ride 0.3 "..5...5...5."
+crash 0.747
+bass REESE 0.9 36 "..r-f-..r-f-" "r-..r-o-..f-"
+arp GLASS 0.431 72 "0...1...2..." "2...1...0..."
+pad STRINGS 0.79 48
+synth SQUARE 0.65 72
+pump 0.3
+drive 0.25
+
+lead HARPLLA_F 67 0.586 0.0 1.0
+motif "xxxxx.x.x.x."
+motif "x.xxx.x.xxx-"
+motif "xxx.xxx.x---"
+hook "x.x.xx.x-..."
+comp HARPLLA_F 60 0.2 -0.4 "012345643210" "024135246.42"
+comp2 JARANA_F 60 0.1 0.45 "d.D.d.d.D.d." "..Ud..D.Ud.U"
+perc Shaker 0.3 0.4 "849849849849" "949494949494"
+
+reverb 0.22
+echo 0.1 2
+trim 1.08

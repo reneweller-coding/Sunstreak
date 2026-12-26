@@ -1,0 +1,35 @@
+# Thar Night: desert techno. An acid line that gallops after each kick, a dry rim, the bowed sarangi, wooden clappers
+# in threes and the jaw harp.
+station THAR | THAR NIGHT | ASIA
+tempo 118 126
+metre 4 16
+order CLUB
+scale "0 1 4 5 7 8 10"
+chords "0 0 10m 0"
+chords "0 1 0 10m"
+chords "0 5m 1 0"
+
+kick NINE 1.0 "9...9...9...9..." "9...9...9...9.5."
+snare RIM 0.9 "....9.......9..." "....9.....4.9..4"
+hat 0.6 "4.7.4.7.4.7.4.7." "4.744.7.4.744.7."
+openhat 0.35 "..............6."
+crash 0.8
+bass ACID 0.9 36 "..rR.r.f..rR.o.r" "..Rr.rO~.r.rR.f."
+arp PULSE 0.45 60 "0..0..1.2..1..0." "0..1..2.3..2..1."
+pad PWM 0.6 48
+synth SYNC 0.877 72
+pump 0.45
+drive 0.3
+
+lead SARANGI_F 60 0.263 0.55 2.0
+motif "x--x-.xxx-..x---"
+motif "x.xxx---x.x-...."
+motif "x--.x--.x.xxx---"
+hook "x--..x..x-x-...."
+comp JAWHARP_F 48 0.14 -0.4 "0..0.00.0..0.00." "0.00..0.0.00..0."
+perc Switch 0.489 0.45 "9..6..8.9..6..8." "9..6..8.9.DD..8."
+perc FrameDrum 0.359 -0.2 "......5.......5."
+
+reverb 0.26
+echo 0.2 3
+trim 1.05

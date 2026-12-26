@@ -1,0 +1,35 @@
+# Deccan Dholki: big beat. A distorted riff under broken drums, brass hits, the two heads of the dholki running in
+# sixteenths and small cymbals.
+station DHOLKI | DECCAN DHOLKI | ASIA
+tempo 122 132
+metre 4 16
+order BREAKS
+scale "0 2 3 5 7 9 10"
+chords "0m 0m 5 5"
+chords "0m 3 5 10"
+chords "0m 10 5 0m"
+
+kick BREAK 0.9 "9.9.......9..9.." "9.....9...9....."
+snare BREAK 0.9 "....9..3.3..9..." "....9..3....9.4."
+hat 0.8 "8.5.8.5.8.5.8.5." "8.548.5.8.548.55"
+openhat 0.4 "..........6....."
+crash 0.9
+bass DRIVE 0.9 36 "r..r..o.rr...f.t" "r.rr..o.o..r.f.."
+arp TRACKER 0.217 60 "0...0...1...0..." "0.......1......."
+stab BRASS 0.398 60 "x--......x.x...." "......x.x--...x."
+synth BRASS 0.75 72
+pump 0.3
+drive 0.45
+
+lead TRUMPET 67 0.205 0.25 2.0
+motif "x.xx..x.x.xx...."
+motif "xxx.x---..x.x.x."
+motif "x..x..x.xxxx----"
+hook "xx.x..x-....x.x."
+perc DholkiHigh_F 0.115 0.3 "9.55.59.8.55.5DD" "95.59.55.55.9.55"
+perc Dhol 0.115 -0.2 "9.....7.9..7...." "9..7....9.....7."
+perc Manjira_F 0.0574 -0.5 "..8...8...8...8."
+
+reverb 0.22
+echo 0.1 3
+trim 1.53

@@ -1,0 +1,36 @@
+# Highland Marimba: tropical house under volcanoes. A soft kick, a round bass that answers it, glassy arpeggios and
+# the marimba with its buzzing bars.
+station MARIMBA | HIGHLAND MARIMBA | AMERICA
+tempo 112 122
+metre 4 16
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "0 4m 5 7"
+chords "9m 5 0 7"
+chords "5 7 4m 9m"
+
+kick SOFT 1.2 "9...9...9...9..."
+snare CLAP 0.963 "....9.......9..." "....9.......9..5"
+hat 0.8 "3.8.3.8.3.8.3.8." "4.844.844.844.84"
+openhat 0.3 "..5...5...5...5."
+crash 0.843
+bass FM 1.0 36 "...r..r....r..o." "...r..f.r..r.t.."
+arp GLASS 0.19 72 "0..1..2..3..2.1." "3..2..1..0..1.2."
+pad CHOIR 0.262 55
+synth SQUARE 0.837 72
+pump 0.5
+drive 0.15
+
+lead MARIMBA_F 67 0.298
+second MARIMBA_F THIRDS 0.179
+motif "x.x.xx.x.x.x-..."
+motif "xxx.xxx.x.x.x..."
+motif "..xxx.x-..xxx.x-"
+hook "x..x..x.x.x....."
+comp MARIMBA_F 55 0.2 -0.4 "0.2.4.2.1.2.4.2." "0.4.2.4.0.5.2.4."
+perc Shaker 0.2 0.45 "6385638563856385"
+perc Block 0.16 -0.4 "...6..6...6.6..."
+
+reverb 0.28
+echo 0.16 3
+trim 1.01

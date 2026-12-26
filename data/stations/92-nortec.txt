@@ -1,0 +1,35 @@
+# Border Circuit: desert border techno. A clicking kick, the tuba answering on the off-beats, the button accordion
+# and the snare that rolls.
+station NORTEC | BORDER CIRCUIT | AMERICA
+tempo 122 132
+metre 4 16
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "0 0 7 7"
+chords "0 5 7 0"
+chords "5 0 7 0"
+
+kick NINE 0.822 "9...9...9...9..."
+snare NOISE 0.658 "....9.......9..." "....9..D....9TQQ"
+hat 0.8 "4.8.4.8.4.8.4.8." "4484448444844484"
+crash 0.658
+bass FM 0.6 36 "..r...F...r...F." "..r...F...r..rF."
+arp PULSE 0.4 60 "0.2.1.2.0.2.1.2." "012.012.012.0121"
+stab FILTER 0.65 60 "..x...x...x...x." "..x..x....x..x.."
+synth SQUARE 0.7 72
+pump 0.45
+drive 0.3
+
+lead ACCORDION 69 0.158 0.15 1.0
+second ACCORDION THIRDS 0.0921
+motif "x.x.x-x.x.x---.."
+motif "xx.xx.x.x---...."
+motif "..x.x.x.x-x-x---"
+hook "x.x..x.x--..x..."
+acousticbass TUBA 0.24 "..r...f...r...f." "..r...f...r..nr."
+perc Rim 0.16 -0.4 "...5..5....5..5."
+perc Shaker 0.18 0.45 "6.496.496.496.49"
+
+reverb 0.2
+echo 0.14 3
+trim 1.30

@@ -1,0 +1,36 @@
+# Central Valley: house in six where threes and twos take turns. Octave bass, plucked arpeggios, harp, strummed guitar
+# and the handkerchief dance's claps.
+station CUECA | CENTRAL VALLEY | AMERICA
+tempo 118 128
+metre 6 12
+order BREAKS
+scale "0 2 4 5 7 9 11"
+chords "0 7 7 0"
+chords "7 7 0 0"
+chords "0 5 7 0"
+
+kick HOUSE 1.0 "9.....9....."
+snare SNAP 0.8 "...9.....9.." "....9...9..."
+hat 0.8 "8.6.8.8.6.8." "846846846846"
+openhat 0.35 ".........6.."
+crash 0.8
+bass OCTAVE 1.19 36 "r...o.r.f.o." "..o.r...f.r."
+arp PLUCK 0.5 60 "0.2.1.3.2.4." "012.210.123."
+pad ORGAN 0.5 48
+synth WHISTLE 0.65 72
+pump 0.35
+drive 0.2
+
+lead HARPJAR_F 72 0.809 0.0 1.0
+second ACCORDION ANSWER 0.162
+motif ".xxx.x.x-.x."
+motif "x.x.xxx-x..."
+motif ".x.xxxx.x---"
+hook ".xx..x.x-..."
+comp NYLON 55 0.24 -0.4 "x.DUD.x.DUD." "D.dUx.D.dUx."
+perc Palmas 0.26 0.35 "..8.8...8.8." "..88.8..88.8"
+perc Cajon 0.24 -0.2 "9.....8..6.." "9...6.8..6.."
+
+reverb 0.26
+echo 0.1 3
+trim 0.99

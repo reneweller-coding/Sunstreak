@@ -1,0 +1,37 @@
+# Delta One String: warm house. A soft bass drum, a deep sub that walks with the river, the one-string's twang, the
+# long lute and the bamboo flute.
+station BAUL | DELTA ONE STRING | ASIA
+tempo 108 116
+metre 4 16
+swing 0.08
+order CLUB
+scale "0 2 4 5 7 9 10"
+chords "0 10 5 0"
+chords "0 5 10 5"
+chords "9m 10 0 0"
+
+kick SOFT 1.0 "9...9...9...9..."
+snare SNAP 0.9 "....9.......9..." "....9.......9..6"
+hat 0.8 "4.8.4.8.4.8.4.8." "448.448.448.4484"
+openhat 0.35 "......6.......6."
+crash 0.6
+bass SUB 1.0 36 "r.....r.o..r..f." "r..f..r....o.t.."
+arp PLUCK 0.5 60 "..0.1.2...3.2.1." "..2.1.0...1.2.3."
+pad STRINGS 0.6 48
+synth SQUARE 0.65 72
+pump 0.3
+drive 0.15
+
+lead BANSURI_F 72 0.131 0.45 2.0
+motif "x---x.x-x.x-----"
+motif "..x.x.x-x---x-.."
+motif "x.xx-.x.x--.x---"
+hook "x--.x.x.x---...."
+comp EKTARA_F 48 0.22 -0.4 "0..0.0..0..0.0.." "0.0...0.0..0..0."
+comp2 DOTARA_F 60 0.14 0.4 "0.2.1.2.0.2.4.2." "0..2..1.0..4..2."
+perc FrameDrum 0.24 0.1 "9..5....8.5....." "9..5..6.8...5..."
+perc Jingles 0.14 0.5 "....7.......7..."
+
+reverb 0.3
+echo 0.18 3
+trim 1.19

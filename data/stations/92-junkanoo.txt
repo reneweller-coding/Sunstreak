@@ -1,0 +1,35 @@
+# Junkanoo Rush: house as a parade before dawn. Cow bells in two ranks, goatskin drums, shouting brass.
+station JUNKANOO | JUNKANOO RUSH | AMERICA
+tempo 124 134
+metre 4 16
+order BREAKS
+scale "0 2 4 5 7 9 11"
+chords "0 5 0 5"
+chords "0 2m 5 7"
+chords "5 5 0 7"
+
+kick HOUSE 0.881 "9...9...9...9..."
+snare CLAP 0.792 "....9.......9..." "....9.....7.9..."
+hat 0.8 "8.6.8.6.8.6.8.6."
+openhat 0.4 "..6...6...6...6."
+crash 0.792
+bass OCTAVE 1.23 36 "r..r..o.r..r..f." "r..r..o...r.r.o."
+arp TRACKER 0.274 60 "0..0..0.0..0..0." "0..1..2.0..1..3."
+stab BRASS 0.587 60 "x..x..x-........" "......x.x..x-..."
+synth BRASS 0.889 72
+pump 0.4
+drive 0.3
+
+lead TRUMPET 67 0.231 0.15 2.0
+second TRUMPET THIRDS 0.132
+motif "x..x..x-x.x.x---"
+motif "xx.x.x--xx.x.x--"
+motif "x---x..xx.x-...."
+hook "x..x..x-....x.x."
+perc Cowbell 0.103 -0.5 "9.77.79.9.77.79." "9.797.97.9.797.."
+perc CowbellHigh_F 0.0653 0.5 ".8.8..8..8.8..88"
+perc GoatSkin_F 0.158 0.0 "9..9..8...9.8.8." "9..9..8.D.9.8.DD"
+
+reverb 0.24
+echo 0.1 3
+trim 1.20

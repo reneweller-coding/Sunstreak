@@ -1,0 +1,36 @@
+# Zouk Lagoon: a gliding eighties groove. The kick on every beat, the hi-hat's double tick, a supple FM bass, brass
+# swells, clean guitar and hand drum.
+station ZOUK | ZOUK LAGOON | AMERICA
+tempo 108 116
+metre 4 16
+order BREAKS
+scale "0 2 3 5 7 8 10"
+chords "0m7 5m7 10 3M7"
+chords "8M7 10 0m 0m"
+chords "0m 10 8M7 10"
+
+kick EIGHTIES 1.0 "9...9...9...9..."
+snare SNAP 0.8 "...7..9....7..9." "...7..9.....9..."
+hat 0.8 "9.479.479.479.47" "9.779.779.4794D7"
+openhat 0.3 "..............6."
+crash 0.7
+bass FM 0.822 36 "r..t..f.....r.o." "r..f....r..o..f."
+arp PULSE 0.316 60 "..0.1.0...2.1.0." "..3.2.1...0.1.2."
+pad SAW 0.514 48
+stab BRASS 0.474 60 "..........x-x-.." "x--............."
+synth SUPER 1.1 72
+pump 0.3
+drive 0.15
+
+lead TRUMPET 67 0.224 0.15 1.0
+motif "x..x.x-.x..x.x-."
+motif "x.x.x--.x---...."
+motif "..x.x.xxx-..x-.."
+hook "x..x..x-..x.x-.."
+comp CLEAN 67 0.314 -0.4 "x.cx.cx.x.cx.cx." "0.24.2.40.25.2.4"
+perc CongaHigh 0.2 0.35 "..5..78...5..78." "..5..78..55..788"
+perc CongaLow 0.2 -0.2 "......8.......8."
+
+reverb 0.3
+echo 0.18 3
+trim 1.19
