@@ -153,6 +153,8 @@ CHAMPIONSHIP on the title screen offers CARS, MOTORCYCLES, SHORT CUP and TROPHIE
 
 CAREER in the title menu starts a life on the road of its own. Choose a home among twelve towns (or SURPRISE ME) and a modest first vehicle, a small car or a 125 motorcycle. Nothing here touches the other modes: the money, the parts and the rules exist only in the career, so records stay comparable.
 
+[shot career] The workshop.
+
 **The board.** Every place has a board with up to six jobs: what to carry, where to, how many stages, the pay, and who asks. The board does not change when you leave and come back; a new one is drawn after each job. Goods come from the region. There are six kinds: PLAIN, FRAGILE (crashes, hard landings and speed bumps harm it), EXPRESS (on time pays double), COLD (spoils with time, faster in the heat), HEAVY (slower to pull away and stop, needs a car, pays better) and PASSENGER (wants a smooth drive, and tips for it).
 
 **The drive.** You drive the chain of places shown on the board, with the sea crossings on the way. The clock is a soft one: being late costs pay but never ends the run. The left of the screen shows the goods, their destination, their condition and the kilometres left. A crash costs a little repair money, and a speed camera 30 credits, both taken from the pay. SAVE AND QUIT in the pause menu keeps a job where you are; GIVE UP THE JOB ends it without pay.
@@ -164,6 +166,8 @@ CAREER in the title menu starts a life on the road of its own. Choose a home amo
 ## Two players
 
 TWO PLAYERS on the title screen splits the window between two drivers on one computer. Each picks a vehicle and paint with their own controls and says when they are ready; below that are the mode, the place, the length, rivals, traffic, the direction of the split (top and bottom, or side by side) and CATCH-UP.
+
+[shot twoplayers] A duel in Tuscany, side by side.
 
 With two gamepads each player has one (the Steam Deck's own controls count as the first). With one gamepad it belongs to player one and the keyboard to player two. Without a gamepad player one drives with the arrow keys (boost right Shift, camera Backspace, look back right Ctrl, horn Enter) and player two with W A S D (boost left Shift or Space, camera C, look back X, horn F).
 
@@ -238,6 +242,8 @@ The **Snaefell Mountain Road** on the Isle of Man is the mountain course of the 
 ## Antarctica
 
 The seventh continent has no roads. The tour reaches it from Tierra del Fuego by the ferry across the Drake Passage and leads through nine places. On **King George Island** stations of many countries stand close together, with a little wooden church on its rock. On **Deception Island** you drive inside a flooded volcano, past steaming black sand and the rusty tanks of an old whaling station. The **Antarctic Peninsula** has black peaks, icebergs, seals on floes, gentoo penguins and visitors in red parkas coming ashore. On the **Ekstrom Ice Shelf** the track runs along the edge of the ice past Germany's Neumayer III station. In **Queen Maud Land** granite needles stand out of the ice. On the **Polar Plateau**, long and white, are Vostok and Concordia, traverse trains and old sledges. The **McMurdo Dry Valleys** have hardly any snow: frozen gravel, a frozen lake and the rust-red Blood Falls. On **Ross Island** a smoking volcano stands above two stations and an old expedition hut. The **South Pole Traverse** ends at the striped pole with its mirror ball, the flags and a signpost on which every arm says north.
+
+[shot antarctica] The groomed track on King George Island.
 
 The way is a groomed track of snow (gravel in the Dry Valleys), marked with green flags on one side and red on the other. In a whiteout the horizon disappears: trust the flags. A katabatic wind pushes you sideways and drives snow across the ground. A ring with two sun dogs may stand round a low sun, and in the dark there are the southern lights. The sun follows today's date, so December has no night and June hardly any day, and the screen shows the month's air temperature.
 

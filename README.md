@@ -18,7 +18,7 @@ train under the Channel. In Antarctica there are no roads: there you ride a snow
 
 **Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. Everything you see and hear is made by
 the program itself: the low-poly world, the sky, the stroke font, the engines and 178 radio stations that
-compose their music as you listen. No textures, no samples, no recordings: the game is one file of 56 MB.
+compose their music as you listen. No textures, no samples, no recordings: the game is one file of 58 MB.
 
 ![Tokyo at night: stage one of a world tour](docs/screenshots/tokyo-night.jpg)
 
