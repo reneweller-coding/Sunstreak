@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Crash.h"
+#include "Sled.h"
 
 #include "Riders.h"
 
@@ -214,7 +215,9 @@ CrashBody playerBody( const PlayerCar &player )
     b.m_halfLength = player.m_spec.m_length * 0.5f;
     b.m_halfWidth = player.m_spec.m_width * 0.5f * 0.92f;
     // A motorcycle with its rider is the lighter one in a collision.
-    b.m_mass = player.m_spec.m_bike ? twoShape( player.m_spec.m_two ).m_mass : PlayerMass;
+    b.m_mass = player.m_spec.m_sled   ? sledShape().m_mass
+               : player.m_spec.m_bike ? twoShape( player.m_spec.m_two ).m_mass
+                                      : PlayerMass;
     return b;
 }
 

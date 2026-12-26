@@ -375,6 +375,16 @@ Graph buildGraph()
         joined[static_cast<size_t>( a )] = b;
         join( g, p.m_a, p.m_b );
     }
+    // The flights to the ice, as they are flown: from the Cape, from Tasmania and from the Pole back to Chile.
+    static const char *const Flights[][2] = { { "CAPE_PENINSULA", "QUEEN_MAUD_LAND" },
+                                              { "TASMANIA", "ROSS_ISLAND" },
+                                              { "SOUTH_POLE", "TORRES_DEL_PAINE" } };
+    for ( const auto &flight : Flights )
+    {
+        const int a = biomeId( flight[0] ), b = biomeId( flight[1] );
+        const int na = a < 0 ? -1 : g.m_index[static_cast<size_t>( a )], nb = b < 0 ? -1 : g.m_index[static_cast<size_t>( b )];
+        if ( na >= 0 && nb >= 0 ) join( g, na, nb );
+    }
     // A motorway or another end by itself still needs a way on.
     for ( size_t i = 0; i < n; ++i )
     {
@@ -417,6 +427,9 @@ std::vector<int> cheapest( const Graph &g, int from, int to, const std::vector<b
     const size_t        n = g.m_nodes.size();
     std::vector<double> cost( n, 1e18 );
     std::vector<int>    before( n, -1 );
+    // Antarctica is no shortcut between other continents: its places are passed only on a trip from or to one.
+    const bool ice = biomeDef( g.m_nodes[static_cast<size_t>( from )].m_place ).m_piste ||
+                     biomeDef( g.m_nodes[static_cast<size_t>( to )].m_place ).m_piste;
     using Open = std::pair<double, int>;
     std::priority_queue<Open, std::vector<Open>, std::greater<Open>> open;
     cost[static_cast<size_t>( from )] = 0.0;
@@ -430,7 +443,9 @@ std::vector<int> cheapest( const Graph &g, int from, int to, const std::vector<b
         for ( const Edge &e : g.m_edges[static_cast<size_t>( i )] )
         {
             const Node &next = g.m_nodes[static_cast<size_t>( e.m_to )];
-            if ( e.m_to != to && ( next.m_endOnly || barred[static_cast<size_t>( e.m_to )] ) ) continue;
+            if ( e.m_to != to && ( next.m_endOnly || barred[static_cast<size_t>( e.m_to )] ||
+                                   ( !ice && biomeDef( next.m_place ).m_piste ) ) )
+                continue;
             const double k = c + ( e.m_km + HopCost ) * liking( next ) + ( e.m_sea ? SeaCost + 0.15 * e.m_km : 0.0 );
             if ( k < cost[static_cast<size_t>( e.m_to )] )
             {
@@ -505,6 +520,7 @@ std::vector<int> legendaryWay( const Graph &g, int from, int to, const std::vect
     {
         const Node &n = g.m_nodes[i];
         if ( !n.m_legend || n.m_endOnly || static_cast<int>( i ) == from || static_cast<int>( i ) == to ) continue;
+        if ( biomeDef( n.m_place ).m_piste && !biomeDef( a.m_place ).m_piste && !biomeDef( b.m_place ).m_piste ) continue;
         const double out = between( a.m_at, n.m_at ) + between( n.m_at, b.m_at ) - span;
         legends.emplace_back( out, static_cast<int>( i ) );
     }

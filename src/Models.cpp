@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Models.h"
+#include "Sled.h"
 #include "StartLog.h"
 #include "Animals.h"
 #include "Where.h"
@@ -64,7 +65,7 @@ constexpr Mat   Glass{ 0.0f, 0.95f };    ///< windows
 constexpr Mat   Chrome{ 0.0f, 0.75f };   ///< rims, rails
 
 /** @brief The cars' specifications, then the motorcycles'. */
-const CarSpec CarSpecs[DriveCount] = {
+const CarSpec CarSpecs[DriveCount + 1] = {
     { "ARROW GT", 80.5f, 1.0f, 1.0f, 4.5f, 1.88f, 8, 900.0f, 7800.0f, 1.0f, 0.86f, false, TwoE::SCOOTER, "V8" },
     { "SPARROW", 72.0f, 1.16f, 1.12f, 3.9f, 1.72f, 4, 1000.0f, 8600.0f, 1.35f, 0.92f, false, TwoE::SCOOTER, "INLINE 4" },
     { "VORTEX", 88.0f, 0.92f, 0.93f, 4.8f, 2.0f, 12, 1100.0f, 9200.0f, 1.15f, 0.82f, false, TwoE::SCOOTER, "V12" },
@@ -79,6 +80,9 @@ const CarSpec CarSpecs[DriveCount] = {
     { "WAGTAIL", 68.0f, 1.26f, 1.14f, 2.1f, 0.82f, 1, 1400.0f, 9800.0f, 1.2f, 0.98f, true, TwoE::SUPERMOTO, "SINGLE  SUPERMOTO" },
     { "ALBATROSS", 74.0f, 1.12f, 1.0f, 2.24f, 0.96f, 3, 1000.0f, 8200.0f, 0.95f, 1.16f, true, TwoE::ADVENTURE, "TWIN  TOURING ENDURO" },
     { "NEEDLETAIL", 91.0f, 1.32f, 1.12f, 2.06f, 0.74f, 4, 1300.0f, 13500.0f, 1.45f, 0.72f, true, TwoE::SPORT, "INLINE 4  SUPERSPORT" },
+    // (SledIndex: not in the garage.)
+    { "SNOWMOBILE", 62.0f, 1.18f, 0.95f, 3.1f, 1.2f, 2, 1700.0f, 8600.0f, 1.5f, 1.0f, true, TwoE::ADVENTURE, "TWO STROKE TWIN",
+      1.0f, 1.0f, true },
 };
 
 /** @brief The paints' names in the garage. */
@@ -250,7 +254,7 @@ PlateKindE plateKindOf( const std::string &name )
 
 const CarSpec &carSpec( int index )
 {
-    return CarSpecs[std::clamp( index, 0, DriveCount - 1 )];
+    return CarSpecs[std::clamp( index, 0, SledIndex )];
 }
 
 const char *paintName( int index )
@@ -277,13 +281,36 @@ void Models::buildLivery( const Livery &livery )
 {
     if ( ( m_livery.vaoId || m_bike.m_on ) && livery == m_liveryOf ) return;
     for ( Mesh *m : { &m_livery, &m_liveryFar, &m_liveryBody, &m_liveryWheel, &m_bike.m_frame, &m_bike.m_front,
-                      &m_bike.m_wheel[0], &m_bike.m_wheel[1], &m_bike.m_rider, &m_bike.m_pillion, &m_bike.m_greeting } )
+                      &m_bike.m_wheel[0], &m_bike.m_wheel[1], &m_bike.m_rider, &m_bike.m_pillion, &m_bike.m_greeting,
+                      &m_bike.m_belt[0], &m_bike.m_belt[1], &m_bike.m_belt[2], &m_bike.m_belt[3] } )
     {
         if ( m->vaoId ) UnloadMesh( *m );
         *m = Mesh{};
     }
     m_bike.m_on = false;
+    m_bike.m_sled = false;
     const CarSpec &spec = carSpec( livery.m_car );
+    if ( spec.m_sled )
+    {
+        SledParts parts;
+        buildSledParts( parts, livery.m_paint, CarDetailE::PLAYER );
+        m_bike.m_frame = parts.m_body.upload();
+        m_bike.m_front = parts.m_bars.upload();
+        m_bike.m_rider = parts.m_rider.upload();
+        for ( int i = 0; i < 2; ++i )
+        {
+            m_bike.m_wheel[i] = parts.m_ski[i].upload();
+            m_bike.m_axle[i] = parts.m_skiAt[i];
+        }
+        for ( int i = 0; i < SledBeltFrames; ++i ) m_bike.m_belt[i] = parts.m_belt[i].upload();
+        m_bike.m_steerAt = parts.m_barsAt;
+        m_bike.m_rake = parts.m_rake;
+        m_bike.m_eyes = parts.m_eyes;
+        m_bike.m_on = true;
+        m_bike.m_sled = true;
+        m_liveryOf = livery;
+        return;
+    }
     if ( spec.m_bike )
     {
         // A motorcycle in its moving pieces: the decal colour is the rider's leathers, the rims colour its wheels.
@@ -356,7 +383,8 @@ void Models::unloadDress( PlayerMeshes &dress )
 {
     for ( Mesh *m : { &dress.m_livery, &dress.m_liveryFar, &dress.m_liveryBody, &dress.m_liveryWheel, &dress.m_bike.m_frame,
                       &dress.m_bike.m_front, &dress.m_bike.m_wheel[0], &dress.m_bike.m_wheel[1], &dress.m_bike.m_rider,
-                      &dress.m_bike.m_pillion, &dress.m_bike.m_greeting, &dress.m_plate } )
+                      &dress.m_bike.m_pillion, &dress.m_bike.m_greeting, &dress.m_bike.m_belt[0], &dress.m_bike.m_belt[1],
+                      &dress.m_bike.m_belt[2], &dress.m_bike.m_belt[3], &dress.m_plate } )
     {
         if ( m->vaoId ) UnloadMesh( *m );
         *m = Mesh{};
@@ -374,7 +402,10 @@ const Mesh &Models::ghostBike( int car, int paint )
         Ride ride = playerRide( carSpec( car ).m_two, paintColor( paint ), Color{ 40, 42, 48, 255 } );
         ride.m_pillion = false;
         MeshBuilder mb;
-        buildRide( mb, ride, CarDetailE::NEAR, true );
+        if ( carSpec( car ).m_sled )
+            buildSled( mb, paint, true, CarDetailE::NEAR );
+        else
+            buildRide( mb, ride, CarDetailE::NEAR, true );
         m_ghostBike = mb.upload();
         m_ghostBikeOf = of;
     }

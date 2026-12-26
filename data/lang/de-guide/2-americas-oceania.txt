@@ -579,3 +579,6 @@ BARQUISIMETO | Der Pavillon in Form einer Riesenblume, einst auf der Expo in Han
 VENEZUELAN_ANDES | Eine sehr lange Seilbahn führt von Mérida hinauf in die kalten Höhen der Gipfel.
 PARIA | Wo die Regenwaldberge zum Meer abfallen, wächst Kakao in schattigen Hainen.
 MARACAIBO | In sehr vielen Nächten des Jahres zucken Blitze über dem See.
+DRAKE_PASSAGE | Zwischen Kap Hoorn und Antarktis läuft das Meer ungebremst um die Welt, und die Schiffe rollen.
+BELLINGSHAUSEN_SEA | Ein kaltes Meer vor der Antarktis, benannt nach einem Kapitän, der hier um 1820 Küsten vermaß.
+SOUTHERN_OCEAN | Der Ozean rund um die Antarktis, wo die Westwinde einmal um den ganzen Erdball wehen.

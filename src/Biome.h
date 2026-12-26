@@ -993,6 +993,7 @@ enum class CrossingE : uint8_t
     NONE,    ///< a glass tunnel on the sea floor
     FERRY,   ///< aboard a ferry
     TRAIN,   ///< on a car train through a tunnel
+    PLANE,   ///< aboard a plane on skis, from a runway beside the track (to and from Antarctica)
 };
 
 /** @brief What the words of the data files ask of a place (Where.h), as numbers. */

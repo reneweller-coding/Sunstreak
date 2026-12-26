@@ -15,6 +15,7 @@
 #include "Pavement.h"
 #include "Peaks.h"
 #include "Riders.h"
+#include "Sled.h"
 
 #include "Shaders.h"
 
@@ -191,6 +192,52 @@ Matrix leanMatrix( const TrafficCar &c, const Pose &p, const Vec3d &origin )
 }
 
 /**
+ * @brief Draws the snowmobile: the body as it leans, the handlebar, the skis on their springs (they stay on the snow
+ *        while the body leans, and dip and rise over it), the track's lugs running round and the rider hanging into
+ *        the bend.
+ * @param[in] b       its meshes
+ * @param[in] pc      how it is ridden
+ * @param[in] body    the machine's matrix
+ * @param[in] saddle  seen from the saddle
+ * @param[in] mat     the material
+ */
+void drawSled( const BikeMeshes &b, const PlayerCar &pc, const Matrix &body, bool saddle, const Material &mat )
+{
+    const auto draw = [&]( const Mesh &m, const Matrix &at )
+    {
+        if ( m.vertexCount ) DrawMesh( m, mat, at );
+    };
+    const float slow = 1.0f - smoothstepf( 1.0f, 25.0f, pc.m_speed );
+    const float steer = -pc.m_steer * ( 0.08f + 0.3f * slow );
+    const Vector3 axis{ 0.0f, std::cos( b.m_rake ), -std::sin( b.m_rake ) };
+    const Matrix  bars = MatrixMultiply(
+        MatrixMultiply( MatrixTranslate( -b.m_steerAt.x, -b.m_steerAt.y, -b.m_steerAt.z ), MatrixRotate( axis, steer ) ),
+        MatrixTranslate( b.m_steerAt.x, b.m_steerAt.y, b.m_steerAt.z ) );
+    draw( b.m_frame, body );
+    draw( b.m_front, MatrixMultiply( bars, body ) );
+    draw( b.m_belt[std::clamp( static_cast<int>( pc.m_belt * 4.0f ), 0, 3 )], body );
+    const float ripple = static_cast<float>( std::fmod( pc.m_s, 1000.0 ) );
+    const float rough = ( 0.012f + 0.035f * pc.m_offroad ) * std::min( 1.0f, pc.m_speed / 20.0f ) * ( pc.m_airborne ? 0.0f : 1.0f );
+    for ( int i = 0; i < 2; ++i )
+    {
+        const Vector3 at = b.m_axle[i];
+        // (+x is the left: leaning right lifts it, and the spring lets that ski down again.)
+        const float down = std::sin( pc.m_lean ) * at.x;
+        const float jolt = rough * std::sin( ripple * 2.9f + static_cast<float>( i ) * 2.3f );
+        const float hang = pc.m_airborne ? -0.07f : 0.0f;
+        const Matrix m = MatrixMultiply( MatrixRotateY( steer * 0.8f ),
+                                         MatrixTranslate( at.x, at.y - clampf( down, -0.12f, 0.12f ) + jolt + hang, at.z ) );
+        draw( b.m_wheel[i], MatrixMultiply( m, body ) );
+    }
+    if ( saddle || pc.fallen() ) return;
+    // Hips out to the inside of the bend, the body over them (+x is the left, a positive lean the right).
+    const float in = clampf( pc.m_lean / SledLean, -1.0f, 1.0f );
+    Matrix      rider = MatrixMultiply( MatrixTranslate( 0.0f, -0.9f, 0.0f ), MatrixRotateZ( 0.14f * in ) );
+    rider = MatrixMultiply( rider, MatrixTranslate( -0.09f * in, 0.9f, 0.0f ) );
+    draw( b.m_rider, MatrixMultiply( rider, body ) );
+}
+
+/**
  * @brief Draws the player's motorcycle piece by piece: the frame with its rider as it leans, the front turned by the
  *        handlebar, the wheels rolling. While the rider is off it, and seen from the saddle, nobody sits on it.
  * @param[in] b        its meshes
@@ -206,6 +253,11 @@ void drawBike( const BikeMeshes &b, const PlayerCar &pc, const Matrix &body, boo
 {
     // Just back in the saddle it blinks.
     if ( std::fmod( pc.m_grace, 0.24f ) > 0.14f ) return;
+    if ( b.m_sled )
+    {
+        drawSled( b, pc, body, saddle, mat );
+        return;
+    }
     const auto draw = [&]( const Mesh &m, const Matrix &at )
     {
         if ( m.vertexCount ) DrawMesh( m, mat, at );
@@ -1599,7 +1651,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         // And the splashes behind its wheels, in the vehicle's own space.
         {
             const CarSpec &spec = in.m_player->m_spec;
-            setSplash( s, in.m_splash, spec.m_length * ( spec.m_bike ? 0.33f : 0.3f ),
+            setSplash( s, spec.m_sled ? 0.0f : in.m_splash, spec.m_length * ( spec.m_bike ? 0.33f : 0.3f ),
                        -spec.m_length * ( spec.m_bike ? 0.33f : 0.3f ), spec.m_bike ? 0.0f : 0.5f * spec.m_width );
         }
         if ( models.m_bike.m_on )
@@ -1637,7 +1689,11 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setSplash( s, 0.0f, 0.0f, 0.0f, 0.0f );
         setF( s, "grime", 0.0f );
         if ( in.m_stickers ) DrawMesh( *in.m_stickers, m_material, poseMatrix( playerPose, origin ) );
-        if ( models.m_playerPlate.vertexCount && models.m_bike.m_on )
+        if ( models.m_bike.m_on && models.m_bike.m_sled )
+        {
+            // No number plate on the ice.
+        }
+        else if ( models.m_playerPlate.vertexCount && models.m_bike.m_on )
         {
             // A narrow plate under the tail lamp.
             const Vector3 tail = twoShape( in.m_player->m_spec.m_two ).m_tail;

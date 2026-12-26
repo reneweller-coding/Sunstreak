@@ -151,3 +151,7 @@ tide                 The stage is a causeway over tidal flats. The sea rises whi
 ice                  The road is ice on a frozen sea: winter all year, less grip than snow, the water stands still
                      with snow drifts and cracks. Winter tyres count as on snow.
 bendtunnels N|ALL    On a serpentine place N hairpins (or all) lie in tunnels inside the rock.
+places/*.txt, two words for Antarctica: "piste [gravel|mixed]" - no road but a groomed track of snow; whoever drives here sits on a
+snowmobile (their own vehicle is theirs again at the first place without the word; duels, championship, league, rallies
+and courier offers choose no such place). "crossing plane" (a sea place of data/seas.txt, beside "ferry" and "train") -
+the tour flies over it in a plane on skis; only long ways to and from Antarctica are flown.

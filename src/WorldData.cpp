@@ -1131,11 +1131,13 @@ const std::unordered_map<std::string, StepT> &steps()
         { "crossing",
           []( W &w, const Args &a )
           {
-              // crossing ferry|train: the tour crosses this sea aboard instead of under it
+              // crossing ferry|train|plane: the tour crosses this sea aboard instead of under it
               if ( a.s( 0 ) == "ferry" )
                   w.crossing( CrossingE::FERRY );
               else if ( a.s( 0 ) == "train" )
                   w.crossing( CrossingE::TRAIN );
+              else if ( a.s( 0 ) == "plane" )
+                  w.crossing( CrossingE::PLANE );
               else
                   ++g_errors;
           } },
@@ -2355,6 +2357,9 @@ const std::vector<std::pair<GeoPoint, std::string>> &landPlaces()
 
 }   // namespace
 
+constexpr float AntarcticLat = -60.0f;    ///< south of this lies Antarctica
+constexpr float FlownBeyond = 2500.0f;    ///< a crossing from or to it longer than this is flown (km)
+
 int seaCrossing( BiomeE from, BiomeE to )
 {
     const std::string a = landmassOf( from ), b = landmassOf( to );
@@ -2363,6 +2368,9 @@ int seaCrossing( BiomeE from, BiomeE to )
     if ( std::find( landA.begin(), landA.end(), b ) != landA.end() ) return -1;
     GeoPoint pa, pb;
     if ( !placeLocation( from, pa ) || !placeLocation( to, pb ) ) return -1;
+    // To and from Antarctica a long way is flown (the near one, over the Drake Passage, is sailed): between the two
+    // places themselves, over one of the seas a plane crosses.
+    const bool flown = ( pa.m_lat < AntarcticLat || pb.m_lat < AntarcticLat ) && greatCircle( pa, pb ) > FlownBeyond;
     // Over land as far as it goes: the crossing lies between the nearest places of the two lands, found by turns
     // (Hesse to Madagascar through Africa and over the Mozambique Channel, not under the Red Sea).
     auto nearestOn = [&]( const std::vector<std::string> &land, const GeoPoint &target, GeoPoint &best )
@@ -2379,7 +2387,7 @@ int seaCrossing( BiomeE from, BiomeE to )
             }
         }
     };
-    for ( int turn = 0; turn < 3; ++turn )
+    for ( int turn = 0; turn < 3 && !flown; ++turn )
     {
         nearestOn( landA, pb, pa );
         nearestOn( landB, pa, pb );
@@ -2395,6 +2403,7 @@ int seaCrossing( BiomeE from, BiomeE to )
     float bestKm = 1e9f;
     for ( const auto &[sea, at] : seaAnchors() )
     {
+        if ( ( biomeDef( static_cast<BiomeE>( sea ) ).m_crossing == CrossingE::PLANE ) != flown ) continue;
         const float km = greatCircle( mid, at );
         if ( km < bestKm )
         {

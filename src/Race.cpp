@@ -69,6 +69,8 @@ TrackParams Race::roundParams( int round ) const
     for ( int i = 0; i < biomeCount(); ++i ) biomes[static_cast<size_t>( i )] = i;
     for ( int i = biomeCount() - 1; i > 0; --i )
         std::swap( biomes[static_cast<size_t>( i )], biomes[static_cast<size_t>( order.rangeInt( 0, i ) )] );
+    // (No race on the ice: the championship is driven in the player's own vehicle.)
+    std::erase_if( biomes, []( int b ) { return biomeDef( static_cast<BiomeE>( b ) ).m_piste; } );
     TrackParams p;
     p.m_biome = biomes[static_cast<size_t>( std::clamp( round, 0, RoundCount - 1 ) )];
     p.m_length = lengths[std::clamp( round, 0, RoundCount - 1 )];

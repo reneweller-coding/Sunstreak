@@ -94,6 +94,7 @@ struct Synth
     std::atomic<float>    m_redline{ 7800.0f };   ///< its redline
     std::atomic<float>    m_bright{ 1.0f };       ///< the exhaust's brightness
     std::atomic<bool>     m_bike{ false };        ///< a motorcycle's engine
+    std::atomic<bool>     m_sled{ false };        ///< the snowmobile's two-stroke and skis
     std::atomic<float>    m_windGain{ 1.0f };     ///< factor on the wind of the speed
     std::atomic<bool>     m_vtwin{ false };       ///< a chopper's big V-twin
     std::atomic<float>    m_depth{ 1.0f };        ///< its pitch of voice
@@ -774,6 +775,7 @@ struct Synth
         m_redline = s.m_redline;
         m_bright = s.m_bright;
         m_bike = s.m_bike;
+        m_sled = s.m_sled;
         m_windGain = s.m_wind;
         m_vtwin = s.m_vtwin;
         m_depth = s.m_depth;
@@ -810,9 +812,10 @@ struct Synth
         const int   cyl = m_cylinders.load( std::memory_order_relaxed );
         const float idle = m_idle.load( std::memory_order_relaxed ), red = m_redline.load( std::memory_order_relaxed );
         const float bright = m_bright.load( std::memory_order_relaxed );
-        const bool  bike = m_bike.load( std::memory_order_relaxed );
-        // (A motorcycle's "3" is the twin with its crank pins 270 degrees apart.)
-        const int   firing = bike && cyl == 3 ? 2 : cyl;
+        const bool  sled = m_sled.load( std::memory_order_relaxed );
+        const bool  bike = m_bike.load( std::memory_order_relaxed ) && !sled;
+        // (A motorcycle's "3" is the twin with its crank pins 270 degrees apart. A two-stroke fires on every turn.)
+        const int   firing = sled ? 2 * cyl : bike && cyl == 3 ? 2 : cyl;
         const float fire = ( idle + m_engRpm * ( red - idle ) ) / 60.0f * static_cast<float>( firing ) * 0.5f;
         if ( ( m_engCoef++ & 31 ) == 0 )
         {
@@ -910,6 +913,8 @@ struct Synth
 
         m_engWhistle += ( 1800.0f + 5200.0f * m_engSpool ) / SampleRate;
         if ( m_engWhistle >= 1.0f ) m_engWhistle -= 1.0f;
+        // The two-stroke's ring-a-ding: a thin buzz on top of its firing.
+        if ( sled ) y += std::tanh( 6.0f * std::sin( Pi2 * m_engPhase * 2.0f ) ) * ( 0.025f + 0.045f * m_engRpm );
         float engine = ( y + std::sin( Pi2 * m_engWhistle ) * 0.03f * m_engSpool * m_engSpool ) * m_engActive;
         engine += m_engHiss.band( m_engN.next() ) * 0.09f * m_engBoost * m_engActive;
         // In a ford's water it sounds dull.
@@ -924,6 +929,10 @@ struct Synth
         if ( m_engSqueal >= 1.0f ) m_engSqueal -= 1.0f;
         float env =
             ( std::sin( Pi2 * m_engSqueal ) * 0.5f + m_engSquealF.band( m_engN.next() ) * 1.6f ) * m_engSlip * 0.2f;
+        // Skis on snow: a hiss with the speed, loud when they slide; never a squeal.
+        if ( sled )
+            env = m_engHiss.band( m_engN.next() ) * ( 0.05f * std::min( 1.0f, m_engSpeed / 40.0f ) + 0.22f * m_engSlip ) *
+                  m_engActive;
         // In a slipstream the wind falls quieter and flutters in the car ahead's wake.
         m_engFlutter += 9.0f / SampleRate;
         if ( m_engFlutter >= 1.0f ) m_engFlutter -= 1.0f;

@@ -284,6 +284,11 @@ RouteFork Track::stepFork( size_t k ) const
         const bool on = pos[k] >= MotorwayPos;
         RouteFork  f = routeFork( on && k > 0 ? pos[k - 1] + 1 : pos[k] );
         offerMotorway( k, f );
+        // Onto the ice and off it there is one way only: nobody passes Antarctica by for keeping to their side of the road.
+        const auto ice = []( int at ) { return biomeDef( routePlace( at ) ).m_piste; };
+        const bool here = ice( pos[k] );
+        if ( ice( f.m_main ) != here || ( f.m_other >= 0 && f.m_other < MotorwayPos && ice( f.m_other ) != here ) )
+            f.m_other = -1;
         return f;
     }
     // The random tour goes to no country twice: not to those of earlier runs, not to those of this one so far.
@@ -459,7 +464,7 @@ Crossing Track::crossingAt( double s ) const
         c.m_sea = sea;
         c.m_board = b0 - CrossingQuay;
         c.m_land = b1 + CrossingQuay;
-        c.m_length = c.m_type == CrossingE::FERRY ? 170.0 : 245.0;
+        c.m_length = c.m_type == CrossingE::FERRY ? 170.0 : c.m_type == CrossingE::PLANE ? 60.0 : 245.0;
         return c;
     }
     return c;

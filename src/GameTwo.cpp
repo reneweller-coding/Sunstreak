@@ -5,6 +5,7 @@
  * @author Rene Weller
  */
 #include "Game.h"
+#include "Sled.h"
 
 #include "Crash.h"
 #include "Seat.h"
@@ -150,9 +151,7 @@ double Game::trailS() const
 void Game::openTwoSetup()
 {
     // Places to duel at: the eight classic ones and every place driven through.
-    m_twoPlaces.clear();
-    for ( int b = 0; b < biomeCount(); ++b )
-        if ( b < 8 || m_records.m_seen.test( static_cast<size_t>( b ) ) ) m_twoPlaces.push_back( b );
+    m_twoPlaces = duelPlaces( [this]( int b ) { return m_records.m_seen.test( static_cast<size_t>( b ) ); } );
     m_twoSetup.m_place = std::clamp( m_twoSetup.m_place, 0, static_cast<int>( m_twoPlaces.size() ) );
     m_twoCursor[0] = m_twoCursor[1] = ReadyRow;
     m_twoReady[0] = m_twoReady[1] = false;
@@ -225,6 +224,7 @@ void Game::startTwo( double behind )
         m_car.reset( carSpec( m_carIndex ), s, x, *m_track );
         m_car.m_frozen = true;
         m_models.buildLivery( Livery{ m_carIndex, m_paintIndex } );
+        sledCheck( true );
         m_pedestrians.reset( m_seed, s );
         m_critters.reset( m_seed, s );
         m_roamers.reset( m_seed, s );
@@ -319,6 +319,7 @@ void Game::twoRules( float h )
                 const float    speed = std::max( m_car.m_speed, 0.8f * m_two->m_car.m_speed );
                 const float    tank = m_car.m_boostTank;
                 m_car.reset( carSpec( m_carIndex ), s, x, *m_track );
+                sledCheck( true );
                 m_car.m_speed = speed;
                 m_car.m_boostTank = tank;
                 m_car.m_grace = CaughtUpGrace;
@@ -364,6 +365,7 @@ void Game::twoLanding()
     x = clampf( x, -seg.m_halfWidth + 1.2f, seg.m_halfWidth - 1.2f );
     SeatTurn turn( *this );
     m_car.reset( carSpec( m_carIndex ), s, x, *m_track );
+    sledCheck( true );
     m_skidOn[0] = m_skidOn[1] = false;
     m_pedestrians.reset( m_seed ^ static_cast<uint64_t>( s ), s );
     m_critters.reset( m_seed ^ static_cast<uint64_t>( s ), s );

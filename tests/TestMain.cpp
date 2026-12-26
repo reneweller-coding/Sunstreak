@@ -52,6 +52,7 @@
 #include "RouteTests.h"
 #include "SplitTests.h"
 #include "SeaRoadTests.h"
+#include "SledTests.h"
 #include "Police.h"
 #include "Race.h"
 #include "League.h"
@@ -9259,6 +9260,7 @@ int main( int argc, char **argv )
                "scaled, moved, its material kept" );
     }
     motorcycleTests();
+    sledTests( check );
     packTests();
     {   // The lane behind a snow plough.
         ClearedStrip ahead;   // one that drives the player's way: behind it is below it
