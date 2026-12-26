@@ -28,9 +28,9 @@ motif "x--x--x-x.x.x.x."
 motif "xxx-x.x-....x.x."
 hook "x..x..x.x.x-...."
 comp UKULELE 60 0.3 0.35 "D.DU.UDUD.DU.UDU"
-perc SlitHigh 0.22 -0.5 "9.99.9999.99.999" "99.99.9999.9DD99"
+perc SlitHighE 0.22 -0.5 "9.99.9999.99.999" "99.99.9999.9DD99"
 perc SlitMid 0.22 0.5 "9..9..9.9..9..9." 
-perc SlitLow 0.26 0.0 "....9.....9..9.." "..9...9...9..999"
+perc SlitLowE 0.26 0.0 "....9.....9..9.." "..9...9...9..999"
 
 reverb 0.22
 echo 0.14 3

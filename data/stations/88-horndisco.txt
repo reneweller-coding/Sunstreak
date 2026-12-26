@@ -24,7 +24,7 @@ synth SUPER 1.05 72
 pump 0.35
 drive 0.2
 
-lead OUD 60 0.6 0.35 2.0
+lead OUD_E 60 0.6 0.35 2.0
 motif "x.xx..x.x-..x.x."
 motif "x--x.x.xx.x-...."
 motif "..xxx.x-..xxx.x-"

@@ -22,7 +22,7 @@ synth SUPER 1.24 72
 pump 0.45
 drive 0.2
 
-lead GAITA 67 0.24 0.0 2.0
+lead GAITA_C 67 0.24 0.0 2.0
 motif "x.xxxxx.xx.."
 motif "x.xx.xx-xx-."
 motif "xxxx.xx--..."
