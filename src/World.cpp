@@ -4145,8 +4145,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
                 else
                 {
-                    scenery.append( car.m_full, spot, yawP, 1.0f );
-                    sceneryFar.append( car.m_far, spot, yawP, 1.0f );
+                    const std::array<Color, 3> tint = car.keys();
+                    scenery.append( *car.m_full, spot, yawP, 1.0f, 1.0f, car.m_keyed ? tint.data() : nullptr );
+                    sceneryFar.append( *car.m_far, spot, yawP, 1.0f, 1.0f, car.m_keyed ? tint.data() : nullptr );
                 }
                 // As dirty as the cars that pass it (a two-wheeler not at all).
                 if ( length > 2.4f )

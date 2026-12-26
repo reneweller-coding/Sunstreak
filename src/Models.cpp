@@ -2186,14 +2186,22 @@ void Models::buildVehicles()
         templates[kind][0].tagWheels();
         templates[kind][2].tagWheels();
     }
+    // The parked ones of every paint share one model in the key colours, painted as the chunk is baked.
+    std::shared_ptr<const MeshBuilder> parkedShape[2], standingShape[2];
+    for ( int kind = 0; kind < 2; ++kind )
+    {
+        templates[kind][1].shrink();
+        parkedShape[kind] = std::make_shared<const MeshBuilder>( templates[kind][1] );
+        standing[kind].shrink();
+        standingShape[kind] = std::make_shared<const MeshBuilder>( standing[kind] );
+    }
     for ( int p = 0; p < 8; ++p )
     {
         for ( int kind = 0; kind < 3; ++kind )
         {
             const Color paint = paints[( p + kind * 3 ) % 8];
             if ( kind < 2 )
-                m_parked.push_back( { painted( templates[kind][1], paint ), painted( standing[kind], paint ),
-                                      kind == 0 ? 3.9f : 4.6f, 1.76f, 0 } );
+                m_parked.push_back( { parkedShape[kind], standingShape[kind], kind == 0 ? 3.9f : 4.6f, 1.76f, 0, {}, true, paint } );
             VehicleModel vm;
             vm.m_mesh = painted( templates[kind][0], paint ).upload();
             vm.m_far = painted( templates[kind][2], paint ).upload();
@@ -2227,7 +2235,14 @@ void Models::buildVehicles()
         // What a region drives parks along its streets too (not its lorries, buses and tractors, nor its scooters, whose
         // riders sit on them).
         if ( !truck && pace >= 0.5f && length <= 5.6f && width >= 1.2f && fleets != 0 )
-            m_parked.push_back( { parked ? *parked : mb, far ? *far : mb.simplified( 0.55f ), length, width, fleets } );
+        {
+            auto kept = []( MeshBuilder m )
+            {
+                m.shrink();
+                return std::make_shared<const MeshBuilder>( std::move( m ) );
+            };
+            m_parked.push_back( { kept( parked ? *parked : mb ), kept( far ? *far : mb.simplified( 0.55f ) ), length, width, fleets } );
+        }
         VehicleModel vm;
         mb.tagWheels();
         vm.m_mesh = mb.upload();
@@ -2337,7 +2352,7 @@ void Models::buildVehicles()
     startMark( "  animals" );
     buildCreatures();
     startMark( "  creatures" );
-    for ( ParkedModel &pm : m_parked ) pm.m_ends = plateEnds( pm.m_full );
+    for ( ParkedModel &pm : m_parked ) pm.m_ends = plateEnds( *pm.m_full );
 
     // ---- The speed camera --------------------------------------------------------------------------------------
     {
@@ -2879,7 +2894,6 @@ void Models::build()
     startMark( "vehicle models" );
     for ( auto &two : m_carShapes )
         for ( MeshBuilder &m : two ) m.shrink();
-    for ( ParkedModel &p : m_parked ) p.m_full.shrink(), p.m_far.shrink();
     for ( MeshBuilder &m : m_parkedBodies ) m.shrink();
     for ( MeshBuilder &m : m_flags ) m.shrink();
     for ( MeshBuilder &m : m_post ) m.shrink();

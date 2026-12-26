@@ -14,6 +14,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <set>
 
 namespace sunstreak
 {
@@ -69,11 +70,10 @@ void Models::memory( MemTally &t ) const
     for ( const auto &car : m_playerCars )
         for ( const auto &paint : car )
             for ( const Mesh &m : paint ) t.card( "player cars painted", m );
+    std::set<const MeshBuilder *> seen;
     for ( const ParkedModel &p : m_parked )
-    {
-        t.cpu( "parked vehicles painted", p.m_full );
-        t.cpu( "parked vehicles painted", p.m_far );
-    }
+        for ( const MeshBuilder *m : { p.m_full.get(), p.m_far.get() } )
+            if ( seen.insert( m ).second ) t.cpu( "parked vehicles", *m );
     for ( const MeshBuilder &m : m_parkedBodies ) t.cpu( "parked bodies in key colours", m );
     for ( size_t i = 0; i < m_traffic.size(); ++i )
     {
