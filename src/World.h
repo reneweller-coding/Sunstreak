@@ -207,6 +207,12 @@ public:
      */
     void init( const Models *models ) { m_models = models; }
 
+    /**
+     * @brief Adds what the chunks take to a tally (MemLog.h).
+     * @param[in,out] t  the tally
+     */
+    void memory( struct MemTally &t );
+
     /** @brief Drops every chunk and lets the worker forget its track (call before a new track). */
     void clear();
 

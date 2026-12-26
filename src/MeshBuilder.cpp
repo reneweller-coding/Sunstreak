@@ -14,6 +14,7 @@
 #include <rlgl.h>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -831,7 +832,9 @@ Mesh MeshBuilder::upload() const
 {
     // No copy on the processor's side (raylib's UploadMesh() would want one): hundreds of megabytes with every paint of
     // everything that drives. UnloadMesh() takes empty pointers.
-    return make( true );
+    if ( m_weld && m_weld->m_of == vertexCount() ) return make( true, m_weld.get() );
+    const Weld share = welded();
+    return make( true, &share );
 }
 
 void MeshBuilder::clear()
@@ -843,6 +846,7 @@ void MeshBuilder::clear()
     m_uv2.clear();
     m_stood.clear();
     m_afar.reset();
+    m_weld.reset();
 }
 
 namespace
@@ -867,7 +871,7 @@ constexpr int SignedByte = 0x1400;
 constexpr size_t NormalStream = 2;
 
 /** @brief The five buffers in the order of MeshBuilder::fill(). */
-constexpr StreamLayout Layout[MeshBuilder::Streams] = {
+constexpr StreamLayout Layout[MeshBuilder::Streams - 1] = {
     { RL_DEFAULT_SHADER_ATTRIB_LOCATION_POSITION, 3, RL_FLOAT, false },
     { RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD, 2, RL_FLOAT, false },
     { RL_DEFAULT_SHADER_ATTRIB_LOCATION_NORMAL, 3, SignedByte, true },
@@ -876,65 +880,166 @@ constexpr StreamLayout Layout[MeshBuilder::Streams] = {
 };
 
 constexpr int VertexBufferSlots = 9;   ///< at least raylib's MAX_MESH_VERTEX_BUFFERS: UnloadMesh walks that many
+constexpr size_t IndexStream = 5;      ///< the index list, behind the vertex buffers
+constexpr int    IndexPlace = 6;       ///< raylib's place for it
+
+/**
+ * @brief The bytes of one vertex in one of the vertex buffers.
+ * @param[in] stream  which, below IndexStream
+ * @return the bytes (a normal goes up as four)
+ */
+size_t bytesAVertex( size_t stream )
+{
+    return stream == NormalStream ? 4
+                                  : static_cast<size_t>( Layout[stream].m_components ) *
+                                        ( Layout[stream].m_type == RL_FLOAT ? sizeof( float ) : 1 );
+}
+
+/**
+ * @brief A normal as it goes to the card.
+ * @param[in]  n    three floats
+ * @param[out] out  three signed bytes and one of padding
+ */
+void packNormal( const float *n, signed char out[4] )
+{
+    for ( int c = 0; c < 3; ++c ) out[c] = static_cast<signed char>( std::lround( std::clamp( n[c], -1.0f, 1.0f ) * 127.0f ) );
+    out[3] = 0;
+}
 
 }   // namespace
 
-size_t MeshBuilder::streamBytes( size_t stream ) const
+MeshBuilder::Weld MeshBuilder::welded() const
 {
-    const size_t perVertex = stream == NormalStream ? 4
-                             : static_cast<size_t>( Layout[stream].m_components ) *
-                                   ( Layout[stream].m_type == RL_FLOAT ? sizeof( float ) : 1 );
-    return vertexCount() * perVertex;
+    Weld         out;
+    const size_t n = vertexCount();
+    out.m_of = n;
+    if ( n < 6 ) return out;
+    // A vertex as the card gets it, nine words: place, material, normal, colour, shade and sway.
+    using Key = std::array<uint32_t, 9>;
+    std::vector<Key> keys;
+    keys.reserve( std::min<size_t>( n, 65535 ) );
+    size_t slots = 64;
+    while ( slots < std::min<size_t>( n, 65535 ) * 2 ) slots *= 2;
+    std::vector<uint32_t> table( slots, 0 );   // 1 + the vertex's index
+    out.m_index.resize( n );
+    for ( size_t v = 0; v < n; ++v )
+    {
+        Key key;
+        std::memcpy( &key[0], &m_pos[v * 3], 12 );
+        std::memcpy( &key[3], &m_uv[v * 2], 8 );
+        signed char nrm[4];
+        packNormal( &m_nrm[v * 3], nrm );
+        std::memcpy( &key[5], nrm, 4 );
+        std::memcpy( &key[6], &m_col[v * 4], 4 );
+        std::memcpy( &key[7], &m_uv2[v * 2], 8 );
+        uint64_t h = 1469598103934665603ull;
+        for ( uint32_t w : key ) h = ( h ^ w ) * 1099511628211ull;
+        size_t at = static_cast<size_t>( h ^ ( h >> 29 ) ) & ( slots - 1 );
+        while ( table[at] != 0 && keys[table[at] - 1] != key ) at = ( at + 1 ) & ( slots - 1 );
+        if ( table[at] == 0 )
+        {
+            if ( keys.size() >= 65535 ) return Weld{ {}, {}, n };
+            keys.push_back( key );
+            out.m_from.push_back( static_cast<uint32_t>( v ) );
+            table[at] = static_cast<uint32_t>( keys.size() );
+        }
+        out.m_index[v] = static_cast<uint16_t>( table[at] - 1 );
+    }
+    // (36 bytes a vertex against 2 an index: with hardly anything alike it is hardly worth it.)
+    if ( keys.size() * 36 + n * 2 >= n * 34 ) return Weld{ {}, {}, n };
+    return out;
 }
 
-Mesh MeshBuilder::make( bool filled ) const
+void MeshBuilder::weld()
 {
-    Mesh      mesh = { 0 };
-    const int n = static_cast<int>( vertexCount() );
+    if ( !m_weld || m_weld->m_of != vertexCount() ) m_weld = std::make_shared<const Weld>( welded() );
+}
+
+size_t MeshBuilder::streamBytes( size_t stream ) const
+{
+    const bool shared = m_weld && m_weld->m_of == vertexCount() && !m_weld->m_from.empty();
+    if ( stream == IndexStream ) return shared ? m_weld->m_index.size() * sizeof( uint16_t ) : 0;
+    return ( shared ? m_weld->m_from.size() : vertexCount() ) * bytesAVertex( stream );
+}
+
+Mesh MeshBuilder::make( bool filled, const Weld *share ) const
+{
+    Mesh         mesh = { 0 };
+    const size_t n = vertexCount();
     if ( n == 0 ) return mesh;
-    mesh.vertexCount = n;
-    mesh.triangleCount = n / 3;
+    if ( share && share->m_from.empty() ) share = nullptr;
+    const size_t up = share ? share->m_from.size() : n;
+    mesh.vertexCount = static_cast<int>( up );
+    mesh.triangleCount = static_cast<int>( n / 3 );
     mesh.vboId = static_cast<unsigned *>( MemAlloc( VertexBufferSlots * sizeof( unsigned ) ) );
     mesh.vaoId = rlLoadVertexArray();
     rlEnableVertexArray( mesh.vaoId );
-    for ( size_t k = 0; k < Streams; ++k )
+    for ( size_t k = 0; k < IndexStream; ++k )
     {
         const StreamLayout &l = Layout[k];
-        const void         *data = filled ? streamData( k, 0, streamBytes( k ) ) : nullptr;
-        mesh.vboId[l.m_place] = rlLoadVertexBuffer( data, static_cast<int>( streamBytes( k ) ), false );
+        const size_t        bytes = up * bytesAVertex( k );
+        const void         *data = filled ? streamData( k, 0, bytes, share ) : nullptr;
+        mesh.vboId[l.m_place] = rlLoadVertexBuffer( data, static_cast<int>( bytes ), false );
         rlSetVertexAttribute( static_cast<unsigned>( l.m_place ), l.m_components, l.m_type, l.m_normalized,
                               k == NormalStream ? 4 : 0, 0 );
         rlEnableVertexAttribute( static_cast<unsigned>( l.m_place ) );
-        g_uploadedBytes += static_cast<long long>( streamBytes( k ) );
+        g_uploadedBytes += static_cast<long long>( bytes );
+    }
+    if ( share )
+    {
+        const size_t bytes = n * sizeof( uint16_t );
+        mesh.vboId[IndexPlace] =
+            rlLoadVertexBufferElement( filled ? share->m_index.data() : nullptr, static_cast<int>( bytes ), false );
+        // raylib draws through the list when the mesh has one here; what is in it is never read again.
+        mesh.indices = static_cast<unsigned short *>( MemAlloc( sizeof( unsigned short ) ) );
+        g_uploadedBytes += static_cast<long long>( bytes );
     }
     rlDisableVertexArray();
     rlDisableVertexBuffer();
+    rlDisableVertexBufferElement();
     return mesh;
 }
 
-const void *MeshBuilder::streamData( size_t stream, size_t offset, size_t bytes ) const
+const void *MeshBuilder::streamData( size_t stream, size_t offset, size_t bytes, const Weld *share ) const
 {
-    if ( stream != NormalStream )
-    {
-        const void *data[Streams] = { m_pos.data(), m_uv.data(), nullptr, m_col.data(), m_uv2.data() };
-        return static_cast<const char *>( data[stream] ) + offset;
-    }
-    // Packed slice by slice (a slice may begin or end inside a vertex).
-    static std::vector<signed char> packed;   // (uploads are the main thread's alone)
+    if ( share && share->m_from.empty() ) share = nullptr;
+    if ( stream == IndexStream ) return reinterpret_cast<const char *>( share->m_index.data() ) + offset;
+    const void *data[IndexStream] = { m_pos.data(), m_uv.data(), nullptr, m_col.data(), m_uv2.data() };
+    if ( !share && stream != NormalStream ) return static_cast<const char *>( data[stream] ) + offset;
+    // Gathered and packed slice by slice (a slice may begin or end inside a vertex).
+    static std::vector<unsigned char> packed;   // (uploads are the main thread's alone)
     packed.resize( bytes );
-    for ( size_t i = 0; i < bytes; ++i )
+    const size_t size = bytesAVertex( stream );
+    for ( size_t done = 0; done < bytes; )
     {
-        const size_t at = offset + i, c = at % 4;
-        packed[i] = c == 3 ? static_cast<signed char>( 0 )
-                           : static_cast<signed char>( std::lround( std::clamp( m_nrm[at / 4 * 3 + c], -1.0f, 1.0f ) * 127.0f ) );
+        const size_t at = offset + done, up = at / size, from = at % size;
+        const size_t v = share ? share->m_from[up] : up, take = std::min( size - from, bytes - done );
+        signed char          nrm[4];
+        const unsigned char *src;
+        if ( stream == NormalStream )
+        {
+            packNormal( &m_nrm[v * 3], nrm );
+            src = reinterpret_cast<const unsigned char *>( nrm );
+        }
+        else
+            src = static_cast<const unsigned char *>( data[stream] ) + v * size;
+        std::memcpy( packed.data() + done, src + from, take );
+        done += take;
     }
     return packed.data();
 }
 
 void MeshBuilder::fill( const Mesh &mesh, size_t stream, size_t offset, size_t bytes ) const
 {
-    rlUpdateVertexBuffer( mesh.vboId[Layout[stream].m_place], streamData( stream, offset, bytes ),
-                          static_cast<int>( bytes ), static_cast<int>( offset ) );
+    const void *data = streamData( stream, offset, bytes, m_weld.get() );
+    if ( stream == IndexStream )
+    {   // (the list's binding belongs to the mesh's vertex array)
+        rlEnableVertexArray( mesh.vaoId );
+        rlUpdateVertexBufferElements( mesh.vboId[IndexPlace], data, static_cast<int>( bytes ), static_cast<int>( offset ) );
+        rlDisableVertexArray();
+        return;
+    }
+    rlUpdateVertexBuffer( mesh.vboId[Layout[stream].m_place], data, static_cast<int>( bytes ), static_cast<int>( offset ) );
 }
 
 Bounds MeshBuilder::bounds() const

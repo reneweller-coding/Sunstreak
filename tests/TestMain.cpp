@@ -5578,6 +5578,22 @@ int main( int argc, char **argv )
             check( cube.triangleCount() == count && std::abs( e.y - 2.3f ) < 0.01f && e.x < 6.51f,
                    "rounding adds no triangle, and the rounded shapes keep their sizes" );
 
+            // What the card gets is shared, and every corner of every triangle is still what it was.
+            const MeshBuilder::Weld share = round.welded();
+            const auto             &pos = round.positions(), &nrm = round.normals(), &uv = round.materials(), &uv2 = round.seconds();
+            const auto             &col = round.colors();
+            bool                    same = share.m_index.size() == round.vertexCount() && !share.m_from.empty() &&
+                                           share.m_from.size() * 2 < round.vertexCount();
+            for ( size_t v = 0; same && v < round.vertexCount(); ++v )
+            {
+                const size_t u = share.m_from[share.m_index[v]];
+                for ( size_t k = 0; k < 3; ++k )
+                    same = same && pos[u * 3 + k] == pos[v * 3 + k] && std::abs( nrm[u * 3 + k] - nrm[v * 3 + k] ) < 0.009f;
+                for ( size_t k = 0; k < 4; ++k ) same = same && col[u * 4 + k] == col[v * 4 + k];
+                for ( size_t k = 0; k < 2; ++k ) same = same && uv[u * 2 + k] == uv[v * 2 + k] && uv2[u * 2 + k] == uv2[v * 2 + k];
+            }
+            check( same, "shared vertices: a smooth body goes up with less than half, every corner as it was" );
+
             struct Group
             {
                 const char *m_name;
