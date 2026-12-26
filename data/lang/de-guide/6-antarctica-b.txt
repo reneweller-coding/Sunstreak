@@ -1,0 +1,4 @@
+# Antarktis, Paket B
+EKSTROM_ICE_SHELF | Deutschlands Neumayer III steht auf Stelzen im Schelfeis und wird angehoben, wenn der Schnee wächst.
+QUEEN_MAUD_LAND | Granitnadeln ragen hier aus dem Eis, und Flugzeuge mit Rädern landen auf blankem Blaueis.
+POLAR_PLATEAU | An der Wostok-Station waren es minus 89,2 Grad; fast vier Kilometer unter dem Eis liegt ein See.

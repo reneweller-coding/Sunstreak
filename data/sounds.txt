@@ -710,3 +710,8 @@ seagulls       | place:KING_GEORGE_ISLAND, place:ANTARCTIC_PENINSULA | shape:AN_
 seagulls       | place:DECEPTION_ISLAND | coast | dawn,day,dusk | 0.25 | 0.35 | 300
 ship_horn      | place:ANTARCTIC_PENINSULA | shape:AN_AP_SHIP,shape:AN_AP_LANDING | any | 0.10 | 0.40 | 900
 ship_horn      | place:DECEPTION_ISLAND | shape:AN_DI_SHIP | any | 0.10 | 0.40 | 900
+
+# --- Antarctica B
+desert_wind    | place:POLAR_PLATEAU | any | any | 0.50 | 0.45 | 400
+desert_wind    | place:QUEEN_MAUD_LAND, place:EKSTROM_ICE_SHELF | any | any | 0.35 | 0.40 | 400
+ship_horn      | place:EKSTROM_ICE_SHELF | coast | any | 0.06 | 0.45 | 900

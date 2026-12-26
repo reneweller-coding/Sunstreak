@@ -1,0 +1,4 @@
+# Antarctica, package B
+EKSTROM_ICE_SHELF | Germany's Neumayer III stands on legs on floating ice and is jacked up as the snow piles up.
+QUEEN_MAUD_LAND | Granite spires pierce the ice here, and planes on wheels land on bare blue ice.
+POLAR_PLATEAU | At Vostok it was once minus 89.2 degrees; a lake lies nearly four kilometres under the ice.

@@ -134,26 +134,57 @@ place ANTARCTIC_PENINSULA | ANTARCTIC PENINSULA | ANTARCTICA | ARCTIC | GRAHAM L
 
 place EKSTROM_ICE_SHELF | EKSTROM ICE SHELF | ANTARCTICA | ARCTIC | QUEEN MAUD LAND
     piste
-    land E6EDF3 DDE6EE EFF4F8
+    sea 1 0 -7
+    water 1A3650
+    land D4E0F0 C8D8EC DEE8F4
     hills 3 0 0
+    fog 0.0006 C4D6EE
+    clouds 0.3
     drive 2 0.15 0.9 1
     bends 0.25 0.2 0.05
+    scatter AN_E_CARGO 0.0012 14 60 1 1
+    scatter AN_E_WINDTURBINE 0.0004 30 90 1 1
+    landmark AN_E_NEUMAYER 24 34
+    landmark AN_E_CARGO 7 12
+    landmark AN_E_AIRCHEM 14 30
+    landmark AN_E_WINDTURBINE 18 40
+    landmark AN_E_EMPERORS 40 60
+    landmark AN_E_EMPERORS 70 110
+    landmark AN_E_CARGO 30 60
 
 place QUEEN_MAUD_LAND | QUEEN MAUD LAND | ANTARCTICA | ALPINE | QUEEN MAUD LAND
     piste
-    land E6EDF3 DDE6EE EFF4F8
-    ranges 6A5A50 D8DEE6 20
+    peak horn 13 11 14 6A5244 E6EEF8 0.93
+    land D4E0F0 C8D8EC DEE8F4
+    ranges 6A584E C6D4E8 14
     hills 24 8 6
+    fog 0.00045 C0D4EE
+    clouds 0.2
     drive 2 0.15 0.9 1
     bends 0.4 0.35 0.25
-    p ROCK 0.05 4 80
+    p ROCK 0.02 14 90 0.6 1.4
+    c 6E5A4C
+    landmark AN_Q_JAWS 70 100
+    landmark AN_Q_TROLL 16 28
+    landmark AN_Q_PRINCESS 26 45
+    landmark AN_Q_NOVO 14 26
+    landmark AN_Q_MAITRI 14 26
+    landmark AN_Q_RUNWAY 30 50
+    landmark AN_Q_CAMP 8 16
 
 place POLAR_PLATEAU | POLAR PLATEAU | ANTARCTICA | ARCTIC | EAST ANTARCTICA
     piste
-    land E6EDF3 DDE6EE EFF4F8
+    land D4E0F0 C8D8EC DEE8F4
     hills 4 0 0
+    fog 0.0007 CCD8EC
+    clouds 0.08
     drive 2 0.15 0.9 1
     bends 0.2 0.15 0.05
+    landmark AN_P_VOSTOK 18 30
+    landmark AN_P_CONCORDIA 26 44
+    landmark AN_P_TRAIN 7 12
+    landmark AN_P_CAMP 10 20
+    landmark AN_P_TRAIN 24 50
 
 place DRY_VALLEYS | MCMURDO DRY VALLEYS | ANTARCTICA | GOLDEN | VICTORIA LAND
     piste gravel

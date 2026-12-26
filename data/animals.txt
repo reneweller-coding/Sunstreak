@@ -3089,3 +3089,30 @@ col beak 1C1C24
 paint belly 3 5 95 180
 paint mark 5.0 6.4 55 180
 paint coat 5.5 5.8 80 180
+# --- Antarctica B
+species emperor like penguin
+size 1.55
+col skin F0B838
+col mark F6E8A0
+col legs 2A2624
+col hoof 2A2624
+col beak 6A4438
+paint skin 3.8 4.6 70 135
+
+species emperorchick like penguin
+size 0.85 1.2
+col coat A8AAB0
+col belly C4C6CC
+col beak 222228
+col mane 16161A
+col mark F4F4F0
+paint mane 4.6 7 0 180
+paint mark 5.3 6.4 45 115
+
+species snowpetrel like gull
+col coat F4F6FA
+col wing E8ECF4
+col belly FAFCFF
+col beak 222228
+col legs 444650
+col mane F4F6FA
