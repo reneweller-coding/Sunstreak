@@ -5,6 +5,7 @@
  */
 #include "Game.h"
 #include "Seat.h"
+#include "StartLog.h"
 
 #include "Clubs.h"
 
@@ -132,6 +133,15 @@ Game::Game( Settings &settings, const LaunchOptions &options )
 {
 }
 
+void Game::prewarm()
+{
+    biomeCount();
+    worldRoute();
+    countryTableSize();
+    m_models.buildPropModels();
+    startMark( "(prewarm done)" );
+}
+
 void Game::init()
 {
     if ( m_options.m_camera >= 0 ) m_settings.m_camera = m_options.m_camera;
@@ -149,19 +159,25 @@ void Game::init()
         while ( run && std::getline( run, line ) )
             if ( line.rfind( "place=", 0 ) == 0 ) m_savedPlace = line.substr( 6 );
     }
+    startMark( "records" );
     m_models.build();
+    startMark( "models" );
     if ( m_options.m_car >= 0 ) m_settings.m_car = m_options.m_car;
     m_carIndex = std::clamp( m_settings.m_car, 0, DriveCount - 1 );
     m_paintIndex = std::clamp( m_settings.m_paint, 0, PaintCount - 1 );
     m_car.m_spec = carSpec( m_carIndex );
     applyLivery();
     m_renderer.init();
+    startMark( "renderer" );
     m_world.init( &m_models );
+    startMark( "world" );
     const std::vector<std::string> dirs = { std::string( GetApplicationDirectory() ) + "music",
                                             configDirectory() + "/music" };
     m_audioOk = !m_options.m_mute && m_audio.init( dirs );
     m_audio.setVolumes( m_settings.m_musicVolume, m_settings.m_sfxVolume );
+    startMark( "audio" );
     m_haptics.init();
+    startMark( "haptics" );
     m_lab.m_seed = randomSeed();
     m_lab.m_params.m_biome = SceneryWorld;
     TrackSetup fromCode;
@@ -1473,7 +1489,9 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_track = std::make_unique<Track>( seed, road,
                                        m_setup.m_startBiome >= 0 ? m_setup.m_startBiome : m_options.m_startBiome );
     if ( choices ) m_track->setTourChoices( *choices );
+    startMark( "  setup: clear" );
     m_track->generateTo( startS + ViewDistance + 600.0 );
+    startMark( "  setup: road" );
     m_calendar = calendar( startS );
     m_world.m_calendar = m_calendar;
     const Segment &seg = m_track->segment( static_cast<long>( startS / SegmentLength ) );
@@ -1489,6 +1507,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
         needTrafficAt( startS );
         needTrafficAt( startS + 900.0 );
     }
+    startMark( "  setup: traffic models" );
     m_traffic.reset( seed, startS );
     m_crashTest = false;
     m_hazardPhase = 0.0f;
@@ -1510,7 +1529,9 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_delivered = 0;
     m_race.m_rivals.clear();
     m_particles.clear();
+    startMark( "  setup: before world" );
     m_world.update( *m_track, startS, 1000 );
+    startMark( "  setup: world baked" );
     m_camInit = false;
     m_popups.clear();
     m_guideCard.arrive( m_track->stageBiome( m_track->stageAt( startS ) ) );

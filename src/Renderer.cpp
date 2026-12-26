@@ -695,7 +695,7 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
         if ( c.m_alpha >= 1.0f && std::abs( c.m_s - playerS ) < ShadowExtent )
         {
             const Matrix at = poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin );
-            DrawMesh( c.m_mesh ? *c.m_mesh : in.m_models->m_playerCarsFar[c.m_car][c.m_paint], m_depthMaterial,
+            DrawMesh( c.m_mesh ? *c.m_mesh : in.m_models->playerCar( c.m_car, c.m_paint, true ), m_depthMaterial,
                       c.m_lean == 0.0f ? at : MatrixMultiply( MatrixRotateZ( c.m_lean ), at ) );
         }
     if ( in.m_player && in.m_models->m_bike.m_on )
@@ -703,7 +703,7 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
                   in.m_pillion, in.m_greeting, m_depthMaterial );
     else if ( in.m_player )
         DrawMesh( in.m_models->m_liveryFar.vaoId ? in.m_models->m_liveryFar
-                                                 : in.m_models->m_playerCarsFar[in.m_car][in.m_paint],
+                                                 : in.m_models->playerCar( in.m_car, in.m_paint, true ),
                   m_depthMaterial, poseMatrix( in.m_player->pose( track ), origin ) );
     if ( in.m_other && std::abs( in.m_other->m_s - playerS ) < ShadowExtent )
     {
@@ -713,7 +713,7 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
         else
             DrawMesh( in.m_otherDress && in.m_otherDress->m_liveryFar.vaoId
                           ? in.m_otherDress->m_liveryFar
-                          : in.m_models->m_playerCarsFar[in.m_otherCar][in.m_otherPaint],
+                          : in.m_models->playerCar( in.m_otherCar, in.m_otherPaint, true ),
                       m_depthMaterial, at );
     }
     rlEnableBackfaceCulling();
@@ -1580,9 +1580,9 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, c.m_s ) );
         // A rival, a local hero, a thief: its wheels turn as it rolls.
         setF( s, "wheelRoll", static_cast<float>( std::fmod( c.m_s, 4096.0 ) ) + 0.001f );
-        const auto &cars = std::abs( c.m_s - playerS ) > CarFar ? models.m_playerCarsFar : models.m_playerCars;
+        const bool   far = std::abs( c.m_s - playerS ) > CarFar;
         const Matrix at = poseMatrix( p, origin );
-        DrawMesh( c.m_mesh ? *c.m_mesh : cars[c.m_car][c.m_paint], m_material,
+        DrawMesh( c.m_mesh ? *c.m_mesh : models.playerCar( c.m_car, c.m_paint, far ), m_material,
                   c.m_lean == 0.0f ? at : MatrixMultiply( MatrixRotateZ( c.m_lean ), at ) );
         setF( s, "wheelRoll", 0.0f );
         shadows.push_back( { p, carSpec( c.m_car ).m_width, carSpec( c.m_car ).m_length } );
@@ -1629,7 +1629,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         }
         else
         {
-            DrawMesh( models.m_livery.vaoId ? models.m_livery : models.m_playerCars[in.m_car][in.m_paint], m_material,
+            DrawMesh( models.m_livery.vaoId ? models.m_livery : models.playerCar( in.m_car, in.m_paint, false ), m_material,
                       poseMatrix( playerPose, origin ) );
         }
         setSplash( s, 0.0f, 0.0f, 0.0f, 0.0f );
@@ -1666,7 +1666,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         else
             DrawMesh( in.m_otherDress && in.m_otherDress->m_livery.vaoId
                           ? in.m_otherDress->m_livery
-                          : models.m_playerCars[in.m_otherCar][in.m_otherPaint],
+                          : models.playerCar( in.m_otherCar, in.m_otherPaint, false ),
                       m_material, at );
         const float h = static_cast<float>( pc.m_y - roadPose( track, pc.m_s, pc.m_x, 0.0f ).m_pos.m_y );
         const float k = 1.0f / ( 1.0f + std::max( 0.0f, h ) * 0.2f );
@@ -1704,7 +1704,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setF( s, "objectAlpha", c.m_alpha );
         setF( s, "objectShade", 1.0f );
         const Matrix at = poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin );
-        DrawMesh( c.m_mesh ? *c.m_mesh : models.m_playerCars[c.m_car][c.m_paint], m_material,
+        DrawMesh( c.m_mesh ? *c.m_mesh : models.playerCar( c.m_car, c.m_paint, false ), m_material,
                   c.m_lean == 0.0f ? at : MatrixMultiply( MatrixRotateZ( c.m_lean ), at ) );
     }
     // The glass of undersea tunnels: tinted panes, shiny, seen through.

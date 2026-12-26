@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Data.h"
+#include "StartLog.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -193,6 +194,7 @@ const std::vector<DataShape> &dataShapes()
     return cache.get(
         []
         {
+            startMark( "  (before data shapes)" );
             // Every file on its own, on a few threads; put together in the files' order.
             const std::vector<std::string>      files = dataNames( "landmarks/" ), more = dataNames( "creatures/" );
             const size_t                        count = files.size() + more.size();
@@ -215,6 +217,7 @@ const std::vector<DataShape> &dataShapes()
             std::vector<DataShape> out;
             out.reserve( all );
             for ( auto &p : parts ) std::move( p.begin(), p.end(), std::back_inserter( out ) );
+            startMark( "  (data shapes parsed)" );
             return out;
         } );
 }

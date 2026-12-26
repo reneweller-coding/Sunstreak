@@ -9,6 +9,7 @@
  *
  * @author Rene Weller
  */
+#include "StartLog.h"
 #include "Config.h"
 #include "Game.h"
 #include "IconPng.h"
@@ -17,6 +18,10 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <memory>
+#include <thread>
+
+using sunstreak::startMark;
 
 /**
  * @brief Starts the game.
@@ -26,6 +31,7 @@
  */
 int main( int argc, char **argv )
 {
+    startMark( "main" );
     using namespace sunstreak;
     LaunchOptions options = parseCommandLine( argc, argv );
     if ( !options.m_unknown.empty() )
@@ -85,7 +91,12 @@ int main( int argc, char **argv )
     SetConfigFlags( flags );
     int w = options.m_width ? options.m_width : settings.m_windowWidth;
     int h = options.m_height ? options.m_height : settings.m_windowHeight;
+    startMark( "settings" );
+    // The places and the props are made ready while the window opens.
+    auto        game = std::make_unique<sunstreak::Game>( settings, options );
+    std::thread warm( [&game] { game->prewarm(); } );
     InitWindow( w, h, "Sunstreak" );
+    startMark( "window" );
     const int     monitor = GetCurrentMonitor();
     const int     mw = GetMonitorWidth( monitor ), mh = GetMonitorHeight( monitor );
     const Vector2 mpos = GetMonitorPosition( monitor );
@@ -114,13 +125,16 @@ int main( int argc, char **argv )
                   : settings.m_fpsLimit    ? settings.m_fpsLimit
                                            : ( settings.m_vsync ? 0 : 240 ) );
 
+    warm.join();
     {
-        Game game( settings, options );
-        game.init();
-        while ( !WindowShouldClose() && !game.wantsQuit() )
+        game->init();
+        startMark( "game init" );
+        int frames = 0;
+        while ( !WindowShouldClose() && !game->wantsQuit() )
         {
             const float dt = std::min( GetFrameTime(), 0.05f );
-            game.frame( dt );
+            game->frame( dt );
+            if ( ++frames <= 3 || frames == 10 ) startMark( "frame" );
         }
         if ( !options.m_width && !IsWindowState( FLAG_BORDERLESS_WINDOWED_MODE ) )
         {
@@ -128,7 +142,8 @@ int main( int argc, char **argv )
             settings.m_windowHeight = GetScreenHeight();
         }
         if ( !options.m_width ) saveSettings( settings );
-        game.shutdown();
+        game->shutdown();
+        game.reset();
     }
     CloseWindow();
     return 0;

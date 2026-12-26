@@ -26,7 +26,9 @@ Your own music can come along: put `.ogg`, `.mp3`, `.flac`, `.wav`, `.xm` or `.m
 | TRAVEL | The world tour without a clock, for the places, the passport and the postcards |
 | DAILY CHALLENGE | Today's track, the same all day, with a twist |
 | RALLIES | Ten long-distance routes and the journeys between two places |
-| CHAMPIONSHIP | Five races against eleven rivals |
+| CHAMPIONSHIP | A season of eight races round the world, for cars or motorcycles |
+| CAREER | A courier's life: goods, pay and a workshop |
+| TWO PLAYERS | A duel or a tour together on a split screen |
 | TRACK LAB | Build a track from its settings, or type in a code |
 | GARAGE | Your car, its paint, rims, decals and number plate |
 | PASSPORT | The map of the tour, stamps, regions, postcards, album and awards |
@@ -135,9 +137,39 @@ The journeys run from one place of the tour to another: London - Paris, Venice -
 
 [shot rallies] The rallies and journeys.
 
+## Your own journey
+
+The first line under RALLIES AND JOURNEYS is YOUR OWN JOURNEY. NEW JOURNEY opens the world map: move the cursor with the stick or the mouse, step from place to place with the d-pad or the arrow keys, zoom with LT and RT (or + and -), or press Y (TAB) to pick by country and place. Choose a start, then a destination. The game proposes three ways: DIRECT, the shortest; SCENIC, a longer one by national parks, coasts, mountains and famous towns; and LEGENDARY, by way of the legendary roads near the line. Left and right choose the way, up and down its length (all places, or 5, 8, 12 or 20 of them). SURPRISE ME (X) draws two places by lot.
+
+A journey is driven like the others: the clock counts up, there are no forks, each next place is announced, and seas are crossed through glass tunnels, by ferry or by car train. A long one can be stopped with SAVE AND QUIT in the pause menu and taken up again with CONTINUE. MY JOURNEYS keeps the last eight with your best times.
+
+Every journey has a code, shown with each proposal. Pass it on: ENTER A CODE (or CODE in the Track Lab) takes journey codes as well as track codes.
+
 ## Championship
 
-Five races on generated tracks against eleven rivals, from the back of the grid. Points go 10-8-6-5-4-3-2-1 per race, and the standings come after each. The rivals draft in your slipstream, and you in theirs.
+CHAMPIONSHIP on the title screen offers CARS, MOTORCYCLES, SHORT CUP and TROPHIES. SHORT CUP is the championship of five races on drawn tracks. CARS and MOTORCYCLES are two separate leagues: a season is eight races of 8 to 15 km at real places on at least five continents, always with a city by night, a mountain road, a race in rain or snow, a desert or steppe and a coast. The calendar shows each race's country, length, month and hour, weather and, once driven, its winner; there you also choose your vehicle (in the motorcycle league every machine is lent to you, and the rivals' machines go as well as yours). There are three divisions: the Rookie League, the Continental Series and the World Championship. The first three of a season rise, the last three fall, and the rivals get quicker and make fewer mistakes the higher you are (DIFFICULTY applies as well). Points are 10-8-6-5-4-3-2-1, plus one for the fastest last two kilometres. Every race counts; there is nothing to qualify for. You start the first race from the back, later among the last six, further back the better you stand. Each division has eleven drivers of its own, each with a way of driving: rain specialist, slipstreamer, late braker, rocket start, steady, defender, night owl, mountain goat or hothead. Before a race two of them are introduced, one of them your opponent of the season, the driver nearest to you in the table, who has something to say before and after. The season is saved after every race and goes on from the calendar; quitting a race records nothing. Finished seasons stand on the trophy shelf.
+
+## Career
+
+CAREER in the title menu starts a life on the road of its own. Choose a home among twelve towns (or SURPRISE ME) and a modest first vehicle, a small car or a 125 motorcycle. Nothing here touches the other modes: the money, the parts and the rules exist only in the career, so records stay comparable.
+
+**The board.** Every place has a board with up to six jobs: what to carry, where to, how many stages, the pay, and who asks. The board does not change when you leave and come back; a new one is drawn after each job. Goods come from the region. There are six kinds: PLAIN, FRAGILE (crashes, hard landings and speed bumps harm it), EXPRESS (on time pays double), COLD (spoils with time, faster in the heat), HEAVY (slower to pull away and stop, needs a car, pays better) and PASSENGER (wants a smooth drive, and tips for it).
+
+**The drive.** You drive the chain of places shown on the board, with the sea crossings on the way. The clock is a soft one: being late costs pay but never ends the run. The left of the screen shows the goods, their destination, their condition and the kilometres left. A crash costs a little repair money, and a speed camera 30 credits, both taken from the pay. SAVE AND QUIT in the pause menu keeps a job where you are; GIVE UP THE JOB ends it without pay.
+
+**The workshop.** Brakes, engine, suspension (the goods suffer less) and boost tank each come in three levels. Four sets of tyres (road, rain, winter, gravel) are each better on their own ground and weather and a little worse elsewhere; choose the set before you drive. All cars and motorcycles of the game can be bought. Bars show what a purchase changes. Prices differ a little from country to country.
+
+**The long road.** Deliveries earn reputation in seven ranks, from ERRAND RUNNER to WORLD COURIER. Higher ranks bring longer routes, better pay, jobs to other continents and twelve special contracts, each a short story of its own.
+
+## Two players
+
+TWO PLAYERS on the title screen splits the window between two drivers on one computer. Each picks a vehicle and paint with their own controls and says when they are ready; below that are the mode, the place, the length, rivals, traffic, the direction of the split (top and bottom, or side by side) and CATCH-UP.
+
+With two gamepads each player has one (the Steam Deck's own controls count as the first). With one gamepad it belongs to player one and the keyboard to player two. Without a gamepad player one drives with the arrow keys (boost right Shift, camera Backspace, look back right Ctrl, horn Enter) and player two with W A S D (boost left Shift or Space, camera C, look back X, horn F).
+
+DUEL is a race from the start line over 5, 10 or 20 km, alone or among ten rivals; the results show both times, places and top speeds and count the duels won this evening. TOUR TOGETHER is the world tour without a clock: at a fork the leader chooses, and the other comes along.
+
+With CATCH-UP on, the car behind gets a gentle pull that grows with the gap. A car more than 1200 m behind is always set back on the road 250 m behind the leader (CAUGHT UP). In both modes there are no police, hitchhikers, local heroes, train races, washes or photo jobs, and there is no replay, ghost or photo mode.
 
 ## Track Lab
 
@@ -240,6 +272,10 @@ In 52 countries bumps lie across the road at both ends of a village, painted or 
 Where shallow water runs over the road between marker posts, drive through: it sprays and washes some of the dirt off. Near harbours and canals a bridge may stand open ahead of you. It comes down in time, or it opens behind you for a boat; you never have to wait for it. All these are only in the endless run and in TRAVEL.
 
 [shot ford] A ford on the Gibb River Road in Western Australia.
+
+## Snow ploughs
+
+On a snowy stage you will usually meet one snow plough. Behind it lies a cleared lane: dark, wet asphalt with a low ridge of snow at the side the blade throws to. The strip reaches several hundred metres back and fades out at its far end. While you drive in it your tyres grip as on a wet road, much better than in slush. A plough coming the other way clears the oncoming lane. Ploughs keep their lane, so you can tuck in behind one or pass it. There are none in national parks.
 
 # Life on the road
 
@@ -353,6 +389,10 @@ Farms, barns, greenhouses, drying mats and herds of the region's breeds stand am
 
 [shot forest] The Black Forest, close to the road on both sides.
 
+## Markets in town
+
+Some places keep a market day. On that day, between six in the morning and seven in the evening, towns as well as villages set up stalls: a row along one side of the street, in the parking lane, facing the pavement, with sellers and buyers. The road itself stays open. The market belongs to the calendar, so modes in which times are compared do not show it.
+
 # Weather, light and seasons
 
 ## Weather
@@ -439,6 +479,8 @@ The top ten with your initials, your total kilometres, titles, places and countr
 # Settings
 
 [table settings]
+
+LANGUAGE offers ENGLISH, DEUTSCH and AUTOMATIC, which takes the language of your computer; the change shows at once. In German the countries, many towns and regions, the travel guide, the rivals and the goods are German as well; road signs, shop signs, number plates and songs stay as they are in their country. Whoever has played before keeps English until the setting is changed.
 
 On the Steam Deck, or wherever frames matter, PROFILE switches the performance in one go: BATTERY (40 frames at 70 % resolution, no shadows), BALANCED (60 frames at 85 %, no shadows) or QUALITY (full resolution, shadows, as fast as the display). F3 shows the frame's cost in milliseconds, for the processor and the graphics card.
 

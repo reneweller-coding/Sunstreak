@@ -284,8 +284,9 @@ struct ParkedModel
 /** @brief A traffic vehicle's mesh and size. */
 struct VehicleModel
 {
-    Mesh      m_mesh{};                      ///< on the GPU
-    Mesh      m_far{};                       ///< the same from afar and in the shadow map (none: m_mesh serves)
+    mutable Mesh m_mesh{};                   ///< on the GPU
+    mutable Mesh m_far{};                    ///< the same from afar and in the shadow map (none: m_mesh serves)
+    int          m_later = -1;               ///< the data shape whose meshes are made when first drawn (uploadLater())
     float     m_length = 4;                  ///< metres
     float     m_width = 1.8f;                ///< metres
     bool      m_truck = false;               ///< slow and long
@@ -322,6 +323,13 @@ struct VehicleModel
     Color     m_paint{};              ///< and its paint
     PlateKindE m_plateKind = PlateKindE::CAR;   ///< whose plates it carries (lorries and two-wheelers by their flags)
 };
+
+/**
+ * @brief Builds and sends to the card the meshes of a vehicle that has only its data shape so far (the police cars,
+ *        ambulances and fire engines of every country: of over a hundred, a drive sees one or two). Main thread only.
+ * @param[in] vm  the vehicle (m_later >= 0)
+ */
+void uploadLater( const VehicleModel &vm );
 
 /**
  * @brief Builds a place-name sign on two posts, its face towards -z (the driver, with the road's heading as yaw).
@@ -574,6 +582,7 @@ public:
 
     /** @brief Builds the props and their far and round models only, no vehicles and no meshes (tests, model sheets). */
     void buildPropModels();
+    bool m_propsBuilt = false;   ///< buildPropModels() has run (Game::prewarm()): build() leaves it
 
     /**
      * @brief A prop's moving parts (its prop() model has none of them; propFar() has them at rest).
@@ -734,10 +743,19 @@ public:
     std::vector<MeshBuilder> m_flags;        ///< a flag on its pole per country (countryAt order), facing -z
     MeshBuilder              m_borderPost;   ///< customs booth and raised barrier, front (+x) to the road
 
-    std::array<std::array<Mesh, PaintCount>, CarCount>
-                              m_playerCars{};        ///< the player's cars in plain paint (rivals, ghosts)
-    std::array<std::array<Mesh, PaintCount>, CarCount>
-                              m_playerCarsFar{};     ///< the same from afar and in the shadow map
+    /**
+     * @brief One of the player's cars in plain paint (rivals, ghosts), painted and sent to the card when first drawn: of
+     *        the fourteen paints of each only a few are ever seen.
+     * @param[in] car    which car
+     * @param[in] paint  which paint
+     * @param[in] far    the one from afar and in the shadow map
+     * @return its mesh
+     */
+    const Mesh &playerCar( int car, int paint, bool far ) const;
+    std::array<std::array<MeshBuilder, 2>, CarCount>
+        m_carShapes;   ///< the cars up close and from afar in the key colours, their wheels tagged
+    mutable std::array<std::array<std::array<Mesh, 2>, PaintCount>, CarCount>
+                              m_playerCars{};        ///< those painted so far (playerCar())
     Mesh                      m_livery{};            ///< the player's own car, dressed in the garage
     Livery                    m_liveryOf{};          ///< what m_livery shows
     Mesh                      m_liveryFar{};         ///< the same from afar: it casts the car's shadow

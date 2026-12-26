@@ -1,5 +1,33 @@
 # Sunstreak release notes
 
+## Unreleased
+
+Two at one screen, a championship with drivers who have names and habits, journeys of your own between any two places, a
+life as a courier with a workshop, and the whole game in German. It starts sooner and needs less memory.
+
+- **Two players:** one computer, one screen in two halves, top and bottom or side by side. DUEL is a race over 5, 10 or 20
+  km, alone or among ten rivals; TOUR TOGETHER is the world tour without a clock, the leader choosing at the forks. Two
+  gamepads, one gamepad and the keyboard, or two on the keyboard. CATCH-UP pulls the car behind gently along.
+- **A championship round the world:** a season of eight races at real places on at least five continents, for cars and for
+  motorcycles, through three divisions with promotion and relegation. Thirty-three rivals with names and ways of driving,
+  from the rain specialist to the hothead; one of them is your opponent of the season. The five quick races are still
+  there as the SHORT CUP.
+- **Your own journeys:** pick a start and a destination on the world map, and the game proposes three ways there: direct,
+  scenic, or by way of the legendary roads. Long ones can be saved under way. Every journey has a code to pass on.
+- **Career:** begin with a small car or a 125 in one of twelve home towns, carry what each region sends (247 kinds of
+  goods, from cork bales to a string quartet), and spend the pay in the workshop on brakes, engine, suspension, tyres and
+  vehicles. Seven ranks lead from errand runner to world courier, with twelve special contracts on the way. Nothing in it
+  touches the other modes.
+- **German:** menus, messages, places, rivals, goods and the travel guide. LANGUAGE in the settings switches at once; a new
+  installation takes the language of the computer.
+- **Sooner there, with less memory:** about half a second to a second less until the title, and a fifth less memory.
+- **Snow ploughs plough:** behind one lies a cleared lane, dark and wet, with the grip of a wet road.
+- **Market day in town:** where a country keeps a market day, a row of stalls stands along one side of the street.
+- **Souvenirs told at a glance:** nine made anew, among them the Swiss Guard, the cichlids of Lake Malawi and the basalt
+  columns of Northern Ireland.
+- **Calmer traffic:** oncoming cars making room no longer twitch to the side and back; they move over smoothly and stay
+  there until you are past.
+
 ## 1.6.0
 
 The road itself says more about where you are: level crossings, speed bumps, fords and lifting bridges, road works, petrol

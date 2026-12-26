@@ -1239,6 +1239,46 @@ void leagueTests()
 }
 
 /**
+ * @brief The road of a new track is baked on several threads, each on a copy of the track (World::bakeAhead()): the
+ *        chunks come out as when one thread bakes them one after the other, whichever is done first.
+ */
+static void parallelBakeTests()
+{
+    using namespace sunstreak;
+    Models models;
+    models.buildPropModels();
+    constexpr long Count = 6;
+    for ( const char *place : { "TOKYO", "BLACK_FOREST" } )
+    {
+        TrackParams params;
+        params.m_biome = biomeId( place );
+        World world;
+        world.init( &models );
+        auto hashOf = [&]( Track &track, long q )
+        {
+            BakedChunk c;
+            c.m_index = q;
+            world.bake( track, c );
+            uint64_t hash = 1469598103934665603ull;
+            for ( const MeshBuilder *m : { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals,
+                                           &c.m_life, &c.m_lifeFair } )
+                hash = m->contentHash( hash );
+            return hash;
+        };
+        Track                 alone( 3, params );
+        std::vector<uint64_t> one( Count ), many( Count );
+        for ( long q = 0; q < Count; ++q ) one[static_cast<size_t>( q )] = hashOf( alone, q );
+        const Track              start( 3, params );
+        std::vector<Track>       copies( Count, start );
+        std::vector<std::thread> threads;
+        for ( long q = Count - 1; q >= 0; --q )
+            threads.emplace_back( [&, q] { many[static_cast<size_t>( q )] = hashOf( copies[static_cast<size_t>( q )], q ); } );
+        for ( std::thread &t : threads ) t.join();
+        check( one == many, "chunks baked at once on copies of the track are those baked one after the other" );
+    }
+}
+
+/**
  * @brief Runs the tests; with "--regions FILE" it writes the dump of what the data decide instead, with
  *        "--regions-report FILE" the report of what is a place's own, with "--memory" what the models take and with
  *        "--hashes" a hash of the triangles of five places.
@@ -9219,6 +9259,7 @@ int main( int argc, char **argv )
     splitTests( check );
     routePlanTests( check );
     careerTests( check );
+    parallelBakeTests();
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }

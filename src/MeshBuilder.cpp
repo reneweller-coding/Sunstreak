@@ -8,6 +8,7 @@
 #include "Upkeep.h"
 
 #include "MathUtil.h"
+#include "StartLog.h"
 #include "Rng.h"
 
 #include <rlgl.h>
@@ -828,32 +829,9 @@ void MeshBuilder::appendBasis( const MeshBuilder &src, Vector3 left, Vector3 up,
 
 Mesh MeshBuilder::upload() const
 {
-    Mesh      mesh = { 0 };
-    const int n = static_cast<int>( m_pos.size() / 3 );
-    if ( n == 0 ) return mesh;
-    mesh.vertexCount = n;
-    mesh.triangleCount = n / 3;
-    mesh.vertices = static_cast<float *>( MemAlloc( static_cast<unsigned>( m_pos.size() * sizeof( float ) ) ) );
-    mesh.normals = static_cast<float *>( MemAlloc( static_cast<unsigned>( m_nrm.size() * sizeof( float ) ) ) );
-    mesh.texcoords = static_cast<float *>( MemAlloc( static_cast<unsigned>( m_uv.size() * sizeof( float ) ) ) );
-    mesh.colors = static_cast<unsigned char *>( MemAlloc( static_cast<unsigned>( m_col.size() ) ) );
-    mesh.texcoords2 = static_cast<float *>( MemAlloc( static_cast<unsigned>( m_uv2.size() * sizeof( float ) ) ) );
-    std::memcpy( mesh.texcoords2, m_uv2.data(), m_uv2.size() * sizeof( float ) );
-    std::memcpy( mesh.vertices, m_pos.data(), m_pos.size() * sizeof( float ) );
-    std::memcpy( mesh.normals, m_nrm.data(), m_nrm.size() * sizeof( float ) );
-    std::memcpy( mesh.texcoords, m_uv.data(), m_uv.size() * sizeof( float ) );
-    std::memcpy( mesh.colors, m_col.data(), m_col.size() );
-    UploadMesh( &mesh, false );
-    // The card has it now. raylib would keep this copy till the mesh is unloaded, and nothing reads it: hundreds of
-    // megabytes with every paint of everything that drives. UnloadMesh() takes empty pointers.
-    for ( float **copy : { &mesh.vertices, &mesh.normals, &mesh.texcoords, &mesh.texcoords2 } )
-    {
-        MemFree( *copy );
-        *copy = nullptr;
-    }
-    MemFree( mesh.colors );
-    mesh.colors = nullptr;
-    return mesh;
+    // No copy on the processor's side (raylib's UploadMesh() would want one): hundreds of megabytes with every paint of
+    // everything that drives. UnloadMesh() takes empty pointers.
+    return make( true );
 }
 
 void MeshBuilder::clear()
@@ -875,15 +853,24 @@ struct StreamLayout
 {
     int  m_place;        ///< the attribute's place in the shader
     int  m_components;   ///< values per vertex
-    int  m_type;         ///< RL_FLOAT or RL_UNSIGNED_BYTE
-    bool m_normalized;   ///< bytes read as 0..1
+    int  m_type;         ///< RL_FLOAT, RL_UNSIGNED_BYTE or SignedByte
+    bool m_normalized;   ///< bytes read as 0..1 (signed ones as -1..1)
 };
+
+/** @brief GL_BYTE, which rlgl passes on to OpenGL but does not name. */
+constexpr int SignedByte = 0x1400;
+
+/**
+ * @brief The stream of the normals: kept as floats here, sent as three signed bytes and one of padding. A third of the
+ *        floats' size, and half a degree off at most, which no eye sees (the shader makes them unit length again).
+ */
+constexpr size_t NormalStream = 2;
 
 /** @brief The five buffers in the order of MeshBuilder::fill(). */
 constexpr StreamLayout Layout[MeshBuilder::Streams] = {
     { RL_DEFAULT_SHADER_ATTRIB_LOCATION_POSITION, 3, RL_FLOAT, false },
     { RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD, 2, RL_FLOAT, false },
-    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_NORMAL, 3, RL_FLOAT, false },
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_NORMAL, 3, SignedByte, true },
     { RL_DEFAULT_SHADER_ATTRIB_LOCATION_COLOR, 4, RL_UNSIGNED_BYTE, true },
     { RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD2, 2, RL_FLOAT, false },
 };
@@ -894,12 +881,13 @@ constexpr int VertexBufferSlots = 9;   ///< at least raylib's MAX_MESH_VERTEX_BU
 
 size_t MeshBuilder::streamBytes( size_t stream ) const
 {
-    const size_t perVertex = static_cast<size_t>( Layout[stream].m_components ) *
-                             ( Layout[stream].m_type == RL_FLOAT ? sizeof( float ) : 1 );
+    const size_t perVertex = stream == NormalStream ? 4
+                             : static_cast<size_t>( Layout[stream].m_components ) *
+                                   ( Layout[stream].m_type == RL_FLOAT ? sizeof( float ) : 1 );
     return vertexCount() * perVertex;
 }
 
-Mesh MeshBuilder::reserve() const
+Mesh MeshBuilder::make( bool filled ) const
 {
     Mesh      mesh = { 0 };
     const int n = static_cast<int>( vertexCount() );
@@ -912,19 +900,40 @@ Mesh MeshBuilder::reserve() const
     for ( size_t k = 0; k < Streams; ++k )
     {
         const StreamLayout &l = Layout[k];
-        mesh.vboId[l.m_place] = rlLoadVertexBuffer( nullptr, static_cast<int>( streamBytes( k ) ), false );
-        rlSetVertexAttribute( static_cast<unsigned>( l.m_place ), l.m_components, l.m_type, l.m_normalized, 0, 0 );
+        const void         *data = filled ? streamData( k, 0, streamBytes( k ) ) : nullptr;
+        mesh.vboId[l.m_place] = rlLoadVertexBuffer( data, static_cast<int>( streamBytes( k ) ), false );
+        rlSetVertexAttribute( static_cast<unsigned>( l.m_place ), l.m_components, l.m_type, l.m_normalized,
+                              k == NormalStream ? 4 : 0, 0 );
         rlEnableVertexAttribute( static_cast<unsigned>( l.m_place ) );
+        g_uploadedBytes += static_cast<long long>( streamBytes( k ) );
     }
     rlDisableVertexArray();
     rlDisableVertexBuffer();
     return mesh;
 }
 
+const void *MeshBuilder::streamData( size_t stream, size_t offset, size_t bytes ) const
+{
+    if ( stream != NormalStream )
+    {
+        const void *data[Streams] = { m_pos.data(), m_uv.data(), nullptr, m_col.data(), m_uv2.data() };
+        return static_cast<const char *>( data[stream] ) + offset;
+    }
+    // Packed slice by slice (a slice may begin or end inside a vertex).
+    static std::vector<signed char> packed;   // (uploads are the main thread's alone)
+    packed.resize( bytes );
+    for ( size_t i = 0; i < bytes; ++i )
+    {
+        const size_t at = offset + i, c = at % 4;
+        packed[i] = c == 3 ? static_cast<signed char>( 0 )
+                           : static_cast<signed char>( std::lround( std::clamp( m_nrm[at / 4 * 3 + c], -1.0f, 1.0f ) * 127.0f ) );
+    }
+    return packed.data();
+}
+
 void MeshBuilder::fill( const Mesh &mesh, size_t stream, size_t offset, size_t bytes ) const
 {
-    const void *data[Streams] = { m_pos.data(), m_uv.data(), m_nrm.data(), m_col.data(), m_uv2.data() };
-    rlUpdateVertexBuffer( mesh.vboId[Layout[stream].m_place], static_cast<const char *>( data[stream] ) + offset,
+    rlUpdateVertexBuffer( mesh.vboId[Layout[stream].m_place], streamData( stream, offset, bytes ),
                           static_cast<int>( bytes ), static_cast<int>( offset ) );
 }
 

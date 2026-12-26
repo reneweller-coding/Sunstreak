@@ -543,7 +543,7 @@ public:
      *        fill() brings the data over, in as many slices as wanted.
      * @return the mesh (empty if there is no triangle)
      */
-    Mesh reserve() const;
+    Mesh reserve() const { return make( false ); }
 
     /**
      * @brief Copies a slice of one vertex buffer's data to the GPU.
@@ -750,6 +750,22 @@ public:
     }
 
 private:
+    /**
+     * @brief Makes a mesh's vertex buffers.
+     * @param[in] filled  with their data; else empty, for fill()
+     * @return the mesh (empty if there is no triangle)
+     */
+    Mesh make( bool filled ) const;
+
+    /**
+     * @brief A slice of one stream's data as the card wants it.
+     * @param[in] stream  which buffer
+     * @param[in] offset  the first byte
+     * @param[in] bytes   how many
+     * @return them (the normals packed into a buffer that the next call overwrites; main thread only)
+     */
+    const void *streamData( size_t stream, size_t offset, size_t bytes ) const;
+
     std::vector<float>         m_pos;            ///< xyz per vertex
     std::vector<float>         m_nrm;            ///< normal per vertex
     std::vector<unsigned char> m_col;            ///< rgba per vertex
