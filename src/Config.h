@@ -126,7 +126,11 @@ struct LaunchOptions
     int         m_camera = -1;            ///< a camera for this run only (-1: the settings')
     std::string m_code;                   ///< start this track code at once
     bool        m_championship = false;   ///< start a championship at once
+    int         m_league = 0;             ///< testing: start this round (1..8) of a league season drawn by --seed (0: none)
+    bool        m_leagueBikes = false;    ///< testing: the league's motorcycle class
+    int         m_leagueDivision = 0;     ///< testing: its division (0..2)
     std::string m_screen;                 ///< open a menu screen at once: lab, records, code (screenshots)
+    std::string m_two;                    ///< testing: two players at once (--two duel|tour[,side,rivals,close,results,bike])
     std::string m_modelSheet;             ///< testing: show a sheet of models (--model-sheet, ModelSheet.h)
     bool        m_ownTraffic = false;     ///< testing: every vehicle is one of the place's own (--own-traffic)
     std::string m_shape;                  ///< the landmark the viewer opens on (--screen viewer)

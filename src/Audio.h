@@ -135,6 +135,12 @@ public:
     void setEngine( const EngineState &s );
 
     /**
+     * @brief Sets the second player's engine (two players): both sound a little quieter, one to each side.
+     * @param[in] s  its state, or nullptr when there is no second player
+     */
+    void setSecondEngine( const EngineState *s );
+
+    /**
      * @brief Sets the sounds of the place (once per frame).
      * @param[in] a  the ambience
      */

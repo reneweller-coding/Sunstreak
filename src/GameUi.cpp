@@ -5,6 +5,7 @@
  */
 #include "Season.h"
 #include "Game.h"
+#include "Seat.h"
 
 #include "Clubs.h"
 
@@ -541,6 +542,7 @@ void Game::menus( const MenuInput &m )
         m_audio.play( SfxE::SELECT );
         switch ( item )
         {
+        case TitleE::TWO_PLAYERS: openTwoSetup(); break;
         case TitleE::DAILY:
             if ( carReady() ) startDaily();
             break;
@@ -562,7 +564,8 @@ void Game::menus( const MenuInput &m )
             }
             break;
         case TitleE::CHAMPIONSHIP:
-            if ( carReady() ) startChampionship();
+            m_state = StateE::LEAGUE;
+            m_menuIndex = 0;
             break;
         case TitleE::TRACK_LAB:
             m_state = StateE::LAB;
@@ -938,6 +941,8 @@ void Game::menus( const MenuInput &m )
         }
         break;
     }
+    case StateE::TWO_SETUP: twoSetupMenu( m ); break;
+    case StateE::TWO_RESULTS: twoResultsMenu( m ); break;
     case StateE::PAUSED:
     {
         const std::vector<std::string> items = pauseItems();
@@ -1014,9 +1019,27 @@ void Game::menus( const MenuInput &m )
         }
         break;
     }
+    case StateE::LEAGUE:
+        // The short cup is the championship as it was, in the garage's car.
+        if ( m.m_accept && m_menuIndex == 2 )
+        {
+            m_audio.play( SfxE::SELECT );
+            if ( carReady() ) startChampionship();
+            break;
+        }
+        leagueMenus( m );
+        break;
+    case StateE::CALENDAR:
+    case StateE::RIVALS:
+    case StateE::TROPHIES: leagueMenus( m ); break;
     case StateE::RESULTS:
     {
         if ( m_stateTime < 1.0f ) break;
+        if ( m_mode == ModeE::LEAGUE )
+        {
+            leagueResultsInput( m );
+            break;
+        }
         const bool champ = m_mode == ModeE::CHAMPIONSHIP;
         const bool qualified = m_place <= QualifyPlace;
         const bool last = m_race.m_round + 1 >= RoundCount;
@@ -1097,14 +1120,8 @@ void Game::menus( const MenuInput &m )
     }
 }
 
-void Game::draw()
+void Game::buildScene( SceneInput &in )
 {
-    const bool   lastFrame = m_options.m_quitAfter > 0.0f && m_time >= m_options.m_quitAfter;
-    const double drawStart = GetTime();
-    BeginDrawing();
-    ClearBackground( BLACK );
-
-    SceneInput in;
     in.m_track = m_track.get();
     in.m_world = &m_world;
     in.m_models = &m_models;
@@ -1213,7 +1230,7 @@ void Game::draw()
             if ( r.m_braking && std::abs( r.m_s - m_car.m_s ) < 250.0 )
             {
                 const CarSpec &spec = carSpec( m_race.m_drivers[r.m_driver].m_car );
-                lights( roadPose( *m_track, r.m_s, r.m_x, r.m_yaw ), spec.m_width, spec.m_length, 0.65f );
+                lights( roadPose( *m_track, r.m_s, r.m_x, r.m_yaw ), spec.m_bike ? 0.2f : spec.m_width, spec.m_length, 0.65f );
             }
         for ( const TrafficCar &c : m_traffic.m_cars )
         {
@@ -1400,7 +1417,14 @@ void Game::draw()
     {
         const Driver &d = m_race.m_drivers[r.m_driver];
         const float   wobble = r.m_hitTimer > 0.0f ? std::sin( r.m_hitTimer * 25.0f ) * 0.08f * r.m_hitTimer : 0.0f;
-        in.m_cars.push_back( { r.m_s, r.m_x, r.m_yaw + wobble, d.m_car, d.m_paint, 1.0f } );
+        CarDraw       draw{ r.m_s, r.m_x, r.m_yaw + wobble, d.m_car, d.m_paint, 1.0f };
+        if ( const CarSpec &spec = carSpec( d.m_car ); spec.m_bike && m_track )
+        {
+            // A rival on two wheels leans into the bend.
+            draw.m_lean = bikeLean( spec.m_two, m_track->frameAt( r.m_s ).m_curve * r.m_speed * r.m_speed, r.m_speed );
+            draw.m_mesh = &m_models.rivalBike( d.m_car, d.m_paint );
+        }
+        in.m_cars.push_back( draw );
     }
     if ( m_train.active() && m_train.m_stretch.m_line >= 0 &&
          static_cast<size_t>( m_train.m_stretch.m_line ) < m_models.m_trains.size() && m_track )
@@ -1478,7 +1502,7 @@ void Game::draw()
         in.m_police.push_back(
             { m_police.m_s, m_police.m_x, m_police.m_yaw, m_police.m_model,
               m_police.m_state == PoliceStateE::CHASE ? static_cast<int>( m_time * 6.0f ) & 1 : -1 } );
-    if ( !m_demo && ( m_state == StateE::RACE || m_state == StateE::COUNTDOWN || m_state == StateE::PAUSED ) )
+    if ( !m_demo && !m_two && ( m_state == StateE::RACE || m_state == StateE::COUNTDOWN || m_state == StateE::PAUSED ) )
     {
         double gs = 0.0;
         float  gx = 0.0f, gyaw = 0.0f;
@@ -1498,7 +1522,23 @@ void Game::draw()
             in.m_cars.push_back( ghost );
         }
     }
-    levelDraw( in );
+    if ( !m_two ) levelDraw( in );
+}
+
+void Game::draw()
+{
+    const bool   lastFrame = m_options.m_quitAfter > 0.0f && m_time >= m_options.m_quitAfter;
+    const double drawStart = GetTime();
+    BeginDrawing();
+    ClearBackground( BLACK );
+
+    if ( twoViews() )
+    {
+        drawTwo( lastFrame, drawStart );
+        return;
+    }
+    SceneInput in;
+    buildScene( in );
     CameraView view = m_cam;
     if ( m_state == StateE::VIEWER ) viewerScene( in, view );
     if ( m_state == StateE::CROSSING ) crossingScene( in, view );
@@ -1546,14 +1586,7 @@ void Game::draw()
     case StateE::SETTINGS:
     {
         if ( !m_demo ) drawHud();
-        DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( H ), Color{ 0, 0, 0, 110 } );
-        std::vector<std::string> labels, values;
-        for ( int i = 0; i < static_cast<int>( SettingE::COUNT ); ++i )
-        {
-            labels.push_back( settingLabel( static_cast<SettingE>( i ) ) );
-            values.push_back( settingValue( static_cast<SettingE>( i ) ) );
-        }
-        drawMenu( "SETTINGS", labels, values, H * 0.12f, 1.0f, 40.0f * u );   // (the radio says what it plays)
+        drawSettings();
         break;
     }
     case StateE::COUNTDOWN:
@@ -1612,14 +1645,22 @@ void Game::draw()
         drawPopups();
         break;
     case StateE::CROSSING: drawCrossing(); break;
+    case StateE::TWO_SETUP: drawTwoSetup(); break;
+    case StateE::TWO_RESULTS: break;   // (drawTwo)
+    case StateE::LEAGUE:
+    case StateE::CALENDAR:
+    case StateE::RIVALS:
+    case StateE::TROPHIES: drawLeague(); break;
     }
     const bool menuScreen = m_state == StateE::TITLE || m_state == StateE::LAB || m_state == StateE::CODE_ENTRY ||
                             m_state == StateE::RECORDS || m_state == StateE::GARAGE || m_state == StateE::PASSPORT ||
-                            m_state == StateE::RALLIES;
+                            m_state == StateE::RALLIES || m_state == StateE::TWO_SETUP || m_state == StateE::LEAGUE ||
+                            m_state == StateE::CALENDAR || m_state == StateE::RIVALS || m_state == StateE::TROPHIES;
     if ( menuScreen ) drawPopups();
 
     if ( m_nowTimer < 4.5f && !m_nowPlaying.empty() && m_state != StateE::PASSPORT && m_state != StateE::RALLIES &&
-         m_state != StateE::VIEWER )
+         m_state != StateE::VIEWER && m_state != StateE::CALENDAR && m_state != StateE::RIVALS &&
+         m_state != StateE::TROPHIES )
     {
         const float a = std::min( 1.0f, m_nowTimer * 4.0f ) * std::min( 1.0f, ( 4.5f - m_nowTimer ) * 1.5f );
         // Menus keep the bottom line for their hints: there the radio shows in the top left corner.
@@ -1635,6 +1676,26 @@ void Game::draw()
         drawTextFx( m_nowPlaying, x, y, 15.0f * u, txt, align, 0.2f * a );
     }
 
+    finishDraw( lastFrame, drawStart );
+}
+
+void Game::drawSettings()
+{
+    const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
+    const float u = unit();
+    DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( H ), Color{ 0, 0, 0, 110 } );
+    std::vector<std::string> labels, values;
+    for ( int i = 0; i < static_cast<int>( SettingE::COUNT ); ++i )
+    {
+        labels.push_back( settingLabel( static_cast<SettingE>( i ) ) );
+        values.push_back( settingValue( static_cast<SettingE>( i ) ) );
+    }
+    drawMenu( "SETTINGS", labels, values, H * 0.12f, 1.0f, 40.0f * u );   // (the radio says what it plays)
+}
+
+void Game::finishDraw( bool lastFrame, double drawStart )
+{
+    const float u = unit();
     if ( m_showStats )
     {
         size_t triangles = 0;
@@ -1750,9 +1811,9 @@ void Game::drawTitle()
     const std::string travel =
         tourAt >= 0 ? shorten( "FROM %s", biomeDef( static_cast<BiomeE>( tourAt ) ).m_name ) : std::string( "NO CLOCK" );
     drawMenu( "",
-              { "ENDLESS RUN", "TRAVEL", "DAILY CHALLENGE", "RALLIES", "CHAMPIONSHIP", "TRACK LAB", "GARAGE",
+              { "ENDLESS RUN", "TRAVEL", "DAILY CHALLENGE", "RALLIES", "CHAMPIONSHIP", "TWO PLAYERS", "TRACK LAB", "GARAGE",
                 "PASSPORT", "RECORDS", "SETTINGS", "QUIT" },
-              { tour, travel, daily, format( "%d / %d DONE", done, static_cast<int>( rallies().size() ) ), "", "",
+              { tour, travel, daily, format( "%d / %d DONE", done, static_cast<int>( rallies().size() ) ), "", "SPLIT SCREEN", "",
                 garageValue( GarageE::CAR ), format( "%d / %d COUNTRIES", m_records.countriesSeen(), countryCount() ),
                 "", "", "" },
               H * 0.3f, 0.84f );
@@ -1798,6 +1859,11 @@ void Game::drawResults()
 
 void Game::drawRaceResults()
 {
+    if ( m_mode == ModeE::LEAGUE )
+    {
+        drawLeagueResults();
+        return;
+    }
     drawHud();
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = unit();
@@ -3300,6 +3366,12 @@ void Game::drawMinimap( float x, float y, float w, float h )
     float  gx = 0.0f, gyaw = 0.0f;
     if ( !m_demo && m_ghost.at( m_raceTime, gs, gx, gyaw ) && gs - m_car.m_s < 1250.0 && gs - m_car.m_s > -80.0 )
         DrawCircleV( map( track.pointAt( gs, gx, 0.0f ) ), 3.4f * u, Cyan );
+    if ( m_two )
+    {
+        const PlayerCar &o = m_two->m_car;
+        if ( o.m_s - m_car.m_s < 1250.0 && o.m_s - m_car.m_s > -80.0 )
+            DrawCircleV( map( track.pointAt( o.m_s, o.m_x, 0.0f ) ), 5.0f * u, m_seatNow == 0 ? Cyan : Accent );
+    }
     const Vector2 me = map( track.pointAt( m_car.m_s, m_car.m_x, 0.0f ) );
     DrawTriangle( Vector2{ me.x, me.y - 7.0f * u }, Vector2{ me.x - 5.0f * u, me.y + 5.0f * u },
                   Vector2{ me.x + 5.0f * u, me.y + 5.0f * u }, Accent );
@@ -3628,13 +3700,14 @@ void Game::drawHud()
         drawTextFx( format( "%d/%d", place, RivalCount + 1 ), W * 0.5f, 32.0f * u, 54.0f * u, place <= 3 ? Gold : Ink,
                     AlignE::CENTER, 0.6f );
         txt( m_mode == ModeE::CHAMPIONSHIP ? format( "RACE %d/%d", m_race.m_round + 1, RoundCount )
+             : m_mode == ModeE::LEAGUE     ? format( "ROUND %d/%d", m_lg.m_round + 1, LeagueRounds )
                                            : std::string( "RACE" ),
              28.0f * u, 14.0f * u, 13.0f * u, Dim );
         drawTextFx( clockText( m_raceTime ), 28.0f * u, 34.0f * u, 28.0f * u, Ink, AlignE::LEFT, 0.3f );
         txt( format( "%.1f KM TO GO", std::max( 0.0, m_race.m_finishS - m_car.m_s ) / 1000.0 ), 28.0f * u, 74.0f * u,
              15.0f * u, Ink );
         txt( placeName( m_track->stageBiome( 0 ) ), 28.0f * u, 98.0f * u, 12.0f * u, Accent );
-        if ( m_mode == ModeE::CHAMPIONSHIP )
+        if ( m_mode == ModeE::CHAMPIONSHIP || m_mode == ModeE::LEAGUE )
             txt( format( "POINTS %d", m_race.m_playerPoints ), W - 28.0f * u, 14.0f * u, 13.0f * u, Ink,
                  AlignE::RIGHT );
     }

@@ -11,6 +11,7 @@
 #pragma once
 
 #include "Car.h"
+#include "Split.h"
 
 namespace sunstreak
 {
@@ -24,6 +25,15 @@ struct MenuInput
     bool m_right = false;    ///< change value up
     bool m_accept = false;   ///< confirm
     bool m_back = false;     ///< back / cancel
+};
+
+/** @brief One player's buttons on a split screen. */
+struct SeatButtons
+{
+    bool m_camera = false;     ///< camera switch pressed
+    bool m_lookBack = false;   ///< looking back while held
+    bool m_flash = false;      ///< a flash of the headlights
+    bool m_horn = false;       ///< the horn
 };
 
 /** @brief The input devices. */
@@ -45,6 +55,24 @@ public:
      */
     MenuInput menu() const { return m_menu; }
 
+    /**
+     * @brief A player's driving controls on a split screen (m_twoSeats).
+     * @param[in] seat  0 or 1
+     * @return the car input
+     */
+    CarInput car( int seat ) const { return m_seatCar[seat]; }
+
+    /**
+     * @brief A player's menu controls on a split screen (m_twoSeats).
+     * @param[in] seat  0 or 1
+     * @return the menu input
+     */
+    MenuInput menu( int seat ) const { return m_seatMenu[seat]; }
+
+    bool        m_twoSeats = false;   ///< read two players' controls apart (seatDevice())
+    int         m_pads = 0;           ///< gamepads connected (up to two are used)
+    SeatButtons m_buttons[2];         ///< each player's buttons
+
     bool m_pause = false;         ///< pause pressed
     bool m_camera = false;        ///< camera switch pressed
     bool m_lookBack = false;      ///< B or the right stick pressed in: looking back while held
@@ -59,6 +87,15 @@ public:
     bool m_gamepad = false;       ///< a gamepad is connected
 
 private:
+    /** @brief Reads the two players' controls apart. */
+    void updateSeats();
+
+    CarInput  m_seatCar[2];       ///< each player's driving
+    MenuInput m_seatMenu[2];      ///< and menus
+    int       m_padAt[2] = { -1, -1 };                                ///< the two gamepads' numbers
+    bool      m_trigger[2][2] = {};                                   ///< their triggers seen at rest
+    float     m_seatRepeat[2] = {};                                   ///< stick repeat timers
+    int       m_seatStick[2] = {};                                    ///< last stick directions
     CarInput  m_car;              ///< driving
     MenuInput m_menu;             ///< menus
     int       m_pad = -1;         ///< the gamepad in use

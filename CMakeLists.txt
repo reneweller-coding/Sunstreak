@@ -94,7 +94,7 @@ if( SUNSTREAK_BIN_DIR )
 endif()
 
 enable_testing()
-add_executable( SunstreakTests tests/TestMain.cpp tests/RegionDump.cpp tests/LangTest.cpp )
+add_executable( SunstreakTests tests/TestMain.cpp tests/RegionDump.cpp tests/LangTest.cpp tests/SplitTests.cpp )
 # (The test of the translations reads the sources.)
 target_compile_definitions( SunstreakTests PRIVATE SUNSTREAK_SOURCE_DIR="${CMAKE_SOURCE_DIR}" )
 target_link_libraries( SunstreakTests PRIVATE sunstreak_core )

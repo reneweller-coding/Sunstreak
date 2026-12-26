@@ -61,3 +61,13 @@ word RALLY-
 word SSG1
 word AFRICA
 word AMERICAS
+# Words of data/league.txt, never shown, and the sharp s
+word CITY
+word PASS
+word WET
+word OPEN
+word CLEAR
+word SLIPSTREAM
+word ROCKET
+word GOAT
+word \xC3\x9F

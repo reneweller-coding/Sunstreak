@@ -337,6 +337,33 @@ void Models::buildLivery( const Livery &livery )
     m_liveryWheelAt[1] = Vector3{ x, shape.m_wheelR, shape.m_wheelRear };
 }
 
+void Models::swapDress( PlayerMeshes &other )
+{
+    using std::swap;
+    swap( m_livery, other.m_livery );
+    swap( m_liveryFar, other.m_liveryFar );
+    swap( m_liveryBody, other.m_liveryBody );
+    swap( m_liveryWheel, other.m_liveryWheel );
+    swap( m_liveryWheelAt, other.m_wheelAt );
+    swap( m_liveryOf, other.m_of );
+    swap( m_bike, other.m_bike );
+    swap( m_playerPlate, other.m_plate );
+    swap( m_playerPlateOf, other.m_plateOf );
+}
+
+void Models::unloadDress( PlayerMeshes &dress )
+{
+    for ( Mesh *m : { &dress.m_livery, &dress.m_liveryFar, &dress.m_liveryBody, &dress.m_liveryWheel, &dress.m_bike.m_frame,
+                      &dress.m_bike.m_front, &dress.m_bike.m_wheel[0], &dress.m_bike.m_wheel[1], &dress.m_bike.m_rider,
+                      &dress.m_bike.m_pillion, &dress.m_bike.m_greeting, &dress.m_plate } )
+    {
+        if ( m->vaoId ) UnloadMesh( *m );
+        *m = Mesh{};
+    }
+    dress.m_bike.m_on = false;
+    dress.m_plateOf.clear();
+}
+
 const Mesh &Models::ghostBike( int car, int paint )
 {
     const int of = car * PaintCount + std::clamp( paint, 0, PaintCount - 1 );
@@ -351,6 +378,21 @@ const Mesh &Models::ghostBike( int car, int paint )
         m_ghostBikeOf = of;
     }
     return m_ghostBike;
+}
+
+const Mesh &Models::rivalBike( int car, int paint )
+{
+    const int of = car * PaintCount + std::clamp( paint, 0, PaintCount - 1 );
+    auto      at = m_rivalBikes.find( of );
+    if ( at == m_rivalBikes.end() )
+    {
+        Ride ride = playerRide( carSpec( car ).m_two, paintColor( paint ), Color{ 40, 42, 48, 255 } );
+        ride.m_pillion = false;
+        MeshBuilder mb;
+        buildRide( mb, ride, CarDetailE::NEAR, true );
+        at = m_rivalBikes.emplace( of, mb.upload() ).first;
+    }
+    return at->second;
 }
 
 void Models::buildPlayerPlate( const std::string &country, const std::string &text )
@@ -2823,6 +2865,8 @@ void Models::unload()
     }
     m_bike.m_on = false;
     m_ghostBikeOf = -1;
+    for ( auto &[of, mesh] : m_rivalBikes ) UnloadMesh( mesh );
+    m_rivalBikes.clear();
     unloadParts();
     for ( auto &v : m_traffic )
     {

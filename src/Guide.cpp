@@ -65,7 +65,10 @@ void readInto( const std::string &text, const std::string &file, GuideTable &tab
 {
     for ( const std::string &line : dataLines( text ) )
     {
-        const std::vector<std::string> parts = splitLine( line, '|' );
+        std::vector<std::string> parts = splitLine( line, '|' );
+        // (Capitals write the German sharp s as SS, as the menus do.)
+        if ( translated && parts.size() == 2 )
+            for ( size_t at = 0; ( at = parts[1].find( "\xC3\x9F", at ) ) != std::string::npos; at += 2 ) parts[1].replace( at, 2, "ss" );
         const int                      place = parts.size() == 2 ? biomeId( parts[0] ) : -1;
         const char                    *wrong = nullptr;
         if ( parts.size() != 2 || parts[1].empty() )

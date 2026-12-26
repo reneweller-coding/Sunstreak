@@ -670,6 +670,32 @@ public:
      */
     void buildLivery( const Livery &livery );
 
+    /** @brief The player's vehicle as built by buildLivery() and buildPlayerPlate(): what a second player has of its own. */
+    struct PlayerMeshes
+    {
+        Mesh                   m_livery{};       ///< m_livery
+        Mesh                   m_liveryFar{};    ///< m_liveryFar
+        Mesh                   m_liveryBody{};   ///< m_liveryBody
+        Mesh                   m_liveryWheel{};  ///< m_liveryWheel
+        std::array<Vector3, 2> m_wheelAt{};      ///< m_liveryWheelAt
+        Livery                 m_of{};           ///< m_liveryOf
+        BikeMeshes             m_bike{};         ///< m_bike
+        Mesh                   m_plate{};        ///< m_playerPlate
+        std::string            m_plateOf;        ///< m_playerPlateOf
+    };
+
+    /**
+     * @brief Trades the player's vehicle with another one set aside.
+     * @param[in,out] other  the other
+     */
+    void swapDress( PlayerMeshes &other );
+
+    /**
+     * @brief Frees a vehicle set aside.
+     * @param[in,out] dress  it
+     */
+    void unloadDress( PlayerMeshes &dress );
+
     /**
      * @brief A motorcycle with its rider in one piece, for a ghost (built when first asked for, or another one).
      * @param[in] car    which (the motorcycles' indices, carSpec())
@@ -677,6 +703,14 @@ public:
      * @return the mesh
      */
     const Mesh &ghostBike( int car, int paint );
+
+    /**
+     * @brief A rival's motorcycle with its rider in one piece (each machine and paint built once and kept).
+     * @param[in] car    which (the motorcycles' indices, carSpec())
+     * @param[in] paint  its paint
+     * @return the mesh
+     */
+    const Mesh &rivalBike( int car, int paint );
 
     /**
      * @brief Builds the player's number plate (again if it changed).
@@ -711,6 +745,7 @@ public:
     BikeMeshes                m_bike{};              ///< the player's motorcycle, if it is one he rides
     Mesh                      m_ghostBike{};         ///< ghostBike()
     int                       m_ghostBikeOf = -1;    ///< and whose it is (car and paint)
+    std::map<int, Mesh>       m_rivalBikes;          ///< rivalBike(), by car and paint
     std::vector<VehicleModel> m_traffic;             ///< traffic, paints included
     std::vector<ParkedModel>  m_parked;   ///< what parks along a town's streets: everyday cars, and what each region drives
     std::vector<MeshBuilder> m_parkedBodies;   ///< the everyday bodies in key colours, per BodyE parked and from afar

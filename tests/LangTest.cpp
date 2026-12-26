@@ -10,6 +10,7 @@
 #include "Data.h"
 #include "Festival.h"
 #include "Lang.h"
+#include "League.h"
 #include "Models.h"
 #include "VectorFont.h"
 
@@ -224,6 +225,9 @@ std::map<std::string, std::string> wanted()
     for ( int b = 0; b < biomeCount(); ++b )
         if ( const char *legend = biomeDef( static_cast<BiomeE>( b ) ).m_legend ) add( legend, "places: legend" );
     for ( const Journey &j : journeys() ) add( j.m_sub, "journeys.txt" );
+    for ( int division = 0; division < 3; ++division )
+        for ( const LeagueRival &r : leagueRivals( division ) )
+            for ( const std::string &line : { r.m_about, r.m_before, r.m_won, r.m_lost } ) add( line, "league.txt" );
     // (The 16,000 landmark shapes keep their names: the album and the viewer show them as the data call them.)
     for ( int i = 0; i < PaintCount; ++i ) add( paintName( i ), "paints" );
     for ( int i = 0; i < RimCount; ++i ) add( rimName( i ), "rims" );

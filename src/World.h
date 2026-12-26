@@ -238,8 +238,9 @@ public:
      * @param[in,out] track      the track (generated further when needed)
      * @param[in]     s          the camera's distance along the road
      * @param[in]     maxBuilds  chunks to finish at most this call
+     * @param[in]     lead       two players: s is the car behind and this the one in front (below s: none)
      */
-    void update( Track &track, double s, int maxBuilds );
+    void update( Track &track, double s, int maxBuilds, double lead = -1.0 );
 
     /**
      * @brief How far behind a point chunks are kept and drawn: in a pass in hairpins the legs below lie beside the road,
