@@ -45,7 +45,7 @@ void Game::packEvents( bool scoring )
     if ( m_ev.m_packJoined >= 0 )
     {
         if ( scoring ) m_score += 5000.0;
-        popup( "YOU RIDE WITH THE " + name( m_ev.m_packJoined ), scoring ? "+5000" : "", Gold, 0.9f, 3.5f );
+        popup( format( "YOU RIDE WITH THE %s", name( m_ev.m_packJoined ).c_str() ), scoring ? "+5000" : "", Gold, 0.9f, 3.5f );
         m_audio.playOnBeat( SfxE::CHECKPOINT );
         const bool bagger = m_records.carUnlocked( CarCount + 5 );
         if ( m_records.addPatch( name( m_ev.m_packJoined ) ) )
@@ -68,7 +68,7 @@ void Game::packEvents( bool scoring )
         m_audio.play( SfxE::NEAR_MISS );
     }
     if ( m_ev.m_packWronged >= 0 )
-        popup( "THE " + name( m_ev.m_packWronged ) + " WILL NOT FORGET THAT", "", Red, 0.8f, 3.5f );
+        popup( format( "THE %s WILL NOT FORGET THAT", name( m_ev.m_packWronged ).c_str() ), "", Red, 0.8f, 3.5f );
 }
 
 void Game::drawPackRing() const

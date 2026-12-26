@@ -137,6 +137,7 @@ void Game::init()
     if ( m_options.m_timeOfDay >= 0 ) m_settings.m_timeOfDay = m_options.m_timeOfDay;
     setColourBlind( m_settings.m_colourBlind );
     setTextScale( 1.0f + 0.15f * static_cast<float>( m_settings.m_textSize ) );
+    lang::setLanguage( m_options.m_language.empty() ? m_settings.m_language : m_options.m_language );
     m_tuningBase = loadTuning( configDirectory() + "/tuning.ini" );
     tuning() = applyDifficulty( m_tuningBase, m_settings.m_difficulty );
     m_records.load( configDirectory() + "/records.txt" );
@@ -1205,6 +1206,7 @@ void Game::resetSettings()
     // The car and its dress, and the best runs, are not settings to reset.
     const Settings old = m_settings;
     m_settings = Settings();
+    m_settings.m_language = old.m_language;   // whoever reads German still does
     m_settings.m_car = old.m_car;
     m_settings.m_paint = old.m_paint;
     m_settings.m_rims = old.m_rims;
@@ -1327,6 +1329,7 @@ void Game::reloadGameData()
     m_world.clear();
     m_models.finishLate();   // its builders read the data
     const std::string from = reloadData( GetApplicationDirectory() );
+    lang::setLanguage( m_options.m_language.empty() ? m_settings.m_language : m_options.m_language );
     resetDataErrors();
     const int errors = dataErrors();
     m_models.reloadDataShapes();
@@ -1346,7 +1349,7 @@ void Game::reloadGameData()
     m_viewerBuilt = -1;
     popup( "DATA RELOADED",
            format( "%d PLACES   %d SHAPES   %d ERRORS   %s", biomeCount(), static_cast<int>( dataShapes().size() ),
-                   errors, from.empty() ? "BUILT IN" : "FROM FILES" ),
+                   errors, lang::text( from.empty() ? "BUILT IN" : "FROM FILES" ).c_str() ),
            errors ? Red : Green, 0.7f, 3.5f, true );
 }
 
@@ -2837,12 +2840,12 @@ void Game::step( float h, const CarInput &in )
             m_score += TrainBonus;
             if ( !travel ) m_timeLeft += 5.0f;
             ++m_records.m_trainWins;
-            popup( "YOU BEAT THE " + shown, travel ? format( "+%d", TrainBonus ) : format( "+%d  +5 SEC", TrainBonus ),
+            popup( format( "YOU BEAT THE %s", shown.c_str() ), travel ? format( "+%d", TrainBonus ) : format( "+%d  +5 SEC", TrainBonus ),
                    Green, 1.1f, 3.0f );
             m_audio.playOnBeat( SfxE::CHECKPOINT );
             checkAchievements();
         }
-        if ( ev.m_lost ) popup( "THE " + shown + " WINS", "", Red, 1.0f, 2.6f );
+        if ( ev.m_lost ) popup( format( "THE %s WINS", shown.c_str() ), "", Red, 1.0f, 2.6f );
     }
     {
         // The local hero: a duel to the next checkpoint, with words in their language.
@@ -2854,7 +2857,7 @@ void Game::step( float h, const CarInput &in )
         const float    pan = clampf( ( m_hero.m_x - m_car.m_x ) / 6.0f, -1.0f, 1.0f );
         if ( ev.m_start )
         {
-            popup( words.m_challenge, m_hero.m_name + ", LOCAL HERO:  FIRST TO THE NEXT CHECKPOINT", Accent, 1.0f,
+            popup( words.m_challenge, format( "%s, LOCAL HERO:  FIRST TO THE NEXT CHECKPOINT", m_hero.m_name.c_str() ), Accent, 1.0f,
                    3.4f );
             m_audio.play( SfxE::HORN, 0.9f, pan );
         }
@@ -2874,7 +2877,7 @@ void Game::step( float h, const CarInput &in )
         if ( ev.m_lost )
         {
             ++m_records.m_heroLosses;
-            popup( words.m_taunt, m_hero.m_name + " GOT THERE FIRST", Red, 1.1f, 3.2f );
+            popup( words.m_taunt, format( "%s GOT THERE FIRST", m_hero.m_name.c_str() ), Red, 1.1f, 3.2f );
             m_audio.play( SfxE::HORN, 1.0f, pan );
         }
     }
@@ -2900,12 +2903,12 @@ void Game::step( float h, const CarInput &in )
         if ( pe.m_pickedUp )
         {
             if ( job == JobE::FRAGILE )
-                popup( "FRAGILE!", std::string( "A PARCEL FOR " ) + ( to ? to : "" ) + ": HIT NOTHING ON THE WAY",
+                popup( "FRAGILE!", format( "A PARCEL FOR %s: HIT NOTHING ON THE WAY", lang::text( to ? to : "" ).c_str() ),
                        Accent, 1.0f, 3.2f );
             else if ( job == JobE::ORGAN )
-                popup( "URGENT!", std::string( "AN ORGAN FOR THE HOSPITAL IN " ) + ( to ? to : "" ), Red, 1.0f, 3.2f );
+                popup( "URGENT!", format( "AN ORGAN FOR THE HOSPITAL IN %s", lang::text( to ? to : "" ).c_str() ), Red, 1.0f, 3.2f );
             else
-                popup( std::string( helloIn( from ) ) + "!", "TO " + placeName( m_passenger.m_to ), Accent, 1.0f,
+                popup( std::string( helloIn( from ) ) + "!", format( "TO %s", lang::text( placeName( m_passenger.m_to ) ).c_str() ), Accent, 1.0f,
                        3.2f );
             m_audio.play( SfxE::SELECT );
         }
@@ -3180,8 +3183,8 @@ void Game::timeAttackRules( float h )
             { return format( "%d:%04.1f", static_cast<int>( s / 60.0 ), std::fmod( s, 60.0 ) ); };
             popup(
                 placeName( was ) + "   " + clock( t ),
-                best ? ( before > 0.0 ? "NEW BEST, WAS " + clock( before ) : std::string( "YOUR FIRST TIME OVER IT" ) )
-                     : "BEST " + clock( before ),
+                best ? ( before > 0.0 ? format( "NEW BEST, WAS %s", clock( before ).c_str() ) : std::string( "YOUR FIRST TIME OVER IT" ) )
+                     : format( "BEST %s", clock( before ).c_str() ),
                 Gold, 0.9f, 4.0f, true );
             checkAchievements();
         }
@@ -3220,7 +3223,7 @@ void Game::timeAttackRules( float h )
             const int station = wantedStation();
             m_audio.play( SfxE::JINGLE, 0.8f + 0.1f * static_cast<float>( std::max( 0, station ) % 4 ) );
             m_nowTimer = 0.0f;
-            m_nowPlaying = std::string( "LIVE FROM " ) +
+            m_nowPlaying = lang::text( "LIVE FROM" ) + " " +
                            ( now.m_region ? now.m_region
                              : now.m_name ? now.m_name
                                           : "" ) +
@@ -3301,7 +3304,8 @@ void Game::timeAttackRules( float h )
                 const Journey &j = journeys()[static_cast<size_t>( m_journey )];
                 const int      left = routeStagesFrom( side < 0 ? fork.m_leftPos : fork.m_rightPos, j.m_to );
                 if ( left > 0 )
-                    popup( format( "%d %s TO %s", left, left == 1 ? "STAGE" : "STAGES", biomeDef( j.m_to ).m_name ), "",
+                    popup( format( "%d %s TO %s", left, lang::text( left == 1 ? "STAGE" : "STAGES" ).c_str(),
+                                   lang::text( biomeDef( j.m_to ).m_name ).c_str() ), "",
                            Gold, 0.7f, 3.0f, true );
             }
         }

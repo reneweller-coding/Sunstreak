@@ -5,6 +5,7 @@
  */
 #include "VectorFont.h"
 
+#include "Lang.h"
 #include "MathUtil.h"
 
 #include <rlgl.h>
@@ -12,6 +13,7 @@
 #include <array>
 #include <cmath>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace sunstreak
@@ -135,6 +137,117 @@ const std::array<GlyphT, 128> &glyphs()
 }
 
 /**
+ * @brief The next character of a UTF-8 text.
+ * @param[in]     text  the text
+ * @param[in,out] i     where it starts; behind it afterwards
+ * @return its code point (a broken byte stands for itself)
+ */
+uint32_t nextCode( std::string_view text, size_t &i )
+{
+    const auto first = static_cast<unsigned char>( text[i++] );
+    if ( first < 0xC0 ) return first;
+    const int more = first < 0xE0 ? 1 : first < 0xF0 ? 2 : 3;
+    uint32_t  code = first & ( 0x3F >> more );
+    for ( int k = 0; k < more && i < text.size() && ( text[i] & 0xC0 ) == 0x80; ++k )
+        code = ( code << 6 ) | ( text[i++] & 0x3F );
+    return code;
+}
+
+/**
+ * @brief The capitals beyond ASCII: a plain letter under its mark (umlauts, accents), and the few letters of their own.
+ * @return glyphs by code point, small letters pointing to the capital's
+ */
+const std::unordered_map<uint32_t, GlyphT> &latinGlyphs()
+{
+    static const std::unordered_map<uint32_t, GlyphT> table = []
+    {
+        std::unordered_map<uint32_t, GlyphT> t;
+        const char *dots = "1,7.1 1,7.5 | 3,7.1 3,7.5", *acute = "1.6,6.9 2.8,7.9", *grave = "2.4,6.9 1.2,7.9";
+        const char *roof = "0.9,6.9 2,7.8 3.1,6.9", *tilde = "0.7,7 1.5,7.6 2.5,7 3.3,7.6";
+        const char *caron = "0.9,7.8 2,6.9 3.1,7.8", *ring = "1.5,7 1.5,7.9 2.5,7.9 2.5,7 1.5,7";
+        const char *cedilla = "2,0 2.3,-0.8 1.4,-1.3", *bar = "1,7.3 3,7.3", *point = "2,7.1 2,7.5";
+        const char *breve = "0.9,7.8 1.6,7 2.4,7 3.1,7.8", *tail = "3,0 2.4,-0.8 3.2,-1.3";
+        auto marked = [&]( uint32_t upper, uint32_t lower, char base, const char *mark )
+        {
+            GlyphT g = glyphs()[static_cast<size_t>( base )];
+            for ( auto &line : parse( mark ) ) g.push_back( line );
+            t[upper] = g;
+            if ( lower ) t[lower] = g;
+        };
+        auto own = [&]( uint32_t upper, uint32_t lower, const char *spec )
+        {
+            t[upper] = parse( spec );
+            if ( lower ) t[lower] = t[upper];
+        };
+        // Latin-1: the small letters stand 32 above the capitals.
+        const std::pair<uint32_t, std::pair<char, const char *>> latin1[] = {
+            { 0xC0, { 'A', grave } }, { 0xC1, { 'A', acute } }, { 0xC2, { 'A', roof } },    { 0xC3, { 'A', tilde } },
+            { 0xC4, { 'A', dots } },  { 0xC5, { 'A', ring } },  { 0xC7, { 'C', cedilla } }, { 0xC8, { 'E', grave } },
+            { 0xC9, { 'E', acute } }, { 0xCA, { 'E', roof } },  { 0xCB, { 'E', dots } },    { 0xCC, { 'I', grave } },
+            { 0xCD, { 'I', acute } }, { 0xCE, { 'I', roof } },  { 0xCF, { 'I', dots } },    { 0xD1, { 'N', tilde } },
+            { 0xD2, { 'O', grave } }, { 0xD3, { 'O', acute } }, { 0xD4, { 'O', roof } },    { 0xD5, { 'O', tilde } },
+            { 0xD6, { 'O', dots } },  { 0xD9, { 'U', grave } }, { 0xDA, { 'U', acute } },   { 0xDB, { 'U', roof } },
+            { 0xDC, { 'U', dots } },  { 0xDD, { 'Y', acute } } };
+        for ( const auto &[code, how] : latin1 ) marked( code, code + 32, how.first, how.second );
+        // Latin Extended-A: capital and small letter stand side by side.
+        marked( 0x100, 0x101, 'A', bar );
+        marked( 0x102, 0x103, 'A', breve );
+        marked( 0x104, 0x105, 'A', tail );
+        marked( 0x106, 0x107, 'C', acute );
+        marked( 0x10C, 0x10D, 'C', caron );
+        marked( 0x10E, 0x10F, 'D', caron );
+        marked( 0x112, 0x113, 'E', bar );
+        marked( 0x118, 0x119, 'E', tail );
+        marked( 0x11A, 0x11B, 'E', caron );
+        marked( 0x11E, 0x11F, 'G', breve );
+        marked( 0x12A, 0x12B, 'I', bar );
+        marked( 0x130, 0, 'I', point );
+        marked( 0x143, 0x144, 'N', acute );
+        marked( 0x147, 0x148, 'N', caron );
+        marked( 0x14C, 0x14D, 'O', bar );
+        marked( 0x158, 0x159, 'R', caron );
+        marked( 0x15A, 0x15B, 'S', acute );
+        marked( 0x15E, 0x15F, 'S', cedilla );
+        marked( 0x160, 0x161, 'S', caron );
+        marked( 0x162, 0x163, 'T', cedilla );
+        marked( 0x164, 0x165, 'T', caron );
+        marked( 0x16A, 0x16B, 'U', bar );
+        marked( 0x16E, 0x16F, 'U', ring );
+        marked( 0x179, 0x17A, 'Z', acute );
+        marked( 0x17B, 0x17C, 'Z', point );
+        marked( 0x17D, 0x17E, 'Z', caron );
+        marked( 0x218, 0x219, 'S', cedilla );
+        marked( 0x21A, 0x21B, 'T', cedilla );
+        own( 0x1E9E, 0xDF, "0,0 0,5 1,6 3,6 4,5 4,4.6 2.2,3.2 4,2 4,1 3,0 1.8,0" );   // sharp s, as its capital
+        own( 0xC6, 0xE6, "0,0 0,4 2,6 4,6 | 2,6 2,0 4,0 | 0,3 3.5,3" );
+        own( 0xD8, 0xF8, "0,1 0,5 1,6 3,6 4,5 4,1 3,0 1,0 0,1 | 0,0 4,6" );
+        own( 0x110, 0x111, "0.5,0 0.5,6 3,6 4,5 4,1 3,0 0.5,0 | 0,3 2,3" );
+        own( 0x141, 0x142, "0.5,6 0.5,0 4,0 | 0,2.2 2.4,3.8" );
+        own( 0x131, 0, "1,6 3,6 | 2,6 2,0 | 1,0 3,0" );
+        own( 0xB0, 0, "1.4,4.6 1.4,5.6 2,6 2.6,5.6 2.6,4.6 2,4.2 1.4,4.6" );
+        own( 0xB7, 0, "1.9,3 2.1,3" );
+        own( 0x2013, 0x2014, "0.3,3 3.7,3" );
+        own( 0x2019, 0x2018, "2,6 2,4.6" );
+        return t;
+    }();
+    return table;
+}
+
+/**
+ * @brief The strokes of a character.
+ * @param[in] code  its code point
+ * @return them (none for what the font does not have)
+ */
+const GlyphT &glyphOf( uint32_t code )
+{
+    static const GlyphT none;
+    if ( code >= 'a' && code <= 'z' ) code -= 'a' - 'A';
+    if ( code < 128 ) return glyphs()[code];
+    const auto at = latinGlyphs().find( code );
+    return at == latinGlyphs().end() ? none : at->second;
+}
+
+/**
  * @brief Draws the strokes of a text once.
  * @param[in] text   the text
  * @param[in] x      left edge
@@ -147,7 +260,6 @@ const std::array<GlyphT, 128> &glyphs()
 void strokes( std::string_view text, float x, float y, float size, Color color, float thick, bool round = true )
 {
     const float u = size / 6.0f;
-    const auto &table = glyphs();
     // The joints: small polygons with as few corners as their radius needs (raylib's circles have 36, and they were most
     // of what the HUD cost), each polyline sent as one batch of quads in raylib's own winding: a quad costs four vertices
     // where two triangles cost six, and the corners of a joint need no centre.
@@ -162,14 +274,10 @@ void strokes( std::string_view text, float x, float y, float size, Color color, 
     float pen = x;
     // Quads join the draw before them, texture and all: it must be the white one.
     rlSetTexture( rlGetTextureIdDefault() );
-    for ( char raw : text )
+    for ( size_t at = 0; at < text.size(); )
     {
-        char c = raw;
-        if ( c >= 'a' && c <= 'z' ) c = static_cast<char>( c - 'a' + 'A' );
-        const auto idx = static_cast<unsigned char>( c );
-        if ( idx < 128 )
         {
-            for ( const auto &line : table[idx] )
+            for ( const auto &line : glyphOf( nextCode( text, at ) ) )
             {
                 const size_t n = line.size();
                 rlCheckRenderBatchLimit( static_cast<int>( ( n > 1 ? ( n - 1 ) * 4 : 0 ) +
@@ -215,18 +323,13 @@ void strokes( std::string_view text, float x, float y, float size, Color color, 
 
 float textStrokes( std::string_view text, std::vector<std::pair<Vector2, Vector2>> &lines )
 {
-    const auto &table = glyphs();
-    float       pen = 0.0f;
-    for ( char raw : text )
+    float pen = 0.0f;
+    for ( size_t at = 0; at < text.size(); )
     {
-        char c = raw;
-        if ( c >= 'a' && c <= 'z' ) c = static_cast<char>( c - 'a' + 'A' );
-        const auto idx = static_cast<unsigned char>( c );
-        if ( idx < 128 )
-            for ( const auto &line : table[idx] )
-                for ( size_t i = 0; i + 1 < line.size(); ++i )
-                    lines.push_back( { Vector2{ ( pen + line[i].x ) / 6.0f, line[i].y / 6.0f },
-                                       Vector2{ ( pen + line[i + 1].x ) / 6.0f, line[i + 1].y / 6.0f } } );
+        for ( const auto &line : glyphOf( nextCode( text, at ) ) )
+            for ( size_t i = 0; i + 1 < line.size(); ++i )
+                lines.push_back( { Vector2{ ( pen + line[i].x ) / 6.0f, line[i].y / 6.0f },
+                                   Vector2{ ( pen + line[i + 1].x ) / 6.0f, line[i + 1].y / 6.0f } } );
         pen += Advance;
     }
     return text.empty() ? 0.0f : ( pen - ( Advance - 4.0f ) ) / 6.0f;
@@ -247,7 +350,9 @@ float rawWidth( std::string_view text, float size )
 {
     if ( text.empty() ) return 0.0f;
     const float u = size / 6.0f;
-    return ( static_cast<float>( text.size() ) * Advance - ( Advance - 4.0f ) ) * u + 6.0f * Slant * u;
+    size_t count = 0;   // characters, not bytes
+    for ( const char c : text ) count += ( c & 0xC0 ) != 0x80 ? 1 : 0;
+    return ( static_cast<float>( count ) * Advance - ( Advance - 4.0f ) ) * u + 6.0f * Slant * u;
 }
 
 }   // namespace
@@ -264,11 +369,14 @@ float textScale()
 
 float textWidth( std::string_view text, float size )
 {
-    return rawWidth( text, size * g_textScale );
+    std::string buffer;
+    return rawWidth( lang::trLine( text, buffer ), size * g_textScale );
 }
 
 void drawText( std::string_view text, float x, float y, float size, Color color, AlignE align, float weight )
 {
+    std::string buffer;
+    text = lang::trLine( text, buffer );
     size *= g_textScale;
     const float w = rawWidth( text, size );
     if ( align == AlignE::CENTER )
@@ -280,6 +388,8 @@ void drawText( std::string_view text, float x, float y, float size, Color color,
 
 void drawTextFx( std::string_view text, float x, float y, float size, Color color, AlignE align, float glow )
 {
+    std::string buffer;
+    text = lang::trLine( text, buffer );
     size *= g_textScale;
     const float w = rawWidth( text, size );
     if ( align == AlignE::CENTER )

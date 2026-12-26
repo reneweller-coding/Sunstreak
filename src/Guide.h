@@ -16,6 +16,7 @@ namespace sunstreak
 {
 
 constexpr size_t GuideMost = 110;       ///< the characters a sentence may have
+constexpr size_t GuideMostTranslated = 120;   ///< a translated one (other languages run longer)
 constexpr float  GuideSize = 12.0f;     ///< cap height of a sentence in UI units
 constexpr float  GuideStep = 19.0f;     ///< from one of its lines to the next, in UI units at text size 100 %
 constexpr float  GuideWidth = 720.0f;   ///< how wide a line may be, in UI units at text size 100 %
@@ -37,10 +38,11 @@ int guideErrors();
 
 /**
  * @brief The wrong lines of a text written like a file of data/guide/ (for the tests).
- * @param[in] text  the lines
+ * @param[in] text        the lines
+ * @param[in] translated  as a file of a translation (data/lang/CODE-guide/)
  * @return how many
  */
-int guideLineErrors( const std::string &text );
+int guideLineErrors( const std::string &text, bool translated = false );
 
 /**
  * @brief Breaks a sentence into lines between words.

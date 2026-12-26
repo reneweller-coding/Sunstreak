@@ -89,6 +89,7 @@ enum class SettingE
     MUSIC,          ///< music volume
     EFFECTS,        ///< effects volume
     RADIO,          ///< radio station
+    LANGUAGE,       ///< the screen's language
     RESET,          ///< every setting to its default
     ERASE,          ///< forget everything driven
     BACK,           ///< leave

@@ -65,6 +65,7 @@ struct Settings
     bool         m_guide = true;           ///< the travel guide's sentence on arrival and in the pause menu
     bool         m_colourBlind = false;    ///< the HUD's red and green become orange and blue
     int          m_textSize = 0;           ///< 0 100 %, 1 115 %, 2 130 %
+    std::string  m_language = "auto";      ///< the screen's language: auto, en or a table of data/lang/
     int          m_profile = 0;            ///< 0 custom, 1 battery, 2 balanced, 3 quality
     int          m_car = 0;                ///< the chosen car
     int          m_paint = 0;              ///< its paint
@@ -114,6 +115,7 @@ struct LaunchOptions
     int  m_timeOfDay = -1;   ///< the time of day for this start (Settings::m_timeOfDay; -1: the settings')
     int  m_rally = -1;       ///< start this rally (0-based; -1: none)
     int  m_journey = -1;     ///< start this journey (0-based; -1: none)
+    std::string m_language;   ///< testing (--language CODE): the screen's language for this run (empty: the settings')
     bool m_resume = false;   ///< continue the saved endless run
     bool m_daily = false;    ///< start the daily challenge
     bool m_travel = false;   ///< start travelling (the world tour without a clock)

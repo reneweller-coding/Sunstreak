@@ -1,0 +1,63 @@
+# What needs no German entry (tests/LangTest.cpp).
+file WorldData.cpp
+# Names of things in the data files and the code, not texts for the screen
+file ModelSheet.cpp
+file Flora.cpp
+file Where.cpp
+file Homes.cpp
+file RoadEdge.h
+file Shops.cpp
+file Works.cpp
+file Streetscape.cpp
+file Pavement.cpp
+file Upkeep.cpp
+file LevelCrossing.cpp
+file EndWall.cpp
+file MusicRegions.cpp
+file Local.cpp
+file Motorway.cpp
+file Models.cpp
+file Config.cpp
+file Config.h
+file Clubs.cpp
+file Customs.cpp
+file Festive.cpp
+file PlaceSounds.cpp
+file Plates.cpp
+file Spectacle.cpp
+file TrafficCustoms.cpp
+file Life.cpp
+file People.cpp
+# Signs built into the world: in the country's own words, never translated
+file World.cpp
+file RoadHabitsBake.cpp
+# Radio stations and song titles; the invented rivals; what local heroes say
+file Music.cpp
+file Race.cpp
+file Phrases.cpp
+# The language layer itself
+file Lang.cpp
+# Placeholder for initials
+word AAA
+# The F3 performance overlay, for developers
+word %.0fK TRIS
+word %d CHUNKS
+word BLOOM %.2f
+word CHUNK BUILD %.1f MS (PEAK %.1f, SLOWEST %.1f)
+word CPU UPDATE %.2f
+word DRAW %.2f (3D %.2f, 2D %.2f)
+word FRAME %.1f MS (PEAK %.1f)
+word GPU SHADOWS %.2f
+word HUD %.2f MS
+word MIRROR %.2f
+word POST %.2f
+word SCENE %.2f
+word SWAP %.2f MS
+# Alphabets to pick from, track codes, a save format, the names of landmasses in the data
+word 0123456789ABCDEFGHJKMNPQRSTVWXYZ
+word ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-
+word JOURNEY-
+word RALLY-
+word SSG1
+word AFRICA
+word AMERICAS
