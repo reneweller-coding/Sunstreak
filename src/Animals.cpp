@@ -137,6 +137,15 @@ enum class PatternE : uint8_t
     SPECKLES   ///< fine dots
 };
 
+/** @brief What a leg ends in. */
+enum class FootE : uint8_t
+{
+    NONE,   ///< the leg's own end
+    HOOF,   ///< a hoof, flaring to the ground
+    PAW,    ///< a round pad with toes, ahead of the joint
+    WEB     ///< a broad flat foot
+};
+
 /** @brief A species of data/animals.txt. */
 struct Species
 {
@@ -168,6 +177,7 @@ struct Species
     bool                 m_bird = false;            ///< wings instead of forelegs
     bool                 m_water = false;           ///< lives in the water: its origin is its middle
     bool                 m_small = false;           ///< few triangles
+    FootE                m_foot = FootE::NONE;      ///< what its legs stand on
 };
 
 /** @brief Every species, read once from data/animals.txt. */
@@ -385,6 +395,15 @@ Zoo readZoo()
                 s->m_pattern = static_cast<PatternE>( found - std::begin( names ) );
             if ( w.size() > 2 ) s->m_grain = f( 2 );
         }
+        else if ( op == "foot" && w.size() >= 2 )
+        {
+            static const char *const names[] = { "none", "hoof", "paw", "web" };
+            const auto found = std::find( std::begin( names ), std::end( names ), w[1] );
+            if ( found == std::end( names ) )
+                ++errors;
+            else
+                s->m_foot = static_cast<FootE>( found - std::begin( names ) );
+        }
         else if ( op == "wool" )
             s->m_wool = f( 1 );
         else if ( op == "mane" )
@@ -478,12 +497,17 @@ struct Level
 };
 
 /** @brief The levels, the richest first. */
-const Level Levels[] = { { 12, 1.6f, 7, 1, 1, true, false }, { 10, 1.25f, 6, 1, 1, true, false }, { 10, 1.0f, 5, 1, 1, true, false },
+const Level Levels[] = { { 22, 3.2f, 10, 1, 1, true, false }, { 18, 2.7f, 10, 1, 1, true, false },  { 16, 2.3f, 9, 1, 1, true, false },
+                         { 14, 1.9f, 8, 1, 1, true, false },
+                         { 12, 1.6f, 7, 1, 1, true, false }, { 10, 1.25f, 6, 1, 1, true, false }, { 10, 1.0f, 5, 1, 1, true, false },
                          { 8, 1.0f, 5, 1, 1, true, false },  { 8, 0.9f, 4, 1, 1, true, false },   { 7, 0.8f, 4, 1, 0, true, false },
                          { 6, 0.75f, 4, 1, 0, true, false }, { 6, 0.65f, 3, 1, 0, true, false },  { 5, 0.6f, 3, 2, 0, true, false },
                          { 5, 0.5f, 3, 2, 0, false, false }, { 4, 0.45f, 3, 2, 0, false, false }, { 4, 0.35f, 3, 3, 0, false, false },
                          { 3, 0.3f, 3, 3, 0, false, false },
                          { 3, 0.2f, 3, 8, 0, false, true } };
+
+constexpr size_t FarFrom = 13;     ///< the first level of the far mesh
+constexpr size_t LonelyFrom = 9;   ///< eight sides round: what a dog's halves and the tests' look at an animal take
 
 /** @brief A point of the skin with what its colour depends on. */
 struct Vtx
@@ -744,6 +768,13 @@ private:
      * @param[in]  to    the last
      */
     void body( MeshBuilder &m, float from, float to );
+
+    /**
+     * @brief A hoof, a paw or a webbed foot under a leg.
+     * @param[in,out] m    the triangles
+     * @param[in]     end  the leg's last joint
+     */
+    void foot( MeshBuilder &m, const Joint &end ) const;
 
     /**
      * @brief A smooth round rod through joints: a leg, a tail, a horn.
@@ -1118,7 +1149,9 @@ void Maker::body( MeshBuilder &m, float from, float to )
             if ( m_sp.m_wool > 0.0f && t < m_move.m_head - 0.5f && r > 0 && r < rings - 1 )
             {
                 const float k = 1.0f + m_sp.m_wool / std::max( 0.08f, q.m_w ) *
-                                           ( 2.0f * hashFloat( 91, static_cast<uint64_t>( r * 37 + i ) ) - 0.7f );
+                                           ( ( sides < 14 ? 2.0f * hashFloat( 91, static_cast<uint64_t>( r * 37 + i ) ) - 0.7f
+                                                       // Close by in soft locks a hand's breadth across, not a crumple.
+                                                       : 3.2f * noise3( Vector3Scale( v.m_rest, 9.0f ), 91 ) - 1.3f ) );
                 p = { p.x * k, c.y + ( p.y - c.y ) * k, c.x + ( p.z - c.x ) * k };
             }
             v.m_p = m_move.at( p, t );
@@ -1182,14 +1215,36 @@ void Maker::body( MeshBuilder &m, float from, float to )
             put( a, c, d );
         }
     for ( int e = 0; e < 2; ++e )
+    {
+        const int     r = e ? rings - 1 : 0;
+        const Vtx    &tip = ends[static_cast<size_t>( e )];
+        const Vector3 c = centre( r ), out = Vector3Subtract( tip.m_p, c );
+        // Close by the end is a dome, not a point: a muzzle, a rump.
+        std::vector<Vtx> mid;
+        if ( sides >= 14 )
+            for ( const Vtx &v : grid[static_cast<size_t>( r )] )
+            {
+                Vtx q = v;
+                q.m_p = Vector3Add( Vector3Lerp( v.m_p, c, 0.3f ), Vector3Scale( out, 0.72f ) );
+                q.m_n = Vector3Normalize( Vector3Lerp( v.m_n, tip.m_n, 0.55f ) );
+                mid.push_back( q );
+            }
         for ( int i = 0; i < sides; ++i )
         {
-            const int r = e ? rings - 1 : 0;
-            Vtx       tip = ends[static_cast<size_t>( e )];
-            tip.m_th = grid[static_cast<size_t>( r )][static_cast<size_t>( i )].m_th;
-            put( tip, grid[static_cast<size_t>( r )][static_cast<size_t>( i )],
-                 grid[static_cast<size_t>( r )][static_cast<size_t>( ( i + 1 ) % sides )] );
+            const size_t u = static_cast<size_t>( i ), w = static_cast<size_t>( ( i + 1 ) % sides );
+            const Vtx   &a = grid[static_cast<size_t>( r )][u], &b = grid[static_cast<size_t>( r )][w];
+            Vtx          point = tip;
+            point.m_th = a.m_th;
+            if ( mid.empty() )
+                put( point, a, b );
+            else
+            {
+                put( a, b, mid[w] );
+                put( a, mid[w], mid[u] );
+                put( point, mid[u], mid[w] );
+            }
         }
+    }
     m_grid = std::move( grid );
     m_along = std::move( along );
     m_runs = std::move( runs );
@@ -1197,10 +1252,32 @@ void Maker::body( MeshBuilder &m, float from, float to )
     m_ends = { ends[0], ends[1] };
 }
 
-void Maker::rod( MeshBuilder &m, const std::vector<Joint> &j, int sides, int slot, int tip, float sock, bool grown ) const
+void Maker::rod( MeshBuilder &m, const std::vector<Joint> &given, int sides, int slot, int tip, float sock, bool grown ) const
 {
-    const int n = static_cast<int>( j.size() );
+    // Close by a joint more lies between every two, on a curve through them: knees, necks of horns and tails bend
+    // softly instead of at a kink.
+    const bool         soft = sides >= 8 && given.size() > 2;
+    std::vector<Joint> more;
+    if ( soft )
+    {
+        const int last = static_cast<int>( given.size() ) - 1;
+        for ( int k = 0; k < last; ++k )
+        {
+            const Joint &a = given[static_cast<size_t>( std::max( 0, k - 1 ) )], &b = given[static_cast<size_t>( k )],
+                        &c = given[static_cast<size_t>( k + 1 )], &d = given[static_cast<size_t>( std::min( last, k + 2 ) )];
+            auto mid = []( float p, float q, float r, float t ) { return ( 9.0f * ( q + r ) - p - t ) / 16.0f; };
+            more.push_back( b );
+            Vector3 at = { mid( a.m_p.x, b.m_p.x, c.m_p.x, d.m_p.x ), mid( a.m_p.y, b.m_p.y, c.m_p.y, d.m_p.y ),
+                           mid( a.m_p.z, b.m_p.z, c.m_p.z, d.m_p.z ) };
+            at.y = std::max( at.y, std::min( b.m_p.y, c.m_p.y ) );   // nothing through the ground
+            more.push_back( { at, std::max( 0.6f * std::min( b.m_r, c.m_r ), mid( a.m_r, b.m_r, c.m_r, d.m_r ) ) } );
+        }
+        more.push_back( given.back() );
+    }
+    const std::vector<Joint> &j = soft ? more : given;
+    const int                 n = static_cast<int>( j.size() );
     if ( n < 2 ) return;
+    const int tipFrom = n - ( soft ? 3 : 2 );   // the first piece of the last one the data gave
     std::vector<std::vector<Vector3>> ring( static_cast<size_t>( n ) ), nrm( static_cast<size_t>( n ) );
     Vector3                           side = { 1.0f, 0.0f, 0.0f };
     for ( int k = 0; k < n; ++k )
@@ -1223,7 +1300,7 @@ void Maker::rod( MeshBuilder &m, const std::vector<Joint> &j, int sides, int slo
         }
     }
     if ( grown && !m_level.m_bare )
-        for ( int k = 0; k < std::min( 2, n - 1 ); ++k )
+        for ( int k = 0; k < std::min( soft ? 3 : 2, n - 1 ); ++k )
             for ( size_t i = 0; i < static_cast<size_t>( sides ); ++i )
             {
                 // (The nearest point of the grid does: it is only the light.)
@@ -1233,11 +1310,11 @@ void Maker::rod( MeshBuilder &m, const std::vector<Joint> &j, int sides, int slo
                     for ( const Vtx &v : row )
                         if ( Vector3DistanceSqr( v.m_p, p ) < Vector3DistanceSqr( best->m_p, p ) ) best = &v;
                 Vector3 &own = nrm[static_cast<size_t>( k )][i];
-                own = Vector3Normalize( Vector3Lerp( own, best->m_n, k ? 0.3f : 0.75f ) );
+                own = Vector3Normalize( Vector3Lerp( own, best->m_n, k == 0 ? 0.75f : soft && k == 1 ? 0.5f : 0.3f ) );
             }
     auto col = [&]( int piece, float y )
     {
-        if ( tip >= 0 && piece >= n - 2 ) return colour( tip );
+        if ( tip >= 0 && piece >= tipFrom ) return colour( tip );
         return colour( y < sock ? m_sp.m_sockSlot : slot );
     };
     auto put = [&]( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Color k )
@@ -1761,8 +1838,26 @@ void Maker::extras( MeshBuilder &m, int part )
         const Vector3 n = Vector3Scale( Vector3Normalize( Vector3CrossProduct( Vector3Subtract( b, a ), Vector3Subtract( t, a ) ) ), thick );
         const Vector3 c = Vector3Scale( Vector3Add( a, Vector3Add( b, t ) ), 1.0f / 3.0f );
         const Vector3 u = Vector3Add( c, n ), d = Vector3Subtract( c, n );
-        tri( a, b, u, c, front ), tri( b, t, u, c, front ), tri( t, a, u, c, front );
-        tri( a, b, d, c, back ), tri( b, t, d, c, back ), tri( t, a, d, c, back );
+        if ( m_level.m_sides < 14 )
+        {
+            tri( a, b, u, c, front ), tri( b, t, u, c, front ), tri( t, a, u, c, front );
+            tri( a, b, d, c, back ), tri( b, t, d, c, back ), tri( t, a, d, c, back );
+            return;
+        }
+        // Close by the edges are bowed and the point is rounded: an ear, a flipper, not a cut-out.
+        auto bowed = [&]( Vector3 from, float k )
+        {
+            const Vector3 on = Vector3Lerp( from, t, k );
+            return Vector3Add( on, Vector3Scale( Vector3Subtract( on, Vector3Lerp( c, t, k * 0.9f ) ), 0.3f ) );
+        };
+        const std::array<Vector3, 7> rim = { a, bowed( a, 0.45f ), bowed( a, 0.82f ), Vector3Lerp( c, t, 0.97f ),
+                                             bowed( b, 0.82f ), bowed( b, 0.45f ), b };
+        for ( size_t i = 0; i < rim.size(); ++i )
+        {
+            const Vector3 p = rim[i], q = rim[( i + 1 ) % rim.size()];
+            tri( p, q, u, c, front );
+            tri( p, q, d, c, back );
+        }
     };
     if ( part != 2 && m_level.m_extras )
     {
@@ -1780,9 +1875,14 @@ void Maker::extras( MeshBuilder &m, int part )
                 {
                     const Vector3 c = Vector3Add( at.m_p, Vector3Scale( out, rise - 0.3f * radius ) );
                     const Vector3 tip = Vector3Add( c, Vector3Scale( out, 0.8f * radius ) );
-                    const Vector3 q[4] = { Vector3Add( c, Vector3Scale( u, radius ) ), Vector3Add( c, Vector3Scale( w, radius ) ),
-                                           Vector3Subtract( c, Vector3Scale( u, radius ) ), Vector3Subtract( c, Vector3Scale( w, radius ) ) };
-                    for ( int i = 0; i < 4; ++i ) tri( q[i], q[( i + 1 ) % 4], tip, at.m_p, colour( slot ) );
+                    const int sides = m_level.m_sides >= 14 ? 8 : 4;
+                    auto      rim = [&]( int i )
+                    {
+                        const float a = Tau * static_cast<float>( i ) / static_cast<float>( sides );
+                        return Vector3Add( c, Vector3Add( Vector3Scale( u, radius * std::cos( a ) ),
+                                                          Vector3Scale( w, radius * std::sin( a ) ) ) );
+                    };
+                    for ( int i = 0; i < sides; ++i ) tri( rim( i ), rim( i + 1 ), tip, at.m_p, colour( slot ) );
                 };
                 dome( r, 0.0f, e.m_slot );
                 if ( e.m_slot != EYE ) dome( 0.5f * r, 0.6f * r, EYE );
@@ -1800,7 +1900,7 @@ void Maker::extras( MeshBuilder &m, int part )
                 if ( e.m_round )
                 {
                     m.ball( Vector3Add( root, Vector3Scale( dir, 0.38f * e.m_size ) ),
-                            Vector3{ e.m_wid * 0.5f, e.m_size * 0.55f, e.m_wid * 0.22f }, colour( e.m_slot ), 0, m_spec.m_mat );
+                            Vector3{ e.m_wid * 0.5f, e.m_size * 0.55f, e.m_wid * 0.22f }, colour( e.m_slot ), m_level.m_sides >= 14 ? 1 : 0, m_spec.m_mat );
                     continue;
                 }
                 // Both corners of the ear's foot sit on the head, however it curves.
@@ -1844,6 +1944,12 @@ void Maker::extras( MeshBuilder &m, int part )
             {   // Far off a fin is one triangle, seen from both sides; the pieces of an ear or a palm make one smooth sheet.
                 m.tri( a, b, t, colour( f.m_slot ), m_spec.m_mat );
                 m.tri( a, t, b, colour( f.m_slot ), m_spec.m_mat );
+                if ( f.m_slot == HORN && m_level.m_sides >= 14 )
+                {   // Close by an antler's palm has round edges that run out into its tines.
+                    const float rim = clampf( 0.09f * Vector3Distance( a, b ), 0.012f, 0.03f );
+                    rod( m, { Joint{ a, rim }, Joint{ t, 0.35f * rim } }, 6, f.m_slot );
+                    rod( m, { Joint{ b, rim }, Joint{ t, 0.35f * rim } }, 6, f.m_slot );
+                }
                 continue;
             }
             blade( a, b, t, std::min( thick, 0.12f ), colour( f.m_slot ), colour( f.m_slot ) );
@@ -1900,7 +2006,7 @@ void Maker::extras( MeshBuilder &m, int part )
             spreadWings( m );
         else
         {   // Folded along the flanks, lying on the skin, the flight feathers out behind.
-            const int steps = m_level.m_split > 0 ? 4 : m_level.m_bare ? 2 : 3;
+            const int steps = m_level.m_sides >= 14 ? 7 : m_level.m_split > 0 ? 4 : m_level.m_bare ? 2 : 3;
             for ( float side : { -1.0f, 1.0f } )
             {
                 std::vector<std::array<Skin, 4>> rows;
@@ -1909,7 +2015,9 @@ void Maker::extras( MeshBuilder &m, int part )
                     const float   u = static_cast<float>( i ) / static_cast<float>( steps );
                     const float   t = m_sp.m_wingFront + ( m_sp.m_wingBack - m_sp.m_wingFront ) * u;
                     const float   w = stationAt( m_sp, t ).m_w;
-                    const float   wide = i == 0 ? 8.0f : i == steps ? 16.0f : 42.0f;
+                    // Broad in the middle, drawn in at both ends; close by along a curve.
+                    const float   wide = i == 0 ? 8.0f : i == steps ? 16.0f
+                                         : steps > 4 ? 14.0f + 30.0f * std::sin( PI * ( 0.12f + 0.76f * u ) ) : 42.0f;
                     const float   lift = i == 0 ? 0.003f : 0.006f + 0.09f * w;
                     std::array<Skin, 4> row{};
                     for ( int k = 0; k < 4; ++k )
@@ -2034,6 +2142,35 @@ void Maker::extras( MeshBuilder &m, int part )
     }
 }
 
+void Maker::foot( MeshBuilder &m, const Joint &end ) const
+{
+    const int   sides = std::max( 6, m_level.m_legSides );
+    const float r = end.m_r, x = end.m_p.x, z = end.m_p.z, y = std::max( 0.0f, end.m_p.y );
+    // Rings from the sole up: half width, half length, how far ahead of the joint, height.
+    struct Ring { float w, l, ahead, up; };
+    const bool hoof = m_sp.m_foot == FootE::HOOF, paw = m_sp.m_foot == FootE::PAW;
+    const std::array<Ring, 4> shape =
+        hoof  ? std::array<Ring, 4>{ Ring{ 1.12f, 1.22f, 0.20f, 0.0f }, Ring{ 1.08f, 1.16f, 0.16f, 0.45f },
+                                     Ring{ 0.90f, 0.94f, 0.04f, 1.15f }, Ring{ 0.55f, 0.55f, 0.0f, 1.40f } }
+        : paw ? std::array<Ring, 4>{ Ring{ 0.95f, 1.22f, 0.40f, 0.0f }, Ring{ 1.10f, 1.42f, 0.42f, 0.50f },
+                                     Ring{ 0.98f, 1.12f, 0.26f, 1.10f }, Ring{ 0.55f, 0.60f, 0.04f, 1.45f } }
+              : std::array<Ring, 4>{ Ring{ 2.10f, 2.60f, 1.30f, 0.0f }, Ring{ 2.20f, 2.70f, 1.30f, 0.30f },
+                                     Ring{ 1.50f, 1.80f, 0.80f, 0.70f }, Ring{ 0.60f, 0.70f, 0.10f, 1.00f } };
+    const Color c = colour( hoof ? HOOF : y < m_sp.m_sock || paw ? ( y < m_sp.m_sock ? m_sp.m_sockSlot : LEGS ) : BEAK );
+    std::vector<std::vector<Vector3>> rings;
+    for ( const Ring &q : shape )
+    {
+        std::vector<Vector3> ring;
+        for ( int i = 0; i < sides; ++i )
+        {
+            const float a = Tau * static_cast<float>( i ) / static_cast<float>( sides );
+            ring.push_back( { x + q.w * r * std::sin( a ), y + q.up * r, z + q.ahead * r + q.l * r * std::cos( a ) } );
+        }
+        rings.push_back( std::move( ring ) );
+    }
+    m.loft( rings, c, m_spec.m_mat, hoof ? 55.0f : 70.0f );
+}
+
 void Maker::build( MeshBuilder &m, int part )
 {
     const int   n = static_cast<int>( m_sp.m_body.size() );
@@ -2071,6 +2208,8 @@ void Maker::build( MeshBuilder &m, int part )
                 band( m, j[0], j[1], 0.95f, side );
                 band( m, j[1], j[2], 0.4f, side );
             }
+            // What it stands on (a folded or a hanging leg keeps its own end).
+            if ( m_sp.m_foot != FootE::NONE && m_level.m_extras && j.back().m_p.y < 0.03f ) foot( m, j.back() );
             // Diagonal legs swing together.
             if ( part ) m.tagLimb( first, part == 1 ? ( side > 0 ? 0 : 1 ) : ( side > 0 ? 1 : 0 ), top );
         }
@@ -2089,7 +2228,7 @@ void Maker::build( MeshBuilder &m, int part )
 void within( const Species &sp, const AnimalSpec &spec, size_t from, int budget, MeshBuilder &out )
 {
     // (a far mesh's budget follows its close one's, so it is not part of what is remembered)
-    const std::tuple<std::string, int, size_t, int, uint64_t> key{ sp.m_name, from >= 9 ? 0 : budget, from,
+    const std::tuple<std::string, int, size_t, int, uint64_t> key{ sp.m_name, from >= FarFrom ? 0 : budget, from,
                                                                   static_cast<int>( spec.m_pose ),
                                                                   static_cast<uint64_t>( spec.m_key ) };
     const Zoo &z = zoo();
@@ -2145,12 +2284,15 @@ float animalLegZ( const std::string &kind, bool front )
     return leg.empty() ? 0.0f : leg.front().m_p.z;
 }
 
-int animalBudget( const AnimalSpec &spec )
+int animalBudget( const AnimalSpec &spec, AnimalDetailE detail )
 {
     if ( spec.m_budget > 0 ) return spec.m_budget;
     const Species *s = speciesOf( spec.m_kind );
-    if ( s && ( s->m_small || s->m_bird ) ) return spec.m_herd ? 180 : 260;
-    return spec.m_herd ? 280 : 640;
+    // Baked into the road's side the outline must be round; a model of its own that walks or pulls has more again.
+    // A herd stays lighter: there are many of it, and mostly further out.
+    const bool small = s && ( s->m_small || s->m_bird );
+    const int  baked = spec.m_herd ? ( small ? 300 : 520 ) : small ? 700 : 1200;
+    return detail == AnimalDetailE::NEAR && !spec.m_herd ? ( small ? 1600 : 3200 ) : baked;
 }
 
 bool animalWords( const std::vector<std::string> &w, size_t from, AnimalSpec &s,
@@ -2205,9 +2347,9 @@ bool buildAnimal( MeshBuilder &out, const AnimalSpec &spec, AnimalDetailE detail
     }
     float scale = one.m_scale;
     if ( one.m_backHeight > 0.0f ) scale = one.m_backHeight / std::max( 0.05f, backOf( *sp ) );
-    const int   budget = animalBudget( one );
+    const int   budget = animalBudget( one, detail );
     // The first level tried: small things and herds start lower, whales and elephants higher.
-    const size_t from = one.m_herd ? 2 : sp->m_small || sp->m_bird ? 3 : 1;
+    const size_t from = one.m_herd ? 2 : 0;
     // Everything the shape of the mesh depends on; place, size and colours do not (paintCopy()). Only a patterned
     // coat has variants.
     if ( sp->m_pattern == PatternE::NONE )
@@ -2235,7 +2377,7 @@ bool buildAnimal( MeshBuilder &out, const AnimalSpec &spec, AnimalDetailE detail
         // The far mesh does not grow with the close one: it has a ceiling of its own.
         const bool small = sp->m_small || sp->m_bird;
         const int  most = one.m_budget > 0 ? 162 : small ? ( one.m_herd ? 72 : 90 ) : one.m_herd ? 97 : 207;
-        within( *sp, one, 9, std::max( std::min( 40, budget / 2 ), std::min( near45, most ) ), far );
+        within( *sp, one, FarFrom, std::max( std::min( 40, budget / 2 ), std::min( near45, most ) ), far );
         const std::lock_guard<std::mutex> hold( zooLock() );
         made = &z.m_made.try_emplace( key, std::move( fresh ) ).first->second;
     }
@@ -2283,7 +2425,7 @@ float animalLoosest( const AnimalSpec &spec )
     const Species *sp = speciesOf( spec.m_kind );
     if ( !sp ) return 0.0f;
     MeshBuilder out;
-    Maker       maker( *sp, spec, Levels[3] );
+    Maker       maker( *sp, spec, Levels[LonelyFrom] );
     maker.build( out, 0 );
     return maker.loosest();
 }
@@ -2294,7 +2436,7 @@ MeshBuilder animalHalf( const AnimalSpec &spec, bool front, float originZ )
     const Species *sp = speciesOf( spec.m_kind );
     if ( !sp ) return out;
     MeshBuilder half;
-    Maker( *sp, spec, Levels[3] ).build( half, front ? 1 : 2 );
+    Maker( *sp, spec, Levels[2] ).build( half, front ? 1 : 2 );
     out.append( half, Vector3{ 0.0f, 0.0f, -originZ }, 0.0f, spec.m_scale );
     paintCopy( out, 0, *sp, spec, spec.m_key );
     return out;

@@ -18,6 +18,7 @@
 #   col SLOT RRGGBB     the colours: coat mark belly legs face hoof horn mane beak eye skin wing (unsaid: the coat's)
 #   paint SLOT S0 S1 TH0 TH1    a zone of another colour: stations S0..S1, degrees from the top TH0..TH1 (180: belly)
 #   sock Y [SLOT]       the legs below Y are of another colour
+#   foot hoof|paw|web|none   what the legs stand on
 #   pattern patches|stripes|spots|net|speckles SIZE     painted over the coat in the colour "mark"; plain takes all off
 #   wool R              a rough, woolly coat            mane HEIGHT [HALFWIDTH [FALL]]  hair along the neck; FALL degrees: it hangs down the left
 #   wings S0 S1 TIP SPAN    a bird's wings: folded along the body from S0 back to S1 with TIP behind, spread SPAN each
@@ -28,6 +29,7 @@
 
 # ---- Hoofed --------------------------------------------------------------------------------------------------------
 species horse
+foot hoof
 st -0.93 1.37 -0.90 1.14 0.09
 st -0.79 1.54 -0.77 0.99 0.27
 st -0.48 1.55 -0.45 0.93 0.30
@@ -102,6 +104,7 @@ sock 0.42 mark
 tail coat mane 0 1.28 -0.82 0.035  0 1.0 -0.90 0.025  0 0.75 -0.90 0.05
 
 species cow
+foot hoof
 st -0.98 1.38 -0.95 1.14 0.12
 st -0.84 1.50 -0.80 0.86 0.34
 st -0.50 1.47 -0.46 0.62 0.38
@@ -272,6 +275,7 @@ sock 0.50 face
 paint face 10.2 11 0 180
 
 species sheep
+foot hoof
 st -0.56 0.70 -0.55 0.58 0.07
 st -0.45 0.86 -0.43 0.44 0.24
 st -0.20 0.88 -0.18 0.36 0.29
@@ -372,6 +376,7 @@ wool 0.035
 size 1.08 1.12
 
 species deer
+foot hoof
 st -0.66 0.98 -0.64 0.82 0.06
 st -0.54 1.07 -0.52 0.70 0.17
 st -0.25 1.05 -0.22 0.68 0.175
@@ -529,6 +534,7 @@ horn horn - 0.05 1.52 0.77 0.022  0.07 1.66 0.74 0.004
 mane 0.05 0.016
 
 species llama
+foot hoof
 st -0.60 1.02 -0.58 0.86 0.08
 st -0.48 1.13 -0.46 0.72 0.22
 st -0.22 1.12 -0.20 0.66 0.24
@@ -574,6 +580,7 @@ wool 0.006
 col coat C8884A
 
 species camel
+foot paw
 st -0.84 1.62 -0.82 1.38 0.09
 st -0.68 1.86 -0.66 1.14 0.28
 st -0.38 1.90 -0.36 1.10 0.34
@@ -629,6 +636,7 @@ paint face 12.2 13 0 180
 paint mane 8 9.4 160 180
 
 species giraffe
+foot hoof
 st -0.78 1.90 -0.76 1.72 0.08
 st -0.64 2.12 -0.62 1.52 0.25
 st -0.34 2.22 -0.32 1.46 0.30
@@ -748,6 +756,7 @@ paint belly 9 10 80 180
 big
 
 species pig
+foot hoof
 st -0.60 0.66 -0.59 0.52 0.10
 st -0.48 0.78 -0.46 0.34 0.24
 st -0.18 0.82 -0.16 0.28 0.27
@@ -826,6 +835,7 @@ notail
 
 # ---- Paws -----------------------------------------------------------------------------------------------------------
 species dog
+foot paw
 st -0.40 0.55 -0.39 0.45 0.05
 st -0.32 0.62 -0.30 0.37 0.115
 st -0.16 0.59 -0.15 0.36 0.10
@@ -933,6 +943,7 @@ tail coat mark 0 0.50 -0.38 0.07  0 0.34 -0.56 0.11  0 0.26 -0.68 0.03
 ear mark 7.4 45 0.09 0.09 0.9 0.6 0.1
 
 species cat
+foot paw
 st -0.21 0.27 -0.20 0.19 0.035
 st -0.17 0.31 -0.16 0.15 0.075
 st -0.06 0.30 -0.05 0.15 0.072
@@ -977,6 +988,7 @@ col coat EEEAE4
 col belly EEEAE4
 
 species lioness
+foot paw
 st -0.82 0.98 -0.80 0.80 0.08
 st -0.68 1.08 -0.64 0.64 0.22
 st -0.36 1.02 -0.32 0.62 0.20
@@ -1082,6 +1094,7 @@ tail coat mark 0 0.74 -0.76 0.05  0 0.55 -0.90 0.05  0 0.40 -0.92 0.03
 paint face 9 10 0 180
 
 species bear
+foot paw
 st -0.86 0.86 -0.84 0.62 0.14
 st -0.70 1.12 -0.66 0.44 0.39
 st -0.34 1.10 -0.30 0.40 0.41
@@ -1148,6 +1161,7 @@ roundear mark 7.4 40 0.18 0.18 1.0 0.5 0.1
 tail coat - 0 0.86 -0.84 0.07  0 0.80 -0.92 0.04
 
 species monkey
+foot paw
 st -0.17 0.33 -0.16 0.24 0.04
 st -0.13 0.40 -0.11 0.22 0.085
 st -0.03 0.42 -0.01 0.23 0.085
@@ -1462,6 +1476,7 @@ notail
 big
 
 species penguin
+foot web
 st -0.07 0.07  0.04 0.06 0.05
 st -0.14 0.18  0.12 0.14 0.14
 st -0.14 0.34  0.14 0.30 0.15
@@ -1614,6 +1629,7 @@ horn beak - 0 0.47 0.222 0.014  0 0.45 0.265 0.002
 tips point
 
 species duck
+foot web
 st -0.24 0.24 -0.22 0.20 0.020
 st -0.17 0.27 -0.14 0.11 0.085
 st -0.03 0.28 -0.02 0.07 0.125
@@ -1886,6 +1902,7 @@ col legs 8A8A92
 col hoof 8A8A92
 
 species pelican
+foot web
 st -0.34 0.52 -0.31 0.46 0.020
 st -0.25 0.57 -0.22 0.34 0.110
 st -0.05 0.60 -0.02 0.24 0.170
@@ -2188,6 +2205,7 @@ tail mark wing 0 0.10 -0.10 0.036  0 0.05 -0.21 0.030  0 0.0 -0.26 0.006
 horn beak - 0 0.335 0.09 0.024  0 0.32 0.20 0.004
 
 species gull
+foot web
 st -0.22 0.22 -0.20 0.19 0.012
 st -0.15 0.25 -0.12 0.14 0.055
 st -0.03 0.27 -0.02 0.11 0.085
