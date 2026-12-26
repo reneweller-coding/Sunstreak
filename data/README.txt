@@ -110,3 +110,14 @@ WHAT THE JOURNEY LEAVES ON THE CAR (data/traces.txt)
 Dirt colours, car washes, country stickers and souvenirs; its words are described at its top.
 The souvenirs and the washes themselves are shapes (data/landmarks/99zs-*.txt and
 99zt-*.txt).
+
+
+THE GOODS OF THE CAREER (data/goods.txt)
+----------------------------------------
+What a courier carries, read by src/Career.cpp. One line per thing:
+
+  goods WHERE | NAME | KIND | LINE
+
+WHERE as above, NAME what is carried (30 characters at most), KIND one of PLAIN, FRAGILE, EXPRESS, COLD,
+HEAVY, PASSENGER, LINE one sentence why (70 at most), both upper case. Every place needs three lines that
+fit, one of them PLAIN (the unit tests check it). The special contracts are not here but in src/Career.cpp.

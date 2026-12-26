@@ -13,6 +13,7 @@
 #include "Streetscape.h"
 #include "StreetBake.h"
 #include "Car.h"
+#include "CareerTests.h"
 #include "Climate.h"
 #include "Clubs.h"
 #include "Config.h"
@@ -8887,6 +8888,7 @@ int main( int argc, char **argv )
     motorcycleTests();
     packTests();
     routePlanTests( check );
+    careerTests( check );
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }
