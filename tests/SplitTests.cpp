@@ -237,10 +237,11 @@ void splitTests( void ( *check )( bool, const char * ) )
 {
     const uint64_t drive = onePlayerDrive();
     std::printf( "      one player's minute: %016llx\n", static_cast<unsigned long long>( drive ) );
-#ifdef _MSC_VER
-    // The value of the game before there were two players (1.6.0), with this compiler.
     smoothOncoming( check );
-    check( drive == 0x0986a6425cc6e107ull, "one player's car and traffic drive exactly as before two players" );
+#ifdef _MSC_VER
+    // With this compiler. (It was 400a54426bb6a986 in 1.6.0 and stayed so when the second player came; since then the
+    // traffic moves across the road more smoothly.)
+    check( drive == 0x0986a6425cc6e107ull, "one player's car and traffic drive as they always did" );
 #endif
 
     check( gapRule( 100.0, true ).m_accel == 0.0f && !gapRule( 100.0, true ).m_setBack, "a small gap pulls nobody" );
