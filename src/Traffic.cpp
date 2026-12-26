@@ -1491,7 +1491,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             m_oncomingDue = 150.0;   // not here: ask again soon
             const Segment &seg = track.segment( static_cast<long>( at / SegmentLength ) );
             int            first = 0, last = -1;
-            if ( twoWay( track, carTrail.m_s - 150.0, at + 80.0 ) && oncomingLanes( track, seg, first, last ) > 0 )
+            // (The tide over a causeway keeps them at home, a few at first, then all.)
+            if ( twoWay( track, carTrail.m_s - 150.0, at + 80.0 ) && oncomingLanes( track, seg, first, last ) > 0 &&
+                 ( m_oncomingShare >= 1.0f || m_rngOncoming.chance( m_oncomingShare ) ) )
             {
                 // (On a carriageway of its own it is only seen, and there are more lanes of it.)
                 const float spacing = seg.divided()     ? 0.8f / static_cast<float>( last - first + 1 )

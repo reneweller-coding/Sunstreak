@@ -1575,6 +1575,8 @@ void Game::buildScene( SceneInput &in )
         }
     }
     if ( !m_two ) levelDraw( in );
+    in.m_tideStage = m_tide.m_stage;
+    in.m_tideLevel = m_tide.m_level;
 }
 
 void Game::draw()

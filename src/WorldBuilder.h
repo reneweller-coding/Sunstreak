@@ -977,6 +977,37 @@ public:
     }
 
     /**
+     * @brief Makes the road a causeway the tide takes (Tide.h).
+     * @return this
+     */
+    W &tide()
+    {
+        m_d.m_tide = true;
+        return *this;
+    }
+
+    /**
+     * @brief Makes the road an ice road over the frozen sea, in winter all the year.
+     * @return this
+     */
+    W &ice()
+    {
+        m_d.m_ice = true;
+        return *this;
+    }
+
+    /**
+     * @brief Lays hairpins of the serpentine in tunnels.
+     * @param[in] count  how many (255 all)
+     * @return this
+     */
+    W &bendTunnels( int count )
+    {
+        m_d.m_bendTunnels = static_cast<uint8_t>( std::clamp( count, 0, 255 ) );
+        return *this;
+    }
+
+    /**
      * @brief Keeps the landmarks of data/landmarks away: none is strewn here.
      * @return this
      */

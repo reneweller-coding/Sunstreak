@@ -5,6 +5,8 @@
  */
 #include "Renderer.h"
 
+#include "Tide.h"
+
 #include "FarmPlace.h"
 #include "Air.h"
 #include "Animals.h"
@@ -1716,6 +1718,16 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             if ( !c.m_glass.vertexCount || !seen( c ) ) continue;
             const Vector3 o = relativeTo( c.m_origin, origin );
             DrawMesh( c.m_glass, m_material, MatrixTranslate( o.x, o.y, o.z ) );
+        }
+    // The tide over a causeway: muddy water, seen through where it is shallow, so that the lanes stay readable.
+    setF( s, "objectAlpha", 0.6f );
+    if ( in.m_world )
+        for ( const Chunk &c : in.m_world->chunks() )
+        {
+            if ( !c.m_tide.vertexCount || !seen( c ) ) continue;
+            const Vector3 o = relativeTo( c.m_origin, origin );
+            const float   level = c.m_tideStage == in.m_tideStage ? in.m_tideLevel : TideLow;
+            DrawMesh( c.m_tide, m_material, MatrixTranslate( o.x, o.y + level, o.z ) );
         }
     setF( s, "objectAlpha", 1.0f );
     rlDrawRenderBatchActive();

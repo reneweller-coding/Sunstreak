@@ -7,6 +7,7 @@ place PASSAGE_DU_GOIS | PASSAGE DU GOIS | FRANCE | OVERCAST | VENDEE
     drive 2 0.1 0.6 1
     bends 0.2 0.15 0.0
     legend THE ROAD THE TIDE TAKES TWICE A DAY
+    tide
 
 place HIIUMAA_ICE_ROAD | HIIUMAA ICE ROAD | ESTONIA | ARCTIC | HIIUMAA
     sea 1 0 -1
@@ -15,11 +16,13 @@ place HIIUMAA_ICE_ROAD | HIIUMAA ICE ROAD | ESTONIA | ARCTIC | HIIUMAA
     drive 2 0.1 0.6 1
     bends 0.2 0.15 0.0
     legend OVER THE FROZEN SEA
+    ice
 
 place SAN_BOLDO | PASSO SAN BOLDO | ITALY | MORNING | VENETO
     serpentine 18 TORNANTE
     summit 706 PASSO SAN BOLDO
     legend HAIRPINS INSIDE THE ROCK
+    bendtunnels 5
     land 4C7E36 447232 57883E
     hills 50 40 20
     drive 2 0.2 0.96 4
@@ -65,6 +68,7 @@ place LYSEVEGEN | LYSEVEGEN | NORWAY | ALPINE | ROGALAND
     serpentine 27
     summit 950 ANDERSVATN
     legend 27 HAIRPINS DOWN TO THE LYSEFJORD
+    bendtunnels 1
     land 79765F 6C6A56 858270
     ranges 565C66 C8D0DA 14
     hills 40 24 -60

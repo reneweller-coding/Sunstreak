@@ -537,6 +537,8 @@ Environment Game::sceneEnvironment( double s ) const
     e.m_snow = std::max( e.m_snow, lerpf( la.m_winter, lb.m_winter, mix.m_t ) * ( cold ? 0.55f : 0.3f ) );
     e.m_leaves = lerpf( la.m_autumn, lb.m_autumn, mix.m_t ) * 0.5f;
     e.m_petals = lerpf( la.m_spring, lb.m_spring, mix.m_t ) * 0.4f;
+    // An ice road has its winter days clear: nothing falls on it but what the weather brings.
+    e.m_snow *= 1.0f - lerpf( biomeDef( mix.m_from ).m_ice ? 1.0f : 0.0f, biomeDef( mix.m_to ).m_ice ? 1.0f : 0.0f, mix.m_t );
     // A festival: colour in the air, the northern lights once it is dark.
     const int fest = festivalAt( mix.m_t < 0.5f ? mix.m_from : mix.m_to, seasonClock().dateAt( s ) );
     if ( fest >= 0 )
@@ -1120,6 +1122,7 @@ void Game::finishCrossing()
     m_train.reset();
     m_rail.reset();
     m_gateRun.reset();
+    m_tide = TideRun{};
     m_sky.reset();
     m_delivered = 0;
     m_particles.clear();
@@ -1525,6 +1528,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_train.reset();
     m_rail.reset();
     m_gateRun.reset();
+    m_tide = TideRun{};
     m_sky.reset();
     m_delivered = 0;
     m_race.m_rivals.clear();
@@ -3036,13 +3040,15 @@ void Game::worldStep( float h )
 {
     Track &track = *m_track;
     if ( !m_two ) levelStep( h );   // (the gates watch one car)
+    tideStep( h );
     // (A race has the whole road to itself: the rivals know of nothing that comes the other way.)
     m_traffic.m_oncoming = m_setup.m_race && !m_demo ? 0
                            : m_options.m_oncoming >= 0 ? m_options.m_oncoming
                                                        : m_settings.m_oncoming;
     m_traffic.m_ownOnly = m_options.m_ownTraffic;
     // Wet, snow or ice under the wheels: what has crashed slides farther.
-    m_traffic.m_slideGrip = m_lastEnv.m_snow > 0.3f                                  ? 0.5f
+    m_traffic.m_slideGrip = biomeDef( track.stageBiome( track.stageAt( m_car.m_s ) ) ).m_ice ? 0.4f
+                            : m_lastEnv.m_snow > 0.3f                                  ? 0.5f
                             : m_lastEnv.m_rain > 0.4f || m_car.m_weatherGrip < 0.93f ? 0.75f
                                                                                      : 1.0f;
     {
@@ -4239,7 +4245,8 @@ void Game::emitParticles( float dt )
         // Marks on the asphalt where the rear tyres slide (a drift, hard braking, wheelspin), in pieces of 60 cm, kept
         // for 40 seconds.
         const bool  driving = !m_car.m_airborne && m_car.m_aquaplane <= 0.0f && m_state == StateE::RACE && !m_demo;
-        const bool  tarmac = driving && m_car.m_offroad < 0.2f && !m_car.m_unpaved && env.m_snow < 0.3f;
+        const bool  icy = biomeDef( track.stageBiome( track.stageAt( m_car.m_s ) ) ).m_ice;
+        const bool  tarmac = driving && m_car.m_offroad < 0.2f && !m_car.m_unpaved && env.m_snow < 0.3f && !icy;
         const float slide = std::max( m_car.m_driftAmount, m_car.m_slip > 0.45f ? m_car.m_slip : 0.0f );
         // Black where the tyres slide on asphalt; on snow, sand, gravel and the verge every wheel leaves its rut.
         Color tone = { 14, 14, 16, static_cast<unsigned char>( 170.0f * std::min( 1.0f, slide ) ) };
@@ -4251,6 +4258,8 @@ void Game::emitParticles( float dt )
                 tone = env.m_snow > 0.3f ? Color{ 150, 158, 176, 150 } : Color{ 52, 42, 30, 120 };
             else if ( env.m_snow > 0.3f )
                 tone = Color{ 62, 68, 82, 130 };   // down to the wet asphalt
+            else if ( icy )
+                tone = Color{ 236, 244, 252, 90 };   // scratched white into the ice
             else if ( m_car.m_unpaved == 2 )
                 tone = Color{ 244, 226, 188, 110 };   // sand, pressed pale
             else if ( m_car.m_unpaved == 1 )
@@ -4402,9 +4411,9 @@ void Game::emitParticles( float dt )
             }
         }
     }
-    if ( m_car.m_habit.m_inFord && m_car.m_speed > 4.0f )
+    if ( ( m_car.m_habit.m_inFord || m_car.m_inTide ) && m_car.m_speed > 4.0f )
     {
-        // Through a ford: a fountain thrown out to both sides.
+        // Through a ford, or the tide over a causeway: a fountain thrown out to both sides.
         for ( int i = emitCount( std::min( 60.0f, m_car.m_speed ) * 2.6f, dt, r ); i > 0; --i )
         {
             const float side = i % 2 ? 1.0f : -1.0f;
@@ -4803,7 +4812,7 @@ EngineState Game::engineState() const
     s.m_throttle = m_car.m_throttle;
     s.m_speed = s.m_active ? m_car.m_speed : 0.0f;
     s.m_slip = s.m_active ? m_car.m_slip : 0.0f;
-    s.m_dull = s.m_active && m_car.m_habit.m_inFord ? 1.0f : 0.0f;
+    s.m_dull = s.m_active && ( m_car.m_habit.m_inFord || m_car.m_inTide ) ? 1.0f : 0.0f;
     s.m_draft = s.m_active ? m_car.m_draft : 0.0f;
     s.m_offroad = s.m_active ? std::max( m_car.m_offroad, m_car.m_unpaved ? 0.5f : 0.0f ) : 0.0f;
     s.m_rumble = s.m_active ? m_car.m_rumble : 0.0f;

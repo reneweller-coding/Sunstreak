@@ -1100,6 +1100,9 @@ struct BiomeDef
     std::vector<RoamRule> m_roam;                         ///< the animals that move about beside its road ("roam")
     CrossingE             m_crossing = CrossingE::NONE;   ///< a sea crossed aboard a ferry or a car train instead
     bool                  m_cobbles = false;              ///< the road is cobbled (old towns)
+    bool                  m_tide = false;                 ///< a causeway the tide takes: flats beside it, the sea rises ("tide")
+    bool                  m_ice = false;                  ///< an ice road over the frozen sea, winter all the year ("ice")
+    uint8_t               m_bendTunnels = 0;              ///< so many of its hairpins lie in tunnels, 255 all ("bendtunnels")
     bool                  m_kerbs = false;           ///< it paints its own kerbs (the rest take their country's edges)
     float                 m_laneWidth = 3.7f;        ///< metres per lane
     float                 m_wear = 0.0f;             ///< 0..1 how worn the road is: faded markings, patches, potholes
