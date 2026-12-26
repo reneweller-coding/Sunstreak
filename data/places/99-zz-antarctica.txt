@@ -40,6 +40,40 @@ place KING_GEORGE_ISLAND | KING GEORGE ISLAND | ANTARCTICA | OVERCAST | SOUTH SH
     once 3
     roam a_gentoo 3 8 12 36 walk 2
     roam a_chinstrap 3 6 14 40 walk 1
+    # by the way (generated)
+    landmark AN_N_COL_CHINSTRAP_A 13 24 
+    once 5
+    landmark AN_N_COL_CHINSTRAP_B 12 25 
+    once 4
+    landmark AN_N_PEN_GENTOO 5 13 
+    once 6
+    landmark AN_N_FILE_GENTOO 6 12 
+    once 2
+    landmark AN_N_PEN_CHINSTRAP 5 13 
+    once 5
+    landmark AN_N_FILE_CHINSTRAP 6 12 
+    once 3
+    landmark AN_N_MARK_KG 5 8 
+    once 4
+    landmark AN_N_SEALS 10 28 
+    once 7
+    landmark AN_N_DRUMS 7 15 
+    once 5
+    landmark AN_N_SLEDGE 6 12 
+    once 4
+    landmark AN_N_CRATES 6 14 
+    once 4
+    landmark AN_N_SNOWCAT 8 15 
+    once 3
+    landmark AN_N_CAIRN 5 12 
+    once 6
+    landmark AN_N_SKUA 4 9 
+    once 7
+    landmark AN_N_MAST 8 20 
+    once 3
+    landmark AN_N_ICEHUMP 14 45 
+    once 5
+    # end of the way
 
 place DECEPTION_ISLAND | DECEPTION ISLAND | ANTARCTICA | OVERCAST | SOUTH SHETLAND ISLANDS
     piste mixed
@@ -82,6 +116,34 @@ place DECEPTION_ISLAND | DECEPTION ISLAND | ANTARCTICA | OVERCAST | SOUTH SHETLA
     landmark AN_KG_ELEPHANTSEALS 14 26 1.35
     once 2
     roam a_chinstrap 3 8 12 36 walk 1
+    # by the way (generated)
+    landmark AN_N_COL_CHINSTRAP_A 13 24 
+    once 5
+    landmark AN_N_COL_CHINSTRAP_B 12 25 
+    once 4
+    landmark AN_N_PEN_CHINSTRAP 5 13 
+    once 10
+    landmark AN_N_FILE_CHINSTRAP 6 12 
+    once 5
+    landmark AN_N_MARK_DI 5 8 
+    once 4
+    landmark AN_N_SEALS 10 28 
+    once 8
+    landmark AN_N_DRUMS 7 15 
+    once 4
+    landmark AN_N_CRATES 6 14 
+    once 6
+    landmark AN_N_CAIRN 5 12 
+    once 8
+    landmark AN_N_SKUA 4 9 
+    once 8
+    landmark AN_N_SLEDGE 6 12 
+    once 3
+    landmark AN_N_TENT 8 18 
+    once 3
+    landmark AN_N_MAST 8 20 
+    once 4
+    # end of the way
 
 place ANTARCTIC_PENINSULA | ANTARCTIC PENINSULA | ANTARCTICA | ARCTIC | GRAHAM LAND
     piste
@@ -111,9 +173,12 @@ place ANTARCTIC_PENINSULA | ANTARCTIC PENINSULA | ANTARCTICA | ARCTIC | GRAHAM L
     landmark AN_AP_WALKERS 9 14
     once 2
     landmark AN_AP_CAMP 9 15
-    landmark AN_AP_HUMPBACK 36 45 1.8
+    landmark AN_AP_HUMPBACK 40 60 3.4
     floating
     once 3
+    landmark AN_AP_HUMPBACK 30 32 3.0
+    floating
+    once 1
     landmark AN_AP_SEALFLOE 36 44 1.6
     floating
     once 3
@@ -131,6 +196,34 @@ place ANTARCTIC_PENINSULA | ANTARCTIC PENINSULA | ANTARCTICA | ARCTIC | GRAHAM L
     once 5
     scatter AN_AP_GENTOOS 0.006 24 40
     roam a_gentoo 3 9 10 34 walk 1
+    # by the way (generated)
+    landmark AN_N_COL_GENTOO_A 13 24 
+    once 5
+    landmark AN_N_COL_GENTOO_B 12 25 
+    once 4
+    landmark AN_N_PEN_GENTOO 5 13 
+    once 10
+    landmark AN_N_FILE_GENTOO 6 12 
+    once 5
+    landmark AN_N_MARK_AP 5 8 
+    once 4
+    landmark AN_N_SEALS 10 28 
+    once 8
+    landmark AN_N_BLUEICE 8 22 
+    once 7
+    landmark AN_N_SASTRUGI 6 20 
+    once 6
+    landmark AN_N_SLEDGE 6 12 
+    once 4
+    landmark AN_N_TENT 8 18 
+    once 4
+    landmark AN_N_SKUA 4 9 
+    once 6
+    landmark AN_N_CRATES 6 14 
+    once 3
+    landmark AN_N_ICEHUMP 12 40 
+    once 6
+    # end of the way
 
 place EKSTROM_ICE_SHELF | EKSTROM ICE SHELF | ANTARCTICA | ARCTIC | QUEEN MAUD LAND
     piste
@@ -153,6 +246,38 @@ place EKSTROM_ICE_SHELF | EKSTROM ICE SHELF | ANTARCTICA | ARCTIC | QUEEN MAUD L
     landmark AN_E_EMPERORS 34 60
     roam emperor 3 8 14 60 walk 1
     landmark AN_E_CARGO 30 60
+    # by the way (generated)
+    landmark AN_N_COL_EMPEROR_A 13 24 
+    once 5
+    landmark AN_N_COL_EMPEROR_B 12 25 
+    once 4
+    landmark AN_N_PEN_EMPEROR 5 13 
+    once 9
+    landmark AN_N_FILE_EMPEROR 6 12 
+    once 5
+    landmark AN_N_MARK_EK 5 8 
+    once 4
+    landmark AN_N_SEALS 12 30 
+    once 5
+    landmark AN_N_SASTRUGI 5 18 
+    once 10
+    landmark AN_N_BLUEICE 7 24 
+    once 5
+    landmark AN_N_DRUMS 6 14 
+    once 5
+    landmark AN_N_SLEDGE 5 12 
+    once 5
+    landmark AN_N_SNOWCAT 8 15 
+    once 4
+    landmark AN_N_MAST 8 20 
+    once 4
+    landmark AN_N_TENT 8 18 
+    once 2
+    landmark AN_N_ICEHUMP 12 40 
+    once 6
+    landmark AN_N_FARCAMP 45 60 
+    once 4
+    # end of the way
 
 place QUEEN_MAUD_LAND | QUEEN MAUD LAND | ANTARCTICA | ALPINE | QUEEN MAUD LAND
     piste
@@ -173,6 +298,36 @@ place QUEEN_MAUD_LAND | QUEEN MAUD LAND | ANTARCTICA | ALPINE | QUEEN MAUD LAND
     landmark AN_Q_MAITRI 14 26
     landmark AN_Q_RUNWAY 30 50
     landmark AN_Q_CAMP 8 16
+    # by the way (generated)
+    landmark AN_N_MARK_QM 5 8 
+    once 4
+    landmark AN_N_SASTRUGI 5 18 
+    once 12
+    landmark AN_N_BLUEICE 6 22 
+    once 9
+    landmark AN_N_DRUMS 6 14 
+    once 5
+    landmark AN_N_SLEDGE 5 12 
+    once 5
+    landmark AN_N_CAIRN 5 12 
+    once 6
+    landmark AN_N_SNOWCAT 8 15 
+    once 4
+    landmark AN_N_MAST 8 20 
+    once 4
+    landmark AN_N_TENT 8 18 
+    once 4
+    landmark AN_N_ICEHUMP 10 35 
+    once 6
+    landmark AN_N_CRATES 6 14 
+    once 4
+    landmark AN_N_SKUA 4 9 
+    once 3
+    landmark AN_N_FARRIDGE 45 60 
+    once 5
+    landmark AN_N_FARCAMP 45 60 
+    once 3
+    # end of the way
 
 place POLAR_PLATEAU | POLAR PLATEAU | ANTARCTICA | ARCTIC | EAST ANTARCTICA
     piste
@@ -187,6 +342,30 @@ place POLAR_PLATEAU | POLAR PLATEAU | ANTARCTICA | ARCTIC | EAST ANTARCTICA
     landmark AN_P_TRAIN 7 12
     landmark AN_P_CAMP 10 20
     landmark AN_P_TRAIN 24 50
+    # by the way (generated)
+    landmark AN_N_MARK_PP 5 8 
+    once 4
+    landmark AN_N_SASTRUGI 4 14 
+    once 16
+    landmark AN_N_SASTRUGI 14 36 
+    once 8
+    landmark AN_N_DRUMS 6 13 
+    once 7
+    landmark AN_N_SLEDGE 5 11 
+    once 6
+    landmark AN_N_CRATES 6 12 
+    once 5
+    landmark AN_N_SNOWCAT 8 14 
+    once 5
+    landmark AN_N_MAST 7 18 
+    once 6
+    landmark AN_N_TENT 8 16 
+    once 4
+    landmark AN_N_ICEHUMP 9 30 
+    once 4
+    landmark AN_N_FARCAMP 40 60 
+    once 6
+    # end of the way
 
 place DRY_VALLEYS | MCMURDO DRY VALLEYS | ANTARCTICA | GOLDEN | VICTORIA LAND
     piste gravel
@@ -217,13 +396,31 @@ place DRY_VALLEYS | MCMURDO DRY VALLEYS | ANTARCTICA | GOLDEN | VICTORIA LAND
     landmark AN_WEATHER_SITE 8 20
     once 3
     scatter AN_VENTIFACTS 0.02 7 60 0.7 1.5
+    # by the way (generated)
+    landmark AN_N_MARK_DV 5 8 
+    once 4
+    landmark AN_N_CAIRN 5 12 
+    once 12
+    landmark AN_N_DRUMS 7 15 
+    once 3
+    landmark AN_N_CRATES 6 14 
+    once 4
+    landmark AN_N_TENT 8 18 
+    once 5
+    landmark AN_N_MAST 8 20 
+    once 5
+    landmark AN_N_SKUA 4 9 
+    once 4
+    landmark AN_VENTIFACTS 6 14 
+    once 12
+    # end of the way
 
 place ROSS_ISLAND | ROSS ISLAND | ANTARCTICA | ARCTIC | ROSS SEA
     piste
     sea 0.5 0 -3
     land E6EDF3 DDE6EE EFF4F8
     ranges 5E5A58 F0F4F8 12
-    peak broad 10 30 12 46403E F2F6FA 0.55 smoke
+    peak broad 10 30 12 6A6664 F2F6FA 0.08 smoke
     hills 24 8 5
     drive 2 0.2 0.9 2
     bends 0.4 0.35 0.2
@@ -251,12 +448,39 @@ place ROSS_ISLAND | ROSS ISLAND | ANTARCTICA | ARCTIC | ROSS SEA
     scatter AN_WEDDELL_SEALS 0.003 14 50 0.9 1.1
     scatter AN_PRESSURE_RIDGE 0.012 16 90 0.8 1.4
     scatter AN_FUEL_TANKS 0.002 18 60 1 1
+    # by the way (generated)
+    landmark AN_N_COL_ADELIE_A 13 24 
+    once 5
+    landmark AN_N_COL_ADELIE_B 12 25 
+    once 4
+    landmark AN_N_PEN_ADELIE 5 13 
+    once 8
+    landmark AN_N_FILE_ADELIE 6 12 
+    once 5
+    landmark AN_N_MARK_RI 5 8 
+    once 4
+    landmark AN_N_SASTRUGI 5 18 
+    once 5
+    landmark AN_N_BLUEICE 7 22 
+    once 5
+    landmark AN_N_DRUMS 6 14 
+    once 4
+    landmark AN_N_SLEDGE 5 12 
+    once 4
+    landmark AN_N_SNOWCAT 8 15 
+    once 4
+    landmark AN_N_SKUA 4 9 
+    once 6
+    landmark AN_N_CAIRN 5 12 
+    once 4
+    landmark AN_N_SEALS 10 26 
+    once 4
+    # end of the way
 
 place SOUTH_POLE | SOUTH POLE TRAVERSE | ANTARCTICA | ARCTIC | 90 DEGREES SOUTH
     piste
     land E6EDF3 DDE6EE EFF4F8
     hills 6 1 1
-    ranges 56504E EEF4FA 8
     drive 2 0.15 0.95 1
     bends 0.25 0.2 0.05
     legend A LINE OF FLAGS TO THE BOTTOM OF THE WORLD
@@ -277,6 +501,34 @@ place SOUTH_POLE | SOUTH POLE TRAVERSE | ANTARCTICA | ARCTIC | 90 DEGREES SOUTH
     once 3
     scatter AN_DRUM_DEPOT 0.005 8 30 1 1
     scatter AN_CREVASSES 0.003 9 35 0.9 1.3
+    # by the way (generated)
+    landmark AN_N_MARK_SP 5 8 
+    once 6
+    landmark AN_N_SASTRUGI 4 14 
+    once 14
+    landmark AN_N_SASTRUGI 14 36 
+    once 6
+    landmark AN_N_DRUMS 6 13 
+    once 6
+    landmark AN_N_SLEDGE 5 11 
+    once 6
+    landmark AN_N_CRATES 6 12 
+    once 4
+    landmark AN_N_SNOWCAT 8 14 
+    once 5
+    landmark AN_N_MAST 7 18 
+    once 5
+    landmark AN_N_TENT 8 16 
+    once 4
+    landmark AN_N_BLUEICE 7 22 
+    once 6
+    landmark AN_N_CAIRN 5 12 
+    once 3
+    landmark AN_N_FARRIDGE 45 60 
+    once 4
+    landmark AN_N_FARCAMP 45 60 
+    once 3
+    # end of the way
 
 # The seas on the way there and back (crossings, not places of the route; data/seas.txt says where they lie).
 place DRAKE_PASSAGE | DRAKE PASSAGE | - | -

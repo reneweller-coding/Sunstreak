@@ -331,6 +331,8 @@ void Records::load( const std::string &path )
                 m_totalKm = std::stod( val );
             else if ( key == "titles" )
                 m_titles = std::stoi( val );
+            else if ( key == "pole" )
+                m_pole = val == "1";
             else if ( key == "best_place" )
                 m_bestPlace = std::stoi( val );
             else if ( key == "seen" )
@@ -529,6 +531,7 @@ void Records::save( const std::string &path ) const
     out << "# Sunstreak records\n";
     out << "total_km=" << m_totalKm << "\n";
     out << "titles=" << m_titles << "\n";
+    if ( m_pole ) out << "pole=1\n";
     out << "best_place=" << m_bestPlace << "\n";
     out << "points=" << m_points << "\n";
     out << "daily=" << m_dailyDate << "|" << m_dailyBest << "|" << m_dailyDays << "\n";

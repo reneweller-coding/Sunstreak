@@ -832,6 +832,13 @@ void buildRocker( MeshBuilder &out, FleetE fleet, uint64_t which, Vector3 at, fl
 
 }   // namespace
 
+bool drapedShape( const DataShape &shape )
+{
+    for ( std::string_view line : shape.m_lines )
+        if ( line == "drape" ) return true;
+    return false;
+}
+
 bool vehicleShape( const DataShape &shape )
 {
     for ( std::string_view line : shape.m_lines )
@@ -928,7 +935,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 parts->back().m_keyed = true;
             return c;
         };
-        if ( op == "vehicle" ) continue;   // only says what the shape is (vehicleShape())
+        if ( op == "vehicle" || op == "drape" ) continue;   // only says what the shape is (vehicleShape(), drapedShape())
         if ( op == "from" && need( 2 ) )
         {   // from COUNTRY: whose people and machines the lines after it are (a shape a place puts there has no home)
             homeCountry = w[1];

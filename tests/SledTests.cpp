@@ -14,6 +14,10 @@
 #include "RoutePlan.h"
 #include "Sled.h"
 #include "Track.h"
+#include "World.h"
+#include "Rng.h"
+
+#include <algorithm>
 
 #include <cstdio>
 #include <cstring>
@@ -170,5 +174,54 @@ void sledTests( void ( *check )( bool, const char * ) )
         const bool again = biomeDef( back.stageBiome( 1 ) ).m_crossing == CrossingE::PLANE && back.stageBiome( 2 ) == place( "TORRES_DEL_PAINE" );
         check( there && again, "the tour sails there and flies back" );
         check( !south.fork( 0 ).m_exists && !back.fork( 0 ).m_exists, "no fork leads past the ferry or the plane" );
+    }
+    {   // The way is never empty: on a stage of each place a landmark or a scattered thing within 60 m every few hundred
+        // metres (where the rules put them: the spots and the chances as World.cpp draws them, without the ground's say).
+        bool many = true, close = true;
+        std::printf( "Antarctica, things within 60 m of the track: place, per kilometre, longest gap (m)\n" );
+        for ( const char *id : Ice )
+        {
+            TrackParams params;
+            params.m_biome = biomeId( id );
+            Track track( 3, params );
+            const BiomeDef &d = biomeDef( place( id ) );
+            const long      segments = track.stageSegments( 0 );
+            std::vector<long> at;
+            for ( size_t r = 0; r < d.m_props.size(); ++r )
+            {
+                const PropRule &pr = d.m_props[r];
+                if ( pr.m_kind != PropKindE::LANDMARK ) continue;
+                if ( pr.m_perStage > 0 )
+                {
+                    for ( int k = 0; k < pr.m_perStage; ++k )
+                    {
+                        bool       right = false;
+                        const long j = propSpot( track, pr, r, k, 0, 3, right );
+                        if ( pr.m_nearest <= 60.0f ) at.push_back( j );
+                    }
+                    continue;
+                }
+                for ( long j = 0; j < segments; ++j )
+                    for ( uint64_t sideKey : { 0x1111ull, 0x2222ull } )
+                    {
+                        const uint64_t key = 3 ^ ( sideKey * 31 + r * 7919 );
+                        if ( hashFloat( key, static_cast<uint64_t>( j ) ) >= pr.m_chance ) continue;
+                        const float out = pr.m_nearest + ( pr.m_farthest - pr.m_nearest ) * hashFloat( key + 1, static_cast<uint64_t>( j ) );
+                        if ( out <= 60.0f ) at.push_back( j );
+                    }
+            }
+            // (A spot counts once, however many shapes of a rule's list share it.)
+            std::sort( at.begin(), at.end() );
+            long gap = 0, last = 0;
+            for ( long j : at ) gap = std::max( gap, j - last ), last = j;
+            gap = std::max( gap, segments - last );
+            const double km = static_cast<double>( segments ) * SegmentLength / 1000.0, per = static_cast<double>( at.size() ) / km;
+            const double widest = static_cast<double>( gap ) * SegmentLength;
+            std::printf( "  %-20s %5.1f %6.0f   (%.1f km)\n", id, per, widest, km );
+            many = many && per >= 3.0;
+            close = close && widest <= ( std::string( id ) == "POLAR_PLATEAU" ? 900.0 : 600.0 );
+        }
+        check( many, "at least three things a kilometre beside every track of Antarctica" );
+        check( close, "no stretch of a track without one for long" );
     }
 }

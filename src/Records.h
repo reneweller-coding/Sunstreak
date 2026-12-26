@@ -61,6 +61,7 @@ struct Records
     std::vector<ScoreEntry> m_top;             ///< endless top ten, best first
     double                  m_totalKm = 0.0;   ///< kilometres driven in all modes
     int                     m_titles = 0;      ///< championships won
+    bool                    m_pole = false;    ///< has passed the South Pole
     int                     m_bestPlace = 0;   ///< best championship place (0: none)
     std::bitset<MaxBiomes>  m_seen;            ///< a bit per biome driven through (saved by name)
     std::bitset<MaxBiomes>  m_postcards;       ///< a bit per place with a postcard in the album (saved by name)

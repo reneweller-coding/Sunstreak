@@ -101,14 +101,14 @@ shape AN_HANGING_GLACIER
     rock -22 0 0 24 36 54 5E4A3E strata 7 c2 7A6450 table 0.55 rough 1.2 seed 8
     rock -18 0 -34 14 16 18 6A5444 strata 5 c2 7E6650 table 0.3 seed 3
     rock -18 0 36 14 18 20 6E5846 strata 4 c2 826A54 table 0.3 seed 5
-    quad 2 24 -6 2 24 10 -7 32 13 -7 32 -9 EEF4FA
-    quad 6.5 17 -3.5 6.5 17 7.5 2 24 10 2 24 -6 D0E2F2
-    quad 9.5 10 -1.2 9.5 10 5.2 6.5 17 7.5 6.5 17 -3.5 E4EEF8
-    blob -13 30 2 7 4 12 F4F8FC 0.4 plain
-    blob -5 27 2 6 3.4 9 E4EEF8 0.5 plain
-    blob 0 22 2 5 3.6 7.5 D4E4F4 0.5 plain
-    blob 4.5 17 2 4.4 3.6 5.6 C4DAF0 0.5 plain
-    blob 7.5 12.5 2 3 3 4 B4D0E8 0.6 plain
+    quad 2 24 -13.2 2 24 17.2 -7 32 22.9 -7 32 -18.9 EEF4FA
+    quad 6.5 17 -8.4 6.5 17 12.4 2 24 17.2 2 24 -13.2 D0E2F2
+    quad 11 3 -4.1 11 3 8.1 6.5 17 12.4 6.5 17 -8.4 E4EEF8
+    blob -13 30 2 7 4 21.6 F4F8FC 0.4 plain
+    blob -5 27 2 6 3.4 16.2 E4EEF8 0.5 plain
+    blob 0 22 2 5 3.6 13.5 D4E4F4 0.5 plain
+    blob 4.5 17 2 4.4 3.6 10.1 C4DAF0 0.5 plain
+    blob 7.5 8 2 3 6 7.2 B4D0E8 0.6 plain
     blob 10.55 0.3 14.18 1.69 0.93 1.73 6A5646 0.7 plain
     blob 8.75 0.3 -7.75 1.47 0.58 0.87 6A5646 0.7 plain
     blob 11.41 0.3 3.92 1.28 1.04 1.86 6A5646 0.7 plain
@@ -122,6 +122,7 @@ shape AN_HANGING_GLACIER
 
 shape AN_FIELD_CAMP
     # A small field camp: yellow pyramid tents, a round cook tent, boxes, a solar panel and two people back from the valley.
+    drape
     spire -3 0 -5.5 1.7 2.3 4 E8B81C
     cyl -3 0 -5.5 1.75 1.7 0.12 4 8A6A20
     blob -2 0.6 -5.5 0.42 0.5 0.34 3A2A10
@@ -183,6 +184,7 @@ shape AN_HELICOPTER
 
 shape AN_VENTIFACTS
     # Boulders the wind has carved for a very long time: hollows, lips and polished faces.
+    drape
     rock 0 0 0 2.64 2.28 2.16 6E584A rough 1.6 table 0.2 seed 2
     blob 0.9 1.02 0.1 0.48 0.54 0.6 2E241E plain
     blob 0.24 2.04 0 1.2 0.34 0.84 6E584A 0.5 plain
@@ -368,6 +370,7 @@ shape AN_OBSERVATION_HILL
 
 shape AN_ADELIES
     # Adelie penguins standing about on a patch of pebbles, black backs, white fronts.
+    drape
     animal adelieross 1.58 0 -3.2 140 walk scale 1.7
     animal adelieross 1.75 0 -2.4 200 stand scale 1.7
     animal adelieross -1.65 0 -1.6 140 stand scale 1.7
@@ -385,6 +388,7 @@ shape AN_ADELIES
 
 shape AN_WEDDELL_SEALS
     # Weddell seals asleep beside their breathing holes in the sea ice.
+    drape
     blob 0 0 0 1.5 0.07 1.9 16384E water plain
     blob 0 0 0 2 0.05 2.4 8AB8D8 plain
     animal seal -0.5 0.3 -3.6 20 lie scale 1.4 coat 4C4A4E A8A8AC
@@ -437,6 +441,7 @@ shape AN_FUEL_TANKS
 
 shape AN_ICE_RUNWAY
     # The runway on the sea ice: a line of flags, a windsock, a round van on balloon tyres and people waiting for the plane.
+    drape
     tube 3 0 -24 3 1.8 -24 0.04 4 A88A50
     tri 3 1.8 -24 3 1.35 -24 3 1.6 -23.4 28282E
     tri 3 1.35 -24 3 1.8 -24 3 1.6 -23.4 28282E
@@ -879,19 +884,20 @@ shape AN_SKI_PLANE
 
 shape AN_CREVASSES
     # A field of crevasses the track goes well round: blue slits in the snow, black flags before them.
-    blob 0 0 -8 1.8 0.16 4.2 7AA8DC plain
+    drape
+    blob 0 0 -8 1.8 0.16 4.2 5A8ACC plain
     blob 0 0.02 -8 1.17 0.24 3.72 14284A plain
     blob -1.62 0.1 -8 0.35 0.3 2.4 F4F8FC 0.5 plain
-    blob -2.5 0 0 2.6 0.16 5.6 7AA8DC plain
+    blob -2.5 0 0 2.6 0.16 5.6 5A8ACC plain
     blob -2.5 0.02 0 1.69 0.24 4.96 14284A plain
     blob -4.84 0.1 0 0.35 0.3 3.2 F4F8FC 0.5 plain
-    blob 1 0 7 1.4 0.16 3.5 7AA8DC plain
+    blob 1 0 7 1.4 0.16 3.5 5A8ACC plain
     blob 1 0.02 7 0.91 0.24 3.1 14284A plain
     blob -0.26 0.1 7 0.35 0.3 2 F4F8FC 0.5 plain
-    blob -5 0 -3 1.2 0.16 3.5 7AA8DC plain
+    blob -5 0 -3 1.2 0.16 3.5 5A8ACC plain
     blob -5 0.02 -3 0.78 0.24 3.1 14284A plain
     blob -6.08 0.1 -3 0.35 0.3 2 F4F8FC 0.5 plain
-    blob -4 0 9 2 0.16 4.2 7AA8DC plain
+    blob -4 0 9 2 0.16 4.2 5A8ACC plain
     blob -4 0.02 9 1.3 0.24 3.72 14284A plain
     blob -5.8 0.1 9 0.35 0.3 2.4 F4F8FC 0.5 plain
     tube 3 0 -10 3 2 -10 0.04 4 A88A50
@@ -909,6 +915,7 @@ shape AN_CREVASSES
 
 shape AN_DRUM_DEPOT
     # A fuel depot of the traverse: drums in rows, a pallet of boxes and two flags.
+    drape
     cyl -1 0 -1.2 0.32 0.32 0.92 9 C8381E
     cyl -0.25 0 -1.2 0.32 0.32 0.92 9 C8381E
     cyl 0.5 0 -1.2 0.32 0.32 0.92 9 C8381E
@@ -940,6 +947,7 @@ shape AN_NUNATAKS
 
 shape AN_BALLOON_LAUNCH
     # A scientist about to let go of a weather balloon beside a small orange shelter.
+    drape
     blob -2.5 0 -1 1.6 1.6 2.2 E86A14
     blob -1.0 0.6 -1 0.3 0.6 0.5 3A2010
     blob 0.6 3.4 1.2 1.0 1.2 1.0 F4F2EA
@@ -951,11 +959,11 @@ shape AN_BALLOON_LAUNCH
 shape AN_SNOW_WALL
     # Blocks of cut snow stacked as a wind break, a sled and a tent behind it.
     repeat 9 0 0 0.95
-    box 0 0.25 -3.8 0.3 0.24 0.45 B4CCEC
+    box 0 0.25 -3.8 0.3 0.24 0.45 8CACDC
     repeat 7 0 0 0.95
-    box 0 0.75 -2.85 0.3 0.24 0.45 D0E0F4
+    box 0 0.75 -2.85 0.3 0.24 0.45 C0D4F2
     repeat 5 0 0 0.95
-    box 0 1.25 -1.9 0.3 0.24 0.45 A4C0E4
+    box 0 1.25 -1.9 0.3 0.24 0.45 789AD0
     spire -3 0 0 1.7 2.3 4 E8B81C
     cyl -3 0 0 1.75 1.7 0.12 4 8A6A20
     blob -2 0.6 0 0.42 0.5 0.34 3A2A10

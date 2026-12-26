@@ -166,13 +166,14 @@ AchievementProgress achievementProgress( const Records &r, size_t index )
 {
     const std::string key = index < achievements().size() ? achievements()[index].m_key : "";
     auto              upTo = []( int have, int need ) { return AchievementProgress{ std::min( have, need ), need }; };
-    if ( key == "antarctica" || key == "southpole" )
+    if ( key == "southpole" ) return AchievementProgress{ r.m_pole ? 1 : 0, 1 };
+    if ( key == "antarctica" )
     {
         int have = 0, need = 0;
         for ( int i = 0; i < biomeCount(); ++i )
         {
             const BiomeDef &d = biomeDef( static_cast<BiomeE>( i ) );
-            if ( !d.m_piste || ( key == "southpole" && i != biomeId( "SOUTH_POLE" ) ) ) continue;
+            if ( !d.m_piste ) continue;
             ++need;
             have += r.m_seen.test( static_cast<size_t>( i ) ) ? 1 : 0;
         }

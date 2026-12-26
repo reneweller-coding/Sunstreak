@@ -2134,6 +2134,22 @@ void Game::progress( double ds )
     const BiomeMix mix = m_track->biomeMix( m_car.m_s );
     const BiomeE   here = mix.m_t < 0.5f ? mix.m_from : mix.m_to;
     const size_t   bit = static_cast<size_t>( here );
+    // The South Pole: reached when one passes it, not where the traverse begins.
+    if ( !m_demo && !m_records.m_pole && here == static_cast<BiomeE>( biomeId( "SOUTH_POLE" ) ) )
+    {
+        const int       stage = m_track->stageAt( m_car.m_s );
+        const BiomeDef &def = biomeDef( m_track->stageBiome( stage ) );
+        for ( size_t r = 0; r < def.m_props.size(); ++r )
+        {
+            bool right = false;
+            if ( def.m_props[r].m_goal <= 0.0f ) continue;
+            const long local = propSpot( *m_track, def.m_props[r], r, 0, stage, m_track->seed(), right );
+            if ( m_car.m_s < static_cast<double>( m_track->stageSegment( stage ) + local ) * SegmentLength ) continue;
+            m_records.m_pole = true;
+            popup( "90 SOUTH", "YOU HAVE REACHED THE SOUTH POLE", Cyan, 1.2f, 4.0f );
+            checkAchievements();
+        }
+    }
     // The album: a photo of each landmark, the first time it comes into view ahead.
     if ( !m_demo && m_albumWanted < 0 )
     {
@@ -4945,7 +4961,8 @@ EngineState Game::engineState() const
     s.m_depth = m_car.m_spec.m_two == TwoE::BAGGER ? 0.78f : 1.0f;
     s.m_loud = m_car.m_spec.m_two == TwoE::LONGFORK ? 1.3f : 1.0f;
     s.m_sled = m_car.m_spec.m_sled;
-    if ( s.m_sled ) s.m_offroad = 0.0f;   // (no gravel under a track on snow)
+    // (The gravel's grains, quietly, are the crunch of packed snow under the sled's track.)
+    if ( s.m_sled ) s.m_offroad = s.m_active && !m_car.m_airborne ? 0.3f : 0.0f;
     return s;
 }
 

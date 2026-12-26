@@ -5495,7 +5495,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 // On ground that climbs under it a building stands on a terrace of earth, half in the slope; on ground
                 // nearly level it stands on the lowest of it.
                 // (Nothing as wide as a hill gets a terrace: it stands on the lowest ground under it.)
-                const bool terrace = building && ( hi - lo > 0.25f || inRow ) && std::max( base.x, base.z ) <= 20.0f;
+                bool terrace = building && ( hi - lo > 0.25f || inRow ) && std::max( base.x, base.z ) <= 20.0f;
                 // How its part of the world builds on a slope: bases of stone under many houses of Europe (the Alps,
                 // the Mediterranean) and East Asia, of plaster in Arabia and Latin America; houses on stilts in
                 // Southeast Asia, Oceania and on the islands; earth elsewhere. A town's buildings stand on stone.
@@ -5539,6 +5539,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     else if ( share < stilted + walled )
                         under = UnderE::STONE;
                 }
+                // On the ice no house has a base of stone: a drift of snow (on bare ground: earth) runs out under it.
+                if ( rule.m_piste ) under = UnderE::EARTH;
+                // Colonies, camps and the like ("drape") stand on no floor at all: each foot on the ground under it.
+                const long dataShape = static_cast<long>( variant ) - compiledLandmarks();
+                const bool drape = kind == KindT::LANDMARK && !pr.m_onWater && !pr.m_shore && !pr.m_climb && dataShape >= 0 && dataShape < static_cast<long>( dataShapes().size() ) &&
+                                   drapedShape( dataShapes()[static_cast<size_t>( dataShape )] );
                 float climb = 0.0f;   // the slope it climbs (rise per metre away from the road)
                 if ( pr.m_onWater )
                 {
@@ -5597,6 +5603,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
                 }
 
+                if ( drape )
+                {
+                    terrace = false;
+                    pos.y = groundY( j, h2, lateral ) - 0.03f;
+                }
                 // In a terraced field what stands there stands on the step, not inside it.
                 if ( !pr.m_onWater && !pr.m_shore && !pr.m_climb && !inRow )
                 {
@@ -5757,6 +5768,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                         scale );
                     }
                 }
+                if ( drape )
+                {
+                    const float under0 = groundY( j, h2, lateral );
+                    auto        lift = [&]( float x, float z )
+                    { return groundAt( j, h2, lateral, Vector3{ x - pos.x, 0.0f, z - pos.z } ) - under0; };
+                    scenery.drapeSince( n0, lift );
+                    sceneryFar.drapeSince( f0, lift );
+                }
                 if ( climb > 0.0f )
                 {
                     // Sheared to the slope: what stands on it stays upright, the track and the car follow the land.
@@ -5774,7 +5793,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     scenery.shearSince( n0, pos, F, rise / ( 2.0f * len ) );
                     sceneryFar.shearSince( f0, pos, F, rise / ( 2.0f * len ) );
                 }
-                if ( building )
+                if ( building && !drape )
                 {
                     // The foot of the walls a shade darker.
                     scenery.shadeBelow( n0, pos.y + 0.05f, 0.8f );
@@ -5833,7 +5852,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                 {
                                     const Vector3 o = corner( k, wide );
                                     const float   drop = std::max( 0.0f, level - groundAt( j, h2, lateral, o ) );
-                                    const Vector3 q = corner( k, wide + 0.3f + 1.5f * drop );
+                                    const Vector3 q = corner( k, wide + 0.3f + ( rule.m_piste ? 3.5f : 1.5f ) * drop );
                                     top[k] = Vector3{ pos.x + o.x, level, pos.z + o.z };
                                     foot[k] = Vector3{ pos.x + q.x, groundAt( j, h2, lateral, q ) - 0.3f, pos.z + q.z };
                                 }
@@ -5851,7 +5870,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( d < LodLateral )
                     {
                         const bool onEarth = terrace && under == UnderE::EARTH;
-                        contactRing( j, h2, lateral, yaw, mid, base.x, base.z, onEarth ? 0.9f : 1.8f, 125,
+                        contactRing( j, h2, lateral, yaw, mid, base.x, base.z, onEarth ? 0.9f : 1.8f, rule.m_piste ? 55 : 125,
                                      onEarth ? pos.y + 0.02f : OnTheGround );
                     }
                 }

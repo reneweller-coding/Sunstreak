@@ -618,6 +618,16 @@ public:
      */
     void shearSince( size_t first, Vector3 origin, Vector3 dir, float slope );
 
+    /**
+     * @brief Lifts every vertex since one by what a function says for its x and z: a shape laid onto the ground.
+     * @param[in] first  the first vertex
+     * @param[in] lift   the rise (m) at x, z
+     */
+    template <typename F> void drapeSince( size_t first, F &&lift )
+    {
+        for ( size_t v = first; v * 3 + 2 < m_pos.size(); ++v ) m_pos[v * 3 + 1] += lift( m_pos[v * 3], m_pos[v * 3 + 2] );
+    }
+
     /** @brief Forgets all triangles. */
     void clear();
 

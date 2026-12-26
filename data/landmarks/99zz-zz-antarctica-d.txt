@@ -1,0 +1,912 @@
+# Antarctica: what stands by the track all the way, and the colonies (all of them laid onto the ground, "drape").
+# +x faces the track; a colony's near edge is at x = 0 and it reaches back from there.
+
+shape AN_N_COL_GENTOO_A
+    # A colony of gentoo penguins: 56 of them, crowded at the back, loose at the front.
+    drape
+    blob -26.54 0 4.3 1.79 0.06 2.68 D2C4BC 0.4 plain
+    blob -25.08 0 -9.09 2.07 0.06 2.46 D2C4BC 0.4 plain
+    blob -13.35 0 -8.47 2.56 0.06 2.97 D2C4BC 0.4 plain
+    blob -26.32 0 -10.09 2.14 0.06 1.57 D2C4BC 0.4 plain
+    blob -26.68 0 -2.72 2.36 0.06 1.74 D2C4BC 0.4 plain
+    blob -22.92 0 1.28 2.01 0.06 2.6 D2C4BC 0.4 plain
+    blob -27.01 0 -7.66 2.46 0.06 2.85 D2C4BC 0.4 plain
+    blob -11.51 0 -9.96 2.31 0.06 2.1 D2C4BC 0.4 plain
+    blob -6.95 0 4.78 2.28 0.06 1.54 D2C4BC 0.4 plain
+    animal a_gentoo -26.55 0 -8.99 -72 stand scale 1.56 tris 80
+    animal a_gentoo -11.19 0 4.5 110 stand scale 1.61 tris 80
+    animal a_gentoo -13.97 0 10.03 -57 stand scale 1.66 tris 80
+    animal a_gentoo -27.03 0 2.46 122 stand scale 1.62 tris 80
+    animal a_gentoo -24.26 0 3.08 62 walk scale 1.48 tris 80
+    animal a_gentoo -25.76 0 -5.53 -34 stand scale 1.55 tris 80
+    animal a_gentoo -34.51 0 -5.22 9 stand scale 1.52 tris 80
+    animal a_gentoo -19.58 0 9.64 -100 stand scale 1.5 tris 80
+    animal a_gentoo -30.48 0 -13.73 37 stand scale 1.45 tris 80
+    animal a_gentoo -2.24 0 0.73 20 lie scale 1.57 tris 260
+    animal a_gentoo -2.52 0 -2.44 58 stand scale 1.63 tris 260
+    animal a_gentoo -1.97 0 5.84 -5 stand scale 1.46 tris 260
+    animal a_gentoo -0.86 0 5.71 36 stand scale 1.64 tris 260
+    animal a_gentoo -20.08 0 -1.05 -86 stand scale 1.44 tris 80
+    animal a_gentoo -2.93 0 -5.05 -105 stand scale 1.64 tris 260
+    animal a_gentoo -12.62 0 3.41 140 stand scale 1.53 tris 80
+    animal a_gentoo -17.34 0 11.25 79 stand scale 1.58 tris 80
+    animal a_gentoo -30.95 0 -8.18 -119 stand scale 1.59 tris 80
+    animal a_gentoo -4.61 0 -1.24 -146 lie scale 1.63 tris 260
+    animal a_gentoo -18.41 0 -3.56 142 stand scale 1.63 tris 80
+    animal a_gentoo -12.6 0 8.09 -40 stand scale 1.6 tris 80
+    animal a_gentoo -19.97 0 -9.18 73 stand scale 1.55 tris 80
+    animal a_gentoo -0.81 0 -4.35 -79 stand scale 1.49 tris 260
+    animal a_gentoo -28.07 0 10.7 -25 stand scale 1.53 tris 80
+    animal a_gentoo -26.08 0 7.04 127 stand scale 1.44 tris 80
+    animal a_gentoo -12.43 0 -2.97 -77 stand scale 1.46 tris 80
+    animal a_gentoo -9.87 0 0.94 129 walk scale 1.51 tris 80
+    animal a_gentoo -4.9 0 9.37 146 stand scale 1.62 tris 260
+    animal a_gentoo -11.21 0 5.73 169 stand scale 1.54 tris 80
+    animal a_gentoo -9.64 0 -1.07 102 stand scale 1.67 tris 80
+    animal a_gentoo -17.55 0 13.08 173 stand scale 1.59 tris 80
+    animal a_gentoo -23.15 0 -2.5 -67 stand scale 1.54 tris 80
+    animal a_gentoo -8.78 0 1.87 147 stand scale 1.66 tris 260
+    animal a_gentoo -8.08 0 -4.17 55 stand scale 1.61 tris 260
+    animal a_gentoo -16.26 0 -12.7 37 stand scale 1.53 tris 80
+    animal a_gentoo -15.35 0 11.69 41 stand scale 1.46 tris 80
+    animal a_gentoo -1.18 0 -0.12 98 stand scale 1.65 tris 260
+    animal a_gentoo -8 0 -5.95 0 stand scale 1.55 tris 260
+    animal a_gentoo -21.97 0 -2.71 48 stand scale 1.61 tris 80
+    animal a_gentoo -20.6 0 3.55 150 stand scale 1.47 tris 80
+    animal a_gentoo -24.11 0 8.87 -161 stand scale 1.61 tris 80
+    animal a_gentoo -6.28 0 6.56 17 stand scale 1.61 tris 260
+    animal a_gentoo -27.66 0 -1.7 -40 stand scale 1.59 tris 80
+    animal a_gentoo -25.12 0 11.99 -49 stand scale 1.51 tris 80
+    animal a_gentoo -2.83 0 2.49 54 stand scale 1.67 tris 260
+    animal a_gentoo -15.24 0 9.52 -61 stand scale 1.48 tris 80
+    animal a_gentoo -11.43 0 9.03 129 walk scale 1.52 tris 80
+    animal a_gentoo -22.95 0 -1.24 -144 stand scale 1.45 tris 80
+    animal a_gentoo -16.64 0 9.09 -58 lie scale 1.54 tris 80
+    animal a_gentoo -8.11 0 -2.21 -83 stand scale 1.49 tris 260
+    animal a_gentoo -36.49 0 2.38 100 lie scale 1.46 tris 80
+    animal a_gentoo -7.47 0 8.05 14 stand scale 1.66 tris 260
+    animal a_gentoo -10.51 0 -6.33 -46 stand scale 1.54 tris 80
+    animal a_gentoo -4.89 0 -2.35 -139 stand scale 1.57 tris 260
+    animal a_gentoo -5.67 0 3.09 146 stand scale 1.58 tris 260
+    animal a_gentoo -30.86 0 9.61 142 stand scale 1.48 tris 80
+
+shape AN_N_COL_GENTOO_B
+    # A colony of gentoo penguins: 44 of them, crowded at the back, loose at the front.
+    drape
+    blob -12.63 0 -4.83 1.83 0.06 2.5 D2C4BC 0.4 plain
+    blob -6.12 0 12.53 1.53 0.06 2.89 D2C4BC 0.4 plain
+    blob -27.7 0 -13.38 2.28 0.06 2.35 D2C4BC 0.4 plain
+    blob -3.7 0 6.57 1.9 0.06 2.14 D2C4BC 0.4 plain
+    blob -23.66 0 -2.19 2.24 0.06 1.93 D2C4BC 0.4 plain
+    blob -21.41 0 -0.07 1.73 0.06 2.84 D2C4BC 0.4 plain
+    blob -5.02 0 -11.69 1.41 0.06 2.61 D2C4BC 0.4 plain
+    blob -13.39 0 -3.04 2.06 0.06 1.95 D2C4BC 0.4 plain
+    blob -21.27 0 -13.51 1.79 0.06 2.68 D2C4BC 0.4 plain
+    animal a_gentoo -2.25 0 5.08 144 stand scale 1.66 tris 260
+    animal a_gentoo -1.74 0 -9.15 -141 walk scale 1.66 tris 260
+    animal a_gentoo -7.89 0 3.61 -104 stand scale 1.47 tris 260
+    animal a_gentoo -9.47 0 -10.47 -114 stand scale 1.56 tris 80
+    animal a_gentoo -17.5 0 -13.29 73 stand scale 1.44 tris 80
+    animal a_gentoo -3.67 0 3.08 62 stand scale 1.64 tris 260
+    animal a_gentoo -25.25 0 -0.97 117 lie scale 1.43 tris 80
+    animal a_gentoo -8.43 0 -12.12 -95 stand scale 1.46 tris 260
+    animal a_gentoo -33.57 0 10.75 -61 stand scale 1.46 tris 80
+    animal a_gentoo -12.76 0 12.15 85 stand scale 1.48 tris 80
+    animal a_gentoo -7.29 0 10.29 -16 stand scale 1.46 tris 260
+    animal a_gentoo -35.71 0 0.09 -42 stand scale 1.65 tris 80
+    animal a_gentoo -10.85 0 -13.39 134 stand scale 1.52 tris 80
+    animal a_gentoo -4.35 0 -5.39 -76 stand scale 1.63 tris 260
+    animal a_gentoo -6.41 0 -8.14 82 stand scale 1.47 tris 260
+    animal a_gentoo -25.9 0 -7.25 -15 stand scale 1.6 tris 80
+    animal a_gentoo -4.95 0 -2.21 177 stand scale 1.64 tris 260
+    animal a_gentoo -5.91 0 10.3 173 stand scale 1.61 tris 260
+    animal a_gentoo -27.6 0 14.9 -54 walk scale 1.48 tris 80
+    animal a_gentoo -1.2 0 4.81 -89 stand scale 1.66 tris 260
+    animal a_gentoo -10.41 0 4.54 -23 stand scale 1.66 tris 80
+    animal a_gentoo -35.1 0 8.97 144 stand scale 1.58 tris 80
+    animal a_gentoo -34.11 0 1.19 -85 stand scale 1.49 tris 80
+    animal a_gentoo -14.46 0 11.08 14 stand scale 1.62 tris 80
+    animal a_gentoo -20.88 0 1.44 -172 lie scale 1.65 tris 80
+    animal a_gentoo -0.82 0 9.06 43 stand scale 1.66 tris 260
+    animal a_gentoo -24.41 0 11.35 -107 lie scale 1.51 tris 80
+    animal a_gentoo -29.47 0 9.95 -156 stand scale 1.48 tris 80
+    animal a_gentoo -36.2 0 -8.28 64 stand scale 1.53 tris 80
+    animal a_gentoo -10.37 0 10.98 98 stand scale 1.47 tris 80
+    animal a_gentoo -3.68 0 9.6 -78 stand scale 1.44 tris 260
+    animal a_gentoo -9.26 0 4.44 88 stand scale 1.5 tris 80
+    animal a_gentoo -0.83 0 2.14 -82 walk scale 1.53 tris 260
+    animal a_gentoo -12.27 0 -3.57 128 walk scale 1.46 tris 80
+    animal a_gentoo -23.54 0 13.73 -156 stand scale 1.67 tris 80
+    animal a_gentoo -32.1 0 9.63 -138 walk scale 1.56 tris 80
+    animal a_gentoo -36.6 0 -3.84 32 walk scale 1.62 tris 80
+    animal a_gentoo -17.3 0 -1.42 -15 stand scale 1.62 tris 80
+    animal a_gentoo -1.9 0 -5.16 47 stand scale 1.51 tris 260
+    animal a_gentoo -22.69 0 -17.75 99 stand scale 1.48 tris 80
+    animal a_gentoo -19 0 7.59 -116 stand scale 1.45 tris 80
+    animal a_gentoo -34 0 -12.96 88 stand scale 1.51 tris 80
+    animal a_gentoo -20.75 0 -11.35 -113 walk scale 1.57 tris 80
+    animal a_gentoo -23.86 0 12.19 -101 stand scale 1.59 tris 80
+
+shape AN_N_PEN_GENTOO
+    # Single gentoo penguins near the track: standing, walking, sliding on the belly.
+    drape
+    animal a_gentoo 0 0 -3.5 20 stand scale 1.55
+    animal a_gentoo -1.6 0 -1.2 80 walk scale 1.55
+    animal a_gentoo 0.4 0.02 2.6 90 lie scale 1.55
+    blob 0.4 0 1.3 0.22 0.035 0.8 A8BCE0 0 plain
+    blob 0.4 0 0 0.22 0.035 0.8 A8BCE0 0 plain
+    blob 0.4 0 -1.3 0.22 0.035 0.8 A8BCE0 0 plain
+
+shape AN_N_FILE_GENTOO
+    # A line of gentoo penguins walking in single file along the way, on their own trodden path.
+    drape
+    animal a_gentoo 0.18 0 -7.1 101 walk scale 1.43 tris 220
+    animal a_gentoo -0.12 0 -5.59 91 walk scale 1.57 tris 220
+    animal a_gentoo 0.03 0 -4.25 93 walk scale 1.49 tris 220
+    animal a_gentoo -0.32 0 -2.77 83 walk scale 1.44 tris 220
+    animal a_gentoo 0.04 0 -1.79 100 walk scale 1.59 tris 220
+    animal a_gentoo 0.05 0 -0.01 78 walk scale 1.52 tris 220
+    animal a_gentoo -0.1 0 0.98 102 walk scale 1.62 tris 220
+    animal a_gentoo 0.27 0 2.65 83 walk scale 1.49 tris 220
+    animal a_gentoo -0.34 0 3.7 84 walk scale 1.57 tris 220
+    animal a_gentoo -0.05 0 5.4 100 walk scale 1.53 tris 220
+    animal a_gentoo -0.25 0 6.42 87 walk scale 1.56 tris 220
+    blob 0 -0.02 -9 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -6.7 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -4.4 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -2.1 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 0.2 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 2.5 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 4.8 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 7.1 0.55 0.05 1.3 B8CAE8 0 plain
+
+shape AN_N_COL_CHINSTRAP_A
+    # A colony of chinstrap penguins: 56 of them, crowded at the back, loose at the front.
+    drape
+    blob -19.82 0 10.15 1.41 0.06 2.91 D2C4BC 0.4 plain
+    blob -10.63 0 3.73 1.51 0.06 2.77 D2C4BC 0.4 plain
+    blob -18.04 0 4.64 2.46 0.06 2.81 D2C4BC 0.4 plain
+    blob -26.97 0 5.97 1.9 0.06 2.86 D2C4BC 0.4 plain
+    blob -18.2 0 2.52 2.6 0.06 2.39 D2C4BC 0.4 plain
+    blob -14.51 0 -5.47 2.27 0.06 1.63 D2C4BC 0.4 plain
+    blob -24.23 0 6.71 1.84 0.06 2.89 D2C4BC 0.4 plain
+    blob -3.18 0 -10.15 1.56 0.06 2.63 D2C4BC 0.4 plain
+    blob -21.46 0 -11.02 2.06 0.06 2.71 D2C4BC 0.4 plain
+    animal a_chinstrap -29.14 0 -11.98 156 stand scale 1.64 tris 80
+    animal a_chinstrap -21.65 0 -9.75 -115 stand scale 1.49 tris 80
+    animal a_chinstrap -10.52 0 6.58 -113 walk scale 1.45 tris 80
+    animal a_chinstrap -0.83 0 -3.69 40 stand scale 1.66 tris 260
+    animal a_chinstrap -34.79 0 0.72 -174 stand scale 1.6 tris 80
+    animal a_chinstrap -9.8 0 3.57 -55 stand scale 1.52 tris 80
+    animal a_chinstrap -1.28 0 3.41 -28 stand scale 1.64 tris 260
+    animal a_chinstrap -11.53 0 -10.27 -41 stand scale 1.5 tris 80
+    animal a_chinstrap -26.56 0 9.22 -84 walk scale 1.56 tris 80
+    animal a_chinstrap -11.29 0 1.24 10 stand scale 1.64 tris 80
+    animal a_chinstrap -17.56 0 1.96 -170 lie scale 1.56 tris 80
+    animal a_chinstrap -19.45 0 9.9 175 lie scale 1.53 tris 80
+    animal a_chinstrap -3.27 0 4.23 -6 lie scale 1.58 tris 260
+    animal a_chinstrap -21.81 0 -4.53 -157 stand scale 1.46 tris 80
+    animal a_chinstrap -4.19 0 7.72 165 lie scale 1.63 tris 260
+    animal a_chinstrap -15.34 0 7.95 -21 stand scale 1.44 tris 80
+    animal a_chinstrap -17.96 0 12.19 -113 stand scale 1.52 tris 80
+    animal a_chinstrap -1.89 0 -6.59 -140 stand scale 1.54 tris 260
+    animal a_chinstrap -18.69 0 -4.16 -26 lie scale 1.53 tris 80
+    animal a_chinstrap -32.83 0 -5.24 124 stand scale 1.55 tris 80
+    animal a_chinstrap -22.18 0 -6.24 -21 stand scale 1.45 tris 80
+    animal a_chinstrap -9.92 0 -2.2 -61 walk scale 1.48 tris 80
+    animal a_chinstrap -20.6 0 -5.63 -104 stand scale 1.5 tris 80
+    animal a_chinstrap -3.34 0 -8.82 -146 stand scale 1.46 tris 260
+    animal a_chinstrap -14.38 0 -8.02 -37 stand scale 1.48 tris 80
+    animal a_chinstrap -1.49 0 -1.23 -161 stand scale 1.44 tris 260
+    animal a_chinstrap -5.09 0 -5.7 -57 lie scale 1.43 tris 260
+    animal a_chinstrap -30.11 0 2.84 -93 stand scale 1.55 tris 80
+    animal a_chinstrap -8.89 0 5.93 -165 walk scale 1.43 tris 260
+    animal a_chinstrap -9.61 0 0.14 128 lie scale 1.56 tris 80
+    animal a_chinstrap -8.39 0 8.32 -135 stand scale 1.58 tris 260
+    animal a_chinstrap -6.37 0 -5.72 9 stand scale 1.65 tris 260
+    animal a_chinstrap -13.13 0 9.04 -97 stand scale 1.5 tris 80
+    animal a_chinstrap -31.06 0 -10.68 -99 stand scale 1.55 tris 80
+    animal a_chinstrap -8.04 0 -3.26 -138 stand scale 1.67 tris 260
+    animal a_chinstrap -0.96 0 2.39 -56 walk scale 1.59 tris 260
+    animal a_chinstrap -10.04 0 -4.11 126 lie scale 1.5 tris 80
+    animal a_chinstrap -24.19 0 -13.57 69 stand scale 1.59 tris 80
+    animal a_chinstrap -23.8 0 6.64 16 stand scale 1.44 tris 80
+    animal a_chinstrap -9.34 0 -10.86 102 stand scale 1.57 tris 80
+    animal a_chinstrap -1.2 0 5.69 -36 walk scale 1.6 tris 260
+    animal a_chinstrap -5.22 0 -4.42 -158 stand scale 1.67 tris 260
+    animal a_chinstrap -2.48 0 3.5 -67 stand scale 1.67 tris 260
+    animal a_chinstrap -6.13 0 2.17 -102 stand scale 1.67 tris 260
+    animal a_chinstrap -19.61 0 -9.55 -99 stand scale 1.46 tris 80
+    animal a_chinstrap -7.2 0 -7.88 46 stand scale 1.6 tris 260
+    animal a_chinstrap -15.39 0 9.69 -69 stand scale 1.59 tris 80
+    animal a_chinstrap -22.2 0 -0.84 -102 walk scale 1.44 tris 80
+    animal a_chinstrap -3.74 0 -4.84 108 lie scale 1.5 tris 260
+    animal a_chinstrap -33.54 0 -2.03 130 stand scale 1.67 tris 80
+    animal a_chinstrap -31.06 0 6.68 176 stand scale 1.5 tris 80
+    animal a_chinstrap -13.25 0 6.35 33 walk scale 1.54 tris 80
+    animal a_chinstrap -16.46 0 -7.52 21 walk scale 1.49 tris 80
+    animal a_chinstrap -4.45 0 4.43 50 stand scale 1.49 tris 260
+    animal a_chinstrap -1.95 0 -5.49 162 stand scale 1.55 tris 260
+    animal a_chinstrap -32.65 0 -9.4 -76 stand scale 1.45 tris 80
+
+shape AN_N_COL_CHINSTRAP_B
+    # A colony of chinstrap penguins: 44 of them, crowded at the back, loose at the front.
+    drape
+    blob -24.65 0 -10.29 2.55 0.06 2.6 D2C4BC 0.4 plain
+    blob -19.73 0 -5.17 2.74 0.06 1.65 D2C4BC 0.4 plain
+    blob -9.08 0 4.45 2.39 0.06 2.11 D2C4BC 0.4 plain
+    blob -21.46 0 14.17 2.52 0.06 1.95 D2C4BC 0.4 plain
+    blob -13.01 0 -7.46 2.49 0.06 2.72 D2C4BC 0.4 plain
+    blob -12.31 0 10.18 1.72 0.06 2.59 D2C4BC 0.4 plain
+    blob -19.35 0 -3.79 2.67 0.06 2.96 D2C4BC 0.4 plain
+    blob -8.05 0 7.57 2.78 0.06 2.67 D2C4BC 0.4 plain
+    blob -4.32 0 11.73 2.42 0.06 2.87 D2C4BC 0.4 plain
+    animal a_chinstrap -8.68 0 0.77 1 lie scale 1.56 tris 260
+    animal a_chinstrap -26.29 0 -11.65 -129 stand scale 1.66 tris 80
+    animal a_chinstrap -19.77 0 -7.71 -85 walk scale 1.49 tris 80
+    animal a_chinstrap -30.79 0 -17.86 47 walk scale 1.6 tris 80
+    animal a_chinstrap -10.23 0 2 -31 stand scale 1.47 tris 80
+    animal a_chinstrap -1.47 0 5.17 119 stand scale 1.54 tris 260
+    animal a_chinstrap -19.34 0 10.46 -120 stand scale 1.62 tris 80
+    animal a_chinstrap -36.66 0 -3.31 -47 stand scale 1.58 tris 80
+    animal a_chinstrap -31.55 0 -16.19 -103 walk scale 1.5 tris 80
+    animal a_chinstrap -28.43 0 -4.81 -172 stand scale 1.64 tris 80
+    animal a_chinstrap -9.5 0 8.26 171 stand scale 1.43 tris 80
+    animal a_chinstrap -19.71 0 1.93 67 stand scale 1.53 tris 80
+    animal a_chinstrap -2.55 0 -2.85 30 stand scale 1.53 tris 260
+    animal a_chinstrap -14.09 0 15.37 -173 stand scale 1.49 tris 80
+    animal a_chinstrap -14.75 0 -0.42 146 stand scale 1.47 tris 80
+    animal a_chinstrap -5.4 0 0.59 106 stand scale 1.53 tris 260
+    animal a_chinstrap -23.46 0 16.06 -176 stand scale 1.52 tris 80
+    animal a_chinstrap -13.78 0 3.13 62 stand scale 1.53 tris 80
+    animal a_chinstrap -1.66 0 6.88 31 stand scale 1.52 tris 260
+    animal a_chinstrap -24.19 0 9.52 132 walk scale 1.58 tris 80
+    animal a_chinstrap -25.63 0 -10.51 118 stand scale 1.54 tris 80
+    animal a_chinstrap -29.55 0 -11.81 -48 stand scale 1.63 tris 80
+    animal a_chinstrap -6.85 0 7.33 31 walk scale 1.43 tris 260
+    animal a_chinstrap -18.38 0 -5.96 -74 walk scale 1.46 tris 80
+    animal a_chinstrap -10.68 0 -8.36 -152 walk scale 1.63 tris 80
+    animal a_chinstrap -0.82 0 2.9 -15 stand scale 1.61 tris 260
+    animal a_chinstrap -34.23 0 -9.77 162 stand scale 1.5 tris 80
+    animal a_chinstrap -4.21 0 -1.13 143 stand scale 1.47 tris 260
+    animal a_chinstrap -3.51 0 6.65 25 stand scale 1.52 tris 260
+    animal a_chinstrap -31.27 0 -6.22 -51 stand scale 1.53 tris 80
+    animal a_chinstrap -16.28 0 11.95 -167 lie scale 1.49 tris 80
+    animal a_chinstrap -25.55 0 -7.95 -14 stand scale 1.46 tris 80
+    animal a_chinstrap -9.52 0 -9.86 -175 stand scale 1.63 tris 80
+    animal a_chinstrap -4.59 0 7.07 2 stand scale 1.43 tris 260
+    animal a_chinstrap -33.63 0 13.22 94 lie scale 1.67 tris 80
+    animal a_chinstrap -19.01 0 -4.59 -98 stand scale 1.54 tris 80
+    animal a_chinstrap -27.34 0 -2.99 -56 stand scale 1.47 tris 80
+    animal a_chinstrap -0.82 0 -4.58 -129 stand scale 1.47 tris 260
+    animal a_chinstrap -14.52 0 -7.2 150 lie scale 1.57 tris 80
+    animal a_chinstrap -29.99 0 2.67 22 stand scale 1.64 tris 80
+    animal a_chinstrap -36.67 0 -16.09 1 stand scale 1.44 tris 80
+    animal a_chinstrap -0.8 0 9.58 -133 stand scale 1.58 tris 260
+    animal a_chinstrap -31.71 0 -8.22 -162 stand scale 1.61 tris 80
+    animal a_chinstrap -7.29 0 6.16 -29 stand scale 1.61 tris 260
+
+shape AN_N_PEN_CHINSTRAP
+    # Single chinstrap penguins near the track: standing, walking, sliding on the belly.
+    drape
+    animal a_chinstrap 0 0 -3.5 20 stand scale 1.55
+    animal a_chinstrap -1.6 0 -1.2 80 walk scale 1.55
+    animal a_chinstrap 0.4 0.02 2.6 90 lie scale 1.55
+    blob 0.4 0 1.3 0.22 0.035 0.8 A8BCE0 0 plain
+    blob 0.4 0 0 0.22 0.035 0.8 A8BCE0 0 plain
+    blob 0.4 0 -1.3 0.22 0.035 0.8 A8BCE0 0 plain
+
+shape AN_N_FILE_CHINSTRAP
+    # A line of chinstrap penguins walking in single file along the way, on their own trodden path.
+    drape
+    animal a_chinstrap 0.07 0 -7.06 94 walk scale 1.54 tris 220
+    animal a_chinstrap -0.17 0 -5.67 98 walk scale 1.6 tris 220
+    animal a_chinstrap -0.21 0 -4.23 84 walk scale 1.49 tris 220
+    animal a_chinstrap -0.2 0 -3.12 98 walk scale 1.52 tris 220
+    animal a_chinstrap 0.18 0 -1.66 86 walk scale 1.49 tris 220
+    animal a_chinstrap 0.13 0 -0.01 89 walk scale 1.47 tris 220
+    animal a_chinstrap -0.24 0 0.87 86 walk scale 1.56 tris 220
+    animal a_chinstrap 0.13 0 2.35 94 walk scale 1.44 tris 220
+    animal a_chinstrap 0.11 0 3.87 97 walk scale 1.59 tris 220
+    animal a_chinstrap -0.17 0 5.2 78 walk scale 1.63 tris 220
+    animal a_chinstrap -0.25 0 6.74 97 walk scale 1.48 tris 220
+    blob 0 -0.02 -9 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -6.7 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -4.4 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -2.1 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 0.2 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 2.5 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 4.8 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 7.1 0.55 0.05 1.3 B8CAE8 0 plain
+
+shape AN_N_COL_EMPEROR_A
+    # A colony of emperor penguins: 56 of them, crowded at the back, loose at the front.
+    drape
+    blob -12.15 0 3.26 2.5 0.06 2.98 D8DCE6 0.4 plain
+    blob -5.74 0 -8.34 1.49 0.06 1.6 D8DCE6 0.4 plain
+    blob -23.43 0 6.46 1.59 0.06 2.11 D8DCE6 0.4 plain
+    blob -17.57 0 -7.88 2.79 0.06 2.94 D8DCE6 0.4 plain
+    blob -27.84 0 -2.58 1.42 0.06 1.99 D8DCE6 0.4 plain
+    blob -11.68 0 -6.8 1.41 0.06 1.4 D8DCE6 0.4 plain
+    blob -6.43 0 -2.59 2.73 0.06 2.64 D8DCE6 0.4 plain
+    blob -14.4 0 10.59 1.59 0.06 1.81 D8DCE6 0.4 plain
+    blob -12.91 0 6.04 2.49 0.06 1.62 D8DCE6 0.4 plain
+    animal emperor -16.96 0 4.83 103 walk scale 1 tris 80
+    animal emperor -5.95 0 5.18 -82 stand scale 1.01 tris 260
+    animal emperor -13.48 0 5.55 -26 stand scale 0.94 tris 80
+    animal emperor -4.07 0 -4.68 140 stand scale 1.06 tris 260
+    animal emperorchick -19.77 0 13.8 -114 stand scale 1 tris 80
+    animal emperorchick -2.53 0 5.01 -129 stand scale 1 tris 260
+    animal emperor -5.46 0 -4.38 -5 stand scale 0.99 tris 260
+    animal emperor -29.26 0 12.89 -87 stand scale 0.93 tris 80
+    animal emperor -15.03 0 -0.04 163 stand scale 0.99 tris 80
+    animal emperor -21.66 0 -9.56 -110 stand scale 1.04 tris 80
+    animal emperor -2.09 0 1.32 56 stand scale 0.92 tris 260
+    animal emperor -2.08 0 -6.84 -54 stand scale 1.04 tris 260
+    animal emperor -26.98 0 12.58 -44 stand scale 1.08 tris 80
+    animal emperor -25.89 0 -3.65 -63 stand scale 0.97 tris 80
+    animal emperor -24.36 0 9.95 -176 stand scale 0.95 tris 80
+    animal emperorchick -2.16 0 -1.95 -125 stand scale 1 tris 260
+    animal emperor -27.34 0 10.37 128 stand scale 0.95 tris 80
+    animal emperor -3.04 0 -0.91 -40 stand scale 0.96 tris 260
+    animal emperor -20.98 0 -13.74 -43 stand scale 0.93 tris 80
+    animal emperor -1.11 0 -5.57 -79 walk scale 1.01 tris 260
+    animal emperorchick -9.38 0 -3.15 93 stand scale 1 tris 80
+    animal emperor -24.23 0 -7.16 -133 walk scale 0.98 tris 80
+    animal emperor -15.46 0 -11.73 40 stand scale 1 tris 80
+    animal emperor -16.87 0 6.44 140 stand scale 1.06 tris 80
+    animal emperor -2.47 0 7.35 160 walk scale 1.06 tris 260
+    animal emperor -15.13 0 -6.82 35 stand scale 1 tris 80
+    animal emperorchick -26.35 0 -4.76 111 stand scale 1 tris 80
+    animal emperor -22.54 0 -10.28 84 stand scale 0.95 tris 80
+    animal emperor -19.53 0 10.03 11 walk scale 0.93 tris 80
+    animal emperor -17.06 0 -3.79 37 stand scale 1.02 tris 80
+    animal emperor -11.62 0 -0.52 -27 stand scale 1 tris 80
+    animal emperor -4.21 0 -7.03 -123 stand scale 1 tris 260
+    animal emperorchick -8.66 0 4.42 153 stand scale 1 tris 260
+    animal emperor -17.12 0 -0.83 -2 stand scale 1.03 tris 80
+    animal emperor -29.89 0 -9.01 -19 stand scale 1.03 tris 80
+    animal emperor -6.8 0 -4.27 127 stand scale 1.05 tris 260
+    animal emperor -11.39 0 -2 -77 stand scale 1.05 tris 80
+    animal emperorchick -13.01 0 -1.51 -113 stand scale 1 tris 80
+    animal emperorchick -1.05 0 6.54 -169 stand scale 1 tris 260
+    animal emperorchick -12.52 0 4.72 80 stand scale 1 tris 80
+    animal emperor -11.68 0 -9.59 49 walk scale 1.06 tris 80
+    animal emperor -36.67 0 12.45 -120 walk scale 1.02 tris 80
+    animal emperor -31.42 0 12.74 -163 stand scale 1.03 tris 80
+    animal emperor -20.59 0 9.02 20 stand scale 0.93 tris 80
+    animal emperor -17.85 0 11.64 52 stand scale 1.07 tris 80
+    animal emperorchick -1.09 0 -2.72 23 stand scale 1 tris 260
+    animal emperor -35.7 0 13.34 169 stand scale 0.99 tris 80
+    animal emperorchick -30.71 0 11.76 -135 stand scale 1 tris 80
+    animal emperor -35.09 0 8.06 156 stand scale 1.06 tris 80
+    animal emperor -8.83 0 6.2 56 stand scale 1 tris 260
+    animal emperor -15.8 0 11.11 -98 stand scale 1.07 tris 80
+    animal emperor -33.55 0 -12.2 21 walk scale 1.03 tris 80
+    animal emperor -31.56 0 -8.92 -170 stand scale 0.98 tris 80
+    animal emperorchick -36.31 0 -5.71 41 stand scale 1 tris 80
+    animal emperor -5.14 0 -1.19 -76 stand scale 0.97 tris 260
+    animal emperor -31.85 0 7.57 -14 stand scale 1.08 tris 80
+
+shape AN_N_COL_EMPEROR_B
+    # A colony of emperor penguins: 44 of them, crowded at the back, loose at the front.
+    drape
+    blob -18.91 0 -2.05 2.26 0.06 2.87 D8DCE6 0.4 plain
+    blob -11.47 0 -11.06 2.56 0.06 2.16 D8DCE6 0.4 plain
+    blob -22.03 0 6.92 1.52 0.06 1.95 D8DCE6 0.4 plain
+    blob -9.77 0 2.39 2.01 0.06 2.06 D8DCE6 0.4 plain
+    blob -7.28 0 5.25 1.54 0.06 2.35 D8DCE6 0.4 plain
+    blob -11.01 0 8.34 2.26 0.06 1.42 D8DCE6 0.4 plain
+    blob -6.64 0 13.83 2.03 0.06 2.28 D8DCE6 0.4 plain
+    blob -12.21 0 -5.92 1.89 0.06 2.59 D8DCE6 0.4 plain
+    blob -18.64 0 -11.49 2.27 0.06 2.12 D8DCE6 0.4 plain
+    animal emperor -29.98 0 17.6 -161 stand scale 1.01 tris 80
+    animal emperor -35.91 0 -4.44 -30 stand scale 0.99 tris 80
+    animal emperor -7.58 0 9.98 0 stand scale 1.08 tris 260
+    animal emperor -27.79 0 13.22 -23 stand scale 0.98 tris 80
+    animal emperor -15.95 0 -11.96 83 walk scale 0.96 tris 80
+    animal emperor -30.56 0 8.09 -36 stand scale 1.01 tris 80
+    animal emperorchick -30.26 0 -9.68 136 stand scale 1 tris 80
+    animal emperor -9.94 0 -2.39 59 stand scale 1.05 tris 80
+    animal emperor -33.53 0 -15.02 -47 stand scale 1.05 tris 80
+    animal emperor -5.28 0 4.92 13 stand scale 0.93 tris 260
+    animal emperorchick -19.02 0 -12.86 137 stand scale 1 tris 80
+    animal emperor -18.83 0 -1.18 -58 stand scale 0.95 tris 80
+    animal emperor -6.99 0 -3.38 102 stand scale 1.02 tris 260
+    animal emperor -16.41 0 -14.58 54 stand scale 0.92 tris 80
+    animal emperor -17.98 0 -6.05 -131 stand scale 1.02 tris 80
+    animal emperor -3.06 0 7.6 49 stand scale 0.96 tris 260
+    animal emperor -32.13 0 -13.94 -115 stand scale 0.92 tris 80
+    animal emperor -20.59 0 9.76 97 stand scale 0.98 tris 80
+    animal emperor -1.84 0 5.19 32 stand scale 1.03 tris 260
+    animal emperor -0.95 0 -6.86 87 stand scale 0.98 tris 260
+    animal emperor -4.3 0 2.03 21 stand scale 1.06 tris 260
+    animal emperor -16.13 0 -4.46 -93 stand scale 0.94 tris 80
+    animal emperor -32.81 0 3.71 -3 stand scale 0.95 tris 80
+    animal emperor -10.05 0 -4.05 -71 stand scale 1.03 tris 80
+    animal emperor -16.37 0 14.36 -131 stand scale 1.05 tris 80
+    animal emperor -11.47 0 -10.17 -71 stand scale 1 tris 80
+    animal emperorchick -32.6 0 2.31 159 stand scale 1 tris 80
+    animal emperorchick -16.17 0 0.62 132 stand scale 1 tris 80
+    animal emperor -1.1 0 6.85 -76 stand scale 0.94 tris 260
+    animal emperor -3.44 0 -5.19 -86 stand scale 0.93 tris 260
+    animal emperor -8.17 0 -9.1 -54 stand scale 0.95 tris 260
+    animal emperor -18.16 0 -16.43 141 stand scale 0.95 tris 80
+    animal emperor -28.31 0 5.29 -164 stand scale 0.96 tris 80
+    animal emperor -35.26 0 -13.7 21 stand scale 1.01 tris 80
+    animal emperorchick -19.9 0 11.23 -80 stand scale 1 tris 80
+    animal emperor -27.23 0 14.74 -103 stand scale 0.99 tris 80
+    animal emperor -35.08 0 -5.37 29 walk scale 1.03 tris 80
+    animal emperorchick -23.4 0 -17.63 -106 stand scale 1 tris 80
+    animal emperor -13.43 0 14.54 86 stand scale 0.98 tris 80
+    animal emperorchick -16.28 0 9.13 7 stand scale 1 tris 80
+    animal emperor -8.47 0 -1.87 -47 walk scale 0.98 tris 260
+    animal emperor -14.34 0 1.92 175 walk scale 0.99 tris 80
+    animal emperorchick -11.58 0 3.07 -62 stand scale 1 tris 80
+    animal emperor -13.12 0 1.74 154 stand scale 1.02 tris 80
+
+shape AN_N_PEN_EMPEROR
+    # Single emperor penguins near the track: standing, walking, sliding on the belly.
+    drape
+    animal emperor 0 0 -3.5 20 stand scale 1
+    animal emperor -1.6 0 -1.2 80 walk scale 1
+    animal emperor 0.4 0.02 2.6 90 lie scale 1
+    blob 0.4 0 1.3 0.22 0.035 0.8 A8BCE0 0 plain
+    blob 0.4 0 0 0.22 0.035 0.8 A8BCE0 0 plain
+    blob 0.4 0 -1.3 0.22 0.035 0.8 A8BCE0 0 plain
+    animal emperorchick -0.7 0 -3.1 10 stand 
+
+shape AN_N_FILE_EMPEROR
+    # A line of emperor penguins walking in single file along the way, on their own trodden path.
+    drape
+    animal emperor -0.32 0 -7.11 90 walk scale 0.93 tris 220
+    animal emperor 0.03 0 -5.77 81 walk scale 1.04 tris 220
+    animal emperor 0.32 0 -4.14 102 walk scale 0.94 tris 220
+    animal emperor 0.03 0 -2.83 90 walk scale 0.98 tris 220
+    animal emperor 0.3 0 -1.47 87 walk scale 0.98 tris 220
+    animal emperor 0.07 0 -0.28 92 walk scale 0.99 tris 220
+    animal emperor 0.34 0 0.93 81 walk scale 0.95 tris 220
+    animal emperor 0.3 0 2.6 89 walk scale 0.96 tris 220
+    animal emperor -0.26 0 3.76 80 walk scale 0.93 tris 220
+    animal emperor 0.13 0 5.32 92 walk scale 1.06 tris 220
+    animal emperor 0.16 0 6.65 88 walk scale 0.96 tris 220
+    blob 0 -0.02 -9 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -6.7 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -4.4 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -2.1 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 0.2 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 2.5 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 4.8 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 7.1 0.55 0.05 1.3 B8CAE8 0 plain
+
+shape AN_N_COL_ADELIE_A
+    # A colony of adelie penguins: 56 of them, crowded at the back, loose at the front.
+    drape
+    blob -14.11 0 -0.08 2.02 0.06 2.26 D6C8C2 0.4 plain
+    blob -15.79 0 1.22 1.63 0.06 2.59 D6C8C2 0.4 plain
+    blob -9.01 0 3.24 1.45 0.06 1.55 D6C8C2 0.4 plain
+    blob -8.23 0 3.93 2.32 0.06 1.99 D6C8C2 0.4 plain
+    blob -4.4 0 7.73 2.53 0.06 2.22 D6C8C2 0.4 plain
+    blob -10.45 0 1.06 2.64 0.06 2.84 D6C8C2 0.4 plain
+    blob -19.23 0 -3.34 1.86 0.06 1.86 D6C8C2 0.4 plain
+    blob -21.1 0 -6.42 1.99 0.06 1.58 D6C8C2 0.4 plain
+    blob -22.84 0 3.1 2.48 0.06 2.65 D6C8C2 0.4 plain
+    animal adelieross -8.11 0 7.02 -45 stand scale 1.48 tris 260
+    animal adelieross -1.34 0 6.8 -143 stand scale 1.58 tris 260
+    animal adelieross -13.29 0 10.54 -20 stand scale 1.55 tris 80
+    animal adelieross -33.54 0 -7.75 46 stand scale 1.66 tris 80
+    animal adelieross -26.44 0 -0.2 85 stand scale 1.6 tris 80
+    animal adelieross -31.11 0 7.31 -71 stand scale 1.57 tris 80
+    animal adelieross -12.15 0 0.63 23 stand scale 1.56 tris 80
+    animal adelieross -5.11 0 0.19 3 stand scale 1.47 tris 260
+    animal adelieross -28.26 0 0.87 -9 stand scale 1.43 tris 80
+    animal adelieross -4.58 0 -3.12 -3 stand scale 1.62 tris 260
+    animal adelieross -28.19 0 7.35 153 stand scale 1.57 tris 80
+    animal adelieross -23.45 0 5.8 48 stand scale 1.61 tris 80
+    animal adelieross -27.95 0 10.8 -161 stand scale 1.51 tris 80
+    animal adelieross -28.53 0 -0.54 -82 stand scale 1.51 tris 80
+    animal adelieross -8.23 0 -7.45 -79 walk scale 1.66 tris 260
+    animal adelieross -20.51 0 -10.83 145 stand scale 1.53 tris 80
+    animal adelieross -6.43 0 -0.36 -22 stand scale 1.58 tris 260
+    animal adelieross -10.54 0 2.29 122 stand scale 1.47 tris 80
+    animal adelieross -29.53 0 4.82 31 walk scale 1.55 tris 80
+    animal adelieross -25.28 0 -5.31 -115 lie scale 1.6 tris 80
+    animal adelieross -14.1 0 7.53 -159 stand scale 1.54 tris 80
+    animal adelieross -0.97 0 -0.2 -158 stand scale 1.63 tris 260
+    animal adelieross -5.05 0 1.37 -124 lie scale 1.61 tris 260
+    animal adelieross -10.58 0 -0.58 -83 stand scale 1.45 tris 80
+    animal adelieross -22.78 0 -6.42 58 stand scale 1.67 tris 80
+    animal adelieross -2.43 0 5.43 168 stand scale 1.66 tris 260
+    animal adelieross -8.07 0 -2.33 -30 stand scale 1.66 tris 260
+    animal adelieross -24.94 0 2.82 -94 stand scale 1.63 tris 80
+    animal adelieross -12.31 0 -0.51 139 stand scale 1.54 tris 80
+    animal adelieross -16.61 0 -3.17 -179 stand scale 1.57 tris 80
+    animal adelieross -25.08 0 -2.49 -105 stand scale 1.52 tris 80
+    animal adelieross -19.15 0 -10.94 148 walk scale 1.45 tris 80
+    animal adelieross -7.9 0 1.66 149 stand scale 1.49 tris 260
+    animal adelieross -2.26 0 3.17 30 lie scale 1.61 tris 260
+    animal adelieross -18.96 0 9.66 92 stand scale 1.66 tris 80
+    animal adelieross -22.46 0 13.64 -147 stand scale 1.47 tris 80
+    animal adelieross -24.47 0 12.25 173 walk scale 1.45 tris 80
+    animal adelieross -12.82 0 -5.94 166 stand scale 1.56 tris 80
+    animal adelieross -11.25 0 -2.94 -47 stand scale 1.56 tris 80
+    animal adelieross -31.42 0 -2.55 59 stand scale 1.46 tris 80
+    animal adelieross -3.37 0 -6.51 113 walk scale 1.48 tris 260
+    animal adelieross -24.44 0 10.03 -173 stand scale 1.66 tris 80
+    animal adelieross -14.81 0 2.07 135 stand scale 1.53 tris 80
+    animal adelieross -11.85 0 4.47 -3 stand scale 1.59 tris 80
+    animal adelieross -5.04 0 -1.84 -152 stand scale 1.67 tris 260
+    animal adelieross -27.5 0 -5.27 -145 stand scale 1.62 tris 80
+    animal adelieross -9.06 0 8.28 137 stand scale 1.58 tris 80
+    animal adelieross -30.82 0 4.08 -163 stand scale 1.64 tris 80
+    animal adelieross -20.41 0 13.11 131 stand scale 1.43 tris 80
+    animal adelieross -8.89 0 -9.22 -31 stand scale 1.61 tris 260
+    animal adelieross -14.56 0 12.17 112 stand scale 1.55 tris 80
+    animal adelieross -3.85 0 -8.48 -64 stand scale 1.66 tris 260
+    animal adelieross -36.16 0 -1.35 52 walk scale 1.49 tris 80
+    animal adelieross -1.03 0 -7.2 43 stand scale 1.53 tris 260
+    animal adelieross -9.72 0 -3.17 155 stand scale 1.47 tris 80
+    animal adelieross -3.38 0 3.86 -10 stand scale 1.64 tris 260
+
+shape AN_N_COL_ADELIE_B
+    # A colony of adelie penguins: 44 of them, crowded at the back, loose at the front.
+    drape
+    blob -18.73 0 -4.82 2.21 0.06 1.4 D6C8C2 0.4 plain
+    blob -20.47 0 12.04 2.38 0.06 2.79 D6C8C2 0.4 plain
+    blob -27.77 0 -5.67 1.9 0.06 2.19 D6C8C2 0.4 plain
+    blob -12.44 0 3.23 2.06 0.06 1.58 D6C8C2 0.4 plain
+    blob -13.69 0 4.09 2.61 0.06 2.21 D6C8C2 0.4 plain
+    blob -27.75 0 -6.44 1.44 0.06 2.07 D6C8C2 0.4 plain
+    blob -10.84 0 -9.45 1.71 0.06 1.55 D6C8C2 0.4 plain
+    blob -23.73 0 5.42 1.93 0.06 2.09 D6C8C2 0.4 plain
+    blob -19.64 0 -11.76 1.44 0.06 2.65 D6C8C2 0.4 plain
+    animal adelieross -2.03 0 8.41 -24 walk scale 1.6 tris 260
+    animal adelieross -14.19 0 -8.85 -68 lie scale 1.67 tris 80
+    animal adelieross -1.01 0 8.02 -148 stand scale 1.49 tris 260
+    animal adelieross -8.12 0 12.23 80 stand scale 1.49 tris 260
+    animal adelieross -20.63 0 -12.12 -18 stand scale 1.6 tris 80
+    animal adelieross -15.45 0 -3.58 8 stand scale 1.61 tris 80
+    animal adelieross -17.8 0 -10.37 159 stand scale 1.56 tris 80
+    animal adelieross -16.17 0 16.73 180 stand scale 1.64 tris 80
+    animal adelieross -12.67 0 -4.53 -88 stand scale 1.64 tris 80
+    animal adelieross -20.22 0 8.25 178 stand scale 1.47 tris 80
+    animal adelieross -8.89 0 -12.96 -101 walk scale 1.47 tris 260
+    animal adelieross -1.57 0 10.04 75 stand scale 1.43 tris 260
+    animal adelieross -16.39 0 -5.25 -65 walk scale 1.43 tris 80
+    animal adelieross -3.2 0 -9.5 101 stand scale 1.64 tris 260
+    animal adelieross -12.96 0 -1.27 0 stand scale 1.65 tris 80
+    animal adelieross -2.26 0 -1.19 65 stand scale 1.65 tris 260
+    animal adelieross -18.04 0 -16.4 -15 stand scale 1.56 tris 80
+    animal adelieross -6.19 0 -0.59 72 stand scale 1.58 tris 260
+    animal adelieross -1.26 0 7.03 144 stand scale 1.64 tris 260
+    animal adelieross -7.99 0 -10.95 11 stand scale 1.5 tris 260
+    animal adelieross -30.78 0 -17.71 155 stand scale 1.66 tris 80
+    animal adelieross -11.68 0 -5.61 -21 walk scale 1.46 tris 80
+    animal adelieross -34.03 0 1.8 -151 stand scale 1.61 tris 80
+    animal adelieross -35.85 0 3.53 -111 lie scale 1.53 tris 80
+    animal adelieross -15.38 0 3.73 92 lie scale 1.48 tris 80
+    animal adelieross -0.81 0 -9.95 29 stand scale 1.58 tris 260
+    animal adelieross -0.98 0 0.41 138 stand scale 1.57 tris 260
+    animal adelieross -11.94 0 -0.65 61 stand scale 1.62 tris 80
+    animal adelieross -28.77 0 -15.65 -15 lie scale 1.44 tris 80
+    animal adelieross -4.23 0 3.29 162 lie scale 1.49 tris 260
+    animal adelieross -26.65 0 10.58 -33 stand scale 1.61 tris 80
+    animal adelieross -12.93 0 -7.6 -20 walk scale 1.67 tris 80
+    animal adelieross -28.83 0 5.03 -69 stand scale 1.57 tris 80
+    animal adelieross -28.02 0 9.03 22 lie scale 1.55 tris 80
+    animal adelieross -2.09 0 3.29 31 stand scale 1.56 tris 260
+    animal adelieross -34.04 0 -11.82 -1 stand scale 1.48 tris 80
+    animal adelieross -10.18 0 2.12 -42 stand scale 1.55 tris 80
+    animal adelieross -16.48 0 15.42 -128 lie scale 1.55 tris 80
+    animal adelieross -35.48 0 -2.88 54 stand scale 1.67 tris 80
+    animal adelieross -1.07 0 -1.42 80 walk scale 1.61 tris 260
+    animal adelieross -18.04 0 2.95 79 stand scale 1.55 tris 80
+    animal adelieross -4.81 0 11.87 124 stand scale 1.67 tris 260
+    animal adelieross -3.94 0 -2.17 162 stand scale 1.43 tris 260
+    animal adelieross -7.39 0 9.76 -176 stand scale 1.45 tris 260
+
+shape AN_N_PEN_ADELIE
+    # Single adelie penguins near the track: standing, walking, sliding on the belly.
+    drape
+    animal adelieross 0 0 -3.5 20 stand scale 1.55
+    animal adelieross -1.6 0 -1.2 80 walk scale 1.55
+    animal adelieross 0.4 0.02 2.6 90 lie scale 1.55
+    blob 0.4 0 1.3 0.22 0.035 0.8 A8BCE0 0 plain
+    blob 0.4 0 0 0.22 0.035 0.8 A8BCE0 0 plain
+    blob 0.4 0 -1.3 0.22 0.035 0.8 A8BCE0 0 plain
+
+shape AN_N_FILE_ADELIE
+    # A line of adelie penguins walking in single file along the way, on their own trodden path.
+    drape
+    animal adelieross 0.2 0 -7.24 86 walk scale 1.51 tris 220
+    animal adelieross 0.12 0 -5.52 81 walk scale 1.43 tris 220
+    animal adelieross 0.35 0 -4.39 78 walk scale 1.59 tris 220
+    animal adelieross 0.03 0 -2.89 91 walk scale 1.48 tris 220
+    animal adelieross -0.11 0 -1.4 82 walk scale 1.57 tris 220
+    animal adelieross -0.01 0 -0.01 93 walk scale 1.57 tris 220
+    animal adelieross -0.34 0 0.97 97 walk scale 1.6 tris 220
+    animal adelieross 0.01 0 2.67 99 walk scale 1.43 tris 220
+    animal adelieross 0.32 0 3.83 94 walk scale 1.47 tris 220
+    animal adelieross -0.25 0 4.97 78 walk scale 1.6 tris 220
+    animal adelieross -0.06 0 6.62 78 walk scale 1.43 tris 220
+    blob 0 -0.02 -9 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -6.7 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -4.4 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 -2.1 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 0.2 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 2.5 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 4.8 0.55 0.05 1.3 B8CAE8 0 plain
+    blob 0 -0.02 7.1 0.55 0.05 1.3 B8CAE8 0 plain
+
+shape AN_N_SEALS
+    # Two seals asleep on the snow beside the track.
+    drape
+    blob 0 -0.1 0 2.6 0.2 3.6 E4ECF8 0.3 plain
+    animal sealashore 0 0.08 -1.3 70 lie scale 1.5 coat 8A8076
+    animal sealashore -1.4 0.08 1.7 115 lie scale 1.3 coat 6E665E
+
+shape AN_N_SASTRUGI
+    # Ridges the wind has cut into the snow, lit on one flank and blue on the other.
+    drape
+    tri 0 0.02 -8.7 0 0.62 -5.24 1.15 0 -6 F2F6FC
+    tri 0 0.02 -8.7 -1.15 0 -6 0 0.62 -5.24 C6D4EC
+    tri 1.15 0 -6 0 0.62 -5.24 0 0.02 -3.3 A4B8DE
+    tri 0 0.62 -5.24 -1.15 0 -6 0 0.02 -3.3 92A8D2
+    tri -1.8 0.02 -5.67 -1.8 0.67 -1.61 -0.66 0 -2.5 F2F6FC
+    tri -1.8 0.02 -5.67 -2.94 0 -2.5 -1.8 0.67 -1.61 C6D4EC
+    tri -0.66 0 -2.5 -1.8 0.67 -1.61 -1.8 0.02 0.67 A4B8DE
+    tri -1.8 0.67 -1.61 -2.94 0 -2.5 -1.8 0.02 0.67 92A8D2
+    tri 0.7 0.02 -1.34 0.7 0.68 1.02 1.68 0 0.5 F2F6FC
+    tri 0.7 0.02 -1.34 -0.28 0 0.5 0.7 0.68 1.02 C6D4EC
+    tri 1.68 0 0.5 0.7 0.68 1.02 0.7 0.02 2.34 A4B8DE
+    tri 0.7 0.68 1.02 -0.28 0 0.5 0.7 0.02 2.34 92A8D2
+    tri -2.6 0.02 0.76 -2.6 0.36 4.27 -1.36 0 3.5 F2F6FC
+    tri -2.6 0.02 0.76 -3.84 0 3.5 -2.6 0.36 4.27 C6D4EC
+    tri -1.36 0 3.5 -2.6 0.36 4.27 -2.6 0.02 6.24 A4B8DE
+    tri -2.6 0.36 4.27 -3.84 0 3.5 -2.6 0.02 6.24 92A8D2
+    tri 0.2 0.02 4.02 0.2 0.53 7.19 1.05 0 6.5 F2F6FC
+    tri 0.2 0.02 4.02 -0.65 0 6.5 0.2 0.53 7.19 C6D4EC
+    tri 1.05 0 6.5 0.2 0.53 7.19 0.2 0.02 8.98 A4B8DE
+    tri 0.2 0.53 7.19 -0.65 0 6.5 0.2 0.02 8.98 92A8D2
+    tri -4.5 0.02 -7.63 -4.5 0.4 -4.26 -3.79 0 -5 F2F6FC
+    tri -4.5 0.02 -7.63 -5.21 0 -5 -4.5 0.4 -4.26 C6D4EC
+    tri -3.79 0 -5 -4.5 0.4 -4.26 -4.5 0.02 -2.37 A4B8DE
+    tri -4.5 0.4 -4.26 -5.21 0 -5 -4.5 0.02 -2.37 92A8D2
+    tri -4.2 0.02 -1.21 -4.2 0.61 1.62 -2.95 0 1 F2F6FC
+    tri -4.2 0.02 -1.21 -5.45 0 1 -4.2 0.61 1.62 C6D4EC
+    tri -2.95 0 1 -4.2 0.61 1.62 -4.2 0.02 3.21 A4B8DE
+    tri -4.2 0.61 1.62 -5.45 0 1 -4.2 0.02 3.21 92A8D2
+
+shape AN_N_BLUEICE
+    # Bare blue ice pushed up through the snow.
+    drape
+    blob 0 -0.15 0 2.6 0.28 4.6 9CC8E8 0.3 plain
+    rock -0.4 0 -1.2 1.7 1.5 2.0 7FB4DE rough 1.4 table -0.6 seed 3
+    rock -1.3 0 0.7 1.2 0.9 1.5 A8D4F0 rough 1.4 table -0.5 seed 9
+    rock 0.3 0 1.8 0.8 0.55 1.0 BCDCF4 rough 1.3 seed 4
+    tube -1.6 0.14 -3 1.4 0.14 -1.6 0.03 3 F4FAFF
+    tube -1.2 0.14 2.4 1.7 0.14 3.3 0.03 3 F4FAFF
+
+shape AN_N_DRUMS
+    # A depot of fuel drums under a black flag.
+    drape
+    cyl 0 0 0 0.32 0.32 0.94 10 C83A24
+    cyl 0 0.92 0 0.3 0.26 0.07 10 F2F6FC
+    cyl 0 0 0.72 0.32 0.32 0.94 10 2A5A9A
+    cyl 0 0.92 0.72 0.3 0.26 0.07 10 F2F6FC
+    cyl 0 0 1.44 0.32 0.32 0.94 10 E07018
+    cyl 0 0.92 1.44 0.3 0.26 0.07 10 F2F6FC
+    cyl -0.75 0 0.2 0.32 0.32 0.94 10 2A5A9A
+    cyl -0.75 0.92 0.2 0.3 0.26 0.07 10 F2F6FC
+    cyl -0.75 0 0.95 0.32 0.32 0.94 10 C83A24
+    cyl -0.75 0.92 0.95 0.3 0.26 0.07 10 F2F6FC
+    cyl -1.5 0 0.5 0.32 0.32 0.94 10 E07018
+    cyl -1.5 0.92 0.5 0.3 0.26 0.07 10 F2F6FC
+    cyl 0.9 0.32 -1.3 0.32 0.32 0.6 10 C83A24
+    tube 0.2 0 2.5 0.45 2.6 2.55 0.04 4 A88A50
+    tri 0.45 2.6 2.55 0.42 2.05 2.54 0.45 2.3 3.35 181A20
+    tri 0.42 2.05 2.54 0.45 2.6 2.55 0.45 2.3 3.35 181A20
+
+shape AN_N_SLEDGE
+    # A long wooden sledge with its load lashed down, left for the next party.
+    drape
+    tube -0.6 0.14 -2 -0.6 0.14 2.3 0.07 5 8A6236
+    tube 0.6 0.14 -2 0.6 0.14 2.3 0.07 5 8A6236
+    repeat 5 0 0 0.9
+    box 0 0.34 -1.8 0.72 0.04 0.09 9A7040
+    box 0 0.72 -1.1 0.5 0.34 0.5 C8781E
+    box 0 0.68 0.05 0.55 0.3 0.55 2A5A9A
+    box 0 0.62 1.2 0.45 0.24 0.5 6A7A50
+    box 0 1.12 -1.1 0.36 0.06 0.36 F0F4FA
+    blob 0 1.0 0.05 0.5 0.14 0.55 F0F4FA 0.3 plain
+    tube -0.6 0.14 2.3 -0.45 0.7 2.7 0.05 4 8A6236
+    tube 0.6 0.14 2.3 0.45 0.7 2.7 0.05 4 8A6236
+    blob -1.2 0 0 0.5 0.22 1.8 E8EEF8 0.3 plain
+
+shape AN_N_CRATES
+    # A stack of crates, one of them knocked askew, drifted in.
+    drape
+    box 0 0.4 -0.9 0.55 0.4 0.55 B08850
+    box 0 0.4 0.35 0.55 0.4 0.6 9A7442
+    box -0.05 1.15 -0.3 0.5 0.34 0.5 C09A60
+    tbox 0.3 0 1.7 0.45 0.45 0.55 0.75 2.0 0.45 0.45 A47C48
+    box 0.56 0.45 -0.9 0.02 0.18 0.3 2A2A2E
+    box 0.56 0.45 0.35 0.02 0.18 0.34 C83A24
+    blob -0.9 0 0.2 0.9 0.5 2.0 E8EEF8 0.3 plain
+    box -0.05 1.52 -0.3 0.42 0.05 0.42 F2F6FC
+
+shape AN_N_SNOWCAT
+    # A small tracked carrier parked beside the way, all round panels.
+    drape
+    roundbox -1.0 0.42 0 0.28 0.36 2.1 24262C
+    roundbox 1.0 0.42 0 0.28 0.36 2.1 24262C
+    roundbox 0 1.05 -0.2 0.95 0.45 1.9 E06A18
+    roundbox 0 1.85 0.25 0.9 0.55 1.05 E06A18 F0F2F6
+    box 0 1.98 1.29 0.72 0.3 0.03 24384E shiny
+    box 0.9 1.98 0.3 0.02 0.28 0.72 24384E shiny
+    box -0.9 1.98 0.3 0.02 0.28 0.72 24384E shiny
+    cyl 0 2.4 0.25 0.12 0.1 0.18 8 F2A020 glow
+    box 0 1.15 -1.6 0.7 0.3 0.45 3A5A8A
+    tube -0.8 2.3 -0.4 -0.8 4.0 -0.5 0.015 3 3A3A42
+    blob -1.5 0 -0.3 0.6 0.3 2.2 E8EEF8 0.3 plain
+
+shape AN_N_MAST
+    # An automatic weather mast with its guys, its cups and its box.
+    drape
+    tube 0 0 0 0 6.4 0 0.07 6 8890A0
+    repeat 3 0 -0.9 0
+    tube -0.55 6.3 0 0.55 6.3 0 0.025 4 8890A0
+    blob -0.55 6.3 0 0.13 0.13 0.13 D83A2A 0 plain
+    blob 0.55 6.3 0 0.13 0.13 0.13 D83A2A 0 plain
+    blob 0 2.1 0 0.3 0.4 0.3 E2E6EC 0 plain
+    tube 0 3.4 0 2.0 0 1.4 0.012 3 8890A0
+    tube 0 3.4 0 -2.0 0 1.4 0.012 3 8890A0
+    tube 0 3.4 0 0 0 -2.4 0.012 3 8890A0
+    quad 0.1 0.7 -0.6 0.55 1.3 -0.6 0.55 1.3 0.6 0.1 0.7 0.6 1E2A4A shiny
+    quad 0.1 0.7 0.6 0.55 1.3 0.6 0.55 1.3 -0.6 0.1 0.7 -0.6 1E2A4A
+
+shape AN_N_CAIRN
+    # A cairn of dark stones with a cane and a red rag, a waymark from earlier days.
+    drape
+    rock 0 0 0 1.6 0.8 1.6 4E4640 rough 1.3 seed 2
+    rock 0.05 0.55 0 1.1 0.6 1.1 5E544A rough 1.3 seed 5
+    rock -0.05 0.95 0 0.7 0.5 0.7 46403A rough 1.3 seed 8
+    tube 0 1.2 0 0.15 2.6 0.05 0.03 4 A88A50
+    tri 0.15 2.6 0.05 0.12 2.15 0.05 0.14 2.35 0.75 D83A20
+    tri 0.12 2.15 0.05 0.15 2.6 0.05 0.14 2.35 0.75 D83A20
+
+shape AN_N_SKUA
+    # Two brown skuas standing on the snow.
+    drape
+    animal gull 0 0 -0.8 25 stand scale 1.7 coat 5A4636 6E5A46
+    animal gull -0.7 0 1.0 -60 stand scale 1.55 coat 4E3C2E 66523E
+    blob -0.4 -0.05 0.2 0.9 0.1 1.6 E4ECF8 0.3 plain
+
+shape AN_N_TENT
+    # A yellow pyramid tent with a sledge box and a marker ski beside it.
+    drape
+    spire 0 0 0 1.6 2.2 4 E8A818
+    cyl 0 0 0 1.66 1.6 0.12 4 8A6A20
+    blob 1.0 0.55 0 0.35 0.45 0.3 3A2A10 0 plain
+    tube 0.4 0 -2.4 0.1 1.3 -0.8 0.012 3 3A3A40
+    tube 0.4 0 2.4 0.1 1.3 0.8 0.012 3 3A3A40
+    box 0.6 0.25 2.6 0.35 0.25 0.45 3A5A8A
+    tube 1.2 0 -2.7 1.3 1.9 -2.75 0.05 4 C83A24
+    blob -1.2 0 0 1.0 0.45 2.0 E8EEF8 0.3 plain
+
+shape AN_N_ICEHUMP
+    # A heap of ice blocks the pressure has thrown up.
+    drape
+    blob 0 -0.2 0 2.8 0.4 4.2 E4ECF8 0.3 plain
+    rock -0.3 0 -1.5 2.0 1.9 2.2 C8DCF2 rough 1.5 table 0.4 seed 12
+    rock -0.8 0 0.6 1.6 2.6 1.6 A8CCEC rough 1.5 table 0.3 seed 14
+    rock 0.2 0 1.9 1.4 1.0 1.8 D8E8F8 rough 1.4 table 0.5 seed 15
+
+shape AN_N_FARRIDGE
+    # A low dark ridge of rock standing out of the ice, far off.
+    drape
+    rock -8 -2 -10 16 14 22 4A4440 strata 4 c2 5C544E top E8EEF8 table -0.5 rough 1.4 seed 31
+    rock -10 -2 9 13 9 18 544C46 strata 3 c2 625A52 top E8EEF8 table -0.3 seed 33
+    blob 0 -0.6 0 9 1.6 24 E4ECF8 0.3 plain
+
+shape AN_N_FARCAMP
+    # A far camp: two red cabins on runners, a mast and a flag.
+    drape
+    roundbox 0 1.9 -4 1.6 1.3 2.8 C83A28 E8EAEE
+    roundbox 0 1.7 3.4 1.5 1.1 2.4 E06A18 E8EAEE
+    box 1.62 2.1 -4 0.02 0.3 1.8 24384E shiny
+    box 0 0.35 -4 1.7 0.12 3.2 3A3A42
+    box 0 0.35 3.4 1.6 0.12 2.8 3A3A42
+    tube 0 0 8 0 8.5 8 0.09 6 8890A0
+    tri 0 8.5 8 0 7.3 8 0 7.9 10 D83A20
+    tri 0 7.3 8 0 8.5 8 0 7.9 10 D83A20
+
+shape AN_N_MARK_KG
+    # A board on two canes that names the way.
+    drape
+    tube -0.05 0 -1.63 -0.05 2.2 -1.63 0.05 4 A88A50
+    tube -0.05 0 1.63 -0.05 2.2 1.63 0.05 4 A88A50
+    box 0 1.85 0 0.04 0.32 1.73 1E4A8A
+    text 0.06 1.72 0 0.26 F4F8FC ARCTOWSKI 3
+    box 0 2.2 0 0.06 0.04 1.75 F2F6FC
+    blob -0.4 0 0 0.6 0.25 1.6 E8EEF8 0.3 plain
+
+shape AN_N_MARK_DI
+    # A board on two canes that names the way.
+    drape
+    tube -0.05 0 -1.63 -0.05 2.2 -1.63 0.05 4 A88A50
+    tube -0.05 0 1.63 -0.05 2.2 1.63 0.05 4 A88A50
+    box 0 1.85 0 0.04 0.32 1.73 1E4A8A
+    text 0.06 1.72 0 0.26 F4F8FC WHALERS BAY
+    box 0 2.2 0 0.06 0.04 1.75 F2F6FC
+    blob -0.4 0 0 0.6 0.25 1.6 E8EEF8 0.3 plain
+
+shape AN_N_MARK_AP
+    # A board on two canes that names the way.
+    drape
+    tube -0.05 0 -1.76 -0.05 2.2 -1.76 0.05 4 A88A50
+    tube -0.05 0 1.76 -0.05 2.2 1.76 0.05 4 A88A50
+    box 0 1.85 0 0.04 0.32 1.86 1E4A8A
+    text 0.06 1.72 0 0.26 F4F8FC PORT LOCKROY
+    box 0 2.2 0 0.06 0.04 1.88 F2F6FC
+    blob -0.4 0 0 0.6 0.25 1.6 E8EEF8 0.3 plain
+
+shape AN_N_MARK_EK
+    # A board on two canes that names the way.
+    drape
+    tube -0.05 0 -1.76 -0.05 2.2 -1.76 0.05 4 A88A50
+    tube -0.05 0 1.76 -0.05 2.2 1.76 0.05 4 A88A50
+    box 0 1.85 0 0.04 0.32 1.86 1E4A8A
+    text 0.06 1.72 0 0.26 F4F8FC NEUMAYER III
+    box 0 2.2 0 0.06 0.04 1.88 F2F6FC
+    blob -0.4 0 0 0.6 0.25 1.6 E8EEF8 0.3 plain
+
+shape AN_N_MARK_QM
+    # A board on two canes that names the way.
+    drape
+    tube -0.05 0 -1.11 -0.05 2.2 -1.11 0.05 4 A88A50
+    tube -0.05 0 1.11 -0.05 2.2 1.11 0.05 4 A88A50
+    box 0 1.85 0 0.04 0.32 1.21 1E4A8A
+    text 0.06 1.72 0 0.26 F4F8FC TROLL 8
+    box 0 2.2 0 0.06 0.04 1.23 F2F6FC
+    blob -0.4 0 0 0.6 0.25 1.6 E8EEF8 0.3 plain
+
+shape AN_N_MARK_PP
+    # A board on two canes that names the way.
+    drape
+    tube -0.05 0 -1.37 -0.05 2.2 -1.37 0.05 4 A88A50
+    tube -0.05 0 1.37 -0.05 2.2 1.37 0.05 4 A88A50
+    box 0 1.85 0 0.04 0.32 1.47 1E4A8A
+    text 0.06 1.72 0 0.26 F4F8FC VOSTOK 40
+    box 0 2.2 0 0.06 0.04 1.49 F2F6FC
+    blob -0.4 0 0 0.6 0.25 1.6 E8EEF8 0.3 plain
+
+shape AN_N_MARK_DV
+    # A board on two canes that names the way.
+    drape
+    tube -0.05 0 -1.89 -0.05 2.2 -1.89 0.05 4 A88A50
+    tube -0.05 0 1.89 -0.05 2.2 1.89 0.05 4 A88A50
+    box 0 1.85 0 0.04 0.32 1.99 1E4A8A
+    text 0.06 1.72 0 0.26 F4F8FC TAYLOR VALLEY
+    box 0 2.2 0 0.06 0.04 2.01 F2F6FC
+    blob -0.4 0 0 0.6 0.25 1.6 E8EEF8 0.3 plain
+
+shape AN_N_MARK_RI
+    # A board on two canes that names the way.
+    drape
+    tube -0.05 0 -1.76 -0.05 2.2 -1.76 0.05 4 A88A50
+    tube -0.05 0 1.76 -0.05 2.2 1.76 0.05 4 A88A50
+    box 0 1.85 0 0.04 0.32 1.86 1E4A8A
+    text 0.06 1.72 0 0.26 F4F8FC SCOTT BASE 3
+    box 0 2.2 0 0.06 0.04 1.88 F2F6FC
+    blob -0.4 0 0 0.6 0.25 1.6 E8EEF8 0.3 plain
+
+shape AN_N_MARK_SP
+    # A board on two canes that names the way.
+    drape
+    tube -0.05 0 -1.5 -0.05 2.2 -1.5 0.05 4 A88A50
+    tube -0.05 0 1.5 -0.05 2.2 1.5 0.05 4 A88A50
+    box 0 1.85 0 0.04 0.32 1.6 1E4A8A
+    text 0.06 1.72 0 0.26 F4F8FC SOUTH POLE
+    box 0 2.2 0 0.06 0.04 1.62 F2F6FC
+    blob -0.4 0 0 0.6 0.25 1.6 E8EEF8 0.3 plain

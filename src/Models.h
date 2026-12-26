@@ -378,6 +378,14 @@ struct SignatureShape;
 bool vehicleShape( const DataShape &shape );
 
 /**
+ * @brief Whether a data shape lies on the ground as it is (it has a `drape` line): colonies, camps, things on the snow.
+ *        Every point of it is lifted by what the ground under it rises, so that nothing of it needs a floor.
+ * @param[in] shape  the shape
+ * @return it does
+ */
+bool drapedShape( const DataShape &shape );
+
+/**
  * @brief Builds a landmark of data/landmarks from its lines (ModelsWorld.cpp; the language is described there).
  * @param[out] m        where the triangles go
  * @param[in]  shape    the shape

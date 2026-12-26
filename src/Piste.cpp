@@ -361,7 +361,10 @@ Color pisteLandTone( Color c, PisteE kind, uint64_t seed, long j, int band )
     { return hashFloat( seed + 977, static_cast<uint64_t>( a ) * 0x9E3779B1ull + static_cast<uint64_t>( b + 64 ) * 0x85EBCA77ull ); };
     const float n = lerpf( lerpf( h( iu, iv ), h( iu + 1, iv ), fu ), lerpf( h( iu, iv + 1 ), h( iu + 1, iv + 1 ), fu ), fv );
     if ( kind == PisteE::MIXED )
-        return lerpColor( c, Color{ 196, 208, 228, 255 }, smoothstepf( 0.52f, 0.66f, n ) );
+    {   // Torn patches, not strips along the way: a finer noise breaks every edge.
+        const float fine = h( static_cast<long>( j / 2 ) * 131 + band * 17 + 7000, static_cast<long>( band ) * 3 + j % 2 );
+        return lerpColor( c, Color{ 196, 208, 228, 255 }, smoothstepf( 0.5f, 0.68f, 0.55f * n + 0.45f * fine ) );
+    }
     if ( kind == PisteE::GRAVEL ) return scaleColor( c, 0.9f + 0.2f * n );
     if ( c.r + c.g + c.b < 450 ) return c;
     return lerpColor( c, Color{ 158, 180, 220, 255 }, 0.55f * smoothstepf( 0.45f, 0.8f, n ) );
