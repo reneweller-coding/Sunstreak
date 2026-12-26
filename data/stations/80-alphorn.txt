@@ -1,0 +1,35 @@
+# The Swiss Alps: fast trance with long echoes and glassy bells, the alphorn on its natural tones (its raised fourth
+# colours scale and chords) and the bells of the herd.
+
+station ALPHORN | ALPHORN ECHO | EUROPE
+tempo 134 140
+metre 4 16
+order CLUB
+scale "0 2 4 6 7 9 11"
+chords "0 2 9m 7"
+chords "0 0 2 7"
+chords "9m 2 0 7"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare SNAP 0.8 "....9.......9..."
+hat 0.8 "..8...8...8...8." "..84..84..84..84"
+openhat 0.5 "..6...6...6...6."
+crash 0.9
+bass OCTAVE 1.0 36 "..o...o...o...o." "..rr.oo...rr.of."
+arp GLASS 0.75 60 "0.24.24.0.35.35." "4.3.52.4.3.52.3."
+pad SAW 1.0 48 "x.xxx.xxx.xxx.xx"
+synth SUPER 1.40 72
+pump 0.55
+drive 0.2
+
+lead NATURHORN 60 0.26 0.2 2.0
+motif "x---x-x-x-------"
+motif "x-x-x---x---x-.."
+motif "x--.x-x-x--.x---"
+hook "x--x--x---x-----"
+perc DeepBell 0.14 -0.55 "6.....4.....5..." "...5......6....."
+perc Cowbell 0.09 0.55 "....4......3...." "..........4...3."
+
+reverb 0.38
+echo 0.3 6
+trim 0.98

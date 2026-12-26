@@ -1,0 +1,37 @@
+# Brittany: techno with the an dro's long-short-short pulse in the bass. The bombard calls, the small pipe answers
+# an octave higher.
+
+station BRETON | FEST DECK | EUROPE
+tempo 126 134
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 9 10"
+chords "0m 0m 10 10"
+chords "0m 10 5 0m"
+chords "0m 3 10 0m"
+
+kick NINE 1.0 "9...9...9...9..."
+snare NOISE 0.7 "....8.......8..." "....8.......8.44"
+hat 0.8 "4.8.4.8.4.8.4.8." "4.854.854.854.85"
+openhat 0.4 "..............6."
+crash 0.8
+bass SQUARE 1.0 36 "r...r.r.r...o.o." "r...o.r.r...f.r."
+arp PULSE 0.6 60 "0...1.2.3...2.1."
+pad SAW 0.6 48 "x.x.xxx.x.x.xxx."
+stab BRASS 0.45 60 "..............x." "......x.......x."
+synth SYNC 0.90 72
+pump 0.45
+drive 0.3
+
+lead BOMBARD 62 0.59 0.3 2.0
+leadonly THEME BREAKDOWN DROP
+motif "x---x.x.x---x.x."
+motif "x.x.x-x-x---...."
+motif "x--xx.x.x.x.x---"
+hook "x---x.x.x.x....."
+comp BINIOU 74 0.22 0.45 "................0.1.2.1.0.2.0..."
+perc Tabor 0.21 -0.3 "8...5.5.8...5.5." "8...6.6.8...6664"
+
+reverb 0.28
+echo 0.14 3
+trim 1.10

@@ -1,0 +1,36 @@
+# Vienna: downtempo. A deep bass, a dusty record, the zither, and a shadow of the waltz: the brush counts in three
+# across the four. Sixteenths never stop.
+
+station VIENNA | RINGSTRASSE DOWNBEAT | EUROPE
+tempo 94 98
+metre 4 16
+swing 0.12
+order SLOW
+scale "0 2 3 5 7 8 11"
+chords "0m 0m 5m 7"
+chords "0m 8 5m 7"
+chords "5m 0m 7 0m"
+
+kick SOFT 0.90 "9......6..9....." "9.........9..6.."
+snare SNAP 0.81 "....9.......9..." "....9.......9..3"
+hat 0.8 "7343734373437343" "7344734473447344"
+crash 0.6
+bass SUB 1.0 36 "r.....r...o..f.." "r..r......f.r.t."
+arp PLUCK 0.32 60 "0..1..2..3..2..."  "0..2..3..2..1..."
+pad STRINGS 0.53 48
+stab HOUSEPIANO 0.35 60 "......x-......x." "...x-.........x-"
+vinyl 0.15
+pump 0.3
+drive 0.4
+synth SQUARE 0.55 72
+
+lead ZITHER 67 1.01 0.15 1.0
+motif "x-.x-.x---x.x..."
+motif "x--x.x--x--....."
+motif "x.x.x-..x-x-...."
+hook "x--x--x-....x..."
+perc BrushTick 0.25 0.35 "7..........44..." 
+
+reverb 0.3
+echo 0.18 3
+trim 1.56

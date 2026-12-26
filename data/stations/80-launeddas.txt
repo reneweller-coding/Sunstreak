@@ -1,0 +1,35 @@
+# Sardinia and Corsica: hypnotic techno. A low pipe holds, two others circle in endless arpeggios, the bass pulses
+# on one note.
+
+station LAUNEDDAS | THREE REED DRONE | EUROPE
+tempo 124 132
+metre 4 16
+order CLUB
+scale "0 2 4 5 7 9 10"
+chords "0 0 0 0 5 5 0 0"
+chords "0 0 10 10"
+chords "0 5 0 7m"
+
+kick HOUSE 0.84 "9...9...9...9..."
+snare RIM 0.56 "....7.......7..." "....7.....4.7..."
+hat 0.8 "4474447444744474" "4.744.744.744.74"
+openhat 0.45 "..6...6...6...6."
+crash 0.6
+bass REESE 1.54 36 "..r..r....r..r.." "..r...r...r..rr."
+pad PWM 0.45 48
+synth SQUARE 0.55 72
+pump 0.6
+drive 0.3
+
+lead LAUNEDDA 72 0.24 0.5 2.0
+motif "xxx.xxx.xxx.x-x-"
+motif "x.xx.xx.x.xx-..."
+motif "x--.xxxxx--.x..."
+hook "x.x.x..x.x.x...."
+comp LAUNEDDA 60 0.18 -0.45 "0120120120120120" "0212021202120212"
+comp2 LAUNEDDA 67 0.10 0.45 "2.3.4.3.2.3.4.5." "..3.4.....3.5..."
+drone 0.14
+
+reverb 0.24
+echo 0.12 3
+trim 1.25

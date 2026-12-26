@@ -1,0 +1,34 @@
+# Lisbon: batida. Broken, syncopated drums with a long 808, a square bass in three-three-two and the shimmer of the
+# Portuguese guitar.
+
+station BATIDA | LISBON BATIDA | EUROPE
+tempo 128 138
+metre 4 16
+order BREAKS
+scale "0 2 3 5 7 8 11"
+chords "0m 0m 7 7"
+chords "0m 5m 7 0m"
+chords "8 5m 7 0m"
+
+kick EIGHT 1.0 "9..7..9...9.7..." "9..7..9.9..7..9."
+snare CLAP 0.8 "......8.....8..." "...6..8....6..8."
+hat 0.8 "7.557.557.557.55" "75.575.575.57575"
+crash 0.7
+bass SQUARE 1.0 36 "r..r..r.r..r..o." "..r..rr...r..o.f"
+arp PULSE 0.55 60 "0..1..2.3..2..1." "0..2..1.4..2..3."
+pad CHOIR 0.6 48
+synth SQUARE 0.7 72
+pump 0.3
+drive 0.25
+
+lead GUITARRA 64 0.50 0.2 2.0
+motif "x-xx-.x.x-xx-..."
+motif "x--x..x.xxx-x..."
+motif ".x.xx---.x.xx-.."
+hook "x..x..x---x.x..."
+perc Block 0.22 0.45 "8..6..7...7.6..." "..7..6....8..6.."
+perc Shaker 0.3 -0.4 "6374637463746374"
+
+reverb 0.22
+echo 0.16 3
+trim 0.94

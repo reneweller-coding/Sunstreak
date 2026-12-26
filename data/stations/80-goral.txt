@@ -1,0 +1,36 @@
+# The Tatra mountains: a hard four to the floor, two sharp fiddles in thirds with their chops, and the raised
+# fourth of the highland scale.
+
+station GORAL | TATRA FIDDLES | EUROPE
+tempo 128 138
+metre 4 16
+order BREAKS
+scale "0 2 4 6 7 9 11"
+chords "0 0 2 0"
+chords "0 2 7 0"
+chords "0 9m 2 0"
+
+kick HARD 0.70 "9...9...9...9..."
+snare CLAP 0.56 "....9.......9..." "....9.......9.55"
+hat 0.8 "4.8.4.8.4.8.4.8." "4.884.884.884.88"
+openhat 0.3 "..............6."
+crash 0.8
+bass OCTAVE 1.98 36 "..r...f...r...o." "..r.r.f...r.r.o."
+arp TRACKER 0.76 60 "0...0.0.0...0.0."
+pad STRINGS 0.92 48
+synth SUPER 1.51 72
+pump 0.5
+drive 0.3
+
+lead GORALFIDDLE 67 0.29 0.45 1.0
+second GORALFIDDLE THIRDS 0.20
+motif "x-x.x-x.xxxxx---"
+motif "x---xxx.x-x-x..."
+motif "xx.xx.x-x---x..."
+hook "x-x.x...x---x..."
+comp GORALFIDDLE 55 0.29 -0.4 "..c...c...c...c."  "..c.c.....c.c..."
+perc Davul 0.36 0.2 "........9......." "......7.9......."
+
+reverb 0.26
+echo 0.1 3
+trim 0.86

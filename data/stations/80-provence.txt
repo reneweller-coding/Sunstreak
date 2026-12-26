@@ -1,0 +1,33 @@
+# Provence and the south of France: filter house with a walking disco bass, and the one-hand pipe with its tabor.
+
+station PROVENCE | LAVENDER FILTER | EUROPE
+tempo 118 124
+metre 4 16
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "2m7 7 0M7 9m7"
+chords "0M7 4m7 5M7 7"
+chords "5M7 4m7 2m7 7"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare CLAP 0.9 "....9.......9..." "....9.......9..3"
+hat 0.8 "7.8.7.8.7.8.7.8." "5.855.855.855.85"
+openhat 0.5 "..6...6...6...6."
+crash 0.8
+bass OCTAVE 1.31 36 "r.o...o.r.o..fo." "r..or..or.f.o.t."
+stab FILTER 1.0 60 "x.x-..x-x.x-..x." "x-..x-..x-..x.x."
+pad SAW 0.4 55
+synth BRASS 1.03 72
+pump 0.65
+drive 0.3
+
+lead GALOUBET 76 0.19 0.3 1.0
+motif "x.xxx-x.x.xxx-.."
+motif "xx.xx.x.x---...."
+motif "x.x.x.xxx.x.x-.."
+hook "x.x.x..x.x......"
+perc Tabor 0.21 -0.25 "9..5.59.9..5.59." "9..6..9.9..6.665"
+
+reverb 0.24
+echo 0.14 3
+trim 1.05
