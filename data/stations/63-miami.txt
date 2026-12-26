@@ -1,0 +1,35 @@
+# Biscayne Bass: Miami bass. A long 808 kick and the bass gliding under it in the old electro syncope, snaps, zaps,
+# cowbell, a square lead and the steel drum.
+
+station MIAMI | BISCAYNE BASS | AMERICA
+tempo 124 132
+metre 4 16
+order BREAKS
+scale "0 2 3 5 7 8 10"
+chords "0m 10 0m 8"
+chords "0m 0m 8 10"
+chords "0m 5m 10 10"
+
+kick EIGHT 1.0 "9.....9...9....." "9.....9...9..9.."
+snare SNAP 1.0 "....9.......9..." "....9.......9..."
+hat 0.8 "8.448.448.448.44" "84448444844484TT"
+openhat 0.4 "......5.......5."
+crash 0.8
+bass EIGHT 1.0 36 "r-....r...r-..~o" "r-....r...f-.f~r"
+arp TRACKER 0.80 60 "0..0..0...0.0..." "0...0.0...0..0.."
+pad SAW 0.80 52
+synth SQUARE 1.0 72
+pump 0.15
+drive 0.35
+
+lead STEELPAN 72 0.38
+motif "x..x..x.x.x.x-.."
+motif "x.x..xx.x..x..x."
+motif "xx..x..x..x.x..."
+hook "x..x..x...x....."
+perc Cowbell 0.50 0.4 "..5..5....5..5.." "..5.5..5..5.5..."
+perc Zap 0.43 -0.45 "..............................6.....................6.....6.6..."
+
+reverb 0.22
+echo 0.20 3
+trim 0.98

@@ -1,0 +1,39 @@
+# Swahili Tide: a gently swung house beat, a hollow bass in the coast's three-three-two, PWM, the plucked table zither, a
+# section of fiddles that answers it, and small drums.
+
+station TAARAB | SWAHILI TIDE | AFRICA
+tempo 118 124
+metre 4 16
+swing 0.12
+order SONG
+scale "0 1 4 5 7 8 10"
+chords "0 5m 1 0"
+chords "0 10m 5m 0"
+chords "5m 5m 0 0"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare RIM 0.9 "...7..7....7..7." "...7..7...7.7..."
+hat 0.8 "..7...7...7...7." "4.744.744.744.74"
+openhat 0.35 "..............6."
+crash 0.7
+bass FM 1.0 36 "r..r..o.r..r..f." "r..r..o...r.f.o."
+arp PULSE 0.45 60 "0.2.3.2.0.2.4.2." "3.2.1.0.1.2.3.4."
+pad PWM 0.7 52
+synth SQUARE 0.83 72
+pump 0.35
+drive 0.2
+
+lead FIDDLE 60 0.34 0.5 1.0
+motif "x-----x-x-x-x---"
+motif "x---x-x---x.x.x."
+motif "x-x-x---x-----.."
+hook "x---x-x-x---...."
+second FIDDLE ANSWER 0.3
+comp QANUN 72 0.45 -0.3 "0.12.0.2..23.1.." "0123.21...4.3210"
+perc CongaHigh 0.35 0.4 "..5..5.6..5..566"
+perc CongaLow 0.4 -0.35 "9.....5.....5..." 
+perc Shaker 0.25 0.15 "5254525452545254"
+
+reverb 0.28
+echo 0.16 3
+trim 0.89

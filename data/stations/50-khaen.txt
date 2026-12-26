@@ -1,0 +1,37 @@
+# Khaen Electric: electro funk up the river. A square bass that jumps and answers the kick, the mouth organ's reed chords
+# on the off-beats, small cymbals keeping time.
+
+station KHAEN | KHAEN ELECTRIC | ASIA
+tempo 110 120
+metre 4 16
+swing 0.08
+order CLUB
+scale "0 3 5 7 10"
+chords "0m 0m 10s 3"
+chords "0m7 3 5s 0m"
+chords "0m 5s 0m 10s"
+
+kick EIGHTIES 1.53 "9.....9...9....." "9..9......9..9.."
+snare CLAP 1.38 "....9.......9..." "....9.......9.4."
+hat 0.8 "7.4.7.4.7.4.7.4." "7444744474447444"
+openhat 0.4 "..5.......5....."
+crash 0.7
+bass SQUARE 0.81 36 "r.ro..r.t.r...fo" "r..or.r...f.r.o."
+arp PULSE 0.5 60 "0.2.1.2.3.2.1.2." "3.1.2.0.3.1.4.2."
+pad ORGAN 0.45 55
+synth SQUARE 0.94 72
+pump 0.3
+drive 0.3
+
+lead KHAEN 72 0.35
+motif "x.x.xxx.x.x.x-x-"
+motif "xx.x.xx.x---x.x."
+motif "x-x.x.xxx-x.x..."
+hook "x..x..x.x.x....."
+comp KHAEN 60 0.18 -0.3 "..x...x...x...x." "..x..x....x..xx."
+perc Ching 0.3 0.45 "5...7...5...7..."
+perc CongaHigh 0.3 -0.45 "...4..5....4..5."
+
+reverb 0.26
+echo 0.16 3
+trim 0.93

@@ -1,0 +1,37 @@
+# Chacarera Circuit: triplets, six against three. A house beat in twelve, an octave bass that pushes on the second and
+# third beats' triplets, the bombo's skin and rim, strummed guitar, fiddle.
+
+station CHACARERA | CHACARERA CIRCUIT | AMERICA
+tempo 112 120
+metre 3 12
+order CLUB
+scale "0 2 3 5 7 8 11"
+chords "0m 8 7 0m"
+chords "8 5m 7 0m"
+chords "0m 0m 7 7"
+
+kick HOUSE 1.0 "9..9..9..9.."
+snare RIM 0.8 "...8.....8.." "...8.....8.8"
+hat 0.8 "745745745745" "754754754754"
+openhat 0.3 "...........6"
+crash 0.7
+bass OCTAVE 1.55 36 "..r.o...r.o." "r.f.o.r.f.o."
+arp PULSE 0.5 60 "012321012321" "0.21.30.21.3"
+pad STRINGS 0.6 52
+synth SQUARE 0.94 72
+pump 0.4
+drive 0.2
+
+lead FIDDLE 72 0.30 0.3 1.0
+motif "x.xx.xx-xx-."
+motif "xxxx-xx.xx-."
+motif "x-xx-xxxxx-."
+hook "x.xx.x..x--."
+comp NYLON 60 0.34 -0.3 "D.dU.UD.dU.U" "D.xUd.D.xUdU"
+strum 0.012
+perc Bombo 0.24 -0.2 "..79.9..79.9" "..79.9..7999"
+perc BomboRim 0.16 0.25 "8..8.....8.." "8.88....8.8."
+
+reverb 0.24
+echo 0.12 2
+trim 0.97

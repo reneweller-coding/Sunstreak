@@ -1,0 +1,35 @@
+# Cimbalom Rush: drum and bass on the plain. A two-step break, a Reese bass that leans into the half step above, and the
+# cimbalom's hammers in running sixteenths, in the scale with two wide steps.
+
+station CIMBALOM | CIMBALOM RUSH | EUROPE
+tempo 168 174
+metre 4 16
+order BREAKS
+scale "0 2 3 6 7 8 11"
+chords "0m 0m 8 7"
+chords "0m 11m 0m 7"
+chords "0m 8 7 0m"
+
+kick BREAK 1.0 "9.........9....." "9.9.......9....."
+snare BREAK 1.0 "....9..3.3..9..." "....9..3.3..9.4."
+hat 0.8 "8.5.8.5.8.5.8.5." "8.548.548.548554"
+ride 0.35 "5.5.5.5.5.5.5.5."
+crash 0.9
+bass REESE 0.78 36 "r---------r--f--" "r-----..r.r---~o"
+arp TRACKER 0.4 60 "0.....0...0....." 
+pad STRINGS 0.6 55
+synth SUPER 1.22 72
+pump 0.2
+drive 0.35
+
+lead CIMBALOM 60 0.49
+motif "xxx.xxx.x.x.xxx-"
+motif "x-xxx-xxx---xx.."
+motif "x..x..x.xxxxx---"
+hook "x---x---x-x....."
+comp CIMBALOM 60 0.25 0.3 "0121012412546542" "0.012.124.245.56"
+perc Shaker 0.48 -0.3 "4264426442644264"
+
+reverb 0.24
+echo 0.14 3
+trim 1.18

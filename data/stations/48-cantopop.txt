@@ -1,0 +1,36 @@
+# Harbour Neon: synth pop under the signs. A dry eighties beat, the hollow FM bass, a pulse arpeggio that skips, and
+# the hammered dulcimer in five tones over major chords.
+
+station CANTOPOP | HARBOUR NEON | ASIA
+tempo 112 120
+metre 4 16
+order SONG
+scale "0 2 4 7 9"
+chords "0 9m 2s 7s"
+chords "0 7s 9m 9m"
+chords "2s 7s 0 0"
+
+kick EIGHTIES 1.0 "9.....9.9......." "9.....9.9.....9."
+snare SNAP 1.0 "....9.......9..." "....9.......9..."
+hat 0.8 "7.5.7.557.5.7.5."  "7557755775577557"
+openhat 0.4 "..5..........5.."
+crash 0.8
+bass FM 1.0 36 "r..r..r.o.....r." "r..r..o.f...r.o."
+arp PULSE 0.6 60 "0..1..2.3..2..1." "0.13.20.4.31.20."
+pad SAW 0.55 55
+stab HOUSEPIANO 0.6 60 "......x-......x-" "..x-...x-......."
+synth SQUARE 0.85 72
+pump 0.3
+drive 0.2
+
+lead YANGQIN 72 0.55
+motif "x.x.x-x.x-..x---"
+motif "xxx.x.x.x---x-.."
+motif "x--x.x.x--x.x-.."
+hook "x.x..x..x---...."
+comp YANGQIN 60 0.40 -0.35 "0.0.2.2.4.4.2.2." "4.2.0.2.4.5.6.5."
+perc Block 0.2 0.45 "..........5...5."
+
+reverb 0.28
+echo 0.20 3
+trim 1.01

@@ -1,0 +1,36 @@
+# Morro Baile: the tamborzao, its deep strokes crowding into the second half of the bar, a gliding 808, brass stabs, the
+# agogo and a squeaking friction drum.
+
+station BAILE | MORRO BAILE | AMERICA
+tempo 128 132
+metre 4 16
+order CLUB
+scale "0 1 3 5 7 8 10"
+chords "0m 0m 1 0m"
+chords "0m 1 0m 10m"
+chords "0m 0m 8 1"
+
+kick EIGHT 0.83 "9..9..9...9.9..." "9..9..9...9.9.9."
+snare CLAP 0.75 "....9.......9..." "....9.......9..."
+hat 0.7 "6.456.456.456.45" "6445644564456445"
+openhat 0.3 "..5.......5....."
+crash 0.8
+bass EIGHT 1.23 36 "r..r..r-..o.f..." "r..r..r-..~o.r.."
+arp SQUELCH 0.25 60 "0.0.1.0.0.0.2.0." "0.0.0.1.0.2.0.3."
+pad PWM 0.25 55
+stab BRASS 0.53 60 "x-.x....x.x....." "......x-.x-..x.."
+synth WHISTLE 0.6 72
+pump 0.3
+drive 0.4
+
+motif "x..x..x-x.x....."
+motif "x.x..x..x.x..x.."
+motif "xx..xx..x---...."
+hook "x..x..x.x.x....."
+perc AgogoHigh 0.3 0.45 "7..7....7.7..7.."
+perc AgogoLow 0.3 0.35 "..7..77....7...7"
+perc Cuica 0.4 -0.45 "..........5.6..........5....5.6."
+
+reverb 0.22
+echo 0.14 3
+trim 1.07
