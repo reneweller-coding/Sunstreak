@@ -19,6 +19,7 @@
 #include <fstream>
 #include <string>
 
+/// @cond
 #ifdef _WIN32
 // (declared by hand: windows.h and raylib.h name some functions alike)
 extern "C" __declspec( dllimport ) void *__stdcall GetCurrentThread();
@@ -26,6 +27,7 @@ extern "C" __declspec( dllimport ) int __stdcall GetThreadTimes( void *thread, u
                                                                  unsigned long long *ended, unsigned long long *kernel,
                                                                  unsigned long long *user );
 #endif
+/// @endcond
 
 namespace
 {

@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <memory>
 
 namespace sunstreak
@@ -288,6 +289,11 @@ void RegionBand::strikeLane( int lane, float vel, bool open )
     for ( float &ph : h.m_ph ) ph = 0.0f;
 }
 
+float RegionBand::droneHz() const
+{
+    return mtof( 45.0f + std::fmod( static_cast<float>( m_key ) + 3.0f + 24.0f, 12.0f ) );   // the key's root from A2 up
+}
+
 float RegionBand::folded( int root ) const
 {
     const int x = ( ( m_key + root ) % 12 + 12 ) % 12;
@@ -489,7 +495,7 @@ void RegionBand::start( uint64_t seed, int index )
     m_barSteps = st.m_bar[m_variant];
     m_bpm = std::round( r.range( st.m_bpmMin, st.m_bpmMax ) );
     m_stepLen = static_cast<double>( SampleRate ) * 60.0 / static_cast<double>( m_bpm ) / st.m_stepsPerBeat;
-    m_key = r.rangeInt( st.m_keyLo, st.m_keyHi );
+    m_key = m_keyHome = r.rangeInt( st.m_keyLo, st.m_keyHi );
     m_scale = r.rangeInt( 0, static_cast<int>( st.m_scales.size() ) - 1 );
     m_prog = r.rangeInt( 0, static_cast<int>( st.m_progs.size() ) - 1 );
     const std::vector<float> &scale = st.m_scales[static_cast<size_t>( m_scale )];
@@ -519,7 +525,7 @@ void RegionBand::start( uint64_t seed, int index )
     composeHook( r, m_melody[2] );
     for ( Roll &roll : m_rolls ) roll = Roll{};
     for ( Roll &roll : m_drumRolls ) roll = Roll{};
-    m_droneHz = mtof( 45.0f + std::fmod( static_cast<float>( m_key ) + 3.0f + 24.0f, 12.0f ) );   // the key's root from A2 up
+    m_droneHz = droneHz();
     m_human = Rng( seed + 7 );
     m_kit.start( st, static_cast<uint32_t>( seed * 2246822519u + 5 ) );
     for ( int i = 0; i < 6; ++i )
@@ -885,6 +891,15 @@ void RegionBand::onStep()
     {
         const bool classic = st.m_order == OrderE::CLASSIC;
         m_lastBar = barIn == sec.m_bars - 1 ? 1 : 0;
+        // The key change of the last drop; the next round comes back home.
+        bool dropped = false;
+        for ( int k = 0; k <= i; ++k ) dropped = dropped || std::strcmp( m_sections[static_cast<size_t>( k )].m_name, "DROP" ) == 0;
+        if ( const int key = m_keyHome + ( dropped ? st.m_lift : 0 ); key != m_key )
+        {
+            m_key = key;
+            m_droneHz = droneHz();
+            if ( m_log ) *m_log += "lift " + std::to_string( key - m_keyHome ) + "\n";
+        }
         const auto &prog = st.m_progs[static_cast<size_t>( m_prog )];
         m_chord = static_cast<int>( ( ( classic ? barNumber : barIn ) / st.m_barsPerChord ) % static_cast<long>( prog.size() ) );
         if ( m_log )

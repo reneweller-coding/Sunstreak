@@ -291,6 +291,7 @@ struct StationDef
     float       m_swing = 0.0f;             ///< the off steps' delay
     int         m_keyLo = -5;               ///< lowest transposition
     int         m_keyHi = 6;                ///< highest
+    int         m_lift = 0;                 ///< semitones the key goes up from the last drop on
     OrderE      m_order = OrderE::CLUB;     ///< the order of its parts
     MotorE      m_motor = MotorE::NONE;     ///< the line that never stops (found when the station is read)
     bool        m_classicTune = false;      ///< tunes from rhythms as the old stations write them

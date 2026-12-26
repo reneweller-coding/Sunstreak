@@ -85,6 +85,7 @@ THE ELECTRONIC CORE            all optional; a level of 1 sits where the mix wan
   stab  TYPE level midi "p"    RAVE, HOUSEPIANO, BRASS, ORGAN, FILTER (French house); x a chord, X harder, - hold
   synth TYPE level midi        SUPER, SQUARE (glides), SYNC, WHISTLE, BRASS: the electronic lead; it shares the tune with
                                the local lead
+  lift 0..4      the key goes up so many semitones with the last drop, and home again with the next round
   pump 0..1      side chain: bass, arp, pad and stabs step back for the bass drum
   crush 0..1     8-bit colour on arpeggio and hats
   drive 0..1     soft saturation of the sum

@@ -22,6 +22,7 @@ stab BRASS 0.65 60 "x..x..x...x.x-.." "x.x...x..x..x-x-"
 synth SUPER 1.7 72
 pump 0.45
 drive 0.35
+lift 2
 
 lead SYNTH 72 0.30
 motif "x.x.x-x.x.x-x---"

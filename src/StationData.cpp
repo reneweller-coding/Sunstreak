@@ -683,6 +683,7 @@ struct Parser
             return no( "six lanes are all there are" );
         }
         if ( k == "drone" ) return one( 0.0f, 4.0f, m_s.m_droneLevel );
+        if ( k == "lift" ) return n == 2 && whole( w[1], 0, 4, m_s.m_lift ) ? true : no( "lift semitones" );
         if ( k == "pump" ) return one( 0.0f, 1.0f, m_s.m_pump );
         if ( k == "crush" ) return one( 0.0f, 1.0f, m_s.m_crush );
         if ( k == "drive" ) return one( 0.0f, 1.0f, m_s.m_drive );

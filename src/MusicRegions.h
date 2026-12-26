@@ -268,6 +268,12 @@ private:
     float tonic( int midi ) const;
 
     /**
+     * @brief Where the drone lies in the present key.
+     * @return Hz
+     */
+    float droneHz() const;
+
+    /**
      * @brief A chord's root against the key, folded so that the parts stay in their register.
      * @param[in] root
      * @return it
@@ -347,6 +353,7 @@ private:
     long               m_step = -1;         ///< steps since the start
     long               m_samples = 0;       ///< samples since the start
     int                m_key = 0;           ///< transposition
+    int                m_keyHome = 0;       ///< the same without the lift of the last drop
     int                m_scale = 0;         ///< which of the station's scales
     std::array<float, 7> m_scaleSteps{};    ///< its semitones
     int                m_scaleN = 1;        ///< and how many there are

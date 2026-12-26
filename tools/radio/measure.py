@@ -111,13 +111,17 @@ def basics(path):
 
 
 def read_log(path):
-    info = dict(bars=[], notes=[], scale=[])
+    info = dict(bars=[], notes=[], scale=[], lifts=[])
+    lift = 0.0
     for line in open(path):
         w = line.split()
         if not w:
             continue
         if w[0] == "bar":
             info["bars"].append((float(w[1]), w[2], [int(v) for v in w[3:]]))
+            info["lifts"].append(lift)
+        elif w[0] == "lift":   # the key change of the last drop
+            lift = float(w[1])
         elif w[0] == "note":
             info["notes"].append((float(w[1]), float(w[2]), w[3], float(w[4])))
         elif w[0] == "scale":
@@ -181,7 +185,7 @@ def harmony(info):
             d = abs(a - b) % 12
             return min(d, 12 - d) <= width
 
-        in_scale = any(near(pc, s, 0.06) for s in info["scale"])
+        in_scale = any(near(pc, s + info["lifts"][i], 0.06) for s in info["scale"])
         in_chord = any(near(pc, c, 0.06) for c in chord)
         if not in_scale and not in_chord:
             outside[part] = outside.get(part, 0) + 1
