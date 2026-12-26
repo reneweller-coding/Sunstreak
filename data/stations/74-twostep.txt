@@ -1,0 +1,35 @@
+# Night Bus: two-step garage. The bass drum skips the third beat, snares on two and four with ghosts, shuffled
+# hats, a wobbling sub, chopped organ, a choir far off.
+
+station TWOSTEP | NIGHT BUS | GENRE
+tempo 130 136
+metre 4 16
+swing 0.28
+order BREAKS
+scale "0 2 3 5 7 9 10"
+chords "0m7 5 0m7 5"
+chords "0m7 10 3M7 5"
+chords "3M7 5 7m7 0m7"
+
+kick NINE 1.29 "9.........9....." "9......7..9....."
+snare SNAP 1.29 "....9.......9..." "....9..3.3..9..3"
+hat 0.8 "4.7444744.744474" "4.744.744.7444.4"
+openhat 0.4 "..6.......6....."
+crash 0.6
+bass REESE 1.41 36 "r.....r~o....f~." "..r..r~-.....tf."
+arp PLUCK 0.20 72 "......2.......3." "..1.....2......."
+pad CHOIR 0.33 55
+stab ORGAN 0.41 60 "x..x..x....x.x.." "..x..x.x..x...x."
+synth WHISTLE 0.7 72
+pump 0.30
+drive 0.20
+
+motif "x..x..x-..x.x..."
+motif "..x.x..x.x-....."
+motif "x.x..x..x--....."
+hook "..x..x..x.x-...."
+perc Rim 0.25 0.4 ".......6......6." "...5......5....."
+
+reverb 0.26
+echo 0.20 3
+trim 0.98

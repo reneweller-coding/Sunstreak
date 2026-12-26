@@ -1,0 +1,36 @@
+# New Beat Brussels: slow heavy house, a square bass that plods and snaps, a choir stab like an old sampler, eight
+# bit on top.
+
+station NEWBEAT | NEW BEAT BRUSSELS | GENRE
+tempo 110 116
+metre 4 16
+order CLUB
+scale "0 1 3 5 7 8 10"
+chords "0m 0m 1 0m"
+chords "0m 10m 8 0m"
+chords "0m 3 1 0m"
+
+kick HARD 0.72 "9...9...9...9..."
+snare GATED 0.72 "....9.......9..." "....9.......9.7."
+hat 0.6 "..6...6...6...6." "4464446444644464"
+openhat 0.5 "..6...6...6...6."
+tom 0.6 "............................7.6." "..............................75"
+crash 0.8
+bass SQUARE 1.0 36 "r.r...o.r.r.o..r" "r.r..ro.r...f.o."
+arp TRACKER 0.6 60 "0.......0.0....." "........0.0.0..."
+pad CHOIR 0.6 48
+stab RAVE 1.0 55 "x.....x.....x..." "..x-......x...x."
+synth SYNC 1.40 72
+pump 0.45
+crush 0.45
+drive 0.40
+
+motif "x...x..x..x....."
+motif "x..x....x.x....."
+motif "..x...x...x..x.."
+hook "x...x...x..x..x."
+perc Cowbell 0.20 0.4 "..........6....." "..6.......6..6.."
+
+reverb 0.28
+echo 0.18 3
+trim 0.82

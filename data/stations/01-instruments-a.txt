@@ -1,0 +1,4 @@
+# Instruments of the genre stations: a clarinet, a muted trumpet, an electric piano.
+inst A_CLARINET    SAXO       0.65  1500.0  30.0    0.06   0.0
+inst A_MUTED       BRASS      0.55  2900.0  18.0    0.001  0.0
+inst A_EPIANO      PIANO      0.60  1800.0  2.6     0.0    0.0

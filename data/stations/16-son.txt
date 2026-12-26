@@ -1,27 +1,36 @@
-# Cuban son and salsa: the son clave over two bars, the bass ahead of the beat (tumbao), piano montuno, tres,
-# conga and bell, two trumpets.
+# Son y Clave: latin house. The bass is a tumbao that comes before the beat, the house piano plays a montuno,
+# a trumpet, congas and the son clave (three, then two).
 
 station SON | SON Y CLAVE | AMERICA
-tempo 172 192
+tempo 118 126
 metre 4 16
-order CLASSIC
-tune CLASSIC
+order BREAKS
 scale "0 2 3 5 7 9 10"
-scale "0 2 4 5 7 9 11"
 chords "0m 5 7 5"
-chords "0m 7 7 0m"
-chords "0 5 7 5"
-lead TRUMPET 67 0.085 0.15 1.0
-second TRUMPET THIRDS 0.055
-rhythm "x..x..x...x.x..." "..x.x..x..x-...." "x.x.x..x..x-----"
-comp PIANO 64 0.075 -0.3 "0.4.12.4.12.4.12.12.4.1.2.4.1.2." "x.0.4.1.0.2.4.0..2.4.1.0.2.4.1.."
-comp2 TRES 67 0.065 0.4 "2..1..0...2.1..." "0.2..1.2..0.2..."
-acousticbass UPRIGHT 0.34 "......F-----n---" "r.....F-----n---"
-perc CongaLow 0.24 -0.15 "..............88" "......3.......88"
-perc CongaHigh 0.16 -0.25 "3.3.833.3.3.83.." "3.3.83..3.3.83.."
-perc Clave 0.13 0.5 "9.....9.....9.......9...9......." "9.....9.......9.....9...9......."
-perc Cowbell 0.09 0.3 "9...5.5.9...5.5." "9.5.6.559.5.6.55"
-perc Shaker 0.09 0.6 "7.557.557.557.55" "7555755575557555"
-reverb 0.2
-echo 0.05 3
-trim 2.66
+chords "0m7 5 0m7 5"
+chords "0m 10 5 7m"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare RIM 0.7 "....8.......8..." "....8.......8..5"
+hat 0.6 "7.557.557.557.55" "7555755575557555"
+openhat 0.4 "..6.......6....."
+crash 0.8
+bass FM 1.0 36 "...r..f....r..f-" "...r..o-...f..r-"
+pad PWM 0.46 48
+stab HOUSEPIANO 0.76 60 "x.x..x.x..x..x.x" ".x..x.x..x..x.x."
+synth BRASS 1.11 72
+pump 0.40
+drive 0.20
+
+lead TRUMPET 67 0.34 0.15 1.0
+motif "x..x..x...x.x..."
+motif "..x.x..x..x-...."
+motif "x.x.x..x..x-...."
+hook "x..x..x...x.x..."
+perc CongaHigh 0.40 -0.3 "..3...88..3...88" "..3..3.8..3...88"
+perc Clave 0.35 0.45 "9.....9.....9.......9...9......." "9.....9.....9.......9...9......."
+perc Cowbell 0.22 0.3 "8...5.5.8...5.5." "8.5.5.558.5.5.55"
+
+reverb 0.20
+echo 0.08 3
+trim 0.95

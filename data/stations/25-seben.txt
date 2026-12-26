@@ -1,23 +1,37 @@
-# Congolese rumba and soukous: two clean guitars that interlock, a bouncing bass, the kick on every beat.
+# Seben Soukous: bright house, a bouncing octave bass, house piano, two clean guitars that interlock as the
+# arpeggio, the conga.
 
 station SOUKOUS | SEBEN SOUKOUS | AFRICA
-tempo 126 142
+tempo 126 134
 metre 4 16
-order CLASSIC
-tune CLASSIC
+order BREAKS
 scale "0 2 4 5 7 9 11"
 chords "0 5 7 5"
-chords "0 0 7 7 5 5 7 7"
-lead CLEAN 72 0.10 0.25 2.0
-second SAX ANSWER 0.08
-rhythm "x.xx.xx.x.xx.xx." "xx.xx.x.xx.xx.x." "x.x.xx.xx-------"
-comp CLEAN 60 0.095 -0.5 "1.24.1.24.24.1.2" "0.42.40.42.40.42"
-comp2 CLEAN 67 0.070 0.5 ".0..2..1.0..2.1." "..2.0..2..1.0..2"
-acousticbass UPRIGHT 0.32 "r..f..o.r..f..F." "r.....F.o..F..t."
-perc Kick 0.32 0.0 "9...9...9...9..." "9...9...9...9..."
-perc Rim 0.15 0.15 "...7..7...7.7..." "..7..7..7..7..7."
-perc Shaker 0.10 0.4 "7575757575757575" "7.557.557.557.55"
-perc CongaLow 0.13 -0.25 "..5...55..5...55" "......5.......55"
+chords "0 0 5 7"
+chords "5 7 0 9m"
+
+kick HOUSE 0.78 "9...9...9...9..."
+snare RIM 0.62 "...7..7...7.7..." "..7..7..7..7..7."
+hat 0.7 "7575757575757575" "7.557.557.557.55"
+openhat 0.4 "..6...6...6...6."
+crash 0.8
+bass OCTAVE 1.0 36 "r..f..o.r..f..t." "r..r..o.f..o.ft."
+pad SAW 0.67 55
+stab HOUSEPIANO 0.81 60 "x.......x..x...." "........x..x..x."
+synth SUPER 1.25 72
+pump 0.45
+drive 0.15
+
+lead CLEAN 72 0.55 0.25 2.0
+second SAX ANSWER 0.30
+motif "x.xx.xx.x.xx...."
+motif "xx.xx.x.xx.x...."
+motif "x.x.xx.xx---...."
+hook "x..x.xx.x..x...."
+comp CLEAN 60 0.35 -0.5 "1.24.1.24.24.1.2" "0.42.40.42.40.42"
+comp2 CLEAN 67 0.22 0.5 ".0..2..1.0..2.1." "..2.0..2..1.0..2"
+perc CongaLow 0.32 -0.2 "..5...55..5...55" "......5.......55"
+
 reverb 0.22
 echo 0.12 3
-trim 1.93
+trim 1.28

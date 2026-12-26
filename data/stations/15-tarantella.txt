@@ -1,23 +1,35 @@
-# Tarantella: six eighths to two beats, mandolins with tremolo in thirds, tambourine and castanets.
+# Tarantella Sole: house in triplets, the bass leaping octaves, a thin pulse running in threes, the mandolin's
+# tremolo, the tambourine.
 
 station TARANTELLA | TARANTELLA SOLE | EUROPE
-tempo 132 152
-metre 6 12
-order CLASSIC
-tune CLASSIC
+tempo 128 136
+metre 3 12
+order CLUB
 scale "0 2 3 5 7 8 11"
-scale "0 2 4 5 7 9 11"
-chords "0m 0m 7 7 7 7 0m 0m"
+chords "0m 0m 7 7"
 chords "0m 5m 7 0m"
-lead MANDOLIN 69 0.13
-second MANDOLIN THIRDS 0.075
-rhythm "x.x.x.x.x.x." "x---x.x---x." "x.x.x.x-----"
-comp NYLON 55 0.090 -0.35 "..x.x...x.x." "..D.U...D.U."
-comp2 ACCORDION 57 0.028 0.4 "x.......c..." "x...c.x...c."
-acousticbass UPRIGHT 0.30 "r.....f....." "r.....f...F."
-perc FrameDrum 0.28 0.0 "9.....8....." "9...4.8...4."
-perc Jingles 0.17 0.3 "9.5.6.8.5.6." "946486946486"
-perc Clave 0.09 -0.5 "....5.....5." "..5.5...5.55"
-reverb 0.28
-echo 0.08 3
-trim 2.44
+chords "8 7 0m 0m"
+
+kick HOUSE 1.0 "9..9..9..9.."
+snare CLAP 0.8 "...9.....9.." "...9.....9.5"
+hat 0.6 "6.46.46.46.4" "646646646646"
+openhat 0.4 "..6........."
+crash 0.8
+bass OCTAVE 1.0 36 "r.or.or.of.o" "r.oo.or.ofro"
+arp PULSE 0.53 60 "012123234321" "036036147258"
+pad STRINGS 0.53 55
+stab FILTER 0.53 60 "..x..x......" "........x.x."
+synth BRASS 0.8 72
+pump 0.45
+drive 0.20
+
+lead MANDOLIN 69 0.60
+motif "x.xx.xx.xx.."
+motif "x-xx-xx.x..."
+motif "x.xxxxx--..."
+hook "x.xx.xx--..."
+perc Jingles 0.38 0.3 "9.56.89.56.8" "946486946486"
+
+reverb 0.24
+echo 0.10 3
+trim 1.06

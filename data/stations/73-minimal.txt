@@ -1,0 +1,38 @@
+# Spree Minimal: a dry 909, clicks around it, a bass on one note that changes only its place, a single short chord
+# thrown into a long echo.
+
+station MINIMAL | SPREE MINIMAL | GENRE
+tempo 124 128
+metre 4 16
+swing 0.10
+order CLUB
+key -3 3
+scale "0 2 3 5 7 8 10"
+chords "0m 0m 0m 0m"
+chords "0m 0m 5m 0m"
+chords "0m 0m 8 10"
+
+kick NINE 0.80 "9...9...9...9..."
+snare SNAP 0.48 "....7.......7..." "....7.......7..4"
+hat 0.8 "3.7.3.7.3.7.3.7." "3.7.337.3.7.3.73"
+openhat 0.2 "..........5....."
+crash 0.4
+bass SQUARE 1.0 36 "..r..r....r...r." "..r...r..r..r.r."
+arp PLUCK 0.5 60 "0.....0.....0..." "...0......0....."
+pad PWM 0.5 48
+stab FILTER 1.0 60 "...x............" "..........x....."
+synth SQUARE 0.76 72
+pump 0.50
+drive 0.15
+
+motif "x.....x...x....."
+motif "..x.....x....x.."
+motif "x..x.....x......"
+hook "x.....x..x......"
+perc Block 0.28 0.5 ".......5.....4.." "...4.......5...3"
+perc Switch 0.25 -0.5 ".3.....3...3...." "..........3..3.3"
+perc Shaker 0.20 0.2 "3535353535353535"
+
+reverb 0.22
+echo 0.55 3
+trim 1.21

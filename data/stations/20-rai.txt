@@ -1,24 +1,36 @@
-# Rai: derbouka and drum machine, a synthesiser that bends its notes over pads and a synth bass.
+# Rai Corniche: the long 808, a square bass, a choir pad, a synthesiser that bends in quarter tones, the reed flute
+# and the derbouka.
 
 station RAI | RAI CORNICHE | AFRICA
-tempo 96 110
+tempo 108 112
 metre 4 16
-order CLASSIC
-tune CLASSIC
-scale "0 1 4 5 7 8 10"
-scale "0 2 3 5 7 8 10"
-chords "0 0 10m 0"
-chords "0m 10 8 10"
-lead SYNTH 67 0.10 0.45 2.0
-second KAVAL ANSWER 0.09
-rhythm "x-xxx-..x-x.x-.." "..xxx.xxx---...." "x.x.xxx.x-------"
-comp ORGAN 55 0.024 -0.35 "x.....x.....x..." "..x...x...x...x."
-comp2 NYLON 62 0.070 0.4 "0.2.1.2.0.2.4.2." "0..1..2.0..1..2."
-acousticbass SYNBASS 0.26 "r..r..r.r..r..o." "r.....r.r.F...r."
-perc Kick 0.36 0.0 "9......6..9....." "9.....6.9......."
-perc Palmas 0.24 0.1 "....8.......8..." "....8.......8..5"
-perc TombakRim 0.16 -0.35 "..55..5...55.555" "...5.55....5.55."
-perc TombakLow 0.22 -0.2 "9.....7.9..7...." "9..7......7....."
-reverb 0.3
-echo 0.25 3
-trim 2.29
+order SLOW
+scale "0 1.5 3 5 7 8 10"
+chords "0p 0p 10p 0p"
+chords "0p 8 10p 0p"
+chords "0p 5p 3 0p"
+
+kick EIGHT 1.64 "9......7..9....." "9.....7...9..6.."
+snare CLAP 1.48 "....9.......9..." "....9.......9..6"
+hat 0.7 "7474747474747474" "74747474747474T4"
+openhat 0.3 "..............6."
+crash 0.7
+bass SQUARE 1.30 36 "r..r..r.o..r..r." "r..r..o.r..f.ro."
+arp PULSE 0.18 60 "0...1...0...1..." "..1...2...1...2."
+pad CHOIR 0.41 55
+synth SQUARE 1.0 72
+pump 0.35
+drive 0.25
+
+lead KAVAL 67 0.27 0.4 2.0
+leadonly THEME BREAKDOWN DROP
+motif "x-xxx-..x-x.x-.."
+motif "..xxx.xxx---...."
+motif "x.x.xxx.x---...."
+hook "x--x.xx-..x.x-.."
+perc TombakLow 0.45 -0.2 "9..9....9...9..." "9..9..7.9...9..."
+perc TombakRim 0.32 0.3 "..5...55..5.5.55" "..55..55..5.5555"
+
+reverb 0.30
+echo 0.24 3
+trim 0.69

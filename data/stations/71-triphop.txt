@@ -1,0 +1,38 @@
+# Harbourside Dusk: trip hop. A dusty slow break whose bass drum stumbles, a round sub, the electric piano, strings,
+# crackle, hats in running sixteenths and a lonely muted trumpet.
+
+station TRIPHOP | HARBOURSIDE DUSK | GENRE
+tempo 92 96
+metre 4 16
+swing 0.16
+order SLOW
+scale "0 2 3 5 7 8 10"
+chords "0m7 8M7 0m7 7m7"
+chords "0m7 5m7 8M7 7m7"
+chords "8M7 7m7 0m7 0m7"
+
+kick BREAK 1.45 "9.....6...95...." "9......9..9..4.."
+snare BREAK 1.30 "....9.......9..." "....9..3....9.4."
+hat 0.8 "7354735473547354" "73547354735473T4"
+openhat 0.3 "..............5."
+crash 0.4
+bass SUB 1.0 36 "r-----..f.r...t-" "r---..r...f-o-.."
+arp TRACKER 0.19 60 "0...........0..." "..0.......0....."
+pad STRINGS 0.65 55
+stab HOUSEPIANO 0.39 60 "x-----......x-.." "......x---......"
+synth SQUARE 0.78 72
+pump 0.20
+crush 0.15
+vinyl 0.35
+drive 0.20
+
+lead A_MUTED 62 0.35 0.3 -1.0
+motif "x-----x-x-------"
+motif "....x.x---x-----"
+motif "x---x-..x-----.."
+hook "x-----x..x-----."
+comp A_EPIANO 60 0.30 -0.25 "0.......2..1...." "1......2...4...."
+
+reverb 0.34
+echo 0.30 3
+trim 0.93

@@ -1,22 +1,35 @@
-# Hawaiian slack key: a thumb that alternates, fingers above, a steel guitar that slides; a gourd drum softly.
+# Slack Key Shore: soft synthwave in an easy swing, a sub with its octave above, a saw pad, the slack-key guitar's
+# alternating thumb and the steel guitar's glides.
 
 station SLACKKEY | SLACK KEY SHORE | OCEANIA
-tempo 78 92
+tempo 108 110
 metre 4 16
 swing 0.14
-order CLASSIC
-tune CLASSIC
+order SLOW
 scale "0 2 4 5 7 9 11"
 chords "0 5 7 0"
-chords "0 0 5 5 7 7 0 0"
-lead SLACK 67 0.15 0.3 2.0
-second HAWAII_STEEL ANSWER 0.11
-rhythm "x..xx.x.x-..x.x." "..x.x.x.x--.x.x-" "x.x.x--.x-------"
-comp SLACK 55 0.11 -0.3 "..2...4.1.2...5." "..1.4...2...1.4."
-comp2 NYLON 62 0.040 0.4 "....D.U.....D.U." "..D.U.DU..D.U.DU"
-acousticbass UPRIGHT 0.30 "r...f...r...f..." "r...f...r...F.l."
-perc Gourd 0.18 0.0 "9.....6.9......." "9.......9.....6."
-perc Brush 0.07 0.2 "....6.......6..." "....6..4....6..."
-reverb 0.35
-echo 0.18 3
-trim 3.85
+chords "0M7 9m 5M7 7"
+chords "0 2m 7 0"
+
+kick EIGHTIES 1.43 "9.......9......." "9.......9.9....."
+snare RIM 1.14 "....8.......8..." "....8.......8..."
+hat 0.6 "6.4.6.4.6.4.6.4." "6.446.4.6.446.4."
+crash 0.6
+bass SUB 1.0 36 "r.o.r.o.f.o.r.o." "r.o.r.o.f.o.t.f."
+arp GLASS 0.6 72 "..0...1...2...3." "..3...2...1...2."
+pad SAW 1.0 48
+synth WHISTLE 0.5 72
+pump 0.25
+drive 0.15
+
+lead HAWAII_STEEL 67 0.25 0.5 -2.0
+motif "x---x-x---x---.."
+motif "..x.x.x-x---...."
+motif "x.x-x---x.x-...."
+hook "x--x--x---x-...."
+comp SLACK 55 0.55 -0.3 "0.2.1.4.0.2.1.5." "0.4.2.4.1.4.2.4."
+perc Gourd 0.58 0.2 "......6.9......6" "..........6...6."
+
+reverb 0.34
+echo 0.20 3
+trim 0.94

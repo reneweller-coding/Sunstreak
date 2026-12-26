@@ -1,0 +1,39 @@
+# Hot Club Circuit: electro swing. House under a hard swing, a walking bass doubled by the synth, the strummed
+# guitar on every beat, clarinet and muted trumpet.
+
+station ELECTROSWING | HOT CLUB CIRCUIT | GENRE
+tempo 120 126
+metre 4 16
+swing 0.32
+order CLUB
+scale "0 2 3 5 7 8 11"
+chords "0m 5m 7 0m"
+chords "0m 8 7 7"
+chords "5m 0m 7 0m"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare SNAP 0.9 "....9.......9..." "....9.......9.55"
+hat 0.8 "7.447.447.447.44" "7..47.447..47.44"
+openhat 0.4 "..6.......6....."
+crash 0.7
+bass OCTAVE 0.8 36 "r...t...f...t..." "r...f...o...f..."
+arp PLUCK 0.29 72 "..0...1...2...1." "..2...1...0...1."
+pad ORGAN 0.29 55
+stab BRASS 0.58 60 "..........x.x-.." "......x-........"
+synth BRASS 0.93 72
+pump 0.45
+vinyl 0.20
+drive 0.25
+
+lead A_CLARINET 67 0.55 0.3 -1.0
+second A_MUTED ANSWER 0.40
+motif "x.xx..x.x.x-...."
+motif "..x.xx.xx---...."
+motif "x--x.x..x.xx.x.."
+hook "x.x..x.x..x-...."
+comp STEEL 55 0.40 -0.35 "d...D...d...D..." "d...D...d...D.DU"
+acousticbass UPRIGHT 0.45 "r...t...F...F..." "r...F...o...F..."
+
+reverb 0.22
+echo 0.10 3
+trim 1.19

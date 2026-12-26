@@ -1,0 +1,35 @@
+# Balearic Sunset: a soft bass drum, a warm FM bass, wide saws, the nylon guitar, breaking waves of noise.
+
+station BALEARIC | BALEARIC SUNSET | GENRE
+tempo 108 112
+metre 4 16
+order SLOW
+scale "0 2 4 6 7 9 11"
+chords "0M7 2 0M7 2"
+chords "0M7 9m7 2 7M7"
+chords "4m7 9m7 2 0M7"
+
+kick SOFT 1.0 "9...9...9...9..."
+snare NOISE 0.5 "............6..." "....4.......7..."
+hat 0.6 "4.644.644.644.64" "4464446444644464"
+openhat 0.3 "..5.......5....."
+ride 0.3 "....4.......4..."
+crash 0.9
+bass FM 1.0 36 "r.....r..f..o..." "r.....o.f.....t."
+arp PLUCK 0.48 60 "0.2.4.3.2.4.5.4." "0.1.2.4.5.4.2.1."
+pad SAW 0.60 55
+synth WHISTLE 0.50 72
+pump 0.30
+drive 0.10
+
+lead NYLON 64 0.60
+motif "x-..x.x.x---...."
+motif "..x.x-x.x---x-.."
+motif "x--x--x.x-......"
+hook "x--.x.x-..x---.."
+comp NYLON 55 0.30 -0.4 "....D.U..U..D.U." "..D..DU...D..DU."
+perc CongaHigh 0.54 0.35 "......6...6..6.." "..5...6......6.6"
+
+reverb 0.34
+echo 0.25 3
+trim 1.14

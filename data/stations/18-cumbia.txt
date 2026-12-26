@@ -1,24 +1,35 @@
-# Cumbia: the gourd scraper's long-short-short, the drum on the off beats, accordion, bass in two.
+# Cumbia Costera: a swaying house beat, the bass in two with a pickup, a square lead, the accordion, the gourd
+# scraper's long-short-short.
 
 station CUMBIA | CUMBIA COSTERA | AMERICA
-tempo 92 104
+tempo 108 112
 metre 4 16
-order CLASSIC
-tune CLASSIC
+order CLUB
 scale "0 2 3 5 7 8 11"
-scale "0 2 3 5 7 8 10"
 chords "0m 7 7 0m"
 chords "0m 5m 7 0m"
-lead ACCORDION 69 0.12 0.1 1.0
-second KAVAL ANSWER 0.09
-rhythm "x..xx.x.x..xx..." "x.x.x-..x.x.x-.." "x..xx.x.x-------"
-comp ACCORDION 57 0.035 0.3 "....c.......c..." "..c...c...c...c."
-comp2 STEEL 62 0.060 -0.4 "..0...1...2...1." "..2.1.....2.1..."
-acousticbass UPRIGHT 0.34 "r.......f......." "r.......f...F..."
-perc Gourd 0.28 0.0 "9.......7.....6." "9.....6.7......."
-perc CongaHigh 0.20 -0.3 "..6...89..6...89" "..6...8...6...88"
-perc Scraper 0.22 0.45 "9...559.9...559." "9.559.559.559.55"
-perc CongaLow 0.16 0.2 "....7.......7..." "....7.......7.7."
+chords "5m 0m 7 0m"
+
+kick HOUSE 1.45 "9.......9......." "9.......9.....7."
+snare NOISE 1.01 "..7...7...7...7." "..7...7...7...77"
+hat 0.5 "7.557.557.557.55"
+crash 0.7
+bass FM 1.0 36 "r.....r.f.....r." "r.....r.F..f..t."
+arp PLUCK 0.55 60 "..0.1.2...3.2.1." "..2.1.0...1.2.3."
+pad ORGAN 0.41 55
+stab ORGAN 0.48 60 "....x.......x..." "....x.......x.x."
+synth SQUARE 0.9 72
+pump 0.35
+drive 0.25
+
+lead ACCORDION 69 0.24 0.1 1.0
+motif "x..xx.x.x..xx..."
+motif "x.x.x-..x.x.x-.."
+motif "x--x..x.x-x-...."
+hook "x..x..x-..x.x..."
+perc Scraper 0.30 0.45 "9...559.9...559." "9.559.559.559.55"
+perc CongaLow 0.26 -0.25 "....7.......77.." "....7.......7.7."
+
 reverb 0.22
-echo 0.07 3
-trim 2.93
+echo 0.12 3
+trim 1.04
