@@ -1,0 +1,37 @@
+# Silk Road Dutar: house with a running octave bass, the long-necked two-string lute strummed and singing, and the frame
+# drum with a figure in seven across the four.
+
+station DUTAR | SILK ROAD DUTAR | ASIA
+tempo 112 122
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 9 10"
+chords "0m 10 0m 5"
+chords "0m7 3 10 0m"
+chords "5 10 0m 0m"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare RIM 0.8 "....8.......8..." "....8.......8.5."
+hat 0.7 "..7...7...7...7." "5.7.5.7.5.7.5.75"
+openhat 0.4 "..5...5...5...5."
+crash 0.7
+bass OCTAVE 0.92 36 "r.o.r.ofr.o.r.o." "r.o.f.o.r.o.f.of"
+pad STRINGS 0.6 55
+arp PLUCK 0.5 60 "0.030.030.030.03"
+synth SQUARE 0.7 72
+pump 0.45
+drive 0.2
+
+lead DUTAR_LUTE 60 0.62 0.4 2.0
+motif "x.xx.x.x-.x.x---"
+motif "x--x.x.x-xx.x-.."
+motif "x.x-x.x-xxx.x---"
+hook "x..x..x.x.x-...."
+comp2 DUTAR_LUTE 60 0.35 0.4 "D.dUD.dUD.dUD.dU" "D..dD.U.D..dDdUd"
+strum2 0.008
+perc Doira 0.28 -0.25 "9..5..9.9.5.5..." "9..5..9.9..55.9."
+perc DoiraRing 0.17 0.4 "9...6.69...6.69...6.69...6.6...."
+
+reverb 0.26
+echo 0.16 3
+trim 1.08

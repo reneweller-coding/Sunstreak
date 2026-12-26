@@ -1,0 +1,36 @@
+# Ryukyu Breeze: sunny swung house with the island scale, the three-string lute, small hand drum and castanets, and a
+# finger whistle for the synth.
+
+station SANSHIN | RYUKYU BREEZE | ASIA
+tempo 112 120
+metre 4 16
+swing 0.14
+order CLUB
+scale "0 4 5 7 11"
+chords "0 4m 5p 0"
+chords "0M7 5p 4m 0"
+chords "4m 5p 0 0"
+
+kick HOUSE 1.0 "9...9...9...9..."
+snare SNAP 0.9 "....8.......8..." "....8.......8..5"
+hat 0.6 "5.3.5.335.3.5.33"
+openhat 0.45 "..6...6...6...6."
+crash 0.6
+bass OCTAVE 1.2 36 "r...o.r...r.o.f." "r..r..o.f...r.o."
+arp GLASS 0.7 72 "0..1..2.3..2..1." "0.1.2.0.3.2.1.2."
+pad ORGAN 0.6 55
+synth WHISTLE 0.55 76
+pump 0.4
+drive 0.15
+
+lead SANSHIN_LUTE 60 0.75 0.25 2.0
+motif "x--xx.x.x--.x-.."
+motif "x.x.x--xx.x-...."
+motif "x--x--x.x.xx..x."
+hook "x..xx.x...x.x..."
+perc Paranku 0.36 -0.3 "9...9.9.9...9.9."
+perc Sanba 0.25 0.45 "..6...6...6..666" "..6..6....6..6.6"
+
+reverb 0.24
+echo 0.16 3
+trim 1.02

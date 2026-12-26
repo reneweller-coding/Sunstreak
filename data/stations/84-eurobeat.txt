@@ -1,0 +1,34 @@
+# Midnight Touge: eurobeat for the mountain roads. An octave bass that gallops, brass riffs and a bright synth hook.
+
+station EUROBEAT | MIDNIGHT TOUGE | ASIA
+tempo 150 158
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 8 10"
+chords "0m 8 10 0m"
+chords "8 10 0m 0m"
+chords "0m 5m 10 3"
+
+kick NINE 1.0 "9...9...9...9..."
+snare CLAP 0.8 "....9.......9..." "....9.......9.55"
+hat 0.6 "55.555.555.555.5"
+openhat 0.6 "..7...7...7...7."
+tom 0.5 "........................................................................................................................9.8.7766"
+crash 0.8
+bass OCTAVE 1.0 36 "r.oor.oor.oor.oo" "r.oor.oor.ooF.ff"
+arp TRACKER 0.6 72 "0.2.1.2.0.2.1.2."
+pad SAW 0.5 55
+stab BRASS 0.65 60 "x..x..x...x.x-.." "x.x...x..x..x-x-"
+synth SUPER 1.7 72
+pump 0.45
+drive 0.35
+
+lead SYNTH 72 0.30
+motif "x.x.x-x.x.x-x---"
+motif "xxx.x.x-..x.x.x."
+motif "x--x--x.x.x.x-.."
+hook "x.xx..x.x.x-...."
+
+reverb 0.22
+echo 0.18 3
+trim 0.93

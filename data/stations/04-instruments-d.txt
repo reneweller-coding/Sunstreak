@@ -1,0 +1,48 @@
+# The instruments and drums of the Asian stations from 84- (the same lines as in 00-instruments.txt).
+# inst NAME KIND level bright decay extra tremolo
+inst TSUGARU       PLUCKED    0.90  0.98    0.9928  0.50   0.0      # struck hard with the plectrum
+inst NAGAUTA       PLUCKED    0.85  0.82    0.9940  0.40   0.0
+inst SANSHIN_LUTE  PLUCKED    0.95  0.60    0.9945  0.25   0.0
+inst SHINOBUE      FLUTE      0.70  4000.0  30.0    0.0    0.0
+inst GAYAGEUM      PLUCKED    0.90  0.62    0.9980  0.12   0.0
+inst JINGHU        BOWED      0.60  4400.0  25.0    0.50   0.0
+inst PIPA          PLUCKED    0.85  0.92    0.9955  0.18   0.090
+inst TRUMPET_MUTE  BRASS      0.55  2300.0  20.0    0.003  0.0
+inst DIZI          FLUTE      0.75  3600.0  35.0    0.0    0.0
+inst SUONA_LOESS   SHAWM      0.55  2800.0  20.0    0.0    0.0
+inst HULUSI_PIPE   REEDS      0.60  1500.0  60.0    0.0010 0.0      drone 0.35
+inst YUEQIN        PLUCKED    0.90  0.86    0.9950  0.30   0.0
+inst DUTAR_LUTE    PLUCKED    0.90  0.55    0.9968  0.20   0.0      drone 0.25
+inst DOMBRA_LUTE   PLUCKED    0.85  0.70    0.9945  0.30   0.0
+inst TEMIR         JAWHARP    0.55  2200.0  4.0     0.0    0.0
+inst SULING        FLUTE      0.75  2400.0  55.0    0.0    0.0
+inst KECAPI        PLUCKED    0.85  0.75    0.9984  0.10   0.0
+inst TALEMPONG     MALLET     0.75  4000.0  2.0     0.0    0.0      # small kettle gongs, short
+inst SAPE_LUTE     PLUCKED    0.95  0.50    0.9980  0.15   0.0      drone 0.30
+inst SASANDO_HARP  HARP       0.80  0.85    0.9982  0.10   0.0
+inst SAUNG_HARP    HARP       0.90  0.60    0.9988  0.05   0.0
+
+# drum NAME KIND pitch bend decay tone noiseHz noise noiseDecay
+drum Taiko         SKIN       64    0.6     8       1.0    600   0.5    35
+drum TaikoRim      WOOD       640   0       60      0.6    2200  1.2    80
+drum Paranku       SKIN       230   0.2     22      0.8    1900  0.8    60
+drum Sanba         WOOD       1700  0       60      0.7    3200  0.8    120
+drum Kane          METAL      1320  0       22      0.7    0     0      0
+drum Janggu        SKIN       120   0.4     14      1.0    900   0.5    45
+drum JangguStick   SKIN       420   0.1     36      0.5    3000  1.4    60
+drum Kkwaeng       METAL      880   0       16      0.6    0     0      0
+drum Jing          GONG       130   0.2     2       1.0    1200  0.2    8
+drum Bangu         WOOD       1450  0       80      0.7    3400  1.0    100
+drum XiaoLuo       METAL      720   0.3     14      0.6    0     0      0
+drum YaoGu         SKIN       150   0.4     18      0.9    1500  1.0    45
+drum BronzeDrum    GONG       175   0.1     5       1.0    2000  0.2    20
+drum Doira         SKIN       130   0.35    15      1.0    1100  0.5    45
+drum DoiraRing     SKIN       480   0.1     35      0.6    5000  1.3    40
+drum KendangDung   SKIN       95    -0.5    13      1.0    700   0.3    60
+drum KendangTak    SKIN       390   0.1     42      0.6    2800  1.3    70
+drum KendangBend   SKIN       140   -0.9    9       1.0    800   0.2    70
+drum Gandang       SKIN       160   0.25    17      1.0    1400  0.6    50
+drum PatWaingHigh  SKIN       440   0.1     18      1.0    2400  0.3    80
+drum PatWaingLow   SKIN       220   0.15    14      1.0    1500  0.3    70
+drum SiCymbal      METAL      2350  0       12      0.5    0     0      0
+drum WaBlock       WOOD       620   0       50      0.8    2000  0.4    110

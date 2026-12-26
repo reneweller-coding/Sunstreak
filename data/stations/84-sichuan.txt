@@ -1,0 +1,35 @@
+# Chili Bass: heavy half-time bass music, the snare only once a bar, a gliding low bass, rolling hats, the bamboo
+# flute and little gongs.
+
+station SICHUAN | CHILI BASS | ASIA
+tempo 134 144
+metre 4 16
+order CLUB
+scale "0 3 5 7 10"
+chords "0m 0m 10p 5s"
+chords "0m7 3 5s 10s"
+chords "0p 0p 3 10p"
+
+kick BREAK 1.30 "9.....9...9....." "9......9..9..9.."
+snare CLAP 1.30 "........9......." "........9.....4."
+hat 0.8 "7.5.7.557.5.7TT." "7.557.5.7.557.DD"
+openhat 0.35 "..6.......6....."
+crash 0.9
+bass EIGHT 1.0 36 "r--~o-..r-r-~f-." "r-----r.o-~r-.f."
+arp SQUELCH 0.8 60 "0.00.3.20.00.4.2"
+pad SAW 0.5 55
+synth SQUARE 0.7 72
+pump 0.3
+drive 0.45
+
+lead DIZI 72 0.21 0.4 2.0
+motif "x-----x.x.xxx---"
+motif "x.x.x--.xxxx-..."
+motif "x--x--x-..x.x.x."
+hook "x...x.x.x--.x..."
+perc XiaoLuo 0.25 0.35 "..6.......6..6.." "......6......676"
+perc Bangu 0.22 -0.4 "....4..4.......4"
+
+reverb 0.24
+echo 0.18 3
+trim 0.90
