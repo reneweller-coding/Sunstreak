@@ -410,7 +410,7 @@ ModelSheet buildModelSheet( const std::string &name )
                                   for ( const DataShape &d : dataShapes() )
                                       if ( d.m_name == one ) buildDataShape( mb, d );
                               },
-                              -1.1f } );
+                              -1.1f + PI } );
         const int cols = std::min( 4, static_cast<int>( some.size() ) );
         return layout( some, std::max( 1, cols ), 1.5f, 1.6f );
     }
