@@ -1075,7 +1075,7 @@ bool Stage::person( float u, float v, float theta, const Who &w, bool play )
     Vector3          at = pt( u, v, w.m_lift );
     if ( w.m_wade > 0.0f && m_site.m_waterY > -1e8f ) at.y = m_site.m_waterY - w.m_wade;
     // Beside the road people are seen as close as what drives; farther out a lighter figure does.
-    const FigureDetailE seen = m_site.m_fromRoad + v > 18.0f ? FigureDetailE::MIDDLE : FigureDetailE::BAKED;
+    const FigureDetailE seen = m_site.m_fromRoad + v > 15.0f ? FigureDetailE::MIDDLE : FigureDetailE::BAKED;
     m_out.m_people->appendPosed( figureOf( look, seen ), move, at, yaw( theta ), scale );
     if ( w.m_hold != HoldE::NONE )
     {
