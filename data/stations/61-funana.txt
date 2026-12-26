@@ -1,0 +1,36 @@
+# Funana Volt: the iron scraper in driving sixteenths over a four beat, an octave bass that bounces between the chords,
+# the diatonic accordion pumping its two chords, a sync lead.
+
+station FUNANA | FUNANA VOLT | AFRICA
+tempo 130 140
+metre 4 16
+order SONG
+scale "0 2 4 5 7 9 11"
+chords "0 7 7 0"
+chords "0 2m 7 0"
+chords "0 0 7 7"
+
+kick HOUSE 1.19 "9...9...9...9..." "9...9...9...9.7."
+snare NOISE 0.89 "....8..5....8..." "....8..5....8.5."
+hat 0.6 "..7...7...7...7."
+openhat 0.35 "..............6."
+crash 0.8
+bass OCTAVE 1.70 36 "r.o...o.F.o...o." "r.o..ro.F.o..Fo."
+arp PULSE 0.67 60 "0.2.1.2.0.2.1.2." "0.2.4.2.3.2.1.2."
+pad ORGAN 0.60 55
+synth SYNC 1.38 72
+pump 0.45
+drive 0.3
+
+lead ACCORDION 72 0.30 0.2 1.0
+motif "x.xxx.x.x.xxx.x."
+motif "xxx.x.xxx.x.x---"
+motif "x-x.xxx-x-x.x..."
+hook "x.x..x.xx---...."
+comp ACCORDION 60 0.18 -0.3 "x.xx.xx.x.xx.xx." "x.x.x.xxx.x.x.xx"
+perc Scraper 0.45 0.4 "9556955695569556"
+perc Gourd 0.35 -0.35 "..5..5....5..55."
+
+reverb 0.22
+echo 0.12 3
+trim 0.77

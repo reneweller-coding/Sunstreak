@@ -1,0 +1,36 @@
+# Dembow Coast: the dembow, a kick on every beat with the snare on the three-three-two between, running sixteenths, a
+# sub bass, the bachata guitar's high picking and the guira.
+
+station DEMBOW | DEMBOW COAST | AMERICA
+tempo 94 104
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 8 10"
+chords "0m 5m 10 3"
+chords "0m 8 10 0m"
+chords "8 10 0m 0m"
+
+kick EIGHT 0.84 "9...9...9...9..."
+snare RIM 0.84 "...9..9....9..9." "...9..9....9..99"
+hat 0.8 "7454745474547454" "74547454745474D4"
+openhat 0.35 "..5.......5....."
+crash 0.8
+bass SUB 1.0 36 "r..r..r.r..r..o." "r..r..f.r..r..r."
+arp PLUCK 0.55 60 "0123210312301232" "0.2.3.2.1.3.4.3."
+pad SAW 0.55 52
+synth SQUARE 0.8 72
+pump 0.45
+drive 0.25
+
+lead BACHATA 72 1.03 0.3 1.0
+motif "x.xxx.x.xxx.x-.."
+motif "xxx.x-x.xxx.x-.."
+motif "x.x.xxxxx.x.x..."
+hook "x..x..x.x.x....."
+comp BACHATA 60 0.26 -0.35 "0.210.210.210.21" "0121012101210121"
+perc Guira 0.4 0.4 "8.668.668.668.66"
+perc CongaHigh 0.25 -0.4 "......5.......55"
+
+reverb 0.22
+echo 0.18 3
+trim 1.07

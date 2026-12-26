@@ -1,0 +1,37 @@
+# Riviera Disco: Italo disco. Octave bass in sixteenths, the gated snare, a square lead over major chords, a choir, and
+# the mandolin's tremolo to itself in the breakdown.
+
+station ITALO | RIVIERA DISCO | EUROPE
+tempo 112 122
+metre 4 16
+order BREAKS
+scale "0 2 4 5 7 9 11"
+chords "0 9m 5 7"
+chords "9m 5 0 7"
+chords "5 7 4m 9m"
+
+kick EIGHTIES 1.36 "9...9...9...9..."
+snare GATED 1.23 "....9.......9..." "....9.......9..2"
+hat 0.7 "..6...6...6...6." "4.624.624.624.62"
+openhat 0.4 "..5...5...5...5."
+tom 0.6 "........................................................................................................................9.8.6.5."
+crash 0.8
+bass OCTAVE 1.0 36 "rrorrrorrrorrror" "rorororororofofo"
+arp PLUCK 0.29 60 "0..3..2.4..3..1." "3.2.0...5.4.2..."
+pad CHOIR 0.31 55
+stab BRASS 0.22 60 "..........x-.x.." "x-...........x-."
+synth SQUARE 0.9 72
+pump 0.45
+drive 0.25
+
+lead MANDOLIN 72 0.90 0.2 1.0
+leadonly BREAKDOWN THEME
+motif "xxxxxxx-x-x-x---"
+motif "x-..xxxxx---x.x."
+motif "xxxx..x-x.x.xxxx"
+hook "x..x..x.x...x..."
+perc Jingles 0.35 0.4 "..5...5...5...5." 
+
+reverb 0.28
+echo 0.20 3
+trim 0.91

@@ -1,0 +1,37 @@
+# Valiha Rush: drum and bass with the island's six over the bar. A sub bass in long warm notes, the tube zither running
+# in groups of three, the shaker.
+
+station VALIHA | VALIHA RUSH | AFRICA
+tempo 166 174
+metre 4 16
+order BREAKS
+scale "0 2 4 5 7 9 11"
+chords "0 5 0 7"
+chords "9m 5 0 7"
+chords "5 0 7 0"
+
+kick BREAK 1.0 "9.........9..7.." "9......7..9....."
+snare RIM 1.0 "....9.......9..." "....9..6....9..6"
+hat 0.8 "8.5.8.5.8.5.8.5." 
+openhat 0.35 "..............6."
+ride 0.3 "..5...5...5...5."
+crash 0.8
+bass SUB 0.81 36 "r-....r-..f.r-.." "r-..r-....o-f-.."
+arp PLUCK 0.55 60 "012.012.234.234." "321.321.543.543."
+pad STRINGS 0.6 55
+synth WHISTLE 0.52 72
+pump 0.2
+drive 0.2
+
+lead VALIHA 72 0.88
+motif "x.xx.xx.xx.xx.x."
+motif "xxx.x.x.xxx.x---"
+motif "x..x..x.x.x.xx.."
+hook "x--x--x-x.x....."
+second VALIHA THIRDS 0.35
+comp VALIHA 60 0.45 -0.35 "0.21.20.41.40.21" "4.52.54.02.01.21"
+perc Shaker 0.70 0.35 "7.47.47.47.47.47"
+
+reverb 0.28
+echo 0.14 3
+trim 0.99

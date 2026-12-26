@@ -1,0 +1,35 @@
+# Motor City Night: Detroit techno. Only machines: the 909 and its ride, a hollow bass that syncopates, strings that
+# look up, and one stab of a seventh chord moved in parallel.
+
+station DETROIT | MOTOR CITY NIGHT | AMERICA
+tempo 126 132
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 9 10"
+chords "0m7 2m7 0m7 10M7"
+chords "0m7 2m7 3M7 2m7"
+chords "0m7 0m7 10M7 10M7"
+
+kick NINE 1.0 "9...9...9...9..."
+snare CLAP 0.9 "....9.......9..." "....9.......9..4"
+hat 0.8 "4.8.4.8.4.8.4.8." "3383338333833383"
+openhat 0.45 "..6...6...6...6."
+ride 0.45 "6.4.6.4.6.4.6.4."
+crash 0.8
+tom 0.35 "..........5..5.."
+bass FM 1.0 36 "..rr..o...r.r..." "r..r..s...r..o.f"
+arp PLUCK 0.41 60 "0..2..3..1..2..." "3..2..0..3..1..."
+pad SAW 0.67 57
+stab ORGAN 0.52 60 "x-.x-....x-....." "..x..x-....x-..."
+synth SQUARE 0.75 72
+pump 0.45
+drive 0.3
+
+motif "x--x--x-x-------"
+motif "x-..x.x---x-...."
+motif "..x-x---..x-x---"
+hook "x-----x--x------"
+
+reverb 0.32
+echo 0.28 3
+trim 1.00

@@ -1,0 +1,35 @@
+# Warehouse Ninety: northern rave. A broken snare over a four-on-the-floor kick, rave stabs, a rolling piano, and for
+# the arpeggio eight bells ringing plain hunt changes, two rows a bar, the treble moving one place at a time.
+
+station RAVE | WAREHOUSE NINETY | EUROPE
+tempo 132 142
+metre 4 16
+order BREAKS
+scale "0 2 3 5 7 9 10"
+chords "0m7 3 10 5"
+chords "0m 0m 5 10"
+chords "0m7 5 3 10"
+
+kick HOUSE 1.0 "9...9...9...9..." "9...9...9.....9."
+snare BREAK 0.85 "....9..3.3..9..3" "....9..3.3..9.4."
+hat 0.8 "7.5.7.5.7.5.7.5." "74547454745474T4"
+openhat 0.5 "..6...6...6...6."
+ride 0.3 "5...5...5...5..."
+crash 0.9
+bass SUB 1.28 36 "r.....r.r...o..." "r..r......r.f.o."
+arp GLASS 0.55 60 "7654321067452301" "4657203152301423" 
+pad SAW 0.55 48
+stab RAVE 0.8 60 "x-....x-....x-.." "..x-..x-........"
+synth SUPER 1.49 72
+pump 0.5
+drive 0.35
+
+comp PIANO 60 0.22 0.2 "x..x..x..x..x.x." "x..x..x...x.x.x."
+motif "x--x--x-x---..x."
+motif "x.x-..x.x-..x-x-"
+hook "x--x--x-....x.x."
+perc Jingles 0.3 -0.4 "3.6.3.6.3.6.3.6."
+
+reverb 0.34
+echo 0.18 3
+trim 0.96

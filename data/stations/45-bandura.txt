@@ -1,0 +1,36 @@
+# Bandura Wave: synthwave over the steppe. A soft deep kick, the gated snare, an octave bass in eighths with a kick of
+# sixteenths at the bar's end, PWM, and the bandura's ringing strings in harmonic minor.
+
+station BANDURA | BANDURA WAVE | EUROPE
+tempo 108 114
+metre 4 16
+order SONG
+scale "0 2 3 5 7 8 11"
+chords "0m 5m 7 0m"
+chords "0m 8 5m 7"
+chords "5m 0m 7 0m"
+
+kick SOFT 1.0 "9.......9.9....." "9.....9.9......."
+snare GATED 1.0 "....9.......9..." 
+hat 0.8 "7.5.7.5.7.5.7.55" "7.5.7.557.5.7.D."
+openhat 0.35 "......5.......5."
+tom 0.5 "................................................................................................................8...7...6.6.5.5."
+crash 0.8
+bass OCTAVE 1.0 36 "r.r.r.o.r.r.r.or" "r.o.r.o.f.o.r.oo"
+arp PULSE 0.33 60 "0.1.2.0.3.2.1.2." "3.2.1.0.4.3.2.1."
+pad PWM 0.49 52
+synth SQUARE 0.8 72
+pump 0.35
+drive 0.2
+
+lead BANDURA 60 0.6
+motif "x--x--x-x---x.x."
+motif "x.xxx---x.x.x---"
+motif "x-----x.x.x.x---"
+hook "x..x..x-x-------"
+comp BANDURA 60 0.45 -0.35 "0...1.2.4...2.1." "0.2.4.5.6.5.4.2."
+comp2 BANDURA 72 0.22 0.45 "........D......." "D.......U......."
+
+reverb 0.34
+echo 0.22 3
+trim 1.15

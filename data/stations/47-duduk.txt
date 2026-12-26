@@ -1,0 +1,37 @@
+# Duduk Breaks: a slow heavy break, a sub bass, a saw pad and the duduk over its drone, the frame drum in three, three
+# and two. Sixteenths in the hats and the arpeggio keep the road moving.
+
+station DUDUK | DUDUK BREAKS | ASIA
+tempo 108 112
+metre 4 16
+swing 0.06
+order BREAKS
+scale "0 1 3 5 7 8 10"
+chords "0m 1 0m 10m"
+chords "0m 8 10m 0m"
+chords "5m 8 1 0m"
+
+kick BREAK 1.28 "9......9..9....." "9..9......9..9.."
+snare BREAK 1.15 "....9.......9..." "....9.....3.9..3"
+hat 0.8 "7353735373537353" "735373537353735T"
+openhat 0.3 "..............6."
+crash 0.7
+bass SUB 1.0 36 "r-----.r--r.f-.." "r--r--..r.f.o-.."
+arp PLUCK 0.55 60 "0.2.1.3.2.4.1.2." "0.1.3.1.0.2.4.2."
+pad SAW 0.75 50
+synth WHISTLE 0.55 72
+pump 0.3
+drive 0.25
+
+lead DUDUK 60 0.37 0.5 1.0
+motif "x-------x-x-x---"
+motif "x---x-x-x-------"
+motif "x-x-x---x-----.."
+hook "x-----x-x---x---"
+drone 0.20
+perc FrameDrum 0.33 0.3 "9..6..5.9..6..5." "9..6..5.9.6.6.5."
+perc Rim 0.13 -0.4 "......4.......44"
+
+reverb 0.34
+echo 0.22 3
+trim 0.95

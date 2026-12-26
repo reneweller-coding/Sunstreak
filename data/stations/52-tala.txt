@@ -1,0 +1,37 @@
+# Southern Tala: a breaking beat in groups of three under an acid line, the slid lute with its long glides, mridangam
+# strokes that answer in threes and end the phrase three times over, and the clay pot between them.
+
+station TALA | SOUTHERN TALA | ASIA
+tempo 124 134
+metre 4 16
+order BREAKS
+scale "0 1 4 5 7 8 11"
+chords "0 1 0 5m"
+chords "0 4m 5m 1"
+chords "0 0 1 0"
+
+kick BREAK 1.28 "9..7..9.9......." "9..7..9...9..7.."
+snare RIM 1.28 "....9.......9..." "....9..5....9..."
+hat 0.8 "7.4.7.4.7.4.7.4." "7447447447447444"
+openhat 0.4 "..5.......5....."
+crash 0.8
+bass ACID 1.38 36 "R.rr.oR.r.rR.of." "R..r..R..r.~O.r."
+arp PLUCK 0.77 60 "0.01.12.23.34.45" "5.4.3.2.1.0.1.2."
+pad SAW 0.77 50
+synth SYNC 1.09 72
+pump 0.3
+drive 0.3
+
+lead SLIDLUTE 60 0.26 0.8 2.0
+motif "x-----x-x-x-x---"
+motif "x-x-x-----x-x-x-"
+motif "x--x--x-x---x-.."
+hook "x--x--x-....x..."
+drone 0.10
+perc Mridang 0.26 -0.25 "9..5.6..9..5.6.." "9.6.96.9.6.9DDD."
+perc MridangRim 0.14 0.2 "..6..5.6..6..5.6" "..6..5.69.69.69."
+perc Ghatam 0.12 0.45 "5.35.35.5.35.355"
+
+reverb 0.24
+echo 0.16 3
+trim 0.83

@@ -1,0 +1,37 @@
+# Luanda Hard: kuduro. A driven kick with the syncope that pushes into the third beat, a square bass that answers in the
+# holes, rave stabs, bottles and marimba.
+
+station KUDURO | LUANDA HARD | AFRICA
+tempo 136 142
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 8 10"
+chords "0m 0m 8 7m"
+chords "0m 10 8 10"
+chords "0m 0m 0m 8"
+
+kick HARD 0.76 "9...9...9...9..." "9...9..79...9..."
+snare NOISE 0.68 "...7..8....7..8." "...7..8...9...8."
+hat 0.8 "..8...8...8...8." "4484448444844484"
+openhat 0.45 "..5...5...5...5."
+crash 0.9
+bass SQUARE 1.0 36 ".rr..r.r.rr..o.f" ".r.r.rr..r.r.fo."
+arp PULSE 0.90 60 "0...0.1.0...0.2." "0.1.....0.2.3..."
+pad SAW 0.90 52
+stab RAVE 1.68 60 "x-....x.........x-....x...x.x..." 
+synth SYNC 1.36 72
+pump 0.5
+drive 0.45
+
+lead MARIMBA 60 0.44
+motif "x.xx.x.xx.xx.x.."
+motif "xx.x.xx.x.x.x..."
+motif "x..x..x.xx.xx.x."
+hook "x..x..x...x.x..."
+comp MARIMBA 72 0.25 0.35 "0.02.1.20.02.13."
+perc Bottle 0.57 -0.4 "6..6..6.6..6.6.." "6.66..6.6.66..6."
+perc CongaHigh 0.50 0.45 "..5..5.5..55..5."
+
+reverb 0.20
+echo 0.12 3
+trim 0.73

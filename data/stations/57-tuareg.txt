@@ -1,0 +1,37 @@
+# Desert Wire: a long straight road. A dry eighties beat, an octave bass that walks its own loop, the driven clean
+# guitar picking in five tones, hand claps three against the bar, and the gourd.
+
+station TUAREG | DESERT WIRE | AFRICA
+tempo 108 116
+metre 4 16
+swing 0.14
+order SLOW
+scale "0 3 5 7 10"
+chords "0m 0m 0m 0m"
+chords "0m 0m 5s 0m"
+chords "0m 10s 3 0m"
+
+kick EIGHTIES 1.0 "9...9...9...9..." "9...9...9...9.9."
+snare CLAP 0.7 "....8.......8..." 
+hat 0.7 "7.537.537.537.53"
+crash 0.7
+bass OCTAVE 1.21 36 "r..r.or.f..r.or." "r.rr..r.f.f.o.r."
+arp PLUCK 0.45 60 "..0...1...0...2." "..0..1..0..2..3."
+pad SAW 0.6 48
+synth SQUARE 0.65 72
+pump 0.25
+drive 0.45
+
+lead DRIVENGTR 60 0.44 0.4 2.0
+motif "x.xx.xx.x.xxx-.."
+motif "x--x.xx.x--x.x.."
+motif "xx.x--x.xx.x--.."
+hook "x..x.x--..x.x..."
+comp DRIVENGTR 48 0.21 -0.35 "0.01.0.20.01.0.2" "0..10.2.0..10.3."
+perc Palmas 0.22 0.3 "..7..7..7..7..7." "..7..7..7..77.7."
+perc Gourd 0.27 -0.2 "9..5..7.9..5..7."
+drone 0.06
+
+reverb 0.24
+echo 0.22 3
+trim 1.16
