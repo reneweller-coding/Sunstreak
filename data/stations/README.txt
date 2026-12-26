@@ -10,7 +10,7 @@ FILES
   NN-name.txt          one station each. The files are read in the order of their names, and a station's number (which
                        the players' settings keep) follows from it: once released, a file keeps its name and new ones
                        come behind. Prefixes: 10-28 the nineteen first, 40-69 the thirty regional ones in the order of
-                       the design table, 70-79 the ten genre ones.
+                       the design table, 70-79 the ten genre ones, 80-99 the many of single regions.
   UTF-8, LF, ASCII names. "#" starts a comment. A line with a mistake is logged, counted (the tests fail) and left out;
   a station without a scale or chords is left out as a whole.
 
@@ -126,6 +126,7 @@ THE MIX (RMS of each part against the whole, in the busy parts)
   stations, true peak below -1 dBFS. Cost at most 1.3 times the dearest old station.
 
 TRYING A STATION (no window, no sound; needs one build of the tests, python with numpy, scipy, Pillow, and ffmpeg)
+  python tools/radio/measure.py --quick MUSETTE GOA --out C:/somewhere/out     one track each, the trim to write
   python tools/radio/measure.py MUSETTE --out C:/somewhere/out --trim
   It renders two tracks with this tree's data (SUNSTREAK_DATA), prints loudness, the stems against the table, electronic
   share, grid, wrong notes and cost beside SUNSET FM, AMIGA TECHNO, TRANCE GATE and BIG BEAT, draws KEY-SEED.png

@@ -2,6 +2,7 @@
 """Measures radio stations without playing them (data/stations/README.txt).
 
     python tools/radio/measure.py MUSETTE GOA [--seeds 1,2] [--seconds 130] [--out DIR] [--trim] [--refs]
+    python tools/radio/measure.py --quick MUSETTE GOA ...     one track each, two at a time, a few lines a station
 
 Renders with SunstreakTests (--station, no window, no sound device), with SUNSTREAK_DATA pointing at this tree's data/,
 so a changed station file counts at once, without a build. Prints per station: loudness, true peak, crest, onset
@@ -11,11 +12,15 @@ stems, piano roll of eight bars). --trim prints the trim line that reaches the l
 Needs numpy, scipy, Pillow and ffmpeg.
 """
 import argparse
+import contextlib
+import io
+import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -33,10 +38,14 @@ BUSY = ("THEME", "CHORUS", "LIFT", "DROP", "SECOND", "GROOVE")
 BANDS = [(20, 80), (80, 250), (250, 2000), (2000, 6000), (6000, 20000)]
 REFS = {"0": "SUNSET FM", "2": "AMIGA TECHNO", "3": "TRANCE GATE", "7": "BIG BEAT"}
 GENRES = [str(i) for i in range(8)]
+LOUD = -16.0   # LUFS: what the classic stations are trimmed to
+LOW = 0x4000 if os.name == "nt" else 0   # below normal priority
 COSTLIEST = 0.602 / 30.0   # GAMELAN DRIVE, the dearest of the fifty before
 
 
 def tool():
+    if os.environ.get("SUNSTREAK_TOOL"):   # a finished program elsewhere, for a tree without a build
+        return os.environ["SUNSTREAK_TOOL"]
     for p in ("build/msvc/Release/SunstreakTests.exe", "build/linux/SunstreakTests", "bin/msvc/SunstreakTests.exe"):
         full = os.path.join(ROOT, p)
         if os.path.exists(full):
@@ -49,7 +58,7 @@ def render(station, seed, seconds, out, stems, drive=0.5):
     env.setdefault("SUNSTREAK_DATA", os.path.join(ROOT, "data"))
     args = [tool(), "--station", station, str(seed), str(seconds), out] + (["--stems"] if stems else [])
     args += ["--drive", str(drive)]
-    r = subprocess.run(args, env=env, capture_output=True, text=True)
+    r = subprocess.run(args, env=env, capture_output=True, text=True, creationflags=LOW)
     for line in r.stdout.splitlines():
         if line.startswith("error "):
             print("  DATA", line[6:])
@@ -281,99 +290,137 @@ def picture(path, info, x, stems):
     img.save(path)
 
 
+def station(key, seeds, seconds, out, trim, quick):
+    """Renders and judges one station."""
+    trims = []
+    for seed in seeds:
+        render(key, seed, seconds, out, True)
+        base = os.path.join(out, "%s-%d" % (key, seed))
+        r, x = basics(base + ".wav")
+        info = read_log(base + ".txt")
+        stems = {n: load("%s-%s.wav" % (base, n)) for n in STEMS}
+        mask = busy_mask(info, len(x))
+        full = (x[mask] ** 2).mean()
+        print("\n%s  seed %d  %.0f bpm" % (key, seed, info["bpm"]))
+        print(FMT % ("", "%.1f" % r["lufs"], "%.1f" % r["peak"], "%.1f" % r["crest"], "%.1f" % r["onsets"],
+                     " ".join("%5.1f" % b for b in r["bands"])))
+        line = []
+        for n in STEMS:
+            # A part that only plays some of the time (a lead) is weighed where it plays.
+            on = np.zeros(len(x), bool)
+            bars = info["bars"]
+            for i, (t, _, _) in enumerate(bars):
+                a0 = int(t * RATE)
+                b0 = int(bars[i + 1][0] * RATE) if i + 1 < len(bars) else len(x)
+                on[a0:b0] = (stems[n][a0:b0] ** 2).mean() > 0.01 * full if b0 > a0 else False
+            on &= mask
+            if on.sum() < RATE * 4:
+                continue
+            e = (stems[n][on] ** 2).mean()
+            v = db(e / (x[on] ** 2).mean())
+            lo, hi = TARGET[n]
+            line.append("%s %.1f%s" % (n, v, "" if lo - 0.5 <= v <= hi + 0.5 else (" (low)" if v < lo else " (high)")))
+        print("  stems  " + ", ".join(line))
+        lowpass = signal.butter(8, 120, "lowpass", fs=RATE, output="sos")
+        highpass = signal.butter(8, 120, "highpass", fs=RATE, output="sos")
+        share = []
+        for filt in (highpass, lowpass):
+            e = {n: (signal.sosfilt(filt, stems[n].mean(axis=1))[mask] ** 2).sum() for n in STEMS}
+            share.append(sum(e[n] for n in ELECTRONIC) / max(sum(e.values()), 1e-12))
+        g = grid(info, stems["drums"])
+        outside, clashes, strong = harmony(info)
+        print("  electronic %.0f%% above 120 Hz (>=60), %.0f%% below (>=90); kicks on the grid %s" %
+              (share[0] * 100, share[1] * 100, "-" if g is None else "%.0f%%" % (g * 100)))
+        print("  outside scale and chord: %s; semitone against the chord on a strong lead note: %d of %d" %
+              (outside or "none", clashes, strong))
+        share_full, longest, thirds, n = driving(info, x)
+        bpm = info["bpm"]
+        slow = 92 <= bpm <= 104 and share_full >= 0.8
+        print("  driving: motor full in %.0f%% of %d bars (>=80), %d bars at most without a kick (<=4), %.0f bpm%s, thirds %s%s" %
+              (share_full * 100, n, longest, bpm, "" if bpm >= 108 or slow else " (TOO SLOW)",
+               " ".join("%.1f" % v for v in thirds), "" if thirds[2] >= max(thirds[:2]) - 0.3 else " (last third not the highest)"))
+        if seed == seeds[0] and not quick:
+            line = []
+            for drive in (0.0, 1.0):
+                sub_dir = os.path.join(out, "drive%d" % int(drive * 100))
+                render(key, seed, seconds, sub_dir, False, drive)
+                q, _ = basics(os.path.join(sub_dir, "%s-%d.wav" % (key, seed)))
+                line.append((drive, q))
+            line.insert(1, (0.5, r))
+            print("  drive " + ";  ".join("%.1f: %.1f LUFS, above 2 kHz %.1f dB, onsets %.1f" %
+                                          (d, q["lufs"], db(10 ** (q["bands"][3] / 10) + 10 ** (q["bands"][4] / 10)), q["onsets"])
+                                          for d, q in line))
+        print("  cost %.4f s a second, %.2f of the dearest old station (<=1.3)" % (info["cost"], info["cost"] / COSTLIEST))
+        trims.append(info["trim"] * 10 ** ((LOUD - r["lufs"]) / 20))
+        picture(base + ".png", info, x, stems)
+        print("  picture " + base + ".png")
+    if trim:
+        print("trim %.2f   # for %s" % (float(np.mean(trims)), key))
+
+
+
+def references(out, seconds, seed, anew):
+    """The four reference stations' numbers, measured once for a directory."""
+    path = os.path.join(out, "refs.json")
+    if os.path.exists(path) and not anew:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    refs = {}
+    for s in REFS:
+        render(s, seed, seconds, os.path.join(out, "refs"), False)
+        r, _ = basics(os.path.join(out, "refs", "%s-%d.wav" % (s, seed)))
+        refs[s] = {"lufs": float(r["lufs"]), "peak": float(r["peak"]), "crest": float(r["crest"]), "onsets": float(r["onsets"]),
+                   "bands": [float(b) for b in r["bands"]]}
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(refs, f)
+    return refs
+
+
+FMT = "%-22s %6s %6s %6s %7s  %s"
+
+
+def quietly(job):
+    """One station in a process of its own: its report as a text."""
+    text = io.StringIO()
+    with contextlib.redirect_stdout(text):
+        try:
+            station(*job)
+        except SystemExit as e:
+            print(job[0], e)
+        except Exception as e:   # (one broken station does not stop the others)
+            print(job[0], "FAILED", repr(e))
+    return text.getvalue()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stations", nargs="+")
-    ap.add_argument("--seeds", default="1,2")
-    ap.add_argument("--seconds", type=int, default=185)
+    ap.add_argument("--seeds", default="")
+    ap.add_argument("--seconds", type=int, default=0)
     ap.add_argument("--out", default=os.path.join(tempfile.gettempdir(), "sunstreak-radio"))
     ap.add_argument("--trim", action="store_true", help="print the trim that reaches the loudness")
     ap.add_argument("--refs", action="store_true", help="render the reference stations anew")
+    ap.add_argument("--quick", action="store_true", help="one track of 125 s, no speeds, short report")
+    ap.add_argument("--jobs", type=int, default=2, help="stations at a time")
     a = ap.parse_args()
-    seeds = [int(s) for s in a.seeds.split(",")]
+    seeds = [int(s) for s in (a.seeds or ("1" if a.quick else "1,2")).split(",")]
+    seconds = a.seconds or (125 if a.quick else 185)
     os.makedirs(a.out, exist_ok=True)
-    refdir = os.path.join(a.out, "refs")
-    refs = {}
-    for s in sorted(set(GENRES)):
-        path = os.path.join(refdir, "%s-%d.wav" % (s, seeds[0]))
-        if a.refs or not os.path.exists(path):
-            render(s, seeds[0], a.seconds, refdir, False)
-        refs[s], _ = basics(path)
-    target = float(np.median([refs[s]["lufs"] for s in GENRES]))
-    print("loudness wanted %.1f LUFS (median of the eight genre stations), +-1; true peak below -1" % target)
-    fmt = "%-22s %6s %6s %6s %7s  %s"
-    print(fmt % ("reference", "LUFS", "peak", "crest", "onsets", "bands dB: <80  <250  <2k  <6k  >6k"))
-    for s, name in REFS.items():
-        r = refs[s]
-        print(fmt % (name, "%.1f" % r["lufs"], "%.1f" % r["peak"], "%.1f" % r["crest"], "%.1f" % r["onsets"],
-                     " ".join("%5.1f" % b for b in r["bands"])))
-    wanted = a.stations
-    for key in wanted:
-        trims = []
-        for seed in seeds:
-            render(key, seed, a.seconds, a.out, True)
-            base = os.path.join(a.out, "%s-%d" % (key, seed))
-            r, x = basics(base + ".wav")
-            info = read_log(base + ".txt")
-            stems = {n: load("%s-%s.wav" % (base, n)) for n in STEMS}
-            mask = busy_mask(info, len(x))
-            full = (x[mask] ** 2).mean()
-            print("\n%s  seed %d  %.0f bpm" % (key, seed, info["bpm"]))
-            print(fmt % ("", "%.1f" % r["lufs"], "%.1f" % r["peak"], "%.1f" % r["crest"], "%.1f" % r["onsets"],
+    if not a.quick:
+        refs = references(a.out, seconds, seeds[0], a.refs)
+        print("loudness wanted %.1f LUFS, +-1; true peak below -1" % LOUD)
+        print(FMT % ("reference", "LUFS", "peak", "crest", "onsets", "bands dB: <80  <250  <2k  <6k  >6k"))
+        for s, name in REFS.items():
+            r = refs[s]
+            print(FMT % (name, "%.1f" % r["lufs"], "%.1f" % r["peak"], "%.1f" % r["crest"], "%.1f" % r["onsets"],
                          " ".join("%5.1f" % b for b in r["bands"])))
-            line = []
-            for n in STEMS:
-                # A part that only plays some of the time (a lead) is weighed where it plays.
-                on = np.zeros(len(x), bool)
-                bars = info["bars"]
-                for i, (t, _, _) in enumerate(bars):
-                    a0 = int(t * RATE)
-                    b0 = int(bars[i + 1][0] * RATE) if i + 1 < len(bars) else len(x)
-                    on[a0:b0] = (stems[n][a0:b0] ** 2).mean() > 0.01 * full if b0 > a0 else False
-                on &= mask
-                if on.sum() < RATE * 4:
-                    continue
-                e = (stems[n][on] ** 2).mean()
-                v = db(e / (x[on] ** 2).mean())
-                lo, hi = TARGET[n]
-                line.append("%s %.1f%s" % (n, v, "" if lo - 0.5 <= v <= hi + 0.5 else (" (low)" if v < lo else " (high)")))
-            print("  stems  " + ", ".join(line))
-            lowpass = signal.butter(8, 120, "lowpass", fs=RATE, output="sos")
-            highpass = signal.butter(8, 120, "highpass", fs=RATE, output="sos")
-            share = []
-            for filt in (highpass, lowpass):
-                e = {n: (signal.sosfilt(filt, stems[n].mean(axis=1))[mask] ** 2).sum() for n in STEMS}
-                share.append(sum(e[n] for n in ELECTRONIC) / max(sum(e.values()), 1e-12))
-            g = grid(info, stems["drums"])
-            outside, clashes, strong = harmony(info)
-            print("  electronic %.0f%% above 120 Hz (>=60), %.0f%% below (>=90); kicks on the grid %s" %
-                  (share[0] * 100, share[1] * 100, "-" if g is None else "%.0f%%" % (g * 100)))
-            print("  outside scale and chord: %s; semitone against the chord on a strong lead note: %d of %d" %
-                  (outside or "none", clashes, strong))
-            share_full, longest, thirds, n = driving(info, x)
-            bpm = info["bpm"]
-            slow = 92 <= bpm <= 104 and share_full >= 0.8
-            print("  driving: motor full in %.0f%% of %d bars (>=80), %d bars at most without a kick (<=4), %.0f bpm%s, thirds %s%s" %
-                  (share_full * 100, n, longest, bpm, "" if bpm >= 108 or slow else " (TOO SLOW)",
-                   " ".join("%.1f" % v for v in thirds), "" if thirds[2] >= max(thirds[:2]) - 0.3 else " (last third not the highest)"))
-            if seed == seeds[0]:
-                line = []
-                for drive in (0.0, 1.0):
-                    sub_dir = os.path.join(a.out, "drive%d" % int(drive * 100))
-                    render(key, seed, a.seconds, sub_dir, False, drive)
-                    q, _ = basics(os.path.join(sub_dir, "%s-%d.wav" % (key, seed)))
-                    line.append((drive, q))
-                line.insert(1, (0.5, r))
-                print("  drive " + ";  ".join("%.1f: %.1f LUFS, above 2 kHz %.1f dB, onsets %.1f" %
-                                              (d, q["lufs"], db(10 ** (q["bands"][3] / 10) + 10 ** (q["bands"][4] / 10)), q["onsets"])
-                                              for d, q in line))
-            print("  cost %.4f s a second, %.2f of the dearest old station (<=1.3)" % (info["cost"], info["cost"] / COSTLIEST))
-            trims.append(info["trim"] * 10 ** ((target - r["lufs"]) / 20))
-            picture(base + ".png", info, x, stems)
-            print("  picture " + base + ".png")
-        if a.trim:
-            print("trim %.2f   # for %s" % (float(np.mean(trims)), key))
-
+    work = [(key, seeds, seconds, a.out, a.trim or a.quick, a.quick) for key in a.stations]
+    if len(work) == 1:
+        station(*work[0])
+        return
+    with ProcessPoolExecutor(max(1, a.jobs)) as pool:
+        for text in pool.map(quietly, work):
+            print(text, end="", flush=True)
 
 if __name__ == "__main__":
     main()
