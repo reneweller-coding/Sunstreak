@@ -1024,3 +1024,7 @@ waters 10 | ISLE OF MAN
 plastic 30 | ISLE OF MAN
 rail WALL 77736A | ISLE OF MAN
 portal ARCH | ISLE OF MAN
+
+# --- Legends far
+width 2.5 | place:CANON_DEL_PATO
+width 3.0 | place:KELOK_44

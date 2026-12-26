@@ -1,0 +1,358 @@
+# The legendary roads of package far: Panlong, Kelok 44, Canon del Pato, Beartooth, Stuart Highway.
+
+shape LG_PAN_STONE
+    # The stone at the start of the road, and two who have themselves photographed beside it.
+    rock 0 0 0 1.4 3.2 4.2 7E7466 table 0.55 rough 0.6 seed 3
+    text 0.86 1.8 0 0.55 C8302A PANLONG
+    text 0.86 1.0 0 0.3 ECE8DC 4216 M
+    box 0.2 0.15 0 1.3 0.15 2.8 8E867A
+    person 2.0 0 2.6 0 stand man top jacket 2A5A8A bottom trousers 2A2A30 carry camera
+    person 2.2 0 1.6 0 armup woman top coat C8302A bottom trousers 303038
+
+shape LG_PAN_YAKS
+    # Two yaks looking for the little that grows.
+    animal yak 0 0 -2.4 20 graze coat 1E1A18
+    animal yak -1.4 0 2.2 -40 stand scale 0.95 coat 2E2620 D8D0C0
+    blob 0.8 0.2 0.3 0.8 0.45 1.0 8A7A62 0.7 plain
+    blob -2.6 0.15 -0.6 0.6 0.35 0.7 8A7A62 0.7 plain
+
+shape LG_PAN_TAJIK_HOUSE
+    # A shepherds' house of the Pamir Tajiks: flat roof, blue door, a low wall of stones; a woman in a red cap.
+    box -1 1.5 0 2.6 1.5 4.2 B49A74
+    box -1 3.1 0 2.8 0.12 4.4 8A7254
+    box 1.62 0.95 -1.2 0.04 0.95 0.55 2A6A8A
+    casements 1.62 1.3 0.4 0 1 3.4 1.1 2 1 0.8 0.8 E8E4D8
+    cyl -2 3.2 -2 0.22 0.22 0.9 6 5A4A3A
+    repeat 5 0 0 1.5
+    rock 4 0 -3 0.7 0.8 1.6 8E8270 table 0.5 seed 4
+    box -1 3.35 2.2 1.6 0.14 1.2 B89848
+    person 2.8 0 2.4 0 stand woman full longdress A8282A hat cap B8303A shawl E8E4D8
+    person 3.0 0 -1.8 0 walk man top coat 2A2A30 bottom trousers 1E1E24 hat cap 2A2A30
+
+shape LG_PAN_LAYBY
+    # A marked place to stop: boards, a rail, people looking back down the coils.
+    box 0.4 0.15 0 2.2 0.15 6 6A4A32
+    railing -1.7 0.3 -6 0 1 12 1.1 5A3A24 bars
+    cyl -1.6 0.3 -5 0.06 0.06 2.6 5 8A8E92
+    box -1.6 2.7 -5 0.06 0.55 0.9 2A5AA8
+    tri -1.52 2.45 -5.4 -1.52 2.45 -4.6 -1.52 3.0 -5 E8E8E4
+    person -0.8 0.3 -1 180 stand man top jacket C8702A bottom trousers 2A2A30 carry camera
+    person -0.9 0.3 0.4 180 armup woman top coat E8E4D8 bottom trousers 3A4A6A
+    car 3.0 0 4.5 0 jeep 3A4A3A
+
+shape LG_KEL_VIEW
+    # A viewing deck over the lake under a Minangkabau roof with its horns.
+    repeat 5 0 0 3
+    mirrorx
+    tube 3 -5 -6 3 2.4 -6 0.18 6 6A4A2E
+    box 0 2.5 0 3.6 0.15 7 7A5434
+    railing 3.55 2.65 -7 0 1 14 1.0 3A2A1E bars
+    repeat 4 0 0 3.6
+    mirrorx
+    tube 2.4 2.6 -5.4 2.4 5.4 -5.4 0.14 6 8A2A1E
+    box 0 5.45 0 3.0 0.16 6.2 D8A030
+    mirror
+    quad 3.6 5.6 0 3.6 6.4 7.6 0 8.6 7.6 0 7.3 0 2A2624
+    mirror
+    quad -3.6 5.6 0 -3.6 6.4 7.6 0 8.6 7.6 0 7.3 0 2A2624
+    mirror
+    tri 3.6 6.4 7.6 -3.6 6.4 7.6 0 8.6 7.6 8A2A1E
+    mirror
+    quad 2.6 7.4 0 2.6 8.0 3.6 0 10.0 3.6 0 9.2 0 34302E
+    mirror
+    quad -2.6 7.4 0 -2.6 8.0 3.6 0 10.0 3.6 0 9.2 0 34302E
+    mirror
+    tri 2.6 8.0 3.6 -2.6 8.0 3.6 0 10.0 3.6 8A2A1E
+    mirror
+    tube 0 8.4 7.2 0 11.4 9.6 0.16 5 2A2624
+    mirror
+    spire 0 11.3 9.55 0.16 1.2 5 D8B040
+    mirror
+    tube 0 9.8 3.3 0 11.8 4.9 0.13 5 2A2624
+    mirror
+    spire 0 11.7 4.85 0.13 0.9 5 D8B040
+    person 2.4 2.65 -2 0 stand man top shirt E8E4D8 bottom trousers 2A2A30
+    person 2.4 2.65 -0.8 0 stand woman top tunic C8508A bottom longskirt 5A2A4A hat scarf 8A2A6A
+    animal macaque 3.55 3.65 4 0 sit coat 8A7A5E
+
+shape LG_KEL_MONKEYS
+    # The parapet of a bend and those who wait on it for what the cars throw.
+    box 0 0.45 0 0.2 0.45 5 C8C4B8
+    repeat 5 0 0 2.2
+    box 0 0.5 -4.4 0.22 0.5 0.3 2A2A2E
+    animal macaque 0 0.9 -3.2 0 sit coat 8A7A5E
+    animal macaque 0 0.9 -0.8 30 sit coat 7A6A50
+    animal macaque 0 1.0 2.4 90 walk scale 0.95 coat 90806A
+    animal macaque 1.0 0 3.8 -20 sit scale 0.6 coat 8A7A5E
+
+shape LG_KEL_CINNAMON
+    # Cinnamon: peeled trunks, the bark stood to dry and laid out on a mat.
+    repeat 3 -0.4 0 3.4
+    cyl -2 0 -3.4 0.16 0.1 3.2 6 A8582E
+    repeat 3 -0.4 0 3.4
+    blob -2 4.2 -3.4 1.3 1.7 1.3 3E7A2E 0.35
+    repeat 8 0 0 0.3
+    tube -0.4 0.2 -1.2 1.2 1.5 -1.2 0.08 5 B0602C
+    tube 0.4 0.95 -1.5 0.4 0.95 1.3 0.07 5 6A4A32
+    box 1.6 0.03 2.6 1.0 0.03 1.4 C8B890
+    repeat 7 0 0 0.35
+    tube 0.9 0.14 1.6 2.3 0.14 1.6 0.07 5 9A5028
+    person 2.6 0 2.4 180 squat man top shirt 5A8A6A bottom wrap 4A3A5A hat straw C8B070
+
+shape LG_KEL_TWOUP
+    # Two on one motorbike.
+    home place:KELOK_44
+    drives 12 two-wheeler pace 0.85 paint C8302A,2A5AA8,2A2A30
+    motorbike 0 0 0 0 A
+    person 0 0 0.1 90 ride man seat 0.8 helmet 2A2A30 top jacket 3A4A5A bottom trousers 2A2A30
+    person 0 0 -0.45 90 ride woman seat 0.82 helmet C8302A top tunic E8C0C8 bottom longskirt 4A2A5A
+
+shape LG_KEL_PICKUP
+    # A pickup loaded far above its cab.
+    home place:KELOK_44
+    drives 5 pace 0.7 paint 3A5A8A,E8E8E4,8A2A2A
+    vehicle
+    carbody pickup A
+    busbody 0 1.45 -1.5 0.82 0.35 1.0 C8B890
+    blob -0.35 2.1 -1.9 0.55 0.45 0.55 B8A070 0.3 plain
+    blob 0.05 2.55 -1.5 0.5 0.38 0.6 A89060 0.3 plain
+
+shape LG_PATO_PLANT
+    # The works of the river's power station: a mouth in the rock with its lintel, the control house, pylons.
+    cliff -10 0 0 14 34 44 5E5046 strata 5 c2 4A3E38 seed 11 notch 0 10 9
+    box -5.6 3.2 0 0.4 3.2 4.4 1A1614
+    box -3.2 2.4 -10 2.6 2.4 4.6 D8D4C8
+    gable -3.2 4.8 -10 2.6 4.6 1.2 0.3 8A4A3A D8D4C8
+    casements -0.56 1.2 -14.2 0 1 8.4 2.6 4 1 1.1 1.8 4A5A6A lit 0.4
+    box -2 4.0 0 0.3 0.25 4.8 C8C4B8
+    repeat 2 0 0 9
+    cyl -1.8 0 -4.5 0.3 0.3 4.0 8 C8C4B8
+    repeat 2 0 0 14
+    tbox 1 0 6 0.9 0.9 1 12 6 0.3 0.3 6A6E72
+    tube 1 11 6 1 11 20 0.04 4 2A2A2E
+    tube 1 9.6 6 1 9.6 20 0.04 4 2A2A2E
+    box -2 1.2 12 1.6 1.2 2.0 8A8E92
+    repeat 3 0 0 1.2
+    cyl -0.2 1.4 10.8 0.18 0.18 1.0 8 5A6A5A
+    person 1.6 0 -5 0 walk man top shirt D8A030 bottom trousers 3A4A6A hat hardhat E8C020
+
+shape LG_PATO_PORTAL
+    # A side gallery hewn without lining, and before it the yellow board that asks for the horn.
+    cliff -3 0 0 5 9 9 5A4C42 strata 3 c2 463A34 seed 7 notch 0 4.4 4.2
+    box -2.6 1.9 0 0.2 1.9 1.9 0E0C0A
+    cyl 1.2 0 -6 0.05 0.05 2.2 5 8A8E92
+    quad 1.25 1.9 -6 1.25 2.55 -5.35 1.25 3.2 -6 1.25 2.55 -6.65 E8B820
+    box 1.3 2.5 -6.15 0.02 0.14 0.14 1A1A1A
+    tri 1.32 2.55 -6.05 1.32 2.9 -5.75 1.32 2.2 -5.75 1A1A1A
+
+shape LG_PATO_CACTUS
+    # Column cacti out of the broken rock.
+    rock -0.6 0 0 2.6 2.2 4.0 6A584A table 0.4 rough 1.4 seed 9
+    cyl 0.8 0 -1.8 0.22 0.2 4.4 7 4E6E3A
+    tube 0.8 1.8 -1.8 0.8 2.1 -1.0 0.17 6 4E6E3A
+    cyl 0.8 2.0 -1.0 0.17 0.15 1.7 6 56763E
+    cyl 0.4 0 2.0 0.18 0.16 3.0 7 56763E
+    cyl 1.1 0 2.5 0.15 0.13 2.0 7 4E6E3A
+    blob 1.4 0.3 0.6 0.5 0.4 0.6 9A8A50 0.5 plain
+
+shape LG_PATO_BUS
+    # The bus of the valley, as wide as the road, its roof rack full.
+    home place:CANON_DEL_PATO
+    drives 7 country pace 0.8 paint C83A2A,2A5AA8,E8A030
+    vehicle
+    coach 1.18 9.6 2.2 1.4 0.52 A E8E4D8 E8C040
+    railing -1.0 3.4 -4.2 0 1 7.4 0.3 3A3A3E
+    load box -0.4 3.5 -2.6
+    load basket 0.4 3.5 -0.8
+    load crate -0.2 3.5 1.2
+    headlamps 0 1.0 4.85 0.85
+    taillamps 0 1.0 -4.85 0.85
+
+shape LG_BT_LIFT
+    # The summer ski lift at the edge of the drop: snow still lying, a rope tow up the headwall.
+    quad -4 0 -26 -4 0 26 -38 22 20 -38 22 -20 BCC4D2
+    quad -38 22 -20 -38 22 20 -52 0 24 -52 0 -24 5E5A54
+    tri -4 0 26 -38 22 20 -52 0 24 7A756C
+    tri -4 0 -26 -52 0 -24 -38 22 -20 7A756C
+    rock -38 18 -14 8 7 10 66605A seed 2
+    rock -38 18 13 9 6 9 5A5650 seed 6
+    repeat 4 -11 7.1 0
+    cyl -4 0 10 0.22 0.16 5.2 6 7A2A22
+    repeat 4 -11 7.1 0
+    box -4 5.2 10 0.1 0.1 0.9 7A2A22
+    tube -4 5.3 10.8 -37 26.6 10.8 0.05 4 1E1E22
+    tube -4 5.3 9.2 -37 26.6 9.2 0.05 4 1E1E22
+    box -2 1.2 10 1.4 1.2 1.6 8A2A22
+    gable -2 2.4 10 1.4 1.6 0.8 0.2 4A4A50 8A2A22
+    tube -12 10.3 9.2 -12 6.2 9.2 0.03 4 2A2A2E
+    tube -23 17.4 9.2 -23 13.3 9.2 0.03 4 2A2A2E
+    person -12 5.3 9.2 180 stand man top jacket C8302A bottom trousers 2A2A30 helmet E8E8E4
+    person -23 12.4 9.2 180 stand woman top jacket 2A5AA8 bottom trousers 2A2A30 helmet E8C020
+    person -16 7.6 -6 30 bend man top jacket E8A020 bottom trousers 1E1E24 helmet 2A2A30
+    person -27 14.8 1 -40 bend woman top jacket 3AA860 bottom trousers 1E1E24 helmet C8302A
+    car 3 0 -8 0 pickup 2A4A6A
+
+shape LG_BT_POLES
+    # Tall snow poles: in winter they alone say where the road is.
+    repeat 4 0 0 7
+    cyl 0 0 -10.5 0.06 0.05 4.6 5 E86A18
+    repeat 4 0 0 7
+    cyl 0 3.7 -10.5 0.07 0.07 0.45 5 1E1E22
+
+shape LG_BT_GOATS
+    # White mountain goats and a marmot on its stone.
+    rock -1 0 0 4 2.4 5 8A847A table 0.5 rough 1.2 seed 4
+    animal mountaingoat -0.8 2.2 -0.4 30 stand
+    animal mountaingoat 1.8 0 2.6 -60 graze
+    animal mountaingoat 1.4 0 -2.8 10 stand scale 0.6
+    animal marmot -0.2 2.0 1.6 0 rear scale 1.2
+
+shape LG_BT_TARN
+    # A small lake of the plateau with a last patch of snow and the flowers round it.
+    cyl 0 0 0 7 7 0.05 14 30586A water
+    cyl 2 0 6 4 4 0.06 10 30586A water
+    blob -6.5 0.4 -2 1.6 1.0 2.2 8A8880 0.55 plain
+    blob -4 0.3 7 1.0 0.7 1.4 7A7870 0.6 plain
+    blob 5 0.2 -6 0.8 0.5 1.0 8A8880 0.6 plain
+    blob -8 0.1 4 2.4 0.5 2.6 E4EAF0 0.3 plain
+    ring 14 8.2
+    blob 0 0.18 0 0.4 0.22 0.4 E8C828 0.5 plain
+    ring 9 9.1 14
+    blob 0 0.2 0 0.35 0.24 0.35 8A5AC8 0.5 plain
+    ring 7 9.8 30
+    blob 0 0.18 0 0.35 0.2 0.35 E86A88 0.5 plain
+
+shape LG_BT_RIDERS
+    # Riders in a group at the sign of the pass.
+    moto 0 0 -3.6 -20 tourer 8A2A2A
+    moto 0 0 -1.6 -20 chopper 1E1E22
+    moto 0 0 0.4 -20 bagger 2A4A7A
+    moto 0 0 2.4 -20 adventure D8A030
+    rocker -1.6 0 -2.4 0 1
+    person -1.6 0 0.6 0 stand woman top jacket 2A2A30 bottom trousers 3A4A6A carry camera
+    person -2.0 0 2.0 90 armup man top jacket 6A2A22 bottom trousers 2A2A30
+    box -2.6 1.0 -5.2 0.08 1.0 0.08 6A4A32
+    box -2.6 2.2 -5.2 0.1 0.7 1.3 5A3A24
+    text -2.48 2.45 -5.2 0.3 E8E0C8 BEARTOOTH PASS
+    text -2.48 1.95 -5.2 0.26 E8E0C8 10947 FT
+
+shape LG_STU_MARBLES
+    # Great round boulders of red granite, one standing on another. Nobody climbs them.
+    blob 0 0.6 0 9 2.2 13 A85A32 0.25 plain
+    blob -1 5.0 -6 4.6 4.3 4.8 B8643A 0.12 plain
+    blob 0 4.4 4.5 4.0 3.7 4.2 AC5A34 0.12 plain
+    blob -1 11.6 -5.2 3.4 3.0 3.4 C06C40 0.1 plain
+    blob 0.2 10.2 4.8 2.9 2.6 2.8 B46038 0.1 plain
+    blob 3 2.8 -13 2.8 2.6 3.0 A45630 0.12 plain
+    blob -3 3.0 12 3.2 3.0 3.1 B8643A 0.12 plain
+    blob -4 2.2 18 2.2 2.1 2.4 A45630 0.15 plain
+    blob 4 1.3 8.5 1.6 1.4 1.7 B8643A 0.15 plain
+    blob 5 0.8 -3 1.1 0.9 1.2 AC5A34 0.2 plain
+    blob -8 3.6 0 3.6 3.4 3.8 9C5230 0.15 plain
+    blob 6 0.4 15 0.9 0.6 0.9 A85A32 0.3 plain
+    ring 7 14 0.4
+    blob 0 0.3 0 0.7 0.5 0.8 B8A048 0.6 plain
+
+shape LG_STU_DRESSED
+    # A termite mound somebody has put into a shirt and a hat. c A: the shirt.
+    cyl 0 0 0 0.8 0.45 1.4 7 A8582E
+    blob 0 1.6 0 0.5 0.55 0.5 B06034 0.4 plain
+    cyl 0 0.75 0 0.66 0.55 0.75 8 A
+    tube 0 1.4 -0.5 0.1 0.9 -1.15 0.13 5 A
+    tube 0 1.4 0.5 0.1 1.9 1.1 0.13 5 A
+    cyl 0 2.0 0 0.55 0.55 0.06 9 4A3A2A
+    cyl 0 2.06 0 0.3 0.24 0.3 9 4A3A2A
+    cyl -0.8 0 1.6 0.35 0.1 0.9 6 9A5028
+    cyl 0.3 0 -2.0 0.4 0.12 1.2 6 A8582E
+
+shape LG_STU_TELEGRAPH
+    # A telegraph station of the overland line: stone walls, iron roof, verandah and the wire.
+    box -2 1.6 0 2.6 1.6 5 B88A64
+    hip -2 3.2 0 2.7 5.1 1.4 0.3 8A8E92
+    quad 0.7 3.1 -5.4 0.7 3.1 5.4 2.8 2.5 5.4 2.8 2.5 -5.4 9A9EA2
+    repeat 5 0 0 2.6
+    cyl 2.6 0 -5.2 0.07 0.07 2.55 5 E8E4D8
+    casements 0.62 0.9 -4.4 0 1 8.8 1.5 4 1 0.9 1.3 E8E4D8
+    box -2 3.0 -3 0.4 2.0 0.4 9A6A4A
+    repeat 3 0 0 9
+    cyl 4.5 0 -10 0.14 0.11 6.4 6 6A5A4A
+    repeat 3 0 0 9
+    box 4.5 6.2 -10 0.6 0.06 0.08 6A5A4A
+    tube 4.0 6.35 -10 4.0 6.35 8 0.02 3 2A2A2E
+    tube 5.0 6.35 -10 5.0 6.35 8 0.02 3 2A2A2E
+    person 2 0 2 0 stand man top shirt C8B890 bottom shorts 6A5A3A hat cowboy 8A6A48
+
+shape LG_STU_DEPTH
+    # The depth post of a floodway, where the road goes under water after the rains.
+    box 0 1.1 0 0.07 1.1 0.18 E8E8E4
+    repeat 4 0 0.5 0
+    box 0.08 0.5 0 0.01 0.025 0.18 C8302A
+    text 0.09 0.68 0 0.16 1A1A1A .5
+    text 0.09 1.18 0 0.18 1A1A1A 1
+    text 0.09 1.68 0 0.16 1A1A1A 1.5
+    text 0.09 2.06 0 0.18 1A1A1A 2
+    repeat 3 0 0 2.5
+    cyl -0.6 0 1.5 0.06 0.06 0.9 5 E8E8E4
+    cyl 0 0 -3 0.05 0.05 1.8 5 8A8E92
+    box 0 2.1 -3 0.04 0.4 0.75 E8B820
+    text 0.06 2.1 -3 0.26 1A1A1A FLOODWAY
+
+shape LG_STU_SPEED
+    # The open country's board: 130.
+    repeat 2 0 0 1.4
+    cyl 0 0 -0.7 0.06 0.06 2.0 5 8A8E92
+    box 0 2.7 0 0.04 0.95 0.95 F4F4F0
+    hoop 0.07 2.7 0 0.72 0.1 16 C81E1E
+    text 0.08 2.7 0 0.45 141414 130
+
+shape LG_STU_GUM
+    # A ghost gum, white against the red, spinifex round its foot.
+    tube 0 0 0 0.3 3.4 0.4 0.28 7 ECE8E0
+    tube 0.3 3.4 0.4 -0.4 6.4 1.6 0.18 6 ECE8E0
+    tube 0.3 3.4 0.4 0.8 6.0 -1.2 0.16 6 E4E0D6
+    tube 0.8 6.0 -1.2 0.6 7.6 -1.8 0.09 5 E4E0D6
+    blob -0.4 7.0 1.8 1.5 0.9 1.6 7A8E50 0.5
+    blob 0.6 8.0 -1.9 1.4 0.9 1.4 869A58 0.5
+    blob 0.2 6.4 0.2 1.0 0.7 1.0 6E8248 0.5
+    ring 5 1.6
+    blob 0 0.3 0 0.6 0.45 0.6 C0AC58 0.7 plain
+
+shape LG_STU_CAMELS
+    # Camels gone wild.
+    animal camel 0 0 -4 30 walk coat B08050
+    animal camel -2.5 0 0.5 60 stand coat A87444
+    animal camel 1 0 5 -20 graze coat BC9060
+
+shape LG_STU_EAGLE
+    # Wedge-tailed eagles.
+    cyl 0 0 0 0.12 0.1 2.0 6 6A4A32
+    animal eagle 0 2.0 0 0 perch scale 1.3 coat 2A1E18
+    animal eagle -3 9 4 40 fly scale 1.3 coat 2A1E18
+
+shape LG_STU_ROADTRAIN
+    # A road train of three trailers behind one prime mover.
+    home place:STUART_HIGHWAY
+    drives 10 lorry country pace 0.95 paint C82A2A,E8E8E4,2A5AA8
+    vehicle
+    bonnet 0 1.28 8.6 0.9 0.5 0.9 A
+    cabfront 0 1.9 7.0 1.1 1.05 0.8 A
+    tube -0.9 0.6 9.6 -0.9 1.9 9.6 0.06 5 D8DADE shiny
+    tube 0.9 0.6 9.6 0.9 1.9 9.6 0.06 5 D8DADE shiny
+    tube -0.9 1.9 9.6 0.9 1.9 9.6 0.06 5 D8DADE shiny
+    busbody 0 2.2 3.4 1.22 1.25 2.5 C8CCD0
+    busbody 0 2.2 -2.0 1.22 1.25 2.5 C8CCD0
+    busbody 0 2.2 -7.3 1.22 1.25 2.5 C8CCD0
+    box 0 0.85 -0.5 0.5 0.12 8.8 2A2A2E
+    windscreen 0 2.3 7.85 0.95 0.4 0.15
+    headlamps 0 1.1 9.55 0.7
+    taillamps 0 1.2 -9.82 0.9
+    mirrorx
+    tyre 1.05 0.52 8.6 0.52 0.34 8
+    mirrorx
+    tyre 1.05 0.52 6.2 0.52 0.34 8
+    repeat 3 0 0 -5.4
+    mirrorx
+    tyre 1.05 0.52 2.0 0.52 0.34 8
+    repeat 3 0 0 -5.4
+    mirrorx
+    tyre 1.05 0.52 1.1 0.52 0.34 8

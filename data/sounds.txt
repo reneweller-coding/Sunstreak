@@ -696,3 +696,8 @@ sheep_bells | place:LYSEVEGEN, DEREBASI, TREMOLA | field | dawn,day,dusk | 0.40 
 
 # --- Legends man
 sheep_bells    | country:ISLE OF MAN | field | dawn,day,dusk | 0.20 | 0.45 | 200
+
+# --- Legends far
+desert_wind    | place:PANLONG, place:STUART_HIGHWAY, place:BEARTOOTH | field | any | 0.50 | 0.50 | 400
+sheep_bells    | place:PANLONG | field | dawn,day,dusk | 0.20 | 0.40 | 250
+tropical_birds | place:KELOK_44 | field | dawn,day,dusk | 0.60 | 0.50 | 250

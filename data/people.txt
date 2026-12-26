@@ -1955,3 +1955,6 @@ outfit country:ISLE OF MAN | everyday | 14 | any | coat trousers | flatcap:0.1 |
 outfit country:ISLE OF MAN | everyday | 14 | any | tshirt trousers | cap:0.1 | backpack:0.15 | top=C8302A,F2F0E8,2A4AA8,1E1E24 bottom=3A4A6A,4A4A4A
 outfit country:ISLE OF MAN | everyday | 14 | any | jacket trousers | - | - | top=1A1A1C,1A1A1C,8A1C1C,1C3A78 bottom=1A1A1C,222226
 outfit country:ISLE OF MAN | everyday | 8 | f | shirt skirt | - | bag:0.4 | top=E8E4D8,8A3A5A,4A7A8A bottom=1E1E24,3A4A6A
+# --- Legends far
+outfit place:PANLONG | traditional | 30 | m | coat trousers | cap:0.7 | - | top=2A2A30,3A3A44,4A3A2A bottom=2A2A30,3A3A44 head=2A2A30,4A4A50
+outfit place:PANLONG | traditional | 35 | f | longdress | fez:0.6 headscarf:0.4 | - | top=A8282A,C8302A,8A2A4A accent=E8E4D8,C8A030 head=B8303A,A8282A,E8E4D8

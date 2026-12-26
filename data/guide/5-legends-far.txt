@@ -1,0 +1,6 @@
+# The travel guide: the legendary roads of package far (PLACE | SENTENCE, see data/README.txt).
+PANLONG | A new road coiled in hundreds of bends up bare Pamir slopes, in the country of the Tajiks.
+KELOK_44 | Each of its forty-four bends carries a number, down through the forest to the crater lake Maninjau.
+CANON_DEL_PATO | One narrow road in a deep gorge, through some thirty-five tunnels cut into bare rock.
+BEARTOOTH | It climbs above the trees to a plateau of small lakes, where snow can lie into the summer.
+STUART_HIGHWAY | It crosses the whole continent beside the line of the old overland telegraph.

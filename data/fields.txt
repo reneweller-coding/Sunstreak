@@ -739,3 +739,7 @@ wild | place:TREMOLA, LYSEVEGEN, DEREBASI, SAN_BOLDO
 
 # --- Legends man
 country:ISLE OF MAN | hedged | 50-100 | 60-120 | 0.6 | wall
+
+# --- Legends far
+wild | place:PANLONG, CANON_DEL_PATO, BEARTOOTH, STUART_HIGHWAY
+place:KELOK_44 | terraces | 20-40 | 15-30 | 0.50 | bund
