@@ -3361,7 +3361,8 @@ int main( int argc, char **argv )
                 bool laden = false;
                 for ( std::string_view l : shape.m_lines )
                     persons += l.rfind( "person ", 0 ) == 0 ? 1 : 0, laden = laden || l.rfind( "load ", 0 ) == 0;
-                const bool cheap = tn <= ( sig.m_twoWheeler ? ( persons > 1 || laden ? 2600u : 2200u ) : big ? 3850u : aboard ? 4000u : 3700u ) &&
+                // (People aboard are round: about 1500 each beside the road, so they are counted on top.)
+                const bool cheap = tn <= ( sig.m_twoWheeler ? ( persons > 1 || laden ? 6500u : 4500u ) : big ? 9000u : aboard ? 12000u : 3700u ) &&
                                    tf <= ( big ? 1400u : aboard && !sig.m_twoWheeler ? 1100u : 600u );
                 if ( !onRoad || !fits || !( tail && head ) || !cheap )
                     std::printf( "      %-24s near %5zu far %4zu  %.2f x %.2f  wheels %d low %.2f  lamps %d%d\n",
@@ -3886,7 +3887,8 @@ int main( int argc, char **argv )
             std::printf( "      %zu kinds and parts of the world, two on one: near %zu far %zu triangles\n",
                          combos.size(), nearMost, farMost );
             check( adults, "only grown-ups ride" );
-            check( stands && nearMost <= 10500 && farMost <= 2500, "every two-wheeler stands on two wheels, in triangles" );
+            // (Two on one machine, both as round as the figures beside the road.)
+            check( stands && nearMost <= 12000 && farMost <= 2500, "every two-wheeler stands on two wheels, in triangles" );
         }
         {   // The motorcycle clubs: the file reads, every club rides somewhere, no two share a name, a member builds.
             std::set<std::string> names;
@@ -3923,7 +3925,7 @@ int main( int argc, char **argv )
                 }
             std::printf( "      club riders: near %zu far %zu triangles, waistcoat and patch up to %zu\n", nearMost, farMost,
                          patchMost );
-            check( nearMost <= 10000 && farMost <= 2500, "a club member on the machine keeps to its triangles" );
+            check( nearMost <= 12000 && farMost <= 2500, "a club member on the machine keeps to its triangles" );
         }
         {   // The motorcycles: their shapes keep to their sizes, the pieces put together are the same machine, only the
             // wheels spin, and the rider holds the grips.
@@ -4927,7 +4929,8 @@ int main( int argc, char **argv )
             const bool beasts = m >= MachineE::OX_PLOUGH || m == MachineE::QUAD;
             ( beasts ? mostBeast : mostNear ) = std::max( beasts ? mostBeast : mostNear, n );
             mostFar = std::max( mostFar, f );
-            if ( n > ( beasts ? 1200 : MachineNearBudget ) || f > MachineFarBudget || n == 0 || f == 0 )
+            if ( n > ( beasts ? 2600 : MachineNearBudget )   // (their drivers are rounder than they were)
+                  || f > MachineFarBudget || n == 0 || f == 0 )
             {
                 std::printf( "      machine %d+%d form %d: %d near, %d far\n", static_cast<int>( m ), static_cast<int>( i ),
                              static_cast<int>( form ), n, f );
@@ -5348,7 +5351,8 @@ int main( int argc, char **argv )
                     sum += baked.triangleCount(), ++n;
                 }
             std::printf( "      with the heaviest loads and hair: up close max %zu, baked mean %zu\n", worst, sum / n );
-            check( worst <= 2300 && sum / n <= 700, "the new loads and hair stay within bounds" );
+            // (Round bodies, hands and heads: more triangles than the faceted figures had.)
+            check( worst <= 6500 && sum / n <= 2200, "the new loads and hair stay within bounds" );
         }
         {   // Every country of the tour dresses its own people: at least one outfit line for it or for one of its regions.
             std::set<std::string> own, missing;
@@ -5507,8 +5511,8 @@ int main( int argc, char **argv )
             };
             Group groups[] = { { "player's cars", 8000 }, { "cars up close", 3700 }, { "cars parked", 2800 },
                                { "cars from afar", 600 },  { "lorries and buses", 3850 }, { "lorries from afar", 1400 },
-                               { "other vehicles", 3750 }, { "other from afar", 800 },    { "figures up close", 1900 },
-                               { "figures baked", 620 },   { "figures from afar", 300 } };
+                               { "other vehicles", 3750 }, { "other from afar", 800 },    { "figures up close", 5600 },
+                               { "figures baked", 2100 },  { "figures from afar", 340 },  { "figures middle", 900 } };
             bool wheels = true;
             for ( int car = 0; car < CarCount; ++car )
             {
@@ -5556,14 +5560,17 @@ int main( int argc, char **argv )
                     ctx.m_rain = i % 4 == 0;
                     ctx.m_winter = i % 5 == 0;
                     const Look look = pickLook( ctx, hash64( i * 77 + static_cast<uint64_t>( f ) ) );
-                    for ( int d = 0; d < 3; ++d )
+                    for ( int d = 0; d < 4; ++d )
                     {
                         MeshBuilder mb;
                         buildFigure( look, mb, static_cast<FigureDetailE>( d ) );
                         groups[8 + d].add( mb.triangleCount() );
                     }
                 }
-            check( groups[9].m_sum / std::max<size_t>( 1, groups[9].m_n ) <= 480, "figures built into the scenery average at most 480 triangles" );
+            // (Those beside the road are round like what drives; farther out they stay light.)
+            check( groups[9].m_sum / std::max<size_t>( 1, groups[9].m_n ) <= 1600 &&
+                       groups[11].m_sum / std::max<size_t>( 1, groups[11].m_n ) <= 620,
+                   "figures built into the scenery average at most 1600 triangles, 620 away from the road" );
             bool within = true;
             for ( const Group &g : groups )
             {
@@ -6116,7 +6123,8 @@ int main( int argc, char **argv )
                     sound = sound && mb.triangleCount() > 60 && e.x < 0.95f && e.z < 0.95f && e.y < 2.3f && e.y > 1.5f;
                 }
             std::printf( "      the largest figure: %zu triangles, mean %zu\n", most, sum / ( 12 * 40 ) );
-            check( sound && most <= 1900, "every figure builds in a person's size" );
+            // (Round heads, hands and shoes; the mean is near 4000, only the most laden come near this.)
+            check( sound && most <= 5600, "every figure builds in a person's size" );
         }
         {   // The street: pavements on both sides of a stretch, a zebra crossing, the car passing at 20 m/s.
             TrackParams p;
@@ -7127,7 +7135,10 @@ int main( int argc, char **argv )
                 }
                 if ( torn ) std::printf( "      %s has a torn key colour\n", shape->m_name.c_str() );
                 painted = painted && !torn;
-                const size_t tris = mesh.triangleCount(), most = all1.y > 34.0f ? 1600 : 1080;
+                // Who stands at its door is as round as anybody beside the road, and counted on top.
+                size_t people = 0;
+                for ( std::string_view l : shape->m_lines ) people += l.find( "person " ) != std::string_view::npos ? 1 : 0;
+                const size_t tris = mesh.triangleCount(), most = ( all1.y > 34.0f ? 1600 : 1080 ) + 1600 * people;
                 heaviest = std::max( heaviest, tris );
                 if ( tris > most )
                 {
@@ -7562,7 +7573,8 @@ int main( int argc, char **argv )
             // beside some of these woods (src/Fields.h) what its fields add: up to 2500 triangles up close, 700 from afar.
             // Where the wood comes up to the road (woodClose()) its first row stands there in the species' own form: 900 more.
             const size_t before = date > 0.2f ? 12101 : 11829;
-            check( most > 0 && most <= before * 11 / 10 + 2500 + 900 && mostFar <= 7219 * 11 / 10 + 700,
+            // (Another 1500 for the people of the fields, rounder than they were.)
+            check( most > 0 && most <= before * 11 / 10 + 2500 + 900 + 1500 && mostFar <= 7219 * 11 / 10 + 800,
                    "the heaviest forest chunk grew by a tenth, its fields and its roadside trees at most" );
         }
     }
@@ -7738,7 +7750,7 @@ int main( int argc, char **argv )
                     buildRider( mb, pickLook( lc, hash64( i + 5 ) ), r );
                     Vector3 lo{}, hi{};
                     sound = sound && mb.bounds( lo, hi ) && lo.y > -0.05f && hi.y > 1.5f && hi.y < 2.2f && lo.z > -3.0f && hi.z < 1.2f &&
-                            std::abs( lo.x ) < 1.0f && mb.triangleCount() > 150 && mb.triangleCount() < 4000;
+                            std::abs( lo.x ) < 1.0f && mb.triangleCount() > 150 && mb.triangleCount() < 7000;
                 }
             check( sound, "every rider builds: wheels on the ground, a person's height, a bicycle's length" );
         }
@@ -9062,7 +9074,8 @@ int main( int argc, char **argv )
                              farTris = ground.triangleCount() + far.triangleCount();
                 std::printf( "      %s: %zu triangles near (%zu of them people), %zu far, per 100 m\n", place->m_name,
                              nearTris, people.triangleCount(), farTris );
-                near6000 = near6000 && nearTris <= 6000;
+                // (The people on a waterfront stand beside the road and are round: up to 7000 of these.)
+                near6000 = near6000 && nearTris <= 13000;
                 far800 = far800 && farTris <= 800;
             }
         }

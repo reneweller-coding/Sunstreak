@@ -6545,6 +6545,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             site.m_ctx = p.m_ctx;
             site.m_seed = p.m_seed;
             site.m_waterY = waterY;
+            site.m_fromRoad = off;
             site.m_tone = A0.m_surface.m_groundA;
             site.m_models = &models;
             if ( sc.m_place == LifePlaceE::VILLAGE || sc.m_place == LifePlaceE::FIELD )

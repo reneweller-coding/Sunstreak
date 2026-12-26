@@ -571,6 +571,19 @@ Vector3 rotZ( Vector3 p, float x0, float y0, float a )
 }
 
 /**
+ * @brief How much of a knee's or an elbow's bend a point of a limb takes: all of it below the joint, none above, a part
+ *        close by, so that the limb turns in a soft curve and not in a corner.
+ * @param[in] y      the point's height in the standing figure
+ * @param[in] joint  the joint's
+ * @return 0..1
+ */
+float jointShare( float y, float joint )
+{
+    const float t = clampf( ( joint + 0.045f - y ) / 0.09f, 0.0f, 1.0f );
+    return t * t * ( 3.0f - 2.0f * t );
+}
+
+/**
  * @brief Where a pose takes one vertex of a standing figure.
  * @param[in] f      the pose
  * @param[in] p      the vertex
@@ -583,7 +596,8 @@ Vector3 poseVertex( const FigurePose &f, Vector3 p, int limb )
     if ( limb == 0 || limb == 1 || limb == 4 || limb == 5 )
     {
         const int side = limb < 4 ? limb : limb - 4;
-        if ( p.y < KneeY ) p = rotX( p, KneeY, 0.0f, f.m_knee[side] );
+        const float knee = jointShare( p.y, KneeY );
+        if ( knee > 0.0f ) p = rotX( p, KneeY, 0.0f, f.m_knee[side] * knee );
         p = rotX( p, HipY, 0.0f, -f.m_thigh[side] );
         if ( f.m_spread[side] != 0.0f )
         {
@@ -598,7 +612,8 @@ Vector3 poseVertex( const FigurePose &f, Vector3 p, int limb )
     {
         const int   side = limb - 2;
         const float sx = side ? 1.0f : -1.0f;
-        if ( p.y < ElbowY ) p = rotX( p, ElbowY, 0.0f, -f.m_elbow[side] );
+        const float elbow = jointShare( p.y, ElbowY );
+        if ( elbow > 0.0f ) p = rotX( p, ElbowY, 0.0f, -f.m_elbow[side] * elbow );
         p = rotX( p, ShoulderY, 0.0f, -f.m_arm[side] );
         if ( f.m_out[side] != 0.0f ) p = rotZ( p, sx * 0.16f, ShoulderY, sx * f.m_out[side] );
         p = rotX( p, HipY, 0.0f, f.m_lean );
@@ -1059,7 +1074,9 @@ bool Stage::person( float u, float v, float theta, const Who &w, bool play )
     auto             move = [&fp]( Vector3 p, int limb, float ) { return poseVertex( fp, p, limb ); };
     Vector3          at = pt( u, v, w.m_lift );
     if ( w.m_wade > 0.0f && m_site.m_waterY > -1e8f ) at.y = m_site.m_waterY - w.m_wade;
-    m_out.m_people->appendPosed( figureOf( look ), move, at, yaw( theta ), scale );
+    // Beside the road people are seen as close as what drives; farther out a lighter figure does.
+    const FigureDetailE seen = m_site.m_fromRoad + v > 18.0f ? FigureDetailE::MIDDLE : FigureDetailE::BAKED;
+    m_out.m_people->appendPosed( figureOf( look, seen ), move, at, yaw( theta ), scale );
     if ( w.m_hold != HoldE::NONE )
     {
         MeshBuilder holds;
@@ -3479,7 +3496,7 @@ Look lookOf( const PersonSpec &spec )
  */
 void putHelmet( MeshBuilder &m, Color c, FigureDetailE detail, bool chin )
 {
-    const int fine = detail == FigureDetailE::NEAR ? 1 : 0;
+    const int fine = detail == FigureDetailE::NEAR ? 2 : detail == FigureDetailE::BAKED ? 1 : 0;
     m.ball( Vector3{ 0.0f, 1.670f, -0.008f }, Vector3{ 0.136f, 0.128f, 0.146f }, c, fine );
     if ( detail != FigureDetailE::FAR )
         m.ball( Vector3{ 0.0f, 1.648f, 0.096f }, Vector3{ 0.106f, 0.050f, 0.05f }, Color{ 36, 44, 56, 255 }, fine,
@@ -3563,19 +3580,19 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
             }
             body.appendPosed( lap, []( Vector3 v, int, float ) { return v; }, spec.m_pos, spec.m_yaw, spec.m_scale );
         }
-        if ( spec.m_act == ActE::THUMB && how != FigureDetailE::FAR )
+        if ( spec.m_act == ActE::THUMB && how != FigureDetailE::FAR )   // a round thumb, held up
         {
             MeshBuilder thumb;
             Vector3 at = handOf( f, 0 );
             at.x *= build;
-            thumb.box( Vector3Add( at, Vector3{ 0.0f, 0.065f, 0.0f } ), Vector3{ 0.014f, 0.035f, 0.014f },
-                       look.m_skin );
+            thumb.limb( Vector3Add( at, Vector3{ 0.0f, 0.030f, 0.0f } ), Vector3Add( at, Vector3{ 0.0f, 0.090f, 0.0f } ), 0.015f,
+                        0.012f, how == FigureDetailE::NEAR ? 8 : 5, look.m_skin );
             body.appendPosed( thumb, []( Vector3 v, int, float ) { return v; }, spec.m_pos, spec.m_yaw, spec.m_scale );
         }
         if ( spec.m_mug )
         {   // Held upright by its side: the glass, what is in it and the froth on top.
             MeshBuilder   mug;
-            const int     sides = how == FigureDetailE::FAR ? 5 : 8;
+            const int     sides = how == FigureDetailE::FAR ? 5 : how == FigureDetailE::NEAR ? 14 : 8;
             Vector3       at = handOf( f, 1 );
             at.x = at.x * build;
             at.z += 0.05f;
@@ -3587,7 +3604,7 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
         }
         return body;
     };
-    if ( detail == FigureDetailE::BAKED )
+    if ( detail == FigureDetailE::BAKED || detail == FigureDetailE::MIDDLE )
         out.stood( posed( detail ), posed( FigureDetailE::FAR ) );
     else
         out.append( posed( detail ), Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );

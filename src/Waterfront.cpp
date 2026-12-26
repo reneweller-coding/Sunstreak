@@ -365,6 +365,7 @@ struct Builder
         site.m_forward = m_s.m_forward;
         site.m_outward = m_s.m_out;
         site.m_ctx = m_s.m_ctx;
+        site.m_fromRoad = away;   // far out on the water a lighter figure does
         lifePerson( site, m_o.m_life, hash64( m_s.m_seed + salt * 131 + static_cast<uint64_t>( m_s.m_j ) ), theta,
                     doing );
     }

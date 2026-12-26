@@ -724,7 +724,7 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
 const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
 {
     const FigureDetailE detail = std::abs( dist ) * m_figureScale > PedestrianFar ? FigureDetailE::FAR
-                                 : std::abs( dist ) * m_figureScale > FigureNear  ? FigureDetailE::BAKED
+                                 : std::abs( dist ) * m_figureScale > FigureNear  ? FigureDetailE::MIDDLE
                                                                   : FigureDetailE::NEAR;
     auto ready = [&]( FigureDetailE how, int as ) -> const Mesh *
     {
@@ -737,7 +737,7 @@ const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
     if ( const Mesh *mesh = ready( detail, ride ) ) return mesh;
     if ( m_figureMs >= FigureBudgetMs )
     {   // No time left this frame: as they were a moment ago, more or less fine, or in the pose before.
-        for ( FigureDetailE how : { FigureDetailE::BAKED, FigureDetailE::FAR, FigureDetailE::NEAR } )
+        for ( FigureDetailE how : { FigureDetailE::MIDDLE, FigureDetailE::FAR, FigureDetailE::NEAR } )
             if ( const Mesh *mesh = ready( how, ride ) ) return mesh;
         if ( ride >= FigureThrown )
             for ( int as = FigureThrown + ( ride - FigureThrown ) % 2; as < FigureThrown + 2 * FigurePoses; as += 2 )
