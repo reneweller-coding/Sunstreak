@@ -85,6 +85,8 @@ struct Cross
     WaterTone      m_inland{};        ///< ponds and the rivers under bridges
     float          m_fresh = 0.0f;    ///< 0..1 the water beside the road is a river or a lake
     float          m_flotsam = 0.0f;  ///< 0..1 how much flotsam floats on its inland water and in its harbours
+    bool           m_overWater = false;   ///< in a pass over water: one flat sheet lies below, no water beside the road
+    float          m_sheet = 0.0f;        ///< there the sheet's height, relative to the chunk's origin
 };
 
 /** @brief Kinds of strips across the road. */
@@ -112,6 +114,51 @@ Color underLamp( Color col, float light )
 }
 
 constexpr Mat   GroundMat = { -1.0f, 0.0f };          ///< marks land for the shader's neon grid
+constexpr long  PassRamp = 60;        ///< segments before and after a pass over water across which the water comes to its height
+
+/**
+ * @brief The water below a pass (Serpentine::m_sheet): a flat sheet on the side below the foot, about 2.5 km deep, pale
+ *        along the shore and deepening away from it. Laid in cells, since the world bends down with distance.
+ * @param[in,out] ground  the chunk's ground mesh
+ * @param[in]     pass    the pass
+ * @param[in]     foot    the cross-section at its first segment (colours and water tone)
+ * @param[in]     origin  the chunk's origin
+ */
+void passWater( MeshBuilder &ground, const Serpentine &pass, const Cross &foot, const Vec3d &origin )
+{
+    const double ax = pass.m_axisX, az = pass.m_axisZ;
+    float        shore = 0.0f;   // how far below the foot the mountainside dips under
+    while ( shore > -2000.0f && pass.height( pass.m_origin.m_x + ax * shore, pass.m_origin.m_z + az * shore ) >
+                                    static_cast<double>( pass.m_sheet ) )
+        shore -= 10.0f;
+    const Color sea = foot.m_sea.m_color;
+    const float lake = foot.m_fresh;
+    const Color shallow = lerpColor( lerpColor( sea, Color{ 190, 240, 228, 255 }, 0.4f ),
+                                     lerpColor( sea, Color{ 196, 186, 150, 255 }, 0.18f ), lake );
+    const Color deep = lerpColor( lerpColor( scaleColor( sea, 0.62f ), Color{ 16, 40, 96, 255 }, 0.25f ),
+                                  scaleColor( sea, 0.8f ), lake );
+    constexpr int Rows = 9, Columns = 20;
+    const float   along[Rows] = { 120.0f, shore + 20.0f, shore - 40.0f,  shore - 180.0f, shore - 380.0f,
+                                  shore - 640.0f, shore - 980.0f, shore - 1500.0f, shore - 2500.0f };
+    const Color   tone[Rows] = { shallow, shallow, lerpColor( shallow, sea, 0.6f ), sea, lerpColor( sea, deep, 0.5f ),
+                                 deep, deep, deep, deep };
+    const Mat     water = { foot.m_surface.m_waterGlow, foot.m_sea.m_gloss };
+    const float   y = static_cast<float>( static_cast<double>( pass.m_sheet ) - origin.m_y ) - 0.25f;
+    auto          spot = [&]( int r, int k )
+    {
+        const double d = along[r], l = -2500.0 + 5000.0 * static_cast<double>( k ) / Columns;
+        return Vector3{ static_cast<float>( pass.m_origin.m_x + ax * d + az * l - origin.m_x ), y,
+                        static_cast<float>( pass.m_origin.m_z + az * d - ax * l - origin.m_z ) };
+    };
+    for ( int r = 0; r + 1 < Rows; ++r )
+        for ( int k = 0; k < Columns; ++k )
+        {
+            const Vector3 q[4] = { spot( r, k ), spot( r, k + 1 ), spot( r + 1, k + 1 ), spot( r + 1, k ) };
+            const Color   col[4] = { tone[r], tone[r], tone[r + 1], tone[r + 1] };
+            const Mat     mat[4] = { water, water, water, water };
+            ground.quadV( q, col, mat );
+        }
+}
 
 constexpr int   LandRows = static_cast<int>( std::size( LandOffsets ) );   ///< how many
 constexpr float FrontWater = -1.4f;     ///< how high a waterfront's water may stand, above the road (m)
@@ -1337,6 +1384,19 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             SeasonLook{ lerpf( la.m_autumn, lb.m_autumn, seg.m_blend ), lerpf( la.m_winter, lb.m_winter, seg.m_blend ),
                         lerpf( la.m_bare, lb.m_bare, seg.m_blend ), lerpf( la.m_spring, lb.m_spring, seg.m_blend ) };
         x.m_terrain = blendTerrain( a.m_terrain, b.m_terrain, seg.m_blend );
+        // A pass over water (Serpentine::m_sheet): towards it the water beside the road comes to the sheet's height and
+        // fills its sides; inside it there is none beside the road, so nothing floats or stands in the air.
+        if ( const Serpentine *pass = track.waterPassNear( j, PassRamp ) )
+        {
+            const long  out = j < pass->m_first ? pass->m_first - j : j > pass->m_last ? j - pass->m_last : 0;
+            const float t = 1.0f - smoothstepf( 0.0f, static_cast<float>( PassRamp ), static_cast<float>( out ) );
+            Terrain    &land = x.m_terrain;
+            land.m_seaLevel = lerpf( land.m_seaLevel, pass->m_sheet - static_cast<float>( seg.m_pos.m_y ), t );
+            for ( float *water : { &land.m_waterLeft, &land.m_waterRight } )
+                if ( *water > 0.3f ) *water = out == 0 ? 0.0f : lerpf( *water, 1.0f, t );
+            x.m_overWater = out == 0;
+            x.m_sheet = pass->m_sheet - static_cast<float>( c.m_origin.m_y );
+        }
         // The water's tone at this time of year, of either place before they blend.
         const BiomeE ida = static_cast<BiomeE>( seg.m_biome ), idb = static_cast<BiomeE>( seg.m_biomeTo );
         const bool   same = ida == idb;
@@ -2848,6 +2908,27 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 ground.quad( p[0], p[1], p[2], p[3], col, Mat{ GroundMat.m_emissive, sf.m_groundGloss } );
             }
         }
+        // Below a pass over water lies one flat sheet, the same in every chunk near it, so that from every hairpin one
+        // looks down on it (the strips beside the road would stand above one another as dark slabs).
+        if ( j == i0 )
+            for ( long jj = i0; jj <= i0 + ChunkSegments; jj += 4 )
+                if ( const Serpentine *pass = track.waterPassNear( std::min( jj, i0 + ChunkSegments - 1 ), PassRamp ) )
+                {
+                    passWater( ground, *pass, cross( pass->m_first ), c.m_origin );
+                    break;
+                }
+        // Where the land of a pass ends high over its water, it falls away in a steep face.
+        if ( A.m_overWater )
+            for ( int s = 0; s < 2; ++s )
+                if ( ( s == 0 ? seg.m_reachL : seg.m_reachR ) <= 0.0f )
+                {
+                    constexpr int Out = LandRows - 1;
+                    const Vector3 p = at( A, landRow( j ).m_lateral[s][Out], landRow( j ).m_height[s][Out] ),
+                                  q = at( B, landRow( j + 1 ).m_lateral[s][Out], landRow( j + 1 ).m_height[s][Out] );
+                    if ( std::max( p.y, q.y ) > A.m_sheet )
+                        ground.quad( p, q, { q.x, A.m_sheet - 1.0f, q.z }, { p.x, A.m_sheet - 1.0f, p.z },
+                                     scaleColor( sf.m_groundFar, 0.8f ), GroundMat );
+                }
         // The sea: left, right or both (sinking away while a crossfade removes it). Pale and green over the shallows,
         // deepening away from the shore; where it meets the land, a line of surf.
         for ( float side : { -1.0f, 1.0f } )
@@ -4845,6 +4926,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         return false;
                     }
                     if ( railed && d < 2.0f ) return false;
+                    // Nothing on land that lies under the water of a pass.
+                    if ( A.m_overWater && rowY( landRow( j ), side * ( A.m_edge + d ) ) < A.m_sheet + 0.6f ) return false;
                     if ( motorwayTakes( track, j, side, d ) ) return false;   // a barrier's bank, a slip road, a bridge
                     // Nothing in the air over a canyon or inside a rock wall (Relief.h).
                     if ( reliefTakes( track, j, side * ( A.m_edge + d ), A.m_edge, 1.0f ) ) return false;

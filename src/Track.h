@@ -259,6 +259,15 @@ struct Serpentine
     float m_summit = 0.0f;   ///< the summit's distance along the axis
     float m_top = 0.0f;      ///< and its height over the origin
     float m_end = 0.0f;      ///< the last segment's distance along the axis
+    float m_sheet = NoSheet; ///< the height (world) of the water lying below the foot, NoSheet: none
+
+    static constexpr float NoSheet = -1e9f;   ///< a pass with no water below it
+
+    /**
+     * @brief Whether the pass looks down on water (the sea, a fjord, a crater lake).
+     * @return true if so
+     */
+    bool overWater() const { return m_sheet > NoSheet; }
 
     /**
      * @brief The mountainside's height at a point.
@@ -269,8 +278,15 @@ struct Serpentine
     double height( double x, double z ) const
     {
         const float d =
-            std::clamp( static_cast<float>( ( x - m_origin.m_x ) * m_axisX + ( z - m_origin.m_z ) * m_axisZ ), -120.0f,
-                        m_end + 120.0f );
+            std::clamp( static_cast<float>( ( x - m_origin.m_x ) * m_axisX + ( z - m_origin.m_z ) * m_axisZ ),
+                        overWater() ? -2500.0f : -120.0f, m_end + 120.0f );
+        if ( overWater() && d < -60.0f )
+        {
+            // Above water the mountainside runs on below the foot, steeper where the drop is deep, until it dips under.
+            const float drop = static_cast<float>( m_origin.m_y ) - m_sheet + 25.0f;
+            const float slope = std::max( m_up, drop / 420.0f );
+            return m_origin.m_y + static_cast<double>( std::max( -drop, -60.0f * m_up + slope * ( d + 60.0f ) ) );
+        }
         return m_origin.m_y + static_cast<double>( std::min( m_up * d, m_top - m_down * ( d - m_summit ) ) );
     }
 };
@@ -366,6 +382,14 @@ public:
      * @return it, or nullptr
      */
     const Serpentine *serpentineAt( long index ) const;
+
+    /**
+     * @brief The pass over water (Serpentine::overWater) a segment lies in or near.
+     * @param[in] index  the segment
+     * @param[in] reach  how many segments before and after it still count
+     * @return it, or nullptr
+     */
+    const Serpentine *waterPassNear( long index, long reach ) const;
 
     /**
      * @brief The road at a distance.

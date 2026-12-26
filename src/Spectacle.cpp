@@ -174,6 +174,10 @@ void Spectacle::update( float dt, const Track &track, const PlayerCar &player, b
             break;
         case SkyE::SHIP:
         {
+            // (Over a pass the water lies far below the road: a ship beside it would hang in the air.)
+            if ( ( place.m_hairpins > 0 || place.m_summitHeight > 0 ) &&
+                 std::max( place.m_terrain.m_waterLeft, place.m_terrain.m_waterRight ) > 0.3f )
+                break;
             const float side = place.m_terrain.m_waterLeft >= place.m_terrain.m_waterRight ? -1.0f : 1.0f;
             m_things.push_back( { SKY_SHIP, player.m_s + 1300.0, side * 170.0f, place.m_terrain.m_seaLevel + 3.0f,
                                   m_dir > 0.0f ? 0.0f : PI } );

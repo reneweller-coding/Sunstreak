@@ -50,6 +50,30 @@ static int tunnelsOf( const char *place, int &bends )
 
 void seaRoadTests( void ( *check )( bool, const char * ) )
 {
+    {   // The water below a pass lies flat, under every road of it, and the mountainside dips into it below the foot.
+        bool under = true, dips = true;
+        for ( const char *place : { "SA_CALOBRA", "LYSEVEGEN", "KELOK_44" } )
+        {
+            TrackParams params;
+            params.m_biome = biomeId( place );
+            Track road( 11, params );
+            road.generateTo( StageLength );
+            const Serpentine *pass = nullptr;
+            for ( long j = 0; j < static_cast<long>( StageLength / SegmentLength ) && !pass; ++j )
+                pass = road.serpentineAt( j );
+            if ( !pass || !pass->overWater() )
+            {
+                under = dips = false;
+                continue;
+            }
+            for ( long j = pass->m_first; j <= pass->m_last; ++j )
+                under = under && road.segment( j ).m_pos.m_y >= pass->m_sheet + 3.9;
+            dips = dips && pass->height( pass->m_origin.m_x - 600.0 * pass->m_axisX,
+                                         pass->m_origin.m_z - 600.0 * pass->m_axisZ ) < pass->m_sheet;
+        }
+        check( under, "the water of a pass lies under all its road" );
+        check( dips, "below the foot of a pass the mountainside goes under its water" );
+    }
     {   // The tide's course by the clock: dry at the start, on the road when a normal drive is through.
         const double due = tideDue( StageLength, 70.0f );
         bool         rising = true;

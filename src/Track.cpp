@@ -975,6 +975,13 @@ const Serpentine *Track::serpentineAt( long index ) const
     return nullptr;
 }
 
+const Serpentine *Track::waterPassNear( long index, long reach ) const
+{
+    for ( const Serpentine &sp : m_serpentines )
+        if ( sp.overWater() && index >= sp.m_first - reach && index <= sp.m_last + reach ) return &sp;
+    return nullptr;
+}
+
 bool Track::planSerpentine( double s )
 {
     const int    stage = stageAt( s );
@@ -1219,6 +1226,15 @@ bool Track::planSerpentine( double s )
     sp.m_end = std::max( sp.m_summit + 50.0f, along( n - 1 ) );
     sp.m_up = sp.m_top / sp.m_summit;
     sp.m_down = static_cast<float>( py[top] - py[n - 1] ) / ( sp.m_end - sp.m_summit );
+    if ( std::max( place.m_terrain.m_waterLeft, place.m_terrain.m_waterRight ) > 0.3f )
+    {
+        // The water lies flat at one height: the sea at 0, a lake a little under the foot; never up to any road of the pass.
+        float low = static_cast<float>( *std::min_element( py.begin(), py.end() ) );
+        for ( size_t t = 0; t < tail; ++t )
+            low = std::min( low, static_cast<float>( m_segments[m_segments.size() - tail + t].m_pos.m_y ) );
+        const float level = place.m_fresh ? static_cast<float>( py[0] ) - 12.0f : 0.0f;
+        sp.m_sheet = std::min( level, low - 4.0f );
+    }
     m_serpentines.push_back( sp );
 
     for ( size_t i = 0; i < n; ++i )
