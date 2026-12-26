@@ -1784,3 +1784,6 @@ tree | place:PAPEETE | PALM*3 FLAMETREE*3
 tree       | place:COSTA_DEL_SOL | PALM*3 ORANGE
 tree       | place:LANZAROTE | PALM
 tree       | place:MURCIA | ORANGE*3 PALM
+
+# --- Legends man
+furniture | country:ISLE OF MAN | PILLAR_BOX RED_PHONE_BOX DT_FLOWER_POST BIN_IRON BENCH_WOOD*2 BOLLARDS_IRON BUS_SHELTER_GLASS*0.5

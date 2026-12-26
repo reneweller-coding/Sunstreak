@@ -393,3 +393,7 @@ mix place:SAN_BOLDO | - | - | trucks 0 | two 16
 mix place:TREMOLA | - | - | trucks 0 | two 22 adventure:28 tourer:22 naked:20 sport:20 supermoto:10
 mix place:LYSEVEGEN | - | - | trucks 0 | two 10 adventure:40 tourer:40 naked:20
 mix place:DEREBASI | pickup:4 hatch:2 suv:2 oldsaloon:2 | - | trucks 0 | two 8
+
+# --- Legends man
+mix country:ISLE OF MAN | hatch:48 suv:20 estate:10 saloon:10 mpv:4 van:8 | white:20 silver:16 grey:22 black:16 red:12 blue:12 green:2 | trucks 6 | two 14 sport:30 naked:26 tourer:24 adventure:12 scooter:8
+mix place:SNAEFELL | - | - | trucks 3 | two 45 sport:38 naked:28 tourer:20 adventure:10 supermoto:4

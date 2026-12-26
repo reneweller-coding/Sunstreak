@@ -1009,3 +1009,18 @@ rail WALL C4BEAC | place:SAN_BOLDO
 rail STONES ACA498 ACA498 | place:TREMOLA
 rail STONES 7E807A 7E807A | place:LYSEVEGEN
 portal ROCK | place:SAN_BOLDO, LYSEVEGEN
+
+# --- Legends man
+mph | ISLE OF MAN
+posts REDWHITE | ISLE OF MAN
+quality 4.9 | ISLE OF MAN
+width 3.3 | ISLE OF MAN
+studs | ISLE OF MAN
+style TRACTORS | ISLE OF MAN
+kerbs 1C1C1E EDECE4 | ISLE OF MAN
+traffic 100 | ISLE OF MAN
+pollution 10 | ISLE OF MAN
+waters 10 | ISLE OF MAN
+plastic 30 | ISLE OF MAN
+rail WALL 77736A | ISLE OF MAN
+portal ARCH | ISLE OF MAN

@@ -18,7 +18,7 @@ packs 8 | region:USA/CALIFORNIA
 packs 4 | country:AUSTRALIA
 packs 3 | country:CANADA, country:GERMANY, country:NEW ZEALAND
 packs 2 | country:MEXICO, country:BRAZIL, country:ARGENTINA, country:SOUTH AFRICA, country:ALASKA, country:HAWAII
-packs 2 | country:SWEDEN, country:NORWAY, country:DENMARK, country:FINLAND, country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:NORTHERN IRELAND, country:FRANCE, country:SPAIN, country:PORTUGAL, country:POLAND, country:CZECHIA, country:AUSTRIA, country:SWITZERLAND
+packs 2 | country:SWEDEN, country:NORWAY, country:DENMARK, country:FINLAND, country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:NORTHERN IRELAND, country:ISLE OF MAN, country:FRANCE, country:SPAIN, country:PORTUGAL, country:POLAND, country:CZECHIA, country:AUSTRIA, country:SWITZERLAND
 packs 1.5 | country:ITALY, country:NETHERLANDS, country:BELGIUM, country:JAPAN
 packs 1 | country:RUSSIA
 
@@ -38,8 +38,8 @@ club SOOT WEASELS | PITLANDS | country:GERMANY, country:AUSTRIA, country:SWITZER
 club POLDER OTTERS | LOWLANDS | country:NETHERLANDS, country:BELGIUM | ANCHOR 1C1A1A 1C3450 F09030 | 1 4 8
 club FJORD GOATS | WAY NORTH | country:SWEDEN, country:NORWAY, country:DENMARK, country:FINLAND | HORNS 1C1A1A 1C1A1A A8D4E8 | 1 4 9
 club MIDNIGHT PIKES | LAKE ROADS | country:SWEDEN, country:NORWAY, country:DENMARK, country:FINLAND | COMPASS 16202A 16202A E8E8E0 | 1 4 8
-club SODDEN CROWS | WET SIDE | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:NORTHERN IRELAND | WINGS 1C1A1A 1C1A1A C8CCD0 | 1 4 9
-club PEAT WARDENS | THE MOORS | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:NORTHERN IRELAND | FLAME 221C14 221C14 D89040 | 1 4 8
+club SODDEN CROWS | WET SIDE | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:NORTHERN IRELAND, country:ISLE OF MAN | WINGS 1C1A1A 1C1A1A C8CCD0 | 1 4 9
+club PEAT WARDENS | THE MOORS | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:NORTHERN IRELAND, country:ISLE OF MAN | FLAME 221C14 221C14 D89040 | 1 4 8
 club MISTRAL BOARS | LE MIDI | country:FRANCE | WOLF 1C1A1A 1E2C5A F0ECE0 | 1 4 9
 club PARCHED BULLS | MESETA | country:SPAIN, country:PORTUGAL | HORNS 2A1C14 8A2418 F4E4B0 | 1 4 9
 club LAVA FRIARS | SOUTH SLOPE | country:ITALY | FLAME 1C1A1A 1C1A1A F06428 | 1 4 8

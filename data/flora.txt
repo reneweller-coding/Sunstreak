@@ -668,8 +668,8 @@ species | carnauba | FANPALM | 9 | 3 | 6 | a49884 | 8ca470 | evergreen
 species | buriti | FANPALM | 12 | 5 | 8 | 8c7c68 | 548c38 | evergreen
 
 # --- More of every land: they join the mix ("also"), the lines above keep their say
-p | BROADLEAF | country:ENGLAND, SCOTLAND, WALES, IRELAND, NORTHERN IRELAND, NORWAY, SWEDEN, FINLAND | rowan | 0.15 | also
-p | BROADLEAF | country:ENGLAND, SCOTLAND, WALES, IRELAND, NORTHERN IRELAND, NORWAY, SWEDEN, FINLAND | field maple | 0.1 | also
+p | BROADLEAF | country:ENGLAND, SCOTLAND, WALES, IRELAND, NORTHERN IRELAND, ISLE OF MAN, NORWAY, SWEDEN, FINLAND | rowan | 0.15 | also
+p | BROADLEAF | country:ENGLAND, SCOTLAND, WALES, IRELAND, NORTHERN IRELAND, ISLE OF MAN, NORWAY, SWEDEN, FINLAND | field maple | 0.1 | also
 p | BUSH | country:ENGLAND, SCOTLAND, WALES, IRELAND, GERMANY, POLAND, FRANCE | elder | 0.3 | also
 p | BROADLEAF | country:FRANCE, ITALY, SPAIN, ROMANIA, HUNGARY, BULGARIA, MOLDOVA, UKRAINE | walnut | 0.15 | also
 p | BROADLEAF | country:FRANCE, ITALY, SPAIN, ROMANIA, HUNGARY, BULGARIA, MOLDOVA, UKRAINE | robinia | 0.15 | also
@@ -815,7 +815,7 @@ avenue | country:PAKISTAN | blue gum | 10 | 0.15
 # Kinds: fern bilberry bamboo_grass palmetto broadleaf bracken fallen_log log_stack young_rows high_seat stump ivy kudzu liana
 floor | country:NORWAY, SWEDEN, FINLAND, RUSSIA, ESTONIA, LATVIA, LITHUANIA, GERMANY, AUSTRIA, CZECHIA, POLAND, SWITZERLAND, CANADA | bilberry | 0.5
 floor | country:NORWAY, SWEDEN, FINLAND, GERMANY, AUSTRIA, CZECHIA, POLAND, SWITZERLAND, CANADA, SLOVENIA, ROMANIA | fern | 0.3
-floor | country:ENGLAND, SCOTLAND, WALES, IRELAND, NORTHERN IRELAND | bracken | 0.6
+floor | country:ENGLAND, SCOTLAND, WALES, IRELAND, NORTHERN IRELAND, ISLE OF MAN | bracken | 0.6
 floor | country:ENGLAND, SCOTLAND, WALES, IRELAND, FRANCE, BELGIUM, NETHERLANDS, GERMANY | ivy | 0.35
 floor | country:JAPAN, SOUTH KOREA | bamboo_grass | 0.8
 floor | country:JAPAN, TAIWAN | fern | 0.3
