@@ -5712,7 +5712,7 @@ int main( int argc, char **argv )
                 Vector3 lo{}, hi{};
                 if ( !mesh.bounds( lo, hi ) ) return;
                 const float front = hi.z - 0.5f * length, back = -lo.z - 0.5f * length;
-                if ( std::max( std::abs( front ), std::abs( back ) ) > 0.8f )   // (a tractor's lamps stand on arms)
+                if ( std::max( std::abs( front ), std::abs( back ) ) > 0.45f )
                     outside += name + " (" + std::to_string( front ) + ", " + std::to_string( back ) + ") ";
             };
             for ( bool second : { false, true } )

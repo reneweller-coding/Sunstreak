@@ -1242,33 +1242,50 @@ std::vector<VehicleSpec> regionalVehicles( bool second )
             4.6f, 1.62f, bit( FleetE::EASTERN ), 0, 0.85f, false );
     // The tractors: one for every form and paint of data/machines.txt, so that the one on the road is the one the fields
     // round it would have (Tractors.h, tractorFor()); and each with a loaded trailer for harvest time.
+    using Build = std::function<void( MeshBuilder &, CarDetailE )>;
+    // How long a tractor is with what it draws depends on its form: measured on the form from afar (which carries no
+    // lamps), and built about the middle of that.
+    auto measured = [&]( const char *name, Build build, float width, float pace )
+    {
+        MeshBuilder far;
+        build( far, CarDetailE::FAR );
+        Vector3 lo{}, hi{};
+        far.bounds( lo, hi );
+        const float shift = -0.5f * ( lo.z + hi.z );
+        add(
+            name,
+            [build, shift]( MeshBuilder &mb, CarDetailE d )
+            {
+                MeshBuilder whole;
+                build( whole, d );
+                mb.append( whole, Vector3{ 0.0f, 0.0f, shift }, 0.0f, 1.0f );
+            },
+            hi.z - lo.z + 0.1f, width, 0u, 2, pace, false );
+    };
     for ( const TractorPick &t : everyTractor() )
     {
         if ( t.m_form == TractorE::CRAWLER ) continue;   // tracks stay off the road
-        const bool  walking = t.m_form == TractorE::WALKING, big = t.m_form == TractorE::PRAIRIE;
-        const float length = walking ? 5.0f : big ? 5.8f : 3.7f, width = walking ? 2.0f : big ? 2.9f : 2.3f;
-        add(
+        const bool  walking = t.m_form == TractorE::WALKING;
+        const float width = walking ? 2.0f : t.m_form == TractorE::PRAIRIE ? 2.9f : 2.3f;
+        measured(
             "tractor",
             [t, walking]( MeshBuilder &mb, CarDetailE d )
             {
                 buildTractor( mb, t.m_form, t.m_paint, d, true, 11u + static_cast<uint64_t>( t.m_form ) );
                 if ( walking ) buildTrailer( mb, -1.5f, rgb( 70, 110, 90 ), rgb( 198, 170, 92 ), 0.35f, d );
             },
-            length, width, 0u, 2, walking ? 0.2f : 0.36f, false );
+            width, walking ? 0.2f : 0.36f );
         out.back().m_tractor = static_cast<int8_t>( t.m_form );
         out.back().m_paint = t.m_paint;
         if ( walking ) continue;
-        add(
+        measured(
             "harvest tractor",
             [t]( MeshBuilder &mb, CarDetailE d )
             {
-                // Built about the middle of the pair.
-                MeshBuilder pair;
-                buildTractor( pair, t.m_form, t.m_paint, d, true, 41u );
-                buildTrailer( pair, tractorHitch( t.m_form ) + 0.2f, rgb( 90, 94, 100 ), rgb( 204, 168, 80 ), 0.6f, d );
-                mb.append( pair, Vector3{ 0.0f, 0.0f, 1.8f }, 0.0f, 1.0f );
+                buildTractor( mb, t.m_form, t.m_paint, d, true, 41u );
+                buildTrailer( mb, tractorHitch( t.m_form ) + 0.2f, rgb( 90, 94, 100 ), rgb( 204, 168, 80 ), 0.6f, d );
             },
-            length + 3.9f, width, 0u, 2, 0.32f, false );
+            width, 0.32f );
         out.back().m_tractor = static_cast<int8_t>( t.m_form );
         out.back().m_paint = t.m_paint;
     }
