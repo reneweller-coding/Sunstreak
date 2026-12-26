@@ -1,0 +1,4 @@
+# Reiseführer, Antarktis: Rossmeer und Pol.
+DRY_VALLEYS | Fast schneefreie Täler: vom Wind geschliffene Felsen, gefrorene Seen und ein Gletscher mit rostroter Sole.
+ROSS_ISLAND | Ein rauchender Vulkan über zwei Stationen, am Ufer eine alte Holzhütte aus der Zeit der ersten Expeditionen.
+SOUTH_POLE | Die Traverse folgt Fähnchen über Schelfeis und Gletscher zum Pol, wo jede Richtung Norden ist.

@@ -1,0 +1,4 @@
+# The travel guide, Antarctica: the Ross Sea and the Pole.
+DRY_VALLEYS | Valleys almost free of snow: wind-carved boulders, frozen lakes and a glacier that bleeds rust-red brine.
+ROSS_ISLAND | A smoking volcano above two stations, and on the shore an old wooden hut from the first expeditions.
+SOUTH_POLE | The traverse follows flags over ice shelf and glacier to the Pole, where every direction is north.

@@ -56,25 +56,89 @@ place DRY_VALLEYS | MCMURDO DRY VALLEYS | ANTARCTICA | GOLDEN | VICTORIA LAND
     piste gravel
     land 7A6652 6A5846 8C7862
     ranges 5E4C40 E8EEF4 18
-    hills 40 14 8
+    peak massif -16 22 8 584438 EEF4FA 0.62
+    hills 16 6 4
     drive 2 0.2 0.9 1
     bends 0.4 0.35 0.25
     p ROCK 0.2 2 80
+    c 5A4A3E
+    p BOULDER 0.02 8 90
+    c 4E4036
+    landmark AN_BLOOD_FALLS 20 30
+    once 2
+    landmark AN_FROZEN_LAKE 13 18
+    once 2
+    landmark AN_HANGING_GLACIER 80 110
+    once 2
+    landmark AN_FIELD_CAMP 8 15
+    once 2
+    landmark AN_HELICOPTER 8 18
+    once 2
+    landmark AN_LAKE_DRILL 8 14
+    once 2
+    landmark AN_STONE_ARCH 7 14
+    once 3
+    landmark AN_WEATHER_SITE 8 20
+    once 3
+    scatter AN_VENTIFACTS 0.02 7 60 0.7 1.5
 
 place ROSS_ISLAND | ROSS ISLAND | ANTARCTICA | ARCTIC | ROSS SEA
     piste
     sea 0.5 0 -3
     land E6EDF3 DDE6EE EFF4F8
-    ranges 5E5A58 F0F4F8 16
+    ranges 5E5A58 F0F4F8 12
+    peak broad 10 30 12 46403E F2F6FA 0.55 smoke
     hills 24 8 5
     drive 2 0.2 0.9 2
     bends 0.4 0.35 0.2
     p ROCK 0.08 3 70
+    landmark AN_MCMURDO 20 28
+    once 1
+    landmark AN_SCOTT_BASE 18 28
+    once 1
+    landmark AN_DISCOVERY_HUT 11 18
+    once 1
+    landmark AN_OBSERVATION_HILL 55 90
+    once 2
+    landmark AN_WIND_TURBINES 45 80
+    once 2
+    landmark AN_ICE_RUNWAY 9 14
+    once 2
+    landmark AN_DIVE_HUT 9 16
+    once 2
+    landmark AN_ADELIES 7 10
+    once 3
+    landmark AN_WEDDELL_SEALS 10 18
+    once 3
+    scatter AN_ADELIES 0.028 10 30 1 1.25
+    roam adelieross 4 8 8 24 walk 1
+    scatter AN_WEDDELL_SEALS 0.003 14 50 0.9 1.1
+    scatter AN_PRESSURE_RIDGE 0.012 16 90 0.8 1.4
+    scatter AN_FUEL_TANKS 0.002 18 60 1 1
 
 place SOUTH_POLE | SOUTH POLE TRAVERSE | ANTARCTICA | ARCTIC | 90 DEGREES SOUTH
     piste
     land E6EDF3 DDE6EE EFF4F8
     hills 6 1 1
+    ranges 56504E EEF4FA 8
     drive 2 0.15 0.95 1
     bends 0.25 0.2 0.05
     legend A LINE OF FLAGS TO THE BOTTOM OF THE WORLD
+    landmark AN_SOUTH_POLE 9 12
+    once 1
+    landmark AN_TELESCOPE 28 55
+    once 1
+    landmark AN_SKI_PLANE 24 40
+    once 1
+    landmark AN_TRACTOR_TRAIN 6 10
+    once 3
+    landmark AN_CREVASSES 7 12
+    once 3
+    landmark AN_NUNATAKS 100 130
+    once 3
+    landmark AN_BALLOON_LAUNCH 8 16
+    once 2
+    landmark AN_SNOW_WALL 8 15
+    once 3
+    scatter AN_DRUM_DEPOT 0.005 8 30 1 1
+    scatter AN_CREVASSES 0.003 9 35 0.9 1.3
