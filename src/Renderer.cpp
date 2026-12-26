@@ -333,6 +333,54 @@ void quad2( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color colA, Color colC )
 }
 
 /**
+ * @brief How solid a vehicle is drawn that comes between the eye and the player's own car: one close behind would fill the
+ *        picture of the camera that follows the car, so it turns see-through.
+ * @param[in] p         where it stands
+ * @param[in] width     its width (m)
+ * @param[in] length    its length (m)
+ * @param[in] height    its height (m)
+ * @param[in] eye       the camera
+ * @param[in] own       where the player's car stands
+ * @param[in] ownWidth  its width (m)
+ * @return 1 for solid, down to 0.2 right in the line of sight
+ */
+float solidBeforeEye( const Pose &p, float width, float length, float height, const Vec3d &eye, const Pose &own,
+                      float ownWidth )
+{
+    // Everything in the vehicle's own space: to its left, up, ahead.
+    const auto local = [&]( const Vector3 &v )
+    { return Vector3{ Vector3DotProduct( v, p.m_left ), Vector3DotProduct( v, p.m_up ), Vector3DotProduct( v, p.m_forward ) }; };
+    const Vector3 from = local( relativeTo( eye, p.m_pos ) ), to = local( relativeTo( own.m_pos, p.m_pos ) );
+    if ( Vector3Distance( from, to ) > 13.0f ) return 1.0f;   // not a camera that follows the car
+    for ( int step = 0; step < 5; ++step )
+    {
+        const float grow = 0.05f + 0.16f * static_cast<float>( step );
+        const float half[3] = { 0.5f * width + grow, height + grow, 0.5f * length + grow };
+        for ( const float side : { -0.45f, 0.0f, 0.45f } )
+        {
+            const Vector3 across = local( Vector3Scale( own.m_left, side * ownWidth ) );
+            const float   a[3] = { from.x, from.y, from.z };
+            const float   d[3] = { to.x + across.x - from.x, to.y + 0.4f - from.y, to.z + across.z - from.z };
+            float         in = 0.0f, out = 1.0f;
+            for ( int axis = 0; axis < 3; ++axis )
+            {
+                const float low = axis == 1 ? 0.0f : -half[axis];
+                if ( std::abs( d[axis] ) < 1e-5f )
+                {
+                    if ( a[axis] < low || a[axis] > half[axis] ) out = -1.0f;
+                    continue;
+                }
+                const float one = ( low - a[axis] ) / d[axis], two = ( half[axis] - a[axis] ) / d[axis];
+                in = std::max( in, std::min( one, two ) );
+                out = std::min( out, std::max( one, two ) );
+            }
+            if ( in <= out ) return 0.2f + 0.16f * static_cast<float>( step );
+        }
+    }
+    return 1.0f;
+}
+
+/**
  * @brief Whether a distance lies in a tunnel.
  * @param[in] track  the road
  * @param[in] s      the distance
@@ -1248,6 +1296,22 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         float m_w, m_l;
     };
     std::vector<Shadow> shadows;
+    // What comes between the eye and the own car (solidBeforeEye()): drawn see-through after everything solid.
+    struct Veiled
+    {
+        const Mesh *m_mesh;
+        Matrix      m_at;
+        float       m_alpha;
+    };
+    std::vector<Veiled> veiled;
+    const bool          follows = in.m_player && in.m_drawPlayer;
+    const Pose          own = in.m_player ? in.m_player->pose( track ) : Pose{};
+    const auto          solid = [&]( const Pose &p, double carS, float width, float length, float height )
+    {
+        return follows && std::abs( carS - playerS ) < 24.0
+                   ? solidBeforeEye( p, width, length, height, cam.m_pos, own, in.m_player->m_spec.m_width )
+                   : 1.0f;
+    };
     if ( in.m_traffic )
     {
         setV3( s, "grimeColor", linearRgb( in.m_carDirt.m_color ) );
@@ -1263,6 +1327,16 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             const double rolled = std::fmod( c.m_s, 4096.0 );
             setF( s, "wheelRoll", static_cast<float>( c.m_oncoming ? 4096.0 - rolled : rolled ) + 0.001f );
             const VehicleModel &model = models.m_traffic[c.m_model];
+            if ( const float k = c.m_animal || c.m_swim || c.m_down
+                                     ? 1.0f
+                                     : solid( p, c.m_s, c.m_width, c.m_length, c.m_length > 6.0f ? 3.2f : 1.5f );
+                 k < 1.0f )
+            {
+                veiled.push_back( { &vehicleMesh( model, false ), leanMatrix( c, p, origin ), k } );
+                if ( c.m_lift < 0.5f ) shadows.push_back( { p, c.m_width, c.m_length } );
+                setF( s, "wheelRoll", 0.0f );
+                continue;
+            }
             // The dirt of the land it drives in: lorries and buses more, patrol cars little, two-wheelers and animals none.
             if ( !c.m_animal && !c.m_swim && !model.m_twoWheeler )
             {
@@ -1620,6 +1694,12 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
         const Pose          p = roadPose( track, c.m_s, c.m_x, c.m_yaw );
         const Matrix        m = poseMatrix( p, origin );
+        if ( const float k = solid( p, c.m_s, vm.m_width, vm.m_length, 1.6f ); k < 1.0f )
+        {
+            veiled.push_back( { &vehicleMesh( vm, false ), m, k } );
+            shadows.push_back( { p, vm.m_width, vm.m_length } );
+            continue;
+        }
         setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, c.m_s ) );
         setF( s, "wheelRoll", static_cast<float>( std::fmod( c.m_s, 4096.0 ) ) + 0.001f );
         DrawMesh( vehicleMesh( vm, std::abs( c.m_s - playerS ) > CarFar ), m_material, m );
@@ -1641,6 +1721,14 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     {
         if ( c.m_alpha < 1.0f || c.m_s - playerS > ViewDistance ) continue;
         const Pose p = roadPose( track, c.m_s, c.m_x, c.m_yaw );
+        if ( const float k = solid( p, c.m_s, carSpec( c.m_car ).m_width, carSpec( c.m_car ).m_length, 1.3f ); k < 1.0f )
+        {
+            const Matrix at = poseMatrix( p, origin );
+            veiled.push_back( { c.m_mesh ? c.m_mesh : &models.playerCar( c.m_car, c.m_paint, false ),
+                                c.m_lean == 0.0f ? at : MatrixMultiply( MatrixRotateZ( c.m_lean ), at ), k } );
+            shadows.push_back( { p, carSpec( c.m_car ).m_width, carSpec( c.m_car ).m_length } );
+            continue;
+        }
         setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, c.m_s ) );
         // A rival, a local hero, a thief: its wheels turn as it rolls.
         setF( s, "wheelRoll", static_cast<float>( std::fmod( c.m_s, 4096.0 ) ) + 0.001f );
@@ -1732,10 +1820,16 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         if ( in.m_otherDress && in.m_otherDress->m_bike.m_on )
             drawBike( in.m_otherDress->m_bike, pc, at, false, false, false, m_material );
         else
-            DrawMesh( in.m_otherDress && in.m_otherDress->m_livery.vaoId
-                          ? in.m_otherDress->m_livery
-                          : models.playerCar( in.m_otherCar, in.m_otherPaint, false ),
-                      m_material, at );
+        {
+            const Mesh &body = in.m_otherDress && in.m_otherDress->m_livery.vaoId
+                                   ? in.m_otherDress->m_livery
+                                   : models.playerCar( in.m_otherCar, in.m_otherPaint, false );
+            const float k = solid( pose, pc.m_s, pc.m_spec.m_width, pc.m_spec.m_length, 1.3f );
+            if ( k < 1.0f )
+                veiled.push_back( { &body, at, k } );
+            else
+                DrawMesh( body, m_material, at );
+        }
         const float h = static_cast<float>( pc.m_y - roadPose( track, pc.m_s, pc.m_x, 0.0f ).m_pos.m_y );
         const float k = 1.0f / ( 1.0f + std::max( 0.0f, h ) * 0.2f );
         shadows.push_back( { roadPose( track, pc.m_s, pc.m_x, pc.m_yawVisual + pc.m_spin ), pc.m_spec.m_width * k,
@@ -1774,6 +1868,12 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         const Matrix at = poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin );
         DrawMesh( c.m_mesh ? *c.m_mesh : models.playerCar( c.m_car, c.m_paint, false ), m_material,
                   c.m_lean == 0.0f ? at : MatrixMultiply( MatrixRotateZ( c.m_lean ), at ) );
+    }
+    for ( const Veiled &v : veiled )
+    {
+        setF( s, "objectAlpha", v.m_alpha );
+        setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, playerS ) );
+        DrawMesh( *v.m_mesh, m_material, v.m_at );
     }
     // The glass of undersea tunnels: tinted panes, shiny, seen through.
     setF( s, "objectAlpha", 0.24f );

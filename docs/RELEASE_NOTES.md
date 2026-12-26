@@ -5,11 +5,12 @@
 Two at one screen, a championship with drivers who have names and habits, journeys of your own between any two places, a
 life as a courier with a workshop, and the whole game in German. Antarctica is on the tour, crossed by snowmobile, and
 with the Isle of Man and twelve new legendary roads it now counts 2,031 places in 204 countries and territories. People,
-animals and vehicles are rounder. It starts sooner and needs less memory.
+animals and vehicles are rounder. It needs less memory.
 
 - **Two players:** one computer, one screen in two halves, top and bottom or side by side. DUEL is a race over 5, 10 or 20
   km, alone or among ten rivals; TOUR TOGETHER is the world tour without a clock, the leader choosing at the forks. Two
   gamepads, one gamepad and the keyboard, or two on the keyboard. CATCH-UP pulls the car behind gently along.
+- **A clear view of your own car:** whoever drives close behind you turns see-through instead of filling the picture.
 - **A championship round the world:** a season of eight races at real places on at least five continents, for cars and for
   motorcycles, through three divisions with promotion and relegation. Thirty-three rivals with names and ways of driving,
   from the rain specialist to the hothead; one of them is your opponent of the season. The five quick races are still
@@ -22,7 +23,7 @@ animals and vehicles are rounder. It starts sooner and needs less memory.
   touches the other modes.
 - **German:** menus, messages, places, rivals, goods and the travel guide. LANGUAGE in the settings switches at once; a new
   installation takes the language of the computer.
-- **Sooner there, with less memory:** about half a second to a second less until the title, and a fifth less memory.
+- **Less memory:** a sixth to a quarter less than 1.6.0, although there is more to see (Tokyo 665 instead of 879 MB).
 - **Snow ploughs plough:** behind one lies a cleared lane, dark and wet, with the grip of a wet road.
 - **Market day in town:** where a country keeps a market day, a row of stalls stands along one side of the street.
 - **Souvenirs told at a glance:** nine made anew, among them the Swiss Guard, the cichlids of Lake Malawi and the basalt
