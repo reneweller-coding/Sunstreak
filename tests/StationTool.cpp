@@ -32,7 +32,10 @@ extern "C" __declspec( dllimport ) int __stdcall GetThreadTimes( void *thread, u
 namespace
 {
 
-/** @brief Seconds of computing this thread has used: other programs on the machine do not count. */
+/**
+ * @brief How long this thread has computed: other programs on the machine do not count.
+ * @return seconds
+ */
 double computedSeconds()
 {
 #ifdef _WIN32
