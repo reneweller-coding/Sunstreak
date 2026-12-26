@@ -70,6 +70,12 @@ the same direction; the road turns under it. A second line replaces the first (o
 
 Fog, falling snow and dirty air hide it. A landmark beside the road is not the place for a mountain that is here.
 
+Tunnels of a place (words of a place block in data/places)
+    tunnels SHARE       chance that a long straight stretch runs through a tunnel
+    bendtunnels N|ALL   so many hairpins of its pass lie in the rock
+    shorttunnels N      N short, rough, unlit tunnels in its stage, in clusters, a horn sign before each
+    rockgallery         what would be a tunnel is a gallery along the cliff with windows (the road stays the same)
+
 National parks (words of a place block in data/places)
 ------------------------------------------------------
 

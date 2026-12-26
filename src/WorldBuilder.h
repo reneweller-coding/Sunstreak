@@ -1035,6 +1035,27 @@ public:
     }
 
     /**
+     * @brief Sends the road through short, rough, unlit tunnels in quick succession.
+     * @param[in] count  how many in the stage (0..255)
+     * @return this
+     */
+    W &shortTunnels( int count )
+    {
+        m_d.m_shortTunnels = static_cast<uint8_t>( std::clamp( count, 0, 255 ) );
+        return *this;
+    }
+
+    /**
+     * @brief Makes the tunnels galleries along the cliff with windows to the drop (the road's shape stays).
+     * @return this
+     */
+    W &rockGallery()
+    {
+        m_d.m_rockGallery = true;
+        return *this;
+    }
+
+    /**
      * @brief Keeps the landmarks of data/landmarks away: none is strewn here.
      * @return this
      */

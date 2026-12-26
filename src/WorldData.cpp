@@ -1064,6 +1064,8 @@ const std::unordered_map<std::string, StepT> &steps()
         { "ice", []( W &w, const Args & ) { w.ice(); } },
         { "bendtunnels", []( W &w, const Args &a )
           { w.bendTunnels( a.s( 0 ) == std::string( "ALL" ) ? 255 : static_cast<int>( a.f( 0 ) ) ); } },
+        { "shorttunnels", []( W &w, const Args &a ) { w.shortTunnels( static_cast<int>( a.f( 0 ) ) ); } },
+        { "rockgallery", []( W &w, const Args & ) { w.rockGallery(); } },
         { "town", []( W &w, const Args & ) { w.town(); } },
         { "nohomes", []( W &w, const Args & ) { w.noHomes(); } },
         { "park",

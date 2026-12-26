@@ -61,16 +61,12 @@ place SAN_BOLDO | PASSO SAN BOLDO | ITALY | MORNING | VENETO
     hills 50 40 20
     drive 2 0.2 0.96 4
     bends 1.0 1.0 0.95
-    tunnels 0.45
     cliffs left 15 170 limestone B2AC9C 8C877A gap 0.25
     rails
     posts 0
     p BROADLEAF 0.34 6 150
     p BROADLEAF 0.1 4 30 0.5 0.8
     p ROCK 0.06 3 50
-    landmark LG_SB_ROCK_FACE 12 20
-    once 5
-    scatter LG_SB_GALLERY 0.035 3 9 1 1
     landmark LG_SB_TRAFFIC_LIGHT 1.5 2
     once 2
     landmark LG_SB_OSTERIA 9 14
@@ -115,7 +111,9 @@ place LYSEVEGEN | LYSEVEGEN | NORWAY | ALPINE | ROGALAND
     snowwalls 4
     p ROCK 0.2 2 70
     p BOULDER 0.02 8 90
-    scatter LG_LY_DOME 0.045 5 35 0.7 1.4
+    scatter LG_LY_DOME 0.09 5 35 0.7 1.4
+    scatter LG_LY_DOME 0.05 30 140 1.8 3.4
+    p BOULDER 0.035 14 160 1.0 2.2
     scatter LG_LY_CAIRNS 0.04 2 5 1 1
     scatter LG_LY_TARN 0.018 6 25 1 1
     scatter LG_LY_SHEEP 0.022 3 16 1 1
@@ -124,7 +122,7 @@ place LYSEVEGEN | LYSEVEGEN | NORWAY | ALPINE | ROGALAND
     landmark LG_LY_POWER 8 18
 
 place SNAEFELL | SNAEFELL MOUNTAIN ROAD | ISLE OF MAN | MORNING
-    sea 0.3 0 -48
+    sea 0.12 0 -48
     clouds 0.65
     land 57823E 66804A 847C4C
     ranges 56685A 8A9688 7
@@ -151,8 +149,7 @@ place SNAEFELL | SNAEFELL MOUNTAIN ROAD | ISLE OF MAN | MORNING
     landmark LG_LAXEY_WHEEL 22 34
     landmark LG_BALLAUGH_BRIDGE 0.3 0.5
     landmark LG_FAIRY_BRIDGE 1 1.5
-    landmark LG_RIDERS_INN 2.2 2.6
-    once 2
+    scatter LG_RIDERS_INN 0.006 2 6 1 1
     landmark LG_MILE_29 0.8 1.2
     landmark LG_MILE_31 0.8 1.2
     landmark LG_MILE_33 0.8 1.2
@@ -229,7 +226,7 @@ place KELOK_44 | KELOK 44 | INDONESIA | MORNING | WEST SUMATRA
 place CANON_DEL_PATO | CANON DEL PATO | PERU | GOLDEN | ANCASH
     gorge right 6 220 240 3 6E5A48 54443A 7E6A54 river 3A7A50
     cliffs left 24 200 granite 5E5046 463A34
-    tunnels 0.8
+    shorttunnels 32
     legend THIRTY-FIVE TUNNELS CUT BY HAND
     fog 0.0003 D8C8B0
     land 7C664C 705C44 8A7458

@@ -87,7 +87,23 @@ struct Cross
     WaterTone      m_inland{};        ///< ponds and the rivers under bridges
     float          m_fresh = 0.0f;    ///< 0..1 the water beside the road is a river or a lake
     float          m_flotsam = 0.0f;  ///< 0..1 how much flotsam floats on its inland water and in its harbours
+    bool           m_overWater = false;   ///< in a pass over water: one flat sheet lies below, no water beside the road
+    float          m_sheet = 0.0f;        ///< there the sheet's height, relative to the chunk's origin
 };
+
+/**
+ * @brief Whether a place shows its hairpins' tunnels as mouths in a bare rock wall: a pass with "bendtunnels" whose place
+ *        has "cliffs" (which do not stand in a pass otherwise).
+ * @param[in] def  the place
+ * @return the cliffs' side of the relief, or nullptr
+ */
+const ReliefSide *bendFace( const BiomeDef &def )
+{
+    if ( def.m_bendTunnels == 0 ) return nullptr;
+    for ( const ReliefSide &r : def.m_relief )
+        if ( r.m_type == ReliefE::CLIFFS ) return &r;
+    return nullptr;
+}
 
 /** @brief Kinds of strips across the road. */
 enum class StripE
@@ -114,6 +130,53 @@ Color underLamp( Color col, float light )
 }
 
 constexpr Mat   GroundMat = { -1.0f, 0.0f };          ///< marks land for the shader's neon grid
+constexpr long  PassRamp = 60;        ///< segments before and after a pass over water across which the water comes to its height
+
+/**
+ * @brief The water below a pass (Serpentine::m_sheet): a flat sheet on the side below the foot, about 2.5 km deep, pale
+ *        along the shore and deepening away from it. Laid in cells, since the world bends down with distance.
+ * @param[in,out] ground  the chunk's ground mesh
+ * @param[in]     pass    the pass
+ * @param[in]     foot    the cross-section at its first segment (colours and water tone)
+ * @param[in]     origin  the chunk's origin
+ */
+void passWater( MeshBuilder &ground, const Serpentine &pass, const Cross &foot, const Vec3d &origin )
+{
+    const double ax = pass.m_axisX, az = pass.m_axisZ;
+    float        shore = 0.0f;   // how far below the foot the mountainside dips under
+    while ( shore > -2000.0f && pass.height( pass.m_origin.m_x + ax * shore, pass.m_origin.m_z + az * shore ) >
+                                    static_cast<double>( pass.m_sheet ) )
+        shore -= 10.0f;
+    const Color sea = foot.m_sea.m_color;
+    const float lake = foot.m_fresh;
+    const Color shallow = lerpColor( lerpColor( sea, Color{ 190, 240, 228, 255 }, 0.4f ),
+                                     lerpColor( sea, Color{ 196, 186, 150, 255 }, 0.18f ), lake );
+    const Color deep = lerpColor( lerpColor( scaleColor( sea, 0.62f ), Color{ 16, 40, 96, 255 }, 0.25f ),
+                                  scaleColor( sea, 0.8f ), lake );
+    constexpr int Rows = 9, Columns = 20;
+    const float   along[Rows] = { 120.0f, shore + 20.0f, shore - 40.0f,  shore - 180.0f, shore - 380.0f,
+                                  shore - 640.0f, shore - 980.0f, shore - 1500.0f, shore - 2500.0f };
+    // (Darker and duller than the water beside a road: seen from high up through the air it would else pale into the sky.)
+    const Color   dark = scaleColor( deep, 0.72f ), open = scaleColor( sea, 0.8f );
+    const Color   tone[Rows] = { shallow, shallow, lerpColor( shallow, open, 0.6f ), open, lerpColor( open, dark, 0.5f ),
+                                 dark, dark, dark, dark };
+    const Mat     water = { foot.m_surface.m_waterGlow, foot.m_sea.m_gloss * 0.4f };
+    const float   y = static_cast<float>( static_cast<double>( pass.m_sheet ) - origin.m_y ) - 0.25f;
+    auto          spot = [&]( int r, int k )
+    {
+        const double d = along[r], l = -2500.0 + 5000.0 * static_cast<double>( k ) / Columns;
+        return Vector3{ static_cast<float>( pass.m_origin.m_x + ax * d + az * l - origin.m_x ), y,
+                        static_cast<float>( pass.m_origin.m_z + az * d - ax * l - origin.m_z ) };
+    };
+    for ( int r = 0; r + 1 < Rows; ++r )
+        for ( int k = 0; k < Columns; ++k )
+        {
+            const Vector3 q[4] = { spot( r, k ), spot( r, k + 1 ), spot( r + 1, k + 1 ), spot( r + 1, k ) };
+            const Color   col[4] = { tone[r], tone[r], tone[r + 1], tone[r + 1] };
+            const Mat     mat[4] = { water, water, water, water };
+            ground.quadV( q, col, mat );
+        }
+}
 
 constexpr int   LandRows = static_cast<int>( std::size( LandOffsets ) );   ///< how many
 constexpr float FrontWater = -1.4f;     ///< how high a waterfront's water may stand, above the road (m)
@@ -892,7 +955,9 @@ float World::plainHeight( const Track &track, long index, float lateral, const T
         const float side = static_cast<float>( sp->height( x, z ) ) - road + rough;
         const float h = lerpf( -0.35f * smoothstepf( 0.0f, 4.0f, a ), side, smoothstepf( 2.0f, 9.0f, a ) );
         // Over a hairpin in the rock the mountain closes above the tube.
-        const float cover = tunnelCover( track, index );
+        float cover = tunnelCover( track, index );
+        // (Where a rock face stands, no ramp of earth leads up to the mouth.)
+        if ( !( seg.m_flags & SEG_TUNNEL ) && bendFace( biomeDef( static_cast<BiomeE>( seg.m_biome ) ) ) ) cover = 0.0f;
         if ( cover <= 0.0f ) return h;
         const float lid = BendLift * cover * smoothstepf( 0.0f, 3.0f, a ) * ( 1.0f - smoothstepf( 30.0f, 80.0f, a ) );
         return std::max( h, lid );
@@ -1355,6 +1420,19 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             SeasonLook{ lerpf( la.m_autumn, lb.m_autumn, seg.m_blend ), lerpf( la.m_winter, lb.m_winter, seg.m_blend ),
                         lerpf( la.m_bare, lb.m_bare, seg.m_blend ), lerpf( la.m_spring, lb.m_spring, seg.m_blend ) };
         x.m_terrain = blendTerrain( a.m_terrain, b.m_terrain, seg.m_blend );
+        // A pass over water (Serpentine::m_sheet): towards it the water beside the road comes to the sheet's height and
+        // fills its sides; inside it there is none beside the road, so nothing floats or stands in the air.
+        if ( const Serpentine *pass = track.waterPassNear( j, PassRamp ) )
+        {
+            const long  out = j < pass->m_first ? pass->m_first - j : j > pass->m_last ? j - pass->m_last : 0;
+            const float t = 1.0f - smoothstepf( 0.0f, static_cast<float>( PassRamp ), static_cast<float>( out ) );
+            Terrain    &land = x.m_terrain;
+            land.m_seaLevel = lerpf( land.m_seaLevel, pass->m_sheet - static_cast<float>( seg.m_pos.m_y ), t );
+            for ( float *water : { &land.m_waterLeft, &land.m_waterRight } )
+                if ( *water > 0.3f ) *water = out == 0 ? 0.0f : lerpf( *water, 1.0f, t );
+            x.m_overWater = out == 0;
+            x.m_sheet = pass->m_sheet - static_cast<float>( c.m_origin.m_y );
+        }
         // The water's tone at this time of year, of either place before they blend.
         const BiomeE ida = static_cast<BiomeE>( seg.m_biome ), idb = static_cast<BiomeE>( seg.m_biomeTo );
         const bool   same = ida == idb;
@@ -2861,6 +2939,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float run = std::max( 1.0f, std::abs( la1 - la0 ) );
                 const float slope = std::max( std::abs( h[1] - h[0] ), std::abs( h[2] - h[3] ) ) / run;
                 if ( slope > 0.7f ) col = lerpColor( col, sf.m_shoulder, smoothstepf( 0.7f, 1.4f, slope ) * 0.85f );
+                // (A pass whose hairpins go into the rock: its steep flanks are that rock, bare and pale.)
+                if ( slope > 0.25f )
+                    if ( const ReliefSide *rock = bendFace( bridgeBiome( seg ) ); rock && track.serpentineAt( j ) )
+                        col = lerpColor( col, scaleColor( rock->m_colour[k & 1], 1.08f ), smoothstepf( 0.25f, 0.8f, slope ) );
                 // High up rock and snow, and snow where the road runs between banks of it.
                 if ( here.m_piste )
                     col = pisteLandTone( col, here.m_pisteKind, seed, j, s == 0 ? -k - 1 : k + 1 );
@@ -2892,6 +2974,27 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 ground.quad( p[0], p[1], p[2], p[3], col, Mat{ GroundMat.m_emissive, sf.m_groundGloss } );
             }
         }
+        // Below a pass over water lies one flat sheet, the same in every chunk near it, so that from every hairpin one
+        // looks down on it (the strips beside the road would stand above one another as dark slabs).
+        if ( j == i0 )
+            for ( long jj = i0; jj <= i0 + ChunkSegments; jj += 4 )
+                if ( const Serpentine *pass = track.waterPassNear( std::min( jj, i0 + ChunkSegments - 1 ), PassRamp ) )
+                {
+                    passWater( ground, *pass, cross( pass->m_first ), c.m_origin );
+                    break;
+                }
+        // Where the land of a pass ends high over its water, it falls away in a steep face.
+        if ( A.m_overWater )
+            for ( int s = 0; s < 2; ++s )
+                if ( ( s == 0 ? seg.m_reachL : seg.m_reachR ) <= 0.0f )
+                {
+                    constexpr int Out = LandRows - 1;
+                    const Vector3 p = at( A, landRow( j ).m_lateral[s][Out], landRow( j ).m_height[s][Out] ),
+                                  q = at( B, landRow( j + 1 ).m_lateral[s][Out], landRow( j + 1 ).m_height[s][Out] );
+                    if ( std::max( p.y, q.y ) > A.m_sheet )
+                        ground.quad( p, q, { q.x, A.m_sheet - 1.0f, q.z }, { p.x, A.m_sheet - 1.0f, p.z },
+                                     scaleColor( sf.m_groundFar, 0.8f ), GroundMat );
+                }
         // The sea: left, right or both (sinking away while a crossfade removes it). Pale and green over the shallows,
         // deepening away from the shore; where it meets the land, a line of surf.
         for ( float side : { -1.0f, 1.0f } )
@@ -2970,20 +3073,32 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         if ( tunnel )
         {
             const float wa = A.m_hw + RumbleWidth + 0.6f, wb = B.m_hw + RumbleWidth + 0.6f;
-            const Color concrete = { 140, 138, 132, 255 };
-            const Color skirt = { 90, 92, 96, 255 };
-            props.setShade( 0.1f );
-            const Vector3 a[6] = { at( A, -wa, 0.0f ),        at( A, -wa, 5.0f ), at( A, -wa * 0.55f, 7.2f ),
-                                   at( A, wa * 0.55f, 7.2f ), at( A, wa, 5.0f ),  at( A, wa, 0.0f ) };
-            const Vector3 b[6] = { at( B, -wb, 0.0f ),        at( B, -wb, 5.0f ), at( B, -wb * 0.55f, 7.2f ),
-                                   at( B, wb * 0.55f, 7.2f ), at( B, wb, 5.0f ),  at( B, wb, 0.0f ) };
+            const bool  hewn = bridgeBiome( seg ).m_shortTunnels > 0;
+            const Color concrete = hewn ? scaleColor( sf.m_shoulder, 0.8f ) : Color{ 140, 138, 132, 255 };
+            const Color skirt = hewn ? scaleColor( concrete, 0.75f ) : Color{ 90, 92, 96, 255 };
+            props.setShade( hewn ? 0.22f : 0.1f );
+            Vector3 a[6] = { at( A, -wa, 0.0f ),        at( A, -wa, 5.0f ), at( A, -wa * 0.55f, 7.2f ),
+                             at( A, wa * 0.55f, 7.2f ), at( A, wa, 5.0f ),  at( A, wa, 0.0f ) };
+            Vector3 b[6] = { at( B, -wb, 0.0f ),        at( B, -wb, 5.0f ), at( B, -wb * 0.55f, 7.2f ),
+                             at( B, wb * 0.55f, 7.2f ), at( B, wb, 5.0f ),  at( B, wb, 0.0f ) };
+            if ( hewn )   // bare rock, broken out unevenly (the same at a segment's end as at the next one's start)
+                for ( int k = 1; k < 5; ++k )
+                {
+                    const float ra = hashFloat( seed + 301, static_cast<uint64_t>( j * 8 + k ) ),
+                                rb = hashFloat( seed + 301, static_cast<uint64_t>( ( j + 1 ) * 8 + k ) );
+                    a[k] = Vector3Add( a[k], Vector3{ 0.0f, 1.1f * ra - 0.4f, 0.0f } );
+                    b[k] = Vector3Add( b[k], Vector3{ 0.0f, 1.1f * rb - 0.4f, 0.0f } );
+                }
             for ( int k = 0; k < 5; ++k )
-                props.quad( a[k], b[k], b[k + 1], a[k + 1], k == 2 ? scaleColor( concrete, 0.8f ) : concrete );
+                props.quad( a[k], b[k], b[k + 1], a[k + 1],
+                            hewn ? scaleColor( concrete, 0.75f + 0.45f * hashFloat( seed + 302, static_cast<uint64_t>( j * 8 + k ) ) )
+                            : k == 2 ? scaleColor( concrete, 0.8f )
+                                     : concrete );
             for ( float side : { -1.0f, 1.0f } )
                 props.quad( at( A, side * wa * 0.99f, 0.0f ), at( B, side * wb * 0.99f, 0.0f ),
                             at( B, side * wb * 0.99f, 1.0f ), at( A, side * wa * 0.99f, 1.0f ), skirt );
             // Lights every 10 m on both slopes: they rush past.
-            if ( j % 2 == 0 )
+            if ( j % 2 == 0 && !hewn )
             {
                 for ( float side : { -1.0f, 1.0f } )
                 {
@@ -3016,9 +3131,110 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 site.m_top = lift;
                 site.m_slope = lid;
                 buildPortal( props, site, mouths.m_portal, mouths.m_portalColour );
+                if ( const ReliefSide *rock = bendFace( bridgeBiome( seg ) ); rock && track.serpentineAt( j ) )
+                {
+                    // The wall of pale rock the hairpin goes into: upright slabs of uneven height round a black mouth.
+                    const float out = end == 0 ? -1.0f : 1.0f;
+                    auto        slab = [&]( float l0, float l1, float h0, float h1, float h2, int k )
+                    {
+                        const float  depth = 0.25f + 1.1f * hashFloat( seed + 331, static_cast<uint64_t>( j * 16 + k + 8 ) );
+                        const Vector3 o = Vector3Scale( X.m_forward, out * depth );
+                        const Color  tone = scaleColor( rock->m_colour[k & 1],
+                                                        1.1f + 0.22f * hashFloat( seed + 332, static_cast<uint64_t>( j * 16 + k + 8 ) ) );
+                        const Vector3 p = Vector3Add( at( X, l0, h0 ), o ), q = Vector3Add( at( X, l1, h0 ), o ),
+                                      r = Vector3Add( at( X, l1, h2 ), o ), t = Vector3Add( at( X, l0, h1 ), o );
+                        props.quad( p, q, r, t, tone, Mat{ 0.12f, 0.0f } );   // (pale in its own shade too)
+                        const Vector3 in = Vector3Scale( o, -1.0f );
+                        props.quad( t, r, Vector3Add( r, in ), Vector3Add( t, in ), scaleColor( tone, 1.1f ) );
+                        props.quad( p, t, Vector3Add( t, in ), Vector3Add( p, in ), scaleColor( tone, 0.8f ) );
+                        props.quad( q, r, Vector3Add( r, in ), Vector3Add( q, in ), scaleColor( tone, 0.8f ) );
+                    };
+                    auto high = [&]( int k )
+                    { return 17.0f + 11.0f * hashFloat( seed + 333, static_cast<uint64_t>( j * 16 + k + 8 ) ); };
+                    const float mouth = site.m_half + 0.2f;
+                    for ( int k = -1; k <= 1; ++k )   // over the arch
+                        slab( mouth * ( static_cast<float>( k ) - 0.5f ) / 1.5f, mouth * ( static_cast<float>( k ) + 0.5f ) / 1.5f,
+                              k == 0 ? 7.6f : 6.4f, high( k ) + 2.0f, high( k + 1 ) + 2.0f, k + 2 );
+                    for ( int k = 0; k < 9; ++k )   // and beside it, lower towards the ends
+                        for ( float side : { -1.0f, 1.0f } )
+                        {
+                            const int   id = k * 2 + ( side > 0.0f ? 4 : 5 );   // (odd for the left)
+                            const float from = mouth + 3.6f * static_cast<float>( k ), fade = 1.0f - 0.07f * static_cast<float>( k );
+                            slab( side * from, side * ( from + 3.6f ), -4.0f, high( id ) * fade, high( id + 2 ) * fade * 0.92f, id );
+                        }
+                }
             }
         }
-        if ( seg.m_gallery != 0 && !tunnel && !bridge )
+        if ( bridgeBiome( seg ).m_shortTunnels > 0 && !tunnel && ( track.segment( j + 7 ).m_flags & SEG_TUNNEL ) &&
+             !( track.segment( j + 6 ).m_flags & SEG_TUNNEL ) )
+        {
+            // "Sound your horn": a blue disc with a white horn on it, a few metres before each mouth.
+            const float   l = A.m_edge - 0.3f;
+            const Vector3 foot = at( A, l, 0.0f ), back = Vector3Scale( A.m_forward, 0.08f );
+            const Vector3 mid = { foot.x, foot.y + 2.7f, foot.z };
+            props.cylinder( foot, 0.07f, 0.07f, 2.3f, 6, Color{ 150, 150, 154, 255 } );
+            auto rim = [&]( int k, float r, float out )
+            {
+                const float t = Tau * static_cast<float>( k ) / 12.0f;
+                return Vector3Add( Vector3Add( mid, Vector3Scale( A.m_right, r * std::cos( t ) ) ),
+                                   Vector3Add( { 0.0f, r * std::sin( t ), 0.0f }, Vector3Scale( A.m_forward, -out ) ) );
+            };
+            for ( int k = 0; k < 12; ++k )
+                props.tri( Vector3Subtract( mid, back ), rim( k, 0.55f, 0.08f ), rim( k + 1, 0.55f, 0.08f ),
+                           Color{ 36, 88, 170, 255 }, Mat{ 0.15f, 0.3f } );
+            auto on = [&]( float x, float y )
+            {
+                return Vector3Add( Vector3Add( mid, Vector3Scale( A.m_right, x ) ),
+                                   Vector3Add( { 0.0f, y, 0.0f }, Vector3Scale( A.m_forward, -0.11f ) ) );
+            };
+            const Color white = { 236, 238, 240, 255 };
+            props.quad( on( -0.3f, -0.07f ), on( -0.05f, -0.07f ), on( -0.05f, 0.07f ), on( -0.3f, 0.07f ), white,
+                        Mat{ 0.3f, 0.3f } );
+            props.quad( on( -0.05f, -0.07f ), on( 0.3f, -0.24f ), on( 0.3f, 0.24f ), on( -0.05f, 0.07f ), white,
+                        Mat{ 0.3f, 0.3f } );
+        }
+        if ( seg.m_gallery != 0 && !tunnel && !bridge && bridgeBiome( seg ).m_rockGallery )
+        {
+            // A gallery hewn along a cliff: rock behind and above, and on the valley side rock with windows to the drop,
+            // square ones and rounder ones by turns as they were blasted.
+            const float m = static_cast<float>( seg.m_gallery );
+            const float wa = A.m_hw + RumbleWidth + 0.7f, wb = B.m_hw + RumbleWidth + 0.7f;
+            const Color rock = scaleColor( sf.m_shoulder, 0.85f );
+            const auto  tone = [&]( int k )
+            { return scaleColor( rock, 0.82f + 0.3f * hashFloat( seed + 311, static_cast<uint64_t>( j * 8 + k ) ) ); };
+            auto v = [&]( float t, float h )   // on the valley side: along the segment, up
+            {
+                const Vector3 p = at( A, -m * wa, h ), q = at( B, -m * wb, h );
+                return Vector3{ p.x + ( q.x - p.x ) * t, p.y + ( q.y - p.y ) * t, p.z + ( q.z - p.z ) * t };
+            };
+            auto face = [&]( float t0, float t1, float h0, float h1, int k )
+            { props.quad( v( t0, h0 ), v( t1, h0 ), v( t1, h1 ), v( t0, h1 ), tone( k ) ); };
+            props.setShade( 0.5f );
+            props.quad( at( A, m * wa, 0.0f ), at( B, m * wb, 0.0f ), at( B, m * wb, 5.6f ), at( A, m * wa, 5.6f ), tone( 0 ) );
+            props.quad( at( A, m * wa, 5.6f ), at( B, m * wb, 5.6f ), at( B, -m * wb, 5.2f ), at( A, -m * wa, 5.2f ),
+                        scaleColor( tone( 1 ), 0.75f ) );
+            props.setShade( 0.75f );
+            face( 0.0f, 0.3f, 0.0f, 5.2f, 2 );    // the pier
+            face( 0.3f, 1.0f, 0.0f, 1.0f, 3 );    // the sill
+            face( 0.3f, 1.0f, 4.0f, 5.2f, 4 );    // the lintel
+            const bool round = hashFloat( seed + 312, static_cast<uint64_t>( j ) ) < 0.55f;
+            const float ct = round ? 0.28f : 0.08f, ch = round ? 1.2f : 0.4f;
+            props.tri( v( 0.3f, 4.0f ), v( 0.3f + ct, 4.0f ), v( 0.3f, 4.0f - ch ), tone( 5 ) );
+            props.tri( v( 1.0f, 4.0f ), v( 1.0f - ct, 4.0f ), v( 1.0f, 4.0f - ch ), tone( 5 ) );
+            props.tri( v( 0.3f, 1.0f ), v( 0.3f + ct, 1.0f ), v( 0.3f, 1.0f + ch ), tone( 6 ) );
+            props.tri( v( 1.0f, 1.0f ), v( 1.0f - ct, 1.0f ), v( 1.0f, 1.0f + ch ), tone( 6 ) );
+            props.setShade( 1.0f );
+            // The mountain goes on over the roof and hangs out beyond the windows.
+            const float na = 0.6f + 1.2f * hashFloat( seed + 313, static_cast<uint64_t>( j ) ),
+                        nb = 0.6f + 1.2f * hashFloat( seed + 313, static_cast<uint64_t>( j + 1 ) );
+            props.quad( v( 0.0f, 5.2f ), v( 1.0f, 5.2f ), at( B, -m * ( wb + nb ), 7.4f ), at( A, -m * ( wa + na ), 7.4f ),
+                        tone( 7 ) );
+            props.quad( at( A, -m * ( wa + na ), 7.4f ), at( B, -m * ( wb + nb ), 7.4f ), at( B, m * ( wb + 3.0f ), 10.5f ),
+                        at( A, m * ( wa + 3.0f ), 10.5f ), sf.m_groundFar );
+            props.quad( at( A, m * wa, 5.6f ), at( B, m * wb, 5.6f ), at( B, m * ( wb + 3.0f ), 10.5f ),
+                        at( A, m * ( wa + 3.0f ), 10.5f ), tone( 1 ) );
+        }
+        else if ( seg.m_gallery != 0 && !tunnel && !bridge )
         {
             // An avalanche gallery: a concrete roof from the mountain's wall over the road onto pillars on the valley
             // side, the slope going on over it.
@@ -3755,10 +3971,15 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
             else if ( seg.m_flags & SEG_MEDIAN )
             {
-                const Vector3 a0 = at( A, 0.0f, 0.0f ), b0 = at( B, 0.0f, 0.0f );
-                const Vector3 mid = Vector3Lerp( a0, b0, 0.5f );
-                obox( props, Vector3{ mid.x, mid.y + 0.42f, mid.z }, A.m_right, A.m_forward, 0.28f, 0.42f,
-                      SegmentLength * 0.52f, concrete );
+                // (From one cross-section to the next, so that it follows the road up and down without steps.)
+                const Vector3 a0 = at( A, 0.0f, 0.0f );
+                for ( float side : { -1.0f, 1.0f } )
+                    props.quad( at( A, side * 0.28f, 0.0f ), at( B, side * 0.28f, 0.0f ), at( B, side * 0.28f, 0.84f ),
+                                at( A, side * 0.28f, 0.84f ), scaleColor( concrete, 0.9f ) );
+                props.quad( at( A, -0.28f, 0.84f ), at( B, -0.28f, 0.84f ), at( B, 0.28f, 0.84f ), at( A, 0.28f, 0.84f ),
+                            scaleColor( concrete, 1.05f ) );
+                if ( u < SegmentLength )
+                    props.quad( at( A, -0.28f, 0.0f ), at( A, 0.28f, 0.0f ), at( A, 0.28f, 0.84f ), at( A, -0.28f, 0.84f ), concrete );
                 if ( u < SegmentLength )
                 {
                     const Color   yellow = { 250, 200, 30, 255 }, black = { 24, 24, 26, 255 };
@@ -4943,6 +5164,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         return false;
                     }
                     if ( railed && d < 2.0f ) return false;
+                    // Nothing on land that lies under the water of a pass.
+                    if ( A.m_overWater && rowY( landRow( j ), side * ( A.m_edge + d ) ) < A.m_sheet + 0.6f ) return false;
                     if ( motorwayTakes( track, j, side, d ) ) return false;   // a barrier's bank, a slip road, a bridge
                     // Nothing in the air over a canyon or inside a rock wall (Relief.h).
                     if ( reliefTakes( track, j, side * ( A.m_edge + d ), A.m_edge, 1.0f ) ) return false;

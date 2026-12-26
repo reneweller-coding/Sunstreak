@@ -283,7 +283,10 @@ const ReliefSide *wordsAt( const Segment &seg, int s )
 bool blocked( const Track &track, long j, int s )
 {
     const Segment &seg = track.segment( j );
-    if ( ( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE | SEG_FORK ) ) || seg.m_gallery != 0 || seg.m_flat > 0.01f ||
+    // (Under a rock gallery the drop on its valley side stays: its windows look down into it.)
+    const bool window = seg.m_gallery != 0 && ( seg.m_gallery > 0 ) == ( s == 0 ) &&
+                        biomeDef( static_cast<BiomeE>( seg.m_biome ) ).m_rockGallery;
+    if ( ( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE | SEG_FORK ) ) || ( seg.m_gallery != 0 && !window ) || seg.m_flat > 0.01f ||
          seg.m_trench > 0.01f )
         return true;
     if ( seg.m_runway != 0.0f && ( seg.m_runway > 0.0f ) == ( s == 1 ) ) return true;
