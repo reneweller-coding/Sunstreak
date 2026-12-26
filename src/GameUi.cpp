@@ -5,6 +5,7 @@
  */
 #include "Season.h"
 #include "Game.h"
+#include "Seat.h"
 
 #include "Clubs.h"
 
@@ -497,6 +498,7 @@ void Game::menus( const MenuInput &m )
         m_audio.play( SfxE::SELECT );
         switch ( item )
         {
+        case TitleE::TWO_PLAYERS: openTwoSetup(); break;
         case TitleE::DAILY:
             if ( carReady() ) startDaily();
             break;
@@ -894,6 +896,8 @@ void Game::menus( const MenuInput &m )
         }
         break;
     }
+    case StateE::TWO_SETUP: twoSetupMenu( m ); break;
+    case StateE::TWO_RESULTS: twoResultsMenu( m ); break;
     case StateE::PAUSED:
     {
         const std::vector<std::string> items = pauseItems();
@@ -1053,14 +1057,8 @@ void Game::menus( const MenuInput &m )
     }
 }
 
-void Game::draw()
+void Game::buildScene( SceneInput &in )
 {
-    const bool   lastFrame = m_options.m_quitAfter > 0.0f && m_time >= m_options.m_quitAfter;
-    const double drawStart = GetTime();
-    BeginDrawing();
-    ClearBackground( BLACK );
-
-    SceneInput in;
     in.m_track = m_track.get();
     in.m_world = &m_world;
     in.m_models = &m_models;
@@ -1434,7 +1432,7 @@ void Game::draw()
         in.m_police.push_back(
             { m_police.m_s, m_police.m_x, m_police.m_yaw, m_police.m_model,
               m_police.m_state == PoliceStateE::CHASE ? static_cast<int>( m_time * 6.0f ) & 1 : -1 } );
-    if ( !m_demo && ( m_state == StateE::RACE || m_state == StateE::COUNTDOWN || m_state == StateE::PAUSED ) )
+    if ( !m_demo && !m_two && ( m_state == StateE::RACE || m_state == StateE::COUNTDOWN || m_state == StateE::PAUSED ) )
     {
         double gs = 0.0;
         float  gx = 0.0f, gyaw = 0.0f;
@@ -1454,7 +1452,23 @@ void Game::draw()
             in.m_cars.push_back( ghost );
         }
     }
-    levelDraw( in );
+    if ( !m_two ) levelDraw( in );
+}
+
+void Game::draw()
+{
+    const bool   lastFrame = m_options.m_quitAfter > 0.0f && m_time >= m_options.m_quitAfter;
+    const double drawStart = GetTime();
+    BeginDrawing();
+    ClearBackground( BLACK );
+
+    if ( twoViews() )
+    {
+        drawTwo( lastFrame, drawStart );
+        return;
+    }
+    SceneInput in;
+    buildScene( in );
     CameraView view = m_cam;
     if ( m_state == StateE::VIEWER ) viewerScene( in, view );
     if ( m_state == StateE::CROSSING ) crossingScene( in, view );
@@ -1502,14 +1516,7 @@ void Game::draw()
     case StateE::SETTINGS:
     {
         if ( !m_demo ) drawHud();
-        DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( H ), Color{ 0, 0, 0, 110 } );
-        std::vector<std::string> labels, values;
-        for ( int i = 0; i < static_cast<int>( SettingE::COUNT ); ++i )
-        {
-            labels.push_back( settingLabel( static_cast<SettingE>( i ) ) );
-            values.push_back( settingValue( static_cast<SettingE>( i ) ) );
-        }
-        drawMenu( "SETTINGS", labels, values, H * 0.12f, 1.0f, 40.0f * u );   // (the radio says what it plays)
+        drawSettings();
         break;
     }
     case StateE::COUNTDOWN:
@@ -1568,10 +1575,12 @@ void Game::draw()
         drawPopups();
         break;
     case StateE::CROSSING: drawCrossing(); break;
+    case StateE::TWO_SETUP: drawTwoSetup(); break;
+    case StateE::TWO_RESULTS: break;   // (drawTwo)
     }
     const bool menuScreen = m_state == StateE::TITLE || m_state == StateE::LAB || m_state == StateE::CODE_ENTRY ||
                             m_state == StateE::RECORDS || m_state == StateE::GARAGE || m_state == StateE::PASSPORT ||
-                            m_state == StateE::RALLIES;
+                            m_state == StateE::RALLIES || m_state == StateE::TWO_SETUP;
     if ( menuScreen ) drawPopups();
 
     if ( m_nowTimer < 4.5f && !m_nowPlaying.empty() && m_state != StateE::PASSPORT && m_state != StateE::RALLIES &&
@@ -1591,6 +1600,26 @@ void Game::draw()
         drawTextFx( m_nowPlaying, x, y, 15.0f * u, txt, align, 0.2f * a );
     }
 
+    finishDraw( lastFrame, drawStart );
+}
+
+void Game::drawSettings()
+{
+    const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
+    const float u = unit();
+    DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( H ), Color{ 0, 0, 0, 110 } );
+    std::vector<std::string> labels, values;
+    for ( int i = 0; i < static_cast<int>( SettingE::COUNT ); ++i )
+    {
+        labels.push_back( settingLabel( static_cast<SettingE>( i ) ) );
+        values.push_back( settingValue( static_cast<SettingE>( i ) ) );
+    }
+    drawMenu( "SETTINGS", labels, values, H * 0.12f, 1.0f, 40.0f * u );   // (the radio says what it plays)
+}
+
+void Game::finishDraw( bool lastFrame, double drawStart )
+{
+    const float u = unit();
     if ( m_showStats )
     {
         size_t triangles = 0;
@@ -1701,9 +1730,9 @@ void Game::drawTitle()
     const std::string travel =
         tourAt >= 0 ? shorten( "FROM ", biomeDef( static_cast<BiomeE>( tourAt ) ).m_name ) : std::string( "NO CLOCK" );
     drawMenu( "",
-              { "ENDLESS RUN", "TRAVEL", "DAILY CHALLENGE", "RALLIES", "CHAMPIONSHIP", "TRACK LAB", "GARAGE",
+              { "ENDLESS RUN", "TRAVEL", "DAILY CHALLENGE", "RALLIES", "CHAMPIONSHIP", "TWO PLAYERS", "TRACK LAB", "GARAGE",
                 "PASSPORT", "RECORDS", "SETTINGS", "QUIT" },
-              { tour, travel, daily, format( "%d / %d DONE", done, static_cast<int>( rallies().size() ) ), "", "",
+              { tour, travel, daily, format( "%d / %d DONE", done, static_cast<int>( rallies().size() ) ), "", "SPLIT SCREEN", "",
                 garageValue( GarageE::CAR ), format( "%d / %d COUNTRIES", m_records.countriesSeen(), countryCount() ),
                 "", "", "" },
               H * 0.3f, 0.84f );
@@ -3239,6 +3268,12 @@ void Game::drawMinimap( float x, float y, float w, float h )
     float  gx = 0.0f, gyaw = 0.0f;
     if ( !m_demo && m_ghost.at( m_raceTime, gs, gx, gyaw ) && gs - m_car.m_s < 1250.0 && gs - m_car.m_s > -80.0 )
         DrawCircleV( map( track.pointAt( gs, gx, 0.0f ) ), 3.4f * u, Cyan );
+    if ( m_two )
+    {
+        const PlayerCar &o = m_two->m_car;
+        if ( o.m_s - m_car.m_s < 1250.0 && o.m_s - m_car.m_s > -80.0 )
+            DrawCircleV( map( track.pointAt( o.m_s, o.m_x, 0.0f ) ), 5.0f * u, m_seatNow == 0 ? Cyan : Accent );
+    }
     const Vector2 me = map( track.pointAt( m_car.m_s, m_car.m_x, 0.0f ) );
     DrawTriangle( Vector2{ me.x, me.y - 7.0f * u }, Vector2{ me.x - 5.0f * u, me.y + 5.0f * u },
                   Vector2{ me.x + 5.0f * u, me.y + 5.0f * u }, Accent );

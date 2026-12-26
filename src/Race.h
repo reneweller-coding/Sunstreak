@@ -112,8 +112,11 @@ public:
      * @param[in,out] player   the player's car
      * @param[out]    ev       events (accumulated)
      * @param[in]     started  the lights went green
+     * @param[in,out] second   the second player's car (two players), or nullptr
+     * @param[out]    secondEv what happened to it
      */
-    void update( float dt, float raceTime, const Track &track, PlayerCar &player, RaceEvents &ev, bool started );
+    void update( float dt, float raceTime, const Track &track, PlayerCar &player, RaceEvents &ev, bool started,
+                 PlayerCar *second = nullptr, RaceEvents *secondEv = nullptr );
 
     /**
      * @brief The player's place now.

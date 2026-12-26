@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Game.h"
+#include "Seat.h"
 
 #include "Clubs.h"
 
@@ -244,6 +245,38 @@ void Game::init()
             std::erase( m_codeText, '-' );
             m_state = StateE::CODE_ENTRY;
         }
+        if ( m_options.m_screen == "two" ) openTwoSetup();
+    }
+    if ( !m_options.m_two.empty() )
+    {
+        // Testing: two players at once, "duel" or "tour" with ",side", ",rivals" and "results".
+        const auto has = [&]( const char *word ) { return m_options.m_two.find( word ) != std::string::npos; };
+        m_twoSetup.m_tour = has( "tour" );
+        m_twoSetup.m_side = has( "side" );
+        m_twoSetup.m_rivals = has( "rivals" );
+        m_twoSetup.m_car[0] = m_carIndex;
+        m_twoSetup.m_car[1] = has( "bike" ) ? CarCount : ( m_carIndex + 1 ) % CarCount;
+        m_twoSetup.m_paint[0] = m_paintIndex;
+        m_twoSetup.m_paint[1] = ( m_paintIndex + 1 ) % PaintCount;
+        startTwo( has( "close" ) ? 7.0 : 15.0 );
+        if ( has( "results" ) )
+        {
+            SeatTurn turn( *this );
+            m_finished = true;
+            m_ownTime = 214.6f;
+            m_topSpeed = 71.0f;
+            m_place = 2;
+        }
+        if ( has( "results" ) )
+        {
+            m_finished = true;
+            m_ownTime = 209.3f;
+            m_topSpeed = 74.0f;
+            m_place = 1;
+            m_twoWinner = 0;
+            m_twoWins[0] = 1;
+            m_state = StateE::TWO_RESULTS;
+        }
     }
 }
 
@@ -305,6 +338,7 @@ void Game::benchNote( const char *what )
 
 void Game::shutdown()
 {
+    endTwo();   // (the settings keep what one player chose)
     if ( !m_options.m_bench.empty() ) writeBench();
     saveRecords();
     if ( m_postcardJob.valid() ) m_postcardJob.wait();
@@ -1014,6 +1048,7 @@ void Game::finishCrossing()
     for ( Rival &r : m_race.m_rivals )
         if ( r.m_s < xc.m_land ) r.m_s += xc.m_land - xc.m_board;
     m_lastS = s;
+    if ( m_two ) twoLanding();
     while ( m_nextCheckpoint <= s )
     {
         ++m_checkpoints;
@@ -1169,6 +1204,7 @@ void Game::startTravel()
 std::vector<std::string> Game::pauseItems() const
 {
     std::vector<std::string> items = { "RESUME", "RESTART", "PHOTO MODE", "NEXT SONG", "SETTINGS" };
+    if ( m_two ) return { "RESUME", "RESTART", "NEXT SONG", "SETTINGS", "QUIT TO TITLE" };
     // Another vehicle where no time and no place is at stake, and not while this one flies or lies on the road.
     if ( ( m_mode == ModeE::ENDLESS || m_mode == ModeE::TRAVEL ) && m_setup.m_params.m_length <= 0.0 && !m_demo &&
          !m_timeUp && !m_finishedTrack && !m_car.fallen() && !m_car.m_airborne && m_car.m_crashTimer <= 0.0f )
@@ -1434,6 +1470,7 @@ TrackParams Game::endlessParams() const
 
 void Game::startDemo()
 {
+    endTwo();
     m_demo = true;
     m_mode = ModeE::ENDLESS;
     m_setup = TrackSetup();
@@ -1452,6 +1489,7 @@ void Game::startDemo()
 
 void Game::startTrack( const TrackSetup &setup, ModeE mode )
 {
+    endTwo();
     m_demo = false;
     m_mode = mode;
     m_setup = setup;
@@ -1752,7 +1790,9 @@ void Game::startRound( int round )
 
 void Game::restart()
 {
-    if ( m_mode == ModeE::CHAMPIONSHIP )
+    if ( m_two )
+        startTwo( 0.0 );
+    else if ( m_mode == ModeE::CHAMPIONSHIP )
         startRound( m_race.m_round );
     else
         startTrack( m_setup, m_mode );
@@ -1996,6 +2036,86 @@ void Game::progress( double ds )
         if ( !paints[i] && m_records.paintUnlocked( i ) ) popup( "NEW PAINT", paintName( i ), Gold, 0.8f, 3.0f, true );
 }
 
+void Game::seatFrame( float dt )
+{
+    m_headFlash = std::max( 0.0f, m_headFlash - dt );
+    m_flashCool = std::max( 0.0f, m_flashCool - dt );
+    m_hornCool = std::max( 0.0f, m_hornCool - dt );
+    if ( m_input.m_horn && m_state == StateE::RACE && !m_demo && m_hornCool <= 0.0f && m_track )
+    {
+        // The horn as the country's horns sound: one note in Europe, a deep long one in North America, a short high one
+        // in East Asia, a little tune in South and Southeast Asia, two taps elsewhere. Animals in the road get out of
+        // the way; where the lines are a suggestion, somebody answers.
+        m_hornCool = 0.8f;
+        const BiomeDef &place = biomeDef( m_track->stageBiome( m_track->stageAt( m_car.m_s ) ) );
+        const FleetE    region = place.m_country ? countryInfo( place.m_country ).m_fleet : FleetE::EUROPE;
+        auto            note = [&]( float after, float pitch, float pan = 0.0f, float volume = 0.9f )
+        { m_pending.push_back( { m_time + after, SfxE::HORN, volume, pan, pitch } ); };
+        switch ( region )
+        {
+        case FleetE::SOUTH_ASIA:
+        case FleetE::SOUTHEAST_ASIA:
+            note( 0.0f, 1.0f );
+            note( 0.16f, 1.26f );
+            note( 0.32f, 1.5f );
+            note( 0.48f, 1.26f );
+            break;
+        case FleetE::NORTH_AMERICA:
+        case FleetE::OCEANIA:
+            note( 0.0f, 0.72f );
+            note( 0.25f, 0.72f );
+            break;
+        case FleetE::EAST_ASIA: note( 0.0f, 1.35f ); break;
+        case FleetE::EUROPE:
+        case FleetE::BRITISH:
+        case FleetE::EASTERN: note( 0.0f, 1.0f ); break;
+        default:
+            note( 0.0f, 1.05f );
+            note( 0.2f, 1.05f );
+            break;
+        }
+        bool  answered = false;
+        float pan = 0.0f;
+        m_traffic.honk( m_car, answered, pan );
+        if ( answered ) note( 0.45f + 0.3f * m_particles.m_rng.uniform(), 0.85f + 0.4f * m_particles.m_rng.uniform(), pan, 0.7f );
+    }
+    for ( size_t i = 0; i < m_pending.size(); )
+    {
+        if ( m_pending[i].m_at > m_time )
+        {
+            ++i;
+            continue;
+        }
+        m_audio.play( m_pending[i].m_sfx, m_pending[i].m_volume, m_pending[i].m_pan, m_pending[i].m_pitch );
+        m_pending.erase( m_pending.begin() + static_cast<long>( i ) );
+    }
+    if ( m_state == StateE::RACE && !m_demo && m_track )
+    {
+        // The brakes heat up with long hard braking at speed and cool again.
+        const float braking = ( m_two ? m_input.car( m_seatNow ) : m_input.car() ).m_brake * smoothstepf( 15.0f, 45.0f, m_car.m_speed );
+        m_brakeHeat = clampf( m_brakeHeat + ( 0.22f * braking - 0.07f ) * dt, 0.0f, 1.0f );
+    }
+    if ( m_input.m_flash && m_state == StateE::RACE && !m_demo && m_flashCool <= 0.0f )
+    {
+        // A flash of the headlights, twice: slower traffic ahead in the lane makes way.
+        m_headFlash = 0.4f;
+        m_flashCool = 1.2f;
+        m_traffic.flash( m_car );
+        m_audio.play( SfxE::SHIFT, 0.3f );
+    }
+    if ( m_input.m_camera && ( m_state == StateE::RACE || m_state == StateE::COUNTDOWN ) )
+    {
+        // (Split, the cockpit is left out, and neither choice is kept.)
+        m_settings.m_camera = ( m_settings.m_camera + 1 ) % ( m_two ? 3 : 4 );
+        if ( !m_two ) settingsChanged();
+    }
+    m_greetBack = std::max( 0.0f, m_greetBack - dt );
+    m_greetRest = std::max( 0.0f, m_greetRest - dt );
+    for ( Popup &p : m_popups ) p.m_age += dt;
+    if ( m_state == StateE::RACE && m_seatNow == 0 ) m_guideCard.update( dt, guideHeld() );
+    std::erase_if( m_popups, []( const Popup &p ) { return p.m_age > p.m_life; } );
+}
+
 void Game::frame( float dt )
 {
     prepareVehicles();
@@ -2011,13 +2131,29 @@ void Game::frame( float dt )
         startTrack( TrackSetup( m_setup ), ModeE::ENDLESS );
     }
     m_input.update();
+    if ( m_two )
+    {
+        // Each player's buttons: the first one's stand in the game's, the second one's wait for its turn.
+        const SeatButtons &one = m_input.m_buttons[0];
+        m_input.m_lookBack = one.m_lookBack;
+        m_two->m_lookBack = m_input.m_buttons[1].m_lookBack;
+        m_input.m_horn = one.m_horn;
+        m_input.m_flash = one.m_flash;
+        m_input.m_camera = one.m_camera;
+        if ( m_input.m_pads < m_twoPads && ( m_state == StateE::RACE || m_state == StateE::COUNTDOWN ) )
+        {
+            m_twoNote = "CONTROLLER UNPLUGGED";
+            m_input.m_pause = true;
+        }
+        m_twoPads = m_input.m_pads;
+    }
     if ( m_options.m_lookBack ) m_input.m_lookBack = true;
     if ( m_input.m_fullscreen ) toggleFullscreen();
     if ( m_input.m_stats ) m_showStats = !m_showStats;
     const bool busy = m_state == StateE::REPLAY || m_state == StateE::PHOTO || m_state == StateE::INITIALS ||
                       m_state == StateE::CODE_ENTRY || m_state == StateE::PLATE_ENTRY;
     if ( m_input.m_reload && !busy ) reloadGameData();
-    if ( m_input.m_viewer && !busy ) m_state == StateE::VIEWER ? closeViewer() : openViewer();
+    if ( m_input.m_viewer && !busy && !m_two ) m_state == StateE::VIEWER ? closeViewer() : openViewer();
     m_frameMsPeak = std::max( dt * 1000.0f, m_frameMsPeak * 0.995f );
     const MenuInput mi = m_input.menu();
 
@@ -2031,12 +2167,14 @@ void Game::frame( float dt )
     case StateE::GARAGE:
     case StateE::PASSPORT:
     case StateE::RALLIES:
+    case StateE::TWO_SETUP:
     {
         const StateE before = m_state;
         menus( mi );
         if ( m_state == before || m_state == StateE::SETTINGS || m_state == StateE::LAB || m_state == StateE::TITLE ||
              m_state == StateE::RECORDS || m_state == StateE::CODE_ENTRY || m_state == StateE::GARAGE ||
-             m_state == StateE::PLATE_ENTRY || m_state == StateE::PASSPORT || m_state == StateE::RALLIES )
+             m_state == StateE::PLATE_ENTRY || m_state == StateE::PASSPORT || m_state == StateE::RALLIES ||
+             m_state == StateE::TWO_SETUP )
             if ( m_demo ) simulate( dt, true );
         break;
     }
@@ -2082,6 +2220,7 @@ void Game::frame( float dt )
             m_state = StateE::RACE;
             m_stateTime = 0.0f;
             m_car.m_frozen = false;
+            if ( m_two ) m_two->m_car.m_frozen = false;
             m_audio.play( SfxE::GO );
             popup( "GO!", "", Green, 1.6f, 1.2f );
             if ( !m_options.m_pack.empty() )
@@ -2192,7 +2331,9 @@ void Game::frame( float dt )
             startReplay( StateE::GAMEOVER );
             break;
         }
-        if ( m_setup.m_race )
+        if ( m_two )
+            break;   // (two players end their runs in twoRules())
+        else if ( m_setup.m_race )
         {
             if ( m_finished && m_finishedFor > 2.5f )
             {
@@ -2212,6 +2353,7 @@ void Game::frame( float dt )
     case StateE::GAMEOVER:
     case StateE::RESULTS:
     case StateE::INITIALS:
+    case StateE::TWO_RESULTS:
     {
         const StateE before = m_state;
         menus( mi );
@@ -2224,84 +2366,23 @@ void Game::frame( float dt )
     if ( m_input.m_nextTrack && !typing )
         playMusic( hash64( m_trackSeed + 31 ), m_playingStation );
     m_nowTimer += dt;
-    m_headFlash = std::max( 0.0f, m_headFlash - dt );
-    m_flashCool = std::max( 0.0f, m_flashCool - dt );
-    m_hornCool = std::max( 0.0f, m_hornCool - dt );
-    if ( m_input.m_horn && m_state == StateE::RACE && !m_demo && m_hornCool <= 0.0f && m_track )
+    seatFrame( dt );
+    if ( m_two )
     {
-        // The horn as the country's horns sound: one note in Europe, a deep long one in North America, a short high one
-        // in East Asia, a little tune in South and Southeast Asia, two taps elsewhere. Animals in the road get out of
-        // the way; where the lines are a suggestion, somebody answers.
-        m_hornCool = 0.8f;
-        const BiomeDef &place = biomeDef( m_track->stageBiome( m_track->stageAt( m_car.m_s ) ) );
-        const FleetE    region = place.m_country ? countryInfo( place.m_country ).m_fleet : FleetE::EUROPE;
-        auto            note = [&]( float after, float pitch, float pan = 0.0f, float volume = 0.9f )
-        { m_pending.push_back( { m_time + after, SfxE::HORN, volume, pan, pitch } ); };
-        switch ( region )
-        {
-        case FleetE::SOUTH_ASIA:
-        case FleetE::SOUTHEAST_ASIA:
-            note( 0.0f, 1.0f );
-            note( 0.16f, 1.26f );
-            note( 0.32f, 1.5f );
-            note( 0.48f, 1.26f );
-            break;
-        case FleetE::NORTH_AMERICA:
-        case FleetE::OCEANIA:
-            note( 0.0f, 0.72f );
-            note( 0.25f, 0.72f );
-            break;
-        case FleetE::EAST_ASIA: note( 0.0f, 1.35f ); break;
-        case FleetE::EUROPE:
-        case FleetE::BRITISH:
-        case FleetE::EASTERN: note( 0.0f, 1.0f ); break;
-        default:
-            note( 0.0f, 1.05f );
-            note( 0.2f, 1.05f );
-            break;
-        }
-        bool  answered = false;
-        float pan = 0.0f;
-        m_traffic.honk( m_car, answered, pan );
-        if ( answered ) note( 0.45f + 0.3f * m_particles.m_rng.uniform(), 0.85f + 0.4f * m_particles.m_rng.uniform(), pan, 0.7f );
+        SeatTurn turn( *this );
+        m_input.m_horn = m_input.m_buttons[1].m_horn;
+        m_input.m_flash = m_input.m_buttons[1].m_flash;
+        m_input.m_camera = m_input.m_buttons[1].m_camera;
+        seatFrame( dt );
     }
-    for ( size_t i = 0; i < m_pending.size(); )
-    {
-        if ( m_pending[i].m_at > m_time )
-        {
-            ++i;
-            continue;
-        }
-        m_audio.play( m_pending[i].m_sfx, m_pending[i].m_volume, m_pending[i].m_pan, m_pending[i].m_pitch );
-        m_pending.erase( m_pending.begin() + static_cast<long>( i ) );
-    }
-    if ( m_state == StateE::RACE && !m_demo && m_track )
-    {
-        // The brakes heat up with long hard braking at speed and cool again.
-        const float braking = m_input.car().m_brake * smoothstepf( 15.0f, 45.0f, m_car.m_speed );
-        m_brakeHeat = clampf( m_brakeHeat + ( 0.22f * braking - 0.07f ) * dt, 0.0f, 1.0f );
-    }
-    if ( m_input.m_flash && m_state == StateE::RACE && !m_demo && m_flashCool <= 0.0f )
-    {
-        // A flash of the headlights, twice: slower traffic ahead in the lane makes way.
-        m_headFlash = 0.4f;
-        m_flashCool = 1.2f;
-        m_traffic.flash( m_car );
-        m_audio.play( SfxE::SHIFT, 0.3f );
-    }
-    if ( m_input.m_camera && ( m_state == StateE::RACE || m_state == StateE::COUNTDOWN ) )
-    {
-        m_settings.m_camera = ( m_settings.m_camera + 1 ) % 4;
-        settingsChanged();
-    }
-    m_greetBack = std::max( 0.0f, m_greetBack - dt );
-    m_greetRest = std::max( 0.0f, m_greetRest - dt );
-    for ( Popup &p : m_popups ) p.m_age += dt;
-    if ( m_state == StateE::RACE ) m_guideCard.update( dt, guideHeld() );
-    std::erase_if( m_popups, []( const Popup &p ) { return p.m_age > p.m_life; } );
     updateAudio();
     m_audio.update();
     m_haptics.update( dt, m_settings.m_vibration && !m_demo && m_state == StateE::RACE );
+    if ( m_two )
+    {
+        SeatTurn turn( *this );
+        m_haptics.update( dt, m_settings.m_vibration && m_state == StateE::RACE );
+    }
     const double drawStart = GetTime();
     m_cpuUpdateMs += ( static_cast<float>( ( drawStart - m_frameStart ) * 1000.0 ) - m_cpuUpdateMs ) * 0.05f;
     draw();
@@ -2398,13 +2479,13 @@ void Game::crossFinish()
 void Game::simulate( float dt, bool autopilotOn )
 {
     Track &track = *m_track;
-    track.generateTo( m_car.m_s + ViewDistance + 600.0 );
-    track.discardBefore( m_car.m_s - 400.0 );
-    m_world.update( track, m_car.m_s, 1 );   // one 80 m chunk a frame outruns any car; spikes stay one chunk long
+    track.generateTo( leadS() + ViewDistance + 600.0 );
+    track.discardBefore( trailS() - 400.0 );
+    m_world.update( track, trailS(), 1, leadS() );   // one 80 m chunk a frame outruns any car; spikes stay one chunk long
 
     m_ev = TrafficEvents{};
     m_raceEv = RaceEvents{};
-    const double before = m_car.m_s;
+    const double before = leadS();
     m_crash = 0.0f;
     m_scraping = false;
     m_landed = false;
@@ -2412,7 +2493,15 @@ void Game::simulate( float dt, bool autopilotOn )
     m_bumpEvent = 0;
     m_shifted = false;
     m_backfire = false;
-    CarInput in = autopilotOn ? autopilot() : m_input.car();
+    CarInput in = autopilotOn ? autopilot() : m_two ? m_input.car( 0 ) : m_input.car();
+    if ( m_two )
+    {
+        twoBeginFrame( autopilotOn );
+        // Over the line a car rolls to a stop, so that the other one stays within reach.
+        const auto stop = []( CarInput &c, float steer ) { c = CarInput{}; c.m_steer = steer; c.m_brake = 0.5f; };
+        if ( m_finished ) stop( in, in.m_steer );
+        if ( m_two->m_finished ) stop( m_seatIn, m_seatIn.m_steer );
+    }
     if ( autopilotOn ) levelPilot( in );
     if ( !autopilotOn && !m_demo && m_state == StateE::RACE &&
          ( m_settings.m_steerAssist > 0 || m_settings.m_brakeAssist ) )
@@ -2439,9 +2528,20 @@ void Game::simulate( float dt, bool autopilotOn )
         step( dt / static_cast<float>( steps ), in );
         in.m_shiftUp = false;
         in.m_shiftDown = false;
+        m_seatIn.m_shiftUp = false;
+        m_seatIn.m_shiftDown = false;
     }
     handleEvents();
-    if ( !m_demo ) progress( m_car.m_s - before );
+    if ( m_two )
+    {
+        SeatTurn turn( *this );
+        handleEvents();
+    }
+    if ( !m_demo )
+    {   // The places count by the car in front.
+        SeatTurn turn( *this, m_two && m_two->m_car.m_s > m_car.m_s );
+        progress( m_car.m_s - before );
+    }
     const int musicStage = m_track->stageAt( m_car.m_s );
     if ( musicStage != m_musicStage )
     {
@@ -2450,14 +2550,24 @@ void Game::simulate( float dt, bool autopilotOn )
             playMusic( hash64( m_seed * 31 + musicStage ), wantedStation() );
     }
     emitParticles( dt );
+    if ( m_two )
+    {
+        SeatTurn turn( *this );
+        emitParticles( dt );
+    }
     fireworks( dt );
     m_particles.update( dt );
     updateCamera( dt );
+    if ( m_two )
+    {
+        SeatTurn turn( *this );
+        updateCamera( dt );
+    }
 
     // The replay keeps the last minute, twenty frames a second.
     m_replayCrashes.insert( m_replayCrashes.end(), m_ev.m_crashes.begin(), m_ev.m_crashes.end() );
     m_replayCrashes.insert( m_replayCrashes.end(), m_raceEv.m_crashes.begin(), m_raceEv.m_crashes.end() );
-    if ( !m_demo && m_state == StateE::RACE && m_raceTime >= m_replayNext )
+    if ( !m_demo && !m_two && m_state == StateE::RACE && m_raceTime >= m_replayNext )
     {
         m_replayNext = m_raceTime + 0.05f;
         ReplayFrame f;
@@ -2528,6 +2638,7 @@ void Game::simulate( float dt, bool autopilotOn )
     m_car.m_monsoon = m_monsoon > 0.4f;
     m_car.m_weatherGrip = 1.0f - lose * wet;
 
+    if ( m_two ) twoWeather();
     const Environment env = sceneEnvironment( m_car.m_s + 30.0 );
     m_car.m_rain = env.m_rain;
     // Slush where it snows: less grip.
@@ -2568,7 +2679,7 @@ void Game::riderEvents()
         }
     }
     if ( !m_car.m_eventRemount ) return;
-    m_traffic.removePlayerRiders();
+    if ( !m_two || !m_two->m_car.fallen() ) m_traffic.removePlayerRiders();
     // Back on the road in the free lane of its own side that is nearest to where the machine lies.
     Track         &track = *m_track;
     const Segment &seg = track.segment( static_cast<long>( m_car.m_s / SegmentLength ) );
@@ -2595,8 +2706,29 @@ void Game::riderEvents()
 
 void Game::step( float h, const CarInput &in )
 {
+    carStep( h, in );
+    if ( m_two )
+    {
+        {
+            SeatTurn turn( *this );
+            carStep( h, m_seatIn );
+        }
+        twoContact( h );
+    }
+    worldStep( h );
+    carSolids( h );
+    if ( m_two )
+    {
+        SeatTurn turn( *this );
+        carSolids( h );
+    }
+    finishStep( h );
+}
+
+void Game::carStep( float h, const CarInput &in )
+{
     Track     &track = *m_track;
-    const bool manual = m_settings.m_manualGears && !m_demo && !m_options.m_autopilot;
+    const bool manual = m_settings.m_manualGears && !m_demo && !m_options.m_autopilot && !m_two;
     {
         // The drift as the settings want it (the title's demo only shows it). Its box does not turn with the body, so
         // beside a rail on the bend's outside, or close to traffic, the body turns less.
@@ -2609,6 +2741,8 @@ void Game::step( float h, const CarInput &in )
         float room = rail ? 0.55f : 1.0f;
         for ( const TrafficCar &c : m_traffic.m_cars )
             if ( std::abs( c.m_s - m_car.m_s ) < 12.0 && std::abs( c.m_x - m_car.m_x ) < 4.0f ) room = std::min( room, 0.4f );
+        if ( m_two && std::abs( m_two->m_car.m_s - m_car.m_s ) < 12.0 && std::abs( m_two->m_car.m_x - m_car.m_x ) < 4.0f )
+            room = std::min( room, 0.4f );
         m_car.m_driftRoom = approach( m_car.m_driftRoom, room, 3.0f, h );
 
         // A slipstream: close behind a vehicle in the same lane at speed, the air pushes less.
@@ -2625,6 +2759,8 @@ void Game::step( float h, const CarInput &in )
             if ( !c.m_swim && !c.m_animal && !c.m_oncoming && c.m_lift < 0.5f && c.m_state == WreckE::DRIVES )
                 behind( c.m_s, c.m_x, c.m_width, c.m_speed );
         for ( const Rival &r : m_race.m_rivals ) behind( r.m_s, r.m_x, 1.8f, r.m_speed );
+        // (During a turn m_two holds the other player's car, so each draws from the other.)
+        if ( m_two ) behind( m_two->m_car.m_s, m_two->m_car.m_x, m_two->m_car.m_spec.m_width, m_two->m_car.m_speed );
         const float want =
             m_car.m_reverse || m_car.m_airborne ? 0.0f : best * smoothstepf( 20.0f, 28.0f, m_car.m_speed );
         m_car.m_draft = approach( m_car.m_draft, want, want > m_car.m_draft ? 1.5f : 3.0f, h );
@@ -2632,7 +2768,7 @@ void Game::step( float h, const CarInput &in )
     }
     m_car.update( in, track, h, manual );
     m_bumpEvent = std::max( m_bumpEvent, m_car.m_habit.m_event );
-    if ( m_habits.jumped( m_car ) && !m_demo && m_state == StateE::RACE && !m_timeUp )
+    if ( m_seatNow == 0 && m_habits.jumped( m_car ) && !m_demo && m_state == StateE::RACE && !m_timeUp )
     {
         m_score += 300.0;
         popup( "CLEAN JUMPS", "+300", Gold, 0.8f, 2.0f );
@@ -2655,49 +2791,11 @@ void Game::step( float h, const CarInput &in )
         m_landed = true;
         m_landImpact = std::max( m_landImpact, m_car.m_landImpact );
     }
-    levelStep( h );
-    // (A race has the whole road to itself: the rivals know of nothing that comes the other way.)
-    m_traffic.m_oncoming = m_setup.m_race && !m_demo ? 0
-                           : m_options.m_oncoming >= 0 ? m_options.m_oncoming
-                                                       : m_settings.m_oncoming;
-    m_traffic.m_ownOnly = m_options.m_ownTraffic;
-    // Wet, snow or ice under the wheels: what has crashed slides farther.
-    m_traffic.m_slideGrip = m_lastEnv.m_snow > 0.3f                                  ? 0.5f
-                            : m_lastEnv.m_rain > 0.4f || m_car.m_weatherGrip < 0.93f ? 0.75f
-                                                                                     : 1.0f;
-    {
-        const BiomeE        here = track.stageBiome( track.stageAt( m_car.m_s ) );
-        const PlaceClimate *real = m_world.m_seasons.phaseAt( m_car.m_s ) >= 0.0f ? placeClimate( here ) : nullptr;
-        m_traffic.m_wintry = m_lastEnv.m_snow > 0.3f ||
-                             ( real && climateTemperature( *real, m_world.m_seasons.dateAt( m_car.m_s ) ) < 3.0f );
-        // July to October in the north, February to May in the south.
-        const int month = monthOf( m_world.m_seasons.dateAt( m_car.m_s ) );
-        GeoPoint  at;
-        m_traffic.m_harvest = !placeLocation( here, at ) || at.m_lat >= 0.0f ? month >= 6 && month <= 9
-                                                                           : month >= 1 && month <= 4;
-    }
-    m_traffic.m_calendar = m_calendar;
-    m_traffic.m_snowNow = m_lastEnv.m_snow > 0.25f;
-    // Its vehicles are there before the first is spawned, so that a seed brings the same traffic on every computer.
-    if ( !m_demo ) needTrafficAt( m_car.m_s + 900.0 );
-    m_traffic.m_onlyReady = m_demo;
-    // Packs ride by day and dusk, a third as often at night, not at all in snow and heavy rain.
-    m_traffic.m_packChance = m_lastEnv.m_snow > 0.3f || m_lastEnv.m_rain > 0.6f ? 0.0f
-                             : m_lastEnv.m_sunElevation < -4.0f                 ? 0.33f
-                                                                                : 1.0f;
-    m_traffic.update( h, track, m_car, m_models, m_ev );
-    if ( const HabitWatch::Events bell = m_habits.update( track, m_car, m_traffic, h ); bell.m_bell && !m_demo )
-        m_audio.play( SfxE::BELL, bell.m_near );
-    for ( int model : m_traffic.m_wanted ) m_models.wantModel( model );
-    m_traffic.m_wanted.clear();
-    for ( TrafficCar &c : m_traffic.m_cars )
-        if ( !m_models.ready( c.m_model ) )
-        {   // A vehicle its place did not ask for: trafficSlots() missed it.
-            if ( c.m_pack == 0 ) TraceLog( LOG_WARNING, "TRAFFIC: model %d was not asked for", c.m_model );
-            m_models.needModel( c.m_model );
-            c.m_length = m_models.m_traffic[static_cast<size_t>( c.m_model )].m_length;
-            c.m_width = m_models.m_traffic[static_cast<size_t>( c.m_model )].m_width;
-        }
+}
+
+void Game::peopleStep( float h )
+{
+    Track &track = *m_track;
     {
         // The people on foot: the street of this moment, the car among them.
         const Environment &env = m_lastEnv;
@@ -2748,7 +2846,7 @@ void Game::step( float h, const CarInput &in )
                 m_comboTimer = 0.0f;
                 m_score = std::max( 0.0, m_score - 2000.0 );
                 popup( "PEDESTRIAN HIT", "-2000  COMBO LOST", Red, 1.0f, 2.6f );
-                if ( m_settings.m_police && !m_setup.m_race && !m_timeUp &&
+                if ( m_settings.m_police && !m_two && !m_setup.m_race && !m_timeUp &&
                      m_police.dispatch( track, m_car.m_s, m_car.m_x, m_car.m_speed, m_models ) )
                 {
                     popup( "POLICE", "PULL OVER!", Red, 1.0f, 2.4f );
@@ -2757,10 +2855,64 @@ void Game::step( float h, const CarInput &in )
             }
         }
     }
+}
+
+void Game::worldStep( float h )
+{
+    Track &track = *m_track;
+    if ( !m_two ) levelStep( h );   // (the gates watch one car)
+    // (A race has the whole road to itself: the rivals know of nothing that comes the other way.)
+    m_traffic.m_oncoming = m_setup.m_race && !m_demo ? 0
+                           : m_options.m_oncoming >= 0 ? m_options.m_oncoming
+                                                       : m_settings.m_oncoming;
+    m_traffic.m_ownOnly = m_options.m_ownTraffic;
+    // Wet, snow or ice under the wheels: what has crashed slides farther.
+    m_traffic.m_slideGrip = m_lastEnv.m_snow > 0.3f                                  ? 0.5f
+                            : m_lastEnv.m_rain > 0.4f || m_car.m_weatherGrip < 0.93f ? 0.75f
+                                                                                     : 1.0f;
+    {
+        const BiomeE        here = track.stageBiome( track.stageAt( m_car.m_s ) );
+        const PlaceClimate *real = m_world.m_seasons.phaseAt( m_car.m_s ) >= 0.0f ? placeClimate( here ) : nullptr;
+        m_traffic.m_wintry = m_lastEnv.m_snow > 0.3f ||
+                             ( real && climateTemperature( *real, m_world.m_seasons.dateAt( m_car.m_s ) ) < 3.0f );
+        // July to October in the north, February to May in the south.
+        const int month = monthOf( m_world.m_seasons.dateAt( m_car.m_s ) );
+        GeoPoint  at;
+        m_traffic.m_harvest = !placeLocation( here, at ) || at.m_lat >= 0.0f ? month >= 6 && month <= 9
+                                                                           : month >= 1 && month <= 4;
+    }
+    m_traffic.m_calendar = m_calendar;
+    m_traffic.m_snowNow = m_lastEnv.m_snow > 0.25f;
+    // Its vehicles are there before the first is spawned, so that a seed brings the same traffic on every computer.
+    if ( !m_demo ) needTrafficAt( leadS() + 900.0 );
+    m_traffic.m_onlyReady = m_demo;
+    // Packs ride by day and dusk, a third as often at night, not at all in snow and heavy rain.
+    m_traffic.m_packChance = m_lastEnv.m_snow > 0.3f || m_lastEnv.m_rain > 0.6f ? 0.0f
+                             : m_lastEnv.m_sunElevation < -4.0f                 ? 0.33f
+                                                                                : 1.0f;
+    m_traffic.update( h, track, m_car, m_models, m_ev, m_two ? &m_two->m_car : nullptr, m_two ? &m_two->m_ev : nullptr );
+    if ( const HabitWatch::Events bell = m_habits.update( track, m_car, m_traffic, h ); bell.m_bell && !m_demo )
+        m_audio.play( SfxE::BELL, bell.m_near );
+    for ( int model : m_traffic.m_wanted ) m_models.wantModel( model );
+    m_traffic.m_wanted.clear();
+    for ( TrafficCar &c : m_traffic.m_cars )
+        if ( !m_models.ready( c.m_model ) )
+        {   // A vehicle its place did not ask for: trafficSlots() missed it.
+            if ( c.m_pack == 0 ) TraceLog( LOG_WARNING, "TRAFFIC: model %d was not asked for", c.m_model );
+            m_models.needModel( c.m_model );
+            c.m_length = m_models.m_traffic[static_cast<size_t>( c.m_model )].m_length;
+            c.m_width = m_models.m_traffic[static_cast<size_t>( c.m_model )].m_width;
+        }
+    peopleStep( h );
+    if ( m_two )
+    {
+        SeatTurn turn( *this );
+        peopleStep( h );
+    }
     {
         // The police: a patrol car of the country now and then; too fast past it, a chase until caught or away.
         PoliceEvents pe;
-        const bool enabled = m_settings.m_police && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp;
+        const bool enabled = m_settings.m_police && !m_two && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp;
         if ( m_car.fallen() ) m_police.m_beside = 0.0f;   // nobody is stopped while they get up
         m_police.update( h, track, m_car.m_s, m_car.m_x, m_car.m_speed, m_car.m_spec.m_topSpeed, m_traffic, m_models,
                          enabled, pe );
@@ -2818,7 +2970,7 @@ void Game::step( float h, const CarInput &in )
     {
         // A fast train on its viaduct beside the road: pass its nose before the stretch ends.
         TrainEvents ev;
-        const bool  enabled = !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack;
+        const bool  enabled = !m_two && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack;
         m_train.update( h, track, m_car, enabled, ev );
         if ( m_train.active() ) m_models.needTrain( m_train.m_stretch.m_line );
         const std::string name = m_train.m_stretch.m_line >= 0
@@ -2847,7 +2999,7 @@ void Game::step( float h, const CarInput &in )
     {
         // The local hero: a duel to the next checkpoint, with words in their language.
         HeroEvents ev;
-        const bool enabled = !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack &&
+        const bool enabled = !m_two && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack &&
                              m_police.m_state != PoliceStateE::CHASE && m_thief.m_state == HeroStateE::NONE;
         m_hero.update( h, track, m_car, m_traffic, enabled, ev );
         const Phrases &words = phrasesOf( m_hero.m_country.empty() ? nullptr : m_hero.m_country.c_str() );
@@ -2881,7 +3033,7 @@ void Game::step( float h, const CarInput &in )
     {
         // Hitchhikers: stop beside them, take them to the next place in time, and they thank you in their language.
         PassengerEvents pe;
-        const bool enabled = !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack;
+        const bool enabled = !m_two && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack;
         // (A fallen rider picks nobody up, however slowly the machine slides.)
         // (While the car is washed the clocks stand.)
         m_passenger.update( m_wash.m_busy ? 0.0f : h, track, m_car.m_s, m_car.m_x, m_car.fallen() ? 100.0f : m_car.m_speed,
@@ -2955,7 +3107,7 @@ void Game::step( float h, const CarInput &in )
             checkAchievements();
         }
     }
-    updateTraces( h );
+    if ( !m_two ) updateTraces( h );
     {
         // The thief of a police officer's job: stay close beside or behind it for a moment to catch it.
         HeroEvents ev;
@@ -2974,7 +3126,14 @@ void Game::step( float h, const CarInput &in )
         if ( ev.m_lost ) popup( "THE THIEF GOT AWAY", "", Red, 1.0f, 2.6f );
     }
     const bool racing = m_setup.m_race && !m_demo;
-    if ( racing ) m_race.update( h, m_raceTime, track, m_car, m_raceEv, m_state == StateE::RACE );
+    if ( racing )
+        m_race.update( h, m_raceTime, track, m_car, m_raceEv, m_state == StateE::RACE, m_two ? &m_two->m_car : nullptr,
+                       m_two ? &m_two->m_raceEv : nullptr );
+}
+
+void Game::carSolids( float h )
+{
+    Track &track = *m_track;
 
     // Solid things beside the road.
     const double height = m_car.m_y - track.surfaceHeight( m_car.m_s, m_car.m_x );
@@ -3079,7 +3238,17 @@ void Game::step( float h, const CarInput &in )
         m_scrapeSide = side;
     }
 
+}
+
+void Game::finishStep( float h )
+{
+    const bool racing = m_setup.m_race && !m_demo;
     if ( m_state != StateE::RACE || m_demo ) return;
+    if ( m_two )
+    {
+        twoRules( h );
+        return;
+    }
     m_raceTime += h;
     if ( !m_finished && !m_finishedTrack ) m_ghost.record( m_raceTime, m_car );
     m_topSpeed = std::max( m_topSpeed, m_car.m_speed );
@@ -3933,7 +4102,7 @@ void Game::emitParticles( float dt )
             m_skids.pop_front();
     }
     soilCar( dt, env, surf );
-    if ( !m_demo && m_state == StateE::RACE )
+    if ( !m_demo && m_state == StateE::RACE && m_seatNow == 0 )
     {
         // Smoke from the chimneys of the villages near by, where it is cold.
         const float phase = seasonClock().phaseAt( m_car.m_s );
@@ -4012,7 +4181,7 @@ void Game::emitParticles( float dt )
     // Dust devils over the desert on clear days, in every other stage: whirls of sand drifting beside the road.
     const BiomeDef &land = biomeDef( m_track->stageBiome( m_track->stageAt( m_car.m_s ) ) );
     if ( land.m_climate == ClimateE::ARID && env.m_dust < 0.2f && env.m_rain < 0.1f && env.m_sunElevation > 10.0f &&
-         !m_demo && hash64( m_track->seed() * 53 + static_cast<uint64_t>( m_track->stageAt( m_car.m_s ) ) ) % 2 == 0 )
+         !m_demo && m_seatNow == 0 && hash64( m_track->seed() * 53 + static_cast<uint64_t>( m_track->stageAt( m_car.m_s ) ) ) % 2 == 0 )
     {
         const long block = static_cast<long>( m_car.m_s / 700.0 );
         for ( long b = block; b <= block + 1; ++b )
@@ -4093,6 +4262,7 @@ void Game::emitParticles( float dt )
         const Color dustTone = lerpColor( surf.m_road, Color{ 200, 180, 150, 255 }, 0.4f );
         for ( TrafficCar &c : m_traffic.m_cars )
         {
+            if ( m_seatNow != 0 ) break;   // (the traffic throws it up once, not once a player)
             // A two-wheeler scraping on its side: sparks and scratches; a car skidding: tyre marks and a little smoke; a
             // thin wisp from the bonnet of what will not drive on.
             const float sliding = std::sqrt( c.m_speed * c.m_speed + c.m_vx * c.m_vx );
@@ -4409,7 +4579,7 @@ void Game::updateCamera( float dt )
     m_aberration = 0.0f;   // colour fringes turned bright lamps and stars green; left off
 }
 
-void Game::updateAudio()
+EngineState Game::engineState() const
 {
     EngineState s;
     s.m_active = !m_demo && m_state != StateE::PAUSED && m_state != StateE::SETTINGS && m_state != StateE::CROSSING &&
@@ -4422,8 +4592,6 @@ void Game::updateAudio()
     s.m_draft = s.m_active ? m_car.m_draft : 0.0f;
     s.m_offroad = s.m_active ? std::max( m_car.m_offroad, m_car.m_unpaved ? 0.5f : 0.0f ) : 0.0f;
     s.m_rumble = s.m_active ? m_car.m_rumble : 0.0f;
-    m_haptics.steady( s.m_rumble * 0.25f + s.m_offroad * std::min( 1.0f, s.m_speed / 30.0f ) * 0.2f,
-                      s.m_rumble * 0.35f );
     s.m_boost = s.m_active && m_car.m_boosting;
     s.m_limiter = s.m_active && m_car.m_rpm > 0.985f && m_car.m_throttle > 0.5f && !m_car.m_boosting;
     s.m_shifting = m_car.m_shiftTimer > 0.0f;
@@ -4436,6 +4604,25 @@ void Game::updateAudio()
     s.m_vtwin = m_car.m_spec.m_bike && chopperKind( m_car.m_spec.m_two );
     s.m_depth = m_car.m_spec.m_two == TwoE::BAGGER ? 0.78f : 1.0f;
     s.m_loud = m_car.m_spec.m_two == TwoE::LONGFORK ? 1.3f : 1.0f;
+    return s;
+}
+
+void Game::updateAudio()
+{
+    const EngineState s = engineState();
+    const auto buzz = [&]( const EngineState &e )
+    {
+        m_haptics.steady( e.m_rumble * 0.25f + e.m_offroad * std::min( 1.0f, e.m_speed / 30.0f ) * 0.2f,
+                          e.m_rumble * 0.35f );
+    };
+    buzz( s );
+    if ( m_two )
+    {
+        SeatTurn          turn( *this );
+        const EngineState other = engineState();
+        buzz( other );
+        m_audio.setSecondEngine( &other );
+    }
     m_audio.setEngine( s );
 
     // The place's own sounds: the sea, the wind, the jungle, the city, rain, bridges and tunnels.

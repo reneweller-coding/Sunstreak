@@ -125,6 +125,11 @@ struct SceneInput
     const World            *m_world = nullptr;       ///< the chunks
     const Models           *m_models = nullptr;      ///< the meshes
     const PlayerCar        *m_player = nullptr;      ///< the player (nullptr: none)
+    bool                    m_split = false;         ///< one half of a split screen: a little coarser where it is not seen
+    const PlayerCar        *m_other = nullptr;       ///< two players: the other one's vehicle
+    int                     m_otherCar = 0;          ///< which it is
+    int                     m_otherPaint = 0;        ///< and its paint
+    const Models::PlayerMeshes    *m_otherDress = nullptr;  ///< its meshes
     int                     m_car = 0;               ///< the player's car
     int                     m_paint = 0;             ///< and its paint
     const Traffic          *m_traffic = nullptr;     ///< traffic and cones
@@ -198,8 +203,11 @@ public:
      * @param[in] in           what to show
      * @param[in] cam          from where
      * @param[in] renderScale  3D resolution against the window
+     * @param[in] into         the part of the window to draw into (nullptr: all of it)
+     * @param[in] seat         whose view it is (two players): what the renderer remembers of a camera is kept apart
      */
-    void render( const SceneInput &in, const CameraView &cam, float renderScale );
+    void render( const SceneInput &in, const CameraView &cam, float renderScale, const Rectangle *into = nullptr,
+                 int seat = 0 );
 
 private:
     /** @brief A compiled shader and the uniform locations it needs. */
@@ -391,6 +399,27 @@ private:
     Material m_depthMaterial{};       ///< carries the depth shader
 
     RenderTexture2D m_shadowMap{};             ///< depth from the sun
+    RenderTexture2D m_shadowSmall{};           ///< and a smaller one for the halves of a split screen
+
+    /** @brief What is remembered of the second player's camera while the first one's is drawn, and the other way round. */
+    struct ViewState
+    {
+        std::vector<Vector3> m_drops;                 ///< m_drops
+        std::vector<Vector3> m_streaks;               ///< m_streaks
+        std::vector<Vector3> m_shafts;                ///< m_shafts
+        Vec3d                m_lastCam;               ///< m_lastCam
+        Vector3              m_camVel{};              ///< m_camVel
+        bool                 m_haveLastCam = false;   ///< m_haveLastCam
+    };
+    ViewState m_secondView;          ///< the other view's
+    Vector2   m_screenAt{};          ///< where on the window the picture goes
+    double    m_lodCut = 0.0;        ///< split screen: scenery changes to its far form so much nearer (m)
+    double    m_figureScale = 1.0;   ///< and figures count as so much farther
+
+    /**
+     * @brief Trades what is remembered of the camera with the other view's.
+     */
+    void swapView();
     Matrix          m_lightVP{};               ///< the sun's view and projection
     float           m_shadowStrength = 0.0f;   ///< 0 no shadows this frame
     Vector2         m_sunUv{};                 ///< the sun on screen (texture coordinates)

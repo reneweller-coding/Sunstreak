@@ -7,6 +7,7 @@
 
 #include "Car.h"
 #include "Models.h"
+#include "Split.h"
 #include "Track.h"
 #include "Data.h"
 #include "Traffic.h"
@@ -105,6 +106,46 @@ uint64_t onePlayerDrive()
     return h.m_h;
 }
 
+/**
+ * @brief Two cars far apart on one road: the traffic comes and goes by both.
+ * @param[in] check  reports one result
+ */
+void twoCarTraffic( void ( *check )( bool, const char * ) )
+{
+    Models models;
+    splitModels( models );
+    TrackParams p;
+    p.m_biome = biomeId( "ROUTE_66" );
+    Track road( 5, p );
+    road.generateTo( 6000.0 );
+    PlayerCar a, b;
+    a.reset( carSpec( 0 ), StartLine + 900.0, 0.0f, road );
+    b.reset( carSpec( 1 ), StartLine + 100.0, 0.0f, road );
+    Traffic traffic;
+    traffic.reset( 5, b.m_s );
+    traffic.m_density = 1.0f;
+    traffic.m_oncoming = 2;
+    CarInput idle;
+    double   lowest = 1.0e9, highest = -1.0e9;
+    bool     between = false, finite = true;
+    for ( int k = 0; k < 60 * 20; ++k )
+    {
+        a.update( idle, road, 1.0f / 60.0f, false );
+        b.update( idle, road, 1.0f / 60.0f, false );
+        TrafficEvents one, two;
+        traffic.update( 1.0f / 60.0f, road, a, models, one, &b, &two );
+        for ( const TrafficCar &c : traffic.m_cars )
+        {
+            lowest = std::min( lowest, c.m_s - b.m_s );
+            highest = std::max( highest, c.m_s - a.m_s );
+            between = between || ( c.m_s > b.m_s + 200.0 && c.m_s < a.m_s - 200.0 );
+            finite = finite && std::isfinite( c.m_s ) && std::isfinite( c.m_x );
+        }
+    }
+    check( finite && lowest > -450.0 && highest < 1750.0, "traffic lives from behind the trailing car to ahead of the leader" );
+    check( between || highest > 500.0, "and is there ahead of the leader and between the two" );
+}
+
 }   // namespace
 
 void splitTests( void ( *check )( bool, const char * ) )
@@ -115,4 +156,26 @@ void splitTests( void ( *check )( bool, const char * ) )
     // The value of the game before there were two players (1.6.0), with this compiler.
     check( drive == 0x400a54426bb6a986ull, "one player's car and traffic drive exactly as before two players" );
 #endif
+
+    check( gapRule( 100.0, true ).m_accel == 0.0f && !gapRule( 100.0, true ).m_setBack, "a small gap pulls nobody" );
+    check( gapRule( 400.0, true ).m_accel > 0.0f && gapRule( 700.0, true ).m_accel > gapRule( 400.0, true ).m_accel &&
+               gapRule( 1100.0, true ).m_accel == CatchUpAccel,
+           "the pull grows with the gap" );
+    check( gapRule( 700.0, false ).m_accel == 0.0f, "no pull without CATCH-UP" );
+    check( gapRule( 1201.0, true ).m_setBack && gapRule( 1201.0, false ).m_setBack && !gapRule( 1199.0, true ).m_setBack,
+           "beyond 1200 m the trailing car is set back" );
+
+    check( seatDevice( 0, 2 ) == SeatDeviceE::PAD_ONE && seatDevice( 1, 2 ) == SeatDeviceE::PAD_TWO, "two pads: one each" );
+    check( seatDevice( 0, 1 ) == SeatDeviceE::PAD_ONE && seatDevice( 1, 1 ) == SeatDeviceE::KEYS_ALL,
+           "one pad: it is player one's, the keyboard player two's" );
+    check( seatDevice( 0, 0 ) == SeatDeviceE::KEYS_ARROWS && seatDevice( 1, 0 ) == SeatDeviceE::KEYS_WASD,
+           "no pad: arrows and W A S D" );
+    check( padOf( SeatDeviceE::PAD_TWO ) == 1 && padOf( SeatDeviceE::KEYS_ALL ) == -1, "a device's pad" );
+
+    const ViewRect top = seatRect( 0, false, 1280, 801 ), bottom = seatRect( 1, false, 1280, 801 );
+    const ViewRect left = seatRect( 0, true, 1281, 800 ), right = seatRect( 1, true, 1281, 800 );
+    check( top.m_h == bottom.m_h && top.m_y + top.m_h <= bottom.m_y && bottom.m_y + bottom.m_h == 801 &&
+               left.m_w == right.m_w && left.m_x + left.m_w <= right.m_x && right.m_x + right.m_w == 1281,
+           "both halves are the same size and do not overlap" );
+    twoCarTraffic( check );
 }

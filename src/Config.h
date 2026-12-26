@@ -124,6 +124,7 @@ struct LaunchOptions
     std::string m_code;                   ///< start this track code at once
     bool        m_championship = false;   ///< start a championship at once
     std::string m_screen;                 ///< open a menu screen at once: lab, records, code (screenshots)
+    std::string m_two;                    ///< testing: two players at once (--two duel|tour[,side,rivals,close,results,bike])
     std::string m_modelSheet;             ///< testing: show a sheet of models (--model-sheet, ModelSheet.h)
     bool        m_ownTraffic = false;     ///< testing: every vehicle is one of the place's own (--own-traffic)
     std::string m_shape;                  ///< the landmark the viewer opens on (--screen viewer)

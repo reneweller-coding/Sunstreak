@@ -84,6 +84,8 @@ struct Synth
     std::atomic<float>    m_rumble{ 0 };          ///< 0..1 on the kerbs
     std::atomic<float>    m_aScrape{ 0 };         ///< 0..1 metal on the road
     std::atomic<bool>     m_active{ false };      ///< the engine runs (a drive is on)
+    std::atomic<bool>     m_duo{ false };         ///< a second engine sounds
+    Synth                *m_second = nullptr;     ///< which renders it (set before m_duo)
     std::atomic<bool>     m_boost{ false };       ///< boosting
     std::atomic<bool>     m_limiter{ false };     ///< at the rev limiter
     std::atomic<bool>     m_shifting{ false };    ///< a gear change under way
@@ -750,6 +752,35 @@ struct Synth
     }
 
     /**
+     * @brief Takes the engine's state over.
+     * @param[in] s  the state
+     */
+    void setEngine( const EngineState &s )
+    {
+        m_active = s.m_active;
+        m_rpm = s.m_rpm;
+        m_throttle = s.m_throttle;
+        m_speed = s.m_speed;
+        m_slip = s.m_slip;
+        m_dull = s.m_dull;
+        m_draft = s.m_draft;
+        m_offroad = s.m_offroad;
+        m_rumble = s.m_rumble;
+        m_boost = s.m_boost;
+        m_limiter = s.m_limiter;
+        m_shifting = s.m_shifting;
+        m_cylinders = s.m_cylinders;
+        m_idle = s.m_idle;
+        m_redline = s.m_redline;
+        m_bright = s.m_bright;
+        m_bike = s.m_bike;
+        m_windGain = s.m_wind;
+        m_vtwin = s.m_vtwin;
+        m_depth = s.m_depth;
+        m_loud = s.m_loud;
+    }
+
+    /**
      * @brief Renders one engine sample.
      * @return the mono engine, tyre and environment sound
      */
@@ -943,12 +974,24 @@ struct Synth
         const float mus = m_musicVol.load( std::memory_order_relaxed );
         for ( unsigned i = 0; i < frames; ++i )
         {
-            const float engine = renderEngine() * sfx * EngineTrim;
+            float engine = renderEngine() * sfx * EngineTrim;
+            float second = 0.0f;
+            const bool duo = m_duo.load( std::memory_order_acquire ) && m_second;
+            if ( duo )
+            {
+                engine *= 0.7f;
+                second = m_second->renderEngine() * sfx * EngineTrim * 0.7f;
+            }
             m_engWidth[m_engWi & 63] = engine;
             const float delayed = m_engWidth[( m_engWi - 19 ) & 63];
             ++m_engWi;
             float l = engine * 0.9f + delayed * 0.1f;
             float r = engine * 0.75f + delayed * 0.25f;
+            if ( duo )
+            {   // Each a little to its own side.
+                l = l * 1.15f + second * 0.55f;
+                r = r * 0.65f + second * 1.15f;
+            }
             renderAmbience( engine, sfx, l, r );
             // The sounds beside the road, under horns and sirens.
             if ( ( m_engWi & 63 ) == 0 )
@@ -997,7 +1040,8 @@ struct Synth
     }
 };
 
-Synth *g_synth = nullptr;   ///< the one synthesiser the callback renders
+Synth *g_synth = nullptr;    ///< the one synthesiser the callback renders
+Synth *g_second = nullptr;   ///< the second player's engine (only its engine is rendered)
 
 /**
  * @brief raylib's audio callback.
@@ -1262,33 +1306,31 @@ void Audio::shutdown()
     CloseAudioDevice();
     delete g_synth;
     g_synth = nullptr;
+    delete g_second;
+    g_second = nullptr;
     m_ok = false;
+}
+
+void Audio::setSecondEngine( const EngineState *s )
+{
+    if ( !g_synth ) return;
+    if ( !s )
+    {
+        g_synth->m_duo = false;
+        return;
+    }
+    if ( !g_second )
+    {
+        g_second = new Synth();
+        g_synth->m_second = g_second;
+    }
+    g_second->setEngine( *s );
+    g_synth->m_duo = true;
 }
 
 void Audio::setEngine( const EngineState &s )
 {
-    if ( !g_synth ) return;
-    g_synth->m_active = s.m_active;
-    g_synth->m_rpm = s.m_rpm;
-    g_synth->m_throttle = s.m_throttle;
-    g_synth->m_speed = s.m_speed;
-    g_synth->m_slip = s.m_slip;
-    g_synth->m_dull = s.m_dull;
-    g_synth->m_draft = s.m_draft;
-    g_synth->m_offroad = s.m_offroad;
-    g_synth->m_rumble = s.m_rumble;
-    g_synth->m_boost = s.m_boost;
-    g_synth->m_limiter = s.m_limiter;
-    g_synth->m_shifting = s.m_shifting;
-    g_synth->m_cylinders = s.m_cylinders;
-    g_synth->m_idle = s.m_idle;
-    g_synth->m_redline = s.m_redline;
-    g_synth->m_bright = s.m_bright;
-    g_synth->m_bike = s.m_bike;
-    g_synth->m_windGain = s.m_wind;
-    g_synth->m_vtwin = s.m_vtwin;
-    g_synth->m_depth = s.m_depth;
-    g_synth->m_loud = s.m_loud;
+    if ( g_synth ) g_synth->setEngine( s );
 }
 
 std::vector<float> Audio::renderEngineAlone( const EngineState &state, float seconds )

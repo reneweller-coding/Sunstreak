@@ -121,9 +121,9 @@ float Race::cornerSpeed( const Track &track, const Rival &r ) const
     return std::sqrt( limit / ( tuning().m_centrifugal * maxK + 1e-6f ) );
 }
 
-void Race::update( float dt, float raceTime, const Track &track, PlayerCar &player, RaceEvents &ev, bool started )
+void Race::update( float dt, float raceTime, const Track &track, PlayerCar &player, RaceEvents &ev, bool started,
+                   PlayerCar *second, RaceEvents *secondEv )
 {
-    const float pl = player.m_spec.m_length, pw = player.m_spec.m_width;
     for ( Rival &r : m_rivals )
     {
         const Driver  &d = m_drivers[r.m_driver];
@@ -139,7 +139,7 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
                                cornerSpeed( track, r ) * ( 0.94f + 0.06f * skill ) );
             if ( r.m_finished ) target = std::min( target, spec.m_topSpeed * 0.6f );
             // A gentle rubber band keeps the field together.
-            const float gap = static_cast<float>( player.m_s - r.m_s );
+            const float gap = static_cast<float>( ( second ? std::max( player.m_s, second->m_s ) : player.m_s ) - r.m_s );
             target *= 1.0f + clampf( gap / 700.0f, -0.05f, 0.07f );
             // Slipstream and blocking: the car ahead in the lane.
             auto ahead = [&]( double s, float x, float speed )
@@ -157,6 +157,8 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
                             free = false;
                     if ( free && std::abs( player.m_s - r.m_s ) < 14.0 && std::abs( player.m_x - lx ) < 1.6f )
                         free = false;
+                    if ( free && second && std::abs( second->m_s - r.m_s ) < 14.0 && std::abs( second->m_x - lx ) < 1.6f )
+                        free = false;
                     if ( free )
                         r.m_lane = l;
                     else
@@ -166,6 +168,7 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
             for ( const Rival &o : m_rivals )
                 if ( &o != &r ) ahead( o.m_s, o.m_x, o.m_speed );
             ahead( player.m_s, player.m_x, player.m_speed );
+            if ( second ) ahead( second->m_s, second->m_x, second->m_speed );
         }
         r.m_braking = target < r.m_speed - 1.5f;
         if ( r.m_speed < target )
@@ -202,16 +205,22 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
             }
         }
 
-    // Contact with the player and passes.
+    // Contact with the player and passes: once for each car on the road.
+    const auto contact = [&]( PlayerCar &who, RaceEvents &out, bool again )
+    {
+    const float pl = who.m_spec.m_length, pw = who.m_spec.m_width;
     for ( Rival &r : m_rivals )
     {
         const CarSpec &spec = carSpec( m_drivers[r.m_driver].m_car );
-        const double   ds = player.m_s - r.m_s;
-        const float    dx = player.m_x - r.m_x;
+        const double   ds = who.m_s - r.m_s;
+        const float    dx = who.m_x - r.m_x;
         const float    halfL = ( pl + spec.m_length ) * 0.5f;
         const float    halfW = ( pw + spec.m_width ) * 0.5f * 0.92f;
-        r.m_x += r.m_shove * dt;
-        r.m_shove -= clampf( r.m_shove, -SlideFriction * dt, SlideFriction * dt );
+        if ( !again )
+        {
+            r.m_x += r.m_shove * dt;
+            r.m_shove -= clampf( r.m_shove, -SlideFriction * dt, SlideFriction * dt );
+        }
         CrashBody other;
         other.m_s = r.m_s;
         other.m_x = r.m_x;
@@ -222,8 +231,8 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
         other.m_halfWidth = spec.m_width * 0.5f * 0.92f;
         other.m_mass = PlayerMass;
         PlayerHit hit;
-        if ( !player.m_airborne && std::abs( ds ) < halfL + 4.0f && std::abs( dx ) < halfW + 2.0f &&
-             crashPlayer( player, other, dt, hit ) )
+        if ( !who.m_airborne && std::abs( ds ) < halfL + 4.0f && std::abs( dx ) < halfW + 2.0f &&
+             crashPlayer( who, other, dt, hit ) )
         {
             // The same impulse for the rival, who stays on the wheels.
             r.m_s = other.m_s;
@@ -233,22 +242,25 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
             r.m_hitTimer = 1.2f;
             if ( hit.m_change > 0.4f )
             {
-                ev.m_hit = std::max( ev.m_hit, clampf( 0.22f + hit.m_change / 18.0f, 0.0f, 1.0f ) );
-                ev.m_crashes.push_back( { hit.m_s, hit.m_x, hit.m_change, CrashKindE::CAR } );
-                player.m_shake = std::max( player.m_shake, ev.m_hit );
+                out.m_hit = std::max( out.m_hit, clampf( 0.22f + hit.m_change / 18.0f, 0.0f, 1.0f ) );
+                out.m_crashes.push_back( { hit.m_s, hit.m_x, hit.m_change, CrashKindE::CAR } );
+                who.m_shake = std::max( who.m_shake, out.m_hit );
             }
         }
-        const float rel = player.m_speed - r.m_speed;
+        const float rel = who.m_speed - r.m_speed;
         if ( std::abs( ds ) < 1.0 && std::abs( dx ) < 8.0f && std::abs( rel ) > 8.0f )
         {
             const float strength = clampf( std::abs( rel ) / 40.0f, 0.2f, 1.0f ) * ( 1.0f - std::abs( dx ) / 10.0f );
-            if ( strength > ev.m_whoosh )
+            if ( strength > out.m_whoosh )
             {
-                ev.m_whoosh = strength;
-                ev.m_whooshPan = clampf( -dx / 4.0f, -1.0f, 1.0f );
+                out.m_whoosh = strength;
+                out.m_whooshPan = clampf( -dx / 4.0f, -1.0f, 1.0f );
             }
         }
     }
+    };
+    contact( player, ev, false );
+    if ( second && secondEv ) contact( *second, *secondEv, true );
 }
 
 int Race::position( const PlayerCar &player ) const

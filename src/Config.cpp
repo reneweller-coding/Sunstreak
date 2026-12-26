@@ -407,6 +407,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_championship = true;
         else if ( a == "--screen" )
             o.m_screen = next();
+        else if ( a == "--two" )
+            o.m_two = next();
         else if ( a == "--model-sheet" )
             o.m_modelSheet = next();
         else if ( a == "--own-traffic" )

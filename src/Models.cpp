@@ -337,6 +337,33 @@ void Models::buildLivery( const Livery &livery )
     m_liveryWheelAt[1] = Vector3{ x, shape.m_wheelR, shape.m_wheelRear };
 }
 
+void Models::swapDress( PlayerMeshes &other )
+{
+    using std::swap;
+    swap( m_livery, other.m_livery );
+    swap( m_liveryFar, other.m_liveryFar );
+    swap( m_liveryBody, other.m_liveryBody );
+    swap( m_liveryWheel, other.m_liveryWheel );
+    swap( m_liveryWheelAt, other.m_wheelAt );
+    swap( m_liveryOf, other.m_of );
+    swap( m_bike, other.m_bike );
+    swap( m_playerPlate, other.m_plate );
+    swap( m_playerPlateOf, other.m_plateOf );
+}
+
+void Models::unloadDress( PlayerMeshes &dress )
+{
+    for ( Mesh *m : { &dress.m_livery, &dress.m_liveryFar, &dress.m_liveryBody, &dress.m_liveryWheel, &dress.m_bike.m_frame,
+                      &dress.m_bike.m_front, &dress.m_bike.m_wheel[0], &dress.m_bike.m_wheel[1], &dress.m_bike.m_rider,
+                      &dress.m_bike.m_pillion, &dress.m_bike.m_greeting, &dress.m_plate } )
+    {
+        if ( m->vaoId ) UnloadMesh( *m );
+        *m = Mesh{};
+    }
+    dress.m_bike.m_on = false;
+    dress.m_plateOf.clear();
+}
+
 const Mesh &Models::ghostBike( int car, int paint )
 {
     const int of = car * PaintCount + std::clamp( paint, 0, PaintCount - 1 );

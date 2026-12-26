@@ -670,6 +670,32 @@ public:
      */
     void buildLivery( const Livery &livery );
 
+    /** @brief The player's vehicle as built by buildLivery() and buildPlayerPlate(): what a second player has of its own. */
+    struct PlayerMeshes
+    {
+        Mesh                   m_livery{};       ///< m_livery
+        Mesh                   m_liveryFar{};    ///< m_liveryFar
+        Mesh                   m_liveryBody{};   ///< m_liveryBody
+        Mesh                   m_liveryWheel{};  ///< m_liveryWheel
+        std::array<Vector3, 2> m_wheelAt{};      ///< m_liveryWheelAt
+        Livery                 m_of{};           ///< m_liveryOf
+        BikeMeshes             m_bike{};         ///< m_bike
+        Mesh                   m_plate{};        ///< m_playerPlate
+        std::string            m_plateOf;        ///< m_playerPlateOf
+    };
+
+    /**
+     * @brief Trades the player's vehicle with another one set aside.
+     * @param[in,out] other  the other
+     */
+    void swapDress( PlayerMeshes &other );
+
+    /**
+     * @brief Frees a vehicle set aside.
+     * @param[in,out] dress  it
+     */
+    void unloadDress( PlayerMeshes &dress );
+
     /**
      * @brief A motorcycle with its rider in one piece, for a ghost (built when first asked for, or another one).
      * @param[in] car    which (the motorcycles' indices, carSpec())

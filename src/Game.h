@@ -32,6 +32,7 @@
 #include "Records.h"
 #include "TracesDraw.h"
 #include "Renderer.h"
+#include "Split.h"
 #include "Track.h"
 #include "Hero.h"
 #include "Spectacle.h"
@@ -103,6 +104,7 @@ enum class TitleE
     DAILY,          ///< the daily challenge
     RALLIES,        ///< long-distance routes
     CHAMPIONSHIP,   ///< five races
+    TWO_PLAYERS,    ///< two on a split screen
     TRACK_LAB,      ///< build or enter a track
     GARAGE,         ///< car, paint, rims, decals
     PASSPORT,       ///< world map, stamps, postcards
@@ -180,6 +182,8 @@ enum class StateE
     VIEWER,        ///< every landmark and creature, one at a time (F6)
     CROSSING,      ///< aboard a ferry or a car train, the clock standing still
     PLATE_ENTRY,   ///< typing the number plate
+    TWO_SETUP,     ///< two players: choosing vehicles and the game
+    TWO_RESULTS,   ///< the duel's results
 };
 
 /** @brief What is being played. */
@@ -278,6 +282,8 @@ struct RegionRow
     std::vector<int>          m_seen;                ///< places seen per region (a region counts as seen with one)
 };
 
+struct Seat;
+
 /** @brief The game. */
 class Game
 {
@@ -300,6 +306,9 @@ public:
      * @param[in] dt  seconds since the last frame
      */
     void frame( float dt );
+
+    /** @brief Frees the second player's seat (here, where Seat is only named). */
+    ~Game();
 
     /**
      * @brief Whether the player chose to quit.
@@ -984,8 +993,210 @@ private:
     /** @brief Draws the messages in the middle of the screen. */
     void drawPopups();
 
+    // ---- Two players (GameTwo.cpp) -----------------------------------------------------------------------------
+
+    /**
+     * @brief While one lasts, the second player's things stand in the game's members and the first one's in m_two
+     *        (Seat.h); the other way round again afterwards.
+     */
+    struct SeatTurn
+    {
+        Game &m_game;   ///< whose members
+        bool  m_on;     ///< whether it swapped
+
+        /**
+         * @brief Begins the other seat's turn.
+         * @param[in,out] game  the game
+         * @param[in]     on    false: nothing happens
+         */
+        explicit SeatTurn( Game &game, bool on = true ) : m_game( game ), m_on( on )
+        {
+            if ( m_on ) m_game.swapSeat();
+        }
+
+        /** @brief Ends it. */
+        ~SeatTurn()
+        {
+            if ( m_on ) m_game.swapSeat();
+        }
+
+        SeatTurn( const SeatTurn & ) = delete;              ///< one turn, one end
+        SeatTurn &operator=( const SeatTurn & ) = delete;   ///< likewise
+    };
+
+    /** @brief Trades the two seats' members. */
+    void swapSeat();
+
+    /**
+     * @brief The distance of the car in front (with one player, the car's).
+     * @return metres
+     */
+    double leadS() const;
+
+    /**
+     * @brief The distance of the car behind (with one player, the car's).
+     * @return metres
+     */
+    double trailS() const;
+
+    /** @brief Shows the set-up screen of two players. */
+    void openTwoSetup();
+
+    /**
+     * @brief Starts what the set-up screen says.
+     * @param[in] behind  the second car starts so far behind the first (testing)
+     */
+    void startTwo( double behind );
+
+    /** @brief Back to one player. */
+    void endTwo();
+
+    /**
+     * @brief The second seat's part at the start of a frame's simulation: events cleared, its controls read.
+     * @param[in] autopilotOn  both drive themselves
+     */
+    void twoBeginFrame( bool autopilotOn );
+
+    /**
+     * @brief The two cars touch.
+     * @param[in] h  the step
+     */
+    void twoContact( float h );
+
+    /**
+     * @brief The rules of a step with two: finish lines, the gap, the duel's end, the tour's road.
+     * @param[in] h  the step
+     */
+    void twoRules( float h );
+
+    /** @brief After a ferry or a car train: the second car beside the first. */
+    void twoLanding();
+
+    /** @brief The weather on the second car's road. */
+    void twoWeather();
+
+    /**
+     * @brief Whether the window is split now.
+     * @return true while two drive
+     */
+    bool twoViews() const;
+
+    /**
+     * @brief Adds the other player to the scene of the seat whose turn it is.
+     * @param[in,out] in  the scene
+     */
+    void twoScene( SceneInput &in );
+
+    /**
+     * @brief Draws the display of one half.
+     * @param[in] seat  whose
+     * @param[in] r     its part of the window
+     */
+    void drawSeatHud( int seat, const Rectangle &r );
+
+    /**
+     * @brief Draws the two halves and what lies over both, and ends the frame.
+     * @param[in] lastFrame  the run's last frame (screenshots)
+     * @param[in] drawStart  when the drawing began
+     */
+    void drawTwo( bool lastFrame, double drawStart );
+
+    /**
+     * @brief The set-up screen's controls.
+     * @param[in] m  either player's menu input
+     */
+    void twoSetupMenu( const MenuInput &m );
+
+    /** @brief Draws the set-up screen. */
+    void drawTwoSetup();
+
+    /**
+     * @brief The duel's results' controls.
+     * @param[in] m  either player's menu input
+     */
+    void twoResultsMenu( const MenuInput &m );
+
+    /** @brief Draws the duel's results. */
+    void drawTwoResults();
+
+    // ---- The parts of a step and a frame that two players need apart -------------------------------------------
+
+    /**
+     * @brief The car's part of a step before the world moves.
+     * @param[in] h   the step
+     * @param[in] in  its controls
+     */
+    void carStep( float h, const CarInput &in );
+
+    /**
+     * @brief The world's part of a step: traffic, people, police, trains, rivals.
+     * @param[in] h  the step
+     */
+    void worldStep( float h );
+
+    /**
+     * @brief The people and animals around the car, and what happens to them.
+     * @param[in] h  the step
+     */
+    void peopleStep( float h );
+
+    /**
+     * @brief The car against what stands beside the road, after the world has moved.
+     * @param[in] h  the step
+     */
+    void carSolids( float h );
+
+    /**
+     * @brief The step's end: the clock and the rules of the run.
+     * @param[in] h  the step
+     */
+    void finishStep( float h );
+
+    /**
+     * @brief The frame's part of one car's controls: horn, headlights, brakes, camera, messages.
+     * @param[in] dt  seconds
+     */
+    void seatFrame( float dt );
+
+    /**
+     * @brief What the engine of the car is doing, for the sound.
+     * @return its state
+     */
+    EngineState engineState() const;
+
+    /**
+     * @brief Gathers what the camera of the seat whose turn it is sees.
+     * @param[out] in  the scene
+     */
+    void buildScene( SceneInput &in );
+
+    /**
+     * @brief The end of drawing a frame: radio, statistics, screenshots.
+     * @param[in] lastFrame  the run's last frame
+     * @param[in] drawStart  when the drawing began
+     */
+    void finishDraw( bool lastFrame, double drawStart );
+
+    /** @brief Draws the settings menu. */
+    void drawSettings();
+
     // ---- State -------------------------------------------------------------------------------------------
 
+    std::unique_ptr<Seat> m_two;               ///< the second player's seat, while two drive
+    int                   m_seatNow = 0;       ///< whose turn it is: 0, or 1 inside a SeatTurn
+    TwoSetup              m_twoSetup;          ///< what the set-up screen says
+    std::vector<int>      m_twoPlaces;         ///< the places it offers a duel
+    int                   m_twoCursor[2] = {}; ///< each one's row there
+    bool                  m_twoReady[2] = {};  ///< and whether ready
+    int                   m_twoWins[2] = {};   ///< duels won since the program started
+    int                   m_twoWinner = 0;     ///< of the last duel
+    int                   m_twoPads = 0;       ///< gamepads when the drive began
+    std::string           m_twoNote;           ///< why it paused by itself
+    CarInput              m_seatIn;            ///< the second player's controls of this frame
+    float                 m_ownTime = 0.0f;    ///< time at the duel's line
+    int                   m_soloCar = 0;       ///< the vehicle chosen for one player
+    int                   m_soloPaint = 0;     ///< and its paint
+    int                   m_soloCamera = 0;    ///< and camera
     Settings     &m_settings;     ///< the player's settings
     Tuning        m_tuningBase;   ///< tuning.ini before the difficulty
     LaunchOptions m_options;      ///< the command line
