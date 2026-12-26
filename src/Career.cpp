@@ -116,12 +116,13 @@ std::string asker( BiomeE place, uint64_t r )
 /**
  * @brief Which continent a place is on, roughly.
  * @param[in] place  the place
- * @return 0 Europe, 1 the Americas, 2 Africa, 3 Asia, 4 Oceania
+ * @return 0 Europe, 1 the Americas, 2 Africa, 3 Asia, 4 Oceania, 5 Antarctica
  */
 int continentOf( BiomeE place )
 {
     GeoPoint g;
     if ( !placeLocation( place, g ) ) return 0;
+    if ( g.m_lat < -60.0f ) return 5;   // Antarctica
     if ( g.m_lon < -25.0f ) return 1;
     if ( g.m_lon > 110.0f && g.m_lat < -8.0f ) return 4;
     if ( g.m_lon > 60.0f ) return 3;

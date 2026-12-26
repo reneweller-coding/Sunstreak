@@ -95,6 +95,8 @@
 #                                                      (a little high minibus); none: flat
 #   load box|basket|crate|flowers x y z                what a two-wheeler carries on its rack; it tumbles off in a crash
 #   busbody x y z hx hy hz C [ROOF]                    a rounded body (bus, van, trailer, coach, cart box)
+#   roundbox x y z hx hy hz C [ROOF]                   the same rounded form on a shape that is no vehicle
+#                                                      (a station's modules, cabins, containers)
 #   bonnet x y z hx hy hz C                            a rounded nose with headlamps, facing +z
 #   hull x y0 z hx0 hz0 x1 y1 z1 hx1 hz1 C             a boat's hull: pointed bow at +z, sheer line, transom
 #   trainnose x y z hx hy len BODY GLASS BAND          a lofted train nose with windscreen and band, facing +z

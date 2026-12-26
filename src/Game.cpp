@@ -281,11 +281,12 @@ void Game::init()
             m_viewerIndex = std::max( 0, landmarkByName( m_options.m_shape ) );
             if ( m_options.m_shapeTour > 0 ) m_viewerYaw = 0.9f;
         }
-        if ( m_options.m_screen == "stamps" || m_options.m_screen == "regions" || m_options.m_screen == "postcards" ||
+        if ( m_options.m_screen == "map" || m_options.m_screen == "stamps" || m_options.m_screen == "regions" || m_options.m_screen == "postcards" ||
              m_options.m_screen == "album" || m_options.m_screen == "awards" || m_options.m_screen == "shelf" )
         {
             m_state = StateE::PASSPORT;
             m_passportPage = static_cast<int>( m_options.m_screen == "stamps"    ? PassportE::STAMPS
+                                               : m_options.m_screen == "map"     ? PassportE::MAP
                                                : m_options.m_screen == "regions" ? PassportE::REGIONS
                                                : m_options.m_screen == "album"   ? PassportE::ALBUM
                                                : m_options.m_screen == "awards"  ? PassportE::AWARDS
@@ -1042,6 +1043,8 @@ void Game::unloadPostcards()
     m_albumTex.clear();
     if ( m_mapTex.id ) UnloadTexture( m_mapTex );
     m_mapTex = Texture2D{};
+    if ( m_polarTex.id ) UnloadTexture( m_polarTex );
+    m_polarTex = Texture2D{};
     m_mapSeen = -1;
 }
 
@@ -1821,7 +1824,7 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
             if ( def.m_props[r].m_perStage > 0 && skip-- == 0 )
             {
                 bool       right = false;
-                const long local = landmarkSpot( setup.m_seed, r, 0, def.m_props[r].m_perStage, 0, probe.stageSegments( 0 ), right );
+                const long local = propSpot( probe, def.m_props[r], r, 0, 0, setup.m_seed, right );
                 startS = std::max( params.m_startLine - 9.0,
                                    static_cast<double>( local ) * SegmentLength - 260.0 - def.m_props[r].m_farthest );
                 break;
@@ -1841,7 +1844,7 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
                  landmarkName( pr.m_variant ) != m_options.m_findName )
                 continue;
             bool       right = false;
-            const long local = landmarkSpot( setup.m_seed, r, 0, pr.m_perStage, 0, probe.stageSegments( 0 ), right );
+            const long local = propSpot( probe, pr, r, 0, 0, setup.m_seed, right );
             startS = std::max( params.m_startLine - 9.0, static_cast<double>( local ) * SegmentLength -
                                                              static_cast<double>( m_options.m_findBefore ) );
             foundMark = true;
@@ -2136,7 +2139,7 @@ void Game::progress( double ds )
             for ( int k = 0; k < pr.m_perStage; ++k )
             {
                 bool       right = false;
-                const long local = landmarkSpot( m_track->seed(), r, k, pr.m_perStage, stage, m_track->stageSegments( stage ), right );
+                const long local = propSpot( *m_track, pr, r, k, stage, m_track->seed(), right );
                 const double ahead =
                     static_cast<double>( m_track->stageSegment( stage ) + local ) * SegmentLength - m_car.m_s;
                 // In view a little to the side: about as far ahead as twice its distance from the road.
@@ -2208,7 +2211,7 @@ void Game::progress( double ds )
                 const PropRule &pr = def.m_props[r];
                 const double    spot =
                     static_cast<double>( m_track->stageSegment( stage ) +
-                                         landmarkSpot( m_seed, r, 0, pr.m_perStage, stage, m_track->stageSegments( stage ), right ) ) *
+                                         propSpot( *m_track, pr, r, 0, stage, m_seed, right ) ) *
                     SegmentLength;
                 at = spot - ( ( pr.m_nearest + pr.m_farthest ) * 0.75 + 40.0 );
                 break;

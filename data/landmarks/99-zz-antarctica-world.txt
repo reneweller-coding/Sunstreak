@@ -1,0 +1,10 @@
+# Antarctica's souvenir for the shelf: a small striped pole with a mirror ball on top.
+shape SOUVENIR_ANTARCTICA
+    cyl 0 0 0 0.3 0.26 0.1 12 E8EEF4
+    cyl 0 0.1 0 0.09 0.09 0.14 10 C8102E
+    cyl 0 0.24 0 0.09 0.09 0.14 10 F2F2EC
+    cyl 0 0.38 0 0.09 0.09 0.14 10 C8102E
+    cyl 0 0.52 0 0.09 0.09 0.14 10 F2F2EC
+    cyl 0 0.66 0 0.09 0.09 0.14 10 C8102E
+    cyl 0 0.8 0 0.13 0.13 0.04 12 9AA0AC
+    blob 0 1.0 0 0.18 0.18 0.18 C8D4E4 0 plain

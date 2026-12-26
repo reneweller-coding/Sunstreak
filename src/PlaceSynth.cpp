@@ -55,7 +55,8 @@ constexpr float Trim[SoundCount] = {   // measured with --sound-test: about -24 
     0.41f, 3.51f, 0.62f, 0.93f, 0.76f, 1.08f, 1.82f,   // bagpipe .. tram_bell
     0.91f, 0.69f, 0.71f, 1.90f, 1.37f, 0.39f, 0.74f,   // train_horn .. seagulls
     0.79f, 1.29f, 1.51f, 0.79f, 0.97f, 0.52f, 0.58f,   // tropical_birds .. loons
-    1.58f, 1.27f, 0.94f, 0.90f, 1.55f, 1.37f, 0.80f };   // frogs .. desert_wind
+    1.58f, 1.27f, 0.94f, 0.90f, 1.55f, 1.37f, 0.80f,   // frogs .. desert_wind
+    0.80f, 0.90f };   // skua, generator
 
 /**
  * @brief How much of a sound comes back from far walls and woods.

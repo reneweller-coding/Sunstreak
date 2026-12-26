@@ -2353,6 +2353,11 @@ void Game::drawWorldMap( float x, float y, float w, float h )
         m_mapTex = LoadTextureFromImage( img );
         SetTextureFilter( m_mapTex, TEXTURE_FILTER_BILINEAR );
         UnloadImage( img );
+        const Image polar = paintPolarMap( std::max( 64, static_cast<int>( h * 0.52f ) ), seenAt );
+        if ( m_polarTex.id ) UnloadTexture( m_polarTex );
+        m_polarTex = LoadTextureFromImage( polar );
+        SetTextureFilter( m_polarTex, TEXTURE_FILTER_BILINEAR );
+        UnloadImage( polar );
         m_mapSeen = seenNow;
         m_mapW = tw;
         m_mapH = th;
@@ -2377,7 +2382,7 @@ void Game::drawWorldMap( float x, float y, float w, float h )
     {
         GeoPoint g;
         if ( m_records.m_seen.test( static_cast<size_t>( i ) ) && placeLocation( static_cast<BiomeE>( i ), g ) )
-            sectors.set( static_cast<size_t>( longitudeSector( g.m_lon ) ) );
+            if ( g.m_lat > -60.0f ) sectors.set( static_cast<size_t>( longitudeSector( g.m_lon ) ) );
     }
     const float sw = w / static_cast<float>( LongitudeSectors );
     for ( int k = 0; k < LongitudeSectors; ++k )
@@ -2400,7 +2405,7 @@ void Game::drawWorldMap( float x, float y, float w, float h )
     {
         GeoPoint g;
         if ( !placeLocation( b, g ) ) continue;
-        if ( havePrev && std::abs( g.m_lon - prev.m_lon ) < 180.0f )
+        if ( havePrev && std::abs( g.m_lon - prev.m_lon ) < 180.0f && std::min( g.m_lat, prev.m_lat ) > latBottom )
             DrawLineEx( at( prev ), at( g ), 1.2f * u, Color{ 255, 255, 255, 36 } );
         prev = g;
         havePrev = true;
@@ -2417,7 +2422,7 @@ void Game::drawWorldMap( float x, float y, float w, float h )
             haveLast = false;
             continue;
         }
-        if ( haveLast && std::abs( g.m_lon - last.m_lon ) < 180.0f )
+        if ( haveLast && std::abs( g.m_lon - last.m_lon ) < 180.0f && std::min( g.m_lat, last.m_lat ) > latBottom )
             DrawLineEx( at( last ), at( g ), 2.2f * u, Color{ 255, 150, 40, 170 } );
         last = g;
         haveLast = true;
@@ -2425,7 +2430,7 @@ void Game::drawWorldMap( float x, float y, float w, float h )
     for ( BiomeE b : route )
     {
         GeoPoint g;
-        if ( !placeLocation( b, g ) ) continue;
+        if ( !placeLocation( b, g ) || g.m_lat <= latBottom ) continue;
         const Vector2 p = at( g );
         if ( m_records.m_seen.test( static_cast<size_t>( b ) ) )
         {
@@ -2441,15 +2446,57 @@ void Game::drawWorldMap( float x, float y, float w, float h )
     for ( BiomeE b : motorways() )
     {
         GeoPoint g;
-        if ( !m_records.m_seen.test( static_cast<size_t>( b ) ) || !placeLocation( b, g ) ) continue;
+        if ( !m_records.m_seen.test( static_cast<size_t>( b ) ) || !placeLocation( b, g ) || g.m_lat <= latBottom ) continue;
         const Vector2 p = at( g );
         DrawRectangleRec( { p.x - 4.0f * u, p.y - 1.8f * u, 8.0f * u, 3.6f * u }, Color{ 90, 160, 255, 255 } );
     }
+    // Antarctica, round, in the empty South Pacific: its places, the ways driven among them, and the car when there.
+    const float   pr = h * 0.13f;
+    const Vector2 pole = at( GeoPoint{ -34.0f, -130.0f } );
+    const auto    south = [&]( const GeoPoint &g )
+    {
+        const Vector2 v = polarPoint( g );
+        return Vector2{ pole.x + v.x * pr, pole.y + v.y * pr };
+    };
+    if ( m_polarTex.id )
+        DrawTexturePro( m_polarTex, Rectangle{ 0, 0, static_cast<float>( m_polarTex.width ), static_cast<float>( m_polarTex.height ) },
+                        Rectangle{ pole.x - pr, pole.y - pr, 2.0f * pr, 2.0f * pr }, Vector2{}, 0.0f, WHITE );
+    haveLast = false;
+    for ( const std::string &key : m_records.m_journey )
+    {
+        const int id = biomeId( key );
+        GeoPoint  g;
+        if ( id < 0 || !placeLocation( static_cast<BiomeE>( id ), g ) || g.m_lat > -60.0f )
+        {
+            haveLast = false;
+            continue;
+        }
+        if ( haveLast ) DrawLineEx( south( last ), south( g ), 2.2f * u, Color{ 255, 150, 40, 170 } );
+        last = g;
+        haveLast = true;
+    }
+    for ( int i = 0; i < biomeCount(); ++i )
+    {
+        GeoPoint g;
+        if ( !placeLocation( static_cast<BiomeE>( i ), g ) || g.m_lat > -60.0f ) continue;
+        if ( biomeDef( static_cast<BiomeE>( i ) ).m_underwater ) continue;
+        const Vector2 p = south( g );
+        if ( m_records.m_seen.test( static_cast<size_t>( i ) ) )
+        {
+            DrawCircleV( p, 5.5f * u, Color{ 255, 150, 40, 50 } );
+            DrawCircleV( p, 2.8f * u, Accent );
+        }
+        else
+        {
+            DrawCircleV( p, 1.8f * u, Color{ 190, 196, 210, 130 } );
+        }
+    }
+
     GeoPoint here;
     if ( placeLocation( m_track->biomeMix( m_car.m_s ).m_from, here ) )
     {
         const float pulse = 0.5f + 0.5f * std::sin( m_time * 4.0f );
-        DrawCircleLinesV( at( here ), ( 8.0f + 5.0f * pulse ) * u,
+        DrawCircleLinesV( here.m_lat > -60.0f ? at( here ) : south( here ), ( 8.0f + 5.0f * pulse ) * u,
                           Color{ 255, 255, 255, static_cast<unsigned char>( 120 + 100 * pulse ) } );
     }
 
@@ -2499,6 +2546,32 @@ void Game::drawStamps( float x, float y, float w, float h )
                                                       static_cast<uint64_t>( name[1] ) ) %
                                               6]
                                        : Color{ 190, 196, 210, 70 };
+        if ( std::strcmp( name, "ANTARCTICA" ) == 0 )
+        {
+            // A round stamp of its own: two rings, the ice's peaks under a low sun with its halo.
+            const Vector2 o{ r.x + r.width * 0.5f, r.y + r.height * 0.5f };
+            const float   R = std::min( r.width, r.height ) * 0.52f;
+            if ( seen > 0 ) DrawCircleV( o, R, Color{ ink.r, ink.g, ink.b, 34 } );
+            DrawRing( o, R - 2.0f * u, R, 0.0f, 360.0f, 48, ink );
+            DrawCircleLinesV( o, R - 5.0f * u, ink );
+            const float base = o.y - R * 0.02f;
+            const Vector2 ridge[7] = { { o.x - R * 0.72f, base },           { o.x - R * 0.42f, base - R * 0.34f },
+                                       { o.x - R * 0.22f, base - R * 0.14f }, { o.x + R * 0.04f, base - R * 0.46f },
+                                       { o.x + R * 0.3f, base - R * 0.12f },  { o.x + R * 0.46f, base - R * 0.24f },
+                                       { o.x + R * 0.72f, base } };
+            for ( int k = 0; k < 6; ++k ) DrawLineEx( ridge[k], ridge[k + 1], 2.0f * u, ink );
+            DrawLineEx( ridge[0], ridge[6], 2.0f * u, ink );
+            const Vector2 sun{ o.x + R * 0.34f, base - R * 0.46f };
+            DrawCircleV( sun, R * 0.08f, ink );
+            DrawCircleLinesV( sun, R * 0.18f, ink );
+            const std::string word = lang::text( name );
+            const float       size = 11.0f * u * std::min( 1.0f, R * 1.6f / std::max( 1.0f, textWidth( word, 11.0f * u ) ) );
+            drawText( word, o.x, o.y + R * 0.14f, size, seen > 0 ? ink : Color{ 190, 196, 210, 110 }, AlignE::CENTER );
+            if ( seen > 0 )
+                drawText( seen == 1 ? std::string( "1 PLACE" ) : format( "%d PLACES", seen ), o.x, o.y + R * 0.46f, 9.0f * u,
+                          Dim, AlignE::CENTER );
+            continue;
+        }
         if ( seen > 0 ) DrawRectangleRounded( r, 0.18f, 6, Color{ ink.r, ink.g, ink.b, 34 } );
         DrawRectangleRoundedLinesEx( r, 0.18f, 6, seen > 0 ? 2.0f * u : 1.0f, ink );
         // The name, broken into lines that fit.

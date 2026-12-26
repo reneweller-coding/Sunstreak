@@ -1725,6 +1725,7 @@ private:
     int                      m_passportPlace = 0;      ///< and the place picked in that region
     GuideCard                m_guideCard;              ///< the sentence about the place just arrived at
     Texture2D                m_mapTex{};               ///< the passport's map, painted (countries, provinces, borders)
+    Texture2D                m_polarTex{};             ///< its round inset of Antarctica
     int                      m_mapSeen = -1;           ///< how many places had been seen when it was painted
     int                      m_mapW = 0;               ///< its width
     int                      m_mapH = 0;               ///< its height

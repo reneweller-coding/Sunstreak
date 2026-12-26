@@ -71,6 +71,8 @@ enum class SoundE : uint8_t
     WIND_CHIMES,      ///< wind chimes
     WOODPECKER,       ///< a woodpecker
     DESERT_WIND,      ///< wind moaning over an empty desert
+    SKUA,             ///< a skua's harsh calls
+    GENERATOR,        ///< a station's generator thumping
     COUNT             ///< number of sounds
 };
 

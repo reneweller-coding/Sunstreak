@@ -2094,9 +2094,10 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
         for ( int i = 0; i < n; ++i )
         {
             const Vector3 &d = m_drops[static_cast<size_t>( i )];
+            if ( std::abs( d.x ) < 3.0f && std::abs( d.z ) < 4.0f ) continue;
             const Vector3  p{ d.x, -2.05f + 0.09f * static_cast<float>( i % 9 ), d.z };
             ribbon( p, Vector3Subtract( p, Vector3Scale( blow, 0.08f ) ), 0.03f + 0.012f * static_cast<float>( i % 4 ),
-                    Color{ 248, 251, 255, 140 } );
+                    Color{ 214, 230, 255, 165 } );
         }
         rlEnd();
         rlDrawRenderBatchActive();

@@ -866,6 +866,20 @@ long landmarkSpot( uint64_t seed, size_t rule, int k, int of, long stage, long s
     return 60 + static_cast<long>( at * static_cast<double>( std::max( 1L, segments - 120 ) ) );
 }
 
+long propSpot( const Track &track, const PropRule &pr, size_t rule, int k, long stage, uint64_t seed, bool &right )
+{
+    const int  at = static_cast<int>( stage );
+    const long segments = track.stageSegments( at );
+    if ( pr.m_goal <= 0.0f ) return landmarkSpot( seed, rule, k, pr.m_perStage, stage, segments, right );
+    right = true;
+    long         local = segments - 1 - std::lround( pr.m_goal / SegmentLength );
+    const double start = static_cast<double>( track.stageSegment( at ) ) * SegmentLength;
+    const double end = start + static_cast<double>( segments ) * SegmentLength;
+    if ( const Crossing xc = track.crossingAt( end - 1.0 ); xc.m_type != CrossingE::NONE && xc.m_board > start + 500.0 )
+        local = std::min( local, static_cast<long>( ( xc.m_board - start - 120.0 ) / SegmentLength ) );
+    return std::max( 0L, local );
+}
+
 namespace
 {
 
@@ -4077,7 +4091,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     for ( int k = 0; k < lm.m_perStage; ++k )
                     {
                         bool       right = false;
-                        const long where = landmarkSpot( seed, q, k, lm.m_perStage, stage, track.stageSegments( static_cast<int>( stage ) ), right );
+                        const long where = propSpot( track, lm, q, k, stage, seed, right );
                         const long before = where - ( local + jn - j );   // segments still to go to it
                         if ( before > 47 || before < -12 ) continue;
                         const bool wetL = A.m_terrain.m_waterLeft > 0.5f, wetR = A.m_terrain.m_waterRight > 0.5f;
@@ -4870,7 +4884,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                             const float y = groundY( at4, 0.5f, side * ( A.m_edge + std::max( 0.0f, dist + out ) ) );
                             low = std::min( low, y ), high = std::max( high, y );
                         }
-                    if ( high - low > 1.5f ) return;
+                    if ( high - low > 1.5f && pr.m_goal <= 0.0f ) return;
                 }
                 // Where the town plants trees at its kerbs, none of the scattered ones stands on the pavement.
                 if ( isTree( pr.m_kind ) && plots.m_city && dist < landRow( j ).m_pave[side < 0.0f ? 0 : 1] + 1.0f &&
@@ -5745,7 +5759,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             for ( size_t r = 0; r < rule.m_props.size(); ++r )
             {
                 const PropRule &pr = rule.m_props[r];
-                if ( cleared || ( built && plots.has( r ) ) ) continue;
+                if ( pr.m_goal <= 0.0f && ( cleared || ( built && plots.has( r ) ) ) ) continue;   // (a finale is never left out)
                 const uint64_t key = seed ^ ( sideKey * 31 + r * 7919 );
                 // (Walls and hedges are drawn for by runs of eight segments, so that they stand unbroken.)
                 const bool     run = pr.m_kind == PropKindE::STONE_WALL || pr.m_kind == PropKindE::HEDGE;
@@ -5756,8 +5770,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     for ( int k = 0; k < pr.m_perStage && !spot; ++k )
                     {
                         bool       right = false;
-                        const long where =
-                            landmarkSpot( seed, r, k, pr.m_perStage, stage, track.stageSegments( static_cast<int>( stage ) ), right );
+                        const long where = propSpot( track, pr, r, k, stage, seed, right );
                         // On the dry side, or on the water for a monument that stands in it.
                         const bool wetL = A.m_terrain.m_waterLeft > 0.5f, wetR = A.m_terrain.m_waterRight > 0.5f;
                         if ( ( right ? wetR : wetL ) != pr.m_onWater && ( right ? wetL : wetR ) == pr.m_onWater )

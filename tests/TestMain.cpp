@@ -1307,6 +1307,17 @@ static void pisteTests()
         check( !stageCamera( track, 0, at, limit, mph ) && !stageToll( track, 0, at ), "no camera, no toll on a piste" );
     }
     check( places == 9, "the nine places of Antarctica are pistes" );
+    {   // "goal": the finale, once, so far before the stage's end.
+        TrackParams params;
+        params.m_biome = biomeId( "SOUTH_POLE" );
+        const Track track( 3, params );
+        PropRule    finale{};
+        finale.m_perStage = 1;
+        finale.m_goal = 250.0f;
+        bool       right = false;
+        const long at = propSpot( track, finale, 0, 0, 0, 3, right );
+        check( at == track.stageSegments( 0 ) - 1 - 50, "a goal stands 250 m before the stage's end" );
+    }
     for ( const IceSpec &ice : pisteVehicles() )
     {
         MeshBuilder near;
@@ -6410,7 +6421,7 @@ int main( int argc, char **argv )
             for ( const SignaturePick &p : signatureMix( place ) ) sum += p.m_share;
             if ( d.m_park == ParkE::NONE )
             {
-                others = others && d.m_roam.empty() && !d.m_parkName;
+                others = others && ( d.m_piste || d.m_roam.empty() ) && !d.m_parkName;
                 continue;
             }
             ++parks;

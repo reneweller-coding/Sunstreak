@@ -691,3 +691,8 @@ seagulls       | place:CARDIFF, place:BELFAST, place:NUUK, place:PAPEETE | town 
 ship_horn      | place:BELFAST, place:NUUK, place:PAPEETE | town | any | 0.08 | 0.45 | 900
 church_bells   | place:NUUK | town | dawn,day,dusk | 0.15 | 0.70 | 500
 market         | place:BELFAST, place:PAPEETE | town | day,dusk | 0.25 | 0.45 | 200
+
+# Antarctica: nobody's country, station people only.
+desert_wind    | country:ANTARCTICA | any        | any           | 1.20 | 0.70 | 600
+skua           | country:ANTARCTICA | coast      | dawn,day,dusk | 0.50 | 0.55 | 350
+generator      | country:ANTARCTICA | any        | any           | 0.25 | 0.45 | 220

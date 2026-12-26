@@ -89,6 +89,8 @@ a view every 600 to 900 m (data/landmarks/99z-park.txt).
 
 
 A track over the ice (a word of a place block in data/places)
+  goal SHAPE NEAR FAR METRES   (also a word of a place block) the landmark SHAPE exactly once a stage, METRES before its
+                         end, NEAR to FAR metres from the edge: the stage's finale; before the quay where a crossing follows
   piste [gravel|mixed]   no road but a groomed track between flags: packed snow (gravel: frozen gravel between rows of
                          stones, on bare ground; mixed: snow worn thin over dark rock). Nothing that belongs to a road
                          stands or happens there (posts, rails, signs by the table, gantries, lamps, tolls, cameras,

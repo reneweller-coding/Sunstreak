@@ -101,7 +101,8 @@ uint64_t onePlayerDrive()
             h.add( c.m_s );
             h.add( c.m_x );
             h.add( c.m_speed );
-            h.add( c.m_model );
+            // (An index into the models, the data's shapes first: counted from their end, so that a new shape changes nothing.)
+            h.add( c.m_model - static_cast<int>( models.m_policeModel.size() ) );
         }
     }
     return h.m_h;
@@ -241,7 +242,8 @@ void splitTests( void ( *check )( bool, const char * ) )
 #ifdef _MSC_VER
     // With this compiler. (It was 400a54426bb6a986 in 1.6.0 and stayed so when the second player came; since then the
     // traffic moves across the road more smoothly.)
-    check( drive == 0x0986a6425cc6e107ull, "one player's car and traffic drive as they always did" );
+    // (0986a6425cc6e107 until the model's index was counted from the end of the list; the drive is the same.)
+    check( drive == 0xf9f847bf91d1cf2bull, "one player's car and traffic drive as they always did" );
 #endif
 
     check( gapRule( 100.0, true ).m_accel == 0.0f && !gapRule( 100.0, true ).m_setBack, "a small gap pulls nobody" );

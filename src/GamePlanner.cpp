@@ -30,7 +30,7 @@ namespace
 {
 
 constexpr float LatTop = 84.0f;          ///< the painted map's upper edge
-constexpr float LatBottom = -60.0f;      ///< and lower
+constexpr float LatBottom = -90.0f;      ///< and lower (Antarctica's places are chosen on this map)
 constexpr int   MapWidth = 4096;         ///< its width in pixels
 constexpr float MostZoom = 40.0f;        ///< how close one may look
 constexpr size_t KeptJourneys = 8;       ///< MY JOURNEYS holds so many
@@ -703,7 +703,7 @@ void Game::plannerMapStep( const MenuInput &m )
     p.m_lon = nearLon( p.m_lon, 0.0f );
     const float tall = H * 0.5f / scale;
     p.m_lat = 2.0f * tall >= LatTop - LatBottom ? ( LatTop + LatBottom ) * 0.5f
-                                                 : clampf( p.m_lat, LatBottom + tall, LatTop - tall );
+                                                 : clampf( p.m_lat, LatBottom + tall - H * 0.12f / scale, LatTop - tall );   // (the Pole clears the hint bar)
 
     if ( m.m_back || IsMouseButtonPressed( MOUSE_BUTTON_RIGHT ) )
     {

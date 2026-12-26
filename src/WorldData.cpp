@@ -1023,6 +1023,17 @@ const std::unordered_map<std::string, StepT> &steps()
               }
               w.landmark( lm, a.f( 1 ), a.f( 2 ), a.f( 3, 1.0f ) );
           } },
+        { "goal",
+          []( W &w, const Args &a )
+          {
+              const int lm = landmarkVariant( a.s( 0 ) );
+              if ( lm < 0 || a.f( 3 ) <= 0.0f )
+              {
+                  ++g_errors;
+                  return;
+              }
+              w.goal( lm, a.f( 1 ), a.f( 2 ), a.f( 3 ) );
+          } },
         { "underwater", []( W &w, const Args & ) { w.underwater(); } },
         { "island", []( W &w, const Args &a ) { w.island( keep( a.s( 0 ) ) ); } },
         { "light", []( W &w, const Args &a ) { w.light( a.f( 0 ), a.f( 1 ), a.f( 2, 1.0f ) ); } },

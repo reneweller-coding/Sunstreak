@@ -918,6 +918,21 @@ public:
     }
 
     /**
+     * @brief A stage's finale: the landmark exactly once, so far before the stage's end.
+     * @param[in] variant   which (as landmark())
+     * @param[in] nearest   least distance from the road (m)
+     * @param[in] farthest  largest distance (m)
+     * @param[in] metres    before the stage's end
+     * @return this
+     */
+    W &goal( int variant, float nearest, float farthest, float metres )
+    {
+        landmark( variant, nearest, farthest );
+        m_d.m_props.back().m_goal = std::max( 1.0f, metres );
+        return *this;
+    }
+
+    /**
      * @brief Starts from another place or template: everything but the name, the country and the region.
      * @param[in] src        the model
      * @param[in] keepLight  take its light and weather too (else this place's sky stays)

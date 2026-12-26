@@ -66,4 +66,19 @@ std::vector<bool> areasWith( const std::vector<MapArea> &areas, const std::vecto
  */
 Image paintWorldMap( int w, int h, float latTop, float latBottom, const std::vector<GeoPoint> &seen );
 
+/**
+ * @brief Where a point of the far south lies on the round polar map (0 degrees east up, 90 east to the right).
+ * @param[in] g  where
+ * @return from the pole, in radii of the disc (60 degrees south is its rim)
+ */
+Vector2 polarPoint( const GeoPoint &g );
+
+/**
+ * @brief The passport's round map of Antarctica: the sea's disc and the coasts.
+ * @param[in] size  width and height in pixels
+ * @param[in] seen  the places been to
+ * @return the picture, clear round the disc
+ */
+Image paintPolarMap( int size, const std::vector<GeoPoint> &seen );
+
 }   // namespace sunstreak

@@ -1000,3 +1000,10 @@ portal TIMBER | region:CANADA/BRITISH COLUMBIA
 portal ROCK | region:AUSTRALIA/TASMANIA
 parapet STEEL C8402E | region:USA/CALIFORNIA
 parapet BALUSTRADE D8CDB4 | region:ITALY/LIGURIA, CAMPANIA
+
+# Antarctica: nobody's country, station people only.
+quality 1.0 | ANTARCTICA
+waters 1 | ANTARCTICA
+plastic 1 | ANTARCTICA
+pollution 1 | ANTARCTICA
+rail BEAM | ANTARCTICA

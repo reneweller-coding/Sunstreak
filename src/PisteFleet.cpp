@@ -20,14 +20,14 @@ constexpr Mat Glass{ 0.0f, 0.95f };   ///< windows
 constexpr Mat Metal{ 0.0f, 0.6f };    ///< bare metal
 
 const Color Orange{ 232, 106, 30, 255 };   ///< the warning paints, seen far on the snow
-const Color Red{ 196, 40, 34, 255 };
-const Color Yellow{ 236, 184, 34, 255 };
-const Color Blue{ 36, 96, 172, 255 };
-const Color White{ 232, 236, 242, 255 };
-const Color Dark{ 38, 40, 46, 255 };
-const Color Rubber{ 30, 30, 34, 255 };
-const Color Window{ 44, 66, 92, 255 };
-const Color Steel{ 150, 156, 164, 255 };
+const Color Red{ 196, 40, 34, 255 };   ///< red
+const Color Yellow{ 236, 184, 34, 255 };   ///< yellow
+const Color Blue{ 36, 96, 172, 255 };   ///< blue
+const Color White{ 232, 236, 242, 255 };   ///< white of the cabins
+const Color Dark{ 38, 40, 46, 255 };   ///< frames and tracks
+const Color Rubber{ 30, 30, 34, 255 };   ///< tyres
+const Color Window{ 44, 66, 92, 255 };   ///< window glass
+const Color Steel{ 150, 156, 164, 255 };   ///< bare steel
 
 /**
  * @brief A box with round edges; from afar, a plain one.

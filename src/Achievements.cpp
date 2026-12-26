@@ -156,6 +156,8 @@ const std::vector<Achievement> &achievements()
         { "courier10", "SELF EMPLOYED", "TEN DELIVERIES IN THE CAREER" },
         { "courierworld", "WORLD COURIER", "REACH THE HIGHEST RANK IN THE CAREER" },
         { "couriercontracts", "SIGNED AND SEALED", "ALL TWELVE SPECIAL CONTRACTS" },
+        { "antarctica", "SEVENTH CONTINENT", "ALL NINE PLACES OF ANTARCTICA" },
+        { "southpole", "90 SOUTH", "REACH THE SOUTH POLE" },
     };
     return list;
 }
@@ -164,13 +166,25 @@ AchievementProgress achievementProgress( const Records &r, size_t index )
 {
     const std::string key = index < achievements().size() ? achievements()[index].m_key : "";
     auto              upTo = []( int have, int need ) { return AchievementProgress{ std::min( have, need ), need }; };
+    if ( key == "antarctica" || key == "southpole" )
+    {
+        int have = 0, need = 0;
+        for ( int i = 0; i < biomeCount(); ++i )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( i ) );
+            if ( !d.m_piste || ( key == "southpole" && i != biomeId( "SOUTH_POLE" ) ) ) continue;
+            ++need;
+            have += r.m_seen.test( static_cast<size_t>( i ) ) ? 1 : 0;
+        }
+        return upTo( have, std::max( 1, need ) );
+    }
     if ( key == "stamp2" ) return upTo( r.countriesSeen(), 2 );
     if ( key == "countries25" ) return upTo( r.countriesSeen(), 25 );
     if ( key == "countries100" ) return upTo( r.countriesSeen(), 100 );
     if ( key == "countriesall" ) return upTo( r.countriesSeen(), countryCount() );
     if ( key == "europe" )
         return countriesWhere( r, []( const char *c )
-                               { return fleetIs( c, FleetE::EUROPE ) || fleetIs( c, FleetE::BRITISH ); } );
+                               { return ( fleetIs( c, FleetE::EUROPE ) && !landIs( c, "ANTARCTICA" ) ) || fleetIs( c, FleetE::BRITISH ); } );
     if ( key == "africa" )
         return countriesWhere( r,
                                []( const char *c ) { return fleetIs( c, FleetE::AFRICA ) || landIs( c, "AFRICA" ); } );
