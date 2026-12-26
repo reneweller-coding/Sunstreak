@@ -705,6 +705,14 @@ public:
     const Mesh &ghostBike( int car, int paint );
 
     /**
+     * @brief A rival's motorcycle with its rider in one piece (each machine and paint built once and kept).
+     * @param[in] car    which (the motorcycles' indices, carSpec())
+     * @param[in] paint  its paint
+     * @return the mesh
+     */
+    const Mesh &rivalBike( int car, int paint );
+
+    /**
      * @brief Builds the player's number plate (again if it changed).
      * @param[in] country  the home country (empty: no plate)
      * @param[in] text     what it says (empty: no plate)
@@ -737,6 +745,7 @@ public:
     BikeMeshes                m_bike{};              ///< the player's motorcycle, if it is one he rides
     Mesh                      m_ghostBike{};         ///< ghostBike()
     int                       m_ghostBikeOf = -1;    ///< and whose it is (car and paint)
+    std::map<int, Mesh>       m_rivalBikes;          ///< rivalBike(), by car and paint
     std::vector<VehicleModel> m_traffic;             ///< traffic, paints included
     std::vector<ParkedModel>  m_parked;   ///< what parks along a town's streets: everyday cars, and what each region drives
     std::vector<MeshBuilder> m_parkedBodies;   ///< the everyday bodies in key colours, per BodyE parked and from afar

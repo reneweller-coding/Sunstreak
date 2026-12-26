@@ -172,6 +172,12 @@ void Game::init()
     {
         startChampionship();
     }
+    else if ( m_options.m_league > 0 || m_options.m_screen == "league" || m_options.m_screen == "calendar" ||
+              m_options.m_screen == "rivals" || m_options.m_screen == "standings" || m_options.m_screen == "trophies" )
+    {
+        if ( m_options.m_league == 0 ) startDemo();
+        openLeagueTest();
+    }
     else if ( m_options.m_rally >= 0 )
     {
         startRally( m_options.m_rally );
@@ -374,6 +380,16 @@ float Game::frontAt( double s, WeatherE &type ) const
         type = static_cast<WeatherE>( m_options.m_weather );
         return type == WeatherE::NONE ? 0.0f : 1.0f;
     }
+    if ( m_mode == ModeE::LEAGUE && !m_demo )
+    {
+        // A league race has the calendar's weather from the grid to the line.
+        const SkiesE skies = m_lg.m_calendar[static_cast<size_t>( m_lg.m_round )].m_venue.m_skies;
+        type = skies == SkiesE::RAIN   ? WeatherE::RAIN
+               : skies == SkiesE::SNOW ? WeatherE::SNOW
+               : skies == SkiesE::FOG  ? WeatherE::FOG
+                                       : WeatherE::NONE;
+        return skies == SkiesE::CLEAR ? 0.0f : 0.85f;
+    }
     if ( m_settings.m_weather != 0 || !m_track ) return 0.0f;
     // A front may come every 5 km, its weather that of the place it is over.
     constexpr double frontSpacing = 5000.0;
@@ -427,6 +443,8 @@ float Game::frontAt( double s, WeatherE &type ) const
 float Game::wantedHour() const
 {
     static const float fixed[4] = { 6.6f, 12.5f, 19.6f, 23.0f };
+    if ( m_mode == ModeE::LEAGUE && !m_demo )
+        return static_cast<float>( m_lg.m_calendar[static_cast<size_t>( m_lg.m_round )].m_venue.m_hour );
     if ( m_settings.m_timeOfDay >= 2 ) return fixed[std::clamp( m_settings.m_timeOfDay - 2, 0, 3 )];
     if ( m_settings.m_timeOfDay != 1 || !m_track ) return -1.0f;
     // Local solar time: the universal hour (an hour per ten kilometres) plus the place's longitude.
@@ -448,7 +466,8 @@ Environment Game::sceneEnvironment( double s ) const
         // On the tour's clock the sun stands where it really stands at the place and the date (its height sets the sky
         // and the length of the shadows); the fixed times of day keep their own sun.
         GeoPoint   where;
-        const bool real = m_settings.m_timeOfDay == 1 && placeLocation( mix.m_from, where );
+        const bool real = ( m_settings.m_timeOfDay == 1 || ( m_mode == ModeE::LEAGUE && !m_demo ) ) &&
+                          placeLocation( mix.m_from, where );
         e = blendEnvironment( real ? environmentAtSun( e, m_hour, where.m_lat, seasonClock().dateAt( s ) )
                                    : environmentAtHour( e, m_hour ),
                               e, under );
@@ -961,6 +980,12 @@ SeasonClock Game::seasonClock() const
     SeasonClock c;
     c.m_mode = m_settings.m_seasons;
     c.m_today = m_options.m_season >= 0.0f ? m_options.m_season : todayPhase();
+    if ( m_mode == ModeE::LEAGUE && !m_demo )
+    {
+        // The calendar's date, in the middle of its month.
+        c.m_mode = 0;
+        c.m_today = ( static_cast<float>( m_lg.m_calendar[static_cast<size_t>( m_lg.m_round )].m_venue.m_month ) - 0.5f ) / 12.0f;
+    }
     return c;
 }
 
@@ -1475,6 +1500,7 @@ TrackParams Game::endlessParams() const
 void Game::startDemo()
 {
     endTwo();
+    leaveLeagueVehicle();
     m_demo = true;
     m_mode = ModeE::ENDLESS;
     m_setup = TrackSetup();
@@ -1796,6 +1822,8 @@ void Game::restart()
 {
     if ( m_two )
         startTwo( 0.0 );
+    else if ( m_mode == ModeE::LEAGUE )
+        startLeagueRace();
     else if ( m_mode == ModeE::CHAMPIONSHIP )
         startRound( m_race.m_round );
     else
@@ -2172,13 +2200,18 @@ void Game::frame( float dt )
     case StateE::PASSPORT:
     case StateE::RALLIES:
     case StateE::TWO_SETUP:
+    case StateE::LEAGUE:
+    case StateE::CALENDAR:
+    case StateE::RIVALS:
+    case StateE::TROPHIES:
     {
         const StateE before = m_state;
         menus( mi );
         if ( m_state == before || m_state == StateE::SETTINGS || m_state == StateE::LAB || m_state == StateE::TITLE ||
              m_state == StateE::RECORDS || m_state == StateE::CODE_ENTRY || m_state == StateE::GARAGE ||
              m_state == StateE::PLATE_ENTRY || m_state == StateE::PASSPORT || m_state == StateE::RALLIES ||
-             m_state == StateE::TWO_SETUP )
+             m_state == StateE::TWO_SETUP || m_state == StateE::LEAGUE || m_state == StateE::CALENDAR ||
+             m_state == StateE::RIVALS || m_state == StateE::TROPHIES )
             if ( m_demo ) simulate( dt, true );
         break;
     }
@@ -2474,6 +2507,7 @@ void Game::crossFinish()
     m_newGhost = m_ghost.saveIfBest( ghostDir(), m_code, -static_cast<double>( m_raceTime ), m_carIndex, m_paintIndex );
     static const int64_t byPlace[8] = { 12000, 9000, 7000, 5500, 4500, 3500, 2500, 1500 };
     earn( m_place >= 1 && m_place <= 8 ? byPlace[m_place - 1] : 800 );
+    leagueFinish();
     popup( m_place == 1 ? "YOU WIN!" : format( "P%d", m_place ), "FINISH  " + clockText( m_raceTime ),
            m_place <= 3 ? Gold : Ink, 1.4f, 3.5f );
     m_audio.playOnBeat( m_place <= 3 ? SfxE::VICTORY : SfxE::STAGE );
@@ -3130,6 +3164,8 @@ void Game::worldStep( float h )
         if ( ev.m_lost ) popup( "THE THIEF GOT AWAY", "", Red, 1.0f, 2.6f );
     }
     const bool racing = m_setup.m_race && !m_demo;
+    // (The league's rivals slip where the player does.)
+    if ( racing && m_mode == ModeE::LEAGUE ) m_race.m_cond.m_grip = m_car.m_weatherGrip;
     if ( racing )
         m_race.update( h, m_raceTime, track, m_car, m_raceEv, m_state == StateE::RACE, m_two ? &m_two->m_car : nullptr,
                        m_two ? &m_two->m_raceEv : nullptr );

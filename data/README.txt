@@ -110,3 +110,9 @@ WHAT THE JOURNEY LEAVES ON THE CAR (data/traces.txt)
 Dirt colours, car washes, country stickers and souvenirs; its words are described at its top.
 The souvenirs and the washes themselves are shapes (data/landmarks/99zs-*.txt and
 99zt-*.txt).
+
+league.txt: the league (championship screen). "venue | PLACE | KIND | CONTINENT | MONTH | HOUR | WEATHER" lines say where a
+season's races can be (KIND CITY PASS WET DRY COAST OPEN, WEATHER CLEAR RAIN SNOW FOG); "rival | DIV | NAME | COUNTRY |
+CAR | BIKE | PAINT | TRAIT | ABOUT | BEFORE | THEY BEAT YOU | YOU BEAT THEM" lines are the eleven invented drivers of each
+of the three divisions. The season itself is kept in records.txt ("leaguecars=", "leaguebikes=", "trophies=",
+"leaguewins="; missing lines: no season yet).

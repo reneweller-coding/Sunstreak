@@ -28,6 +28,7 @@
 #include "Input.h"
 #include "Models.h"
 #include "Particles.h"
+#include "League.h"
 #include "Race.h"
 #include "Records.h"
 #include "TracesDraw.h"
@@ -184,6 +185,10 @@ enum class StateE
     PLATE_ENTRY,   ///< typing the number plate
     TWO_SETUP,     ///< two players: choosing vehicles and the game
     TWO_RESULTS,   ///< the duel's results
+    LEAGUE,        ///< the championship screen: cars, motorcycles, short cup, trophies
+    CALENDAR,      ///< a league season's eight races
+    RIVALS,        ///< two rivals to watch, before a league race
+    TROPHIES,      ///< the trophy shelf
 };
 
 /** @brief What is being played. */
@@ -195,6 +200,7 @@ enum class ModeE
     DAILY,          ///< today's track, the same for everyone
     RALLY,          ///< a long-distance route against the clock
     TRAVEL,         ///< the world tour without a clock: on and on, where the last tour stopped
+    LEAGUE,         ///< a race of a league season
 };
 
 /** @brief A moment of the drive, recorded for the replay. */
@@ -343,6 +349,61 @@ private:
      * @param[in] round  0..RoundCount-1
      */
     void startRound( int round );
+
+    /** @brief What the game holds of the league while its screens or a race of it are up (GameLeague.cpp). */
+    struct LeagueState
+    {
+        bool         m_bikes = false;                           ///< the motorcycle class
+        LeagueSeason m_season;                                  ///< its season
+        std::array<LeagueRound, LeagueRounds> m_calendar{};     ///< and calendar
+        std::array<int, 2> m_vehicle = { -1, -1 };              ///< the player's car and motorcycle for it (-1: not chosen)
+        int          m_garageCar = -1;                          ///< the garage's vehicle while the league's is driven (-1: it is)
+        int          m_round = 0;                               ///< the round being driven or just driven
+        bool         m_recorded = false;                        ///< its result is in the table
+        int          m_sector = -2;                             ///< who was fastest over the last 2 km
+        int          m_opponent = 0;                            ///< the season's opponent in this race
+        int          m_endPlace = 0;                            ///< the season just ended: the player's place
+        int          m_endDivision = 0;                         ///< and the division it was in
+    };
+
+    /**
+     * @brief Loads a class's season from the records, starting a new one if none runs, and shows its calendar.
+     * @param[in] bikes  the motorcycle class
+     */
+    void openSeason( bool bikes );
+
+    /** @brief Writes the season into the records and saves them. */
+    void keepSeason();
+
+    /** @brief Starts the calendar's next race. */
+    void startLeagueRace();
+
+    /** @brief Takes the finished race into the season (crossFinish()). */
+    void leagueFinish();
+
+    /** @brief Gives the garage's vehicle back after a league race. */
+    void leaveLeagueVehicle();
+
+    /**
+     * @brief The league's screens: the input.
+     * @param[in] m  the menu input
+     */
+    void leagueMenus( const MenuInput &m );
+
+    /** @brief The league's screens: the picture. */
+    void drawLeague();
+
+    /**
+     * @brief A league race's result, table and season's end: the input.
+     * @param[in] m  the menu input
+     */
+    void leagueResultsInput( const MenuInput &m );
+
+    /** @brief A league race's result, table and season's end. */
+    void drawLeagueResults();
+
+    /** @brief Testing (--screen league, calendar, rivals, standings, trophies; --league N): opens it. */
+    void openLeagueTest();
 
     /** @brief Restarts what is being played from its start. */
     void restart();
@@ -1235,6 +1296,7 @@ private:
     Spectacle              m_sky;                  ///< the spectacle over the road
     int                    m_delivered = 0;        ///< hitchhikers taken where they wanted to go this run
     Race                   m_race;                 ///< rivals and the championship
+    LeagueState            m_lg;                   ///< the league
     Particles              m_particles;            ///< effects
     Audio                  m_audio;                ///< sound
     Input                  m_input;                ///< controls

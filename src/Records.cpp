@@ -367,6 +367,19 @@ void Records::load( const std::string &path )
             }
             else if ( key == "cards3" )
                 readNames( val, m_postcards );
+            else if ( key == "leaguecars" )
+                m_leagueCars = val;
+            else if ( key == "leaguebikes" )
+                m_leagueBikes = val;
+            else if ( key == "trophies" || key == "leaguewins" )
+            {
+                std::vector<std::string> &list = key == "trophies" ? m_trophies : m_leagueWins;
+                std::stringstream         ss( val );
+                std::string               entry;
+                list.clear();
+                while ( std::getline( ss, entry, ',' ) )
+                    if ( !entry.empty() ) list.push_back( entry );
+            }
             else if ( key == "stats" )
             {
                 std::stringstream ss( val );
@@ -536,6 +549,15 @@ void Records::save( const std::string &path ) const
         out << "\n";
     }
     if ( !m_dirt.empty() ) out << "dirt=" << m_dirt << "\n";
+    if ( !m_leagueCars.empty() ) out << "leaguecars=" << m_leagueCars << "\n";
+    if ( !m_leagueBikes.empty() ) out << "leaguebikes=" << m_leagueBikes << "\n";
+    for ( const auto &[name, list] : { std::pair{ "trophies", &m_trophies }, std::pair{ "leaguewins", &m_leagueWins } } )
+    {
+        if ( list->empty() ) continue;
+        out << name << "=";
+        for ( size_t i = 0; i < list->size(); ++i ) out << ( i ? "," : "" ) << ( *list )[i];
+        out << "\n";
+    }
     for ( const ScoreEntry &e : m_top )
         out << "top=" << e.m_initials << "|" << e.m_score << "|" << e.m_distance << "|" << e.m_code << "\n";
 }

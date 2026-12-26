@@ -101,6 +101,10 @@ struct Records
     std::vector<std::string> m_stickers;   ///< the countries whose stickers are on the car, oldest first
     std::vector<std::string> m_souvenirs;  ///< the countries whose souvenirs are on the shelf, in the order received
     std::string              m_dirt;       ///< the dirt the travelling car carries (soilText(); empty: none)
+    std::string              m_leagueCars;    ///< the league season in cars (LeagueSeason::text(); empty: none yet)
+    std::string              m_leagueBikes;   ///< and on motorcycles
+    std::vector<std::string> m_trophies;      ///< seasons finished: "class:division:place:year" (class C or M)
+    std::vector<std::string> m_leagueWins;    ///< the divisions (0..2) a league race has been won in
 
     /**
      * @brief Reads the records file.

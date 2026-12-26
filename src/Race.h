@@ -26,6 +26,30 @@ constexpr int RivalCount = 11;    ///< rivals on the grid (twelve cars with the 
 constexpr int RoundCount = 5;     ///< races in a championship
 constexpr int QualifyPlace = 8;   ///< the worst place that qualifies for the next round
 
+/** @brief A way of driving that one notices (the league's rivals; the short championship's drivers have none). */
+enum class TraitE : uint8_t
+{
+    NONE,           ///< nothing special
+    RAIN,           ///< loses far less where the road is wet or snowed on
+    SLIPSTREAM,     ///< sits in the tow and pulls out late
+    LATE_BRAKER,    ///< fast into the bends, slow out of them
+    ROCKET,         ///< away at once from the grid
+    STEADY,         ///< never makes a mistake
+    DEFENDER,       ///< takes the player's line once
+    NIGHT_OWL,      ///< faster at night
+    GOAT,           ///< faster where the road climbs, and on passes
+    HOTHEAD,        ///< faster, and errs far more often
+    COUNT           ///< number of traits
+};
+
+/** @brief What a race is driven in, as far as the rivals notice it. All defaults: the short championship's rules. */
+struct RaceConditions
+{
+    float m_grip = 1.0f;         ///< what the weather leaves of the tyres (the player's own factor)
+    bool  m_night = false;       ///< after dark
+    bool  m_mountain = false;    ///< a pass
+};
+
 /** @brief A rival driver and the car on the track. */
 struct Rival
 {
@@ -42,6 +66,12 @@ struct Rival
     float  m_finishTime = 0;     ///< race time at the line
     float  m_hitTimer = 0;       ///< wobble after contact
     bool   m_braking = false;    ///< slowing hard (its brake lights)
+    float  m_err = 0;            ///< seconds left of a mistake
+    int    m_errors = 0;         ///< mistakes made in this race
+    float  m_slowExit = 0;       ///< seconds left of a late braker's poor exit
+    bool   m_defended = false;   ///< has taken the player's line already
+    float  m_hold = 0;           ///< seconds it holds that line, whatever is ahead
+    float  m_sectorAt = -1;      ///< race time at the start of the final sector
 };
 
 /** @brief A driver of the championship. */
@@ -52,6 +82,8 @@ struct Driver
     int         m_paint = 0;      ///< paint
     float       m_skill = 1.0f;   ///< pace factor
     int         m_points = 0;     ///< championship points
+    TraitE      m_trait = TraitE::NONE;   ///< how it drives
+    float       m_mistake = 0.0f;         ///< mistakes per second (0: none)
 };
 
 /** @brief One line of a race result. */
@@ -61,6 +93,8 @@ struct ResultLine
     float m_time = 0;      ///< finish time (s), or a projection for those still running
     int   m_points = 0;    ///< points scored
 };
+
+constexpr double FinalSector = 2000.0;   ///< the last metres timed for the league's extra point
 
 /** @brief What happened between the player and the rivals this step. */
 struct RaceEvents
@@ -138,25 +172,39 @@ public:
      */
     std::vector<std::pair<int, int>> standings() const;
 
+    /**
+     * @brief Who drove the final sector fastest.
+     * @param[in] lines  the result of finish()
+     * @return a driver index, -1 the player, -2 nobody
+     */
+    int fastestSector( const std::vector<ResultLine> &lines ) const;
+
     std::vector<Rival>             m_rivals;             ///< the field
     std::array<Driver, RivalCount> m_drivers{};          ///< the championship's drivers
     int                            m_playerPoints = 0;   ///< the player's points
     int                            m_round = 0;          ///< current round
     uint64_t                       m_seed = 1;           ///< championship seed
     double                         m_finishS = 0.0;      ///< the finish line of the current race
+    RaceConditions                 m_cond;               ///< weather and dark (league races)
+    int                            m_playerSlot = RivalCount;   ///< the player's place on the grid (0 the front)
+    bool  m_equalMachines = false;   ///< the rivals' machines go as the player's does (motorcycle league)
+    bool  m_solo = false;            ///< no player on the road (simulated races)
+    float m_playerSectorAt = -1.0f;  ///< race time when the player began the final sector
 
 private:
     /**
      * @brief The speed a rival may carry into the bends ahead.
      * @param[in] track  the road
      * @param[in] r      the rival
+     * @param[in] spec   what it can do
      * @return m/s
      */
-    float cornerSpeed( const Track &track, const Rival &r ) const;
+    float cornerSpeed( const Track &track, const Rival &r, const CarSpec &spec ) const;
 
     float m_pace = 1.0f;   ///< difficulty factor
     float m_field = 1.0f;  ///< the field holds back for a slower motorcycle
     Rng   m_rng;           ///< lane choices and launches
+    Rng   m_errRng;        ///< mistakes (apart, so that races without them run as they always did)
 };
 
 /**

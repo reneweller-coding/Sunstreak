@@ -46,6 +46,7 @@
 #include "SplitTests.h"
 #include "Police.h"
 #include "Race.h"
+#include "League.h"
 #include "Records.h"
 #include "RadioPlaces.h"
 #include "MusicRegions.h"
@@ -980,6 +981,258 @@ void packTests()
     }
 }
 
+/** @brief The first rival alone with a trait against ten plain ones: its time, and the mistakes it made. */
+struct TraitRun
+{
+    float m_time = 0.0f;     ///< seconds to the finish
+    float m_start = 0.0f;    ///< seconds over the first 300 m
+    int   m_errors = 0;      ///< mistakes
+};
+
+/**
+ * @brief One such race; the same seed and drivers, only the trait differs.
+ * @param[in] track   the road
+ * @param[in] trait   the first driver's
+ * @param[in] cond    weather and dark
+ * @param[in] seed    of the race
+ * @return how the first driver did
+ */
+TraitRun traitRun( sunstreak::Track &track, sunstreak::TraitE trait, const sunstreak::RaceConditions &cond, uint64_t seed )
+{
+    using namespace sunstreak;
+    Race race;
+    race.newChampionship( seed );
+    race.m_cond = cond;
+    for ( int i = 0; i < RivalCount; ++i )
+    {
+        Driver &d = race.m_drivers[static_cast<size_t>( i )];
+        d.m_car = 0;
+        d.m_skill = 0.95f;
+    }
+    race.m_drivers[0].m_trait = trait;
+    race.m_drivers[0].m_mistake =
+        trait == TraitE::STEADY ? 0.0f : ( trait == TraitE::HOTHEAD ? 3.0f : 1.0f ) / 40.0f;
+    TraitRun                out;
+    for ( const ResultLine &l : simulateRace( race, track, 1.0f ) )
+        if ( l.m_driver == 0 ) out.m_time = l.m_time;
+    for ( const Rival &r : race.m_rivals )
+        if ( r.m_driver == 0 ) out.m_errors = r.m_errors;
+    return out;
+}
+
+/** @brief The league: the calendar, the field, simulated seasons, the traits and the save. */
+void leagueTests()
+{
+    using namespace sunstreak;
+    bool venues = leagueVenues().size() >= 40;
+    for ( const Venue &v : leagueVenues() )
+        if ( biomeId( v.m_place ) < 0 || biomeDef( static_cast<BiomeE>( biomeId( v.m_place ) ) ).m_underwater )
+        {
+            std::printf( "      venue without a place: %s\n", v.m_place.c_str() );
+            venues = false;
+        }
+    check( venues, "every venue of the league is a place of the tour" );
+    bool field = true;
+    for ( int d = 0; d < LeagueDivisions; ++d )
+    {
+        const auto &list = leagueRivals( d );
+        field = field && list.size() == static_cast<size_t>( RivalCount );
+        for ( const LeagueRival &r : list )
+        {
+            field = field && !r.m_name.empty() && !r.m_lost.empty() && r.m_trait != TraitE::NONE &&
+                    countryIndex( r.m_country.c_str() ) >= 0;
+            if ( countryIndex( r.m_country.c_str() ) < 0 ) std::printf( "      unknown country %s\n", r.m_country.c_str() );
+        }
+    }
+    check( field, "thirty-three rivals, each with a country, a trait and lines" );
+    bool calendars = true;
+    for ( uint64_t seed = 1; seed <= 300; ++seed )
+    {
+        const auto            cal = leagueCalendar( seed );
+        std::set<std::string> continents, places;
+        std::set<int>         kinds;
+        for ( const LeagueRound &r : cal )
+        {
+            continents.insert( r.m_venue.m_continent );
+            places.insert( r.m_venue.m_place );
+            kinds.insert( static_cast<int>( r.m_venue.m_kind ) );
+            calendars = calendars && r.m_length >= 8000.0 && r.m_length <= 15000.0;
+        }
+        calendars = calendars && continents.size() >= 5 && places.size() == LeagueRounds;
+        for ( VenueE k : { VenueE::CITY, VenueE::PASS, VenueE::WET, VenueE::DRY, VenueE::COAST } )
+            calendars = calendars && kinds.count( static_cast<int>( k ) ) == 1;
+    }
+    check( calendars, "300 calendars: eight places, five continents, city, pass, wet, desert and coast" );
+    {
+        // 200 races of the rivals alone, on a handful of roads.
+        std::vector<Track *> tracks;
+        const auto           cal = leagueCalendar( 9 );
+        for ( int i = 0; i < 4; ++i )
+            tracks.push_back( new Track( cal[static_cast<size_t>( i )].m_seed, leagueTrack( cal[static_cast<size_t>( i )] ) ) );
+        LeagueSeason season;
+        season.start( 9 );
+        bool finished = true, sums = true;
+        std::array<std::array<int, RivalCount>, LeagueDivisions> wins{};
+        int                                                      seasons = 0;
+        for ( int i = 0; i < 200; ++i )
+        {
+            season.m_division = ( i / LeagueRounds ) % LeagueDivisions;
+            Race race;
+            leagueField( race, season, i % 2 == 1 );
+            race.m_equalMachines = false;
+            race.m_cond = leagueConditions( cal[static_cast<size_t>( i % 4 )] );
+            race.m_cond.m_grip = i % 5 == 0 ? 0.82f : 1.0f;
+            const auto lines = simulateRace( race, *tracks[static_cast<size_t>( i % 4 )], leaguePace( season.m_division, 1.0f ) );
+            for ( const Rival &r : race.m_rivals ) finished = finished && r.m_finished;
+            if ( !lines.empty() ) ++wins[static_cast<size_t>( season.m_division )][static_cast<size_t>( lines.front().m_driver )];
+            std::vector<ResultLine> with = lines;
+            with.push_back( { -1, 9999.0f, 0 } );
+            int before = 0, after = 0;
+            for ( int p : season.m_points ) before += p;
+            season.score( with, race.fastestSector( with ) );
+            for ( int p : season.m_points ) after += p;
+            sums = sums && after - before == 40;
+            if ( !season.running() )
+            {
+                ++seasons;
+                season.close();
+                season.start( 9 + static_cast<uint64_t>( i ) );
+            }
+        }
+        int winners = 0;
+        for ( const auto &d : wins )
+            for ( int w : d ) winners += w > 0 ? 1 : 0;
+        std::printf( "      200 simulated races, %d seasons, %d different winners\n", seasons, winners );
+        check( finished, "every kind of driver finishes every race" );
+        check( sums && seasons == 25, "each race deals 39 points and one more, eight races a season" );
+        check( winners >= 12, "many drivers win" );
+        for ( Track *t : tracks ) delete t;
+    }
+    {
+        // Each trait against the same driver without it, on the same roads.
+        const auto  cal = leagueCalendar( 9 );
+        TrackParams p = leagueTrack( cal[0] );
+        p.m_biome = biomeId( "STELVIO" );
+        p.m_length = 8000.0;
+        Track          t( 4242, p );
+        auto           mean = [&]( TraitE trait, const RaceConditions &c, int &errors )
+        {
+            float sum = 0.0f;
+            errors = 0;
+            for ( uint64_t seed = 1; seed <= 6; ++seed )
+            {
+                const TraitRun r = traitRun( t, trait, c, seed );
+                sum += r.m_time;
+                errors += r.m_errors;
+            }
+            return sum / 6.0f;
+        };
+        RaceConditions dry, wet, night, pass;
+        wet.m_grip = 0.8f;
+        night.m_night = true;
+        pass.m_mountain = true;
+        int         e0 = 0, e = 0;
+        const float plainDry = mean( TraitE::NONE, dry, e0 );
+        const float rainDry = mean( TraitE::RAIN, dry, e ), rainWet = mean( TraitE::RAIN, wet, e );
+        const float plainWet = mean( TraitE::NONE, wet, e );
+        std::printf( "      wet: %.1f s plain, %.1f s rain specialist (dry %.1f, %.1f)\n", plainWet, rainWet, plainDry, rainDry );
+        check( plainWet - rainWet > 2.0f && std::abs( plainDry - rainDry ) < 0.5f, "the rain specialist gains in the wet only" );
+        const float plainNight = mean( TraitE::NONE, night, e );
+        check( plainNight - mean( TraitE::NIGHT_OWL, night, e ) > 0.8f, "the night owl gains at night" );
+        check( mean( TraitE::NONE, pass, e ) - mean( TraitE::GOAT, pass, e ) > 0.8f, "the mountain goat gains on a pass" );
+        mean( TraitE::STEADY, dry, e );
+        check( e == 0 && e0 > 0, "the steady one never errs" );
+        mean( TraitE::HOTHEAD, dry, e );
+        check( e > e0 * 3 / 2, "the hothead errs more often" );
+        // The rocket start: further after five seconds. The late braker: on the brakes later.
+        auto along = [&]( TraitE trait )
+        {
+            Race race;
+            race.newChampionship( 5 );
+            race.m_solo = true;
+            race.m_drivers[0].m_trait = trait;
+            race.m_drivers[0].m_car = 0;
+            race.m_drivers[0].m_skill = 0.95f;
+            PlayerCar car;
+            car.reset( carSpec( 0 ), 0.0, 0.0f, t );
+            race.grid( t, car, 1.0f );
+            // Alone on the road, so that nobody stands in its way.
+            std::erase_if( race.m_rivals, []( const Rival &r ) { return r.m_driver != 0; } );
+            const double from = race.m_rivals.front().m_s;
+            RaceEvents   ev;
+            for ( int i = 0; i < 200; ++i ) race.update( 1.0f / 40.0f, static_cast<float>( i ) / 40.0f, t, car, ev, true );
+            return race.m_rivals.front().m_s - from;
+        };
+        const double plainFive = along( TraitE::NONE ), rocketFive = along( TraitE::ROCKET );
+        std::printf( "      after 5 s: %.0f m plain, %.0f m rocket\n", plainFive, rocketFive );
+        check( rocketFive > plainFive + 15.0, "the rocket start gains on the first metres" );
+        check( std::abs( mean( TraitE::LATE_BRAKER, dry, e ) - plainDry ) > 0.3f, "the late braker drives another race" );
+        // The defender moves into the player's lane once; the slipstreamer tows from further back.
+        auto player = [&]( TraitE trait, double gap, float aside )
+        {
+            Race race;
+            race.newChampionship( 5 );
+            race.m_drivers[0].m_trait = trait;
+            PlayerCar car;
+            car.reset( carSpec( 0 ), 0.0, 0.0f, t );
+            race.grid( t, car, 1.0f );
+            race.m_rivals.resize( 1 );
+            Rival &r = race.m_rivals.front();
+            r.m_driver = 0;
+            r.m_s = 1000.0;
+            r.m_speed = aside != 0.0f ? 30.0f : 90.0f;   // (over its target the tow shows in the speed kept)
+            const Segment &seg = t.segment( static_cast<long>( 1000.0 / SegmentLength ) );
+            r.m_lane = 0;
+            r.m_x = seg.laneX( 0 );
+            car.m_s = 1000.0 + gap;
+            car.m_x = aside != 0.0f ? seg.laneX( seg.m_lanes - 1 ) : r.m_x;
+            car.m_speed = 45.0f;
+            RaceEvents ev;
+            race.update( 1.0f / 40.0f, 30.0f, t, car, ev, true );
+            return std::pair<int, float>{ race.m_rivals.front().m_lane, race.m_rivals.front().m_speed };
+        };
+        check( player( TraitE::DEFENDER, -14.0, 1.0f ).first != 0 && player( TraitE::NONE, -14.0, 1.0f ).first == 0,
+               "the defender takes the line of the one closing from behind" );
+        check( player( TraitE::SLIPSTREAM, 40.0, 0.0f ).second > player( TraitE::NONE, 40.0, 0.0f ).second,
+               "the slipstreamer finds a tow from further back" );
+    }
+    {
+        // The season in the records file, and the grid.
+        LeagueSeason s;
+        s.m_division = 1;
+        s.start( 77 );
+        check( s.gridSlot() == RivalCount, "round one starts at the back" );
+        s.score( { { -1, 1.0f, 0 }, { 0, 2.0f, 0 } }, -1 );
+        check( s.m_points[0] == 11 && s.playerPlace() == 1 && s.gridSlot() == RivalCount &&
+                   s.opponent() == 0,
+               "the leader starts at the back, the nearest is the opponent" );
+        Records r;
+        r.m_leagueBikes = s.text();
+        r.m_trophies = { "M:2:1:2026" };
+        r.m_leagueWins = { "0", "1", "2" };
+        r.save( "league_records_test.txt" );
+        Records back;
+        back.load( "league_records_test.txt" );
+        std::remove( "league_records_test.txt" );
+        LeagueSeason s2;
+        s2.read( back.m_leagueBikes );
+        check( s2.text() == s.text() && back.m_trophies == r.m_trophies && back.m_leagueWins == r.m_leagueWins &&
+                   back.m_leagueCars.empty(),
+               "the season and the trophies come back from the records file" );
+        LeagueSeason broken;
+        broken.read( "nonsense" );
+        check( !broken.running() && broken.m_division == 0, "a broken line is no season" );
+        const auto earned = earnAchievements( back );
+        int        league = 0;
+        for ( size_t i : earned )
+        {
+            const std::string key = achievements()[i].m_key;
+            league += key == "leaguewins" || key == "worldchamp" || key == "bikechamp" ? 1 : 0;
+        }
+        check( league == 3, "the three league achievements" );
+    }
+}
+
 /**
  * @brief Runs the tests; with "--regions FILE" it writes the dump of what the data decide instead, with
  *        "--regions-report FILE" the report of what is a place's own, with "--memory" what the models take and with
@@ -1281,6 +1534,7 @@ int main( int argc, char **argv )
         check( carSpec( CarCount ).m_bike && light < car * 0.9f && light > carSpec( CarCount ).m_topSpeed * 0.9f,
                "a race on a slower motorcycle can be won" );
     }
+    leagueTests();
     {   // Every biome is complete; the first bag of stages visits all of them.
         bool ok = true;
         for ( int b = 0; b < biomeCount(); ++b )
