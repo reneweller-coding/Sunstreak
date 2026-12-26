@@ -1373,7 +1373,9 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             {
                 const bool   round = rounded && f( 7 ) > 0.1f && f( 8 ) >= 6.0f;
                 const size_t first = into->vertexCount();
-                into->tube( p( 1 ), p( 4 ), f( 7 ), std::max( round ? 12 : 3, static_cast<int>( f( 8 ) ) ), col( 9 ), mat, true );
+                // (a dark rod across is a wheel: never fewer than twelve sides, from however far)
+                const bool wheel = f( 7 ) > 0.2f && col( 9 ).r < 48 && f( 2 ) == f( 5 ) && f( 3 ) == f( 6 );
+                into->tube( p( 1 ), p( 4 ), f( 7 ), std::max( round || wheel ? 12 : 3, static_cast<int>( f( 8 ) ) ), col( 9 ), mat, true );
                 if ( round ) into->smoothNormals( first, 45.0f );
             }
             else if ( op == "blob" && need( 8 ) )
