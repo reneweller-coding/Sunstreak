@@ -89,6 +89,20 @@ struct Cross
     float          m_sheet = 0.0f;        ///< there the sheet's height, relative to the chunk's origin
 };
 
+/**
+ * @brief Whether a place shows its hairpins' tunnels as mouths in a bare rock wall: a pass with "bendtunnels" whose place
+ *        has "cliffs" (which do not stand in a pass otherwise).
+ * @param[in] def  the place
+ * @return the cliffs' side of the relief, or nullptr
+ */
+const ReliefSide *bendFace( const BiomeDef &def )
+{
+    if ( def.m_bendTunnels == 0 ) return nullptr;
+    for ( const ReliefSide &r : def.m_relief )
+        if ( r.m_type == ReliefE::CLIFFS ) return &r;
+    return nullptr;
+}
+
 /** @brief Kinds of strips across the road. */
 enum class StripE
 {
@@ -939,7 +953,9 @@ float World::plainHeight( const Track &track, long index, float lateral, const T
         const float side = static_cast<float>( sp->height( x, z ) ) - road + rough;
         const float h = lerpf( -0.35f * smoothstepf( 0.0f, 4.0f, a ), side, smoothstepf( 2.0f, 9.0f, a ) );
         // Over a hairpin in the rock the mountain closes above the tube.
-        const float cover = tunnelCover( track, index );
+        float cover = tunnelCover( track, index );
+        // (Where a rock face stands, no ramp of earth leads up to the mouth.)
+        if ( !( seg.m_flags & SEG_TUNNEL ) && bendFace( biomeDef( static_cast<BiomeE>( seg.m_biome ) ) ) ) cover = 0.0f;
         if ( cover <= 0.0f ) return h;
         const float lid = BendLift * cover * smoothstepf( 0.0f, 3.0f, a ) * ( 1.0f - smoothstepf( 30.0f, 80.0f, a ) );
         return std::max( h, lid );
@@ -2882,6 +2898,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float run = std::max( 1.0f, std::abs( la1 - la0 ) );
                 const float slope = std::max( std::abs( h[1] - h[0] ), std::abs( h[2] - h[3] ) ) / run;
                 if ( slope > 0.7f ) col = lerpColor( col, sf.m_shoulder, smoothstepf( 0.7f, 1.4f, slope ) * 0.85f );
+                // (A pass whose hairpins go into the rock: its steep flanks are that rock, bare and pale.)
+                if ( slope > 0.25f )
+                    if ( const ReliefSide *rock = bendFace( bridgeBiome( seg ) ); rock && track.serpentineAt( j ) )
+                        col = lerpColor( col, scaleColor( rock->m_colour[k & 1], 1.08f ), smoothstepf( 0.25f, 0.8f, slope ) );
                 // High up rock and snow, and snow where the road runs between banks of it.
                 col = highTone( col, j,
                                 static_cast<float>( c.m_origin.m_y ) + ( at( A, la0, h[0] ).y + at( A, la1, h[1] ).y +
@@ -3067,6 +3087,38 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 site.m_top = lift;
                 site.m_slope = lid;
                 buildPortal( props, site, mouths.m_portal, mouths.m_portalColour );
+                if ( const ReliefSide *rock = bendFace( bridgeBiome( seg ) ); rock && track.serpentineAt( j ) )
+                {
+                    // The wall of pale rock the hairpin goes into: upright slabs of uneven height round a black mouth.
+                    const float out = end == 0 ? -1.0f : 1.0f;
+                    auto        slab = [&]( float l0, float l1, float h0, float h1, float h2, int k )
+                    {
+                        const float  depth = 0.25f + 1.1f * hashFloat( seed + 331, static_cast<uint64_t>( j * 16 + k + 8 ) );
+                        const Vector3 o = Vector3Scale( X.m_forward, out * depth );
+                        const Color  tone = scaleColor( rock->m_colour[k & 1],
+                                                        1.1f + 0.22f * hashFloat( seed + 332, static_cast<uint64_t>( j * 16 + k + 8 ) ) );
+                        const Vector3 p = Vector3Add( at( X, l0, h0 ), o ), q = Vector3Add( at( X, l1, h0 ), o ),
+                                      r = Vector3Add( at( X, l1, h2 ), o ), t = Vector3Add( at( X, l0, h1 ), o );
+                        props.quad( p, q, r, t, tone, Mat{ 0.12f, 0.0f } );   // (pale in its own shade too)
+                        const Vector3 in = Vector3Scale( o, -1.0f );
+                        props.quad( t, r, Vector3Add( r, in ), Vector3Add( t, in ), scaleColor( tone, 1.1f ) );
+                        props.quad( p, t, Vector3Add( t, in ), Vector3Add( p, in ), scaleColor( tone, 0.8f ) );
+                        props.quad( q, r, Vector3Add( r, in ), Vector3Add( q, in ), scaleColor( tone, 0.8f ) );
+                    };
+                    auto high = [&]( int k )
+                    { return 17.0f + 11.0f * hashFloat( seed + 333, static_cast<uint64_t>( j * 16 + k + 8 ) ); };
+                    const float mouth = site.m_half + 0.2f;
+                    for ( int k = -1; k <= 1; ++k )   // over the arch
+                        slab( mouth * ( static_cast<float>( k ) - 0.5f ) / 1.5f, mouth * ( static_cast<float>( k ) + 0.5f ) / 1.5f,
+                              k == 0 ? 7.6f : 6.4f, high( k ) + 2.0f, high( k + 1 ) + 2.0f, k + 2 );
+                    for ( int k = 0; k < 9; ++k )   // and beside it, lower towards the ends
+                        for ( float side : { -1.0f, 1.0f } )
+                        {
+                            const int   id = k * 2 + ( side > 0.0f ? 4 : 5 );   // (odd for the left)
+                            const float from = mouth + 3.6f * static_cast<float>( k ), fade = 1.0f - 0.07f * static_cast<float>( k );
+                            slab( side * from, side * ( from + 3.6f ), -4.0f, high( id ) * fade, high( id + 2 ) * fade * 0.92f, id );
+                        }
+                }
             }
         }
         if ( bridgeBiome( seg ).m_shortTunnels > 0 && !tunnel && ( track.segment( j + 7 ).m_flags & SEG_TUNNEL ) &&
