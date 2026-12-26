@@ -28,7 +28,7 @@ while ($queue.Count -gt 0 -or $running.Count -gt 0) {
         $set = @{}
         foreach ($w in $words) { if ($w -match '^ENV:([^=]+)=(.*)$') { $set[$Matches[1]] = $Matches[2] -replace '~', ' ' } }
         foreach ($k in $set.Keys) { Set-Item "env:$k" $set[$k] }
-        $argList = @($words | Where-Object { $_ -notlike 'ENV:*' }) + @("--size", $Size, "--windowed", "--mute", "--screenshot", $file)
+        $argList = @($words | Where-Object { $_ -notlike 'ENV:*' }) + @("--size", $Size, "--language", "en", "--windowed", "--mute", "--screenshot", $file)
         $p = Start-Process -FilePath $exe -ArgumentList $argList -PassThru -WindowStyle Minimized
         foreach ($k in $set.Keys) { Remove-Item "env:$k" }
         try { $p.PriorityClass = 'BelowNormal' } catch {}

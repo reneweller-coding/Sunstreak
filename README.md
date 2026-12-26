@@ -139,7 +139,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   lifting bridges, road works, guard rails and petrol stations as they look there; wedding convoys at weekends, stalls
   on market day, snow ploughs in winter and school buses in the morning.
 - **178 radio stations,** all of them driving electronic music with the instruments and rhythms of their region, every
-  track composed from its own seed; engines of four, eight and twelve cylinders with the Doppler of the traffic, 75 awards, a
+  track composed from its own seed; engines of four, eight and twelve cylinders with the Doppler of the traffic, 83 awards, a
   championship, rallies and journeys, a Track Lab whose codes friends can share, ghosts of your best drives.
 - **Round shapes.** People, animals, bicycles, motorcycles, lorries, buses, tractors and the small things by the road
   are built as smoothly as the cars.

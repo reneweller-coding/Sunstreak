@@ -60,5 +60,5 @@ stilts      | --play --autopilot --travel --biome GANVIE --time day --weather cl
 park        | --play --autopilot --travel --biome AMBOSELI --time day --weather clear --date 07-10 --seed 3 --distance 1500 --quit-after 8
 peak        | --play --autopilot --travel --biome ARAUCANIA --time day --weather clear --season summer --seed 3 --distance 1500 --quit-after 7
 antarctica  | --play --autopilot --travel --biome KING_GEORGE_ISLAND --time day --weather clear --date 01-10 --seed 3 --distance 900 --quit-after 8
-twoplayers  | --two duel,side,rivals --biome TUSCANY --time day --weather clear --season summer --seed 3 --quit-after 16
+twoplayers  | --two duel,side,rivals --autopilot --biome TUSCANY --time day --weather clear --season summer --seed 3 --quit-after 16
 career      | --career workshop --quit-after 5
