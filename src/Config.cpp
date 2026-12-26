@@ -411,6 +411,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_modelSheet = next();
         else if ( a == "--own-traffic" )
             o.m_ownTraffic = true;
+        else if ( a == "--career" )
+            o.m_career = next();
         else if ( a == "--shape" )
             o.m_shape = next();
         else if ( a == "--stats" )

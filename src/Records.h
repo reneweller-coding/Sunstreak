@@ -101,6 +101,9 @@ struct Records
     std::vector<std::string> m_stickers;   ///< the countries whose stickers are on the car, oldest first
     std::vector<std::string> m_souvenirs;  ///< the countries whose souvenirs are on the shelf, in the order received
     std::string              m_dirt;       ///< the dirt the travelling car carries (soilText(); empty: none)
+    int                      m_careerJobs = 0;       ///< deliveries made in the courier career (the most of any)
+    int                      m_careerRank = 0;       ///< the highest rank reached there
+    int                      m_careerSpecials = 0;   ///< special contracts done there
 
     /**
      * @brief Reads the records file.

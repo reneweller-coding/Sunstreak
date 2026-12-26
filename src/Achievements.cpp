@@ -150,6 +150,9 @@ const std::vector<Achievement> &achievements()
         { "journeysall", "EVERY JOURNEY", "FINISH EVERY JOURNEY FROM A PLACE TO ANOTHER" },
         { "patch1", "COLOURS", "RIDE WITH A MOTORCYCLE CLUB" },
         { "patch10", "KNOWN ON EVERY ROAD", "THE PATCHES OF TEN CLUBS" },
+        { "courier10", "SELF EMPLOYED", "TEN DELIVERIES IN THE CAREER" },
+        { "courierworld", "WORLD COURIER", "REACH THE HIGHEST RANK IN THE CAREER" },
+        { "couriercontracts", "SPECIAL DELIVERY", "ALL TWELVE SPECIAL CONTRACTS" },
     };
     return list;
 }
@@ -290,6 +293,9 @@ AchievementProgress achievementProgress( const Records &r, size_t index )
     }
     if ( key == "patch1" ) return upTo( static_cast<int>( r.m_patches.size() ), 1 );
     if ( key == "patch10" ) return upTo( static_cast<int>( r.m_patches.size() ), 10 );
+    if ( key == "courier10" ) return upTo( r.m_careerJobs, 10 );
+    if ( key == "courierworld" ) return upTo( r.m_careerRank, 6 );
+    if ( key == "couriercontracts" ) return upTo( r.m_careerSpecials, 12 );
     return {};
 }
 
