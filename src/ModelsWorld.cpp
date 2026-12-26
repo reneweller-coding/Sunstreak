@@ -804,7 +804,7 @@ void parkMotorcycle( MeshBuilder &out, const Ride &ride, Vector3 at, float yaw )
     near.roundBox( { -0.36f, 0.008f, 0.04f }, { 0.035f, 0.008f, 0.045f }, 0.008f, steel );
     const float wheel = twoShape( ride.m_kind ).m_length * 0.34f;
     for ( float z : { -wheel, wheel } )
-        ringOf( far, { -0.05f, 0.30f, z }, { 0.0f, 0.0f, 1.0f }, { -s, c, 0.0f }, 0.23f, 0.07f, 12, 4, rubber );
+        ringOf( far, { -0.05f, 0.30f, z }, { 0.0f, 0.0f, 1.0f }, { -s, c, 0.0f }, 0.23f, 0.07f, 8, 3, rubber );
     far.ball( { -0.12f, 0.66f, 0.0f }, { 0.13f, 0.17f, wheel }, ride.m_paint, 0 );
     MeshBuilder placedNear, placedFar;
     placedNear.append( near, at, yaw, 1.0f );
@@ -1375,7 +1375,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const float most = std::max( { half.x, half.y, half.z } );
                 if ( rounded && least >= 0.035f )
                     into->roundBox( at, half, std::min( 0.12f, 0.5f * least ), col( 7 ), mat );
-                else if ( fine && !house && least >= 0.06f && most <= 1.0f && least >= 0.25f * most )
+                else if ( fine && !house && least >= 0.14f && most <= 0.9f && least >= 0.25f * most && at.y - half.y < 1.3f )
                 {   // A thing by the road no bigger than a person (a bin, a machine, a case, a bale): its edges are
                     // soft close by. Walls, steps and planks are long and thin or large and stay sharp.
                     const Color c = col( 7 );
@@ -1463,7 +1463,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 {   // A barrel's lid, a melon, a ball, a pot: nothing lumpy was meant.
                     const Vector3 at = p( 1 );
                     MeshBuilder   close, lite;
-                    close.ball( at, r, green, widest < 0.09f ? 0 : widest < 0.55f ? 1 : 2, mat );
+                    close.ball( at, r, green, widest < 0.09f ? 0 : widest < 2.0f ? 1 : 2, mat );
                     if ( !split )
                         into->append( close, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
                     else
@@ -1533,15 +1533,15 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const Vector3 at = p( 1 );
                 const float   r = f( 4 ), wide = f( 5 );
                 const int     level = !sides && fine ? 1 : 0;
-                // Close by sixteen sides at least, from afar twelve: no octagon is seen.
-                const int     near = fine ? std::max( sides ? sides : 18, 16 ) : 12;
+                // Close by sixteen sides at least. The plain form is only seen from hundreds of metres (LodDistance).
+                const int     near = fine ? std::max( sides ? sides : 18, 16 ) : 8;
                 if ( !split )
                     placeWheel( *into, at, r, rgb( 176, 178, 184 ), level, wide, 5, near );
                 else
                 {
                     MeshBuilder close, lite;
                     placeWheel( close, at, r, rgb( 176, 178, 184 ), level, wide, 5, near );
-                    placeWheel( lite, at, r, rgb( 176, 178, 184 ), 0, wide, 5, r >= 0.25f ? 12 : 8 );
+                    placeWheel( lite, at, r, rgb( 176, 178, 184 ), 0, wide, 5, 8 );
                     into->stood( close, lite );
                 }
             }

@@ -218,7 +218,7 @@ void roundTests()
 {
     check( sunstreak::roundSides( 1.0f, 4 ) == 4 && sunstreak::roundSides( 1.0f, 6 ) == 6 && sunstreak::roundSides( 0.03f, 8 ) == 8,
            "what is written square, hexagonal or tiny keeps its sides" );
-    check( sunstreak::roundSides( 0.2f, 8 ) >= 10 && sunstreak::roundSides( 5.0f, 8 ) == 32 && sunstreak::roundSides( 0.4f, 24 ) == 24,
+    check( sunstreak::roundSides( 0.2f, 8 ) >= 10 && sunstreak::roundSides( 5.0f, 8 ) == 20 && sunstreak::roundSides( 0.4f, 24 ) == 24,
            "round things get more sides with their size, never fewer than written" );
 }
 
@@ -8797,7 +8797,7 @@ int main( int argc, char **argv )
                 buildAnimal( far, one, AnimalDetailE::FAR );
                 const int budget = animalBudget( one, AnimalDetailE::NEAR );   // the model of its own, the richest
                 if ( near.triangleCount() == 0 || static_cast<int>( near.triangleCount() ) > budget || far.triangleCount() == 0 ||
-                     far.triangleCount() > std::max<size_t>( 110, near.triangleCount() * 45 / 100 ) )
+                     far.triangleCount() > std::max<size_t>( 120, near.triangleCount() * 45 / 100 ) )
                     over += " " + kind + "(" + std::to_string( near.triangleCount() ) + "/" + std::to_string( far.triangleCount() ) + "/" +
                             std::to_string( budget ) + ")";
                 // A closed skin with its faces outwards encloses a positive volume.

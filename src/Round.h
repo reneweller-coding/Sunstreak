@@ -16,7 +16,7 @@ namespace sunstreak
 constexpr int FacetsMost = 6;   ///< what is written with so few sides or fewer is meant to have corners (a square tower)
 
 /**
- * @brief How many sides something round is drawn with close by: one for every 13 cm round it, between 10 and 32.
+ * @brief How many sides something round is drawn with close by: one for every 20 cm round it, between 10 and 20; from twelve written on as written.
  * @param[in] radius   its radius (m)
  * @param[in] written  what the data says
  * @return never fewer than written; written itself up to FacetsMost and for thin rods

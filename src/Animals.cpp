@@ -2296,8 +2296,8 @@ int animalBudget( const AnimalSpec &spec, AnimalDetailE detail )
     // Baked into the road's side the outline must be round; a model of its own that walks or pulls has more again.
     // A herd stays lighter: there are many of it, and mostly further out.
     const bool small = s && ( s->m_small || s->m_bird );
-    const int  baked = spec.m_herd ? ( small ? 300 : 520 ) : small ? 700 : 1200;
-    return detail == AnimalDetailE::NEAR && !spec.m_herd ? ( small ? 1600 : 3200 ) : baked;
+    const int  baked = spec.m_herd ? ( small ? 240 : 440 ) : small ? 450 : 900;
+    return detail == AnimalDetailE::NEAR && !spec.m_herd ? ( small ? 1100 : 2200 ) : baked;
 }
 
 bool animalWords( const std::vector<std::string> &w, size_t from, AnimalSpec &s,

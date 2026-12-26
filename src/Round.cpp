@@ -47,8 +47,9 @@ void band( MeshBuilder &m, const Vector3 ( &p )[4], const Vector3 ( &n )[4], Col
 
 int roundSides( float radius, int written )
 {
-    if ( written <= FacetsMost || radius < 0.06f ) return written;
-    return std::max( written, std::clamp( static_cast<int>( std::lround( 2.0f * PI * radius / 0.135f ) ), 10, 32 ) );
+    // (from twelve on a drum shaded smooth is round enough: there are tens of thousands of them)
+    if ( written <= FacetsMost || written >= 12 || radius < 0.06f ) return written;
+    return std::max( written, std::clamp( static_cast<int>( std::lround( 2.0f * PI * radius / 0.2f ) ), 10, 20 ) );
 }
 
 void roundCylinder( MeshBuilder &m, Vector3 base, float rb, float rt, float h, int sides, Color col, Mat mat )
