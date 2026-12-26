@@ -1742,7 +1742,9 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
                                        : biomeDef( probe.stageBiome( st ) ).m_underwater )
             {
                 const double portal = probe.stageStart( st );
-                startS = m_options.m_find == 6 || m_options.m_find == 9 ? portal - 800.0
+                // (A crossing's quay lies before it; nearer, so that no fork lies between.)
+                startS = m_options.m_find == 9 ? portal - 500.0
+                         : m_options.m_find == 6 ? portal - 800.0
                          : m_options.m_find == 7                        ? portal + 300.0
                                                                         : probe.stageStart( st + 1 ) - 260.0;
                 break;
@@ -4236,9 +4238,9 @@ void Game::emitParticles( float dt )
             p.m_vel = Vector3Add( Vector3Scale( carVel, 0.55f ),
                                   Vector3{ r.range( -0.5f, 0.5f ), r.range( 0.4f, 1.3f ), r.range( -0.5f, 0.5f ) } );
             p.m_maxLife = r.range( 0.3f, 0.65f );
-            p.m_size = 0.14f + 0.08f * m_car.m_offroad;
-            p.m_grow = 0.9f;
-            p.m_color = Color{ 232, 240, 252, 120 };
+            p.m_size = 0.10f + 0.06f * m_car.m_offroad;
+            p.m_grow = 0.5f;
+            p.m_color = Color{ 232, 240, 252, 95 };
             p.m_drag = 1.4f;
             p.m_gravity = 3.5f;
             m_particles.emit( p );

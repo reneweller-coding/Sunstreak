@@ -169,5 +169,6 @@ void sledTests( void ( *check )( bool, const char * ) )
         Track back( 99, tour, biomeId( "SOUTH_POLE" ) );
         const bool again = biomeDef( back.stageBiome( 1 ) ).m_crossing == CrossingE::PLANE && back.stageBiome( 2 ) == place( "TORRES_DEL_PAINE" );
         check( there && again, "the tour sails there and flies back" );
+        check( !south.fork( 0 ).m_exists && !back.fork( 0 ).m_exists, "no fork leads past the ferry or the plane" );
     }
 }
