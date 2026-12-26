@@ -928,7 +928,7 @@ shape FL_ORL_LAKE_PAGODA
     cyl 0 0 0 9 9 1.2 12 C8C0B0
     cyl 0 1.2 0 7.6 7.6 0.6 12 B8B0A0
     ring 6 6
-    cyl 0 1.8 0 0.5 0.45 7 8 B82A22
+    cyl 0 1.8 0 0.5 0.45 7 8 B82A22 facet
     ring 6 6
     box 0 8.4 0 0.3 0.5 3.4 2A7A5A
     cyl 0 8.9 0 9.6 4.8 2.8 6 2E7A48

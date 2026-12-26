@@ -50,6 +50,11 @@
 #                                                      leafy: it is, whatever its colour (blossom, autumn). One over 3 m
 #                                                      wide that stands free of the ground is a great tree's crown
 #   dome x y z r [height] COLOUR                       a half sphere standing on its rim
+#   Round things written with 7 sides or more (cyl, spire, tube, hoop, halo), domes, balls (blob, lumpy at most 0.12)
+#   and tyres get, close by, the sides their size asks for, shaded smooth; 3 to 6 sides stay square or hexagonal. A
+#   flat cone with 7 to 12 sides high on a pole is a sunshade with curved panels. The word "facet" after cyl, spire,
+#   tube, dome, hoop or halo keeps the corners as written (an octagonal minaret or font). Houses of closed rows keep
+#   their written sides. Small thick boxes by the road get soft edges (walls, steps and planks do not).
 #   rock x y z W H D COLOUR [strata N] [c2 C] [top C]  a grown rock: W along x, H high, D along z, x y z the middle of
 #        [table T] [rough R] [seed K]                  its foot. strata N broken beds, every second one in c2; top:
 #                                                      the colour of what faces up in the upper third; table -1

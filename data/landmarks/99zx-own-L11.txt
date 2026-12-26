@@ -1031,13 +1031,13 @@ shape OW_TRUKU_LOOKOUT
 shape OW_CIEN_PAGODA
     # The Ci'en pagoda: nine storeys of pale walls and green tile eaves on its wooded hill above the lake.
     blob 0 -4 0 16 12 18 3E7A34 0.45 leafy
-    cyl 0 6 0 6 6 1.4 8 C8C4B8
-    cyl 0 7.4 0 3.6 2.4 30 8 E8E0CC
+    cyl 0 6 0 6 6 1.4 8 C8C4B8 facet
+    cyl 0 7.4 0 3.6 2.4 30 8 E8E0CC facet
     repeat 8 0 3.4 0
-    cyl 0 10.2 0 5.0 3.4 0.8 8 4A7A62
+    cyl 0 10.2 0 5.0 3.4 0.8 8 4A7A62 facet
     repeat 8 0 3.4 0
-    cyl 0 9.6 0 3.8 3.8 0.6 8 B84A34
-    spire 0 37.4 0 3.4 3 8 4A7A62
+    cyl 0 9.6 0 3.8 3.8 0.6 8 B84A34 facet
+    spire 0 37.4 0 3.4 3 8 4A7A62 facet
     cyl 0 40 0 0.3 0.1 5 6 D8A830
     blob 0 42 0 0.6 0.6 0.6 D8A830 plain
 

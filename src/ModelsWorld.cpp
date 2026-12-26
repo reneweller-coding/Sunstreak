@@ -1372,8 +1372,23 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                     continue;
                 }
                 // A vehicle's thick boxes get round edges; its thin stripes and panes stay as they are.
+                const float most = std::max( { half.x, half.y, half.z } );
                 if ( rounded && least >= 0.035f )
                     into->roundBox( at, half, std::min( 0.12f, 0.5f * least ), col( 7 ), mat );
+                else if ( fine && !house && least >= 0.06f && most <= 1.0f && least >= 0.25f * most )
+                {   // A thing by the road no bigger than a person (a bin, a machine, a case, a bale): its edges are
+                    // soft close by. Walls, steps and planks are long and thin or large and stay sharp.
+                    const Color c = col( 7 );
+                    MeshBuilder close, lite;
+                    close.roundBox( at, half, std::min( 0.05f, 0.35f * least ), c, mat );
+                    if ( !split )
+                        into->append( close, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                    else
+                    {
+                        if ( most >= 0.15f ) lite.box( at, half, c, mat );
+                        into->stood( close, lite );
+                    }
+                }
                 else
                     into->box( at, half, col( 7 ), mat );
             }

@@ -1410,7 +1410,7 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
                     far ? 12 : 18 );
     auto soft = [&]( Vector3 at, Vector3 half, float bevel, Color col, Mat mat )
     {
-        if ( far || parked )
+        if ( far )
             mb.box( at, half, col, mat );
         else
             mb.roundBox( at, half, bevel, col, mat );
@@ -1418,7 +1418,7 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
     // A shell of cross-sections along z: z, half width, bottom, top.
     auto shell = [&]( std::initializer_list<Station> parts, Color col, Mat mat )
     {
-        const int                         n = far || parked ? 6 : 10;
+        const int                         n = far ? 8 : 10;
         std::vector<std::vector<Vector3>> rings;
         for ( const Station &q : parts )
         {

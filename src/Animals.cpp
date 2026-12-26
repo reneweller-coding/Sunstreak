@@ -1848,7 +1848,7 @@ void Maker::extras( MeshBuilder &m, int part )
         auto bowed = [&]( Vector3 from, float k )
         {
             const Vector3 on = Vector3Lerp( from, t, k );
-            return Vector3Add( on, Vector3Scale( Vector3Subtract( on, Vector3Lerp( c, t, k * 0.9f ) ), 0.3f ) );
+            return Vector3Add( on, Vector3Scale( Vector3Subtract( on, Vector3Lerp( c, t, k * 0.9f ) ), 0.5f ) );
         };
         const std::array<Vector3, 7> rim = { a, bowed( a, 0.45f ), bowed( a, 0.82f ), Vector3Lerp( c, t, 0.97f ),
                                              bowed( b, 0.82f ), bowed( b, 0.45f ), b };
@@ -1884,6 +1884,11 @@ void Maker::extras( MeshBuilder &m, int part )
                     };
                     for ( int i = 0; i < sides; ++i ) tri( rim( i ), rim( i + 1 ), tip, at.m_p, colour( slot ) );
                 };
+                if ( m_level.m_sides >= 14 && e.m_slot == EYE )
+                {   // Close by an eye is a bead.
+                    m.ball( Vector3Add( at.m_p, Vector3Scale( out, 0.25f * r ) ), { r, r, r }, colour( e.m_slot ), 0 );
+                    continue;
+                }
                 dome( r, 0.0f, e.m_slot );
                 if ( e.m_slot != EYE ) dome( 0.5f * r, 0.6f * r, EYE );
             }

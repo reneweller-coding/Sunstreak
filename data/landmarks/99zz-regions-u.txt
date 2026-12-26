@@ -550,7 +550,7 @@ shape RG_PAGODAS
     spire -1 17.4 10 0.5 1.4 6 33383E
     box -7 2.2 2 2 2.2 16 8A847A
     gable -7 4.4 2 2 16 1.4 0.2 3E424A 8A847A
-    cyl 4 0 -20 1 0.7 17 8 9A5A40
+    cyl 4 0 -20 1 0.7 17 8 9A5A40 facet
 
 shape RG_CRAIGELLACHIE
     # The old iron bridge over the Spey: one slender lattice arch, a round battlemented tower at each corner.

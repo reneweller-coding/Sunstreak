@@ -198,4 +198,4 @@ shape TALL_PAGODA
     box 0 4 0 7 4.5 7 A
     repeat 5 0 9 0
     tbox 0 8.5 0 10 10 0 10 0 6 6 B
-    spire 0 54 0 2 6 8 B
+    spire 0 54 0 2 6 8 B facet

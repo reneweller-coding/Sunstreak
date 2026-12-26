@@ -306,43 +306,43 @@ shape RG_GANGWON_HOUSE
 
 shape RG_WOLJEONG_PAGODA
     # The octagonal stone pagoda of a mountain temple, nine storeys, about 15 m.
-    cyl 0 -3 0 3.4 3.4 3.6 8 8E8A80
-    cyl 0 0.6 0 2.4 2.2 1.2 8 A29E92
-    cyl 0 1.8 0 1.12 1.12 0.75 8 A8A498
-    cyl 0 2.55 0 2.17 1.2 0.45 8 8A867C
-    cyl 0 3 0 1.07 1.07 0.75 8 A8A498
-    cyl 0 3.75 0 2.07 1.14 0.45 8 8A867C
-    cyl 0 4.2 0 1.02 1.02 0.75 8 A8A498
-    cyl 0 4.95 0 1.97 1.09 0.45 8 8A867C
-    cyl 0 5.4 0 0.97 0.97 0.75 8 A8A498
-    cyl 0 6.15 0 1.87 1.03 0.45 8 8A867C
-    cyl 0 6.6 0 0.92 0.92 0.75 8 A8A498
-    cyl 0 7.35 0 1.77 0.98 0.45 8 8A867C
-    cyl 0 7.8 0 0.86 0.86 0.75 8 A8A498
-    cyl 0 8.55 0 1.67 0.92 0.45 8 8A867C
-    cyl 0 9 0 0.81 0.81 0.75 8 A8A498
-    cyl 0 9.75 0 1.57 0.86 0.45 8 8A867C
-    cyl 0 10.2 0 0.76 0.76 0.75 8 A8A498
-    cyl 0 10.95 0 1.46 0.81 0.45 8 8A867C
-    cyl 0 11.4 0 0.7 0.7 0.75 8 A8A498
-    cyl 0 12.15 0 1.36 0.75 0.45 8 8A867C
-    cyl 0 12.6 0 0.5 0.3 0.6 8 8A867C
+    cyl 0 -3 0 3.4 3.4 3.6 8 8E8A80 facet
+    cyl 0 0.6 0 2.4 2.2 1.2 8 A29E92 facet
+    cyl 0 1.8 0 1.12 1.12 0.75 8 A8A498 facet
+    cyl 0 2.55 0 2.17 1.2 0.45 8 8A867C facet
+    cyl 0 3 0 1.07 1.07 0.75 8 A8A498 facet
+    cyl 0 3.75 0 2.07 1.14 0.45 8 8A867C facet
+    cyl 0 4.2 0 1.02 1.02 0.75 8 A8A498 facet
+    cyl 0 4.95 0 1.97 1.09 0.45 8 8A867C facet
+    cyl 0 5.4 0 0.97 0.97 0.75 8 A8A498 facet
+    cyl 0 6.15 0 1.87 1.03 0.45 8 8A867C facet
+    cyl 0 6.6 0 0.92 0.92 0.75 8 A8A498 facet
+    cyl 0 7.35 0 1.77 0.98 0.45 8 8A867C facet
+    cyl 0 7.8 0 0.86 0.86 0.75 8 A8A498 facet
+    cyl 0 8.55 0 1.67 0.92 0.45 8 8A867C facet
+    cyl 0 9 0 0.81 0.81 0.75 8 A8A498 facet
+    cyl 0 9.75 0 1.57 0.86 0.45 8 8A867C facet
+    cyl 0 10.2 0 0.76 0.76 0.75 8 A8A498 facet
+    cyl 0 10.95 0 1.46 0.81 0.45 8 8A867C facet
+    cyl 0 11.4 0 0.7 0.7 0.75 8 A8A498 facet
+    cyl 0 12.15 0 1.36 0.75 0.45 8 8A867C facet
+    cyl 0 12.6 0 0.5 0.3 0.6 8 8A867C facet
     spire 0 13.2 0 0.25 2 6 6A5A3A
     cyl -9 -2 -7 0.4 0.3 6 5 5A4434
-    spire -9 3 -7 3 9 8 27492F
-    spire -9 7 -7 2.2 8 8 2E5436
+    spire -9 3 -7 3 9 8 27492F facet
+    spire -9 7 -7 2.2 8 8 2E5436 facet
     cyl -10 -2 6 0.4 0.3 6 5 5A4434
-    spire -10 3 6 3 9 8 27492F
-    spire -10 7 6 2.2 8 8 2E5436
+    spire -10 3 6 3 9 8 27492F facet
+    spire -10 7 6 2.2 8 8 2E5436 facet
     cyl -6 -2 12 0.4 0.3 6 5 5A4434
-    spire -6 3 12 3 9 8 27492F
-    spire -6 7 12 2.2 8 8 2E5436
+    spire -6 3 12 3 9 8 27492F facet
+    spire -6 7 12 2.2 8 8 2E5436 facet
     cyl -7 -2 -13 0.4 0.3 6 5 5A4434
-    spire -7 3 -13 3 9 8 27492F
-    spire -7 7 -13 2.2 8 8 2E5436
+    spire -7 3 -13 3 9 8 27492F facet
+    spire -7 7 -13 2.2 8 8 2E5436 facet
     cyl -13 -2 0 0.4 0.3 6 5 5A4434
-    spire -13 3 0 3 9 8 27492F
-    spire -13 7 0 2.2 8 8 2E5436
+    spire -13 3 0 3 9 8 27492F facet
+    spire -13 7 0 2.2 8 8 2E5436 facet
 
 shape RG_POLLACK_RACK
     # Racks of fish hung to freeze and dry in the winter wind, pale gold rows on poles.
