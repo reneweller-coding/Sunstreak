@@ -45,6 +45,7 @@
 #include "Lang.h"
 #include "LangTest.h"
 #include "RegionDump.h"
+#include "RouteTests.h"
 #include "SplitTests.h"
 #include "Police.h"
 #include "Race.h"
@@ -9182,6 +9183,7 @@ int main( int argc, char **argv )
     motorcycleTests();
     packTests();
     splitTests( check );
+    routePlanTests( check );
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }

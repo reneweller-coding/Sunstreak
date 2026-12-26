@@ -69,6 +69,8 @@ struct Records
     int64_t             m_dailyBest = 0;   ///< its best score
     int                 m_dailyDays = 0;   ///< days with a daily challenge driven
     std::vector<double> m_rallyBest;       ///< the best time per rally in seconds (0: not finished)
+    std::vector<std::pair<std::string, double>>
+        m_planned;   ///< the last planned journeys (code, best time; 0: not finished), newest first
     std::vector<std::string> m_journey;    ///< the travel journal: the world tour's places in the order driven (IDs)
     std::string              m_tourAt;     ///< where the endless world tour stopped (an ID; empty: never driven)
     std::vector<std::string> m_album;      ///< the landmarks photographed, in the order they were (names)

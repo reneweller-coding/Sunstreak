@@ -366,6 +366,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_rally = std::atoi( next().c_str() ) - 1;
         else if ( a == "--journey" )
             o.m_journey = std::atoi( next().c_str() ) - 1;
+        else if ( a == "--plan" )
+            o.m_plan = next();
         else if ( a == "--resume" )
             o.m_resume = true;
         else if ( a == "--daily" )
