@@ -5,7 +5,7 @@ place KING_GEORGE_ISLAND | KING GEORGE ISLAND | ANTARCTICA | OVERCAST | SOUTH SH
     piste mixed
     sea 0.7 0 -3
     water 2E4A5E
-    land 5E5850 D8E0E8 544E46
+    land 77716A D8E0E8 6E6860
     ranges 4A4644 E4ECF4 9
     peak dome 24 34 5 5A544E E8EEF6 0.2
     hills 20 6 3
@@ -79,7 +79,7 @@ place DECEPTION_ISLAND | DECEPTION ISLAND | ANTARCTICA | OVERCAST | SOUTH SHETLA
     piste mixed
     sea 1 0 -2
     water 263E4A
-    land 332F2D 454040 C8D0D8
+    land 47423F 544E4C C8D0D8
     ranges 2E2A2A D8E0EA 15
     peak table -26 34 7 342E2C DCE4EE 0.55
     hills 24 8 4

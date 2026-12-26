@@ -2160,7 +2160,8 @@ void Game::progress( double ds )
             const PropRule &pr = def.m_props[r];
             if ( pr.m_kind != PropKindE::LANDMARK || pr.m_perStage <= 0 || pr.m_variant < 0 ) continue;
             const std::string name = landmarkName( pr.m_variant );
-            if ( name.empty() ||
+            // (The small things of Antarctica's wayside are no sights of their own.)
+            if ( name.empty() || name.rfind( "AN_N_", 0 ) == 0 ||
                  std::find( m_records.m_album.begin(), m_records.m_album.end(), name ) != m_records.m_album.end() )
                 continue;
             for ( int k = 0; k < pr.m_perStage; ++k )

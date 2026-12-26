@@ -187,6 +187,7 @@ void sledTests( void ( *check )( bool, const char * ) )
             const BiomeDef &d = biomeDef( place( id ) );
             const long      segments = track.stageSegments( 0 );
             std::vector<long> at;
+            std::string       spots;   // where the colonies, the lines and the finale stand, for pictures
             for ( size_t r = 0; r < d.m_props.size(); ++r )
             {
                 const PropRule &pr = d.m_props[r];
@@ -198,6 +199,10 @@ void sledTests( void ( *check )( bool, const char * ) )
                         bool       right = false;
                         const long j = propSpot( track, pr, r, k, 0, 3, right );
                         if ( pr.m_nearest <= 60.0f ) at.push_back( j );
+                        const std::string what = landmarkName( pr.m_variant );
+                        if ( k == 0 && ( pr.m_goal > 0.0f || what.find( "_COL_" ) != std::string::npos || what.find( "_FILE_" ) != std::string::npos ||
+                                         what.find( "NEUMAYER" ) != std::string::npos ) )
+                            spots += " " + what + " " + std::to_string( j * static_cast<long>( SegmentLength ) ) + ( right ? "R" : "L" );
                     }
                     continue;
                 }
@@ -217,7 +222,7 @@ void sledTests( void ( *check )( bool, const char * ) )
             gap = std::max( gap, segments - last );
             const double km = static_cast<double>( segments ) * SegmentLength / 1000.0, per = static_cast<double>( at.size() ) / km;
             const double widest = static_cast<double>( gap ) * SegmentLength;
-            std::printf( "  %-20s %5.1f %6.0f   (%.1f km)\n", id, per, widest, km );
+            std::printf( "  %-20s %5.1f %6.0f   (%.1f km)%s\n", id, per, widest, km, spots.c_str() );
             many = many && per >= 3.0;
             close = close && widest <= ( std::string( id ) == "POLAR_PLATEAU" ? 900.0 : 600.0 );
         }
