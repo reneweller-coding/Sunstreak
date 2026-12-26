@@ -3633,6 +3633,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             };
             site.m_floor = &ground;
             site.m_props = &props;
+            site.m_near = &scenery;
+            site.m_far = &sceneryFar;
             bakePiste( site );
         }
 

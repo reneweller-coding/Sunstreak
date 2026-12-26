@@ -11,6 +11,7 @@
 #include "League.h"
 #include "Models.h"
 #include "Park.h"
+#include "PisteThings.h"
 #include "Race.h"
 #include "RoutePlan.h"
 #include "Sled.h"
@@ -122,6 +123,26 @@ void wayTests( void ( *check )( bool, const char * ) )
                                        "ROSS_ISLAND", "SOUTH_POLE" };
     Models models;
     models.buildPropModels();
+    size_t most = 0, mostFar = 0;
+    for ( int k = 0; k < static_cast<int>( PisteThingE::COUNT ); ++k )
+        for ( uint64_t h = 1; h <= 40; ++h )
+        {
+            MeshBuilder full, light;
+            buildPisteThing( full, static_cast<PisteThingE>( k ), hash64( h ), false );
+            buildPisteThing( light, static_cast<PisteThingE>( k ), hash64( h ), true );
+            most = std::max( most, full.triangleCount() );
+            mostFar = std::max( mostFar, light.triangleCount() );
+            if ( h == 1 ) std::printf( "      thing %2d: %zu triangles, %zu from afar\n", k, full.triangleCount(), light.triangleCount() );
+        }
+    check( most <= 1500 && mostFar <= 300, "what stands beside the tracks keeps to its triangles" );
+    bool twice = false;
+    for ( long slot = 1; slot < 3000; ++slot )
+        for ( const bool bare : { false, true } )
+        {
+            const PisteThingE a = pisteThingAt( 12345, slot - 1, bare ), b = pisteThingAt( 12345, slot, bare );
+            twice = twice || ( a == b && a != PisteThingE::COUNT );
+        }
+    check( !twice, "no kind beside a track follows itself" );
     bool many = true, close = true, unbroken = true;
     std::printf( "Antarctica as baked: place, a km within 25 m, within 60 m, longest gap (m)\n" );
     for ( const char *id : Ice )

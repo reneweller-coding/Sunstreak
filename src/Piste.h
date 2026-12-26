@@ -16,7 +16,7 @@ namespace sunstreak
 {
 
 constexpr int PisteFlagEvery = 10;   ///< segments between two pairs of flags (50 m)
-constexpr int PisteItemEvery = 9;    ///< segments of road with one thing beside it (45 m)
+constexpr int PisteItemEvery = 16;   ///< segments of road with one large thing beside it (70 to 90 m)
 
 /**
  * @brief Tyre grip on a track (1 dry asphalt): packed snow holds a little better than snow lying on asphalt.
@@ -80,6 +80,8 @@ struct PisteSite
     std::function<void( float along, float l, float high )> m_seen;           ///< says that a thing stands there
     MeshBuilder *m_floor = nullptr; ///< what lies flat
     MeshBuilder *m_props = nullptr; ///< what stands
+    MeshBuilder *m_near = nullptr;  ///< the large things beside the way, up close
+    MeshBuilder *m_far = nullptr;   ///< and their light copies for far off
 };
 
 /**

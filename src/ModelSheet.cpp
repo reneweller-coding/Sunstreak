@@ -4,6 +4,8 @@
  * @author Rene Weller
  */
 #include "ModelSheet.h"
+
+#include "PisteThings.h"
 #include "Sled.h"
 
 #include "Animals.h"
@@ -1072,6 +1074,12 @@ ModelSheet buildModelSheet( const std::string &name )
             ++n;
         }
         return layout( items, sheet == 1 ? 3 : 5, 4.0f, 5.2f );
+    }
+    if ( name == "piste" )
+    {   // What stands beside the tracks of Antarctica (PisteThings.h), seen from the track's side.
+        for ( int k = 0; k < static_cast<int>( PisteThingE::COUNT ); ++k )
+            items.push_back( { [k]( MeshBuilder &mb ) { buildPisteThing( mb, static_cast<PisteThingE>( k ), 7, false ); }, 2.1f } );
+        return layout( items, 5, 6.6f, 8.0f );
     }
     if ( name == "ornaments" ) return layout( ornaments(), 5, 5.0f, 5.6f );
     if ( name == "heads" )

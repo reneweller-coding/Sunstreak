@@ -7,6 +7,7 @@
 
 #include "MathUtil.h"
 #include "Noise.h"
+#include "PisteThings.h"
 #include "Rng.h"
 #include "Track.h"
 
@@ -196,246 +197,42 @@ void stones( const PisteSite &s, float side )
 }
 
 /**
- * @brief Something beside the way every few dozen metres, big enough to be seen from far off at speed: ridges of wind-packed
- *        snow, blocks and slabs of ice, masts, tall markers, sledges, parked carriers, camps.
+ * @brief Now and then something large beside the way (PisteThings.h), laid onto the ground, up close and for far off.
  * @param[in] s  the segment
  */
 void thing( const PisteSite &s )
 {
     const long     slot = s.m_j / PisteItemEvery;
-    const uint64_t h = hash64( s.m_seed * 389 + static_cast<uint64_t>( slot ) + static_cast<uint64_t>( s.m_place ) * 7919 );
-    if ( s.m_j != slot * PisteItemEvery + 2 + static_cast<long>( h % ( PisteItemEvery - 4 ) ) ) return;
+    const uint64_t key = s.m_seed * 389 + static_cast<uint64_t>( s.m_place ) * 7919;
+    const uint64_t h = hash64( key + static_cast<uint64_t>( slot ) * 131 + 5 );
+    if ( s.m_j != slot * PisteItemEvery + 7 + static_cast<long>( h % 3 ) ) return;
+    const PisteThingE kind = pisteThingAt( key, slot, s.m_kind == PisteE::GRAVEL );
+    if ( kind == PisteThingE::COUNT ) return;
     // Left and right by turns, now and then the same side twice.
     float side = ( ( slot & 1 ) ^ static_cast<long>( ( h >> 9 ) % 5 == 0 ) ) ? 1.0f : -1.0f;
     if ( !s.m_land[side < 0.0f ? 0 : 1] ) side = -side;
     if ( !s.m_land[side < 0.0f ? 0 : 1] ) return;
-    const bool bare = s.m_kind == PisteE::GRAVEL;
-    int        kind = static_cast<int>( ( h >> 16 ) % 10 );
-    if ( bare && kind < 3 ) kind += 3;   // no snow and no ice on bare ground
-    MeshBuilder &m = *s.m_props;
-    float        l = side * ( s.m_hwA + RumbleWidth + 4.6f + 5.5f * hashFloat( h, 1 ) );
-    auto         at = [&]( float along, float out, float lift ) { return s.m_ground( along, l + side * out, lift ); };
-    const Color  orange = { 236, 104, 24, 255 }, red = { 196, 36, 32, 255 }, blue = { 36, 84, 158, 255 },
-                black = { 30, 30, 36, 255 }, steel = { 96, 102, 114, 255 }, wood = { 134, 94, 56, 255 },
-                snowLit = { 238, 244, 252, 255 }, snowShade = { 148, 176, 222, 255 }, ice = { 118, 176, 218, 255 };
-    // A flag of snow blue on the ground under what stands on white: its shadow.
-    auto shadow = [&]( float along, float out, float ra, float ro )
+    const float    l = side * ( s.m_hwA + RumbleWidth + 5.0f + 5.5f * hashFloat( h, 1 ) );
+    const Vector3  foot = s.m_ground( 0.0f, l, -0.03f );
+    const Vector3  ahead = headingForward( s.m_heading ), right = headingRight( s.m_heading );
+    const uint64_t varies = hash64( h + 3 );
+    PisteThingSize size;
+    for ( MeshBuilder *to : { s.m_near, s.m_far } )
     {
-        const Color tone = bare ? Color{ 70, 58, 50, 255 } : Color{ 160, 182, 222, 255 };
-        for ( int i = 0; i < 8; ++i )
-        {
-            const float a = Tau * static_cast<float>( i ) / 8.0f, b = Tau * static_cast<float>( i + 1 ) / 8.0f;
-            flat( *s.m_floor, at( along, out, 0.035f ), at( along + std::cos( a ) * ra, out + std::sin( a ) * ro, 0.035f ),
-                  at( along + std::cos( b ) * ra, out + std::sin( b ) * ro, 0.035f ), tone );
-        }
-    };
-    float high = 2.0f, solid = 1.4f;
-    switch ( kind )
-    {
-    case 0:   // A tall ridge of packed snow the wind has built: a lit windward side, a steep blue lee under an overhang.
-    case 1:
-    {
-        const float len = 7.0f + 6.0f * hashFloat( h, 2 ), up = 1.7f + 0.9f * hashFloat( h, 3 );
-        const float slant = 0.32f * ( hashFloat( h, 4 ) - 0.5f );
-        const int   n = 7;
-        auto        crest = [&]( int i, float out, float frac )
-        {
-            const float f = static_cast<float>( i ) / static_cast<float>( n );
-            const float rise = std::sin( PI * f ) * ( 0.75f + 0.45f * hashFloat( h, 10 + static_cast<uint64_t>( i ) ) );
-            const float along = ( f - 0.5f ) * len;
-            return at( along, out + along * slant, rise * up * frac - 0.04f );
-        };
-        for ( int i = 0; i < n; ++i )
-        {
-            // The lee faces the track.
-            const Vector3 a = crest( i, 0.0f, 1.0f ), b = crest( i + 1, 0.0f, 1.0f );
-            flatQuad( m, crest( i, -0.55f, 0.0f ), crest( i + 1, -0.55f, 0.0f ), crest( i + 1, -0.3f, 0.7f ), crest( i, -0.3f, 0.7f ),
-                      snowShade );
-            flatQuad( m, crest( i, -0.3f, 0.7f ), crest( i + 1, -0.3f, 0.7f ), b, a, Color{ 180, 204, 238, 255 } );
-            flatQuad( m, a, b, crest( i + 1, 1.5f, 0.4f ), crest( i, 1.5f, 0.4f ), snowLit );
-            flatQuad( m, crest( i, 1.5f, 0.4f ), crest( i + 1, 1.5f, 0.4f ), crest( i + 1, 2.8f, 0.0f ), crest( i, 2.8f, 0.0f ),
-                      Color{ 214, 228, 248, 255 } );
-            flatQuad( *s.m_floor, crest( i, -1.5f, 0.0f ), crest( i + 1, -1.5f, 0.0f ), crest( i + 1, -0.55f, 0.02f ),
-                      crest( i, -0.55f, 0.02f ), Color{ 164, 188, 228, 255 } );
-        }
-        high = up;
-        solid = 1.2f;
-        break;
+        MeshBuilder built;
+        size = buildPisteThing( built, kind, varies, to == s.m_far );
+        const size_t first = to->vertexCount();
+        // Its +x away from the track; turned, not mirrored.
+        to->appendBasis( built, Vector3Scale( right, side ), Vector3{ 0.0f, 1.0f, 0.0f }, Vector3Scale( ahead, -side ), foot );
+        to->drapeSince( first,
+                        [&]( float x, float z )
+                        {
+                            const float dx = x - foot.x, dz = z - foot.z;
+                            return s.m_ground( dx * ahead.x + dz * ahead.z, l + dx * right.x + dz * right.z, -0.03f ).y - foot.y;
+                        } );
     }
-    case 2:   // Blocks of blue ice, tumbled together, snow on the biggest.
-    {
-        shadow( 0.0f, 0.0f, 3.6f, 2.4f );
-        for ( int i = 0; i < 5; ++i )
-        {
-            const uint64_t k = static_cast<uint64_t>( i );
-            const float    r = i == 0 ? 1.9f + 0.6f * hashFloat( h, 20 ) : 0.7f + 0.8f * hashFloat( h, 21 + k );
-            const float    a = i == 0 ? 0.0f : ( hashFloat( h, 30 + k ) - 0.5f ) * 6.0f,
-                        o = i == 0 ? 0.0f : ( hashFloat( h, 40 + k ) - 0.5f ) * 3.0f;
-            m.blob( at( a, o, r * 0.75f ), Vector3{ r * 0.85f, r * 1.15f, r }, scaleColor( ice, 0.86f + 0.3f * hashFloat( h, 50 + k ) ),
-                    static_cast<unsigned>( h + k ), 0.5f );
-            if ( r > 1.0f ) m.blob( at( a, o, r * 1.75f ), Vector3{ r * 0.7f, r * 0.28f, r * 0.8f }, snowLit, static_cast<unsigned>( h + 9 + k ), 0.3f );
-        }
-        high = 3.2f;
-        break;
-    }
-    case 3:   // A tall marker: a long pennant over a drum, two shorter ones beside it.
-    {
-        shadow( 0.0f, 0.0f, 1.1f, 1.1f );
-        const Color cloth = ( h >> 25 ) % 3 == 0 ? black : ( h >> 25 ) % 3 == 1 ? orange : red;
-        for ( int i = 0; i < 3; ++i )
-        {
-            const float   tall = i == 0 ? 5.2f : 2.6f, a = i == 0 ? 0.0f : i == 1 ? -2.6f : 2.6f;
-            const Vector3 foot = at( a, 0.0f, 0.0f ), top = { foot.x, foot.y + tall, foot.z };
-            m.tube( foot, top, i == 0 ? 0.16f : 0.1f, 5, black );
-            const Vector3 wind = headingForward( WindHeading );
-            const Vector3 low = { foot.x, foot.y + tall - 0.42f * tall, foot.z };
-            const Vector3 tip = { top.x + wind.x * 0.5f * tall, top.y - 0.24f * tall, top.z + wind.z * 0.5f * tall };
-            const size_t  first = m.vertexCount();
-            m.tri( top, tip, low, cloth, Mat{ 0.15f, 0.0f } );
-            m.tri( low, tip, top, scaleColor( cloth, 0.8f ), Mat{ 0.15f, 0.0f } );
-            m.swayFrom( first, foot.y, top.y, 0.3f );
-        }
-        m.cylinder( at( 0.0f, 0.0f, 0.0f ), 0.42f, 0.42f, 1.0f, 10, blue );
-        high = 5.2f;
-        solid = 0.7f;
-        break;
-    }
-    case 4:   // A sledge with crates under a lashed cover.
-    {
-        shadow( 0.3f, 0.0f, 3.0f, 1.5f );
-        for ( float o : { -0.8f, 0.8f } )
-        {
-            m.tube( at( -2.1f, o, 0.14f ), at( 2.3f, o, 0.14f ), 0.11f, 5, black );
-            m.tube( at( 2.3f, o, 0.14f ), at( 3.0f, o, 0.75f ), 0.09f, 5, black );
-        }
-        for ( float a = -1.8f; a < 2.2f; a += 1.0f ) m.tube( at( a, -0.9f, 0.38f ), at( a, 0.9f, 0.38f ), 0.09f, 5, wood );
-        for ( int i = 0; i < 3; ++i )
-            m.blob( at( -1.3f + 1.35f * static_cast<float>( i ), 0.0f, 1.0f ), Vector3{ 0.75f, 0.62f, 0.68f },
-                    i == 0 ? orange : i == 1 ? blue : wood, static_cast<unsigned>( h + i ), 0.08f );
-        m.blob( at( -0.6f, 0.0f, 1.8f ), Vector3{ 0.6f, 0.4f, 0.8f }, red, static_cast<unsigned>( h ), 0.1f );
-        high = 2.2f;
-        solid = 1.6f;
-        break;
-    }
-    case 5:   // A weather mast with cups, a vane, its box of instruments and guys.
-    {
-        shadow( 0.0f, 0.0f, 0.8f, 0.8f );
-        const Vector3 foot = at( 0.0f, 0.0f, 0.0f ), top = { foot.x, foot.y + 5.6f, foot.z };
-        m.tube( foot, top, 0.17f, 6, steel );
-        for ( float y : { 1.0f, 2.8f, 4.4f } ) m.cylinder( Vector3{ foot.x, foot.y + y, foot.z }, 0.2f, 0.2f, 0.45f, 8, red );
-        for ( int i = 0; i < 3; ++i )
-        {
-            const float   a = Tau * static_cast<float>( i ) / 3.0f;
-            const Vector3 cup = { top.x + std::cos( a ) * 0.7f, top.y, top.z + std::sin( a ) * 0.7f };
-            m.tube( top, cup, 0.035f, 4, steel );
-            m.blob( cup, Vector3{ 0.19f, 0.19f, 0.19f }, red, static_cast<unsigned>( i ), 0.0f );
-            m.tube( Vector3{ foot.x, foot.y + 3.6f, foot.z }, at( std::cos( a ) * 2.2f, std::sin( a ) * 2.2f, 0.0f ), 0.022f, 3, steel );
-        }
-        m.blob( Vector3{ foot.x, foot.y + 2.1f, foot.z }, Vector3{ 0.45f, 0.55f, 0.45f }, orange, 3, 0.0f );
-        high = 5.6f;
-        solid = 0.4f;
-        break;
-    }
-    case 6:   // A parked carrier on its tracks: a round cab with its windows, a load behind.
-    {
-        shadow( 0.2f, 0.0f, 3.4f, 2.2f );
-        for ( float o : { -1.05f, 1.05f } )
-        {
-            m.tube( at( -2.0f, o, 0.45f ), at( 2.0f, o, 0.45f ), 0.45f, 10, black, Mat{}, true );
-            for ( float a : { -2.0f, -0.7f, 0.7f, 2.0f } ) m.blob( at( a, o * 1.3f, 0.45f ), Vector3{ 0.22f, 0.3f, 0.3f }, steel, 4, 0.0f );
-        }
-        const Color paint = ( h >> 27 ) % 2 ? orange : red;
-        m.blob( at( 0.2f, 0.0f, 1.3f ), Vector3{ 1.25f, 0.7f, 2.3f }, paint, 5, 0.0f );
-        m.blob( at( 0.9f, 0.0f, 2.1f ), Vector3{ 1.0f, 0.85f, 1.15f }, paint, 6, 0.0f );
-        m.blob( at( 1.25f, 0.0f, 2.3f ), Vector3{ 1.04f, 0.42f, 0.9f }, Color{ 40, 56, 82, 255 }, 7, 0.0f );
-        m.blob( at( -1.3f, 0.0f, 2.0f ), Vector3{ 0.7f, 0.5f, 0.75f }, blue, 8, 0.1f );
-        m.blob( at( 0.7f, 0.0f, 3.0f ), Vector3{ 0.2f, 0.16f, 0.2f }, Color{ 255, 190, 40, 255 }, 9, 0.0f, Mat{ 0.7f, 0.0f } );
-        high = 3.1f;
-        solid = 2.0f;
-        break;
-    }
-    case 7:   // A camp: two tents behind a low wall of snow blocks.
-    {
-        l += side * 2.0f;
-        shadow( 0.0f, 0.6f, 3.8f, 2.0f );
-        for ( int i = 0; i < 2; ++i )
-        {
-            const Color cloth = i == 0 ? orange : Color{ 236, 186, 30, 255 };
-            const float a = i == 0 ? -1.6f : 1.8f;
-            m.blob( at( a, 0.8f, 0.0f ), Vector3{ 1.4f, 1.9f, 1.6f }, cloth, 7, 0.0f );
-            m.blob( at( a, -0.55f, 0.45f ), Vector3{ 0.3f, 0.6f, 0.45f }, scaleColor( cloth, 0.55f ), 8, 0.0f );
-        }
-        for ( int i = 0; i < 9; ++i )
-        {
-            const float a = -3.6f + 0.9f * static_cast<float>( i );
-            const float o = -2.4f + 0.09f * a * a;
-            m.blob( at( a, o, 0.3f ), Vector3{ 0.34f, 0.34f, 0.46f }, bare ? wood : i % 2 ? snowShade : Color{ 196, 214, 242, 255 },
-                    static_cast<unsigned>( h + i ), 0.15f );
-        }
-        high = 1.9f;
-        solid = 2.4f;
-        break;
-    }
-    case 8:   // A wind generator that keeps a few batteries full.
-    {
-        shadow( 0.0f, 0.0f, 1.4f, 1.4f );
-        const Vector3 foot = at( 0.0f, 0.0f, 0.0f ), hub = { foot.x, foot.y + 4.8f, foot.z };
-        m.tube( foot, hub, 0.2f, 6, steel );
-        const Vector3 fwd = headingForward( s.m_heading ), right = headingRight( s.m_heading );
-        const float   turn = Tau * hashFloat( h, 5 );
-        for ( int i = 0; i < 3; ++i )
-        {
-            const float   a = turn + Tau * static_cast<float>( i ) / 3.0f;
-            const float   x = std::cos( a ), y = std::sin( a );
-            const Vector3 tip = { hub.x + right.x * x * 2.0f - fwd.x * 0.25f, hub.y + y * 2.0f, hub.z + right.z * x * 2.0f - fwd.z * 0.25f };
-            const Vector3 flank = { hub.x - right.x * y * 0.32f - fwd.x * 0.25f, hub.y + x * 0.32f, hub.z - right.z * y * 0.32f - fwd.z * 0.25f };
-            const Vector3 nave = { hub.x - fwd.x * 0.25f, hub.y, hub.z - fwd.z * 0.25f };
-            m.tri( nave, flank, tip, red );
-            m.tri( nave, tip, flank, red );
-        }
-        m.blob( hub, Vector3{ 0.25f, 0.25f, 0.25f }, black, 2, 0.0f );
-        m.blob( at( 0.0f, 0.9f, 0.45f ), Vector3{ 0.55f, 0.55f, 0.7f }, blue, 3, 0.05f );
-        high = 6.0f;
-        solid = 0.6f;
-        break;
-    }
-    default:   // A pressure ridge: slabs shoved up against one another (on bare ground: a tower of weathered rock).
-    {
-        shadow( 0.0f, 0.0f, bare ? 2.2f : 5.0f, 2.0f );
-        if ( bare )
-        {
-            for ( int i = 0; i < 3; ++i )
-            {
-                const float r = 1.25f - 0.28f * static_cast<float>( i );
-                m.blob( at( 0.2f * static_cast<float>( i ), 0.0f, 0.7f + 1.1f * static_cast<float>( i ) ), Vector3{ r, 0.85f, r },
-                        scaleColor( Color{ 86, 64, 52, 255 }, 0.85f + 0.2f * static_cast<float>( i % 2 ) ),
-                        static_cast<unsigned>( h + i ), 0.45f );
-            }
-            high = 3.4f;
-            break;
-        }
-        for ( int i = 0; i < 6; ++i )
-        {   // Slabs tilted up on edge, one against the next: a broad broken rim each, not a point.
-            const uint64_t k = static_cast<uint64_t>( i );
-            const float    a = -4.0f + 1.5f * static_cast<float>( i ), up = 0.8f + 1.5f * hashFloat( h, 60 + k ),
-                        lean = ( i % 2 ? 1.0f : -1.0f ) * ( 0.3f + 0.6f * hashFloat( h, 70 + k ) ),
-                        aslant = ( hashFloat( h, 80 + k ) - 0.5f ) * 0.9f;
-            const Vector3 p0 = at( a - 0.9f, -0.5f + aslant, -0.1f ), p1 = at( a + 1.1f, -0.5f - aslant, -0.1f ),
-                          b0 = at( a - 0.7f, 0.9f + aslant, -0.1f ), b1 = at( a + 0.9f, 0.9f - aslant, -0.1f ),
-                          t0 = at( a - 0.6f, lean + aslant, up ), t1 = at( a + 0.8f, lean - aslant, up * ( 0.45f + 0.4f * hashFloat( h, 90 + k ) ) );
-            const Color face = scaleColor( Color{ 162, 196, 232, 255 }, 0.92f + 0.16f * hashFloat( h, 100 + k ) );
-            flatQuad( m, p0, p1, t1, t0, face );
-            flatQuad( m, t0, t1, b1, b0, snowLit );
-            flat( m, p0, t0, b0, Color{ 196, 216, 244, 255 } );
-            flat( m, p1, b1, t1, Color{ 138, 170, 218, 255 } );
-        }
-        high = 2.5f;
-        solid = 1.6f;
-        break;
-    }
-    }
-    s.m_solid( 0.0f, l, solid );
-    if ( s.m_seen ) s.m_seen( 0.0f, l, high );
+    s.m_solid( 0.0f, l, size.m_solid );
+    if ( s.m_seen ) s.m_seen( 0.0f, l, size.m_high );
 }
 
 }   // namespace
