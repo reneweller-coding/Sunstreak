@@ -1,0 +1,35 @@
+# Belem Sound System: tecnobrega. A booming kick, octaves pumping on the off-beat, bright eight-bit chords, surf
+# guitar with its tremolo and the big hollow drum.
+station BREGA | BELEM SOUND SYSTEM | AMERICA
+tempo 132 144
+metre 4 16
+order CLUB
+scale "0 2 3 5 7 8 11"
+chords "0m 7 0m 7"
+chords "0m 5m 7 0m"
+chords "8 3 7 0m"
+
+kick EIGHT 0.71 "9...9...9...9..."
+snare CLAP 0.71 "....9.......9..." "....9..6....9.6."
+hat 0.8 "4.8.4.8.4.8.4.8."
+openhat 0.45 "..6...6...6...6."
+crash 0.639
+bass OCTAVE 1.29 36 "..o...o...o...o." "r.o...o.r.o..ro."
+arp TRACKER 0.558 60 "0.1.2.1.0.1.2.1." "0.2.3.2.0.2.3.2."
+pad SAW 0.697 48
+stab ORGAN 0.767 60 "x..x..x........." "..x...x...x...x."
+synth SQUARE 0.75 72
+pump 0.55
+drive 0.3
+
+lead SURF_F 67 0.16 0.2 2.0
+motif "x.xx.x.x-x.x-..."
+motif "xxxx..x.x---...."
+motif "x..xx.x..x.xx.x."
+hook "x.x.xx..x-x-...."
+perc Surdo_F 0.157 0.0 "...9..8....9..8." "...9..8.9..9..8."
+perc Scraper 0.105 0.45 "8.558.558.558.55"
+
+reverb 0.2
+echo 0.2 3
+trim 1.20

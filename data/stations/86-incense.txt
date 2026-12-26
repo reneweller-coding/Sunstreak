@@ -1,0 +1,35 @@
+# Incense Road: a slow heavy swing of threes, sixteenths all the way. A deep sub, plucked patterns, the small lute and
+# the beaten copper tray.
+station INCENSE | INCENSE ROAD | ASIA
+tempo 108 114
+metre 6 12
+order BREAKS
+scale "0 1 4 5 7 8 10"
+chords "0 0 5m 0"
+chords "0 10m 1 0"
+chords "5m 1 0 0"
+
+kick EIGHTIES 0.855 "9.....9....." "9.....9..9.."
+snare SNAP 0.77 "...9.....9.." "...9.....9.6"
+hat 0.8 "848484848484" "844844844844"
+openhat 0.3 "..........6."
+crash 0.599
+bass SUB 1.0 36 "r--..rr-..f." "r-..r.o..f.."
+arp PLUCK 0.461 60 "0.1201.3.210" "012.021.3.21"
+pad ORGAN 0.461 48
+synth WHISTLE 0.461 72
+pump 0.25
+drive 0.2
+
+lead QANBUS_F 60 0.575 0.2 1.0
+motif "x.xx.xx-.x.."
+motif "xxx.x-x.x---"
+motif "x-.x.xxxx-.."
+hook "x.x..xx--..."
+perc CopperTray_F 0.18 0.4 "9..5.79.5.7." "9.55.79..57."
+perc Palmas 0.2 -0.3 "..8..8..8.8."
+perc FrameDrum 0.24 0.0 "9....7....5." "9..5.7......"
+
+reverb 0.32
+echo 0.18 3
+trim 1.10

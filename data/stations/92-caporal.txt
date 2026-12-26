@@ -1,0 +1,38 @@
+# Altiplano Caporal: high plateau synthwave with a heavy lilt. A gated snare, octave bass, pan pipes handing the tune
+# to each other and the bells on the dancers' boots.
+station CAPORAL | ALTIPLANO CAPORAL | AMERICA
+tempo 108 112
+metre 4 16
+swing 0.18
+order CLUB
+scale "0 2 3 5 7 8 10"
+chords "0m 3 10 0m"
+chords "8 10 0m 0m"
+chords "3 10 7m 0m"
+
+kick EIGHTIES 1.0 "9...9...9...9..."
+snare GATED 1.0 "....9.......9..." "....9.......9.99"
+hat 0.8 "7.447.447.447.44" "7474747474747474"
+openhat 0.3 "..............6."
+tom 0.5 "..........................7.6.5."
+crash 0.8
+bass OCTAVE 1.0 36 "r.ror.rrr.ror.ff" "r.rro.r.f.ffo.f."
+arp PLUCK 0.4 60 "0.12..12.0.12.32" "3.21..21.3.21.01"
+pad STRINGS 0.65 48
+synth SQUARE 0.65 72
+pump 0.3
+drive 0.25
+
+lead PANPIPE_F 72 0.127 0.2 2.0
+second PANPIPE_F ANSWER 0.0898
+motif "x.xx-.x.x.xx-..."
+motif "x-x.x-x.x---x-.."
+motif "xx.x.x..xx.x.x.."
+hook "x.xx-.x.x-......"
+comp CLEAN 60 0.12 0.4 "D.dUD.dUD.dUD.dU" "D..UD.U.D..UD.U."
+perc Jingles 0.172 0.3 "9..79..79..79..7" "9.779.779.779.77"
+perc Davul 0.186 -0.1 "9.....6.9......." "9.....6.9.....6."
+
+reverb 0.34
+echo 0.18 3
+trim 1.10

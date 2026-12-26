@@ -1,0 +1,36 @@
+# Garba Spin: house in threes. A rolling FM bass, organ stabs on the turn, the dancers' sticks and a reed pipe in a
+# bright major with the low seventh beside the high one.
+station GARBA | GARBA SPIN | ASIA
+tempo 124 134
+metre 3 12
+order CLUB
+scale "0 2 4 5 7 9 11"
+chords "0 5 0 7"
+chords "0 9m 2m 7"
+chords "5 7 0 0"
+
+kick HOUSE 1.0 "9..9..9..9.."
+snare CLAP 0.9 "...9.....9.." "...9.....9.7"
+hat 0.8 "747747747747" "844744844744"
+openhat 0.4 "..6.....6..."
+crash 0.8
+bass FM 0.822 36 "r.rf.or.rf.o" "r.of.rr.rt.f"
+arp PLUCK 0.5 60 "0.23.10.23.4" "012.10012.32"
+pad SAW 0.6 48
+stab ORGAN 0.7 60 "..x..x..x.x." "x..x.x...x.."
+synth WHISTLE 0.7 72
+pump 0.4
+drive 0.2
+
+lead SHEHNAI_F 60 0.6 0.4 2.0
+motif "x.xx.xx-.x.."
+motif "x--x.xx.xx--"
+motif "xxxx--x.x..."
+hook "x..x.xx--..."
+perc Block 0.28 0.45 "9..9..9.99.." "9..9.99..9.9"
+perc Clave 0.18 -0.45 "...8.....8.8"
+perc Dhol 0.26 0.0 "9....5.6...." "9....59..5.."
+
+reverb 0.26
+echo 0.14 3
+trim 0.90

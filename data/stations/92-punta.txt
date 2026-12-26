@@ -1,0 +1,35 @@
+# Punta Coast: electro on the Caribbean shore. A hard kick, the fast punta drum in sixteenths, the turtle shell's
+# wooden beat and a square bass that jumps.
+station PUNTA | PUNTA COAST | AMERICA
+tempo 126 136
+metre 4 16
+order BREAKS
+scale "0 2 4 5 7 9 10"
+chords "0 0 10 10"
+chords "0 5 10 0"
+chords "7m 10 0 0"
+
+kick HARD 0.596 "9...9...9...9..."
+snare SNAP 0.596 "....9..5....9..." "....9..5.5..9..."
+hat 0.7 "..7...7...7...7."
+openhat 0.4 "..6.......6....."
+crash 0.596
+bass SQUARE 0.9 36 "r..o..r...o.r.f." "r..r..o.r..o..o."
+arp TRACKER 0.72 60 "0.0.0.0.1.1.0.0." "0.1.0.1.2.1.0.1."
+stab ORGAN 1.17 60 "...x..x....x..x." "..x..x..x..x...."
+synth SYNC 1.12 72
+pump 0.4
+drive 0.3
+
+lead SYNTH 67 0.25 0.2 2.0
+motif "x.xx.xx.x.xx...."
+motif "x--x.x.xx.x-...."
+motif "..xx.x..xx.x.x.."
+hook "x.xx..x.x-..x.x."
+perc CongaHigh 0.217 0.3 "9.559.559.559.55" "9.55975.9.559DD5"
+perc CongaLow 0.217 -0.3 "......8.......88"
+perc Block 0.159 0.55 "9..9..9...9.9..." "9..9..9.9..9..9."
+
+reverb 0.22
+echo 0.14 3
+trim 0.95
