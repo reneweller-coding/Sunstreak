@@ -489,6 +489,14 @@ void Models::buildPropModels()
     buildFarProps();
     startMark( "  far props" );
     buildRoundProps();
+    // The models are kept for as long as the game runs: without the room their lists grew beyond their triangles.
+    for ( size_t k = 0; k < m_props.size(); ++k )
+    {
+        for ( auto *list : { &m_props[k], &m_propsFar[k], &m_propsRound[k] } )
+            for ( MeshBuilder &m : *list ) m.shrink();
+        for ( auto &variant : m_parts[k] )
+            for ( PartModel &p : variant ) p.m_mesh.shrink();
+    }
 }
 
 const std::vector<PartModel> &Models::parts( PropKindE kind, uint64_t variant ) const
@@ -2869,6 +2877,12 @@ void Models::build()
     const double began = GetTime();
     buildVehicles();
     startMark( "vehicle models" );
+    for ( auto &two : m_carShapes )
+        for ( MeshBuilder &m : two ) m.shrink();
+    for ( ParkedModel &p : m_parked ) p.m_full.shrink(), p.m_far.shrink();
+    for ( MeshBuilder &m : m_parkedBodies ) m.shrink();
+    for ( MeshBuilder &m : m_flags ) m.shrink();
+    for ( MeshBuilder &m : m_post ) m.shrink();
     for ( VehicleModel &vm : m_traffic )
         if ( !vm.m_ridden )   // the two-wheelers know theirs
             vm.m_mass = vm.m_animal != PropKindE::COUNT ? animalMass( vm.m_animal )

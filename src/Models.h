@@ -32,6 +32,14 @@ namespace sunstreak
 
 class Models;
 struct LateBuild;
+struct MemTally;
+
+/**
+ * @brief Adds what waits to be uploaded and the everyday templates to a tally.
+ * @param[in,out] late  what is built where wanted (nullptr: nothing)
+ * @param[in,out] t     the tally
+ */
+void lateMemory( LateBuild *late, MemTally &t );
 struct Ride;
 struct ScriptName;
 
@@ -752,6 +760,12 @@ public:
      * @return its mesh
      */
     const Mesh &playerCar( int car, int paint, bool far ) const;
+
+    /**
+     * @brief Adds what the models take to a tally (MemLog.h).
+     * @param[in,out] t  the tally
+     */
+    void memory( MemTally &t ) const;
     std::array<std::array<MeshBuilder, 2>, CarCount>
         m_carShapes;   ///< the cars up close and from afar in the key colours, their wheels tagged
     mutable std::array<std::array<std::array<Mesh, 2>, PaintCount>, CarCount>

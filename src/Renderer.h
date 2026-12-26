@@ -199,6 +199,12 @@ public:
     GpuTimer &gpu() { return m_gpu; }
 
     /**
+     * @brief Adds what the renderer's meshes take to a tally (MemLog.h).
+     * @param[in,out] t  the tally
+     */
+    void memory( struct MemTally &t ) const;
+
+    /**
      * @brief Draws a frame onto the screen (the caller is between BeginDrawing and EndDrawing).
      * @param[in] in           what to show
      * @param[in] cam          from where

@@ -883,7 +883,7 @@ std::array<Mesh *, 8> meshesOf( Chunk &c )
  * @param[in] c  the baked chunk
  * @return the builders
  */
-std::array<const MeshBuilder *, 8> buildersOf( const BakedChunk &c )
+std::array<MeshBuilder *, 8> buildersOf( BakedChunk &c )
 {
     return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair };
 }
@@ -902,9 +902,12 @@ void unload( Chunk &c )
 void boundChunk( BakedChunk &c )
 {
     c.m_bounds = Bounds{};
-    for ( const MeshBuilder *m :
+    for ( MeshBuilder *m :
           { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair } )
+    {
         c.m_bounds.add( m->bounds() );
+        m->weld();   // (on the baking thread: the upload only copies)
+    }
 }
 
 World::~World()

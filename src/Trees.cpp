@@ -5,6 +5,9 @@
  */
 #include "Trees.h"
 
+#include "MemLog.h"
+#include "PerSpecies.h"
+
 #include "MathUtil.h"
 #include "Rng.h"
 
@@ -1953,49 +1956,79 @@ MeshBuilder roundStreetTree( TreeE species, int variant )
     return m;
 }
 
+namespace
+{
+
+constexpr size_t PerPlant = static_cast<size_t>( FloraVariants ) * 3;   ///< models a species: variants times details
+
+/** @return the plants' models, in leaf */
+PerSpecies &inLeaf()
+{
+    static PerSpecies meshes( floraSpecies().size(), PerPlant );
+    return meshes;
+}
+
+/** @return and leafless */
+PerSpecies &leafless()
+{
+    static PerSpecies meshes( floraSpecies().size(), PerPlant );
+    return meshes;
+}
+
+/**
+ * @brief Where a model lies among a species'.
+ * @param[in] variant  which
+ * @param[in] lod      how fine
+ * @return its place
+ */
+size_t plantAt( int variant, FloraLodE lod )
+{
+    return static_cast<size_t>( variant < 0 ? -variant : variant ) % FloraVariants * 3 + static_cast<size_t>( lod );
+}
+
+}   // namespace
+
+void floraMemory( MemTally &t )
+{
+    auto add = [&]( const MeshBuilder &m ) { t.cpu( "plants (flora)", m ); };
+    inLeaf().built( add );
+    leafless().built( add );
+}
+
 const MeshBuilder &floraMesh( int species, int variant, FloraLodE lod )
 {
-    static const auto meshes = []
-    {
-        std::vector<MeshBuilder> out;
-        const auto              &all = floraSpecies();
-        out.resize( all.size() * FloraVariants * 3 );
-        for ( size_t s = 0; s < all.size(); ++s )
-            for ( int v = 0; v < FloraVariants; ++v )
-            {
-                MeshBuilder *three = &out[( s * FloraVariants + static_cast<size_t>( v ) ) * 3];
-                for ( int l = 0; l < 3; ++l )
-                    three[l] = buildSpecies( all[s], v, static_cast<FloraLodE>( l ),
-                                             static_cast<unsigned>( 9000 + s * 40 + static_cast<size_t>( v ) * 7 ) );
-                // (The copies further out take the close one's height, width and colour.)
-                three[1].likenTo( three[0] );
-                three[2].likenTo( three[0] );
-            }
-        return out;
-    }();
-    const size_t v = static_cast<size_t>( variant < 0 ? -variant : variant ) % FloraVariants;
-    return meshes[( static_cast<size_t>( species ) * FloraVariants + v ) * 3 + static_cast<size_t>( lod )];
+    const size_t s = static_cast<size_t>( species );
+    return inLeaf().get( s,
+                         [&]( MeshBuilder *out )
+                         {
+                             const auto &all = floraSpecies();
+                             for ( int v = 0; v < FloraVariants; ++v )
+                             {
+                                 MeshBuilder *three = out + static_cast<size_t>( v ) * 3;
+                                 for ( int l = 0; l < 3; ++l )
+                                     three[l] = buildSpecies( all[s], v, static_cast<FloraLodE>( l ),
+                                                              static_cast<unsigned>( 9000 + s * 40 + static_cast<size_t>( v ) * 7 ) );
+                                 // (The copies further out take the close one's height, width and colour.)
+                                 three[1].likenTo( three[0] );
+                                 three[2].likenTo( three[0] );
+                             }
+                         } )[plantAt( variant, lod )];
 }
 
 const MeshBuilder &floraBare( int species, int variant, FloraLodE lod )
 {
-    static const auto meshes = []
-    {
-        std::vector<MeshBuilder> out;
-        const auto              &all = floraSpecies();
-        out.resize( all.size() * FloraVariants * 3 );
-        for ( size_t s = 0; s < all.size(); ++s )
-            for ( int v = 0; v < FloraVariants; ++v )
-                for ( int l = 0; l < 3; ++l )
-                    if ( !all[s].m_evergreen )
-                        out[( s * FloraVariants + static_cast<size_t>( v ) ) * 3 + static_cast<size_t>( l )] =
-                            buildBare( all[s], v, static_cast<FloraLodE>( l ),
-                                       static_cast<unsigned>( 11000 + s * 40 + static_cast<size_t>( v ) * 7 ) );
-        return out;
-    }();
-    if ( floraSpecies()[static_cast<size_t>( species )].m_evergreen ) return floraMesh( species, variant, lod );
-    const size_t v = static_cast<size_t>( variant < 0 ? -variant : variant ) % FloraVariants;
-    return meshes[( static_cast<size_t>( species ) * FloraVariants + v ) * 3 + static_cast<size_t>( lod )];
+    const size_t s = static_cast<size_t>( species );
+    if ( floraSpecies()[s].m_evergreen ) return floraMesh( species, variant, lod );
+    return leafless().get( s,
+                           [&]( MeshBuilder *out )
+                           {
+                               const auto &all = floraSpecies();
+                               for ( int v = 0; v < FloraVariants; ++v )
+                                   for ( int l = 0; l < 3; ++l )
+                                       out[static_cast<size_t>( v ) * 3 + static_cast<size_t>( l )] =
+                                           buildBare( all[s], v, static_cast<FloraLodE>( l ),
+                                                      static_cast<unsigned>( 11000 + s * 40 + static_cast<size_t>( v ) * 7 ) );
+                           } )[plantAt( variant, lod )];
 }
 
 void leafyCrown( MeshBuilder &m, Vector3 at, Vector3 radius, Color green, unsigned seed )

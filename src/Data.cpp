@@ -67,6 +67,15 @@ std::string dataText( const std::string &name )
     return {};
 }
 
+std::string_view dataBuiltIn( const std::string &name )
+{
+    const std::string dir = overrideDir();
+    if ( !dir.empty() && std::ifstream( dir + "/" + name, std::ios::binary ) ) return {};
+    for ( const EmbeddedFile &f : embeddedFiles() )
+        if ( name == f.m_name ) return { reinterpret_cast<const char *>( f.m_data ), f.m_size };
+    return {};
+}
+
 std::vector<std::string> dataNames( const std::string &prefix )
 {
     std::vector<std::string> names;
@@ -148,9 +157,10 @@ namespace
  * @brief Reads the shapes of one file. (Half a million lines go through here at the start: no copies on the way.)
  * @param[in] text      the file
  * @param[in] creature  it is one of data/creatures
+ * @param[in] builtIn   the text stays: its lines are kept as places in it
  * @return its shapes, in order
  */
-std::vector<DataShape> readShapes( std::string_view text, bool creature )
+std::vector<DataShape> readShapes( std::string_view text, bool creature, bool builtIn )
 {
     std::vector<DataShape> out;   // (lines before a file's first shape belong to none)
     constexpr const char  *Blank = " \t\r\n";
@@ -179,6 +189,8 @@ std::vector<DataShape> readShapes( std::string_view text, bool creature )
             out.back().m_litter = trimmed( line.substr( 7 ) );
         else if ( line.starts_with( "drives " ) )
             out.back().m_drives.emplace_back( trimmed( line.substr( 7 ) ) );
+        else if ( builtIn )
+            out.back().m_lines.borrow( text, line );
         else
             out.back().m_lines.push_back( line );
     }
@@ -205,7 +217,10 @@ const std::vector<DataShape> &dataShapes()
                 for ( size_t i = next++; i < count; i = next++ )
                 {
                     const bool creature = i >= files.size();
-                    parts[i] = readShapes( dataText( creature ? more[i - files.size()] : files[i] ), creature );
+                    const std::string     &name = creature ? more[i - files.size()] : files[i];
+                    const std::string_view kept = dataBuiltIn( name );
+                    parts[i] = kept.empty() ? readShapes( dataText( name ), creature, false )
+                                            : readShapes( kept, creature, true );
                 }
             };
             std::vector<std::thread> helpers;

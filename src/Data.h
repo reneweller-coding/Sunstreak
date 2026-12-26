@@ -42,6 +42,13 @@ const std::vector<EmbeddedFile> &embeddedFiles();
 std::string dataText( const std::string &name );
 
 /**
+ * @brief A built-in data file's text where it lies in the program, unless a file of the folder stands in for it.
+ * @param[in] name  path below data/
+ * @return it (empty: ask dataText())
+ */
+std::string_view dataBuiltIn( const std::string &name );
+
+/**
  * @brief The data files below a folder, sorted.
  * @param[in] prefix  e.g. "places/"
  * @return their names
@@ -136,15 +143,28 @@ public:
      */
     void push_back( std::string_view line )
     {
+        own();
         m_text += line;
         m_ends.push_back( static_cast<uint32_t>( m_text.size() ) );
     }
 
+    /**
+     * @brief Adds a line that lies in a text which stays for as long as the program runs (the built-in files): only its
+     *        place is kept. All of these lines come from the same text.
+     * @param[in] text  the whole of it
+     * @param[in] line  the line, a part of text
+     */
+    void borrow( std::string_view text, std::string_view line )
+    {
+        m_base = text.data();
+        m_spans.push_back( { static_cast<uint32_t>( line.data() - text.data() ), static_cast<uint32_t>( line.size() ) } );
+    }
+
     /** @return how many lines */
-    size_t size() const { return m_ends.size(); }
+    size_t size() const { return m_base ? m_spans.size() : m_ends.size(); }
 
     /** @return true if there is none */
-    bool empty() const { return m_ends.empty(); }
+    bool empty() const { return size() == 0; }
 
     /**
      * @brief One line; it stays valid until a line is added.
@@ -153,6 +173,7 @@ public:
      */
     std::string_view operator[]( size_t i ) const
     {
+        if ( m_base ) return { m_base + m_spans[i].m_at, m_spans[i].m_length };
         const size_t from = i ? m_ends[i - 1] : 0;
         return std::string_view( m_text ).substr( from, m_ends[i] - from );
     }
@@ -168,12 +189,38 @@ public:
     {
         m_text.shrink_to_fit();
         m_ends.shrink_to_fit();
+        m_spans.shrink_to_fit();
     }
 
     /** @return the memory it takes beside itself (bytes) */
-    size_t bytes() const { return m_text.capacity() + m_ends.capacity() * sizeof( uint32_t ); }
+    size_t bytes() const
+    {
+        return m_text.capacity() + m_ends.capacity() * sizeof( uint32_t ) + m_spans.capacity() * sizeof( Span );
+    }
 
 private:
+    /** @brief Where a borrowed line lies. */
+    struct Span
+    {
+        uint32_t m_at;       ///< bytes from the text's start
+        uint32_t m_length;   ///< and its length
+    };
+
+    /** @brief Makes copies of borrowed lines, before one of another text is added. */
+    void own()
+    {
+        if ( !m_base ) return;
+        for ( const Span &p : m_spans )
+        {
+            m_text.append( m_base + p.m_at, p.m_length );
+            m_ends.push_back( static_cast<uint32_t>( m_text.size() ) );
+        }
+        m_base = nullptr;
+        m_spans = {};
+    }
+
+    const char       *m_base = nullptr;   ///< the text the borrowed lines lie in (nullptr: the lines are its own)
+    std::vector<Span> m_spans;            ///< where
     std::string           m_text;   ///< the lines one after the other
     std::vector<uint32_t> m_ends;   ///< per line, where it ends in m_text
 };
