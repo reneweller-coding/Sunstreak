@@ -61,6 +61,8 @@ inline int flashMesh( uint8_t lamps, int phase )
 constexpr int CarCount = 4;      ///< cars the player can choose (and rivals and local heroes drive)
 constexpr int BikeCount = 10;    ///< motorcycles the player can choose, after the cars
 constexpr int DriveCount = CarCount + BikeCount;   ///< everything the player can choose
+/** The snowmobile's number, behind all the others: the Antarctic places lend it (Sled.h); it is not in the garage. */
+constexpr int SledIndex = DriveCount;
 constexpr int PaintCount = 14;   ///< paints per car
 constexpr int RimCount = 7;      ///< rim finishes
 constexpr int DecalCount = 7;    ///< decals (0: none)
@@ -97,6 +99,8 @@ struct BikeMeshes
     float   m_rake = 0;    ///< the axis leans back by this (rad)
     Vector3 m_eyes{};      ///< the rider's eyes
     bool    m_on = false;  ///< built: the player is on a motorcycle
+    bool    m_sled = false;   ///< or on the snowmobile: m_wheel holds the skis, m_axle their pivots
+    Mesh    m_belt[4]{};      ///< the snowmobile's lugs (SledBeltFrames)
 };
 
 /** @brief A car or a motorcycle the player can drive. */
@@ -118,11 +122,12 @@ struct CarSpec
     const char *m_engine = "";             ///< the engine's name in the garage
     float       m_brake = 1.0f;            ///< braking factor (the courier career's workshop; else 1)
     float       m_tank = 1.0f;             ///< how long the boost lasts (the courier career's; else 1)
+    bool        m_sled = false;            ///< the snowmobile: a motorcycle's ways (m_bike) on skis and a track
 };
 
 /**
  * @brief The specification of a car or a motorcycle.
- * @param[in] index  0..DriveCount-1 (the motorcycles from CarCount on)
+ * @param[in] index  0..DriveCount-1 (the motorcycles from CarCount on), or SledIndex
  * @return its data
  */
 const CarSpec &carSpec( int index );

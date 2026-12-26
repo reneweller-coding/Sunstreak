@@ -8,6 +8,7 @@
 
 #include "Local.h"
 #include "Riders.h"
+#include "Sled.h"
 
 #include <fstream>
 
@@ -81,6 +82,18 @@ const BikeTrait &bikeTrait( TwoE kind )
     default: return naked;
     }
 }
+
+/**
+ * @brief The snowmobile's traits: it hardly leans, its nose lifts a little, deep snow hardly costs it grip, and it
+ *        drifts long.
+ */
+constexpr BikeTrait SledTrait{ 10.0f, 0.35f, 0.6f, 0.25f, 0.06f, 0.8f, 1.6f };
+constexpr float     SledSoft = 0.6f;       ///< it answers the handlebar so much more softly: long, soft slides
+constexpr float     SledOffCap = 0.86f;    ///< of its top speed it keeps in the deep snow beside the track
+constexpr float     SledOffDrag = 1.6f;    ///< the most the deep snow takes off it (m/s^2; a car loses 9)
+constexpr float     SledSheltered = 0.6f;  ///< of what the weather takes of the grip, so much it is spared
+constexpr float     SledLift = 0.35f;      ///< its nose's lift against a motorcycle's wheelie
+constexpr float     SledBeltPace = 7.0f;   ///< the lugs are shown running at most this fast (m/s), or they stand still to the eye
 
 /**
  * @brief Engine torque over the rev range.
@@ -436,7 +449,9 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     const float      g = Gravity * biome.m_gravity;
 
     const bool       bike = m_spec.m_bike;
-    const BikeTrait &trait = bikeTrait( m_spec.m_two );
+    const bool       sled = m_spec.m_sled;
+    const BikeTrait &trait = sled ? SledTrait : bikeTrait( m_spec.m_two );
+    if ( sled ) m_belt = std::fmod( m_belt + std::min( m_speed, SledBeltPace ) * dt / SledBeltSpacing, 1.0f );
     if ( fallen() )
     {
         fallStep( track, dt, g );
@@ -446,19 +461,20 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
 
     // Surface: kerb, verge, puddles.
     const float ax = std::abs( m_x );
-    m_rumble = ( ax > f.m_halfWidth - 0.6f && ax < f.m_halfWidth + RumbleWidth + 0.4f && !m_airborne ) ? 1.0f : 0.0f;
+    m_rumble = ( !sled && ax > f.m_halfWidth - 0.6f && ax < f.m_halfWidth + RumbleWidth + 0.4f && !m_airborne ) ? 1.0f : 0.0f;
     if ( biome.m_cobbles && ax < f.m_halfWidth && !m_airborne )
         m_rumble = std::max( m_rumble, 0.35f );   // cobbles shake
     m_offroad = m_airborne ? 0.0f : smoothstepf( f.m_halfWidth + RumbleWidth, f.m_halfWidth + RumbleWidth + 1.5f, ax );
     // Gravel and sand hold less, except for a car built for them.
     m_unpaved = biome.m_unpaved;
     if ( !m_unpaved && biome.m_gravel > 0.0f && gravelAt( track, m_s ) > 0.5f ) m_unpaved = 1;
+    if ( sled ) m_unpaved = 0;   // packed snow or deep: the sled is built for both
     float grip =
-        biome.m_grip * m_weatherGrip * ( m_unpaved ? m_spec.m_dirt * ( m_unpaved == 2 ? 0.94f : 1.0f ) : 1.0f );
+        biome.m_grip * ( sled ? lerpf( m_weatherGrip, 1.0f, SledSheltered ) : m_weatherGrip ) * ( m_unpaved ? m_spec.m_dirt * ( m_unpaved == 2 ? 0.94f : 1.0f ) : 1.0f );
     const long segIndex = static_cast<long>( m_s / SegmentLength );
     // A pothole under a wheel: a thump, and a little of the speed.
     float holeX = 0.0f, holeR = 0.0f;
-    if ( !m_airborne && segIndex != m_lastPothole && potholeAt( track, segIndex, holeX, holeR ) &&
+    if ( !sled && !m_airborne && segIndex != m_lastPothole && potholeAt( track, segIndex, holeX, holeR ) &&
          std::abs( m_x - holeX ) < holeR + 0.8f )
     {
         m_lastPothole = segIndex;
@@ -475,7 +491,7 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     const bool puddle =
         ( ( seg.m_flags & SEG_PUDDLE ) && std::abs( m_x - puddleLateral( track, segIndex ) ) < 1.8f ) ||
         ( m_rain > 0.35f && rainPuddleAt( track, segIndex, rainX ) && std::abs( m_x - rainX ) < 1.6f ) || m_inFlood;
-    if ( puddle && !m_airborne )
+    if ( puddle && !m_airborne && !sled )
     {
         grip *= 0.3f;
         if ( m_rain > 0.2f && m_speed > 28.0f )
@@ -491,7 +507,7 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         m_x += std::sin( static_cast<float>( m_s ) * 0.9f ) * 0.7f * m_aquaplane * dt;
         m_aquaplane = std::max( 0.0f, m_aquaplane - dt * 1.2f );
     }
-    if ( bike ) grip *= 1.0f - BikeWetLoss * std::max( 0.0f, 1.0f - m_weatherGrip );
+    if ( bike && !sled ) grip *= 1.0f - BikeWetLoss * std::max( 0.0f, 1.0f - m_weatherGrip );
     m_wetGrip = grip;
     if ( m_habit.m_gripLost > 0.0f ) grip *= 0.55f;   // a hard landing from a speed bump
     if ( m_habit.m_inFord && m_speed > 15.0f ) m_speed *= 1.0f - 0.18f * dt;   // the ford holds the car back a little
@@ -588,16 +604,17 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     if ( !m_airborne && !m_frozen && in.m_throttle > 0.1f ) accel += 0.8f * m_draft;
     if ( in.m_throttle < 0.05f && !m_airborne ) accel -= 1.2f + 2.0f * m_rpm;
     // Rough ground holds the car back the more, the faster it goes: stopped in the verge, it can always crawl out.
-    accel -= m_offroad * std::min( 9.0f, 0.75f * m_speed );
-    const float offCap = lerpf( m_spec.m_topSpeed, 0.42f * m_spec.m_topSpeed, m_offroad );
-    if ( m_speed > offCap ) accel -= 14.0f * m_offroad;
+    const float offDrag = sled ? SledOffDrag : 9.0f;
+    accel -= m_offroad * std::min( offDrag, 0.75f * m_speed );
+    const float offCap = lerpf( m_spec.m_topSpeed, ( sled ? SledOffCap : 0.42f ) * m_spec.m_topSpeed, m_offroad );
+    if ( m_speed > offCap ) accel -= ( sled ? 3.0f : 14.0f ) * m_offroad;
     if ( m_crashTimer > 0.0f ) accel -= 8.0f;
     if ( !m_airborne ) accel -= f.m_grade * 9.81f * 0.5f;
     if ( m_reverse )
     {
         // Backwards: the brake drives, the throttle brakes; a hill behind the car pulls it down.
         accel = ReverseAccel * in.m_brake - tuning().m_brake * in.m_throttle - 0.25f -
-                m_offroad * std::min( 9.0f, 0.75f * m_speed ) + f.m_grade * 9.81f * 0.5f;
+                m_offroad * std::min( offDrag, 0.75f * m_speed ) + f.m_grade * 9.81f * 0.5f;
         if ( in.m_brake < 0.05f ) accel -= 2.0f;
     }
     if ( m_frozen ) accel = 0.0f;
@@ -624,7 +641,8 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     const float feel = m_driftMode == 2 ? m_driftAmount : 0.0f;
     const float steerMax = steerLimit( m_speed, m_spec.m_topSpeed ) * ( 1.0f + 0.1f * feel );
     m_vx = approach( m_vx, m_steer * steerMax * authority,
-                     ( 3.0f + 4.0f * std::min( authority, 1.2f ) ) * ( 1.0f - 0.3f * feel ) * ( bike ? BikeSteerQuick : 1.0f ),
+                     ( 3.0f + 4.0f * std::min( authority, 1.2f ) ) * ( 1.0f - 0.3f * feel ) *
+                         ( sled ? SledSoft : bike ? BikeSteerQuick : 1.0f ),
                      dt );
     const float sideways = m_vx - m_drift;   // of the last step (the lean)
     m_drift = m_airborne ? m_drift
@@ -633,13 +651,14 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         const float pull = std::abs( m_drift ) / std::max( 1.0f, steerMax * std::max( authority, 0.2f ) );
         const float want = m_driftMode == 0 || m_airborne || m_reverse || m_crashTimer > 0.0f || m_frozen
                                ? 0.0f
-                               : smoothstepf( 0.45f, 0.95f, pull ) * smoothstepf( 16.0f, 26.0f, m_speed ) *
-                                     ( 1.0f - m_offroad );
-        m_driftAmount = approach( m_driftAmount, want, want > m_driftAmount ? 2.5f : 1.6f, dt );
+                               : smoothstepf( sled ? 0.3f : 0.45f, sled ? 0.8f : 0.95f, pull ) *
+                                     smoothstepf( 16.0f, 26.0f, m_speed ) * ( sled ? 1.0f : 1.0f - m_offroad );
+        // (On snow a slide builds and ends slowly.)
+        m_driftAmount = approach( m_driftAmount, want, want > m_driftAmount ? 2.5f : sled ? 0.8f : 1.6f, dt );
         // The body turns into the bend on a spring: at the bend's end it swings back a little past straight.
         const float yawTo = ( m_drift >= 0.0f ? 1.0f : -1.0f ) * MaxDriftYaw * m_driftAmount * m_driftRoom *
                             ( bike ? trait.m_drift : 1.0f );
-        m_driftYawVel += ( ( yawTo - m_driftYaw ) * 45.0f - m_driftYawVel * 8.0f ) * dt;
+        m_driftYawVel += ( ( yawTo - m_driftYaw ) * ( sled ? 22.0f : 45.0f ) - m_driftYawVel * ( sled ? 6.0f : 8.0f ) ) * dt;
         m_driftYaw += m_driftYawVel * dt;
     }
     const float lateral = m_vx - m_drift;
@@ -660,7 +679,7 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         if ( in.m_brake > 0.7f && m_speed > 15.0f ) slip = std::max( slip, 0.5f );
     }
     slip = std::max( slip, 0.85f * m_driftAmount );   // a drift squeals and smokes
-    m_slip = ( m_airborne || m_offroad > 0.5f ) ? 0.0f : slip * smoothstepf( 2.0f, 14.0f, m_speed );
+    m_slip = ( m_airborne || ( m_offroad > 0.5f && !sled ) ) ? 0.0f : slip * smoothstepf( 2.0f, 14.0f, m_speed );
 
     // The visible yaw follows the sideways motion; a crash spins the car.
     // Backwards the nose turns the other way: backing to the left, it points to the right.
@@ -714,8 +733,11 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         // The lean balances what pulls sideways: the bend's and the steering's own.
         const float pull = f.m_curve * m_speed * m_speed + clampf( dt > 0.0f ? ( lateral - sideways ) / dt : 0.0f, -8.0f, 8.0f ) +
                            0.5f * lateral;
-        const float leanTo = m_airborne || m_reverse || m_frozen ? 0.0f : bikeLean( m_spec.m_two, pull, m_speed );
-        const float most = bikeLeanMax( m_spec.m_two );
+        // (The snowmobile leans only a little: its rider hangs in.)
+        const float most = sled ? SledLean : bikeLeanMax( m_spec.m_two );
+        const float leanTo = m_airborne || m_reverse || m_frozen ? 0.0f
+                             : sled ? clampf( 0.35f * bikeLean( m_spec.m_two, pull, m_speed ), -most, most )
+                                    : bikeLean( m_spec.m_two, pull, m_speed );
         m_leanVel += ( ( leanTo - m_lean ) * 55.0f - m_leanVel * 13.0f ) * dt;
         m_lean = clampf( m_lean + m_leanVel * dt, -most, most );
 
@@ -724,7 +746,9 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         const bool  boost = m_boosting && m_speed < 0.7f * m_spec.m_topSpeed;
         const bool  pulling = free && m_speed > 3.0f && ( ( in.m_throttle > 0.9f && m_gear <= 1 ) || boost );
         m_liftTime = pulling ? m_liftTime + dt : 0.0f;
-        float lift = pulling && m_liftTime < LiftLasts ? trait.m_lift * ( boost ? LiftBoost : LiftAngle ) : 0.0f;
+        float lift = pulling && m_liftTime < LiftLasts
+                         ? trait.m_lift * ( boost ? LiftBoost : LiftAngle ) * ( sled ? SledLift : 1.0f )
+                         : 0.0f;
         if ( free && in.m_brake > 0.7f && m_speed > 12.0f ) lift = -trait.m_dive * DiveAngle;
         m_wheelie = approach( m_wheelie, lift, 5.0f, dt );
 

@@ -272,6 +272,7 @@ public:
     float m_wheelie = 0.0f;       ///< rad: the front lifts (positive) or, braking hard, the rear (negative)
     float m_liftTime = 0.0f;      ///< seconds the front has been up
     float m_wobble = 0.0f;        ///< 0..1 the handlebar shakes
+    float m_belt = 0.0f;          ///< 0..1 where the snowmobile's lugs are in their run (of one spacing)
     float m_fallTimer = 0.0f;     ///< seconds until the fallen rider is back in the saddle
     float m_fallSide = 1.0f;      ///< which side it fell to: 1 right, -1 left
     float m_resumeSpeed = 0.0f;   ///< the speed it goes on with then

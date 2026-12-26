@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "ModelSheet.h"
+#include "Sled.h"
 
 #include "Animals.h"
 #include "Architecture.h"
@@ -565,6 +566,22 @@ ModelSheet buildModelSheet( const std::string &name )
                                    row == 2 ? PI + 0.35f : row == 1 ? PI * 0.5f : 0.75f } );
             }
         return layout( items, 10, 2.5f, 3.0f );
+    }
+    if ( name == "sled" )
+    {   // The snowmobile in three paints (three designs): from behind, from the side, from ahead, at a slant; and the
+        // plane that flies there.
+        const int   paints[] = { 0, 4, 9 };
+        const float turns[] = { PI, PI * 0.5f, 0.0f, PI * 0.78f };
+        for ( const int paint : paints )
+            for ( int k = 0; k < 4; ++k )
+                items.push_back( { [paint]( MeshBuilder &mb ) { buildSled( mb, paint, true, CarDetailE::PLAYER ); }, turns[k] } );
+        return layout( items, 4, 3.6f, 3.6f );
+    }
+    if ( name == "skiplane" )
+    {
+        for ( const float turn : { 0.0f, PI * 0.5f, PI * 0.8f, PI * 1.25f } )
+            items.push_back( { []( MeshBuilder &mb ) { buildSkiPlane( mb, 0.5f ); }, turn } );
+        return layout( items, 2, 18.0f, 18.0f );
     }
     if ( name == "choppers" )
     {   // The four V-twins of the long road, close up: from the side, from behind, from ahead and ridden.

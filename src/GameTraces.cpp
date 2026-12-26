@@ -234,7 +234,7 @@ void Game::traceScene( SceneInput &in )
     in.m_grime = m_soil.m_film;
     in.m_grimeColor = m_soil.m_color;
     in.m_splash = m_soil.m_splash;
-    in.m_stickers = m_settings.m_stickers
+    in.m_stickers = m_settings.m_stickers && !m_car.m_spec.m_sled
                         ? m_gear.stickers( Livery{ m_carIndex, m_paintIndex, 0, 0, 0, -1 }, m_records.m_stickers )
                         : nullptr;
     if ( !m_wash.m_waiting || !m_track || m_demo ) return;

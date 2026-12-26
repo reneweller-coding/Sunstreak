@@ -87,6 +87,7 @@ struct EngineState
     bool  m_vtwin = false;       ///< the big V-twin of a chopper: a thump and a dry bark with every firing
     float m_depth = 1.0f;        ///< its pitch of voice: below 1 deeper (the bagger)
     float m_loud = 1.0f;         ///< its loudness (the long-fork chopper's open pipes)
+    bool  m_sled = false;        ///< the snowmobile: a buzzing two-stroke twin, skis that hiss and never squeal
 };
 
 /** @brief The sounds of the place around the car (set once per frame; the synthesis glides between them). */
