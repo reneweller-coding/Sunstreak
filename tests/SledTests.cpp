@@ -10,6 +10,7 @@
 #include "Career.h"
 #include "League.h"
 #include "Models.h"
+#include "Park.h"
 #include "Race.h"
 #include "RoutePlan.h"
 #include "Sled.h"
@@ -18,7 +19,7 @@
 #include "Rng.h"
 
 #include <algorithm>
-
+#include <set>
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -49,7 +50,94 @@ bool ice( BiomeE b )
     return biomeDef( b ).m_piste;
 }
 
+/**
+ * @brief How full the way through one place is, as the bake of whole stages really placed it (three seeds): what stands
+ *        within 25 and 60 m a kilometre and the longest stretch with nothing within 60 m. Groups of roaming animals
+ *        count as one thing each, and things of one side less than 6 m apart count once.
+ * @param[in] models  the prop prototypes
+ * @param[in] id      the place
+ * @param[out] near   things within 25 m a kilometre
+ * @param[out] seen   things within 60 m a kilometre
+ * @param[out] gap    the longest stretch without one (m)
+ */
+void wayCount( const Models &models, const char *id, double &near, double &seen, double &gap )
+{
+    World world;
+    world.init( &models );
+    int    close = 0, within = 0;
+    double metres = 0.0;
+    gap = 0.0;
+    for ( uint64_t seed = 1; seed <= 3; ++seed )
+    {
+        TrackParams params;
+        params.m_biome = biomeId( id );
+        Track        track( seed, params );
+        const double length = static_cast<double>( track.stageSegments( 0 ) ) * SegmentLength;
+        std::vector<Standing> all;
+        for ( long chunk = 0; static_cast<double>( chunk ) * ChunkLength < length; ++chunk )
+        {
+            BakedChunk c;
+            c.m_index = chunk;
+            world.bake( track, c );
+            all.insert( all.end(), c.m_standing.begin(), c.m_standing.end() );
+        }
+        Roamers roamers;
+        roamers.reset( seed, 0.0 );
+        std::set<long> cells;
+        for ( double s = 0.0; s < length; s += 40.0 )
+        {
+            roamers.update( 0.0f, track, s );
+            for ( const RoamGroup &g : roamers.m_groups )
+            {
+                if ( !cells.insert( g.m_cell ).second ) continue;
+                const Roamer &a = g.m_animals.front();
+                const Segment &seg = track.segment( static_cast<long>( a.m_s / SegmentLength ) );
+                all.push_back( { a.m_s, std::abs( a.m_x ) - seg.m_halfWidth - RumbleWidth - ShoulderWidth, 1.0f, g.m_side, -1 } );
+            }
+        }
+        std::sort( all.begin(), all.end(), []( const Standing &a, const Standing &b ) { return a.m_s < b.m_s; } );
+        double last = 0.0, lastClose[2] = { -100.0, -100.0 }, lastSeen[2] = { -100.0, -100.0 };
+        for ( const Standing &t : all )
+        {
+            if ( t.m_s < 0.0 || t.m_s >= length || t.m_high < 0.5f || t.m_out > 60.0f ) continue;
+            const int k = t.m_side < 0 ? 0 : 1;
+            if ( t.m_s - lastSeen[k] >= 6.0 ) ++within, lastSeen[k] = t.m_s;
+            if ( t.m_out <= 25.0f && t.m_s - lastClose[k] >= 6.0 ) ++close, lastClose[k] = t.m_s;
+            gap = std::max( gap, t.m_s - last );
+            last = t.m_s;
+        }
+        gap = std::max( gap, length - last );
+        metres += length;
+    }
+    near = close * 1000.0 / metres;
+    seen = within * 1000.0 / metres;
+}
+
 }   // namespace
+
+void wayTests( void ( *check )( bool, const char * ) )
+{
+    static const char *const Ice[] = { "KING_GEORGE_ISLAND", "DECEPTION_ISLAND", "ANTARCTIC_PENINSULA",
+                                       "EKSTROM_ICE_SHELF", "QUEEN_MAUD_LAND", "POLAR_PLATEAU", "DRY_VALLEYS",
+                                       "ROSS_ISLAND", "SOUTH_POLE" };
+    Models models;
+    models.buildPropModels();
+    bool many = true, close = true, unbroken = true;
+    std::printf( "Antarctica as baked: place, a km within 25 m, within 60 m, longest gap (m)\n" );
+    for ( const char *id : Ice )
+    {
+        double near = 0.0, seen = 0.0, gap = 0.0;
+        wayCount( models, id, near, seen, gap );
+        const bool far = std::string( id ) == "POLAR_PLATEAU" || std::string( id ) == "SOUTH_POLE";
+        std::printf( "  %-20s %5.1f %5.1f %5.0f\n", id, near, seen, gap );
+        many = many && seen >= ( far ? 4.0 : 5.0 );
+        close = close && near >= ( far ? 2.0 : 2.5 );
+        unbroken = unbroken && gap <= ( far ? 550.0 : 450.0 );
+    }
+    check( many, "enough things a kilometre beside every track of Antarctica" );
+    check( close, "and enough of them close by" );
+    check( unbroken, "no stretch of a track without one for long" );
+}
 
 void sledTests( void ( *check )( bool, const char * ) )
 {
@@ -175,58 +263,5 @@ void sledTests( void ( *check )( bool, const char * ) )
         check( there && again, "the tour sails there and flies back" );
         check( !south.fork( 0 ).m_exists && !back.fork( 0 ).m_exists, "no fork leads past the ferry or the plane" );
     }
-    {   // The way is never empty: on a stage of each place a landmark or a scattered thing within 60 m every few hundred
-        // metres (where the rules put them: the spots and the chances as World.cpp draws them, without the ground's say).
-        bool many = true, close = true;
-        std::printf( "Antarctica, things within 60 m of the track: place, per kilometre, longest gap (m)\n" );
-        for ( const char *id : Ice )
-        {
-            TrackParams params;
-            params.m_biome = biomeId( id );
-            Track track( 3, params );
-            const BiomeDef &d = biomeDef( place( id ) );
-            const long      segments = track.stageSegments( 0 );
-            std::vector<long> at;
-            std::string       spots;   // where the colonies, the lines and the finale stand, for pictures
-            for ( size_t r = 0; r < d.m_props.size(); ++r )
-            {
-                const PropRule &pr = d.m_props[r];
-                if ( pr.m_kind != PropKindE::LANDMARK ) continue;
-                if ( pr.m_perStage > 0 )
-                {
-                    for ( int k = 0; k < pr.m_perStage; ++k )
-                    {
-                        bool       right = false;
-                        const long j = propSpot( track, pr, r, k, 0, 3, right );
-                        if ( pr.m_nearest <= 60.0f ) at.push_back( j );
-                        const std::string what = landmarkName( pr.m_variant );
-                        if ( k == 0 && ( pr.m_goal > 0.0f || what.find( "_COL_" ) != std::string::npos || what.find( "_FILE_" ) != std::string::npos ||
-                                         what.find( "NEUMAYER" ) != std::string::npos ) )
-                            spots += " " + what + " " + std::to_string( j * static_cast<long>( SegmentLength ) ) + ( right ? "R" : "L" );
-                    }
-                    continue;
-                }
-                for ( long j = 0; j < segments; ++j )
-                    for ( uint64_t sideKey : { 0x1111ull, 0x2222ull } )
-                    {
-                        const uint64_t key = 3 ^ ( sideKey * 31 + r * 7919 );
-                        if ( hashFloat( key, static_cast<uint64_t>( j ) ) >= pr.m_chance ) continue;
-                        const float out = pr.m_nearest + ( pr.m_farthest - pr.m_nearest ) * hashFloat( key + 1, static_cast<uint64_t>( j ) );
-                        if ( out <= 60.0f ) at.push_back( j );
-                    }
-            }
-            // (A spot counts once, however many shapes of a rule's list share it.)
-            std::sort( at.begin(), at.end() );
-            long gap = 0, last = 0;
-            for ( long j : at ) gap = std::max( gap, j - last ), last = j;
-            gap = std::max( gap, segments - last );
-            const double km = static_cast<double>( segments ) * SegmentLength / 1000.0, per = static_cast<double>( at.size() ) / km;
-            const double widest = static_cast<double>( gap ) * SegmentLength;
-            std::printf( "  %-20s %5.1f %6.0f   (%.1f km)%s\n", id, per, widest, km, spots.c_str() );
-            many = many && per >= 3.0;
-            close = close && widest <= ( std::string( id ) == "POLAR_PLATEAU" ? 900.0 : 600.0 );
-        }
-        check( many, "at least three things a kilometre beside every track of Antarctica" );
-        check( close, "no stretch of a track without one for long" );
-    }
+    wayTests( check );
 }

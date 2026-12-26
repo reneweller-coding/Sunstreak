@@ -2930,6 +2930,39 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float h[4] = { ra.m_height[s][k], ra.m_height[s][k + 1], rb.m_height[s][k + 1],
                                      rb.m_height[s][k] };
                 const float mid = ( LandOffsets[k] + LandOffsets[k + 1] ) * 0.5f;
+                if ( here.m_piste && here.m_pisteKind == PisteE::MIXED )
+                {
+                    // Snow and stone in patches, not one tone to a strip of the land: the tone at every corner of a
+                    // finer mesh, from a noise over the world.
+                    const Vector3 corner[4] = { at( A, la0, h[0] ), at( A, la1, h[1] ), at( B, lb1, h[2] ), at( B, lb0, h[3] ) };
+                    const float   wide = std::abs( la1 - la0 ), far = std::abs( ( la0 + la1 ) * 0.5f );
+                    const int     across = std::clamp( static_cast<int>( std::ceil( wide / ( far < 70.0f ? 3.0f : 7.0f ) ) ), 1, 8 ),
+                              rows = far < 70.0f ? 2 : 1;
+                    const float steep = std::abs( h[1] - h[0] ) / std::max( 1.0f, wide );
+                    for ( int ia = 0; ia < across; ++ia )
+                        for ( int ib = 0; ib < rows; ++ib )
+                        {
+                            Vector3 p[4];
+                            Color   tone[4];
+                            Mat     mats[4];
+                            for ( int q = 0; q < 4; ++q )
+                            {
+                                const float fu = static_cast<float>( ia + ( q == 1 || q == 2 ) ) / static_cast<float>( across ),
+                                            fv = static_cast<float>( ib + ( q >= 2 ) ) / static_cast<float>( rows );
+                                p[q] = Vector3Lerp( Vector3Lerp( corner[0], corner[1], fu ), Vector3Lerp( corner[3], corner[2], fu ), fv );
+                                const float out = std::abs( lerpf( lerpf( la0, la1, fu ), lerpf( lb0, lb1, fu ), fv ) ),
+                                            rise = lerpf( lerpf( h[0], h[1], fu ), lerpf( h[3], h[2], fu ), fv );
+                                const float snowy = 0.55f * ( 1.0f - smoothstepf( A.m_edge + 1.0f, A.m_edge + 9.0f, out ) ) -
+                                                    clampf( 0.07f * rise, -0.25f, 0.3f ) - 0.6f * steep +
+                                                    0.12f * smoothstepf( 70.0f, 200.0f, out );
+                                tone[q] = pisteMixedTone( sf.m_groundA, seed, c.m_origin.m_x + static_cast<double>( p[q].x ),
+                                                          c.m_origin.m_z + static_cast<double>( p[q].z ), snowy );
+                                mats[q] = Mat{ GroundMat.m_emissive, sf.m_groundGloss };
+                            }
+                            ground.quadV( p, tone, mats );
+                        }
+                    continue;
+                }
                 const Color stripe = band ? sf.m_groundA : sf.m_groundB;
                 const float patch =
                     hashFloat( seed + static_cast<uint64_t>( k * 2 + ( side > 0 ) ), static_cast<uint64_t>( j / 3 ) );
@@ -3578,6 +3611,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             PisteSite site;
             site.m_j = j;
             site.m_seed = seed;
+            site.m_place = static_cast<int>( bridgeBiomeId( seg ) );
             site.m_kind = here.m_pisteKind;
             site.m_hwA = A.m_hw;
             site.m_hwB = B.m_hw;
@@ -3592,6 +3626,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             site.m_ground = [&]( float along, float l, float lift ) { return onGround( j, 0.0f, l, along, lift ); };
             site.m_solid = [&]( float along, float l, float radius )
             { c.m_colliders.push_back( { static_cast<double>( j ) * SegmentLength + along, l, radius } ); };
+            site.m_seen = [&]( float along, float l, float high )
+            {
+                c.m_standing.push_back( { static_cast<double>( j ) * SegmentLength + along, std::abs( l ) - A.m_edge, high,
+                                          l < 0.0f ? -1 : 1, -1 } );
+            };
             site.m_floor = &ground;
             site.m_props = &props;
             bakePiste( site );
@@ -5639,6 +5678,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                           : kind == PropKindE::HEDGE   ? full
                                                                        : models.propRound( model, variant );
                 const size_t       n0 = scenery.vertexCount(), f0 = sceneryFar.vertexCount();
+                if ( rule.m_piste && near.triangleCount() )
+                    c.m_standing.push_back( { ps, d, ext.y, side < 0.0f ? -1 : 1, kind == KindT::LANDMARK ? static_cast<long>( variant ) : -1 } );
                 if ( near.triangleCount() )
                     scenery.append( near, pos, yaw, scale, bright, keyed ? keys : nullptr, &look, pick );
                 // What weather, age and traffic have left on a house's walls (data/upkeep.txt); landmarks stay as built.

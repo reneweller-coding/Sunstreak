@@ -1346,6 +1346,11 @@ int main( int argc, char **argv )
     using namespace sunstreak;
     if ( argc == 2 && std::strcmp( argv[1], "--memory" ) == 0 ) return printMemory();
     if ( argc == 2 && std::strcmp( argv[1], "--hashes" ) == 0 ) return printBakeHashes();
+    if ( argc == 2 && std::strcmp( argv[1], "--way" ) == 0 )
+    {
+        wayTests( check );
+        return g_failures;
+    }
     if ( argc == 2 && std::strcmp( argv[1], "--split" ) == 0 )
     {
         splitTests( check );

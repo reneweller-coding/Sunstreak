@@ -38,8 +38,8 @@ place KING_GEORGE_ISLAND | KING GEORGE ISLAND | ANTARCTICA | OVERCAST | SOUTH SH
     once 3
     landmark AN_KG_ELEPHANTSEALS 14 24 1.35
     once 3
-    roam a_gentoo 3 8 12 36 walk 2
-    roam a_chinstrap 3 6 14 40 walk 1
+    roam a_gentoo 3 8 8 20 walk 2
+    roam a_chinstrap 3 6 8 20 walk 1
     # by the way (generated)
     landmark AN_N_COL_CHINSTRAP_A 13 24 
     once 5
@@ -115,7 +115,7 @@ place DECEPTION_ISLAND | DECEPTION ISLAND | ANTARCTICA | OVERCAST | SOUTH SHETLA
     once 4
     landmark AN_KG_ELEPHANTSEALS 14 26 1.35
     once 2
-    roam a_chinstrap 3 8 12 36 walk 1
+    roam a_chinstrap 3 8 8 20 walk 1
     # by the way (generated)
     landmark AN_N_COL_CHINSTRAP_A 13 24 
     once 5
@@ -195,7 +195,7 @@ place ANTARCTIC_PENINSULA | ANTARCTIC PENINSULA | ANTARCTICA | ARCTIC | GRAHAM L
     landmark AN_AP_GENTOOS 14 22
     once 5
     scatter AN_AP_GENTOOS 0.006 24 40
-    roam a_gentoo 3 9 10 34 walk 1
+    roam a_gentoo 3 9 8 20 walk 1
     # by the way (generated)
     landmark AN_N_COL_GENTOO_A 13 24 
     once 5
@@ -244,7 +244,7 @@ place EKSTROM_ICE_SHELF | EKSTROM ICE SHELF | ANTARCTICA | ARCTIC | QUEEN MAUD L
     landmark AN_E_EMPERORS 14 26
     once 3
     landmark AN_E_EMPERORS 34 60
-    roam emperor 3 8 14 60 walk 1
+    roam emperor 3 8 8 20 walk 1
     landmark AN_E_CARGO 30 60
     # by the way (generated)
     landmark AN_N_COL_EMPEROR_A 13 24 
@@ -444,7 +444,7 @@ place ROSS_ISLAND | ROSS ISLAND | ANTARCTICA | ARCTIC | ROSS SEA
     landmark AN_WEDDELL_SEALS 10 18
     once 3
     scatter AN_ADELIES 0.028 10 30 1 1.25
-    roam adelieross 4 8 8 24 walk 1
+    roam adelieross 4 8 8 20 walk 1
     scatter AN_WEDDELL_SEALS 0.003 14 50 0.9 1.1
     scatter AN_PRESSURE_RIDGE 0.012 16 90 0.8 1.4
     scatter AN_FUEL_TANKS 0.002 18 60 1 1

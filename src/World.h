@@ -130,6 +130,16 @@ struct Chunk
     std::vector<PlayPatch> m_games;         ///< the patches where games are played (Games.h)
 };
 
+/** @brief Something that really stands beside a track of snow (the tests count how empty the way is). */
+struct Standing
+{
+    double   m_s = 0.0;       ///< along the road
+    float    m_out = 0.0f;    ///< metres from the shoulder's outer edge to its origin
+    float    m_high = 0.0f;   ///< how high it is
+    int      m_side = 1;      ///< -1 left, 1 right
+    long     m_what = -1;     ///< which landmark (Models), or -1 for a small thing of the track itself
+};
+
 /** @brief A chunk's triangles before they reach the GPU. */
 struct BakedChunk
 {
@@ -152,6 +162,7 @@ struct BakedChunk
     std::vector<Zebra>    m_zebras;       ///< the zebra crossings
     std::vector<DogSpot>  m_dogs;         ///< the free dogs of its villages
     std::vector<PlayPatch> m_games;       ///< the patches where games are played
+    std::vector<Standing>  m_standing;    ///< what stands beside a track of snow
     Bounds                m_bounds;         ///< round all of its meshes, relative to the origin
     float                 m_ms = 0.0f;    ///< how long the baking took
 };

@@ -16,7 +16,7 @@ namespace sunstreak
 {
 
 constexpr int PisteFlagEvery = 10;   ///< segments between two pairs of flags (50 m)
-constexpr int PisteItemEvery = 70;   ///< segments of road with one small thing beside it (350 m)
+constexpr int PisteItemEvery = 9;    ///< segments of road with one thing beside it (45 m)
 
 /**
  * @brief Tyre grip on a track (1 dry asphalt): packed snow holds a little better than snow lying on asphalt.
@@ -49,11 +49,23 @@ void pisteSurface( Surface &s, PisteE kind );
  */
 Color pisteLandTone( Color c, PisteE kind, uint64_t seed, long j, int band );
 
+/**
+ * @brief The colour of one corner of the land on the islands, where snow and stone lie in patches of 4 to 12 m.
+ * @param[in] stone  the bare ground's colour
+ * @param[in] seed   the run's seed
+ * @param[in] x      the corner's place in the world (m), east
+ * @param[in] z      and south
+ * @param[in] snowy  more snow above 0 (hollows, beside the track), more stone below (ridges, slopes)
+ * @return the colour
+ */
+Color pisteMixedTone( Color stone, uint64_t seed, double x, double z, float snowy );
+
 /** @brief One segment of a track to be built. */
 struct PisteSite
 {
     long     m_j = 0;               ///< the segment
     uint64_t m_seed = 0;            ///< the run's seed
+    int      m_place = 0;           ///< the place's number: each has its own order of things
     PisteE   m_kind = PisteE::SNOW; ///< what it lies on
     float    m_hwA = 4.0f;          ///< half the road's width at its start
     float    m_hwB = 4.0f;          ///< and at its end
@@ -65,6 +77,7 @@ struct PisteSite
     std::function<Vector3( float t, float l, float h )> m_road;               ///< a point on the road's plane
     std::function<Vector3( float along, float l, float lift )> m_ground;      ///< a point on the land, along from the start
     std::function<void( float along, float l, float radius )> m_solid;        ///< something to run into
+    std::function<void( float along, float l, float high )> m_seen;           ///< says that a thing stands there
     MeshBuilder *m_floor = nullptr; ///< what lies flat
     MeshBuilder *m_props = nullptr; ///< what stands
 };
