@@ -397,7 +397,7 @@ SIBERIA | Birch and pine forest, bogs and great rivers stretch on for days of dr
 TOMSK | Old log houses wear window frames carved as finely as lace.
 TUVA | Throat singers here can sound two or more notes at once.
 DON_STEPPE | Cossack villages sit among wheat and sunflower fields along the slow Don.
-KRASNODAR | An openwork water tower of crossed steel rods, an early design of its kind, stands in the centre.
+KRASNODAR | An openwork water tower of crossed steel rods, designed by Vladimir Shukhov, stands in the centre.
 KUBAN | Rich black soil and long summers yield wheat, sunflowers and even rice.
 ROSTOV_ON_DON | Cooks here are proud of fish soup made from the river's catch.
 SOCHI | Palms grow by the sea while ski slopes hold snow in the mountains behind.
@@ -449,7 +449,7 @@ ALHAMBRA | Water trickles through courtyards under ceilings carved like honeycom
 ANDALUSIA | White villages sit on hillsides above an ocean of olive trees.
 COSTA_DEL_SOL | Sardines skewered on canes are roasted beside driftwood fires on the beach.
 DONANA | Marshes and dunes shelter flamingos, migrating birds and the Iberian lynx.
-MALAGA | Jasmine flowers are tied by hand into little bunches and sold on summer evenings.
+MALAGA | Jasmine buds are set by hand on dry stalks into little posies and sold on summer evenings.
 SEVILLE | Streets lined with bitter orange trees smell of blossom in spring.
 ARAGON | Tall red towers of pebbly rock rise above the village, and griffon vultures nest there.
 MAESTRAZGO | Walled stone villages perch on crags, and black truffles grow beneath the oaks.

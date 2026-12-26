@@ -1,0 +1,561 @@
+# Der Reiseführer: ein Satz zu jedem Ort in Europa, Russland, dem Kaukasus und Zentralasien (PLACE | SATZ, siehe data/README.txt).
+# ALBANIEN
+ALBANIAN_RIVIERA | Oliventerrassen und alte Steindörfer liegen hoch über den Kiesbuchten des Ionischen Meeres.
+THETH | Zwischen Wiesen und hohen Gipfeln steht eine steinerne Kirche mit steilem Schindeldach aus Holz.
+TIRANA | Viele Wohnblocks im Zentrum tragen leuchtende Anstriche und kühne Muster.
+# ANDORRA
+ANDORRA | Amtssprache dieses kleinen Landes hoch in den Pyrenäen ist Katalanisch.
+MADRIU | Keine Straße führt in dieses Tal; Hirtenhütten und Trockenmauern säumen noch immer seine alten Pfade.
+# ARMENIEN
+ARARAT | Unter einem schneebedeckten Vulkan jenseits der Grenze reifen Aprikosen und Trauben.
+DILIJAN | Waldige Hügel, Mineralwasser und alte Klöster machten den Ort zum Lieblingsrefugium vieler Künstler.
+YEREVAN | Große Teile der Stadt sind aus Vulkantuff in warmen Rosa- und Orangetönen gebaut.
+SYUNIK | Eine lange Seilbahn schwebt über eine tiefe Schlucht hinüber zum Kloster Tatew.
+# ÖSTERREICH
+GROSSGLOCKNER | Die Hochalpenstraße windet sich in Kehren an Murmeltieren vorbei zum Blick auf einen langen Gletscher.
+SALZKAMMERGUT | Jahrhundertelang brachte das Salz aus diesen Bergen den Orten an den Seen Wohlstand.
+VIENNA | Im Kaffeehaus darf man stundenlang bei einer einzigen Tasse und der Zeitung sitzen.
+WINTER_VILLAGE | Im Advent entstehen in vielen Küchen Vanillekipferl und anderes kleines Weihnachtsgebäck.
+WACHAU | Marillengärten und Weinterrassen säumen diese Schleife der Donau.
+STYRIA | Dunkelgrünes Öl aus gerösteten Kürbiskernen gehört hier an den Salat.
+BURGENLAND | In den Dörfern rund um einen sehr flachen Steppensee nisten Weißstörche auf den Schornsteinen.
+TYROL | Die Bauernhäuser tragen breite Dächer und hölzerne Balkone voller roter Geranien.
+# ASERBAIDSCHAN
+BAKU | Drei Türme in Flammenform leuchten nachts über der ummauerten Altstadt.
+CASPIAN | Das Meer neben dieser Straße ist eigentlich der größte See der Erde und leicht salzig.
+LANKARAN | Im warmen, feuchten Tiefland unter dem Talyschgebirge gedeihen Tee, Reis und Zitronen.
+SHEKI | Der Khanpalast hat Fenster aus buntem Glas in hölzernem Gitterwerk, ganz ohne Nägel gefügt.
+# BELARUS
+BELOVEZHSKAYA | Wisente streifen zwischen uralten Eichen durch einen der letzten alten Tieflandwälder.
+MINSK | Breite Prachtstraßen und helle, mächtige Fassaden geben dem Zentrum ein seltsam einheitliches Gesicht.
+POLESIE | Im Frühling tritt der Pripjat so weit über die Ufer, dass manche Dorfbewohner im Boot unterwegs sind.
+BRASLAV_LAKES | Eine Kette klarer Seen mit bewaldeten Inseln haben die Gletscher der Eiszeit hier hinterlassen.
+# BELGIEN
+BRUSSELS | Ein kleiner bronzener Junge an einem Brunnen besitzt Hunderte von Kostümen.
+FLANDERS | Radsportler lieben hier die kurzen, steilen Kopfsteinpflasterhügel, die jedes Bein bestrafen.
+HIGH_FENS | Holzstege queren Hochmoore auf einem windigen Plateau, wo der Torf über Jahrtausende wuchs.
+ANTWERP | Nur ein paar Schritte vom Bahnhof werden Diamanten geschliffen und gehandelt.
+ARDENNES | Schieferdächer, tiefe Wälder und gewundene Flüsse prägen diese alten, abgetragenen Berge.
+# BOSNIEN
+MOSTAR | Von der steinernen Bogenbrücke springen Mutige hinab in die kalte, grüne Neretva.
+SARAJEVO | Der Kaffee kommt im kleinen Kupferkännchen, dazu ein Stück Zucker.
+SUTJESKA | In diesen Bergen verbirgt sich mit Perućica einer der seltenen Urwälder Europas.
+HERZEGOVINA | Auf dem heißen, steinigen Kalkboden gedeihen Feigen, Granatäpfel und Weintrauben.
+KRAJINA | Die smaragdgrüne Una stürzt über niedrige Travertinstufen, die der Fluss selbst aufbaut.
+# BULGARIEN
+RILA | Hoch im Gebirge liegen sieben Gletscherseen wie Stufen übereinander.
+ROSE_VALLEY | Die Rosen werden im Morgengrauen gepflückt, ehe die Sonne ihnen das kostbare Öl entzieht.
+SOFIA | Mitten in der Stadt fließt heißes Mineralwasser aus öffentlichen Brunnen.
+DOBRUJA | Auf der weiten, windigen Hochebene reichen die Weizenfelder bis an die Steilküste.
+RHODOPE | Durch diese Waldberge klingen Hirtenlieder und ein großer Dudelsack aus Ziegenfell.
+# KROATIEN
+DALMATIA | Lange, schmale Inseln liegen in Reihen vor einer Küste aus weißem Kalk.
+PLITVICE | Moos und Kalk im Wasser bauen die Dämme zwischen den türkisfarbenen Seen immer weiter.
+ZAGREB | In der Oberstadt ziehen noch jeden Abend Laternenanzünder los und entfachen die Gaslampen.
+ISTRIA | In den feuchten Wäldern unterhalb der Bergstädtchen erschnüffeln Hunde Trüffel.
+SLAVONIA | Die Eiche aus diesen Wäldern ist als Holz für Weinfässer hoch geschätzt.
+# ZYPERN
+CYPRUS | In den Kiefernbergen verstecken sich kleine ausgemalte Kirchen mit steilen Holzdächern.
+NICOSIA | Alte Mauern in Form eines elfzackigen Sterns umschließen das Herz der Stadt.
+AKAMAS | An stillen Stränden dieser wilden Halbinsel legen Meeresschildkröten ihre Eier ab.
+# TSCHECHIEN
+BOHEMIA | Hopfen an hohen Drahtgerüsten versorgt die Brauereien, und Glasschleifer veredeln Kristall.
+PRAGUE | Zur vollen Stunde ziehen an der astronomischen Uhr kleine Apostel an den Fenstern vorbei.
+SUMAVA | Moore und Fichtenwälder speisen die Quellen der Moldau.
+MORAVIA | Am Dorfrand sind Weinkeller mit bemalten Türen in die Hänge gegraben.
+KRKONOSE | Der Berggeist Rübezahl soll über diese Gipfel und ihr Wetter wachen.
+# DÄNEMARK
+COPENHAGEN | Fahrräder füllen die Straßen, und viele fahren bei jedem Wetter damit zur Arbeit.
+JUTLAND | Als Windschutz gepflanzte Hecken durchziehen das flache Ackerland der Halbinsel.
+THY | Vor einem Fischerdorf mit dem Spitznamen Cold Hawaii reiten Surfer die kalten Wellen der Nordsee.
+BORNHOLM | Auf der Felseninsel wird Hering in Häusern mit hohen weißen Schornsteinen heiß geräuchert.
+SKAGEN | Maler kamen wegen des Lichts an die Spitze, wo zwei Meere mit ihren Wellen aufeinanderprallen.
+# ENGLAND
+NOTTINGHAM | Unter der Stadt wurden Hunderte Höhlen von Hand in den weichen Sandstein geschlagen.
+PEAK_DISTRICT | Die Dörfer schmücken ihre Brunnen mit Bildern aus Blütenblättern, in Lehm gedrückt.
+NORFOLK_BROADS | Die flachen Seen begannen als mittelalterliche Torfstiche, die sich später mit Wasser füllten.
+LONDON | Wer hier Taxi fahren will, muss erst ein Gewirr aus Tausenden Straßen auswendig kennen.
+HADRIANS_WALL | Lange Abschnitte des römischen Grenzwalls reiten noch heute über die Felsgrate im Norden.
+NEWCASTLE | Der Bogen der Tyne Bridge ist nur eine von mehreren Brücken, die sich hier dicht drängen.
+LAKE_DISTRICT | Robuste Herdwick-Schafe kennen ihr Stück Bergweide und bleiben auch ohne Zaun dort.
+LIVERPOOL | Zwei sagenhafte Liver Birds thronen auf den Uhrtürmen über der alten Uferfront.
+MANCHESTER | In den Baumwollfabriken aus rotem Backstein am Kanal wird heute gewohnt und gearbeitet.
+CLIFFS | Der weiße Fels besteht großenteils aus winzigen Kalkplättchen von Plankton eines Urmeeres.
+SOUTHAMPTON | Eine doppelte Flut beschert dem Hafen lange Hochwasserzeiten für große Schiffe.
+BRISTOL | Heißluftballons treiben über die Stadt und ihre hohe Hängebrücke.
+CORNWALL | Die Pasty mit gekräuseltem Rand war einst das ganze Mittagessen eines Bergmanns auf die Hand.
+COTSWOLDS | Honigfarbener Kalkstein diente für Cottages, Scheunen und Feldmauern gleichermaßen.
+STONEHENGE | Zur Sommersonnenwende geht die Sonne in einer Linie mit dem großen Steinkreis auf.
+BIRMINGHAM | Kanäle durchziehen die Stadt, und im alten Juwelierviertel wird noch immer Schmuck gefertigt.
+IRONBRIDGE | Eine gusseiserne Bogenbrücke überspannt den Severn, verzapft fast wie ein Werk vom Zimmermann.
+LEEDS | Verzierte Einkaufspassagen und eine riesige Markthalle erinnern an den Woll- und Tuchhandel.
+SHEFFIELD | Der Name der Stadt prangt auf edlem Besteck, geboren aus Stahl und schnellen Bächen.
+YORKSHIRE_DALES | Steinscheunen sprenkeln die Wiesen, und zerklüftete Kalkplatten überziehen die Kuppen.
+# ESTLAND
+LAHEMAA | Am Ufer und tief im Kiefernwald liegen riesige Findlinge, die das Eis zurückließ.
+TALLINN | Rote Dächer und Wehrtürme drängen sich in der mittelalterlichen Altstadt über der Ostsee.
+SAAREMAA | Windmühlen, Wacholderwiesen und kräftiges dunkles Brot sind auf dieser Insel zu Hause.
+# FINNLAND
+KAINUU | Lange, schmale Boote schossen einst durch die Stromschnellen und brachten Holzteer an die Küste.
+AURORA | Rentiere grasen auf den kahlen Fjälls, und in klaren Winternächten leuchtet der Himmel grün.
+NORTH_KARELIA | Die Karelische Pirogge, Milchreis in dünner Roggenkruste, wird mit Eierbutter gekrönt.
+OULANKA | Der lange Wanderweg namens Bärenrunde führt auf Hängebrücken über Stromschnellen.
+TURKU_ARCHIPELAGO | Tausende Inseln, zusammengehalten von Brücken und Straßenfähren.
+FINNISH_LAKELAND | Nach der holzbefeuerten Sauna am Ufer geht es mit einem Sprung direkt in den See.
+HELSINKI | Eine Kirche wurde hier mitten in den Fels gesprengt und mit Kupfer überdacht.
+OSTROBOTHNIA | Noch immer hebt sich das Land aus dem Meer und macht aus Untiefen langsam neue Felder.
+# FRANKREICH
+LAVENDER | Im Sommer wird Lavendel destilliert, und sein Duft zieht von den Brennereien über die Felder.
+ALPE_D_HUEZ | Die nummerierten Kehren tragen die Namen der Etappensieger der Tour de France.
+CHAMONIX | Eine kleine rote Zahnradbahn klettert von der Stadt hinauf zu einem mächtigen Strom aus Eis.
+ECRINS | Steinadler kreisen über spitzen Gipfeln, tiefen Tälern und kleinen Hängegletschern.
+LYON | Verborgene Durchgänge führen durch alte Häuser, einst praktisch für die Seidenweber mit ihren Stoffen.
+BURGUNDY | Jede der kleinen, von Steinmauern umfassten Weinbergparzellen hat ihren eigenen Namen.
+BRITTANY | Buchweizengalettes und Cidre: ein typisches Abendessen im Land mit eigener keltischer Sprache.
+LOIRE_VALLEY | Die Schlösser entstanden aus hellem, weichem Tuffstein; in den alten Brüchen wachsen heute Pilze.
+CORSICA | Aus den Bergwäldern kommt Kastanienmehl für Kuchen, Brot und Brei.
+ALSACE | Bunte Fachwerkhäuser säumen eine Straße, die sich durch die Weinberge schlängelt.
+CHAMPAGNE | In kilometerlangen Kreidekellern ruhen die Flaschen, während die Perlen entstehen.
+LILLE | An einem Septemberwochenende wird die ganze Stadt zum Riesenflohmarkt, gestärkt mit Muscheln.
+OPAL_COAST | An klaren Tagen sieht man von den Landspitzen aus Englands weiße Klippen über dem Wasser.
+PARIS | Grüne Bücherkästen der Bouquinisten reihen sich auf den Mauern entlang der Seine.
+MONT_SAINT_MICHEL | Gewaltige Gezeiten fluten das flache Watt und machen den Klosterberg zur Insel.
+NORMANDY | Unter Apfelbäumen grasen Kühe und bescheren der Region Sahne und Cidre zugleich.
+BORDEAUX | Canelés, kleine Kuchen mit dunkler Karamellkruste, backt man in geriffelten Kupferförmchen.
+DUNE_OF_PILAT | Ein Berg aus Sand kriecht langsam landeinwärts und verschluckt den Kiefernwald dahinter.
+PERIGORD | Nussbäume und schwarze Trüffel teilen sich dieses Land der in der Eiszeit bemalten Höhlen.
+CARCASSONNE | Doppelte Mauern und Dutzende Türme mit Spitzdächern umringen die alte Stadt auf dem Hügel.
+PONT_DU_GARD | Auf drei Etagen römischer Bögen floss hier einst Wasser in Richtung der Stadt Nîmes.
+TOULOUSE | Rosa Backstein gab der Stadt ihren Beinamen, und Veilchen sind ihre süße Spezialität.
+CAMARGUE | Weiße Pferde und schwarze Stiere leben in Salzwiesen, wo Flamingos nach Nahrung suchen.
+COL_DE_TURINI | Seit Langem jagen Rallyewagen durch diese engen Kehren, oft in tiefer Nacht.
+COTE_D_AZUR | In den Hügeln über dem Meer zieht Grasse Jasmin und Rosen für Parfüm.
+MARSEILLE | Die Bouillabaisse begann als Eintopf der Fischer aus dem Fang, der sich nicht verkaufen ließ.
+VERDON | Grünblau schimmert der Fluss in der Schlucht, und über den Felswänden segeln Geier.
+# GEORGIEN
+CAUCASUS | In diesen Tälern spricht man viele Sprachen, manche nur in wenigen Dörfern.
+TBILISI | In der Altstadt wölben sich Ziegelkuppeln über warmen Schwefelbädern.
+ADJARA | Alte steinerne Bogenbrücken überspannen die Bäche, und im Tal keltern Familien ihren Wein.
+SVANETI | Unter weißen Gipfeln stehen hohe mittelalterliche Steintürme neben den Wohnhäusern.
+KAKHETI | Der Wein gärt in riesigen Tonkrügen, die bis zum Hals in der Erde stecken.
+# DEUTSCHLAND
+AUTOBAHN | Auf langen Abschnitten gilt kein generelles Tempolimit, nur eine Richtgeschwindigkeit.
+BLACK_FOREST | Hier schnitzten Bauernfamilien in langen Wintern Kuckucksuhren.
+MANNHEIM | Die Innenstadt ist ein Raster, in dem Adressen Buchstaben und Zahlen statt Straßennamen tragen.
+NECKAR_VALLEY | Von bewaldeten Hängen schauen Burgen auf die Lastkähne in den Schleusen hinab.
+STUTTGART | Hunderte öffentliche Treppen, die Stäffele, erklimmen die Weinhänge rings um die Stadt.
+SWABIAN_ALB | Höhlen in diesem Kalkgebirge bargen einige der ältesten je gefundenen Schnitzfiguren.
+BAVARIA | Brezn, Weißwurst und süßer Senf sind ein traditionelles zweites Frühstück.
+BERCHTESGADEN | Seit Jahrhunderten wird hier Salz abgebaut; Gäste fahren im Bergmannsgewand ein.
+MUNICH | Am Rand eines Parks reiten Surfer auf einer stehenden Welle in einem Bach.
+NUREMBERG | Seit Jahrhunderten backt man hier Lebkuchen mit Honig und Gewürzen.
+ROMANTIC_ROAD | Die Route reiht ummauerte Städtchen auf und endet nahe dem Märchenschloss eines Königs.
+BERLIN | An vielen Fußgängerampeln läuft ein kleines Männchen mit breitem Hut.
+SPREEWALD | Auf manchen dieser Wasserwege kommt die Post im Sommer noch per Kahn.
+BREMEN | Neben dem Rathaus stehen Esel, Hund, Katze und Hahn aus einem alten Märchen.
+HAMBURG | Die Backsteinspeicher stehen auf Holzpfählen an Fleeten, die mit der Tide steigen und fallen.
+FRANKFURT | Apfelwein fließt aus blaugrauen Steinzeugkrügen in gerippte Gläser.
+MEADOW | Streuobstwiesen mit hohen alten Bäumen nähren Bienen, Vögel und die Mostpresse.
+HANNOVER | Ein auf das Pflaster gemalter roter Faden führt zu den Sehenswürdigkeiten der Stadt.
+LUNEBURG_HEATH | Im Spätsommer blüht die Heide violett; weidende Schafe halten sie offen.
+RUGEN | Weiße Kreidefelsen ragen unter alten Buchenwäldern aus der Ostsee.
+AACHEN | Heiße Quellen lockten Karl den Großen her, und Printen backt man hier das ganze Jahr.
+BIELEFELD | Ein beliebter Dauerwitz behauptet, diese Stadt gebe es gar nicht.
+COLOGNE | Das Kölsch kommt in schlanken kleinen Stangen, die der Köbes bringt, bis man Halt sagt.
+ESSEN | Eine frühere Zeche mit riesigem Förderturm ist heute Museum und Zentrum für Design.
+NORDSCHLEIFE | Die lange Schleife windet sich über Hügel und durch Wälder rund um eine alte Burgruine.
+RHINE_VALLEY | Lange Frachtschiffe gleiten an steilen Weinbergen und Burgen über dem engen Tal vorbei.
+SAAR_LOOP | Um einen bewaldeten Rücken zieht der Fluss eine große Schleife, am schönsten vom Baumwipfelpfad.
+DRESDEN | Die dunklen Steine der wiederaufgebauten Frauenkirche stammen vom ursprünglichen Bau.
+LEIPZIG | Bach leitete hier den Knabenchor von St. Thomas, und der Chor singt noch heute.
+SAXON_SWITZERLAND | Aus dem Wald ragen Sandsteintürme, an denen ohne Klemmkeile aus Metall geklettert wird.
+HARZ | Noch immer dampfen Züge auf den Brocken, einen Gipfel voller Hexensagen.
+NORTH_FRISIA | Auf winzigen Halligen stehen die Häuser auf Warften, denn bei Sturm kommt das Meer.
+THURINGIAN_FOREST | Glasbläser aus diesen Bergen fertigten schon früh gläsernen Christbaumschmuck.
+# GRIECHENLAND
+ATHENS | An denselben Hängen leben alte Ölbäume, Marmortempel und Straßenkatzen.
+METEORA | Auf hohen Felssäulen thronen Klöster, die man einst nur über Leitern oder im hochgezogenen Netz erreichte.
+PELOPONNESE | Oliven, Korinthen und Steindörfer füllen eine Halbinsel, die ein schmaler Kanal abtrennt.
+SANTORINI | Die Reben werden flach wie Körbe gewunden, um die Trauben vor dem Inselwind zu schützen.
+THESSALONIKI | Bougatsa, warmes Gebäck mit Creme- oder Käsefüllung, ist ein beliebtes Frühstück.
+VIKOS | Steinerne Bogenbrücken und Dörfer mit Schieferdächern umgeben diese sehr tiefe Kalkschlucht.
+CORFU | Aus kleinen Kumquats, die aus Asien stammen, macht die grüne Insel Likör und Süßes.
+HALKIDIKI | Drei lange Landfinger ragen in die Ägäis, einer davon ist die Heimat von Mönchen.
+CYCLADES | Weiß getünchte Würfelhäuser halten die Sommersonne auf Abstand.
+CRETE | Lyraspieler und flinke Tänzer halten die Dorffeste bis tief in die Nacht lebendig.
+# GRÖNLAND
+ICEBERGS | Der größte Teil eines Eisbergs liegt unter Wasser, darum halten Boote respektvoll Abstand.
+NUUK | Bunt gestrichene Holzhäuser stehen auf blankem Fels zwischen Bergen und Fjord.
+DISKO_BAY | Riesige Eisberge eines schnellen Gletschers treiben langsam an der Stadt vorbei.
+SOUTH_GREENLAND | Schaffarmen sprenkeln grüne Fjordufer, an denen einst die Nordmänner Höfe hatten.
+# UNGARN
+BUDAPEST | Warme Quellen speisen prachtvolle Bäder, in denen manche Gäste im Wasser Schach spielen.
+PUSZTA | Hirten reiten über das weite Grasland, und Ziehbrunnen mit langen Armen ragen am Horizont auf.
+TOKAJ | Von Edelfäule geschrumpfte Trauben ergeben einen berühmten goldenen Süßwein.
+BALATON | Der flache See wird im Sommer rasch warm, und Reben bedecken alte Vulkanhügel.
+# ISLAND
+JOKULSARLON | Blaue Eisblöcke treiben vom Gletscher ins Meer und stranden auf schwarzem Sand.
+REYKJAVIK | Heißes Wasser aus der Erde wärmt die meisten Häuser und die Freibäder.
+RING_ROAD | Eine einzige Straße umrundet die Insel, über Lavafelder, Sanderflächen und schmale Brücken.
+SKAFTAFELL | Ein Wasserfall stürzt über dunkle Basaltsäulen, die an Orgelpfeifen erinnern.
+WESTFJORDS | Steile Tafelberge fallen in die Fjorde ab, und auf hohen Klippen brüten Papageitaucher.
+# IRLAND
+CONNEMARA | Zwischen Mooren, Steinmauern und zähen Ponys wird im Westen noch Irisch gesprochen.
+DUBLIN | Bunt lackierte Haustüren leuchten an den georgianischen Backsteinzeilen.
+KILLARNEY | Alte Eichen- und Eibenwälder umgeben Seen, an denen Pferdekutschen Gäste spazieren fahren.
+RAINBOW | Rasche Schauer und plötzliche Sonne vom Atlantik machen Regenbogen zum alltäglichen Anblick.
+WILD_ATLANTIC | Am Westrand folgen Trockenmauern, Schafe und Klippen aufeinander.
+# ITALIEN
+ABRUZZO | Auf einer kahlen Hochebene unter Felsgipfeln weiden im Sommer große Schafherden.
+AOSTA | Hier reift der Fontina-Käse, und Burgen bewachen die Straße unter gewaltigen Alpengipfeln.
+ALBEROBELLO | Kleine weiße Häuser mit Kegeldächern aus lose geschichtetem Stein drängen sich in der Altstadt.
+BASILICATA | Ganze Wohnungen und Kirchen wurden in den weichen Fels einer Schlucht gehauen.
+CALABRIA | Süße rote Zwiebeln hängen in Zöpfen in einem Städtchen, das auf einer Sandsteinklippe thront.
+AMALFI | Auf Terrassen zwischen Felsen und Meer wachsen riesige Zitronen.
+NAPLES | Die Pizza kommt hier in so heiße Holzöfen, dass sie nach etwa einer Minute fertig ist.
+EMILIA | Unter kilometerlangen Arkaden spaziert man durch die Stadt, ohne den Regen zu spüren.
+FRIULI | Die Bora, ein heftiger kalter Wind, kann über diese Hafenstadt hereinbrechen.
+ROME | Die kleinen Trinkbrunnen an den Straßen laufen den ganzen Tag, und man darf daraus trinken.
+VIA_APPIA | Große, abgefahrene Pflastersteine aus römischer Zeit ziehen sich noch zwischen Pinien dahin.
+CINQUE_TERRE | Fünf Fischerdörfer klammern sich an die Klippen, umgeben von Weinterrassen aus Trockenmauern.
+LAKE_COMO | Alte Villen und Gärten säumen einen tiefen See in Form eines umgedrehten Ypsilons.
+MILAN | Auf dem Domdach spaziert man durch einen Wald aus Marmorspitzen und Statuen.
+STELVIO | Dutzende enge, nummerierte Kehren türmen sich am Berg bis zur Passhöhe.
+MARCHE | Große grüne Oliven, mit Fleisch gefüllt und frittiert, sind hier ein beliebter Imbiss.
+MOLISE | Breite grasige Triften zeigen, wo einst die Schafe zum Überwintern nach Süden zogen.
+PIEDMONT | Neben den Reben wachsen Haselnüsse, und unter den Bäumen verstecken sich weiße Trüffel.
+TURIN | In den alten Cafés werden Kaffee, Schokolade und Sahne in ein kleines Glas geschichtet.
+SARDINIA | Tausende vorgeschichtliche Steintürme, die Nuraghen, sind über die Insel verstreut.
+ETNA | Auf dem dunklen Vulkanboden unter den Kratern gedeihen Reben und Pistazien.
+SICILY | Einst waren die Karren rundum mit bunten Szenen von Rittern und Sagen bemalt.
+DOLOMITES | Die hellen Gipfel entstanden als Riffe in einem warmen Urmeer und glühen abends rosa.
+FLORENCE | Eine große Ziegelkuppel, ohne vollständiges Lehrgerüst errichtet, beherrscht die Stadt.
+PISA | Schon während des Baus begann sich der Glockenturm auf dem weichen Grund zu neigen.
+TUSCANY | Zypressenreihen führen zu Gehöften auf den Kuppen runder Hügel.
+UMBRIA | Blassrosa Stein vom nahen Berg verleiht der Altstadt ihren sanften Schimmer.
+PADUA | Ein riesiger ovaler Platz ist von einem Kanal und einer Schar Statuen umringt.
+VENICE | Gondeln werden absichtlich schief gebaut, damit ein einzelner Ruderer geradeaus fahren kann.
+# KASACHSTAN
+BURABAY | Granitfelsen und Kiefernwälder umgeben klare Seen mitten in der Steppe.
+ALMATY | Die Wildäpfel in den nahen Bergen gehören zu den Ahnen unserer heutigen Äpfel.
+CHARYN | Wind und Wasser haben im Tal der Burgen aus rotem Gestein Türme geformt.
+ASTANA | Ein riesiges durchscheinendes Zelt birgt einen Sandstrand, geschützt vor eisigen Wintern.
+ATYRAU_DELTA | Der Ural fächert sich in Schilfarme auf, durch die Störe ziehen und wo Wasservögel rasten.
+BALKHASH | Die eine Hälfte dieses langen Sees ist fast süß, die andere salzig.
+KAZAKH_STEPPE | Saiga-Antilopen mit ihren Rüsselnasen ziehen in Herden durch dieses Grasland.
+KAZAKH_ALTAI | In den bewaldeten Bergtälern halten die Dorfbewohner Bienen und Maralhirsche.
+KOSTANAY | Weizenfelder reichen bis zum Horizont, und hohe Getreidespeicher dienen als Landmarken.
+ARAL_COAST | Kamele ziehen über den alten Seeboden, und ein Damm hat einen Teil des Meeres zurückgebracht.
+BAIKONUR | Von dieser trockenen Steppe, in der Kamele weiden, starten Raketen ins All.
+MANGYSTAU | Weiße Kreidenadeln ragen aus dem Grund eines Urmeeres auf.
+USTYURT | Eine dürre Hochfläche bricht in steilen hellen Klippen zu den Salzpfannen ab.
+SHYMKENT | Rundes Fladenbrot aus dem Lehmofen gibt es in dieser quirligen Stadt im Süden frisch.
+TURKISTAN | Ein gewaltiges blau gekacheltes Mausoleum ehrt einen Sufi-Dichter und zieht viele Pilger an.
+ZHETYSU | Flüsse aus den Schneebergen wässern auf dem Weg zum Balchaschsee die Obstgärten.
+# KOSOVO
+KOSOVO | Auf dem Weg zu den Bergdörfern führt die Straße durch Felstunnel in einer engen Flussschlucht.
+PRISTINA | Die Nationalbibliothek trägt ein Geflecht aus Metall und eine Schar weißer Kuppeln.
+# KIRGISISTAN
+ALA_ARCHA | Kurz hinter der Hauptstadt führen Wacholderhänge hinauf zu den Gletschern.
+BISHKEK | Kleine Wasserrinnen laufen an den Alleen entlang und halten die Bäume am Leben.
+TIAN_SHAN | Die Hirten ziehen auf die Sommerweiden; ihre Filzjurten passen auf ein Pferd oder einen Lastwagen.
+ISSYK_KUL | Dieser tiefe Bergsee friert selbst in kalten Wintern nicht zu.
+SONG_KUL | Jeden Sommer stehen Jurten um den hohen See, und Stuten werden für den Kumys gemolken.
+OSH | Ein heiliger Felsberg erhebt sich mitten in einer der alten Basarstädte Zentralasiens.
+# LETTLAND
+GAUJA | Sandsteinklippen und Höhlen säumen einen Fluss, der sich durch tiefe Wälder windet.
+RIGA | Fantasievolle Gesichter und Tiere schmücken die Jugendstilhäuser im Zentrum.
+KURZEME | An einem breiten, niedrigen Wasserfall springen im Frühling Fische aus dem Fluss.
+# LIECHTENSTEIN
+LIECHTENSTEIN | Das ganze Land reicht vom Rhein bis ins Hochgebirge und ist nur etwa 25 Kilometer lang.
+VADUZ | Die Fürstenfamilie wohnt noch immer im Schloss am Hang über dem Ort.
+# LITAUEN
+CURONIAN_SPIT | Hohe Dünen und Kiefernwälder bilden einen schmalen Sandstreifen zwischen Haff und Meer.
+VILNIUS | Ein Künstlerviertel rief sich zur Republik aus, mit eigener, augenzwinkernder Verfassung.
+AUKSTAITIJA | Ein Museum zeigt, wie man Bienen früher in ausgehöhlten Baumstämmen hielt.
+# LUXEMBURG
+LUXEMBOURG | Unter der alten Festungsstadt ist der Fels von Gängen durchlöchert.
+MULLERTHAL | Pfade zwängen sich an kleinen Wasserfällen vorbei durch bemooste Sandsteinspalten.
+# MALTA
+MAJJISTRAL | Tonhänge, Felsbrocken und duftender wilder Thymian treffen an dieser rauen Küste aufs Meer.
+MALTA | Bunte geschlossene Holzbalkone springen aus Mauern von goldgelbem Kalkstein hervor.
+# MOLDAU
+CHISINAU | Eine Stadt der vielen Parks, zum Teil aus hellem Kalkstein aus der Umgebung erbaut.
+ORHEI | Mönche schlugen Zellen in die Kalkklippe über einer Flussschleife.
+# MONACO
+MONACO | Einmal im Jahr jagen Rennwagen durch diese ganz gewöhnlichen Stadtstraßen.
+# MONGOLEI
+MONGOLIAN_STEPPE | Den ganzen Sommer melken die Hirten Stuten und rühren die Milch zu säuerlichem Airag.
+MONGOLIAN_ALTAI | Kasachische Jäger richten hier Steinadler ab und reiten mit ihnen auf dem Arm.
+KHOVSGOL | Gegen Ende des Winters kommen Pferdeschlitten und Schlittschuhläufer zum Eisfest auf den See.
+GOBI | Trampeltiere durchstreifen eine Wüste voller Kies, Dünen und Dinosaurierfossilien.
+ORKHON | Filzjurten sprenkeln ein grünes Tal, in dem alte Reiche ihre Hauptstädte bauten.
+KHUSTAIN | Wildpferde, die Takhi, einst aus der Natur verschwunden, grasen wieder in diesen Hügeln.
+TSONJIN_BOLDOG | Ein glänzender Reiter aus Stahl überragt die Steppe, mit Aussichtsplattform auf dem Pferdekopf.
+ULAANBAATAR | Ganze Viertel aus runden Filzzelten umgeben die Wohnblocks.
+# MONTENEGRO
+DURMITOR | Gletscherseen liegen wie dunkle Spiegel zwischen Gipfeln über einer sehr tiefen Schlucht.
+KOTOR | Steinstädtchen säumen die gewundene Bucht, und alte Mauern steigen im Zickzack den Berg hinauf.
+PODGORICA | Flüsse mit klarem grünem Wasser haben sich tief mitten durch die Stadt gegraben.
+# NIEDERLANDE
+AMSTERDAM | Schmale Giebelhäuser haben Kranbalken, um Möbel durch die Fenster hineinzuhieven.
+HARBOR | Riesige Kräne, viele fahrerlos oder ferngesteuert, stapeln Tag und Nacht Container.
+HOGE_VELUWE | Kostenlose weiße Fahrräder warten auf alle, die Heide und Dünen erkunden wollen.
+ROTTERDAM | Auf eine Ecke gekippte Kubushäuser stehen zwischen kühnen modernen Türmen.
+TULIPS | Die Züchter köpfen die Blüten, damit die Kraft wieder in die Zwiebeln geht.
+DUTCH_LIMBURG | Hügel, Hohlwege und Obstkuchen namens Vlaai unterscheiden diesen Zipfel vom flachen Land.
+GIETHOORN | Im alten Ortskern ersetzen Kanäle und hölzerne Stege viele Straßen.
+ZEELAND | Gewaltige Sperrwerke mit Schiebetoren schützen die Inseln vor Sturmfluten.
+# NORDMAZEDONIEN
+LAKE_OHRID | In diesem uralten, tiefen See leben Fische und Schnecken, die es sonst nirgends gibt.
+SKOPJE | In den Gassen des alten Basars liegen Werkstätten, Teehäuser und steinerne Herbergen mit Kuppeln.
+TIKVES | Die Weinlese wird mit Umzügen und Musik gefeiert, und roter Vranec füllt die Keller.
+# NORDIRLAND
+BELFAST | Zwei riesige gelbe Werftkräne sind von überall in der Stadt zu sehen.
+CAUSEWAY_COAST | Tausende Basaltsäulen, meist sechseckig, steigen in Stufen ins Meer hinab.
+MOURNE | Eine lange Steinmauer läuft über die Gipfel und schützt das Trinkwasser der Stadt.
+# NORWEGEN
+NORTH_CAPE | Über dem Steilfelsen am Eismeer bleibt die Sommersonne die ganze Nacht am Himmel.
+BERGEN | Windschiefe Kaufmannshäuser aus Holz mit spitzen Giebeln säumen den alten Kai.
+JOTUNHEIMEN | Der Name bedeutet Heim der Riesen, und zwischen den hohen Gipfeln liegen Gletscher.
+ATLANTIC_ROAD | Brücken hüpfen von Holm zu Holm, und Sturmwellen schwappen auch mal über die Straße.
+FJORD | Eis grub diese langen Meeresarme, und viele sind weit tiefer als das Meer vor ihrer Mündung.
+TROLLSTIGEN | Im Zickzack klettert die Straße die Steilwand hinauf, über eine Steinbrücke am Wasserfall.
+LOFOTEN | An hohen Holzgestellen trocknet der Kabeljau in der kalten Seeluft.
+OSLO | Auf das schräge weiße Dach des Opernhauses darf jeder hinaufspazieren.
+PULPIT_ROCK | Hoch über dem Fjord ragt eine flache, eckige Felsplatte ohne jedes Geländer hinaus.
+SVALBARD_ARCTIC | Tief in einem gefrorenen Berg lagert hier Saatgut aus aller Welt in einem Tresor.
+# POLEN
+PODLASIE | Bunte Fensterläden und geschnitzte Zierleisten schmücken die Dorfhäuser nahe den Wäldern im Osten.
+GREATER_POLAND | Zu Sankt Martin backen die Bäcker Hörnchen mit einer Füllung aus weißem Mohn.
+KRAKOW | Vom Kirchturm erklingt stündlich ein Trompetensignal, das mitten in der Melodie abbricht.
+TATRA | Die Bergbauern pressen geräucherten Schafskäse in geschnitzte Holzformen.
+MAZOVIA | Bunt gestreifte Trachtenröcke und Scherenschnitte sind der Stolz der Dörfer um Lowicz.
+LUBLIN | Schmale Streifen mit Getreide, Hopfen und Gemüse überziehen die welligen Lösshügel.
+WARSAW | Der Altstadtmarkt wurde mit großer Sorgfalt neu aufgebaut; in seiner Mitte wacht eine Seejungfrau.
+GDANSK | In den Kaufmannsgassen wird Bernstein von der Ostsee zu Schmuck geschliffen.
+MALBORK | Über dem Fluss erhebt sich eine riesige Burg aus rotem Backstein, erbaut von einem Ritterorden.
+BESKIDS | Holzkirchen und Schafherden sprenkeln diese sanften Waldberge.
+KATOWICE | Eine Bergarbeitersiedlung aus rotem Backstein ist für ihre leuchtend roten Fensterrahmen bekannt.
+POMERANIA | Große Dünen an der Küste wandern mit dem Wind wie eine kleine Wüste.
+MASURIA | Zwischen den Seen legen Segler den Mast, um durch Kanäle und unter Brücken hindurchzugleiten.
+# PORTUGAL
+ALGARVE | Goldgelbe Klippen, Felsbögen und versteckte Buchten säumen die Südküste.
+DOURO_VALLEY | Auf Schieferterrassen reifen die Trauben für den Portwein.
+LISBON | Alte gelbe Straßenbahnen zwängen sich zwischen gekachelten Fassaden steile Gassen hinauf.
+PENEDA_GERES | Steinerne Speicher auf Stelzen schützen den Mais vor Feuchtigkeit und Mäusen.
+PORTO | Gegenüber der Altstadt, am anderen Ufer, reift der Portwein in langen Kellereien.
+MINHO | Der junge, spritzige Vinho Verde wächst oft an hohen Reben über anderen Feldfrüchten.
+ALENTEJO | Etwa alle neun Jahre wird den Korkeichen die Rinde abgeschält, und sie wächst wieder nach.
+SERRA_DA_ESTRELA | Ein weicher, fast fließender Schafskäse wird mit den Blüten einer wilden Distel dickgelegt.
+MADEIRA | Schmale Wasserkanäle leiten Regen von den feuchten Gipfeln zu Bananen- und Weinterrassen.
+AZORES | Eintopf gart hier stundenlang in Töpfen, die im heißen Vulkanboden vergraben sind.
+# RUMÄNIEN
+BUCHAREST | Unter einem gelben Glasdach stehen in einer Altstadtpassage die Kaffeehaustische.
+DANUBE_DELTA | Im Gewirr aus Kanälen und Schilf fischen Pelikane, und viele Dörfer erreicht man nur per Boot.
+RETEZAT | Zwischen diesen Granitgipfeln liegen Dutzende blaue Gletscherseen.
+TRANSFAGARASAN | Kehre um Kehre geht es an Wasserfällen vorbei zu einem Tunnel nahe einem Gletschersee.
+TRANSYLVANIA | Noch heute scharen sich sächsische Dörfer um Kirchenburgen mit dicken Mauern.
+OLTENIA | Ein hier geborener Bildhauer schuf eine Säule aus gestapelten Formen, die in den Himmel ragt.
+BARAGAN | Über eine tischebene Weite aus Weizen, Mais und Sonnenblumen fegt der Wind.
+MARAMURES | Familien schnitzen turmhohe Holztore, und die Kirchtürme sind ganz aus Holz gezimmert.
+MOLDAVIAN_HILLS | Die Klosterkirchen sind hier auch außen mit farbenfrohen Szenen bemalt.
+# RUSSLAND
+BLACK_EARTH | Tiefer, dunkler, humusreicher Boden macht dies zu einer der großen Kornkammern.
+GOLDEN_RING | Alte Städte mit weißen Kirchen und Zwiebeltürmen bilden einen Ring nordöstlich von Moskau.
+MOSCOW | Tief unten prunken die Metrostationen mit Marmor, Mosaiken und Kronleuchtern.
+SMOLENSK | Noch immer zieht sich eine lange Festungsmauer aus rotem Backstein durch die hügelige Stadt.
+VORONEZH | In der Nähe ragen weiße Kreidesäulen mit Höhlenkirchen über dem Don auf.
+AMUR | Sojafelder breiten sich über die flachen Ebenen am großen Grenzfluss aus.
+BURYATIA | Buddhistische Tempel mit geschwungenen Dächern stehen in der Steppe, auf den Tisch kommen Teigtaschen.
+CHUKOTKA | Auf einer fernen Insel stehen noch Kiefer und Rippen von Grönlandwalen in alten Reihen.
+KAMCHATKA | Rauchende Vulkane, Geysire und Lachse fischende Braunbären teilen sich diese Halbinsel.
+KHABAROVSK | Der Amur ist hier so breit, dass das andere Ufer wie ein ferner Strich wirken kann.
+PRIMORSKY | Eine Hafenstadt auf steilen Hügeln, deren Buchten hohe Schrägseilbrücken überspannen.
+ROAD_OF_BONES | Auf dieser einsamen Schotterpiste lassen Fahrer bei Winterfrost auch mal den Motor laufen.
+SAKHALIN | Im Spätsommer drängen die Lachse in Scharen die Inselflüsse hinauf, um zu laichen.
+SIKHOTE_ALIN | Amurtiger streifen durch Wälder, in denen nördliche und südliche Pflanzen nebeneinander wachsen.
+YAKUTIA | Über dem Dauerfrostboden säumen hohe Felssäulen kilometerweit die Lena.
+DAGESTAN | Ein türkisfarbener Fluss windet sich zwischen Canyonwänden, die teils über einen Kilometer hoch sind.
+ELBRUS | Zwei Schneekuppeln krönen den alten Vulkan, an dessen Flanke Seilbahnen hinaufführen.
+ARKHANGELSK | Die Küstenbewohner lebten hier lange vom Fischfang und bauten hohe Blockhäuser.
+KALININGRAD | Stürme spülen Klumpen von versteinertem Baumharz an diese Sandstrände der Ostsee.
+KARELIA | Auf einer Insel in einem großen See entstand eine Holzkirche mit einer ganzen Schar von Kuppeln.
+KOMI | Riesige unberührte Wälder aus Fichten, Tannen und Kiefern reichen bis an den Ural.
+MANPUPUNER | Sieben gewaltige Steinsäulen stehen einsam auf einer windigen Hochfläche.
+MURMANSK | An einem Strand mit runden Felsbrocken an der Barentssee ruhen alte hölzerne Bootsrümpfe.
+ST_PETERSBURG | Im Sommer öffnen sich nachts die Brücken über die Newa, damit Schiffe passieren können.
+VOLOGDA | Auf runden Kissen kreuzen Klöpplerinnen ihre Hölzchen zu weißen, fließenden Mustern.
+ALTAI_STEPPE | Aus den weiten Ebenen im Süden kommen Buchweizen, Sonnenblumen und Honig.
+CHUYSKY | Die Straße folgt den Flüssen Katun und Tschuja Richtung Mongolei, vorbei an alten Felsbildern.
+KHAKASSIA | Uralte Stelen und Grabhügel liegen über die grasige Steppe verstreut.
+KRASNOYARSK | Gleich vor der Stadt ragen rötliche Felstürme aus dem Wald und locken Kletterer an.
+LAKE_BAIKAL | In diesem sehr tiefen See lebt eine eigene Süßwasserrobbe, die es sonst nirgends gibt.
+NOVOSIBIRSK | Eine riesige Kuppeloper prägt die Stadt, die dort wuchs, wo eine Bahnlinie den Ob querte.
+OMSK | Wo der Om in den Irtysch mündet, wurde aus einer Festung eine große Stadt Sibiriens.
+SIBERIA | Birken- und Kiefernwälder, Moore und große Ströme ziehen sich über Tage von Fahrt.
+TOMSK | Alte Holzhäuser tragen Fensterrahmen, so fein geschnitzt wie Spitze.
+TUVA | Die Kehlkopfsänger hier können zwei oder mehr Töne zugleich erklingen lassen.
+DON_STEPPE | Zwischen Weizen und Sonnenblumen liegen Kosakendörfer am träge fließenden Don.
+KRASNODAR | Im Zentrum steht ein luftiger Wasserturm aus gekreuzten Stahlstäben, entworfen von Schuchow.
+KUBAN | Fette Schwarzerde und lange Sommer bringen Weizen, Sonnenblumen und sogar Reis hervor.
+ROSTOV_ON_DON | Die Köche hier sind stolz auf ihre Fischsuppe aus dem Fang des Flusses.
+SOCHI | Am Meer wachsen Palmen, während in den Bergen dahinter Skipisten im Schnee liegen.
+VOLGA_DELTA | Im Sommer breiten Lotosblüten riesige rosa Teppiche zwischen den Flussarmen aus.
+VOLGOGRAD | Die Stadt zieht sich als langes Band viele Kilometer an der Wolga entlang.
+CHELYABINSK | Hüttenwerke haben diese Stadt geprägt, und in ihrem Wappen steht ein Kamel.
+URAL | Das alte, abgetragene Gebirge ist eine Schatzkammer voller Erze und Schmucksteine wie Malachit.
+YAMAL | Nenzen ziehen mit großen Rentierherden, Schlitten und Zelten über die Tundra.
+YEKATERINBURG | An einer Marke westlich der Stadt steht man mit je einem Fuß in Europa und in Asien.
+BASHKORTOSTAN | Baschkirische Imker sind berühmt für duftenden Honig aus den Lindenwäldern der Region.
+CHUVASHIA | Hopfen wird hier seit Langem angebaut, und feine Stickerei ziert die Festtagshemden.
+KAZAN | Im weißen Kreml stehen eine Moschee mit blauen Kuppeln und eine alte Kathedrale beisammen.
+NIZHNY_NOVGOROD | Vom Steilufer blickt ein roter Kreml auf die Mündung der Oka in die Wolga.
+PERM | Eine Gemäldegalerie hütet hier eine seltene Sammlung hölzerner Heiligenfiguren.
+SAMARA | Am langen sandigen Ufer kann man mitten in der Stadt in der Wolga baden.
+SARATOV | Die Ziehharmonika von hier hat kleine Glöckchen, die zur Melodie mitklingen.
+UFA | Das riesige Standbild eines Dichters auf steigendem Pferd blickt über den Fluss Belaja.
+# SAN MARINO
+SAN_MARINO | Drei Türme auf einem steilen Grat bewachen eine der ältesten Republiken der Welt.
+# SCHOTTLAND
+APPLECROSS | Eine einspurige Straße windet sich zu einem hohen Pass mit Blick hinüber nach Skye.
+CAIRNGORMS | Auf den kalten, runden Hochflächen lebt eine frei umherziehende Rentierherde.
+EDINBURGH | An den meisten Wochentagen verkündet ein Kanonenschuss von der Burg, dass es ein Uhr ist.
+GLASGOW | Reihen von Mietshäusern aus rotem und hellem Sandstein säumen die langen, geraden Straßen.
+GLENCOE | Uralte Vulkane und schürfendes Eis haben diese steilen, düsteren Bergwände geformt.
+HIGHLANDS | Heide, Torf und Lochs füllen weite Täler, in denen Rothirsche umherziehen.
+ISLE_OF_SKYE | Bergstürze hinterließen am Grat von Trotternish ein Gewirr aus Felsnadeln und Klippen.
+SPEYSIDE | Über den Gerstenfeldern ragen die Pagodendächer alter Malzdarren auf.
+ORKNEY | Unter den Dünen blieb ein Dorf aus Steinhäusern samt steinernen Möbeln erhalten.
+# SERBIEN
+BELGRADE | Wo die Save in die Donau mündet, liegen schwimmende Klubs und Cafés an den Ufern.
+IRON_GATES | Hier zwängt sich die Donau durch eine lange Schlucht zwischen steilen, bewaldeten Felsen.
+TARA | Auf diesen Hängen und in den Schluchten wächst eine seltene Fichte aus der Zeit vor der Eiszeit.
+VOJVODINA | Kirchtürme und lange, gerade Dorfstraßen unterbrechen die endlose Maisebene.
+STARA_PLANINA | Frauen weben flache Wollteppiche, die auf beiden Seiten gleich aussehen.
+SUMADIJA | Pflaumengärten überziehen die Hügel, und aus den Früchten wird ein kräftiger Schnaps.
+# SLOWAKEI
+BRATISLAVA | In der Altstadt lugt ein Bronzemann aus einem Kanalschacht, das Kinn auf die Arme gestützt.
+SLOVAK_PARADISE | In engen Klammen geht es über Leitern und Eisenstufen neben Wasserfällen hinauf.
+SPIS | Die weitläufige Ruine einer großen Burg krönt einen Hügel aus hellem Kalkstein.
+ORAVA | Ein Freilichtmuseum bewahrt alte Blockhäuser und eine Holzkirche.
+# SLOWENIEN
+LAKE_BLED | Holzboote, im Stehen gerudert, gleiten zu einer Kirche auf einer winzigen Insel.
+LJUBLJANA | Grüne Drachen bewachen eine Brücke über den Fluss, der durch die Altstadt fließt.
+TRIGLAV | Ein dreiköpfiger Gipfel, so geliebt, dass er sogar die Nationalflagge ziert.
+KARST | Diese Kalklandschaft voller Höhlen und Dolinen gab solchen Gegenden weltweit den Namen.
+# SPANIEN
+ALHAMBRA | Unter Decken, geschnitzt wie Bienenwaben, rinnt Wasser durch die Höfe.
+ANDALUSIA | Weiße Dörfer liegen an den Hängen über einem Meer aus Olivenbäumen.
+COSTA_DEL_SOL | Am Strand garen Sardinen, auf Rohrstäbe gespießt, neben Feuern aus Treibholz.
+DONANA | Sümpfe und Dünen bieten Flamingos, Zugvögeln und dem Iberischen Luchs Zuflucht.
+MALAGA | An Sommerabenden werden Jasminknospen verkauft, von Hand auf trockene Stängel gesteckt.
+SEVILLE | Im Frühling duften die von Bitterorangen gesäumten Straßen nach Blüten.
+ARAGON | Hohe rote Türme aus Konglomerat ragen über dem Dorf auf; dort nisten Gänsegeier.
+MAESTRAZGO | Ummauerte Steindörfer kauern auf Felsen, und unter den Eichen wachsen schwarze Trüffel.
+PICOS | In feuchten Berghöhlen unter schroffen Kalkgipfeln reift Blauschimmelkäse.
+SA_CALOBRA | Auf dem Weg zum Meer schlingt sich die Straße unter sich selbst durch wie ein Krawattenknoten.
+BASQUE_COAST | In den Fischerorten drängen sich auf den Theken Pintxos, kleine Häppchen auf Brot.
+LANZAROTE | Jeder Rebstock wächst in seiner Mulde aus schwarzer Asche, geschützt von einem Mäuerchen.
+TEIDE | Bei Sonnenuntergang wirft der Vulkan einen riesigen dreieckigen Schatten auf Wolken und Meer.
+CANTABRIA | Grüne Wiesen reichen bis an die Klippen, und nahe Höhlen bergen Malereien aus der Eiszeit.
+CASTILE | Ein römisches Aquädukt, ohne Mörtel gebaut, schreitet mitten durch die Stadt.
+LA_MANCHA | Weiße Windmühlen reihen sich auf den Höhen, und Safranfäden werden von Hand gezupft.
+BARCELONA | Nachbarschaften klettern einander auf die Schultern und bauen Menschentürme.
+EXTREMADURA | Auf offenen Weiden mit Eichen mästen sich schwarze Schweine an Eicheln.
+RIAS_BAIXAS | In den geschützten Buchten wachsen Miesmuscheln an Seilen, die von Holzflößen hängen.
+SANTIAGO | Wanderer aus vielen Ländern beenden ihren langen Weg auf dem Platz vor der Kathedrale.
+RIOJA | Rotwein ruht in Eichenfässern in Kellern, viele davon unter den alten Städten gegraben.
+MADRID | Churros, in dicke Schokolade getaucht, isst man ganz früh oder sehr spät.
+MURCIA | Eine lange Nehrung trennt eine warme, flache Salzlagune vom Meer.
+NAVARRA | Wind und Sturzregen haben aus diesem kahlen Ödland Kegel und Rinnen aus Ton geschnitten.
+VALENCIA | Die Paella entstand hier in den Reisfeldern, über Holzfeuer in breiten, flachen Pfannen.
+# SCHWEDEN
+DALARNA | Hier werden kleine rote Holzpferde von Hand geschnitzt und bemalt.
+GOTLAND | Eine mittelalterliche Mauer umringt die Altstadt, und am Ufer stehen Säulen aus Kalkstein.
+SMALAND | In kleinen Hütten tief im Fichtenwald formen Glasbläser die glühende Schmelze.
+LAPLAND_SE | Ein Eisenbergwerk ist so groß, dass Teile der Stadt umziehen mussten.
+SAREK | Markierte Wege und Hütten gibt es in dieser wilden Welt aus Gipfeln und Gletschern kaum.
+SCANIA | Gelbe Rapsfelder und Fachwerkhöfe füllen die sanfte Ebene im Süden.
+ORESUND | Die Brücke endet auf einer künstlichen Insel und taucht in einen Tunnel unter dem Meer.
+STOCKHOLM | Wo ein großer See auf die Ostsee trifft, breitet sich die Stadt über Inseln aus.
+HIGH_COAST | Seit das schwere Inlandeis geschmolzen ist, hat sich das Land hier um fast 300 Meter gehoben.
+GOTHENBURG | Die gemütliche Kaffeepause mit großer Zimtschnecke ist ein tägliches Ritual.
+# SCHWEIZ
+BERN | Lange steinerne Lauben schützen die Läden, und bemalte Brunnen stehen in der Gasse.
+FOREST | Im Sommer steigen die Kühe auf die Alpen, und aus ihrer Milch wird Bergkäse.
+FURKA_PASS | Die Straße führt nah am Rhonegletscher vorbei, wo ein großer Fluss seinen Weg zum Meer beginnt.
+LAVAUX | Sonne, ihr Widerschein vom See und alte Steinmauern wärmen die Rebterrassen.
+SWISS_ALPS | Zahnradbahnen ziehen Züge Hänge hinauf, die für gewöhnliche Räder zu steil sind.
+SWISS_PARK | Umgestürzte Bäume bleiben liegen, und Besucher müssen auf den markierten Wegen bleiben.
+ZURICH | Aus Hunderten Brunnen in der ganzen Stadt fließt kühles Trinkwasser.
+EMMENTAL | Mächtige Bauernhäuser mit weiten Dächern stehen auf den Hügeln, aus denen der Käse mit den Löchern kommt.
+ENGADIN | Die dickwandigen Häuser sind mit Mustern verziert, die in den Putz gekratzt wurden.
+TICINO | An den Seen wachsen Palmen, und in den Tälern laden steinerne Grotti zum Essen ein.
+# TADSCHIKISTAN
+DUSHANBE | Die grüne Hauptallee trägt den Namen des Dichters Rudaki, hinter der Stadt ragen Schneeberge auf.
+PAMIR_HIGHWAY | Die Straße steigt auf kahle Hochebenen, wo Yaks weiden und tiefblaue Seen liegen.
+VAKHSH | In diesem warmen Tal im Süden wachsen Baumwolle und Zitronen auf bewässertem Land.
+FANN_MOUNTAINS | In einem engen Tal liegt Stufe um Stufe eine Kette von Seen, jeder in anderem Blau oder Grün.
+# TÜRKEI
+EPHESUS | Die Säulenfassade einer römischen Bibliothek blickt noch immer auf die Marmorstraße.
+IZMIR | An der Uferpromenade verkaufen Karren Gevrek, einen knusprigen Sesamkringel.
+PAMUKKALE | Warmes Mineralwasser hat weiße Steinterrassen geschaffen, die wie Schnee aussehen.
+RIZE | An steilen, regenreichen Hängen wachsen Teesträucher, deren Blätter in große Körbe wandern.
+SUMELA | Hoch über einem nebligen Wald klammert sich ein Kloster an eine senkrechte Felswand.
+ANATOLIAN_STEPPE | Große Hirtenhunde mit Stachelhalsbändern schützen die Herden vor Wölfen.
+ANKARA | Die weiche Angorawolle hat ihren Namen von der alten Bezeichnung der Stadt.
+CAPPADOCIA | In weiche Kegel aus Vulkangestein haben Menschen Wohnungen und Kirchen gehauen.
+KAYSERI | Winzige Teigtaschen und gewürztes Trockenfleisch sind der Stolz unter dem verschneiten Vulkan.
+KONYA | In weiten weißen Röcken drehen sich Derwische in einer langsamen Gebetszeremonie.
+KARS | Auf einer hohen, kalten Ebene reifen Laibe von gelbem Lochkäse.
+LAKE_VAN | Manche weißen Katzen rund um den Salzsee haben ein blaues und ein bernsteinfarbenes Auge.
+BURSA | Berühmt wurden hier dünne Dönerscheiben auf Brot mit Tomatensoße und Butter.
+ISTANBUL | Fähren pendeln zwischen Europa und Asien, und an Bord gibt es Tee in kleinen Gläsern.
+THRACE | Jeden Sommer tauchen Sonnenblumen das wellige Ackerland in Gelb.
+ADANA | Kebab aus gehacktem Lamm mit rotem Paprika wird auf breiten, flachen Spießen gegrillt.
+ANTALYA | Hinter der warmen Küste mit Orangenhainen und antiken Ruinen ragen Schneeberge auf.
+CUKUROVA | Auf der weiten Schwemmebene gedeihen in der Hitze Baumwolle, Zitrusfrüchte und mehr.
+LYCIAN_COAST | Gräber mit Fassaden wie Tempel blicken von den Felswänden über dem Meer herab.
+MERSIN | Eine Süßigkeit aus karamellisierten Karotten und Nüssen ist der Liebling dieser Hafenstadt.
+DIYARBAKIR | Lange Mauern aus dunklem Basalt umschließen noch heute die Altstadt über dem Tigris.
+GAZIANTEP | Pistazien und hauchdünner Teig ergeben das Baklava, auf das die Stadt so stolz ist.
+GOBEKLI_TEPE | Menschen stellten hier behauene Steinpfeiler auf, noch bevor der Ackerbau Fuß fasste.
+HARRAN | Lehmhäuser mit spitzen Kuppeln wie Bienenkörbe bleiben in der Gluthitze kühler.
+MARDIN | Honigfarbene Steinhäuser steigen am Hang hinab, mit Blick auf die mesopotamische Ebene.
+NEMRUT | Auf einem Berggipfel ruhen riesige steinerne Köpfe von Göttern und einem König.
+# TURKMENISTAN
+ASHGABAT | Ganze Prachtstraßen sind von Gebäuden mit gleißend weißem Marmor gesäumt.
+DARVAZA | Erdgas aus der Tiefe der Wüste speiste die Flammen, die diesen Krater berühmt machten.
+KOPET_DAG | In einem Bergdorf schmücken geschwungene Hörner von Wildziegen die Gräber.
+KARAKUM | Der Name bedeutet schwarzer Sand; zwischen Saxaulsträuchern und Dünen ziehen Kamele.
+MERV | In der Oase liegen die verfallenen Lehmmauern mehrerer alter Städte nebeneinander.
+# UKRAINE
+DNIPRO | Eine sehr lange Uferpromenade folgt dem breiten Dnipro.
+DONETSK | Zwischen den Häusern erheben sich spitze Abraumhalden, Terrikone genannt.
+PODILLIA | Ein Fluss umschlingt eine Altstadt in tiefer Felsschlucht wie ein natürlicher Burggraben.
+KHARKIV | Ein riesiger Hauptplatz und viele Universitäten geben der Stadt studentisches Flair.
+BLACK_SEA_STEPPE | Sandboden und heiße Sonne lassen hier berühmt süße gestreifte Wassermelonen reifen.
+KYIV | Goldene Kuppeln ragen aus grünen Steilhängen am Ufer des breiten Dnipro.
+ODESA | Von oben wirkt die breite Freitreppe beinahe eben, denn man sieht nur die Absätze.
+POLTAVA | Die dicken Klöße namens Haluschki sind so beliebt, dass die Stadt ihnen ein Denkmal setzte.
+SUNFLOWER_STEPPE | Junge Sonnenblumen folgen der Sonne, später bleiben ihre Köpfe nach Osten gewandt.
+CARPATHIANS_UA | Mit übermannshohen Holzhörnern rufen sich die Bergbewohner über die Täler zu.
+POLISSIA | Kiefernwälder und Sümpfe schenken Beeren, Pilze und wilden Honig.
+# USBEKISTAN
+TASHKENT | Jede Metrostation ist in eigenem Stil geschmückt, manche wie kleine Paläste.
+BUKHARA | Unter den Kuppeln der alten Basare liegen noch Teppiche, Gewürze und handgeschmiedete Scheren.
+FERGANA | Noch immer färbt man hier Seide fadenweise und webt Ikat mit verschwommenen Rändern.
+ZAAMIN | Alte Wacholderwälder bedecken die Berghänge, und im Sommer ist die Luft angenehm kühl.
+KARAKALPAKSTAN | Ein Museum in der Hauptstadt Nukus hütet eine erstaunliche Sammlung einst verbotener Kunst.
+NAMANGAN | Jedes Jahr füllt ein großes Blumenfest Straßen und Parks mit Blüten.
+KYZYLKUM | Der Name bedeutet roter Sand, und im Frühling krabbeln hier Schildkröten.
+NURATA | Die Dorfbewohner pflegen Nussbäume an Bergbächen und nehmen Gäste bei sich auf.
+SAMARKAND | Drei gekachelte Medresen stehen einander an dem großen sandigen Platz gegenüber.
+SURKHANDARYA | Im Bergbezirk Boysun leben alte Volkslieder und Heldenepen weiter.
+# VATIKAN
+VATICAN | Schweizer Bürger beschützen den Papst, zur Parade in blau-rot-gelb gestreiften Uniformen.
+# WALES
+CARDIFF | Mitten zwischen den Einkaufsstraßen steht eine Burg mit römischen Fundamenten.
+SNOWDONIA | Eine kleine Bahn mit Dampf- und Dieselloks fährt auf den höchsten Gipfel von Wales.
+PEMBROKESHIRE | Papageitaucher brüten auf Inseln vor der Küste, und ein Wanderweg folgt dem ganzen Ufer.
