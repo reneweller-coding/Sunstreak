@@ -691,3 +691,8 @@ seagulls       | place:CARDIFF, place:BELFAST, place:NUUK, place:PAPEETE | town 
 ship_horn      | place:BELFAST, place:NUUK, place:PAPEETE | town | any | 0.08 | 0.45 | 900
 church_bells   | place:NUUK | town | dawn,day,dusk | 0.15 | 0.70 | 500
 market         | place:BELFAST, place:PAPEETE | town | day,dusk | 0.25 | 0.45 | 200
+
+# --- Antarctica B
+desert_wind    | place:POLAR_PLATEAU | any | any | 0.50 | 0.45 | 400
+desert_wind    | place:QUEEN_MAUD_LAND, place:EKSTROM_ICE_SHELF | any | any | 0.35 | 0.40 | 400
+ship_horn      | place:EKSTROM_ICE_SHELF | coast | any | 0.06 | 0.45 | 900

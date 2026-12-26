@@ -3059,3 +3059,31 @@ roundear coat 5.4 34 0.055 0.040 1.0 0.5 0
 horn face - 0 0.355 0.09 0.028  0 0.34 0.13 0.018  0 0.33 0.15 0.006
 wings 2.6 1.4 0.14 0.66
 eye 5.6 55 0.013
+
+# --- Antarctica B
+species emperor like penguin
+size 1.55
+col skin F0B838
+col mark F6E8A0
+col legs 2A2624
+col hoof 2A2624
+col beak 6A4438
+paint skin 3.8 4.6 70 135
+
+species emperorchick like penguin
+size 0.85 1.2
+col coat A8AAB0
+col belly C4C6CC
+col beak 222228
+col mane 16161A
+col mark F4F4F0
+paint mane 4.6 7 0 180
+paint mark 5.3 6.4 45 115
+
+species snowpetrel like gull
+col coat F4F6FA
+col wing E8ECF4
+col belly FAFCFF
+col beak 222228
+col legs 444650
+col mane F4F6FA

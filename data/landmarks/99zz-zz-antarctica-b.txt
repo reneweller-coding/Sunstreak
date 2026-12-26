@@ -1,0 +1,500 @@
+# Antarctica, package B: the Ekstrom ice shelf, Queen Maud Land and the polar plateau.
+# Stations carry their country's name as a word, no claims and no flags. Placed by data/places/99-zz-antarctica.txt.
+# +x faces the track; long fronts run along z.
+
+# ---- Ekstrom ice shelf ---------------------------------------------------------------------------------------------
+
+shape AN_E_NEUMAYER
+    # Germany's Neumayer III: a long two-storey house high on sixteen hydraulic legs, the balloon hall on its roof,
+    # the garage in the snow below with its ramp.
+    repeat 8 0 0 8.4
+    mirrorx
+    cyl 8 0 -29.4 0.55 0.45 6.6 10 6A7078
+    repeat 8 0 0 8.4
+    mirrorx
+    cyl 8 0 -29.4 1.15 0.75 0.5 10 9AA2AE
+    repeat 7 0 0 8.4
+    mirrorx
+    tube 8 0.4 -29.4 8 5.8 -21 0.14 5 7A8290
+    tbox 0 6.6 0 8.61 31.04  0 8.25 0 10.5 32 D4D8DE
+    box 0 9.66 0 10.5 1.41 32 D4D8DE
+    tbox 0 11.07 0 10.5 32  0 12.6 0 7.35 29.76 BFC6D0
+    box 0 6.55 0 10.2 0.25 31.5 39404A
+    box 10.52 7.6 0 0.05 0.55 30.5 1F4E96
+    box 10.52 8.55 0 0.05 0.16 30.5 C8302A
+    windows 10.56 9.2 -29 0 58 1.1 lit 0.55 2.4
+    windows -10.56 9.2 -29 0 58 1.1 lit 0.3 2.4
+    repeat 15 0 0 4.1
+    box 10.6 10.4 -28.7 0.04 1.9 0.07 9AA2AE
+    box 0 12.75 0 9.6 0.14 30 8A939F
+    # The balloon hall with its door to the east.
+    tbox 0 12.4 -16 4.59 6.3  0 13.83 -16 5.6 6.5 E86A20
+    box 0 15.05 -16 5.6 1.22 6.5 E86A20
+    tbox 0 16.27 -16 5.6 6.5  0 17.6 -16 3.92 6.04 C8561A
+    box 5.66 14.6 -16 0.05 1.7 2.3 39404A
+    dome -2 17.6 -16 2.2 1.6 E8EAEE
+    cyl 0 12.8 18 0.12 0.08 9 6 C8302A
+    halo 0 21.2 18 0.7 0.06 8 E8E8E8
+    dome 3 12.9 7 1.6 1.5 F2F4F8 shiny
+    dome -4 12.9 25 1.1 1.0 F2F4F8 shiny
+    text 10.62 10.8 4 1.6 1F2E4A GERMANY
+    # The stair up to the door.
+    tube 14.5 0 25 10.8 6.6 19 0.14 6 39404A
+    tube 14.5 0 23.6 10.8 6.6 17.6 0.14 6 39404A
+    repeat 10 -0.37 0.66 -0.6
+    box 14.3 0.35 24.1 0.45 0.07 0.75 C8302A
+    box 10.6 7.6 17 0.08 1.2 0.8 C8302A
+    # The lid of the garage ramp, a long mouth in the snow.
+    blob 7 0 39 7 1.3 9 E4ECF6 0.25 plain
+    quad 13.6 0.05 36 13.6 0.05 43 9.5 1.6 42.4 9.5 1.6 36.6 2E3644
+    box 13.7 0.3 36 0.12 0.3 0.12 E86A20
+    box 13.7 0.3 43 0.12 0.3 0.12 E86A20
+    blob -12 0 -34 6 1.2 8 E4ECF6 0.3 plain
+    person 16 0 26 180 walk man top coat D8401C bottom trousers 22262E hat beanie 1E2A3A
+    person 17.5 0 28 -90 watch woman top coat 1E6AA8 bottom trousers 22262E hat ushanka 3A2E26
+    person 17 0 -8 90 walk man top coat D8401C bottom trousers 22262E hat beanie C8302A carry backpack
+
+shape AN_E_WINDTURBINE
+    cyl 0 0 0 0.8 0.5 17 8 D0D4DA
+    tbox 0.2 16.6 0 1.15 0.78  0.2 16.98 0 1.4 0.8 E86A20
+    box 0.2 17.31 0 1.4 0.33 0.8 E86A20
+    tbox 0.2 17.64 0 1.4 0.8  0.2 18 0 0.98 0.74 C8561A
+    blob 1.8 17.3 0 0.4 0.4 0.4 E8EAEE plain
+    part turn 1.9 17.3 0 1 0 0 14 wind
+    vring 3 3.4
+    tbox 1.9 -3.4 0 0.07 0.35  1.9 3.2 0 0.03 0.1 3A4450
+    end
+    blob 0 0 0 2.2 0.6 2.2 E4ECF6 0.3 plain
+
+shape AN_E_AIRCHEM
+    # The air chemistry observatory, away from the station and upwind of its exhaust.
+    mirror
+    mirrorx
+    tube 2.2 0 3 1.8 2.6 2.6 0.14 6 6A7078
+    tbox 0 2.6 0 1.89 3.49  0 3.42 0 2.3 3.6 2A7AB8
+    box 0 4.13 0 2.3 0.7 3.6 2A7AB8
+    tbox 0 4.83 0 2.3 3.6  0 5.6 0 1.61 3.35 D4D8DE
+    windows 2.34 3.9 -2.6 0 5.2 0.9 lit 0.7 2
+    cyl -0.6 5.6 -1.8 0.09 0.09 4.5 6 B8C0CA
+    cyl -0.6 10.1 -1.8 0.3 0.12 0.4 8 E8E8E8
+    cyl 0.8 5.6 1.8 0.07 0.07 2.4 6 B8C0CA
+    halo 0.8 8 1.8 0.45 0.05 8 39404A
+    tube 4.4 0 0 2.3 2.7 0 0.1 5 39404A
+    person 4.8 0 1.4 180 stand woman top coat E8B020 bottom trousers 22262E hat beanie 2A3A5A carry camera
+
+shape AN_E_CARGO
+    # Containers on sledges behind a round-nosed snow tractor.
+    repeat 3 0 0 -8
+    tbox 0 0.8 0 1.11 2.91  0 1.52 0 1.35 3 1F6AA8
+    repeat 3 0 0 -8
+    box 0 2.13 0 1.35 0.61 3 1F6AA8
+    repeat 3 0 0 -8
+    tbox 0 2.74 0 1.35 3  0 3.4 0 0.94 2.79 1A5A90
+    repeat 3 0 0 -8
+    mirrorx
+    box 1.1 0.3 0 0.18 0.12 3.6 39404A
+    repeat 3 0 0 -8
+    box 0 0.62 0 1.5 0.12 3.2 6A7078
+    mirrorx
+    tbox 1.35 0 9 0.34 2.52  1.35 0.36 9 0.42 2.6 22262E
+    mirrorx
+    box 1.35 0.66 9 0.42 0.31 2.6 22262E
+    mirrorx
+    tbox 1.35 0.97 9 0.42 2.6  1.35 1.3 9 0.29 2.42 39404A
+    tbox 0 1.05 9 0.94 2.33  0 1.32 9 1.15 2.4 D8401C
+    box 0 1.56 9 1.15 0.23 2.4 D8401C
+    tbox 0 1.79 9 1.15 2.4  0 2.05 9 0.8 2.23 B83414
+    tbox 0 2 9.8 0.9 1.16  0 2.41 9.8 1.1 1.2 D8401C
+    box 0 2.77 9.8 1.1 0.35 1.2 D8401C
+    tbox 0 3.12 9.8 1.1 1.2  0 3.5 9.8 0.77 1.12 B83414
+    windscreen 0 2.85 11.05 0.9 0.45 0.2
+    headlamps 0 1.6 11.5 0.8
+    tube 0 1.0 6.6 0 0.8 3.4 0.08 4 39404A
+
+shape AN_E_SHIP
+    # A research ship with a red hull lying at the ice edge, its bow up the coast. (Invented.)
+    home place:EKSTROM_ICE_SHELF | 0.0009 45 220 | water
+    hull 0 -1 -32 7 6 0 5.5 34 8 7 C8301E
+    box 0 5.7 -8 7.6 0.2 22 6A4A3A
+    tbox 0 5.6 -16 5.08 10.67  0 7.25 -16 6.2 11 F0F2F4
+    box 0 8.66 -16 6.2 1.41 11 F0F2F4
+    tbox 0 10.03 -16 6.2 11 0 11.6 -16 4.34 10.23 D8DCE2
+    windows 6.26 8.2 -25 0 18 1 lit 0.7 2.2
+    windows -6.26 8.2 -25 0 18 1 lit 0.4 2.2
+    tbox 0 11.2 -13 4.43 5.82  0 11.97 -13 5.4 6 F0F2F4
+    box 0 12.63 -13 5.4 0.66 6 F0F2F4
+    tbox 0 13.25 -13 5.4 6 0 14 -13 3.78 5.58 D8DCE2
+    boxwindows 0 12.4 -13 5.5 6.1 1.2 lit 0.8 2
+    cyl 0 13.8 -19 1.8 1.6 5 12 2A3A5A
+    cyl 0 18.8 -19 1.65 1.65 0.8 12 E8B020
+    cyl 0 14 -10 0.18 0.1 8 6 E8E8E8
+    dome 2.6 14 -12 1.1 1.2 F4F4F4 shiny
+    cyl 0 5.5 14 0.9 0.8 3 10 E8B020
+    tube 0 8 14 0 12 30 0.28 6 E8B020
+    tube 0 12 30 0 6 30 0.04 4 39404A
+
+shape AN_E_SHELFEDGE
+    # The edge of the shelf: a white cliff with blue clefts over the dark water.
+    home place:EKSTROM_ICE_SHELF | 0.03 4 200 | shore
+    cliff -2 -9 0 6 11 26 DCE8F6 strata 5 c2 B4CCEC top F0F4FA rough 1.3
+    rock 5 -10 -7 4 5 5 A8C8EC table 0.6 rough 1.4
+
+shape AN_E_BERG
+    # A stranded tabular berg, flat on top, blue at the water line.
+    home place:EKSTROM_ICE_SHELF | 0.004 60 400 | water
+    rock 0 -2 0 26 13 40 D4E4F4 strata 6 c2 A4C4E8 top F2F6FC table 1 rough 0.8
+
+shape AN_E_EMPERORS
+    # Emperor penguins of the bay, huddled well away from the track, backs to the wind.
+    blob 0 -0.3 0 9 0.55 12 DCE6F4 0.2 plain
+    repeat 6 -0.35 0 0.9
+    animal emperor -2 0.2 -4 20 stand
+    repeat 5 0.5 0 0.85
+    animal emperor -0.8 0.2 -3.4 -35 stand
+    repeat 4 -0.2 0 1.0
+    animal emperor 0.7 0.2 -2.6 60 stand
+    animal emperor 3 0.2 3 -90 stand
+    animal emperor 4 0.2 -5 10 walk
+    animal emperor 5.2 0.2 -3.8 5 walk
+    animal emperor -4 0.2 5 140 stand
+    repeat 3 0.4 0 1.3
+    animal emperorchick -3.4 0.2 -0.6 40 stand
+    repeat 2 0.6 0 0.9
+    animal emperorchick 2 0.2 1.2 -60 stand
+
+shape AN_E_SNOWSTAKES
+    home place:EKSTROM_ICE_SHELF, place:QUEEN_MAUD_LAND, place:POLAR_PLATEAU | 0.008 5 30 | free
+    repeat 4 0 0 3.4
+    cyl 0 0 -5 0.05 0.04 2.2 5 8A6A40
+    repeat 4 0 0 3.4
+    box 0 2.1 -5 0.03 0.18 0.25 E86A20
+    blob 0.4 -0.2 0 1.4 0.5 3 E8F0F8 0.4 plain
+
+# ---- Queen Maud Land -----------------------------------------------------------------------------------------------
+
+shape AN_Q_JAWS
+    # Granite needles standing out of the ice: the tall leaning fang and its neighbours.
+    rock 0 -4 0 30 96 34 7A5E4C strata 9 c2 8E7460 top E8EEF6 table -1 rough 1.7 seed 7
+    rock -4 -4 24 20 62 22 6E5446 strata 6 c2 846A58 top E8EEF6 table -1 rough 1.6 seed 3
+    rock 3 -4 -26 22 50 24 80665A strata 5 c2 8E7466 top E8EEF6 table -1 rough 1.5 seed 11
+    rock 8 -4 8 16 30 18 8A6E5C top EEF2F8 table 0.2 rough 1.4 seed 5
+
+shape AN_Q_NUNATAK
+    # A lone rock peak with the wind scoop the gale has dug behind it, blue ice in the bottom.
+    home place:QUEEN_MAUD_LAND | 0.005 25 160 | free
+    rock 0 -1 0 14 17 18 6E5648 strata 4 c2 8A7260 top E8EEF6 table 0.1 rough 1.5
+    rock 8 -1 4 7 5 8 7A6050 table 0.2 rough 1.4
+    blob 0 -0.35 -15 9 0.5 7 8AB4E4 plain shiny
+    halo 0 0.35 -15 9 1.1 14 E6EEF8
+    blob -10 -0.6 -14 5 3.4 9 F0F5FB 0.2 plain
+
+shape AN_Q_TROLL
+    # Norway's Troll: red modules on stilts over bare rock.
+    rock 0 -1.6 0 22 3.4 46 6E5C50 table 0.8 rough 1.3
+    repeat 7 0 0 5.6
+    mirrorx
+    cyl 3.6 0 -16.8 0.28 0.28 4 6 4A4E56
+    tbox 0 3.9 0 3.77 18.43  0 5.17 0 4.6 19 B8261C
+    box 0 6.25 0 4.6 1.08 19 B8261C
+    tbox 0 7.33 0 4.6 19  0 8.5 0 3.22 17.67 9A1E16
+    box 0 3.95 0 4.4 0.15 18.6 39302C
+    windows 4.66 5.8 -17 0 34 1 lit 0.6 2.6
+    windows -4.66 5.8 -17 0 34 1 lit 0.3 2.6
+    tbox 0 8.4 -9 2.62 5.82  0 8.95 -9 3.2 6 D8DCE2
+    box 0 9.42 -9 3.2 0.47 6 D8DCE2
+    tbox 0 9.89 -9 3.2 6  0 10.4 -9 2.24 5.58 B8C0CA
+    dome 0 10.4 -10 1.9 1.7 F2F4F8 shiny
+    cyl 0 8.5 14 0.08 0.05 7 5 D8DCE2
+    text 4.72 6.9 4 1.3 F6F6F6 NORWAY
+    tube 8 1 14 4.6 4 11 0.12 5 39404A
+    person 9 1.4 13 180 walk man top coat 1E2A4A bottom trousers 22262E hat beanie E86A20
+    tbox 10 1.4 -14 1.07 2.33  10 2.06 -14 1.3 2.4 1F6AA8
+    box 10 2.62 -14 1.3 0.56 2.4 1F6AA8
+    tbox 10 3.19 -14 1.3 2.4  10 3.8 -14 0.91 2.23 1A5A90
+    cyl 9 1.2 -6 0.45 0.45 1.1 9 2A7A4A
+
+shape AN_Q_PRINCESS
+    # Belgium's Princess Elisabeth: a silver house of many sides like a saucer on a ridge, turbines and solar cells.
+    rock 0 -3 0 30 8 70 6E5A4C strata 3 c2 80685A table 0.7 rough 1.3
+    ring 8 7
+    cyl 0 4.4 0 0.3 0.3 3.4 6 6A7078
+    cyl 0 7.4 0 8.2 11.5 2.2 16 A8B4C4 shiny
+    cyl 0 9.6 0 11.5 8.6 2.8 16 C8D0DC shiny
+    cyl 0 12.4 0 8.6 3.2 1.4 16 98A4B4 shiny
+    dome 0 13.8 0 2.6 1.3 D8DEE8 shiny
+    ring 16 11.55
+    box 0 9.8 0 0.06 0.55 0.9 1E2A38 glass
+    text 11.7 8.5 0 1.2 1A1E28 BELGIUM
+    repeat 5 0 0 3.2
+    quad 11 5.0 13 14 3.6 13 14 3.6 15.6 11 5.0 15.6 1E2E5A shiny
+    repeat 5 0 0 3.2
+    box 12.5 3.6 14.3 0.12 0.8 0.12 6A7078
+    repeat 3 0 0 11
+    cyl 2 4 -46 0.45 0.25 13 7 B8C0CA
+    part turn 2.5 17 -46 1 0 0 22 wind
+    vring 3 2.6
+    tbox 2.5 -2.6 -46 0.09 0.55  2.5 2.4 -46 0.05 0.18 C8CED8
+    end
+    part turn 2.5 17 -35 1 0 0 25 wind
+    vring 3 2.6
+    tbox 2.5 -2.6 -35 0.09 0.55  2.5 2.4 -35 0.05 0.18 C8CED8
+    end
+    part turn 2.5 17 -24 1 0 0 19 wind
+    vring 3 2.6
+    tbox 2.5 -2.6 -24 0.09 0.55  2.5 2.4 -24 0.05 0.18 C8CED8
+    end
+
+shape AN_Q_NOVO
+    # Russia's Novolazarevskaya: low blue and orange houses on the brown rock of the oasis.
+    rock 0 -2.2 0 18 3.2 34 7A6654 table 0.8 rough 1.2
+    tbox 0 1 -8 2.62 5.82  0 1.99 -8 3.2 6 2A5AA8
+    box 0 2.84 -8 3.2 0.85 6 2A5AA8
+    tbox 0 3.68 -8 3.2 6  0 4.6 -8 2.24 5.58 8A939F
+    windows 3.26 2.6 -13 0 10 0.9 lit 0.6 2
+    tbox -1 1 7 2.46 4.85  -1 1.88 7 3 5 E86A20
+    box -1 2.63 7 3 0.75 5 E86A20
+    tbox -1 3.38 7 3 5  -1 4.2 7 2.1 4.65 8A939F
+    windows 2.06 2.4 3 0 8 0.9 lit 0.6 2
+    cyl -5 0.8 1 1.5 1.5 3 12 D8DCE2
+    dome -5 3.8 1 1.5 0.6 D8DCE2
+    cyl 2 4.5 -8 0.07 0.05 6 5 D8DCE2
+    text 3.3 3.6 -8 1.0 F6F6F6 RUSSIA
+    person 4.6 0.7 0 0 stand man top coat C8302A bottom trousers 22262E hat ushanka 4A3A2A
+
+shape AN_Q_MAITRI
+    # India's Maitri: a long house on steel legs beside a frozen lake of the Schirmacher oasis.
+    blob 9 -0.45 6 7 0.6 11 7AA8DC plain shiny
+    rock -2 -2.4 0 16 3.6 36 7A6654 table 0.8 rough 1.2
+    repeat 6 0 0 4.6
+    mirrorx
+    cyl 2.6 0 -11.5 0.18 0.18 3.4 6 4A4E56
+    tbox -0 3.2 0 2.79 13.09  -0 4.08 0 3.4 13.5 E8E4DA
+    box -0 4.83 0 3.4 0.75 13.5 E8E4DA
+    tbox -0 5.58 0 3.4 13.5  -0 6.4 0 2.38 12.56 B8502A
+    box 3.42 4.0 0 0.04 0.4 12.6 C8501E
+    windows 3.46 4.6 -12 0 24 0.9 lit 0.6 2.4
+    text 3.52 5.7 0 0.95 1A2A5A INDIA
+    cyl -2 6.4 9 0.07 0.05 5 5 D8DCE2
+    dome -1 6.4 -8 1.3 1.2 F2F4F8 shiny
+
+shape AN_Q_RUNWAY
+    # A wheeled transport plane on the blue ice runway: a round silver body, high wings, four engines. (Invented.)
+    box 0 0.02 0 16 0.03 58 8CB8E8 shiny
+    repeat 8 0 0 15
+    mirrorx
+    cyl 14.5 0 -52 0.3 0.05 0.9 6 1E1E24
+    blob 0 4.4 0 2.6 2.6 16 D8DEE6 plain shiny
+    blob 0 4.6 13 2.2 2.1 4.4 D8DEE6 plain shiny
+    windscreen 0 5.6 15.6 1.3 0.5 0.6
+    box 0 3.9 0 2.66 0.3 11 C8302A
+    tbox 0 6.7 1 18 2.4  0 7.1 1 17 1.6 C8D0DA
+    repeat 4 7.4 0 0
+    blob -11.1 6.2 2.2 0.8 0.8 2.4 8A939F plain
+    repeat 4 7.4 0 0
+    cyl -11.1 5.3 4.7 0.06 0.06 1.9 5 2A2E36
+    tbox 0 4.8 -14.5 0.35 3  0 11 -17 0.15 1.4 C8302A
+    tbox 0 5.6 -15.5 7 1.6  0 5.9 -15.5 6.5 1.2 C8D0DA
+    mirrorx
+    tyre 2.6 0.8 -1 0.8 0.6
+    mirrorx
+    tube 1.6 3 -1 2.6 0.9 -1 0.2 6 6A7078
+    tyre 0 0.6 11 0.6 0.45
+    tube 0 2.4 11 0 0.7 11 0.14 5 6A7078
+    person 8 0 6 180 wave man top coat E8B020 bottom trousers 22262E hat beanie 22262E
+
+shape AN_Q_CAMP
+    home place:QUEEN_MAUD_LAND | 0.0025 8 40 | free
+    dome 0 0 -3 1.9 1.7 E86A20
+    dome 1 0 3 1.6 1.5 E8B020
+    hip -1 0 8 1.4 1.4 1.8 0.05 C8302A
+    box 2.6 0.35 0 0.45 0.35 0.7 6A4A2A
+    repeat 3 0 0 1.1
+    cyl 3 0 -7 0.4 0.4 1.1 9 2A5AA8
+    cyl -3 0 0 0.04 0.04 3.4 5 8A6A40
+    tri -3 3.4 0 -3 2.8 0 -3 3.1 1.2 E8E8E8
+    person 3.2 0 2.4 0 squat man top coat C8302A bottom trousers 22262E hat beanie 1E2A3A
+    person 3.6 0 -2 -50 stand woman top coat 1E6AA8 bottom trousers 22262E hat ushanka 3A2E26 carry backpack
+
+shape AN_Q_PETRELS
+    # Snow petrels, all white, about a rock where they nest.
+    home place:QUEEN_MAUD_LAND | 0.004 12 60 | free
+    rock 0 -0.6 0 6 6 7 6A5446 strata 3 c2 80685A table 0.3 rough 1.6
+    animal snowpetrel 1.6 4.6 1 90 stand
+    animal snowpetrel 1.9 3.2 -1.4 60 stand
+    part turn 0 9 0 0 1 0 7
+    animal snowpetrel 6 9 0 180 fly
+    animal snowpetrel -5 10.2 2 0 fly
+    animal snowpetrel 1 11 -7 90 fly
+    end
+
+# ---- Polar plateau -------------------------------------------------------------------------------------------------
+
+shape AN_P_VOSTOK
+    # Russia's Vostok: the drill tower in its green cover, the old huts half under the snow, the long new house on legs.
+    tbox 4 0 -20 3.6 3.6  4 17 -20 1.6 1.6 2E7A6A
+    tbox 4 17.03 -20 1.8 1.8  4 19.4 -20 0.3 0.3 C8302A
+    repeat 4 0 4 0
+    box 7.2 2.5 -20 0.06 0.5 0.6 E8D080 lit
+    tbox -2 -0.6 -20 2.46 4.85  -2 0.45 -20 3 5 B8562A
+    box -2 1.34 -20 3 0.89 5 B8562A
+    tbox -2 2.23 -20 3 5  -2 3.2 -20 2.1 4.65 8A939F
+    tbox 3 -0.9 -8 2.13 4.27  3 0.04 -8 2.6 4.4 7A5A3A
+    box 3 0.83 -8 2.6 0.8 4.4 7A5A3A
+    tbox 3 1.63 -8 2.6 4.4  3 2.5 -8 1.82 4.09 9AA2AE
+    windows 5.66 1.4 -11.4 0 6.8 0.7 lit 0.7 2.2
+    tbox -4 -1 -2 1.97 3.88  -4 -0.12 -2 2.4 4 3A6AA0
+    box -4 0.63 -2 2.4 0.75 4 3A6AA0
+    tbox -4 1.38 -2 2.4 4  -4 2.2 -2 1.68 3.72 9AA2AE
+    blob 6 -0.2 -10 2.4 1.2 6 E8EEF8 0.3 plain
+    blob -3 -0.3 -27 6 2 5 E8EEF8 0.3 plain
+    repeat 5 0 0 8
+    mirrorx
+    cyl -3.4 0 6 0.25 0.25 3.6 6 4A4E56
+    tbox -8 3.4 22 3.44 17.46  -8 4.61 22 4.2 18 E8EAEE
+    box -8 5.64 22 4.2 1.03 18 E8EAEE
+    tbox -8 6.68 22 4.2 18  -8 7.8 22 2.94 16.74 2A5AA8
+    repeat 5 0 0 8
+    cyl -11 0 6 0.25 0.25 3.6 6 4A4E56
+    box -3.76 4.4 22 0.04 0.35 17 C8302A
+    windows -3.72 5.6 6 0 32 1 lit 0.6 2.6
+    text -3.66 7.0 22 1.2 1F2E5A RUSSIA
+    cyl 8 0 0 0.09 0.06 11 5 C8302A
+    halo 8 11 0 0.5 0.06 8 E8E8E8
+    box 8.1 2.4 6 0.08 0.95 3.2 F4F4F0
+    cyl 8 0 3.2 0.09 0.09 1.6 5 6A4A2A
+    cyl 8 0 8.8 0.09 0.09 1.6 5 6A4A2A
+    text 8.2 2.85 6 0.72 1F2E5A VOSTOK
+    text 8.2 1.95 6 0.66 C8302A -89.2 C 1983
+    person 7 0 -3 0 walk man top coat C8302A bottom trousers 22262E hat ushanka 4A3A2A
+
+shape AN_P_CONCORDIA
+    # Concordia of France and Italy: two round towers of three storeys on legs, a covered walk between them.
+    ring 10 7.2
+    at 0 0 -14
+    cyl 0 0 0 0.35 0.35 4 7 4A4E56
+    at 0 0 14
+    ring 10 7.2
+    cyl 0 0 0 0.35 0.35 4 7 4A4E56
+    at 0 0 -14
+    cyl 0 3.8 0 9.2 9.2 0.5 18 6A7078
+    cyl 0 4.3 0 9 9 9 18 E4E2DA
+    cyl 0 13.3 0 9 7.4 1.0 18 A8B0BC
+    ring 18 9.04
+    box 0 6.0 0 0.04 0.55 0.6 1E2A38 glass
+    ring 18 9.04
+    box 0 8.8 0 0.04 0.55 0.6 F0D070 lit
+    ring 18 9.04
+    box 0 11.6 0 0.04 0.55 0.6 1E2A38 glass
+    cyl 0 14.3 0 0.08 0.06 5 5 D8DCE2
+    dome 3 14.3 0 1.4 1.3 F2F4F8 shiny
+    text 9.2 7.4 0 1.3 1F3A8A FRANCE
+    at 0 0 14
+    cyl 0 3.8 0 9.2 9.2 0.5 18 6A7078
+    cyl 0 4.3 0 9 9 9 18 E4E2DA
+    cyl 0 13.3 0 9 7.4 1.0 18 A8B0BC
+    ring 18 9.04
+    box 0 6.0 0 0.04 0.55 0.6 1E2A38 glass
+    ring 18 9.04
+    box 0 8.8 0 0.04 0.55 0.6 1E2A38 glass
+    ring 18 9.04
+    box 0 11.6 0 0.04 0.55 0.6 F0D070 lit
+    cyl -2 14.3 0 0.5 0.5 1.6 10 C8302A
+    text 9.2 7.4 0 1.3 1F7A4A ITALY
+    at 0 0 0
+    tbox 0 6.9 0 1.64 5.82  0 7.83 0 2 6 C8501E
+    box 0 8.63 0 2 0.8 6 C8501E
+    tbox 0 9.43 0 2 6  0 10.3 0 1.4 5.58 A8B0BC
+    windows 2.04 8.4 -4 0 8 0.8 lit 0.6 2
+    person 12 0 2 0 walk man top coat D8401C bottom trousers 22262E hat beanie 1E2A3A
+    person 12.5 0 4 -20 walk woman top coat 1E6AA8 bottom trousers 22262E hat beanie E8E8E8
+
+shape AN_P_TRAIN
+    home place:POLAR_PLATEAU | 0.0015 10 60 | free
+    # A traverse across the plateau: a round-cabbed tractor hauling tanks and a living sledge.
+    mirrorx
+    tbox 1.4 0 10 0.37 2.72  1.4 0.38 10 0.45 2.8 22262E
+    mirrorx
+    box 1.4 0.71 10 0.45 0.33 2.8 22262E
+    mirrorx
+    tbox 1.4 1.04 10 0.45 2.8  1.4 1.4 10 0.32 2.6 39404A
+    tbox 0 1.1 10 0.94 2.52  0 1.4 10 1.15 2.6 E8B020
+    box 0 1.66 10 1.15 0.26 2.6 E8B020
+    tbox 0 1.92 10 1.15 2.6  0 2.2 10 0.8 2.42 C89018
+    tbox 0 2.2 10.6 0.94 1.26  0 2.64 10.6 1.15 1.3 E8B020
+    box 0 3.02 10.6 1.15 0.38 1.3 E8B020
+    tbox 0 3.39 10.6 1.15 1.3  0 3.8 10.6 0.8 1.21 C89018
+    windscreen 0 3.1 11.95 0.95 0.5 0.2
+    headlamps 0 1.7 12.65 0.8
+    cyl 0.8 3.6 8.4 0.12 0.12 1.2 6 39404A
+    repeat 2 0 0 -7.5
+    tube 0 1.7 -0.5 0 1.7 4.0 1.15 12 D8DCE2 shiny
+    repeat 2 0 0 -7.5
+    box 0 0.55 1.7 1.3 0.14 2.6 6A7078
+    mirrorx
+    box 1.0 0.2 1.7 0.14 0.18 2.9 39404A
+    mirrorx
+    box 1.0 0.2 -5.8 0.14 0.18 2.9 39404A
+    mirrorx
+    box 1.0 0.2 -13.5 0.14 0.18 3.2 39404A
+    tbox 0 0.65 -13.5 1.11 3.1  0 1.39 -13.5 1.35 3.2 C8302A
+    box 0 2.03 -13.5 1.35 0.63 3.2 C8302A
+    tbox 0 2.66 -13.5 1.35 3.2  0 3.35 -13.5 0.94 2.98 D8DCE2
+    windows 1.4 2.1 -15.8 0 4.6 0.7 lit 0.6 1.6
+    tube 0 0.6 4.4 0 0.9 7.4 0.07 4 39404A
+
+shape AN_P_SASTRUGI
+    # Long waves of wind-cut snow, their steep sides casting blue shadows.
+    home place:POLAR_PLATEAU | 0.014 3 60 | free
+    dune 0 -0.15 0 8 2.0 14 F0F4FA c2 9CB6E0
+    dune 7 -0.2 10 6 1.3 11 EAF0F8 c2 A4BCE4
+    dune -8 -0.2 -9 8 1.5 10 EEF2F8 c2 9CB4DC
+
+shape AN_P_DRUMS
+    home place:POLAR_PLATEAU | 0.011 5 24 | free
+    repeat 5 0 0 0.95
+    cyl 0 0 -2 0.42 0.42 1.05 10 C8302A
+    repeat 4 0 0 0.95
+    cyl 0.9 0 -1.6 0.42 0.42 1.05 10 2A5AA8
+    tube 0.3 1.3 -2.2 0.6 0.95 1 0.42 10 E8B020
+    cyl -0.4 0 2.8 0.04 0.04 3.2 5 8A6A40
+    tri -0.4 3.2 2.8 -0.4 2.6 2.8 -0.4 2.9 3.9 111418
+    blob -0.8 -0.3 0 1.4 0.8 3.4 EAF0F8 0.3 plain
+
+shape AN_P_OLDSLED
+    # The tail of an old sledge sticking out of the drift that has swallowed the rest.
+    home place:POLAR_PLATEAU | 0.004 7 35 | free
+    blob 0 -0.5 1 2.6 1.3 4 ECF1F9 0.25 plain
+    mirrorx
+    tube 0.8 0.1 0 0.8 2.0 -3.6 0.1 5 6A4A2A
+    tube -0.8 1.0 -1.7 0.8 1.0 -1.7 0.07 4 6A4A2A
+    tube -0.8 1.6 -2.8 0.8 1.6 -2.8 0.07 4 6A4A2A
+    tube -0.8 2.0 -3.6 0.8 2.0 -3.6 0.07 4 C8302A
+
+shape AN_P_MAST
+    home place:POLAR_PLATEAU | 0.009 6 28 | free
+    cyl 0 0 0 0.1 0.06 6 6 9AA2AE
+    mirrorx
+    tube 0 4.5 0 1.8 0 1.4 0.02 3 4A4E56
+    part turn 0 6.1 0 0 1 0 40 wind
+    ring 3 0.5
+    dome 0 6.1 0 0.14 0.12 C8302A
+    ring 3 0
+    tube 0 6.12 0 0.5 6.12 0 0.02 3 39404A
+    end
+    box 0 2.2 0 0.35 0.3 0.35 E8EAEE
+    quad 0.1 3.4 -0.9 0.1 3.4 0.9 0.5 2.9 0.9 0.5 2.9 -0.9 1E2E5A shiny
+
+shape AN_P_CAMP
+    home place:POLAR_PLATEAU | 0.004 8 28 | free
+    tbox 0 0.2 0 1.15 2.52  0 0.8 0 1.4 2.6 C8302A
+    box 0 1.32 0 1.4 0.52 2.6 C8302A
+    tbox 0 1.84 0 1.4 2.6  0 2.4 0 0.98 2.42 9A2018
+    windows 1.44 1.4 -1.8 0 3.6 0.6 lit 0.8 1.6
+    mirrorx
+    box 1.1 0.15 0 0.14 0.15 3.2 39404A
+    hip 1 0 7 1.3 1.3 2.1 0.05 E8B020
+    cyl -2 0 3 0.45 0.45 1.1 9 2A5AA8
+    cyl 1 2.4 0 0.12 0.12 0.8 5 39404A
+    blob 0.6 3.5 0 0.4 0.28 0.4 E8EEF6 0.4 plain
+    person 2.8 0 1.6 0 stand man top coat C8302A bottom trousers 22262E hat ushanka 4A3A2A
+    blob 2.95 1.55 1.6 0.16 0.12 0.16 F4F8FC 0.5 plain
