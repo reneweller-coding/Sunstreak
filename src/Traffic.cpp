@@ -271,6 +271,9 @@ bool trailNext( TrailMark &last, double s, float x, float yaw, float piece, Trai
 
 void Traffic::reset( uint64_t seed, double startS )
 {
+    m_cleared.clear();
+    m_ploughStage = -1;
+    m_ploughAhead = m_ploughNext = 0.0;
     m_cars.clear();
     m_obstacles.clear();
     m_sites.clear();
@@ -2046,6 +2049,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         c.m_braking = want < c.m_speed - 1.5f;
         c.m_speed = approach( c.m_speed, std::max( 0.0f, want ), want < c.m_speed ? braking : 0.5f, dt );
+        // A plough keeps to the lane it clears.
+        if ( c.m_plough == 2 && !closedAhead( laneBefore, 120.0 ) ) c.m_lane = laneBefore;
         // Before it changes lanes a car indicates for a moment and only then moves over (where the lines are a
         // suggestion nobody does, and whoever makes way for a siren or a flash of the headlights goes at once).
         if ( c.m_lane != laneBefore && !c.m_chaos && !c.m_siren && c.m_yield <= 0.0f )
@@ -2268,6 +2273,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
 
     weddingStep( dt, player, ev );
     weddingSpawn( track, player, models );
+    ploughStep( track, player, models );
 
     // Cones and boards.
     const TrackFrame pf = track.frameAt( player.m_s );

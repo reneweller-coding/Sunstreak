@@ -1715,6 +1715,20 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
         return v;
     };
 
+    // The lanes the snow ploughs have cleared, under the tyres' marks.
+    if ( in.m_traffic && in.m_slush > 0.0f && !in.m_traffic->m_cleared.empty() )
+    {
+        setF( s, "intensity", 1.0f );
+        setF( s, "roundSprite", 0.0f );
+        rlBegin( RL_QUADS );
+        drawCleared( in.m_traffic->m_cleared, *in.m_track, in.m_player ? in.m_player->m_s : 0.0, in.m_slush,
+                     lerpf( 0.3f, 1.0f, smoothstepf( -6.0f, 15.0f, e.m_sunElevation ) ),
+                     [&]( const Vec3d &a, const Vec3d &b, const Vec3d &c, const Vec3d &d, Color col )
+                     { quad( bent( a ), bent( b ), bent( c ), bent( d ), col ); } );
+        rlEnd();
+        rlDrawRenderBatchActive();
+    }
+
     // The tyres' marks on the road and their ruts in snow and sand, fading at the end of their forty seconds.
     if ( in.m_skids && !in.m_skids->empty() )
     {

@@ -15,6 +15,7 @@
  */
 #pragma once
 
+#include "SnowPlough.h"
 #include "Car.h"
 #include "Crash.h"
 #include "Customs.h"
@@ -197,6 +198,8 @@ struct TrafficCar
     float  m_stun = 0.0f;              ///< seconds it brakes after a knock
     bool   m_blind = false;            ///< testing: it neither sees the player nor makes way
     uint32_t m_trail = 0;              ///< the number its marks on the road go by (0: none yet)
+    uint8_t  m_plough = 0;             ///< a snow plough: 0 not looked yet, 1 no, 2 yes
+    uint32_t m_strip = 0;              ///< a plough's cleared lane (ClearedStrip::m_id, 0: none yet)
 
     int   m_pack = 0;              ///< one of a motorcycle club's pack: its number (0: none)
     int   m_place = 0;             ///< and its place in the formation, 0 the road captain
@@ -455,6 +458,18 @@ public:
     bool  m_wintry = false;   ///< snow or near freezing: hardly anyone rides a two-wheeler
     Calendar m_calendar;          ///< what comes only at its time (the game sets it; off: nothing does)
     bool     m_snowNow = false;   ///< snow lies or falls round the car (winter service)
+    std::vector<ClearedStrip> m_cleared;   ///< the lanes the snow ploughs have cleared
+
+    /**
+     * @brief A snow plough comes at once (testing).
+     * @param[in] ahead     how far ahead of the player (m)
+     * @param[in] oncoming  it comes the other way, where the road has two directions
+     */
+    void ploughNow( double ahead, bool oncoming )
+    {
+        m_ploughAhead = ahead;
+        m_ploughOncoming = oncoming;
+    }
     bool  m_harvest = false;  ///< harvest time where the car is: loaded trailers on the country roads
     float m_slideGrip = 1.0f;   ///< what slides goes farther below 1: 0.75 on a wet road, 0.5 on snow and ice
     std::vector<Rider>      m_riders;           ///< riders off their two-wheelers
@@ -679,6 +694,28 @@ private:
      */
     int timedPick( const Models &models, const Track &track, const BiomeDef &place, BiomeE id, bool wide,
                    double s ) const;
+
+    /**
+     * @brief The ploughs' cleared lanes follow them (SnowPlough.cpp).
+     * @param[in] track   the road
+     * @param[in] player  the player's car
+     * @param[in] models  the vehicles
+     */
+    void ploughStep( const Track &track, const PlayerCar &player, const Models &models );
+
+    /**
+     * @brief In snow, a stage without a plough gets one of its place's, where the calendar runs.
+     * @param[in] track   the road
+     * @param[in] player  the player's car
+     * @param[in] models  the vehicles
+     */
+    void ploughForce( const Track &track, const PlayerCar &player, const Models &models );
+
+    double   m_ploughAhead = 0.0;       ///< testing: one is to come this far ahead (0: none)
+    bool     m_ploughOncoming = false;  ///< testing: the other way
+    long     m_ploughStage = -1;        ///< the stage that has had its plough
+    double   m_ploughNext = 0.0;        ///< no new try for one before this distance
+    uint32_t m_stripCount = 0;          ///< strips so far
 
     /**
      * @brief Brings a wedding convoy when one is due: on a Saturday or Sunday, in the slow lane, beyond the fog.

@@ -23,6 +23,7 @@
 #include "FieldWork.h"
 #include "FarmPlace.h"
 #include "Data.h"
+#include "SnowPlough.h"
 #include "Customs.h"
 #include "Drives.h"
 #include "Fields.h"
@@ -8885,6 +8886,20 @@ int main( int argc, char **argv )
     }
     motorcycleTests();
     packTests();
+    {   // The lane behind a snow plough.
+        ClearedStrip ahead;   // one that drives the player's way: behind it is below it
+        ahead.m_blade = 1000.0;
+        ahead.m_far = 1000.0 - ClearedLength;
+        ClearedStrip against = ahead;   // one coming the other way: behind it is above it
+        against.m_far = 1000.0 + ClearedLength;
+        check( clearedShare( ahead, 999.0 ) == 1.0f && clearedShare( ahead, 1001.0 ) == 0.0f &&
+                   clearedShare( against, 1001.0 ) == 1.0f && clearedShare( against, 999.0 ) == 0.0f,
+               "a plough's lane lies behind its blade, whichever way it drives" );
+        check( clearedShare( ahead, ahead.m_far + 0.5 * ClearedFade ) == 0.5f && clearedShare( ahead, ahead.m_far - 1.0 ) == 0.0f &&
+                   ClearedLength >= 400.0,
+               "it fades back to snow at its far end" );
+        check( ploughShape( "CU_PLOUGH_FI" ) && !ploughShape( "CU_WED_DE" ), "a plough is known by its shape" );
+    }
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }
