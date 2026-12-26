@@ -1,0 +1,115 @@
+# The league (src/League.h): where its races can be, and who drives in them.
+#
+#   venue | PLACE | KIND | CONTINENT | MONTH | HOUR | WEATHER
+#
+# PLACE an ID of data/places. KIND one of CITY (by night), PASS (a pass or a legendary road), WET (rain or snow), DRY
+# (desert or steppe), COAST, OPEN (anything else). CONTINENT one of EU AF AS NA SA OC. MONTH 1..12, HOUR 0..23 (local),
+# WEATHER one of CLEAR RAIN SNOW FOG. A season draws one of each of the first five kinds and three more.
+
+venue | TOKYO       | CITY | AS | 10 | 22 | CLEAR
+venue | LAS_VEGAS   | CITY | NA |  4 | 22 | CLEAR
+venue | HONG_KONG   | CITY | AS | 11 | 21 | CLEAR
+venue | SINGAPORE   | CITY | AS |  8 | 21 | CLEAR
+venue | DUBAI       | CITY | AS |  1 | 22 | CLEAR
+venue | SHANGHAI    | CITY | AS |  9 | 22 | CLEAR
+venue | BANGKOK     | CITY | AS | 12 | 22 | CLEAR
+venue | NEW_YORK    | CITY | NA |  5 | 23 | CLEAR
+venue | PARIS       | CITY | EU | 10 | 22 | CLEAR
+venue | CHICAGO     | CITY | NA |  9 | 22 | CLEAR
+venue | SAO_PAULO   | CITY | SA |  6 | 21 | CLEAR
+venue | CAIRO       | CITY | AF |  3 | 22 | CLEAR
+
+venue | STELVIO        | PASS | EU |  7 | 11 | CLEAR
+venue | FURKA_PASS     | PASS | EU |  8 | 14 | CLEAR
+venue | GROSSGLOCKNER  | PASS | EU |  7 | 10 | CLEAR
+venue | SANI_PASS      | PASS | AF |  3 | 13 | CLEAR
+venue | TRANSFAGARASAN | PASS | EU |  8 | 17 | CLEAR
+venue | KARAKORAM      | PASS | AS |  6 | 11 | CLEAR
+venue | IROHAZAKA      | PASS | AS | 11 | 15 | CLEAR
+venue | YUNGAS         | PASS | SA |  5 | 10 | FOG
+venue | PIKES_PEAK     | PASS | NA |  7 |  9 | CLEAR
+venue | TROLLSTIGEN    | PASS | EU |  6 | 16 | CLEAR
+venue | CHAPMANS_PEAK  | PASS | AF |  2 | 18 | CLEAR
+venue | ROUTE_66       | PASS | NA |  5 | 17 | CLEAR
+
+venue | BERGEN        | WET | EU | 10 | 14 | RAIN
+venue | SEATTLE       | WET | NA | 11 | 13 | RAIN
+venue | FIORDLAND     | WET | OC |  4 | 11 | RAIN
+venue | KERALA        | WET | AS |  7 | 15 | RAIN
+venue | DALTON        | WET | NA |  2 | 12 | SNOW
+venue | ROAD_OF_BONES | WET | AS |  1 | 12 | SNOW
+venue | CONNEMARA     | WET | EU |  9 | 16 | RAIN
+venue | ROTORUA       | WET | OC |  6 | 11 | RAIN
+
+venue | NAMIB            | DRY | AF |  5 | 16 | CLEAR
+venue | GOBI             | DRY | AS |  9 | 12 | CLEAR
+venue | ATACAMA          | DRY | SA |  3 | 17 | CLEAR
+venue | RED_CENTRE       | DRY | OC |  5 |  8 | CLEAR
+venue | KAZAKH_STEPPE    | DRY | AS |  6 | 18 | CLEAR
+venue | MONGOLIAN_STEPPE | DRY | AS |  7 | 10 | CLEAR
+venue | TASSILI          | DRY | AF | 11 | 16 | CLEAR
+venue | NAZCA            | DRY | SA | 10 | 12 | CLEAR
+venue | WADI_RUM         | DRY | AS |  3 | 17 | CLEAR
+venue | DESERT           | DRY | NA |  4 |  9 | CLEAR
+
+venue | AMALFI            | COAST | EU |  5 | 11 | CLEAR
+venue | GREAT_OCEAN_ROAD  | COAST | OC |  2 | 17 | CLEAR
+venue | BIG_SUR           | COAST | NA |  9 | 18 | CLEAR
+venue | ATLANTIC_ROAD     | COAST | EU |  6 | 20 | CLEAR
+venue | CAUSEWAY_COAST    | COAST | EU |  5 | 14 | CLEAR
+venue | ALGARVE           | COAST | EU |  4 | 10 | CLEAR
+venue | VALPARAISO        | COAST | SA | 12 | 11 | CLEAR
+venue | JEDDAH            | COAST | AS |  1 | 17 | CLEAR
+venue | ZANZIBAR          | COAST | AF |  8 |  9 | CLEAR
+
+venue | KYOTO           | OPEN | AS |  4 |  9 | CLEAR
+venue | HAVANA          | OPEN | NA |  1 | 17 | CLEAR
+venue | MARRAKECH       | OPEN | AF |  3 | 15 | CLEAR
+venue | NAIROBI         | OPEN | AF |  8 | 12 | CLEAR
+venue | TITICACA        | OPEN | SA |  6 | 13 | CLEAR
+venue | MACKENZIE_BASIN | OPEN | OC | 11 | 19 | CLEAR
+venue | BUENOS_AIRES    | OPEN | SA |  4 | 18 | CLEAR
+venue | SAMARKAND       | OPEN | AS |  5 |  7 | CLEAR
+
+# The drivers: eleven per division (0 rookie, 1 continental, 2 world). All invented.
+#
+#   rival | DIV | NAME | COUNTRY | CAR | BIKE | PAINT | TRAIT | ABOUT | BEFORE | AFTER THEY BEAT YOU | AFTER YOU BEAT THEM
+#
+# CAR 0..3, BIKE 0..9, PAINT 0..13. TRAIT one of RAIN SLIPSTREAM LATE_BRAKER ROCKET STEADY DEFENDER NIGHT_OWL GOAT
+# HOTHEAD. The lines are upper case ASCII, short enough for one row.
+
+rival | 0 | TILDA ROOS      | SWEDEN       | 1 | 0 | 3  | RAIN        | LEARNED TO DRIVE ON A WET FARM TRACK.       | HOPE IT POURS. FOR ME, ANYWAY.       | PUDDLES ARE MY FRIENDS.             | NEXT TIME I PRAY FOR CLOUDS.
+rival | 0 | BRUNO CASTEL    | PORTUGAL     | 0 | 3 | 5  | SLIPSTREAM  | NEVER PAYS FOR HIS OWN HEADWIND.            | MIND IF I FOLLOW YOU A WHILE?        | THANKS FOR THE TOW.                 | YOU LEFT NO DRAUGHT TO BORROW.
+rival | 0 | NADIA OREL      | SLOVENIA     | 3 | 1 | 1  | LATE_BRAKER | BRAKES WHEN THE OTHERS HAVE FINISHED.       | SEE YOU AT THE LAST POSSIBLE METRE.  | BRAKES ARE ONLY A SUGGESTION.       | ALL RIGHT. YOU BRAKED SMARTER.
+rival | 0 | KOFI MENSAH-DOE | GHANA        | 2 | 4 | 9  | ROCKET      | PRACTISES STARTS IN THE SUPERMARKET QUEUE.  | BLINK AT THE LIGHTS AND I AM GONE.   | THE FIRST METRE IS THE BEST ONE.    | GREAT DRIVE. I ONLY HAD THE START.
+rival | 0 | AGNES FARKAS    | HUNGARY      | 1 | 6 | 7  | STEADY      | A DRIVING INSTRUCTOR ON HER WEEKENDS.       | TIDY LINES TODAY, PLEASE.            | PATIENCE. IT ALWAYS PAYS.           | VERY TIDY. FULL MARKS.
+rival | 0 | RUBEN ACOSTA    | URUGUAY      | 0 | 5 | 2  | DEFENDER    | POLITE IN EVERY WAY BUT ONE.                | THERE IS ROOM. JUST NOT THERE.       | SORRY, THAT LANE WAS TAKEN.         | YOU FOUND THE OTHER WAY ROUND.
+rival | 0 | MEI-LIN QUACH   | VIETNAM      | 3 | 8 | 11 | NIGHT_OWL   | BAKES BREAD BEFORE DAWN, RACES AFTER DUSK.  | I AM WIDE AWAKE. ARE YOU?            | THE NIGHT SHIFT WINS AGAIN.         | TOO EARLY IN THE DAY FOR ME.
+rival | 0 | ELSA BRUNNER    | AUSTRIA      | 1 | 7 | 4  | GOAT        | GREW UP ABOVE THE LAST BUS STOP.            | UPHILL IS JUST A FLAT WITH OPINIONS. | COME VISIT. THE HILLS ARE NICE.     | YOU CLIMB LIKE A LOCAL.
+rival | 0 | JONAH PRITCHARD | WALES        | 2 | 9 | 0  | HOTHEAD     | QUICK, LOUD AND SORRY AFTERWARDS.           | FLAT OUT. WHAT ELSE IS THERE?        | DID YOU SEE THAT? I SAW THAT!       | ONE LITTLE MISTAKE. OR FIVE.
+rival | 0 | SANNE VERMEER   | NETHERLANDS  | 0 | 2 | 6  | STEADY      | COUNTS HER LAPS EVEN WHEN THERE ARE NONE.   | A CLEAN RACE TO YOU.                 | SLOW AND SURE, BUT NOT THAT SLOW.   | WELL DRIVEN. TRULY.
+rival | 0 | PRIYA NAIDOO    | SOUTH AFRICA | 3 | 3 | 8  | ROCKET      | WON HER CAR IN A RAFFLE AND KEPT GOING.     | LUCKY NUMBER TODAY: ONE.             | LUCK HAD NOTHING TO DO WITH IT.     | FINE, YOU WIN THE RAFFLE.
+
+rival | 1 | INGRID SOLHEIM  | NORWAY       | 3 | 6 | 3  | RAIN        | CHECKS THE SKY, THEN SMILES AT THE CLOUDS.  | GOOD DRIVING WEATHER, IF YOU ASK ME. | THE SPRAY SUITED ME FINE.           | YOU SWIM BETTER THAN I THOUGHT.
+rival | 1 | MATEO LUCERO    | ARGENTINA    | 0 | 1 | 5  | SLIPSTREAM  | HAS SEEN MORE TAIL LIGHTS THAN ANYONE.      | GO ON, YOU LEAD. I INSIST.           | PERFECT TIMING, IF I SAY SO.        | I PULLED OUT TOO LATE. AGAIN.
+rival | 1 | YASMIN HADDAD   | JORDAN       | 2 | 3 | 1  | LATE_BRAKER | TRUSTS HER FEET MORE THAN ANY BOARD.        | THE BEND CAN WAIT.                   | LATE, BUT NOT TOO LATE.             | TOO LATE, THAT TIME.
+rival | 1 | DARIO VENTIMIGLIA | ITALY      | 1 | 5 | 9  | ROCKET      | STILL STARTS AS IF THE BELL HAD RUNG.       | READY? I WAS READY YESTERDAY.        | FAST AWAY, FIRST HOME.              | A LONG ROAD TAKES THE SHINE OFF ME.
+rival | 1 | HANA KOVARIK    | CZECHIA      | 0 | 7 | 7  | STEADY      | HAS NEVER ONCE SCRATCHED A WHEEL.           | NO SURPRISES FROM ME.                | EXACTLY AS PLANNED.                 | YOU SURPRISED ME. NICELY.
+rival | 1 | SOFIA ARANDA    | PERU         | 3 | 0 | 2  | DEFENDER    | ONE MOVE, WELL CHOSEN.                      | I ONLY NEED TO MOVE ONCE.            | ONE MOVE WAS ENOUGH.                | YOU WERE TWO MOVES AHEAD.
+rival | 1 | LIAM OKEKE      | IRELAND      | 2 | 8 | 11 | NIGHT_OWL   | RADIO HOST BY NIGHT, DRIVER BY LATER NIGHT. | THIS ONE GOES OUT TO YOU.            | STAY TUNED FOR MY NEXT WIN.         | DEDICATE THE NEXT SONG TO YOURSELF.
+rival | 1 | AMARA DIALLO    | SENEGAL      | 1 | 2 | 4  | GOAT        | FINDS THE FAST WAY UP ANYTHING.             | SEE YOU AT THE TOP.                  | THE VIEW IS LOVELY FROM IN FRONT.   | YOU GOT THERE FIRST. BRAVO.
+rival | 1 | VIKTOR HALLAS   | ESTONIA      | 0 | 9 | 0  | HOTHEAD     | HAS A THEORY ABOUT THE BRAKE PEDAL.         | IT IS ALL OR NOTHING.                | TODAY IT WAS ALL!                   | TODAY IT WAS NOTHING.
+rival | 1 | CHLOE BEAUMONT  | CANADA       | 3 | 4 | 6  | RAIN        | SHOVELS SNOW TO WARM UP.                    | BRING A COAT.                        | STAY WARM OUT THERE.                | OKAY, THAT WAS COOL. REALLY COOL.
+rival | 1 | RINA SATO       | JAPAN        | 2 | 1 | 8  | GOAT        | KNOWS EVERY HAIRPIN BY ITS NUMBER.          | LET US ENJOY THE BENDS.              | THANK YOU FOR THE CHASE.            | SPLENDID. TEACH ME THAT ONE.
+
+rival | 2 | FREYA LINDGAARD | DENMARK      | 0 | 9 | 3  | RAIN        | WORLD RECORD HOLDER IN HER OWN DRIVEWAY.    | A LITTLE DRIZZLE WOULD BE KIND.      | WET OR DRY, I TAKE IT.              | YOU MADE THE WATER LOOK EASY.
+rival | 2 | TARIQ BENSALEM  | MOROCCO      | 2 | 9 | 5  | SLIPSTREAM  | WAITS, THEN WAITS SOME MORE, THEN GOES.     | PATIENCE IS MY HORSEPOWER.           | WORTH THE WAIT.                     | I WAITED ONE BEND TOO LONG.
+rival | 2 | LUCIA FERREYRA  | SPAIN        | 3 | 1 | 1  | LATE_BRAKER | BRAKE MARKERS ARE DECORATION TO HER.        | FIRST TO BLINK LOSES.                | I DID NOT BLINK.                    | YOU HAVE VERY STEADY EYES.
+rival | 2 | OKSANA MARCHUK  | UKRAINE      | 2 | 5 | 9  | ROCKET      | GONE BEFORE THE FLAG HAS FINISHED FALLING.  | TRY TO KEEP UP FROM THE START.       | A GOOD START IS HALF OF IT.         | THE OTHER HALF WAS YOURS.
+rival | 2 | HELENA VOGT     | GERMANY      | 0 | 2 | 7  | STEADY      | THREE SEASONS WITHOUT A SINGLE MISTAKE.     | I WILL BE EXACTLY WHERE YOU EXPECT.  | CONSISTENCY WINS CHAMPIONSHIPS.     | YOU WERE BETTER THAN FLAWLESS.
+rival | 2 | NIKOLAS PAPPAS  | GREECE       | 1 | 3 | 2  | DEFENDER    | A GENTLEMAN WHO OWNS THE ROAD FOR A SECOND. | NOTHING PERSONAL.                    | NICE TRY. I MEAN THAT.              | YOU EARNED THAT LANE.
+rival | 2 | ZURI KAMAU      | KENYA        | 2 | 8 | 11 | NIGHT_OWL   | SEES IN THE DARK, OR SO SHE SAYS.           | LIGHTS ARE OPTIONAL FOR ME.          | I SAW EVERY BEND COMING.            | YOU MUST HAVE CARROTS FOR BREAKFAST.
+rival | 2 | CAMILA ROCHA    | BRAZIL       | 0 | 6 | 4  | GOAT        | THE SWITCHBACKS CALL HER BY HER FIRST NAME. | EVERY CLIMB IS A PARTY.              | COME DANCING UP THE NEXT ONE.       | YOU DANCE WELL ON A SLOPE.
+rival | 2 | DECLAN MOSS     | AUSTRALIA    | 2 | 9 | 0  | HOTHEAD     | FASTEST MAN WITH A GRASS STAIN.             | NO WORRIES. NO BRAKES EITHER.        | YOU BEAUTY! THAT ONE IS MINE.       | BIT EAGER THERE. MY SHOUT.
+rival | 2 | ANIKA RAO       | INDIA        | 3 | 7 | 8  | STEADY      | WRITES DOWN EVERY BEND AFTERWARDS.          | I HAVE MADE NOTES ON YOU.            | AS MY NOTES PREDICTED.              | A NEW PAGE FOR MY NOTEBOOK.
+rival | 2 | MARISOL VEGA    | MEXICO       | 1 | 4 | 6  | LATE_BRAKER | SINGS WHILE SHE OVERTAKES.                  | I HAVE A SONG READY.                 | THAT WAS THE CHORUS.                | BRAVO. YOU TAKE THE ENCORE.

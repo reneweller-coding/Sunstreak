@@ -518,7 +518,8 @@ void Game::menus( const MenuInput &m )
             }
             break;
         case TitleE::CHAMPIONSHIP:
-            if ( carReady() ) startChampionship();
+            m_state = StateE::LEAGUE;
+            m_menuIndex = 0;
             break;
         case TitleE::TRACK_LAB:
             m_state = StateE::LAB;
@@ -970,9 +971,27 @@ void Game::menus( const MenuInput &m )
         }
         break;
     }
+    case StateE::LEAGUE:
+        // The short cup is the championship as it was, in the garage's car.
+        if ( m.m_accept && m_menuIndex == 2 )
+        {
+            m_audio.play( SfxE::SELECT );
+            if ( carReady() ) startChampionship();
+            break;
+        }
+        leagueMenus( m );
+        break;
+    case StateE::CALENDAR:
+    case StateE::RIVALS:
+    case StateE::TROPHIES: leagueMenus( m ); break;
     case StateE::RESULTS:
     {
         if ( m_stateTime < 1.0f ) break;
+        if ( m_mode == ModeE::LEAGUE )
+        {
+            leagueResultsInput( m );
+            break;
+        }
         const bool champ = m_mode == ModeE::CHAMPIONSHIP;
         const bool qualified = m_place <= QualifyPlace;
         const bool last = m_race.m_round + 1 >= RoundCount;
@@ -1169,7 +1188,7 @@ void Game::draw()
             if ( r.m_braking && std::abs( r.m_s - m_car.m_s ) < 250.0 )
             {
                 const CarSpec &spec = carSpec( m_race.m_drivers[r.m_driver].m_car );
-                lights( roadPose( *m_track, r.m_s, r.m_x, r.m_yaw ), spec.m_width, spec.m_length, 0.65f );
+                lights( roadPose( *m_track, r.m_s, r.m_x, r.m_yaw ), spec.m_bike ? 0.2f : spec.m_width, spec.m_length, 0.65f );
             }
         for ( const TrafficCar &c : m_traffic.m_cars )
         {
@@ -1356,7 +1375,14 @@ void Game::draw()
     {
         const Driver &d = m_race.m_drivers[r.m_driver];
         const float   wobble = r.m_hitTimer > 0.0f ? std::sin( r.m_hitTimer * 25.0f ) * 0.08f * r.m_hitTimer : 0.0f;
-        in.m_cars.push_back( { r.m_s, r.m_x, r.m_yaw + wobble, d.m_car, d.m_paint, 1.0f } );
+        CarDraw       draw{ r.m_s, r.m_x, r.m_yaw + wobble, d.m_car, d.m_paint, 1.0f };
+        if ( const CarSpec &spec = carSpec( d.m_car ); spec.m_bike && m_track )
+        {
+            // A rival on two wheels leans into the bend.
+            draw.m_lean = bikeLean( spec.m_two, m_track->frameAt( r.m_s ).m_curve * r.m_speed * r.m_speed, r.m_speed );
+            draw.m_mesh = &m_models.rivalBike( d.m_car, d.m_paint );
+        }
+        in.m_cars.push_back( draw );
     }
     if ( m_train.active() && m_train.m_stretch.m_line >= 0 &&
          static_cast<size_t>( m_train.m_stretch.m_line ) < m_models.m_trains.size() && m_track )
@@ -1568,10 +1594,15 @@ void Game::draw()
         drawPopups();
         break;
     case StateE::CROSSING: drawCrossing(); break;
+    case StateE::LEAGUE:
+    case StateE::CALENDAR:
+    case StateE::RIVALS:
+    case StateE::TROPHIES: drawLeague(); break;
     }
     const bool menuScreen = m_state == StateE::TITLE || m_state == StateE::LAB || m_state == StateE::CODE_ENTRY ||
                             m_state == StateE::RECORDS || m_state == StateE::GARAGE || m_state == StateE::PASSPORT ||
-                            m_state == StateE::RALLIES;
+                            m_state == StateE::RALLIES || m_state == StateE::LEAGUE || m_state == StateE::CALENDAR ||
+                            m_state == StateE::RIVALS || m_state == StateE::TROPHIES;
     if ( menuScreen ) drawPopups();
 
     if ( m_nowTimer < 4.5f && !m_nowPlaying.empty() && m_state != StateE::PASSPORT && m_state != StateE::RALLIES &&
@@ -1749,6 +1780,11 @@ void Game::drawResults()
 
 void Game::drawRaceResults()
 {
+    if ( m_mode == ModeE::LEAGUE )
+    {
+        drawLeagueResults();
+        return;
+    }
     drawHud();
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = unit();
@@ -3567,13 +3603,14 @@ void Game::drawHud()
         drawTextFx( format( "%d/%d", place, RivalCount + 1 ), W * 0.5f, 32.0f * u, 54.0f * u, place <= 3 ? Gold : Ink,
                     AlignE::CENTER, 0.6f );
         txt( m_mode == ModeE::CHAMPIONSHIP ? format( "RACE %d/%d", m_race.m_round + 1, RoundCount )
+             : m_mode == ModeE::LEAGUE     ? format( "ROUND %d/%d", m_lg.m_round + 1, LeagueRounds )
                                            : std::string( "RACE" ),
              28.0f * u, 14.0f * u, 13.0f * u, Dim );
         drawTextFx( clockText( m_raceTime ), 28.0f * u, 34.0f * u, 28.0f * u, Ink, AlignE::LEFT, 0.3f );
         txt( format( "%.1f KM TO GO", std::max( 0.0, m_race.m_finishS - m_car.m_s ) / 1000.0 ), 28.0f * u, 74.0f * u,
              15.0f * u, Ink );
         txt( placeName( m_track->stageBiome( 0 ) ), 28.0f * u, 98.0f * u, 12.0f * u, Accent );
-        if ( m_mode == ModeE::CHAMPIONSHIP )
+        if ( m_mode == ModeE::CHAMPIONSHIP || m_mode == ModeE::LEAGUE )
             txt( format( "POINTS %d", m_race.m_playerPoints ), W - 28.0f * u, 14.0f * u, 13.0f * u, Ink,
                  AlignE::RIGHT );
     }

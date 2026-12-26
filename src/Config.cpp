@@ -349,6 +349,7 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             const std::string  what = next();
             for ( int k = 0; k < static_cast<int>( std::size( kinds ) ); ++k )
                 if ( what == kinds[k] ) o.m_weather = k;
+            if ( what == "place" ) o.m_weather = -1;   // as it comes (after an earlier --weather)
         }
         else if ( a == "--time" )
         {
@@ -405,6 +406,12 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_code = next();
         else if ( a == "--championship" )
             o.m_championship = true;
+        else if ( a == "--league" )
+            o.m_league = std::clamp( std::atoi( next().c_str() ), 1, 8 );
+        else if ( a == "--league-bikes" )
+            o.m_leagueBikes = true;
+        else if ( a == "--league-division" )
+            o.m_leagueDivision = std::clamp( std::atoi( next().c_str() ), 0, 2 );
         else if ( a == "--screen" )
             o.m_screen = next();
         else if ( a == "--model-sheet" )

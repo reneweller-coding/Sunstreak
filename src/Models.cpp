@@ -353,6 +353,21 @@ const Mesh &Models::ghostBike( int car, int paint )
     return m_ghostBike;
 }
 
+const Mesh &Models::rivalBike( int car, int paint )
+{
+    const int of = car * PaintCount + std::clamp( paint, 0, PaintCount - 1 );
+    auto      at = m_rivalBikes.find( of );
+    if ( at == m_rivalBikes.end() )
+    {
+        Ride ride = playerRide( carSpec( car ).m_two, paintColor( paint ), Color{ 40, 42, 48, 255 } );
+        ride.m_pillion = false;
+        MeshBuilder mb;
+        buildRide( mb, ride, CarDetailE::NEAR, true );
+        at = m_rivalBikes.emplace( of, mb.upload() ).first;
+    }
+    return at->second;
+}
+
 void Models::buildPlayerPlate( const std::string &country, const std::string &text )
 {
     const std::string key = country + "|" + text + "|" + std::to_string( dataGeneration() );
@@ -2823,6 +2838,8 @@ void Models::unload()
     }
     m_bike.m_on = false;
     m_ghostBikeOf = -1;
+    for ( auto &[of, mesh] : m_rivalBikes ) UnloadMesh( mesh );
+    m_rivalBikes.clear();
     unloadParts();
     for ( auto &v : m_traffic )
     {
