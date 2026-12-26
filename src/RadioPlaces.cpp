@@ -17,6 +17,8 @@ namespace sunstreak
 namespace
 {
 
+constexpr int GenreStations = 8;   ///< the first stations are the genres the towns played before
+
 /** @brief One line: where, and what plays there. */
 struct RadioLine
 {
@@ -75,7 +77,8 @@ void applyRadio( std::vector<BiomeDef> &table )
     for ( BiomeDef &d : table )
     {
         if ( !d.m_country || d.m_underwater || d.m_road == RoadE::MOTORWAY ) continue;
-        int best = 0;
+        const int before = d.m_station;
+        int       best = 0;
         for ( const RadioLine &line : data.m_lines )
         {
             const int rank = whereRank( line.m_where, d.m_is );
@@ -84,6 +87,7 @@ void applyRadio( std::vector<BiomeDef> &table )
             d.m_station = line.m_station;
             d.m_radioMix = line.m_mix;
         }
+        if ( best > 0 && before >= 0 && before < GenreStations ) d.m_townStation = before;
     }
 }
 
@@ -108,6 +112,7 @@ int radioPick( const std::vector<int> &stations, uint64_t seed )
 
 int placeStation( const BiomeDef &place, uint64_t seed )
 {
+    if ( place.m_townStation >= 0 && hash64( seed * 0x51EDull + 29 ) % 5 == 0 ) return place.m_townStation;
     const RadioData &data = radio();
     const bool       mixed = place.m_radioMix >= 0 && place.m_radioMix < static_cast<int>( data.m_mixes.size() );
     return mixed ? radioPick( data.m_mixes[static_cast<size_t>( place.m_radioMix )], seed ) : place.m_station;

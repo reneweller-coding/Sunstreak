@@ -56,7 +56,7 @@ int radioPick( const std::vector<int> &stations, uint64_t seed );
  *
  * @param[in] seed   the track's
  *
- * @return its station, one of its line's where radio.txt names several
+ * @return its station, one of its line's where radio.txt names several; in a town now and then the town's genre
  */
 int placeStation( const BiomeDef &place, uint64_t seed );
 
