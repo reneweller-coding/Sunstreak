@@ -43,6 +43,9 @@ enum class DrumsE
     GALLOP,
     ROCK,
     LOFI,
+    MACHINE,    ///< four on the floor, claps, offbeat open hat
+    EIGHTYDRV,  ///< driving eighties machine with a gated snare
+    BIG,        ///< big beat: a heavy layered break
     COUNT
 };
 
@@ -78,11 +81,9 @@ enum class BassE
     BIGBEAT,    ///< distorted riff
     ACID,       ///< resonant line with accents and slides
     SUB,        ///< deep sine with glides
-    POLKA,      ///< oom-pah: root and fifth
-    SAMBA,      ///< surdo-like two-feel
-    HABANERA,   ///< dotted tango figure
-    COUNTRY,    ///< root, fifth, a walk-up
-    GALLOP,     ///< horse-riding triplet feel
+    SEQ,        ///< sequenced saw and square, the style's pattern
+    FM,         ///< hollow eighties FM bass, the style's pattern
+    EIGHT,      ///< long driven 808 sine, the style's pattern
 };
 
 /** @brief How the chords are played. */
@@ -189,8 +190,14 @@ enum LayerE : uint16_t
     L_PERC = 32,                                                                           ///< hand percussion
     L_DRONE = 64,                                                                          ///< the drone
     L_ARP = 128,                                                                           ///< the arpeggio
+    L_PAD = 256,                                                                           ///< the synth pad and stabs
+    L_HOOK = 512,                                                                          ///< the synth lead's hook
+    L_SYNTH = 1024,                                                                        ///< the synth lead takes the tune
+    L_ROLL = 2048,                                                                         ///< a rising snare roll
     L_ALL = L_DRUMS | L_BASS | L_CHORDS | L_LEAD | L_COUNTER | L_PERC | L_DRONE | L_ARP,   ///< everything
-    L_GROOVE = L_DRUMS | L_BASS | L_CHORDS | L_PERC | L_DRONE | L_ARP                      ///< all but the tunes
+    L_GROOVE = L_DRUMS | L_BASS | L_CHORDS | L_PERC | L_DRONE | L_ARP,                     ///< all but the tunes
+    L_HEART = L_GROOVE | L_PAD,                                                            ///< the dance groove
+    L_BUILD = L_PAD | L_CHORDS | L_ARP | L_DRONE | L_ROLL                                  ///< a rise
 };
 
 /** @brief What an instrument is like. */
@@ -321,6 +328,12 @@ const Kit Kits[static_cast<int>( DrumsE::COUNT )][2] = {
       { "9.9.....9.9.....", "....9.......9...", "5555555555555555", "................" } },
     { { "9.....6...9.....", "....8.......8...", "4.3.4.3.4.3.4.3.", "................" },
       { "9.......9.6.....", "....8.......8...", "4.4.4.4.4.4.4.4.", "..............x." } },
+    { { "9...9...9...9...", "....9.......9...", "3.6.3.6.3.6.3.6.", "..x...x...x...x." },
+      { "9...9...9...9...", "....9.......9..3", "4464446444644464", "..x...x...x...x." } },
+    { { "9...9...9...9...", "....9.......9...", "5.4.5.4.5.4.5.4.", "..............x." },
+      { "9...9...9...9.6.", "....9.......9...", "6464646464646464", "......x.......x." } },
+    { { "9.6....9..9...5.", "....9..3.3..9..4", "7474747474747474", "..............x." },
+      { "9..7..9...96..6.", "....9.3.....9.53", "6.6.6.6.6.6.6.6.", "..x...........x." } },
 };
 
 /** @brief Hand percussion: five lanes and their sounds. */
@@ -480,7 +493,7 @@ struct SectionDef
 };
 
 /** @brief The arrangement templates: their sections in order. */
-const SectionDef Arrangements[4][10] = {
+const SectionDef Arrangements[7][10] = {
     { { 4, L_CHORDS | L_DRONE | L_PERC, 0, false },
       { 4, L_GROOVE, 0, false },
       { 8, L_GROOVE | L_LEAD, 0, false },
@@ -509,8 +522,42 @@ const SectionDef Arrangements[4][10] = {
       { 8, L_GROOVE | L_LEAD | L_COUNTER, 1, false },
       { 8, L_ALL, 0, false },
       { 4, L_CHORDS | L_LEAD | L_DRONE, 1, false } },
+    // Dance orders (4, 5) and big beat (6): intro, theme, breakdown, rise, drop, second theme, outro.
+    { { 4, L_DRUMS | L_BASS | L_PERC | L_ARP, 0, false },
+      { 8, L_HEART | L_LEAD, 0, false },
+      { 8, L_HEART | L_SYNTH, 1, false },
+      { 4, L_PAD | L_CHORDS | L_ARP | L_LEAD | L_DRONE, 0, false },
+      { 4, L_BUILD, 0, true },
+      { 8, L_HEART | L_HOOK, 1, false },
+      { 8, L_HEART | L_LEAD, 1, false },
+      { 8, L_HEART | L_HOOK | L_LEAD, 0, false },
+      { 4, L_DRUMS | L_BASS | L_ARP | L_PERC, 0, false } },
+    { { 4, L_DRUMS | L_BASS | L_PAD | L_CHORDS | L_PERC, 0, false },
+      { 8, L_HEART | L_LEAD, 0, false },
+      { 8, L_HEART | L_HOOK, 0, false },
+      { 8, L_HEART | L_LEAD, 1, false },
+      { 4, L_PAD | L_CHORDS | L_ARP | L_LEAD | L_DRONE, 1, false },
+      { 4, L_BUILD | L_BASS, 0, true },
+      { 8, L_HEART | L_HOOK | L_LEAD, 0, false },
+      { 8, L_HEART | L_SYNTH, 1, false },
+      { 4, L_DRUMS | L_BASS | L_CHORDS | L_ARP | L_PERC, 0, false } },
+    { { 4, L_DRUMS | L_BASS, 0, false },
+      { 8, L_HEART | L_LEAD, 0, false },
+      { 8, L_HEART | L_HOOK, 0, false },
+      { 4, L_PAD | L_LEAD | L_PERC | L_ARP, 1, false },
+      { 4, L_BUILD | L_BASS, 0, true },
+      { 8, L_HEART | L_HOOK, 1, false },
+      { 8, L_HEART | L_LEAD, 1, false },
+      { 8, L_HEART | L_HOOK | L_LEAD, 0, false },
+      { 4, L_DRUMS | L_BASS | L_PERC, 0, false } },
 };
-const int ArrangementSections[4] = { 6, 8, 9, 5 };   ///< how many sections each template has
+const int ArrangementSections[7] = { 6, 8, 9, 5, 9, 9, 9 };   ///< how many sections each template has
+
+/** @brief The rhythms of the hooks: a bar each, 'x' a note, '-' held, '.' rest. */
+const char *const HookRhythms[] = {
+    "x.x...x.x-..x...", "x..x..x-x...x.x.", "x-x.x...x-x.....", "..x.x.x-..x.x...", "x...x.x-.x.x....",
+    "xx.x..x.x-......",
+};
 
 /** @brief A station's style. */
 struct Style
@@ -545,7 +592,21 @@ struct Style
     float       m_chordLevel = 0.07f;   ///< chord level
     float       m_droneLevel = 0.06f;   ///< drone level
     float       m_arpLevel = 0.07f;     ///< arpeggio level
+    float       m_motor = 0.07f;        ///< the never-stopping motor line's level
     float       m_trim = 1.0f;          ///< overall level
+    bool        m_dance = false;        ///< dance orders, fills, drop silence, high-passed drone
+    int         m_kickKind = 0;         ///< 0 machine, 1 hard with a click, 2 long 808
+    int         m_snareKind = 0;        ///< 0 noise snare, 1 clap, 2 gated
+    const char *m_bassPat = nullptr;    ///< SEQ, FM, EIGHT: 'x' root, 'u' octave, 'f' fifth below, 'w' half a step below
+    const char *m_arpPat = nullptr;     ///< arpeggio steps: chord tone 0..5, '.' rest (none: the built-in runs)
+    int         m_arpInst = PLUCK;      ///< arpeggio instrument
+    float       m_pad = 0.0f;           ///< synth pad level (0: none)
+    const char *m_padGate = nullptr;    ///< its gate (none: held)
+    const char *m_stabPat = nullptr;    ///< synth stab rhythm (none: no stabs)
+    float       m_stabLevel = 0.06f;    ///< its level
+    int         m_synth = -1;           ///< the synth lead (-1: none)
+    float       m_synthLevel = 0.07f;   ///< its level
+    int         m_percLanes = 31;       ///< which of the percussion's five lanes play (bits)
 };
 
 /**
@@ -578,6 +639,155 @@ Style style( const char *name, float lo, float hi, DrumsE d, PercE p, BassE b, C
     for ( ScaleE e : sc ) s.m_scales[i++] = e;
     return s;
 }
+
+/** @brief What the dance heart of a station is made of. */
+struct Heart
+{
+    int         m_station;    ///< which station
+    float       m_lo;         ///< slowest tempo
+    float       m_hi;         ///< fastest tempo
+    DrumsE      m_drums;      ///< kit
+    int         m_kick;       ///< kick kind
+    int         m_snare;      ///< snare kind
+    BassE       m_bass;       ///< bass
+    const char *m_bassPat;    ///< its pattern (SEQ, FM, EIGHT)
+    const char *m_arpPat;     ///< arpeggio
+    int         m_arpInst;    ///< its instrument
+    const char *m_padGate;    ///< pad gate (none: held)
+    const char *m_stab;       ///< synth stabs (none: no)
+    int         m_synth;      ///< synth lead
+    int         m_lanes;      ///< percussion lanes that stay (three at most)
+    int         m_order;      ///< arrangement
+};
+
+/**
+ * @brief Gives the stations of the regions their electronic heart: machine drums with a clear pulse, synth bass,
+ *        arpeggio, pad, a hook and the pumping; their instruments, scales and hand drums stay on top.
+ * @param[in,out] st  the styles
+ */
+void electrify( std::array<Style, ClassicStations> &st )
+{
+    static const char *const Offbeat = "..x...x...x...x.";
+    static const char *const Gate = "x.xx.x.xx.x.xx.x";
+    const Heart hearts[] = {
+        // station, tempo, kit, kick, snare, bass, its pattern, arpeggio, its voice, pad gate, stabs, synth, lanes, order
+        { 7, 118, 130, DrumsE::BIG, 1, 0, BassE::BIGBEAT, nullptr, "0...3...0...2.4.", PULSE, nullptr, "....x......x..x.",
+          BRASS, 4 | 16, 6 },
+        { 9, 108, 116, DrumsE::EIGHTYDRV, 0, 2, BassE::SEQ, "x.x.u.x.x.x.u.f.", "0.2.3.2.4.2.3.2.", PLUCK, nullptr,
+          nullptr, SQUARE, 1 | 16, 4 },
+        { 10, 108, 122, DrumsE::MACHINE, 0, 1, BassE::SEQ, "x..x..u.x..x.f..", "0.3.2.3.0.3.4.3.", PULSE, nullptr,
+          Offbeat, SUPERSAW, 1 | 2, 5 },
+        { 11, 108, 118, DrumsE::MACHINE, 2, 1, BassE::EIGHT, "x.x...x.x.u.f.x.", "0..2..3..2..4.2.", PLUCK, Gate,
+          nullptr, SQUARE, 1 | 2, 4 },
+        { 12, 112, 124, DrumsE::MACHINE, 0, 1, BassE::FUNKY, nullptr, "..3...4...2...4.", PULSE, nullptr, nullptr,
+          SQUARE, 2 | 4 | 8, 5 },
+        { 13, 120, 126, DrumsE::MACHINE, 0, 1, BassE::FM, "x..x..u.x..x.f..", "0.2.3.2.0.2.4.2.", PLUCK, nullptr,
+          "x.....x...x.....", SQUARE, 2 | 4 | 8, 4 },
+        { 14, 116, 124, DrumsE::EIGHTYDRV, 0, 2, BassE::SEQ, "x..f..u.x..f..u.", "0.1.2.3.4.3.2.1.", PULSE, nullptr,
+          nullptr, SUPERSAW, 0, 5 },
+        { 15, 108, 116, DrumsE::EIGHTYDRV, 0, 2, BassE::SEQ, "x.x.x.u.x.x.x.f.", "0.2.3.5.3.2.3.2.", PULSE, nullptr,
+          nullptr, SQUARE, 1 | 4, 4 },
+        { 16, 108, 120, DrumsE::SOCA, 0, 1, BassE::FM, "x..x..u.x.x..fx.", "0...3...2...4...", PLUCK, nullptr, nullptr,
+          SQUARE, 2 | 4, 5 },
+        { 17, 118, 130, DrumsE::MACHINE, 1, 1, BassE::SEQ, "x.u.f.u.x.u.f.u.", "0.3.2.3.0.3.4.3.", PLUCK, nullptr,
+          nullptr, SUPERSAW, 0, 5 },
+        { 18, 118, 130, DrumsE::MACHINE, 0, 1, BassE::ROLLING, nullptr, "0.2.3.2.4.2.3.2.", PLUCK, Gate, nullptr,
+          SUPERSAW, 1 | 16, 4 },
+        { 19, 130, 144, DrumsE::MACHINE, 1, 1, BassE::SEQ, "x.u.f.u.x.u.f.ux", "0.2.3.2.0.2.3.5.", PULSE, nullptr,
+          nullptr, SQUARE, 1 | 2 | 16, 5 },
+        { 20, 108, 122, DrumsE::MACHINE, 0, 1, BassE::EIGHT, "x.x..xx.x.u..fx.", "0.2.3.4.3.2.5.2.", VIBES, nullptr,
+          nullptr, SQUARE, 1 | 2 | 8, 4 },
+        { 21, 112, 124, DrumsE::BREAKS, 1, 0, BassE::SEQ, "x.x...u.x.x..fx.", "0..3..2..3..4...", PLUCK, nullptr,
+          nullptr, SQUARE, 16, 4 },
+        { 22, 112, 126, DrumsE::EIGHTYDRV, 1, 2, BassE::SEQ, "x.xxx.xxx.xxu.xx", "0.2.3.2.4.2.3.2.", PLUCK, nullptr,
+          nullptr, SUPERSAW, 1 | 2, 5 },
+        { 24, 118, 132, DrumsE::EIGHTYDRV, 0, 2, BassE::SEQ, "x.xux.xux.xux.fu", "0.2.3.2.4.3.2.3.", PULSE, nullptr,
+          nullptr, SUPERSAW, 4, 5 },
+        { 27, 108, 112, DrumsE::EIGHTYDRV, 0, 2, BassE::SEQ, "x.x.x.x.x.x.u.x.", "0..2..3..4..3.2.", PLUCK, nullptr,
+          nullptr, SQUARE, 0, 5 },
+        { 28, 122, 130, DrumsE::DISCO, 0, 1, BassE::OCTAVE, nullptr, "0.2.3.4.3.2.3.2.", PLUCK, nullptr, nullptr,
+          SUPERSAW, 0, 4 },
+        { 29, 124, 138, DrumsE::MACHINE, 1, 1, BassE::SEQ, "x.u.f.u.x.u.f.u.", "0.3.4.3.2.3.4.3.", PULSE, nullptr,
+          nullptr, SQUARE, 0, 4 },
+        { 30, 108, 116, DrumsE::MACHINE, 0, 1, BassE::FUNKY, nullptr, "..2...3...4...3.", PULSE, nullptr, nullptr,
+          SQUARE, 2 | 4 | 8, 5 },
+    };
+    for ( const Heart &h : hearts )
+    {
+        Style &s = st[static_cast<size_t>( h.m_station )];
+        s.m_dance = true;
+        s.m_bpmMin = h.m_lo;
+        s.m_bpmMax = h.m_hi;
+        s.m_drums = h.m_drums;
+        s.m_kickKind = h.m_kick;
+        s.m_snareKind = h.m_snare;
+        s.m_bass = h.m_bass;
+        s.m_bassPat = h.m_bassPat;
+        s.m_arp = ArpE::UP;
+        s.m_arpPat = h.m_arpPat;
+        s.m_arpInst = h.m_arpInst;
+        s.m_pad = 0.056f;
+        s.m_padGate = h.m_padGate;
+        s.m_stabPat = h.m_stab;
+        s.m_synth = h.m_synth;
+        s.m_percLanes = h.m_lanes;
+        s.m_arrangement = h.m_order;
+        // The long string chords give way to the synth pad.
+        if ( s.m_chords == ChordE::STRINGS || s.m_chords == ChordE::SAW ) s.m_chords = ChordE::NONE;
+        s.m_kick = h.m_kick == 1 ? 0.34f : 0.43f;
+        s.m_snare = 0.42f;
+        s.m_hat = 0.11f;
+        s.m_sidechain = 0.45f;
+        s.m_bassLevel = 0.38f;
+        s.m_arpLevel = 0.1f;
+        s.m_leadLevel = 0.18f;
+        s.m_synthLevel = 0.15f;
+        s.m_percLevel = 0.22f;
+        s.m_chordLevel = 0.04f;
+        s.m_droneLevel *= 0.7f;
+        s.m_swing = std::min( s.m_swing, 0.06f );
+    }
+    // Where one station differs.
+    Style &big = st[7];
+    big.m_kick = 0.42f, big.m_snare = 0.55f, big.m_hat = 0.13f, big.m_stabLevel = 0.11f, big.m_percLevel = 0.3f;
+    big.m_perc = PercE::SHAKER, big.m_leads[0] = ORGAN, big.m_leads[1] = DIST_GUITAR, big.m_leads[2] = -1;
+    big.m_modal = 1.0f, big.m_swing = 0.08f, big.m_bassLevel = 0.44f, big.m_synthLevel = 0.24f, big.m_leadLevel = 0.26f;
+    st[9].m_percLevel = 0.16f;
+    st[12].m_bassLevel = st[30].m_bassLevel = 0.3f;
+    Style &fado = st[27];   // Melancholy synthwave: a soft pulse under the Portuguese guitar.
+    fado.m_rhythms = RPop | RSlow, fado.m_scales[1] = ScaleE::DORIAN, fado.m_leads[0] = CHARANGO, fado.m_leads[1] = -1, fado.m_leads[2] = -1;
+    fado.m_kick = 0.42f, fado.m_snare = 0.35f, fado.m_hat = 0.06f, fado.m_sidechain = 0.35f, fado.m_reverb = 0.45f;
+    fado.m_echo = 0.35f, fado.m_bassLevel = 0.33f, fado.m_pad = 0.056f, fado.m_swing = 0.0f;
+    st[24].m_echo = 0.3f;
+    st[16].m_percLevel = 0.4f;
+}
+
+/**
+ * @brief Makes every station good to drive to: no slow tempo, no standing chord for long, a motor in each.
+ * @param[in,out] st  the styles
+ */
+void drive( std::array<Style, ClassicStations> &st )
+{
+    for ( Style &s : st )
+    {
+        s.m_bpmMin = std::max( s.m_bpmMin, 108.0f );
+        s.m_bpmMax = std::max( s.m_bpmMax, s.m_bpmMin + 6.0f );
+        s.m_modal = std::min( s.m_modal, 0.3f );
+        if ( s.m_dance ) s.m_motor = 0.075f;
+    }
+    st[7].m_modal = 1.0f;                                 // the big beat riff stays over its vamp
+    st[25].m_bpmMin = 92.0f, st[25].m_bpmMax = 100.0f;   // lo-fi: slower, but its motor runs
+    st[25].m_bass = BassE::SEQ, st[25].m_bassPat = "x.....x.x.x..fx.", st[25].m_motor = 0.055f;
+    st[25].m_bassLevel = 0.34f;
+    st[5].m_motor = 0.045f;
+}
+
+/** @brief What brings every station to the same loudness (the median of the eight genre stations, about -16 LUFS). */
+const float Trims[ClassicStations] = {
+    1.16f, 0.95f, 0.91f, 0.99f, 1.02f, 1.77f, 1.03f, 1.21f, 0.96f, 1.50f,
+    1.38f, 1.08f, 1.14f, 1.31f, 1.41f, 1.44f, 1.42f, 1.44f, 1.40f, 1.33f,
+    0.98f, 1.55f, 1.27f, 1.07f, 1.31f, 1.52f, 0.96f, 1.50f, 1.23f, 1.34f,
+    1.21f };
 
 /**
  * @brief Builds the stations.
@@ -670,13 +880,13 @@ std::array<Style, ClassicStations> buildStyles()
     s->m_percLevel = 0.4f, s->m_chordLevel = 0.06f;
 
     s = &( st[13] =
-               style( "SAMBA AVENIDA", 96, 108, DrumsE::SAMBA, PercE::SAMBA, BassE::SAMBA, ChordE::STRUM,
+               style( "SAMBA AVENIDA", 96, 108, DrumsE::SAMBA, PercE::SAMBA, BassE::SEQ, ChordE::STRUM,
                       { GUITAR, FLUTE, TRUMPET }, { ScaleT::MAJOR, ScaleT::DORIAN, ScaleT::LYDIAN, ScaleT::MINOR } ) );
     s->m_chordInst = GUITAR, s->m_sevenths = 0.8f, s->m_rhythms = RLatin | RSwing, s->m_sidechain = 0.0f,
     s->m_kick = 0.7f;
     s->m_snare = 0.4f, s->m_percLevel = 0.45f, s->m_chordLevel = 0.06f;
 
-    s = &( st[14] = style( "TANGO TURBO", 112, 122, DrumsE::HABANERA, PercE::NONE, BassE::HABANERA, ChordE::BRASS,
+    s = &( st[14] = style( "TANGO TURBO", 112, 122, DrumsE::HABANERA, PercE::NONE, BassE::SEQ, ChordE::BRASS,
                            { BANDONEON, FIDDLE, ACCORDION }, { ScaleT::HARMONIC, ScaleT::MINOR } ) );
     s->m_chordInst = FIDDLE, s->m_counter = FIDDLE, s->m_rhythms = RLatin | RSlow, s->m_sidechain = 0.15f,
     s->m_reverb = 0.35f;
@@ -694,7 +904,7 @@ std::array<Style, ClassicStations> buildStyles()
     s->m_counter = STEEL_DRUM, s->m_modal = 0.2f, s->m_rhythms = RLatin | RPop, s->m_percLevel = 0.4f,
     s->m_chordLevel = 0.06f;
 
-    s = &( st[17] = style( "MARIACHI MOTOR", 112, 132, DrumsE::POLKA, PercE::NONE, BassE::POLKA, ChordE::STRUM,
+    s = &( st[17] = style( "MARIACHI MOTOR", 112, 132, DrumsE::POLKA, PercE::NONE, BassE::SEQ, ChordE::STRUM,
                            { TRUMPET, ACCORDION, FIDDLE }, { ScaleT::MAJOR, ScaleT::HARMONIC, ScaleT::MIXOLYDIAN } ) );
     s->m_chordInst = GUITAR, s->m_counter = TRUMPET, s->m_rhythms = RPop | RFast, s->m_sidechain = 0.0f,
     s->m_reverb = 0.3f;
@@ -706,7 +916,7 @@ std::array<Style, ClassicStations> buildStyles()
     s->m_chordInst = TWANG, s->m_drone = DroneE::BAGPIPE, s->m_modal = 0.3f, s->m_rhythms = RFast, s->m_swing = 0.08f;
     s->m_sidechain = 0.25f, s->m_percLevel = 0.4f, s->m_chordLevel = 0.05f, s->m_droneLevel = 0.035f;
 
-    s = &( st[19] = style( "BALKAN BRASS", 130, 146, DrumsE::POLKA, PercE::BALKAN, BassE::POLKA, ChordE::BRASS,
+    s = &( st[19] = style( "BALKAN BRASS", 130, 146, DrumsE::POLKA, PercE::BALKAN, BassE::SEQ, ChordE::BRASS,
                            { TRUMPET, CLARINET, ACCORDION },
                            { ScaleT::GYPSY, ScaleT::HARMONIC, ScaleT::HIJAZ, ScaleT::MINOR } ) );
     s->m_chordInst = BRASS, s->m_counter = CLARINET, s->m_modal = 0.2f, s->m_rhythms = RFast, s->m_sidechain = 0.0f,
@@ -724,7 +934,7 @@ std::array<Style, ClassicStations> buildStyles()
     s->m_chordLevel = 0.04f;
     s->m_droneLevel = 0.09f;
 
-    s = &( st[22] = style( "STEPPE RIDER", 104, 124, DrumsE::GALLOP, PercE::STEPPE, BassE::GALLOP, ChordE::STRINGS,
+    s = &( st[22] = style( "STEPPE RIDER", 104, 124, DrumsE::GALLOP, PercE::STEPPE, BassE::SEQ, ChordE::STRINGS,
                            { ERHU, FLUTE, OUD }, { ScaleT::PENTA_MINOR, ScaleT::PENTA_MAJOR, ScaleT::DORIAN } ) );
     s->m_drone = DroneE::THROAT, s->m_modal = 0.6f, s->m_rhythms = RFast | RSlow, s->m_reverb = 0.4f,
     s->m_percLevel = 0.4f;
@@ -736,7 +946,7 @@ std::array<Style, ClassicStations> buildStyles()
     s->m_sidechain = 0.45f;
     s->m_reverb = 0.5f, s->m_echo = 0.35f, s->m_percLevel = 0.3f, s->m_chordLevel = 0.05f;
 
-    s = &( st[24] = style( "ROUTE 66 RADIO", 112, 140, DrumsE::ROCK, PercE::SHAKER, BassE::COUNTRY, ChordE::STRUM,
+    s = &( st[24] = style( "ROUTE 66 RADIO", 112, 140, DrumsE::ROCK, PercE::SHAKER, BassE::SEQ, ChordE::STRUM,
                            { TWANG, HARMONICA, DIST_GUITAR },
                            { ScaleT::MAJOR, ScaleT::MIXOLYDIAN, ScaleT::BLUES, ScaleT::PENTA_MAJOR } ) );
     s->m_chordInst = TWANG, s->m_modal = 0.2f, s->m_rhythms = RPop | RSwing, s->m_sidechain = 0.0f, s->m_kick = 0.85f,
@@ -772,7 +982,7 @@ std::array<Style, ClassicStations> buildStyles()
     s->m_kick = 0.95f;
     s->m_snare = 0.6f, s->m_hat = 0.12f, s->m_leadLevel = 0.08f, s->m_chordLevel = 0.07f;
 
-    s = &( st[29] = style( "POLKA PARADE", 120, 144, DrumsE::POLKA, PercE::NONE, BassE::POLKA, ChordE::STRUM,
+    s = &( st[29] = style( "POLKA PARADE", 120, 144, DrumsE::POLKA, PercE::NONE, BassE::SEQ, ChordE::STRUM,
                            { ACCORDION, CLARINET, TRUMPET }, { ScaleT::MAJOR, ScaleT::MIXOLYDIAN } ) );
     s->m_chordInst = ACCORDION, s->m_counter = CLARINET, s->m_rhythms = RFast | RPop, s->m_sidechain = 0.0f,
     s->m_reverb = 0.25f;
@@ -783,6 +993,9 @@ std::array<Style, ClassicStations> buildStyles()
     s->m_chordInst = BRASS, s->m_counter = ORGAN, s->m_modal = 0.7f, s->m_rhythms = RLatin | RPop, s->m_swing = 0.05f,
     s->m_sidechain = 0.1f;
     s->m_reverb = 0.25f, s->m_kick = 0.85f, s->m_percLevel = 0.4f, s->m_bassLevel = 0.42f, s->m_chordLevel = 0.07f;
+    electrify( st );
+    drive( st );
+    for ( int i = 0; i < ClassicStations; ++i ) st[static_cast<size_t>( i )].m_trim = Trims[i];
     return st;
 }
 
@@ -871,6 +1084,17 @@ float osc( float &ph, float f )
     ph += f / SampleRate;
     ph -= std::floor( ph );
     return y;
+}
+
+/**
+ * @brief Rounds off the peaks of a classic station, below -1 dBFS.
+ * @param[in] x  a sample
+ * @return it, unchanged up to 0.6
+ */
+float softLimit( float x )
+{
+    const float a = std::abs( x );
+    return a <= 0.6f ? x : std::copysign( 0.6f + 0.24f * std::tanh( ( a - 0.6f ) / 0.24f ), x );
 }
 
 }   // namespace
@@ -1044,6 +1268,27 @@ void MusicSynth::start( uint64_t seed, int station )
         m_accent[i] = r.chance( 0.3f );
         m_slide[i] = r.chance( 0.2f );
     }
+    // The hook: a bar of its own rhythm, then the same again with another end, in chord tones (so it follows them).
+    {
+        Rng         hr( seed * 0x5851F42Dull + 5 );
+        const char *bar = HookRhythms[hr.rangeInt( 0, 5 )];
+        int         tone = hr.rangeInt( 2, 3 );
+        for ( int i = 0; i < 32; ++i )
+        {
+            const char ch = bar[i % 16];
+            if ( ch == '.' )
+                m_hook[i] = -1;
+            else if ( ch == '-' )
+                m_hook[i] = -2;
+            else if ( i >= 16 && i < 24 )
+                m_hook[i] = m_hook[i - 16];
+            else
+            {
+                tone = std::clamp( tone + ( hr.chance( 0.5f ) ? 1 : -1 ) * ( hr.chance( 0.2f ) ? 2 : 1 ), 0, 5 );
+                m_hook[i] = static_cast<int8_t>( tone );
+            }
+        }
+    }
     // The arrangement.
     const int a = st.m_arrangement >= 0 ? st.m_arrangement : r.rangeInt( 0, 2 );
     m_sectionCount = ArrangementSections[a];
@@ -1062,6 +1307,8 @@ void MusicSynth::start( uint64_t seed, int station )
     m_hatF.set( st.m_drums == DrumsE::LOFI ? 5500.0f : 7500.0f, 0.7f );
     m_kickClick.set( 3000.0f, 0.7f );
     m_crashF.set( 6000.0f, 0.6f );
+    m_synLow.set( 180.0f, 0.7f );
+    m_droneLow.set( 220.0f, 0.7f );
     m_padF1.set( st.m_chords == ChordE::GATED ? 2400.0f : st.m_chords == ChordE::STRINGS ? 850.0f : 1100.0f, 0.8f );
     const Perc &pc = Percs[static_cast<int>( st.m_perc )];
     m_pF[1].set( pc.m_highF * 2.2f, 1.2f );
@@ -1069,7 +1316,18 @@ void MusicSynth::start( uint64_t seed, int station )
     m_pF[3].set( 2200.0f, 2.0f );
     m_pF[4].set( pc.m_click == 2 ? 3000.0f : 1500.0f, 1.5f );
     m_pF[0].set( 600.0f, 0.8f );
-    m_lead.m_gate = m_counterVoice.m_gate = false;
+    m_lead.m_gate = m_counterVoice.m_gate = m_synthVoice.m_gate = false;
+    m_synF.set( 900.0f, 0.8f );
+    m_synCut.set( 1500.0f, 1.2f );
+    m_synEnv = 0.0f;
+    m_synGate = 1.0f;
+    m_synStabT = 9.0f;
+    m_hush = 1.0f;
+    m_drumless = 0;
+    m_drv = 0.0f;
+    m_motT = m_mot2T = m_dHatT = 9.0f;
+    m_motCut.set( 1200.0f, 1.6f );
+    m_tHatF.set( 7500.0f, 0.9f );
 }
 
 void MusicSynth::noteOn( Tone &v, int inst, float f, float vel, bool slide )
@@ -1349,11 +1607,16 @@ void MusicSynth::bassStep( int s16, int root, int fifth )
         len = 1.2f;
         break;
     case BassE::BIGBEAT:
-    {
-        static const char *p = "x...x..x..x...x.";
-        hit = p[s16] == 'x';
-        note = root + ( s16 == 7 ? 3 : s16 == 14 ? 5 : 0 );
-        len = 1.5f;
+    {   // A two-bar riff, the second bar answering; three of them (semitones above the root, -99 rest).
+        static const int R = -99;
+        static const int riffs[3][32] = {
+            { 0, R, 0, R, R, 0, R, 3, R, 0, R, R, 5, R, 3, R, 0, R, 0, R, R, 0, R, 7, R, 5, R, 3, R, R, -2, R },
+            { 0, R, R, 12, R, R, 10, R, 0, R, 3, R, R, R, 5, 6, 0, R, R, 12, R, R, 10, R, 7, R, 5, R, 3, R, 0, R },
+            { 0, 0, R, 0, R, 3, R, R, 0, 0, R, 0, R, -2, R, R, 0, 0, R, 0, R, 3, R, R, 7, R, 6, R, 5, R, 3, R } };
+        const int n = riffs[m_variant][( ( m_step / 16 ) % 2 ) * 16 + s16];
+        hit = n != R;
+        note = root + n;
+        len = 1.6f;
         break;
     }
     case BassE::ACID:
@@ -1372,28 +1635,19 @@ void MusicSynth::bassStep( int s16, int root, int fifth )
         pat( m_variant == 0 ? "x.....x...x....." : m_variant == 1 ? "x..x......x..f.." : "x.......x.f....." );
         len = 3.0f;
         break;
-    case BassE::POLKA:
-        pat( m_bpm > 128.0f ? "x...f...x...f..." : "x.......f......." );
-        len = 1.4f;
+    case BassE::SEQ:
+    case BassE::FM:
+        pat( st.m_bassPat );
+        len = 0.85f;
         break;
-    case BassE::SAMBA:
-        pat( "x.....f.x.....f." );
-        len = 1.8f;
-        break;
-    case BassE::HABANERA:
-        pat( "x..f..x.x..f..x." );
-        len = 1.2f;
-        break;
-    case BassE::COUNTRY:
-        pat( m_variant == 2 ? "x.......f...w.w." : "x...f...x...f..." );
-        len = 1.6f;
-        break;
-    case BassE::GALLOP:
-        pat( "x.xx....x.xx...." );
-        len = 0.9f;
+    case BassE::EIGHT:
+        pat( st.m_bassPat );
+        len = s16 < 15 && st.m_bassPat[s16 + 1] == '-' ? 3.0f : 1.6f;
+        hit = hit && st.m_bassPat[s16] != '-';
         break;
     }
     if ( !hit ) return;
+    while ( st.m_dance && note < 0 ) note += 12;   // nothing below A1: it would only rumble
     m_bassTarget = mtof( static_cast<float>( 33 + note ) );
     if ( st.m_bass != BassE::SUB || m_bassT > 1.0f ) m_bassF = m_bassTarget;
     m_bassT = 0.0f;
@@ -1423,6 +1677,7 @@ void MusicSynth::onStep()
         m_riser = sec.m_riser;
         if ( b == 0 ) m_riserT = 0.0f;
         if ( b == 0 && section > 0 && ( m_layers & L_DRUMS ) ) m_crashT = 0.0f;
+        m_drumless = m_layers & L_DRUMS ? 0 : m_drumless + 1;
 
         const int ci = ( bar / m_barsPerChord ) % m_progLen;
         const int deg = m_prog[ci];
@@ -1446,7 +1701,7 @@ void MusicSynth::onStep()
         m_chordTones[3] = m_sevenths ? seventh : 12;
         for ( int i = 0; i < 4; ++i )
         {
-            int m = 55 + m_key + m_root + m_chordTones[i];
+            int m = ( st.m_dance ? 57 : 55 ) + m_key + m_root + m_chordTones[i];
             while ( m > 72 ) m -= 12;
             while ( m < 52 ) m += 12;
             m_padF[i] = mtof( static_cast<float>( m ) );
@@ -1457,6 +1712,56 @@ void MusicSynth::onStep()
     }
     const bool lastBar = m_sectionBar == m_sectionLen - 1;
     const int  root = m_key + m_root;
+
+    // The half beat of silence before a drop.
+    m_hushTarget = st.m_dance && m_riser && lastBar && s16 >= 14 ? 0.0f : 1.0f;
+    // The rising snare roll: quarters, then eighths, then sixteenths.
+    if ( ( m_layers & L_ROLL ) && !( m_layers & L_DRUMS ) )
+    {
+        const int every = m_sectionBar * 4 < m_sectionLen * 2 ? 4 : lastBar ? 1 : 2;
+        if ( s16 % every == 0 )
+        {
+            m_snareT = 0.0f;
+            m_snareVel = 0.35f + 0.6f * riseAmount();
+        }
+    }
+    // A small fill every fourth bar.
+    if ( st.m_dance && ( m_layers & L_DRUMS ) && m_sectionBar % 4 == 3 && !lastBar && ( s16 == 14 || s16 == 15 ) )
+    {
+        m_snareT = 0.0f;
+        m_snareVel = s16 == 15 ? 0.6f : 0.4f;
+    }
+
+    // The motor: sixteenths (eighths where the tempo is very high) through every part, root, octave and fifth.
+    {
+        static const int line[4] = { 0, 12, 7, 12 };
+        const int        every = m_bpm > 145.0f ? 2 : 1;
+        if ( s16 % every == 0 )
+        {
+            int base = 57 + root;
+            while ( base > 64 ) base -= 12;
+            m_motF = mtof( static_cast<float>( base + line[( s16 / every ) % 4] ) );
+            m_motT = 0.0f;
+            m_motVel = s16 % 4 == 0 ? 0.7f : 1.0f;   // it leans off the beat
+        }
+        // With speed: sixteenth hats and, between the motor's notes, a second line above it.
+        if ( m_drv > 0.1f )
+        {
+            m_dHatT = 0.0f;
+            if ( s16 % 2 == 1 )
+            {
+                m_mot2F = m_motF * 2.0f;
+                m_mot2T = 0.0f;
+            }
+        }
+    }
+    // Never more than three bars without a kick: it comes back softly under a breakdown and a rise.
+    if ( !( m_layers & L_DRUMS ) && m_drumless >= 4 && s16 % 4 == 0 )
+    {
+        m_kickT = 0.0f;
+        m_kickPh = 0.0f;
+        m_kickVel = 0.6f;
+    }
 
     // Drums, with fills at the end of a section.
     if ( m_layers & L_DRUMS )
@@ -1509,7 +1814,7 @@ void MusicSynth::onStep()
         for ( int lane = 0; lane < 5; ++lane )
         {
             const float v = vel( pc.m_lanes[m_percVariant][lane], s16 );
-            if ( v <= 0.0f ) continue;
+            if ( v <= 0.0f || !( st.m_percLanes & ( 1 << lane ) ) ) continue;
             m_pT[lane] = 0.0f;
             m_pVel[lane] = v;
             m_pPh[lane] = 0.0f;
@@ -1569,8 +1874,26 @@ void MusicSynth::onStep()
         }
     }
 
+    // Synth stabs, on their own rhythm.
+    if ( st.m_stabPat && ( m_layers & L_PAD ) && ( m_layers & L_DRUMS ) && st.m_stabPat[s16] == 'x' ) m_synStabT = 0.0f;
+
     // Arpeggios.
-    if ( ( m_layers & L_ARP ) && st.m_arp == ArpE::UP )
+    if ( ( m_layers & L_ARP ) && st.m_arpPat )
+    {
+        m_arp.m_gate = false;
+        const char ch = st.m_arpPat[s16];
+        if ( ch != '.' )
+        {
+            const int i = ch - '0';
+            const int tones[3] = { 0, m_chordTones[1], m_chordTones[2] };
+            int       base = 57 + root;   // from A3 up, above the bass
+            while ( base > 68 ) base -= 12;
+            while ( base < 57 ) base += 12;
+            noteOn( m_arp, st.m_arpInst, mtof( static_cast<float>( base + tones[i % 3] + 12 * ( i / 3 ) ) ),
+                    s16 % 4 == 0 ? 1.0f : 0.8f );
+        }
+    }
+    else if ( ( m_layers & L_ARP ) && st.m_arp == ArpE::UP )
     {
         static const int pats[3][8] = { { 0, 1, 2, 3, 2, 1, 2, 3 },
                                         { 0, 2, 1, 3, 0, 2, 3, 2 },
@@ -1600,7 +1923,10 @@ void MusicSynth::onStep()
         if ( d >= 0 )
         {
             const int   prev = line[( idx + 63 ) % 64];
-            const float f = mtof( static_cast<float>( Insts[inst].m_base + m_key + semitones( d ) ) + octave );
+            // The dance stations take the bass's tonic (A) in the instrument's octave, so that all parts share a key.
+            const int base = st.m_dance ? 57 + 12 * static_cast<int>( std::lround( ( Insts[inst].m_base - 57 ) / 12.0f ) )
+                                        : Insts[inst].m_base;
+            const float f = mtof( static_cast<float>( base + m_key + semitones( d ) ) + octave );
             noteOn( v, inst, f, s16 % 4 == 0 ? 1.0f : 0.8f, prev >= 0 || prev == -2 );
         }
         else if ( d == -1 )
@@ -1612,6 +1938,25 @@ void MusicSynth::onStep()
         play( m_lead, m_leadInst, m_melody[m_melodyIndex], 0.0f );
     else
         m_lead.m_gate = false;
+    if ( st.m_synth >= 0 && ( m_layers & L_HOOK ) )
+    {   // The hook in the chord's tones, above the chord.
+        const int i = ( m_sectionBar % 2 ) * 16 + s16;
+        const int d = m_hook[i];
+        if ( d >= 0 )
+        {
+            const int tones[3] = { 0, m_chordTones[1], m_chordTones[2] };
+            int       base = 69 + root;
+            while ( base > 67 ) base -= 12;
+            noteOn( m_synthVoice, st.m_synth, mtof( static_cast<float>( base + tones[d % 3] + 12 * ( d / 3 ) ) ),
+                    s16 % 4 == 0 ? 1.0f : 0.8f );
+        }
+        else if ( d == -1 )
+            m_synthVoice.m_gate = false;
+    }
+    else if ( st.m_synth >= 0 && ( m_layers & L_SYNTH ) )
+        play( m_synthVoice, st.m_synth, m_melody[m_melodyIndex], 0.0f );
+    else
+        m_synthVoice.m_gate = false;
     if ( ( m_layers & L_COUNTER ) && m_counterInst >= 0 )
         play( m_counterVoice, m_counterInst, m_counter, m_counterInst == m_leadInst ? -12.0f : 0.0f );
     else
@@ -1621,7 +1966,8 @@ void MusicSynth::onStep()
     if ( ( m_layers & L_DRONE ) && st.m_drone == DroneE::TANPURA && s16 % 4 == 0 )
     {
         static const int notes[4] = { -5, 12, 12, 0 };
-        noteOn( m_tanpura, SITAR, mtof( static_cast<float>( 48 + m_key + notes[s16 / 4] ) ), 0.6f );
+        const int sa = st.m_dance ? 45 : 48;
+        noteOn( m_tanpura, SITAR, mtof( static_cast<float>( sa + m_key + notes[s16 / 4] ) ), 0.6f );
     }
 }
 
@@ -1643,7 +1989,10 @@ float MusicSynth::renderDrums( float &reverbSend )
         else
         {
             m_kickPh += ( 46.0f + 150.0f * std::exp( -m_kickT * 30.0f ) ) * dt;
-            float k = std::sin( Pi2 * m_kickPh ) * std::exp( -m_kickT * ( st.m_drums == DrumsE::DNB ? 7.0f : 5.5f ) );
+            float k = std::sin( Pi2 * m_kickPh ) *
+                      std::exp( -m_kickT * ( st.m_drums == DrumsE::DNB ? 7.0f : st.m_kickKind == 2 ? 3.8f : 5.5f ) );
+            if ( st.m_kickKind == 1 )   // Hard: driven, with a click.
+                k = std::tanh( k * 1.8f ) * 0.95f + m_kickClick.high( m_n.next() ) * std::exp( -m_kickT * 140.0f ) * 0.4f;
             if ( st.m_drums == DrumsE::BREAKS || st.m_drums == DrumsE::DNB || st.m_drums == DrumsE::ROCK )
                 k += m_kickClick.high( m_n.next() ) * std::exp( -m_kickT * 120.0f ) * 0.5f;
             out += k * st.m_kick * m_kickVel;
@@ -1656,6 +2005,18 @@ float MusicSynth::renderDrums( float &reverbSend )
         if ( chip )
         {
             s = m_snareF.high( m_n.next() ) * std::exp( -m_snareT * 22.0f );
+        }
+        else if ( st.m_snareKind == 1 )
+        {   // A clap: three quick hands, then the room.
+            const float burst = m_snareT < 0.022f ? std::exp( -std::fmod( m_snareT, 0.0095f ) * 260.0f )
+                                                  : std::exp( -( m_snareT - 0.022f ) * 17.0f );
+            s = m_snareF.band( m_n.next() ) * 2.1f * burst;
+        }
+        else if ( st.m_snareKind == 2 )
+        {   // Gated: a wide tail held, then cut off short.
+            const float gate = m_snareT < 0.19f ? 1.0f - 1.8f * m_snareT : std::exp( -( m_snareT - 0.19f ) * 90.0f ) * 0.66f;
+            s = m_snareF.band( m_n.next() ) * 1.2f * gate +
+                std::sin( Pi2 * 180.0f * m_snareT ) * std::exp( -m_snareT * 24.0f ) * 0.45f;
         }
         else
         {
@@ -1771,7 +2132,8 @@ float MusicSynth::renderDrone()
         return st.m_drone == DroneE::TANPURA ? render( m_tanpura ) * st.m_droneLevel : 0.0f;
     const float dt = 1.0f / SampleRate;
     m_droneT += dt;
-    const float base = mtof( static_cast<float>( 36 + m_key ) );
+    const float base = mtof( static_cast<float>( ( st.m_dance ? 33 : 36 ) + m_key ) );
+    const float didge = st.m_dance ? 1.0f : 1.06f;
     float       y = 0.0f;
     switch ( st.m_drone )
     {
@@ -1780,10 +2142,10 @@ float MusicSynth::renderDrone()
     {
         // A low buzz through a mouth that opens and closes with the beat.
         const float rate = m_bpm / 60.0f * 0.5f;
-        const float x = saw( m_dronePh[0], base * 1.06f ) * ( 1.0f + 0.2f * std::sin( Pi2 * 31.0f * m_droneT ) );
+        const float x = saw( m_dronePh[0], base * didge ) * ( 1.0f + 0.2f * std::sin( Pi2 * 31.0f * m_droneT ) );
         m_droneF1.set( 420.0f + 260.0f * std::sin( Pi2 * rate * m_droneT ), 3.0f );
         m_droneF2.set( 1100.0f, 2.0f );
-        y = ( m_droneF1.band( x ) + 0.5f * m_droneF2.band( x ) ) * 1.2f + osc( m_dronePh[1], base * 1.06f ) * 0.3f;
+        y = ( m_droneF1.band( x ) + 0.5f * m_droneF2.band( x ) ) * 1.2f + osc( m_dronePh[1], base * didge ) * 0.3f;
         break;
     }
     case DroneE::BAGPIPE:
@@ -1823,24 +2185,31 @@ float MusicSynth::renderBass()
     case BassE::REESE:
     {
         const float a = saw( m_bassPh[0], m_bassF * 1.006f ) + saw( m_bassPh[1], m_bassF * 0.994f );
-        m_bassF1.set( 380.0f + 220.0f * std::sin( Pi2 * 0.3f * static_cast<float>( m_step ) * 0.125f ), 1.4f );
+        m_bassF1.set( ( 380.0f + 220.0f * std::sin( Pi2 * 0.3f * static_cast<float>( m_step ) * 0.125f ) ) * ( 1.0f + 0.7f * m_drv ), 1.4f );
         y = ( m_bassF1.low( a * 0.5f ) + sine( m_bassPh[2], m_bassF * 0.5f ) * 0.6f ) *
             ( t < m_bassGate ? 1.0f : std::exp( -( t - m_bassGate ) * 20.0f ) );
         break;
     }
     case BassE::CHIP: y = pulse( m_bassPh[0], m_bassF, 0.25f ) * ( t < m_bassGate ? 0.6f : 0.0f ); break;
     case BassE::FUNKY:
-        m_bassF1.set( 400.0f + 2600.0f * std::exp( -t * 30.0f ), 1.5f );
+        m_bassF1.set( ( 400.0f + 2600.0f * std::exp( -t * 30.0f ) ) * ( 1.0f + 0.7f * m_drv ), 1.5f );
         y = m_bassF1.low( pulse( m_bassPh[0], m_bassF ) ) * std::exp( -t * 6.0f );
         break;
     case BassE::BIGBEAT:
-        m_bassF1.set( 1100.0f, 0.9f );
-        y = m_bassF1.low( std::tanh( saw( m_bassPh[0], m_bassF ) * 4.0f ) ) * std::exp( -t * 3.0f ) * 0.8f;
+    {
+        // Two saws an octave apart driven hard, the filter snapping open on every note (and slowly in a rise).
+        const float open = m_riser ? 0.25f + 0.75f * riseAmount() : 1.0f;
+        m_bassF1.set( ( ( 500.0f + 2400.0f * std::exp( -t * 9.0f ) ) * open ) * ( 1.0f + 0.7f * m_drv ), 1.6f );
+        const float x = saw( m_bassPh[0], m_bassF ) + 0.6f * pulse( m_bassPh[1], m_bassF * 2.006f, 0.4f );
+        const float gate = t < m_bassGate ? 1.0f : std::exp( -( t - m_bassGate ) * 45.0f );
+        y = ( m_bassF1.low( std::tanh( x * 3.5f ) ) * 0.55f + sine( m_bassPh[2], m_bassF ) * 0.45f ) * gate *
+            std::exp( -t * 1.5f );
         break;
+    }
     case BassE::ACID:
     {
         m_bassF += ( m_bassTarget - m_bassF ) * 0.0025f;
-        m_bassF1.set( 220.0f + ( m_bassAccent ? 2800.0f : 1300.0f ) * std::exp( -t * 9.0f ), 6.5f );
+        m_bassF1.set( ( 220.0f + ( m_bassAccent ? 2800.0f : 1300.0f ) * std::exp( -t * 9.0f ) ) * ( 1.0f + 0.7f * m_drv ), 6.5f );
         const float gate = t < m_bassGate ? 1.0f : std::exp( -( t - m_bassGate ) * 40.0f );
         y = std::tanh( m_bassF1.low( saw( m_bassPh[0], m_bassF ) ) * 1.6f ) * gate * ( m_bassAccent ? 1.0f : 0.75f );
         break;
@@ -1853,23 +2222,37 @@ float MusicSynth::renderBass()
         y = std::tanh( sine( m_bassPh[0], m_bassF ) * 1.6f ) * gate * std::exp( -t * 0.6f ) * 0.9f;
         break;
     }
-    case BassE::POLKA:
-    case BassE::SAMBA:
-    case BassE::HABANERA:
-    case BassE::COUNTRY:
-    case BassE::GALLOP:
+    case BassE::SEQ:
     {
-        // An acoustic bass: a round body and a short pluck.
-        m_bassF1.set( 200.0f + 900.0f * std::exp( -t * 25.0f ), 1.0f );
-        const float gate = t < m_bassGate ? 1.0f : std::exp( -( t - m_bassGate ) * 30.0f );
-        y = ( sine( m_bassPh[0], m_bassF ) * 0.8f + m_bassF1.low( saw( m_bassPh[1], m_bassF ) ) * 0.5f ) *
-            std::exp( -t * 3.0f ) * gate;
+        // Saw and square through a snapping low-pass over a sine an octave down where there is room.
+        m_bassF1.set( 190.0f + ( 1500.0f + 1400.0f * m_drv ) * std::exp( -t * 18.0f ), 1.8f );
+        const float gate = t < m_bassGate ? 1.0f : std::exp( -( t - m_bassGate ) * 60.0f );
+        const float a = saw( m_bassPh[0], m_bassF ) * 0.7f + pulse( m_bassPh[1], m_bassF * 1.004f ) * 0.4f;
+        y = ( m_bassF1.low( a ) + sine( m_bassPh[2], m_bassF ) * 0.45f ) * std::exp( -t * 3.0f ) * gate;
+        break;
+    }
+    case BassE::FM:
+    {
+        const float mod = std::sin( Pi2 * m_bassPh[1] ) * ( 2.6f * std::exp( -t * 14.0f ) + 0.5f );
+        y = std::sin( Pi2 * m_bassPh[0] + mod ) * std::exp( -t * 3.5f ) *
+            ( t < m_bassGate ? 1.0f : std::exp( -( t - m_bassGate ) * 50.0f ) );
+        m_bassPh[0] += m_bassF / SampleRate;
+        m_bassPh[1] += m_bassF / SampleRate;
+        m_bassPh[0] -= std::floor( m_bassPh[0] );
+        m_bassPh[1] -= std::floor( m_bassPh[1] );
+        break;
+    }
+    case BassE::EIGHT:
+    {
+        const float gate = t < m_bassGate ? 1.0f : std::exp( -( t - m_bassGate ) * 25.0f );
+        y = std::tanh( sine( m_bassPh[0], m_bassF * ( 1.0f + 0.7f * std::exp( -t * 45.0f ) ) ) * 2.4f ) * gate *
+            std::exp( -t * 1.2f ) * 0.8f;
         break;
     }
     default:
     {
         const float decay = st.m_bass == BassE::ROLLING ? 9.0f : 2.5f;
-        m_bassF1.set( 180.0f + 1700.0f * std::exp( -t * 14.0f ), 1.2f );
+        m_bassF1.set( ( 180.0f + 1700.0f * std::exp( -t * 14.0f ) ) * ( 1.0f + 0.7f * m_drv ), 1.2f );
         y = m_bassF1.low( saw( m_bassPh[0], m_bassF ) ) * std::exp( -t * decay );
         break;
     }
@@ -1927,7 +2310,7 @@ float MusicSynth::renderChords()
             m_padF1.set( ( st.m_chords == ChordE::GATED     ? 2400.0f
                            : st.m_chords == ChordE::STRINGS ? 850.0f
                                                             : 1100.0f ) *
-                             ( 0.75f + 0.6f * m_drive ),
+                             ( 0.75f + 0.6f * m_drv ),
                          0.8f );
         y = m_padF1.low( y ) * m_padEnv;
         if ( st.m_chords == ChordE::GATED )
@@ -1955,6 +2338,83 @@ float MusicSynth::renderChords()
                 if ( v.m_t > 0.2f ) v.m_gate = false;
         return y * st.m_chordLevel * 2.5f;
     }
+}
+
+float MusicSynth::riseAmount() const
+{
+    const float len = static_cast<float>( std::max( 1, m_sectionLen ) );
+    return std::clamp( ( static_cast<float>( m_sectionBar ) + static_cast<float>( m_step & 15 ) / 16.0f ) / len, 0.0f,
+                       1.0f );
+}
+
+float MusicSynth::renderMotor()
+{
+    const Style &st = styles()[static_cast<size_t>( m_station )];
+    const float  dt = 1.0f / SampleRate;
+    const bool   full = ( m_layers & L_DRUMS ) != 0;
+    float        out = 0.0f;
+    if ( m_motT < 0.3f )
+    {   // Filtered and quieter while the drums rest; speed opens it.
+        const float cut = ( full ? 900.0f + 2600.0f * m_drv : 550.0f + 700.0f * m_drv ) * ( m_riser ? 1.0f + 2.0f * riseAmount() : 1.0f );
+        m_motCut.set( 250.0f + cut * ( 0.35f + std::exp( -m_motT * 30.0f ) ), 1.6f );
+        const float x = saw( m_motPh[0], m_motF ) * 0.6f + pulse( m_motPh[1], m_motF * 1.003f, 0.3f ) * 0.4f;
+        out += m_motCut.low( x ) * std::exp( -m_motT * 24.0f ) * m_motVel * ( full ? 1.0f : 0.7f ) * st.m_motor;
+        m_motT += dt;
+    }
+    if ( m_mot2T < 0.2f )
+    {
+        out += pulse( m_motPh[2], m_mot2F, 0.25f ) * std::exp( -m_mot2T * 34.0f ) * m_drv * st.m_motor * 0.45f;
+        m_mot2T += dt;
+    }
+    if ( m_dHatT < 0.15f )
+    {
+        out += m_tHatF.high( m_tN.next() ) * std::exp( -m_dHatT * 75.0f ) * m_drv * st.m_hat * 0.9f;
+        m_dHatT += dt;
+    }
+    return out;
+}
+
+float MusicSynth::renderSynths()
+{
+    const Style &st = styles()[static_cast<size_t>( m_station )];
+    const float  dt = 1.0f / SampleRate;
+    float        out = 0.0f;
+    // The pad: detuned saws on the chord, opened by speed and by a rise, gated where the style says.
+    const bool on = st.m_pad > 0.0f && ( m_layers & L_PAD );
+    m_synEnv += ( ( on ? 1.0f : 0.0f ) - m_synEnv ) * 0.0004f;
+    if ( m_synEnv > 1e-4f )
+    {
+        float y = 0.0f;
+        for ( int i = 0; i < ( m_sevenths ? 4 : 3 ); ++i )
+        {
+            y += saw( m_synPh[i * 2], m_padF[i] * 1.006f );
+            y += saw( m_synPh[i * 2 + 1], m_padF[i] * 0.994f );
+        }
+        if ( ( m_step & 1 ) == 0 && m_clock < 1.0 )
+            m_synF.set( 1300.0f * ( 0.7f + 0.8f * m_drv ) * ( m_riser ? 0.35f + 2.0f * riseAmount() : 1.0f ), 0.9f );
+        y = m_synF.low( y ) - m_synLow.low( y );   // out of the bass's register
+        if ( st.m_padGate )
+        {
+            const bool open = st.m_padGate[( m_step < 0 ? 0 : m_step ) % 16] == 'x';
+            m_synGate += ( ( open ? 1.0f : 0.0f ) - m_synGate ) * ( open ? 0.02f : 0.004f );
+            y *= m_synGate * 1.4f;
+        }
+        out += y * m_synEnv * st.m_pad;
+    }
+    // Brass-like stabs.
+    if ( m_synStabT < 0.35f )
+    {
+        float y = 0.0f;
+        for ( int i = 0; i < 3; ++i )
+        {
+            y += saw( m_stabPh[i * 2], m_padF[i] * 1.005f );
+            y += saw( m_stabPh[i * 2 + 1], m_padF[i] * 1.995f );
+        }
+        m_synCut.set( 600.0f + 3800.0f * std::exp( -m_synStabT * 18.0f ), 1.2f );
+        out += m_synCut.low( y ) * std::exp( -m_synStabT * 9.0f ) * st.m_stabLevel;
+        m_synStabT += dt;
+    }
+    return out;
 }
 
 void MusicSynth::reverb( float in, float &l, float &r )
@@ -2018,17 +2478,26 @@ void MusicSynth::tick( float &l, float &r )
         m_beatNow = false;
     }
     m_tension += ( m_tensionTarget - m_tension ) * 0.00002f;
+    m_drv += ( std::clamp( m_drive, 0.0f, 1.0f ) - m_drv ) * 0.000012f;   // about two seconds, both ways
 
-    float       reverbSend = 0.0f;
-    const float drums = renderDrums( reverbSend );
-    const float perc = renderPerc();
+    float reverbSend = 0.0f;
+    float drums = renderDrums( reverbSend );
+    float perc = renderPerc();
     const float duck = 1.0f - st.m_sidechain * std::exp( -m_kickT * 8.0f );
-    const float bass = renderBass() * duck;
-    const float chords = renderChords() * duck;
-    const float drone = renderDrone() * ( 0.5f + 0.5f * duck );
-    const float lead = render( m_lead ) * st.m_leadLevel;
-    const float counter = render( m_counterVoice ) * st.m_leadLevel * 0.6f;
-    float       arp = 0.0f;
+    float bass = renderBass() * duck;
+    float chords = renderChords() * duck;
+    float drone = renderDrone() * ( 0.5f + 0.5f * duck );
+    float lead = render( m_lead ) * st.m_leadLevel;
+    if ( st.m_dance && !Insts[m_lead.m_inst].m_sustained ) lead *= 1.9f;   // picked and struck ones die away
+    float counter = render( m_counterVoice ) * st.m_leadLevel * 0.6f;
+    float synth = 0.0f, pads = 0.0f;
+    if ( st.m_dance )
+    {
+        drone -= m_droneLow.low( drone );   // the drone leaves the bass's register to the bass
+        synth = render( m_synthVoice ) * st.m_synthLevel * ( st.m_synth == SUPERSAW ? 1.6f : 1.0f ) * ( 0.6f + 0.4f * duck );
+        pads = renderSynths() * duck;
+    }
+    float arp = 0.0f;
     if ( st.m_arp == ArpE::UP ) arp = render( m_arp ) * st.m_arpLevel * duck;
     if ( st.m_arp == ArpE::CHIP && m_chipT < 1.0f )
     {   // Tracker arpeggio: the chord's notes cycled every third of a sixteenth.
@@ -2036,6 +2505,18 @@ void MusicSynth::tick( float &l, float &r )
         arp = pulse( m_chipPh, m_chipChord[k], 0.25f ) * std::exp( -m_chipT * 6.0f ) * 0.8f * st.m_arpLevel * duck;
         m_chipT += 1.0f / SampleRate;
     }
+    if ( m_mute )   // Stems for measuring: the parts that are left out.
+    {
+        if ( m_mute & 1u ) drums = reverbSend = 0.0f;
+        if ( m_mute & 2u ) bass = 0.0f;
+        if ( m_mute & 4u ) arp = pads = 0.0f;
+        if ( m_mute & 8u ) lead = counter = 0.0f;
+        if ( m_mute & 16u ) synth = 0.0f;
+        if ( m_mute & 32u ) perc = 0.0f;
+        if ( m_mute & 64u ) chords = drone = 0.0f;
+    }
+    float motor = renderMotor() * duck;
+    if ( m_mute & 4u ) motor = 0.0f;
     // A noise sweep up through a rising section.
     float riser = 0.0f;
     if ( m_riser )
@@ -2048,7 +2529,7 @@ void MusicSynth::tick( float &l, float &r )
     }
 
     // Ping-pong echo (three sixteenths) and reverb.
-    const float  echoIn = ( arp + lead + counter ) * st.m_echo;
+    const float  echoIn = ( arp + lead + counter + synth ) * st.m_echo;
     const size_t n = m_delayL.size();
     const size_t len = std::min( n - 1, static_cast<size_t>( stepLen * 3.0 ) );
     const size_t rd = ( m_di + n - len ) % n;
@@ -2058,7 +2539,7 @@ void MusicSynth::tick( float &l, float &r )
     m_di = ( m_di + 1 ) % n;
     float rl = 0.0f, rr = 0.0f;
     reverb( ( reverbSend + chords * 0.6f + lead * 0.5f + counter * 0.5f + arp * 0.3f + perc * 0.2f + drone * 0.3f +
-              riser * 0.5f ) *
+              pads * 0.4f + synth * 0.4f + riser * 0.5f ) *
                 st.m_reverb,
             rl, rr );
 
@@ -2078,10 +2559,15 @@ void MusicSynth::tick( float &l, float &r )
         tense *= m_tension;
     }
     // A little stereo: the counter line and the percussion lean apart.
-    const float mid = drums + bass + chords + lead + arp + drone + riser + tense;
+    // Speed opens the arpeggio too (a gentle low-pass that lifts).
+    m_arpLp += ( arp - m_arpLp ) * ( 0.45f + 0.5f * m_drv );
+    const float mid = drums + bass + chords + lead + m_arpLp + motor + drone + riser + tense + synth;
     const float g = m_gain * 0.5f * st.m_trim;
-    l = ( mid + counter * 0.7f + perc * 1.15f + dl * 0.6f + rl ) * g;
-    r = ( mid + counter * 1.3f + perc * 0.85f + dr * 0.6f + rr ) * g;
+    l = ( mid + counter * 0.7f + perc * 1.15f + pads * 1.2f + dl * 0.6f + rl ) * g;
+    r = ( mid + counter * 1.3f + perc * 0.85f + pads * 0.8f + dr * 0.6f + rr ) * g;
+    m_hush += ( m_hushTarget - m_hush ) * 0.008f;
+    l = softLimit( l * m_hush );
+    r = softLimit( r * m_hush );
 }
 
 void MusicSynth::tickBand( float &l, float &r )
