@@ -406,6 +406,15 @@ void Records::load( const std::string &path )
                 m_draftPasses = std::atoi( v[2].c_str() );
                 m_closeCalls = std::atoi( v[3].c_str() );
             }
+            else if ( key == "career" )
+            {
+                std::stringstream ss( val );
+                std::string       v[3];
+                for ( std::string &s : v ) std::getline( ss, s, '|' );
+                m_careerJobs = std::atoi( v[0].c_str() );
+                m_careerRank = std::atoi( v[1].c_str() );
+                m_careerSpecials = std::atoi( v[2].c_str() );
+            }
             else if ( key == "stats2" )
             {
                 std::stringstream ss( val );
@@ -575,6 +584,7 @@ void Records::save( const std::string &path ) const
         for ( size_t i = 0; i < list->size(); ++i ) out << ( i ? "," : "" ) << ( *list )[i];
         out << "\n";
     }
+    if ( m_careerJobs > 0 ) out << "career=" << m_careerJobs << "|" << m_careerRank << "|" << m_careerSpecials << "\n";
     for ( const ScoreEntry &e : m_top )
         out << "top=" << e.m_initials << "|" << e.m_score << "|" << e.m_distance << "|" << e.m_code << "\n";
 }

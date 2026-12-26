@@ -28,7 +28,7 @@ void Game::levelStep( float h )
     }();
     m_gateRun.m_forced = forced;
     // A train comes only where the drive is one's own: not in races, time trials, the daily challenge or the demo.
-    bool live = !m_demo && !m_setup.m_race && ( m_mode == ModeE::ENDLESS || m_mode == ModeE::TRAVEL ) &&
+    bool live = !m_demo && !m_setup.m_race && ( m_mode == ModeE::ENDLESS || m_mode == ModeE::TRAVEL || m_mode == ModeE::CAREER ) &&
                 m_state == StateE::RACE && !m_timeUp && !m_finishedTrack && m_hero.m_state == HeroStateE::NONE &&
                 m_thief.m_state == HeroStateE::NONE;
     const LevelCrossing *at = m_gateRun.crossing();

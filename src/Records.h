@@ -107,6 +107,9 @@ struct Records
     std::string              m_leagueBikes;   ///< and on motorcycles
     std::vector<std::string> m_trophies;      ///< seasons finished: "class:division:place:year" (class C or M)
     std::vector<std::string> m_leagueWins;    ///< the divisions (0..2) a league race has been won in
+    int                      m_careerJobs = 0;       ///< deliveries made in the courier career (the most of any)
+    int                      m_careerRank = 0;       ///< the highest rank reached there
+    int                      m_careerSpecials = 0;   ///< special contracts done there
 
     /**
      * @brief Reads the records file.

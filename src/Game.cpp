@@ -173,6 +173,11 @@ void Game::init()
     {
         startChampionship();
     }
+    else if ( !m_options.m_career.empty() )
+    {
+        startDemo();
+        careerHook();
+    }
     else if ( m_options.m_league > 0 || m_options.m_screen == "league" || m_options.m_screen == "calendar" ||
               m_options.m_screen == "rivals" || m_options.m_screen == "standings" || m_options.m_screen == "trophies" )
     {
@@ -1136,6 +1141,7 @@ std::string runPath()
 
 void Game::saveRun()
 {
+    if ( m_mode == ModeE::CAREER ) return careerSaveRun();
     // Everything to build the same road again and stand where the car stands, with the clock and the score.
     std::ofstream out( runPath() );
     out << "seed=" << m_setup.m_seed << "\n";
@@ -1253,6 +1259,8 @@ void Game::startTravel()
 
 std::vector<std::string> Game::pauseItems() const
 {
+    if ( m_mode == ModeE::CAREER && !m_demo )
+        return { "RESUME", "PHOTO MODE", "NEXT SONG", "SETTINGS", "SAVE AND QUIT", "GIVE UP THE JOB" };
     std::vector<std::string> items = { "RESUME", "RESTART", "PHOTO MODE", "NEXT SONG", "SETTINGS" };
     if ( m_two ) return { "RESUME", "RESTART", "NEXT SONG", "SETTINGS", "QUIT TO TITLE" };
     // Another vehicle where no time and no place is at stake, and not while this one flies or lies on the road.
@@ -1327,6 +1335,8 @@ void Game::eraseProgress()
         std::filesystem::remove_all( configDirectory() + dir, ec );
     std::filesystem::remove( runPath(), ec );
     std::filesystem::remove( configDirectory() + "/journey.txt", ec );
+    std::filesystem::remove( configDirectory() + "/career.txt", ec );
+    m_cp = CareerPlay{};
     m_savedPlace.clear();
     unloadPostcards();
     // The unlocks are gone: back to the first car in its first dress.
@@ -1358,7 +1368,7 @@ Calendar Game::calendar( double startS ) const
         c.m_clockStart = 7.5 + static_cast<double>( hash64( m_seed + 3 ) % 40 ) * 0.1 - static_cast<double>( where.m_lon ) / 15.0;
     // Only where no time and no ghost is compared: the tour without a clock, an endless run on a new track, the demo.
     Ghost ghost;
-    c.m_on = m_demo || ( !m_setup.m_race && ( m_mode == ModeE::TRAVEL ||
+    c.m_on = m_demo || ( !m_setup.m_race && ( m_mode == ModeE::TRAVEL || m_mode == ModeE::CAREER ||
                                               ( m_mode == ModeE::ENDLESS && !ghost.load( ghostDir(), m_code ) ) ) );
     forceCalendar( c, std::getenv( "SUNSTREAK_WHEN" ) );
     return c;
@@ -1450,7 +1460,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_world.m_seasons = seasonClock();
     // Speed bumps, fords and opening bridges only where no time is compared: the endless run and the free tour.
     TrackParams road = params;
-    road.m_habits = !m_setup.m_race && ( m_mode == ModeE::ENDLESS || m_mode == ModeE::TRAVEL ) ? ( m_habitTest ? 2 : 1 ) : 0;
+    road.m_habits = !m_setup.m_race && ( m_mode == ModeE::ENDLESS || m_mode == ModeE::TRAVEL || m_mode == ModeE::CAREER ) ? ( m_habitTest ? 2 : 1 ) : 0;
     road.m_bumps = m_settings.m_bumps;
     m_habits.reset();
     m_track = std::make_unique<Track>( seed, road,
@@ -1527,6 +1537,7 @@ void Game::startDemo()
 {
     endTwo();
     leaveLeagueVehicle();
+    careerVehicle( -1 );
     m_demo = true;
     m_mode = ModeE::ENDLESS;
     m_setup = TrackSetup();
@@ -2448,6 +2459,12 @@ void Game::frame( float dt )
         }
         break;
     case StateE::PAUSED: menus( mi ); break;
+    case StateE::CAREER:
+    case StateE::WORKSHOP:
+    case StateE::DELIVERY:
+        careerMenus( mi );
+        if ( m_state != StateE::COUNTDOWN ) simulate( dt, true );   // the road behind the screens
+        break;
     case StateE::GAMEOVER:
     case StateE::RESULTS:
     case StateE::INITIALS:
@@ -2513,6 +2530,7 @@ void Game::frame( float dt )
 
 void Game::endTimeAttack()
 {
+    if ( m_mode == ModeE::CAREER ) return careerDeliver();
     const auto   score = static_cast<int64_t>( m_score );
     const double dist = m_car.m_s - m_startS;
     m_newBest = score > m_settings.m_bestScore;
@@ -2867,6 +2885,7 @@ void Game::carStep( float h, const CarInput &in )
         m_car.m_draft = approach( m_car.m_draft, want, want > m_car.m_draft ? 1.5f : 3.0f, h );
         if ( m_car.m_draft > 0.5f ) m_lastDraft = m_time;
     }
+    if ( m_mode == ModeE::CAREER && !m_demo ) careerStep( h );
     m_car.update( in, track, h, manual );
     m_bumpEvent = std::max( m_bumpEvent, m_car.m_habit.m_event );
     if ( m_seatNow == 0 && m_habits.jumped( m_car ) && !m_demo && m_state == StateE::RACE && !m_timeUp )
@@ -3013,7 +3032,8 @@ void Game::worldStep( float h )
     {
         // The police: a patrol car of the country now and then; too fast past it, a chase until caught or away.
         PoliceEvents pe;
-        const bool enabled = m_settings.m_police && !m_two && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp;
+        const bool enabled = m_settings.m_police && !m_two && !m_demo && !m_setup.m_race &&
+                             m_mode != ModeE::CAREER && m_state == StateE::RACE && !m_timeUp;
         if ( m_car.fallen() ) m_police.m_beside = 0.0f;   // nobody is stopped while they get up
         m_police.update( h, track, m_car.m_s, m_car.m_x, m_car.m_speed, m_car.m_spec.m_topSpeed, m_traffic, m_models,
                          enabled, pe );
@@ -3071,7 +3091,8 @@ void Game::worldStep( float h )
     {
         // A fast train on its viaduct beside the road: pass its nose before the stretch ends.
         TrainEvents ev;
-        const bool  enabled = !m_two && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack;
+        const bool  enabled = !m_two && !m_demo && !m_setup.m_race && m_mode != ModeE::CAREER && m_state == StateE::RACE && !m_timeUp &&
+                              !m_finishedTrack;
         m_train.update( h, track, m_car, enabled, ev );
         if ( m_train.active() ) m_models.needTrain( m_train.m_stretch.m_line );
         const std::string name = m_train.m_stretch.m_line >= 0
@@ -3100,7 +3121,8 @@ void Game::worldStep( float h )
     {
         // The local hero: a duel to the next checkpoint, with words in their language.
         HeroEvents ev;
-        const bool enabled = !m_two && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack &&
+        const bool enabled = !m_two && !m_demo && !m_setup.m_race && m_mode != ModeE::CAREER && m_state == StateE::RACE && !m_timeUp &&
+                             !m_finishedTrack &&
                              m_police.m_state != PoliceStateE::CHASE && m_thief.m_state == HeroStateE::NONE;
         m_hero.update( h, track, m_car, m_traffic, enabled, ev );
         const Phrases &words = phrasesOf( m_hero.m_country.empty() ? nullptr : m_hero.m_country.c_str() );
@@ -3134,7 +3156,8 @@ void Game::worldStep( float h )
     {
         // Hitchhikers: stop beside them, take them to the next place in time, and they thank you in their language.
         PassengerEvents pe;
-        const bool enabled = !m_two && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack;
+        const bool enabled = !m_two && !m_demo && !m_setup.m_race && m_mode != ModeE::CAREER && m_state == StateE::RACE && !m_timeUp &&
+                             !m_finishedTrack;
         // (A fallen rider picks nobody up, however slowly the machine slides.)
         // (While the car is washed the clocks stand.)
         m_passenger.update( m_wash.m_busy ? 0.0f : h, track, m_car.m_s, m_car.m_x, m_car.fallen() ? 100.0f : m_car.m_speed,
@@ -3387,7 +3410,9 @@ void Game::timeAttackRules( float h )
         m_finishedFor = 0.0f;
         m_score += static_cast<double>( m_timeLeft ) * 100.0;
         m_car.m_coasting = true;
-        if ( m_mode == ModeE::RALLY )
+        if ( m_mode == ModeE::CAREER )
+            careerArrive();
+        else if ( m_mode == ModeE::RALLY )
             popup( "FINISH", clockText( m_raceTime ), Gold, 1.4f, 3.5f );
         else
             popup( "FINISH", format( "%.1f SEC LEFT  +%d", m_timeLeft, static_cast<int>( m_timeLeft * 100.0f ) ), Gold,
@@ -3395,7 +3420,7 @@ void Game::timeAttackRules( float h )
         m_audio.playOnBeat( SfxE::CHECKPOINT );
         return;
     }
-    if ( !m_timeUp && m_mode != ModeE::RALLY && m_mode != ModeE::TRAVEL )
+    if ( !m_timeUp && m_mode != ModeE::RALLY && m_mode != ModeE::TRAVEL && m_mode != ModeE::CAREER )
     {
         if ( !m_traffic.m_standing && !m_wash.m_busy ) m_timeLeft -= h;   // riding with a club the clock stands
         if ( m_timeLeft <= 0.0f )
@@ -3415,7 +3440,7 @@ void Game::timeAttackRules( float h )
     while ( m_car.m_s >= m_nextCheckpoint )
     {
         ++m_checkpoints;
-        if ( !m_timeUp && m_mode != ModeE::TRAVEL )
+        if ( !m_timeUp && m_mode != ModeE::TRAVEL && m_mode != ModeE::CAREER )
         {
             const float bonus =
                 stageTimeFactor( m_car.m_spec ) *
@@ -3531,13 +3556,15 @@ void Game::timeAttackRules( float h )
             if ( m_car.m_speed > allowed && !m_timeUp )
             {
                 m_flash = 1.0f;
-                const bool travel = m_mode == ModeE::TRAVEL;
-                if ( travel )
+                const bool travel = m_mode == ModeE::TRAVEL, job = m_mode == ModeE::CAREER;
+                if ( job )
+                    m_cp.m_c.m_repairs += 30;   // a fine, off the pay
+                else if ( travel )
                     m_score = std::max( 0.0, m_score - 200.0 );
                 else
                     m_timeLeft = std::max( 0.0f, m_timeLeft - 2.0f );
                 popup( "SPEED CAMERA",
-                       format( travel ? "-200   %d %s" : "-2 SEC   %d %s",
+                       format( job ? "-30 CR   %d %s" : travel ? "-200   %d %s" : "-2 SEC   %d %s",
                                static_cast<int>( m_car.m_speed * ( mph ? 2.23694f : 3.6f ) ), mph ? "MPH" : "KM/H" ),
                        Red, 1.0f, 2.6f );
                 m_audio.play( SfxE::WARNING );
@@ -3954,6 +3981,7 @@ void Game::handleEvents()
         m_audio.play( SfxE::CRASH, 0.5f );
     }
     packEvents( scoring );
+    if ( m_mode == ModeE::CAREER ) careerEvents();
     if ( m_ev.m_gaveWay > 0 && scoring )
     {
         m_records.m_gaveWay += m_ev.m_gaveWay;

@@ -42,6 +42,7 @@
 #include "PlannerScreen.h"
 #include "Critters.h"
 #include "FieldWork.h"
+#include "GameCareer.h"
 #include "Games.h"
 #include "Guide.h"
 #include "Pedestrians.h"
@@ -107,6 +108,7 @@ enum class TitleE
     DAILY,          ///< the daily challenge
     RALLIES,        ///< long-distance routes
     CHAMPIONSHIP,   ///< five races
+    CAREER,         ///< the courier career
     TWO_PLAYERS,    ///< two on a split screen
     TRACK_LAB,      ///< build or enter a track
     GARAGE,         ///< car, paint, rims, decals
@@ -192,6 +194,9 @@ enum class StateE
     RIVALS,        ///< two rivals to watch, before a league race
     TROPHIES,      ///< the trophy shelf
     PLANNER,       ///< planning a journey of one's own
+    CAREER,        ///< the courier career: its beginning and its board
+    WORKSHOP,      ///< the career's workshop
+    DELIVERY,      ///< a career job delivered
 };
 
 /** @brief What is being played. */
@@ -204,6 +209,7 @@ enum class ModeE
     RALLY,          ///< a long-distance route against the clock
     TRAVEL,         ///< the world tour without a clock: on and on, where the last tour stopped
     LEAGUE,         ///< a race of a league season
+    CAREER,         ///< a job of the courier career
 };
 
 /** @brief A moment of the drive, recorded for the replay. */
@@ -704,6 +710,69 @@ private:
      * @return "AUTO", a station's name or "MY MUSIC"
      */
     std::string radioName() const;
+
+    // ---- The courier career (GameCareer.cpp) --------------------------------------------------------------
+
+    /** @brief The board, or the beginning (the save is read the first time). */
+    void openCareer();
+
+    /** @brief Draws up the offers of the present place. */
+    void careerRefresh();
+
+    /** @brief Writes the career's save (not while testing). */
+    void careerSave() const;
+
+    /** @brief The rows of the board.
+     * @return offers by number, the rest by CareerRowE */
+    std::vector<int> careerRows() const;
+
+    /** @brief Begins a new career as chosen. */
+    void careerBegin();
+
+    /** @brief Puts the player into a vehicle of the career, or back into the garage's.
+     * @param[in] vehicle  carSpec(), or -1 for the garage's */
+    void careerVehicle( int vehicle );
+
+    /** @brief Drives the career's job, from where it stands. */
+    void careerDrive();
+
+    /** @brief One step of a job: the vehicle's factors, spoiling, a passenger.
+     * @param[in] h  seconds */
+    void careerStep( float h );
+
+    /** @brief What this frame's collisions and landings did to the goods and the purse. */
+    void careerEvents();
+
+    /** @brief The destination is reached. */
+    void careerArrive();
+
+    /** @brief Pays the job and shows the delivery. */
+    void careerDeliver();
+
+    /** @brief SAVE AND QUIT in the middle of a job. */
+    void careerSaveRun();
+
+    /** @brief Gives the job up: another day, another board. */
+    void careerAbandon();
+
+    /** @brief The menus of the board, the workshop and the delivery.
+     * @param[in] m  menu input */
+    void careerMenus( const MenuInput &m );
+
+    /** @brief Draws the beginning or the board. */
+    void drawCareer();
+
+    /** @brief Draws the workshop. */
+    void drawWorkshop();
+
+    /** @brief Draws a delivery. */
+    void drawDelivery();
+
+    /** @brief The HUD of a job: time left, the goods, their condition. */
+    void drawCareerHud();
+
+    /** @brief Testing: opens a screen of a made-up career (--career). */
+    void careerHook();
 
     // ---- Screens (GameUi.cpp) ------------------------------------------------------------------------------
 
@@ -1342,6 +1411,7 @@ private:
     int                   m_soloPaint = 0;     ///< and its paint
     int                   m_soloCamera = 0;    ///< and camera
     Settings     &m_settings;     ///< the player's settings
+    CareerPlay    m_cp;   ///< the courier career
     Tuning        m_tuningBase;   ///< tuning.ini before the difficulty
     LaunchOptions m_options;      ///< the command line
     Records       m_records;      ///< top ten, kilometres, unlocks

@@ -153,6 +153,9 @@ const std::vector<Achievement> &achievements()
         { "leaguewins", "UP THE LADDER", "WIN A LEAGUE RACE IN EACH DIVISION" },
         { "worldchamp", "CHAMPION OF THE WORLD", "WIN THE WORLD CHAMPIONSHIP" },
         { "bikechamp", "CHAMPION ON TWO WHEELS", "WIN A LEAGUE SEASON ON A MOTORCYCLE" },
+        { "courier10", "SELF EMPLOYED", "TEN DELIVERIES IN THE CAREER" },
+        { "courierworld", "WORLD COURIER", "REACH THE HIGHEST RANK IN THE CAREER" },
+        { "couriercontracts", "SIGNED AND SEALED", "ALL TWELVE SPECIAL CONTRACTS" },
     };
     return list;
 }
@@ -303,6 +306,9 @@ AchievementProgress achievementProgress( const Records &r, size_t index )
                 have = 1;
         return upTo( have, 1 );
     }
+    if ( key == "courier10" ) return upTo( r.m_careerJobs, 10 );
+    if ( key == "courierworld" ) return upTo( r.m_careerRank, 6 );
+    if ( key == "couriercontracts" ) return upTo( r.m_careerSpecials, 12 );
     return {};
 }
 

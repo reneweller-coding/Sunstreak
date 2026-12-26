@@ -573,10 +573,10 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
             m_boosting = true;
             if ( !limiter ) accel += tuning().m_boost;
         }
-        accel -= tuning().m_brake * in.m_brake * ( 0.6f + 0.4f * std::min( 1.0f, grip ) );
+        accel -= tuning().m_brake * m_spec.m_brake * in.m_brake * ( 0.6f + 0.4f * std::min( 1.0f, grip ) );
     }
     if ( m_boosting )
-        m_boostTank = std::max( 0.0f, m_boostTank - 0.22f * dt );
+        m_boostTank = std::max( 0.0f, m_boostTank - 0.22f / m_spec.m_tank * dt );
     else
         m_boostTank = std::min( 1.0f, m_boostTank + 0.015f * dt );
 

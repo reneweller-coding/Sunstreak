@@ -587,6 +587,7 @@ void Game::menus( const MenuInput &m )
             m_state = StateE::SETTINGS;
             m_menuIndex = 0;
             break;
+        case TitleE::CAREER: openCareer(); break;
         case TitleE::QUIT: m_quit = true; break;
         default: break;
         }
@@ -1009,6 +1010,8 @@ void Game::menus( const MenuInput &m )
                 openGarage();
             else if ( item == "SAVE AND QUIT" )
                 m_mode == ModeE::RALLY ? savePlanned() : saveRun();
+            else if ( item == "GIVE UP THE JOB" )
+                careerAbandon();
             else
                 startDemo();
         }
@@ -1632,6 +1635,9 @@ void Game::draw()
     switch ( m_state )
     {
     case StateE::TITLE: drawTitle(); break;
+    case StateE::CAREER: drawCareer(); break;
+    case StateE::WORKSHOP: drawWorkshop(); break;
+    case StateE::DELIVERY: drawDelivery(); break;
     case StateE::SETTINGS:
     {
         if ( !m_demo ) drawHud();
@@ -1708,12 +1714,14 @@ void Game::draw()
     const bool menuScreen = m_state == StateE::TITLE || m_state == StateE::LAB || m_state == StateE::CODE_ENTRY ||
                             m_state == StateE::RECORDS || m_state == StateE::GARAGE || m_state == StateE::PASSPORT ||
                             m_state == StateE::RALLIES || m_state == StateE::TWO_SETUP || m_state == StateE::LEAGUE ||
-                            m_state == StateE::CALENDAR || m_state == StateE::RIVALS || m_state == StateE::TROPHIES;
+                            m_state == StateE::CALENDAR || m_state == StateE::RIVALS || m_state == StateE::TROPHIES ||
+                            m_state == StateE::CAREER || m_state == StateE::WORKSHOP || m_state == StateE::DELIVERY;
     if ( menuScreen ) drawPopups();
 
     if ( m_nowTimer < 4.5f && !m_nowPlaying.empty() && m_state != StateE::PASSPORT && m_state != StateE::RALLIES &&
          m_state != StateE::PLANNER && m_state != StateE::VIEWER && m_state != StateE::CALENDAR &&
-         m_state != StateE::RIVALS && m_state != StateE::TROPHIES )
+         m_state != StateE::RIVALS && m_state != StateE::TROPHIES && m_state != StateE::CAREER &&
+         m_state != StateE::WORKSHOP && m_state != StateE::DELIVERY )
     {
         const float a = std::min( 1.0f, m_nowTimer * 4.0f ) * std::min( 1.0f, ( 4.5f - m_nowTimer ) * 1.5f );
         // Menus keep the bottom line for their hints: there the radio shows in the top left corner.
@@ -1864,9 +1872,10 @@ void Game::drawTitle()
     const std::string travel =
         tourAt >= 0 ? shorten( "FROM %s", biomeDef( static_cast<BiomeE>( tourAt ) ).m_name ) : std::string( "NO CLOCK" );
     drawMenu( "",
-              { "ENDLESS RUN", "TRAVEL", "DAILY CHALLENGE", "RALLIES", "CHAMPIONSHIP", "TWO PLAYERS", "TRACK LAB", "GARAGE",
-                "PASSPORT", "RECORDS", "SETTINGS", "QUIT" },
-              { tour, travel, daily, format( "%d / %d DONE", done, static_cast<int>( rallies().size() ) ), "", "SPLIT SCREEN", "",
+              { "ENDLESS RUN", "TRAVEL", "DAILY CHALLENGE", "RALLIES", "CHAMPIONSHIP", "CAREER", "TWO PLAYERS", "TRACK LAB",
+                "GARAGE", "PASSPORT", "RECORDS", "SETTINGS", "QUIT" },
+              { tour, travel, daily, format( "%d / %d DONE", done, static_cast<int>( rallies().size() ) ), "", "COURIER",
+                "SPLIT SCREEN", "",
                 garageValue( GarageE::CAR ), format( "%d / %d COUNTRIES", m_records.countriesSeen(), countryCount() ),
                 "", "", "" },
               H * 0.3f, 0.84f );
@@ -3771,6 +3780,8 @@ void Game::drawHud()
             txt( format( "POINTS %d", m_race.m_playerPoints ), W - 28.0f * u, 14.0f * u, 13.0f * u, Ink,
                  AlignE::RIGHT );
     }
+    else if ( m_mode == ModeE::CAREER && !m_demo )
+        drawCareerHud();
     else
     {
         // The clock.
@@ -4030,7 +4041,7 @@ void Game::drawHud()
 bool Game::guideHeld() const
 {
     if ( !m_settings.m_guide || m_demo || m_state != StateE::RACE || m_timeUp || m_finishedTrack ||
-         ( m_mode != ModeE::ENDLESS && m_mode != ModeE::TRAVEL ) )
+         ( m_mode != ModeE::ENDLESS && m_mode != ModeE::TRAVEL && m_mode != ModeE::CAREER ) )
         return true;
     const Fork fork = m_track->fork( m_track->stageAt( m_car.m_s ) );
     if ( fork.m_exists && fork.m_chosen == 0 && m_car.m_s > fork.m_at - 1900.0 ) return true;   // its boards are up

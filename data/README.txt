@@ -120,6 +120,16 @@ CAR | BIKE | PAINT | TRAIT | ABOUT | BEFORE | THEY BEAT YOU | YOU BEAT THEM" lin
 of the three divisions. The season itself is kept in records.txt ("leaguecars=", "leaguebikes=", "trophies=",
 "leaguewins="; missing lines: no season yet).
 
+THE GOODS OF THE CAREER (data/goods.txt)
+----------------------------------------
+What a courier carries, read by src/Career.cpp. One line per thing:
+
+  goods WHERE | NAME | KIND | LINE
+
+WHERE as above, NAME what is carried (30 characters at most), KIND one of PLAIN, FRAGILE, EXPRESS, COLD,
+HEAVY, PASSENGER, LINE one sentence why (70 at most), both upper case. Every place needs three lines that
+fit, one of them PLAIN (the unit tests check it). The special contracts are not here but in src/Career.cpp.
+
 LANGUAGES (data/lang)
 ---------------------
 CODE.txt (ENGLISH | TRANSLATION), CODE-places.txt (PLACE_ID | NAME) and CODE-guide/*.txt (the travel guide). Their

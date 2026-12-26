@@ -116,6 +116,8 @@ struct CarSpec
     bool        m_bike = false;            ///< a motorcycle: it leans, and its rider can fall off
     TwoE        m_two = TwoE::SCOOTER;     ///< which kind (motorcycles only)
     const char *m_engine = "";             ///< the engine's name in the garage
+    float       m_brake = 1.0f;            ///< braking factor (the courier career's workshop; else 1)
+    float       m_tank = 1.0f;             ///< how long the boost lasts (the courier career's; else 1)
 };
 
 /**
