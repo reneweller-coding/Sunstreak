@@ -23,7 +23,7 @@ JAMUNA_CHARS | Families on these river islands of sand may move their houses whe
 HAOR_WETLANDS | Bowl-shaped basins turn into inland seas in the monsoon and into rice fields in the dry season.
 SREEMANGAL | Tea bushes cover the low hills, and one local stall is famous for tea poured in coloured layers.
 # BHUTAN
-BHUTAN | Farmhouses with painted woodwork often dry red chillies on their roofs.
+BHUTAN | The Tiger's Nest monastery clings to a sheer cliff high above this valley of rice fields.
 MANAS | Golden langurs live in these forests, a monkey found only in Bhutan and neighbouring Assam.
 THIMPHU | A policeman in white gloves has long directed the traffic from a painted pavilion at a crossroads.
 # BRUNEI
@@ -95,7 +95,7 @@ SANJIANG_PLAIN | Vast wetlands here have been turned into fields of rice, soybea
 ANYANG | Some of the earliest Chinese writing was found here, scratched into bones and turtle shells.
 GUOLIANG | Villagers carved this road through a cliff largely by hand, leaving windows in the rock.
 HENAN_PLAIN | Winter wheat turns this great plain green in spring and gold by early summer.
-KAIFENG | Soup dumplings and autumn chrysanthemum shows are pride of this former imperial capital.
+KAIFENG | Soup dumplings and autumn chrysanthemum shows are the pride of this former imperial capital.
 LUOYANG | Peonies fill the parks each spring, and thousands of Buddhas look out from riverside cliffs.
 NANYANG | Jade from a nearby hill keeps carvers busy in workshops and markets.
 PINGDINGSHAN | Kilns in this area once fired Ru ware, rare celadon the colour of a sky after rain.
@@ -141,7 +141,7 @@ SHANGRAO | Nearby Mount Sanqing lifts odd granite pillars out of drifting mist.
 CHANGCHUN | Car making is a way of life here, and trams still run along broad, leafy streets.
 JILIN | A deep blue crater lake lies on the summit of this old volcano, often hidden by cloud.
 JILIN_CITY | On frosty winter mornings, river mist coats the willows in thick white rime.
-ANSHAN | Steel town with a huge Buddha carved from a single boulder of jade.
+ANSHAN | This steel town also houses a huge Buddha carved from a single boulder of jade.
 DALIAN | Old trams still run through this port, where seafood comes straight off the boats.
 FUSHUN | Amber found with the coal here is carved by local craftspeople, sometimes with insects inside.
 JINZHOU | At low tide a stony causeway emerges from the sea and leads out to a small island.
@@ -260,7 +260,7 @@ MALWA | Black volcanic soil on this plateau is good for soybeans and wheat.
 AURANGABAD | Nearby at Ellora, a whole temple was carved downward out of solid rock.
 KONKAN | Alphonso mangoes, cashews and coconut palms grow between the hills and the sea.
 MUMBAI | Lunch box carriers deliver home-cooked meals to offices by bicycle and train.
-NAGPUR | Juicy oranges from the surrounding orchards are sold all over the city.
+NAGPUR | So many juicy oranges grow in the orchards around that it is nicknamed the Orange City.
 NASHIK | Vineyards and onion fields spread around a sacred town on the Godavari River.
 PUNE | Students fill this city of hill walks, old forts and courtyard mansions.
 SOLAPUR | Its sturdy woven cotton bedsheets are known in homes across India.
@@ -310,7 +310,7 @@ UTTARAKHAND | Yoga students and pilgrims cross footbridges over the green Ganges
 ASANSOL | Coal mines and rail yards shape this busy corner of western Bengal.
 DARJEELING | A narrow-gauge toy train puffs and loops its way up past the tea gardens.
 KOLKATA | Sweet makers turn fresh curd into rosogolla and sandesh, and bookstalls line whole streets.
-SILIGURI | Gateway town where roads fan out to tea estates, hill stations and Himalayan neighbours.
+SILIGURI | From this gateway city, roads fan out to tea estates, hill stations and Himalayan neighbours.
 # INDONESIA
 ACEH | Highland farmers around Gayo grow fragrant arabica coffee, sipped in busy coffee shops.
 BALI | Water is shared among terraced rice fields by an old farmers' system called subak.
@@ -329,7 +329,7 @@ SUMBA | Villages of tall thatched roofs gather around huge stone tombs.
 BALIEM | Farmers in this high mountain valley raise sweet potatoes in neatly ditched gardens.
 JAKARTA | At the old harbour, tall wooden schooners still load cargo by hand.
 BANDAR_LAMPUNG | Women here weave tapis, a striped cloth embroidered with shining gold thread.
-BANDA | Nutmeg trees shaded by tall almonds once made these tiny islands famous across the world.
+BANDA | Nutmeg trees shaded by tall kenari nut trees once made these tiny islands world famous.
 HALMAHERA | Cloves and nutmeg grown on these volcanic islands drew traders from far away.
 FLORES | Three crater lakes on Mount Kelimutu each have their own colour, and the colours change.
 GUNUNG_LEUSER | Orangutans build leafy nests high in the trees of this mountain rainforest.
@@ -390,7 +390,7 @@ SHIMANTO | Low bridges without railings are built to slip under the floodwater.
 AOMORI | Apple country where giant glowing lantern floats parade on August nights.
 HIRAIZUMI | A small hall coated in gold leaf shines inside a protective building among cedars.
 MATSUSHIMA | Hundreds of pine-topped islets are scattered across this calm bay.
-OUCHI_JUKU | Thatched inns line an old post road where travellers eat noodles with a leek as a utensil.
+OUCHI_JUKU | Thatched houses line an old post road where travellers eat noodles with a leek as a utensil.
 SENDAI | Grilled beef tongue is the local speciality, and zelkova trees arch over the avenues.
 # LAOS
 MEKONG | Slow boats carry people and goods past forested hills and riverside villages.
@@ -414,7 +414,7 @@ MALDIVES | Ring-shaped coral reefs hold low islands where fishermen catch tuna w
 MALE | A whole capital is packed onto a tiny island, with old mosque walls carved from coral stone.
 # MYANMAR
 KAYIN | Sheer limestone towers rise straight out of the rice fields.
-KACHIN | Northern hills that yield jade, where snowy peaks stand at the far end of the country.
+KACHIN | The Irrawaddy is born in these northern hills, where two rivers fed by mountain snows join.
 BAGAN | Thousands of brick temples and pagodas dot a dusty plain beside the Irrawaddy.
 MANDALAY | Craftsmen beat gold into leaf so thin that pilgrims press it onto sacred images.
 CHIN_HILLS | Steep misty ridges where rhododendrons bloom and women weave cloth on backstrap looms.
@@ -468,7 +468,7 @@ CEBU | Craftsmen make guitars here, and whole roast pig comes out crisp from the
 DAVAO | Durian, pomelo and cacao grow well around this city in the south.
 BANAUE | Ifugao farmers carved rice terraces into these mountainsides by hand.
 ILOCOS | Old cobbled streets, garlic fields and crisp orange empanadas mark this northern coast.
-MANILA | Colourful jeepneys, born from leftover army jeeps, carry riders through the streets.
+MANILA | Gaily painted jeepneys, open at the back, pick up riders all along the busy streets.
 PALAWAN | An underground river flows through a limestone cave out to the sea.
 ANGELES | This city claims the sizzling pork dish called sisig as its own.
 SAMAR | Rivers have carved caves and natural stone arches into the forested limestone.

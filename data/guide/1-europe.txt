@@ -111,7 +111,7 @@ CHAMONIX | A little red rack train climbs from the town to a great river of ice.
 ECRINS | Golden eagles circle above sharp peaks, deep valleys and small hanging glaciers.
 LYON | Hidden passageways run through old houses, once handy for silk workers carrying cloth.
 BURGUNDY | Small vineyard plots bounded by stone walls each have their own name.
-BRITTANY | Buckwheat galettes and cider make a classic supper on this Celtic-speaking peninsula.
+BRITTANY | Buckwheat galettes and cider make a classic supper in this land with a Celtic language of its own.
 LOIRE_VALLEY | Chateaux were built of soft pale tuffeau, and the old quarries now grow mushrooms.
 CORSICA | Chestnut flour from the mountain groves goes into cakes, bread and porridge.
 ALSACE | Half-timbered houses in bright colours line a road that winds among vineyards.
@@ -150,7 +150,7 @@ BERCHTESGADEN | Salt has been mined here for centuries, and visitors ride down i
 MUNICH | Surfers ride a standing wave on a stream at the edge of a city park.
 NUREMBERG | Gingerbread has been baked here for centuries with honey and spices.
 ROMANTIC_ROAD | The route strings together walled towns and ends near a king's fairytale castle.
-BERLIN | The city has more bridges than many visitors expect, over rivers and canals.
+BERLIN | A little man in a broad hat walks on many of the lights at pedestrian crossings.
 SPREEWALD | The mail is still delivered by punt along some of these waterways in summer.
 BREMEN | A donkey, a dog, a cat and a rooster from an old tale stand beside the town hall.
 HAMBURG | Brick warehouses stand on wooden piles above canals that rise and fall with the tide.
@@ -208,7 +208,7 @@ WILD_ATLANTIC | Dry stone walls, sheep and cliffs follow one another along the w
 # ITALY
 ABRUZZO | A high bare plain below rocky peaks feeds large flocks of sheep in summer.
 AOSTA | Fontina cheese ripens here, and castles guard the road below giant Alpine peaks.
-ALBEROBELLO | Round houses with cone roofs of dry-laid stone crowd the hillsides.
+ALBEROBELLO | Little whitewashed houses with cone roofs of dry-laid stone crowd the old quarter.
 BASILICATA | Whole homes and churches were carved into the soft rock of a ravine.
 CALABRIA | Sweet red onions hang in plaits above a town perched on a sandstone cliff.
 AMALFI | Huge lemons grow on terraces stacked between the cliffs and the sea.
@@ -230,7 +230,7 @@ ETNA | Vineyards and pistachio groves thrive on the dark volcanic soil below the
 SICILY | Carts were once painted all over with bright scenes of knights and legends.
 DOLOMITES | The pale rock peaks began as reefs in a warm ancient sea and glow pink at dusk.
 FLORENCE | A great brick dome, raised without a full supporting frame, rules the skyline.
-PISA | The bell tower leans because it stands on soft ground.
+PISA | The bell tower began to tilt on its soft ground while it was still being built.
 TUSCANY | Rows of cypresses lead up to farmhouses on top of rounded hills.
 UMBRIA | Pale pink stone from the local mountain gives the old town its soft glow.
 PADUA | A vast oval square is ringed by a canal and a crowd of statues.
@@ -267,7 +267,7 @@ GAUJA | Sandstone cliffs and caves line a winding river through deep woods.
 RIGA | Fanciful faces and animals decorate the Art Nouveau buildings of the centre.
 KURZEME | At a wide, low waterfall, fish leap clear of the river in spring.
 # LIECHTENSTEIN
-LIECHTENSTEIN | The whole country lies between the Rhine and the Alps, and can be crossed in an hour.
+LIECHTENSTEIN | The whole country runs from the Rhine up into high peaks and is only about 25 kilometres long.
 VADUZ | The prince's family still lives in the castle on the slope above the town.
 # LITHUANIA
 CURONIAN_SPIT | Tall dunes and pine woods form a thin strip of sand between lagoon and sea.
@@ -319,12 +319,12 @@ NORTH_CAPE | The summer sun stays up all night above this steep cliff over the A
 BERGEN | Leaning wooden merchant houses with pointed gables line the old wharf.
 JOTUNHEIMEN | The name means home of the giants, and glaciers lie between its high peaks.
 ATLANTIC_ROAD | Bridges hop from islet to islet, and storm waves can splash right over the road.
-FJORD | Ice carved these long arms of the sea far deeper than many parts of the open coast.
+FJORD | Ice carved these long arms of the sea, and many are far deeper than the sea just outside their mouths.
 TROLLSTIGEN | The road zigzags up a sheer wall, crossing a stone bridge beside a waterfall.
 LOFOTEN | Cod hang on tall wooden racks to dry in the cold sea air.
 OSLO | The sloping white roof of the opera house is open for anyone to walk up.
 PULPIT_ROCK | A flat square of rock juts out high above the fjord with no railing.
-SVALBARD_ARCTIC | Polar bears live here, so people carry rifles when they leave the settlements.
+SVALBARD_ARCTIC | Seeds from all over the world are stored in a vault deep inside a frozen mountain here.
 # POLAND
 PODLASIE | Painted wooden shutters and carved trim brighten village houses near the eastern forests.
 GREATER_POLAND | Bakers here make a horn-shaped pastry filled with white poppy seeds for St Martin.
@@ -332,7 +332,7 @@ KRAKOW | A trumpet call sounds from the church tower every hour and breaks off m
 TATRA | Highlanders press smoked sheep cheese into carved wooden moulds.
 MAZOVIA | Folk skirts in bright stripes and paper cut-outs are the pride of the Lowicz villages.
 LUBLIN | Long narrow strips of grain, hops and vegetables stripe the rolling loess hills.
-WARSAW | The old town square was rebuilt stone by stone, and a mermaid guards it.
+WARSAW | The old market square was rebuilt with great care, and a mermaid statue stands guard in it.
 GDANSK | Amber from the Baltic is polished into jewellery in the merchant streets.
 MALBORK | A vast castle of red brick rises above the river, built by an order of knights.
 BESKIDS | Wooden churches and flocks of sheep dot these gentle forested mountains.
@@ -345,13 +345,13 @@ DOURO_VALLEY | Stepped vineyards on slate slopes grow the grapes for port wine.
 LISBON | Old yellow trams squeeze up steep lanes between tiled house fronts.
 PENEDA_GERES | Stone granaries raised on legs keep maize safe from damp and mice.
 PORTO | Port wine ages in long lodges across the river from the old town.
-MINHO | Young, light green wine comes from vines often trained high above other crops.
+MINHO | Crisp young vinho verde, or green wine, often comes from vines trained high above other crops.
 ALENTEJO | Cork oaks are stripped of their bark every nine years or so, and it grows back.
 SERRA_DA_ESTRELA | A soft, runny sheep cheese is curdled with the flowers of a wild thistle.
 MADEIRA | Narrow water channels carry rain from the wet peaks to banana and vine terraces.
 AZORES | Stew is cooked for hours in pots buried in the hot volcanic ground.
 # ROMANIA
-BUCHAREST | Grand facades, tiny old churches and leafy parks stand side by side.
+BUCHAREST | A passage under a yellow glass roof shelters cafe tables between the streets of the old centre.
 DANUBE_DELTA | Pelicans fish in a maze of channels and reeds where many villages are reached by boat.
 RETEZAT | Dozens of blue glacial lakes lie among these granite peaks.
 TRANSFAGARASAN | Hairpin after hairpin climbs past waterfalls to a tunnel near a glacial lake.
@@ -376,7 +376,7 @@ ROAD_OF_BONES | On this remote gravel road, drivers may leave engines running th
 SAKHALIN | Salmon crowd up the island's rivers in late summer to spawn.
 SIKHOTE_ALIN | Amur tigers roam these forests where northern and southern plants grow side by side.
 YAKUTIA | Tall rock pillars line the Lena for many kilometres above the frozen ground.
-DAGESTAN | A turquoise river winds through a canyon deeper in places than many famous ones.
+DAGESTAN | A turquoise river winds between canyon walls that rise more than a kilometre in places.
 ELBRUS | Two snowy domes crown this old volcano, with cable cars climbing its flank.
 ARKHANGELSK | Coast dwellers here long lived by fishing and built tall houses of logs.
 KALININGRAD | Storms wash lumps of fossil tree resin onto these sandy Baltic beaches.
@@ -397,7 +397,7 @@ SIBERIA | Birch and pine forest, bogs and great rivers stretch on for days of dr
 TOMSK | Old log houses wear window frames carved as finely as lace.
 TUVA | Throat singers here can sound two or more notes at once.
 DON_STEPPE | Cossack villages sit among wheat and sunflower fields along the slow Don.
-KRASNODAR | Market stalls here are piled with fruit and vegetables from the fertile Kuban farmland.
+KRASNODAR | An openwork water tower of crossed steel rods, an early design of its kind, stands in the centre.
 KUBAN | Rich black soil and long summers yield wheat, sunflowers and even rice.
 ROSTOV_ON_DON | Cooks here are proud of fish soup made from the river's catch.
 SOCHI | Palms grow by the sea while ski slopes hold snow in the mountains behind.
@@ -409,7 +409,7 @@ YAMAL | Nenets herders move great reindeer herds across the tundra with sleds an
 YEKATERINBURG | A marker west of town lets you stand with one foot in Europe and one in Asia.
 BASHKORTOSTAN | Bashkir beekeepers are famous for fragrant honey from the region's linden forests.
 CHUVASHIA | Hops have long been a crop here, and fine embroidery adorns traditional festive shirts.
-KAZAN | A blue-domed mosque and a white kremlin share the same hill above the river.
+KAZAN | A blue-domed mosque and an old cathedral stand together inside the white walls of the kremlin.
 NIZHNY_NOVGOROD | A red kremlin on the bluff looks down where the Oka joins the Volga.
 PERM | An art gallery here keeps a rare collection of wooden statues of saints.
 SAMARA | A long sandy riverfront lets people swim in the Volga in the middle of the city.
@@ -475,11 +475,11 @@ DALARNA | Little red-painted wooden horses are carved and decorated by hand here
 GOTLAND | A medieval wall rings the old town, and limestone stacks stand along the shore.
 SMALAND | Glassblowers shape molten glass in small works deep in the spruce forests.
 LAPLAND_SE | An iron mine is so large that parts of the town have had to move.
-SAREK | No marked trails or cabins help hikers in this wild range of peaks and glaciers.
+SAREK | Hikers find hardly any marked trails or cabins in this wild range of peaks and glaciers.
 SCANIA | Yellow rapeseed fields and half-timbered farms fill the gentle southern plain.
 ORESUND | The bridge ends on an artificial island and dives into a tunnel under the sea.
 STOCKHOLM | The city spreads over islands where a great lake meets the Baltic.
-HIGH_COAST | The land here has risen remarkably far since the heavy ice sheet melted away.
+HIGH_COAST | The land here has risen close to 300 metres since the heavy ice sheet melted away.
 GOTHENBURG | A leisurely coffee break with a big cinnamon bun is a daily ritual.
 # SWITZERLAND
 BERN | Long stone arcades shelter the shops, and painted fountains stand in the street.
