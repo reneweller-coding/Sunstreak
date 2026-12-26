@@ -237,6 +237,7 @@ void Game::init()
                                                : m_options.m_screen == "awards"  ? PassportE::AWARDS
                                                : m_options.m_screen == "shelf"   ? PassportE::SOUVENIRS
                                                                                  : PassportE::POSTCARDS );
+            if ( m_options.m_shelfSheet > 0 ) m_passportSheet = m_options.m_shelfSheet - 1;
         }
         if ( m_options.m_screen == "code" )
         {
@@ -1645,6 +1646,21 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
             foundMark = true;
         }
         if ( !foundMark ) std::fprintf( stderr, "--find: no landmark %s at this place\n", m_options.m_findName.c_str() );
+        m_options.m_find = 0;
+    }
+    if ( m_options.m_find == 33 )
+    {
+        // Testing: start before the first town market (SUNSTREAK_WHEN names a day and an hour of it).
+        Track probe( setup.m_seed, params, m_options.m_startBiome );
+        for ( int st = 0; st < 40; ++st )
+        {
+            probe.generateTo( probe.stageStart( st + 1 ) + 300.0 );
+            const BiomeDef &d = biomeDef( probe.stageBiome( st ) );
+            const double    at = static_cast<double>( townMarket( probe, st ).m_from ) * SegmentLength;
+            if ( !d.m_town || !marketAt( placeIs( probe.stageBiome( st ) ) ) || at < params.m_startLine + 100.0 ) continue;
+            startS = at - static_cast<double>( m_options.m_findBefore );
+            break;
+        }
         m_options.m_find = 0;
     }
     if ( m_options.m_find >= 30 )

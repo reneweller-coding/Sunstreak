@@ -203,4 +203,31 @@ struct MarketSpot
  */
 MarketSpot marketSpot( const Track &track, const Calendar &calendar, const PlaceIs &place, long j );
 
+/** @brief Where a town's market stands: a row of stalls in the parking lane, one a stage. */
+struct TownMarket
+{
+    long  m_from = 0;      ///< its first segment
+    long  m_count = 0;     ///< its segments (60 to 150 m)
+    float m_side = 1.0f;   ///< -1 left, 1 right
+};
+
+/**
+ * @brief The place of a stage's town market. It stands there only where the town has the room, and only on its days.
+ * @param[in] track  the road
+ * @param[in] stage  the stage
+ * @return it
+ */
+TownMarket townMarket( const Track &track, int stage );
+
+/**
+ * @brief Whether a town's market is held at a segment: on its days, between six and seven o'clock in the evening.
+ * @param[in] track     the road
+ * @param[in] calendar  the run's calendar
+ * @param[in] place     the place there
+ * @param[in] j         the segment
+ * @param[in] side      -1 left, 1 right
+ * @return what stands there (m_line also between the stalls)
+ */
+MarketSpot townMarketSpot( const Track &track, const Calendar &calendar, const PlaceIs &place, long j, float side );
+
 }   // namespace sunstreak

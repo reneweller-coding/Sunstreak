@@ -107,6 +107,7 @@ struct LaunchOptions
     int         m_find =
         0;   ///< start before the first 1 tunnel, 2 bridge, 3/4 landmark, 5 fork, 6 sea portal, 7 in it, 8 its far portal, 9 ferry (testing)
     std::string m_findName;             ///< start before the landmark of this name (m_find 20, testing)
+    int         m_shelfSheet = 0;       ///< testing: the sheet of the souvenir shelf that is open (--shelf-sheet N, from 1)
     std::string m_plough;               ///< testing (--find plough[:METRES|:oncoming]): a snow plough comes at the start
     std::string m_pack;                 ///< testing (--pack CLUB[:METRES|:oncoming|:ride], --find pack): a club's pack
                                         ///< comes at the start

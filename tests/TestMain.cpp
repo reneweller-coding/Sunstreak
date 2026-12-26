@@ -8900,6 +8900,19 @@ int main( int argc, char **argv )
                "it fades back to snow at its far end" );
         check( ploughShape( "CU_PLOUGH_FI" ) && !ploughShape( "CU_WED_DE" ), "a plough is known by its shape" );
     }
+    {   // A town's market: one a stage, 60 to 150 m of it, on the same spot for the same seed.
+        Track way( 7 );
+        way.generateTo( way.stageStart( 4 ) );
+        bool fits = true;
+        for ( int st = 0; st < 3; ++st )
+        {
+            const TownMarket m = townMarket( way, st ), again = townMarket( way, st );
+            const double     length = static_cast<double>( m.m_count ) * SegmentLength;
+            fits = fits && m.m_from == again.m_from && length >= 60.0 && length <= 150.0 && m.m_from >= way.stageSegment( st ) &&
+                   m.m_from + m.m_count <= way.stageSegment( st + 1 ) && std::abs( m.m_side ) == 1.0f;
+        }
+        check( fits, "a town's market lies within its stage, 60 to 150 m long" );
+    }
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }
