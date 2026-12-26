@@ -35,4 +35,4 @@ perc SabarLow 0.16 0.0 "...6.......6..66"
 
 reverb 0.32
 echo 0.22 3
-trim 1.13
+trim 1.07

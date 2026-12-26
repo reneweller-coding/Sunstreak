@@ -33,4 +33,4 @@ perc Kane 0.28 0.45 "9.66.6969.66.696"
 
 reverb 0.22
 echo 0.12 3
-trim 0.86
+trim 0.78

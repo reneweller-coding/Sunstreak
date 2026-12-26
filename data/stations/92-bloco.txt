@@ -8,7 +8,7 @@ scale "0 2 4 5 7 9 11"
 scale "0 2 4 5 7 9 10"
 chords "0 9m 2m 7"
 chords "0 0 5 5"
-chords "9m 5 0 7"
+chords "5 7 0 9m"
 
 kick EIGHT 0.9 "9.....9.9.....9." "9.....9.9..9...."
 snare CLAP 0.9 "....9.......9..." "....9.......9.77"
@@ -33,4 +33,4 @@ perc Repique_F 0.131 -0.4 ".55.55.5.55.55DD"
 
 reverb 0.26
 echo 0.12 3
-trim 1.05
+trim 1.00

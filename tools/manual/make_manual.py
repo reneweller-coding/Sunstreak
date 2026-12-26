@@ -14,6 +14,7 @@ The PDF is printed by Edge or Chrome in headless mode; without a browser the HTM
 import base64
 import glob
 import html
+import importlib.util
 import io
 import os
 import re
@@ -125,6 +126,25 @@ def places():
     return out
 
 
+def radio():
+    """tools/radio/list.py, which knows every station."""
+    spec = importlib.util.spec_from_file_location('radiolist', os.path.join(ROOT, 'tools/radio/list.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def table_radio():
+    """The stations by area; the longer descriptions are in docs/RADIO.md."""
+    lists = radio()
+    heads = dict(lists.AREAS)
+    rows = []
+    for area, name, _, where in lists.stations():
+        at = where if len(where) <= 5 else where[:4] + ['%d more' % (len(where) - 4)]
+        rows.append((lists.title(name), heads[area], ', '.join(at) or 'motorways and towns'))
+    return table(('Station', '', 'At home in'), rows)
+
+
 def stats():
     route = [l.split() for l in read('data/route.txt').splitlines() if l.strip() and not l.startswith('#')]
     by_id = {p[0]: p for p in places()}
@@ -135,7 +155,7 @@ def stats():
     legends = sum(1 for p in by_id.values() if 'legend' in p[4])
     words = {20: 'Twenty', 21: 'Twenty-one', 22: 'Twenty-two', 23: 'Twenty-three', 24: 'Twenty-four', 25: 'Twenty-five',
              26: 'Twenty-six', 27: 'Twenty-seven', 28: 'Twenty-eight', 29: 'Twenty-nine', 30: 'Thirty'}
-    return {'places': str(len(route)), 'countries': str(len(countries)), 'legends': words.get(legends, str(legends))}
+    return {'stations': str(len(radio().stations())), 'places': str(len(route)), 'countries': str(len(countries)), 'legends': words.get(legends, str(legends))}
 
 
 # The game writes in capitals; the manual sets names in title case and texts as sentences.
@@ -248,7 +268,7 @@ def table_options():
 TABLES = {
     'controls': lambda: table(('', 'Keyboard', 'Gamepad, Steam Deck'), CONTROLS),
     'settings': lambda: table(('Setting', 'What it does'), SETTINGS),
-    'legends': table_legends, 'cars': table_cars, 'awards': table_awards, 'festivals': table_festivals, 'options': table_options,
+    'radio': table_radio, 'legends': table_legends, 'cars': table_cars, 'awards': table_awards, 'festivals': table_festivals, 'options': table_options,
 }
 
 
@@ -354,7 +374,7 @@ def main():
 <h1>SUNSTREAK</h1><p class="sub">The manual &middot; version {ver}</p>
 <img class="hero" src="{picture('cover', 1600)}" alt="">
 <p class="facts">{stat['places']} places &middot; {stat['countries']} countries and territories &middot; {stat['legends'].lower()} legendary roads
-&middot; fifty radio stations</p></div>
+&middot; {stat['stations']} radio stations</p></div>
 <div class="toc"><h2>Contents</h2><ol>{''.join(toc)}</ol></div>"""
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sunstreak Manual</title><style>{CSS}</style></head>
 <body>{cover}{''.join(body)}</body></html>"""

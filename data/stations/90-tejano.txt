@@ -33,4 +33,4 @@ perc CongaLow 0.3 -0.3 "......77......77"
 
 reverb 0.22
 echo 0.12 3
-trim 0.96
+trim 0.92

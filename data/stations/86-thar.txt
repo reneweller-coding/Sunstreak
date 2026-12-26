@@ -32,4 +32,4 @@ perc FrameDrum 0.359 -0.2 "......5.......5."
 
 reverb 0.26
 echo 0.2 3
-trim 1.05
+trim 1.00

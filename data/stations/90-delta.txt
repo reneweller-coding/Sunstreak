@@ -34,4 +34,4 @@ perc Jingles 0.2 0.4 "....8.......8..."
 
 reverb 0.22
 echo 0.18 3
-trim 1.27
+trim 1.33

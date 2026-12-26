@@ -7,7 +7,7 @@ metre 3 12
 order CLUB
 scale "0 2 3 5 7 8 11"
 chords "0m 0m 7 7"
-chords "0m 5m 7 0m"
+chords "0m 5m 0m 7"
 chords "8 7 0m 0m"
 
 kick HOUSE 1.0 "9..9..9..9.."

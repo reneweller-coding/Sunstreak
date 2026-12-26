@@ -31,4 +31,4 @@ perc DholStick 0.0989 0.35 ".55.55.5.55.55DD" "..5..5.D..5..5TT"
 
 reverb 0.3
 echo 0.2 3
-trim 1.04
+trim 1.00

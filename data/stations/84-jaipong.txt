@@ -33,4 +33,4 @@ perc KendangTak 0.16 0.3 "..9...4..9.4...9"
 
 reverb 0.26
 echo 0.2 3
-trim 0.99
+trim 0.96

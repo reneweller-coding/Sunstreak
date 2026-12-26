@@ -7,7 +7,7 @@ metre 4 12
 order BREAKS
 scale "0 2 4 5 7 9 11"
 chords "0 5 9m 7"
-chords "9m 5 0 7"
+chords "9m 4m 5 0"
 chords "0 4m 5 7"
 
 kick EIGHTIES 1.27 "9.......9..." "9......59..."

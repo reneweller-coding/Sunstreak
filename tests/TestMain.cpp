@@ -2963,11 +2963,11 @@ int main( int argc, char **argv )
         }
         {   // The radio: every station sounds, every line of data/radio.txt names places that are and a station that is.
             for ( const std::string &e : stationBank().m_errors ) std::printf( "      %s\n", e.c_str() );
-            check( stationBank().m_errors.empty() && stationBank().m_stations.size() >= 22, "data/stations/ reads without errors" );
+            check( stationBank().m_errors.empty() && stationBank().m_stations.size() >= 147, "data/stations/ reads without errors" );
             const StationBank odd = parseStations( { "station A | B | EUROPE\nscale \"0 4 7\"\nchords \"0\"\nkick HOUSE 1 \"9...\"\n"
                                                      "arp PLUCK 1 60 \"0.0.0.0.0.0.0.0.\"\nbass NOPE 1 36 \"r...............\"\nwhat 1\n" } );
             check( odd.m_stations.size() == 1 && odd.m_errors.size() == 3, "a wrong line of a station is noted and left out" );
-            check( radioErrors() == 0 && radioLineCount() >= 120, "data/radio.txt reads without errors" );
+            check( radioErrors() == 0 && radioLineCount() >= 440, "data/radio.txt reads without errors" );
             std::vector<int> mix;
             const bool       mixed = parseRadioStations( "FLAMENCO  GOA SON", mix );
             int              firsts = 0, seconds = 0, thirds = 0;

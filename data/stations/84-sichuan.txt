@@ -32,4 +32,4 @@ perc Bangu 0.22 -0.4 "....4..4.......4"
 
 reverb 0.24
 echo 0.18 3
-trim 0.90
+trim 0.99

@@ -6,7 +6,7 @@ metre 4 16
 order CLUB
 scale "0 2 4 5 7 9 11"
 chords "0 4m 5 7"
-chords "9m 5 0 7"
+chords "0 9m 4m 5"
 chords "5 7 4m 9m"
 
 kick SOFT 1.2 "9...9...9...9..."
@@ -26,11 +26,11 @@ second MARIMBA_F THIRDS 0.179
 motif "x.x.xx.x.x.x-..."
 motif "xxx.xxx.x.x.x..."
 motif "..xxx.x-..xxx.x-"
-hook "x..x..x.x.x....."
+hook ".x..x.x.x--x...."
 comp MARIMBA_F 55 0.2 -0.4 "0.2.4.2.1.2.4.2." "0.4.2.4.0.5.2.4."
 perc Shaker 0.2 0.45 "6385638563856385"
 perc Block 0.16 -0.4 "...6..6...6.6..."
 
 reverb 0.28
 echo 0.16 3
-trim 1.01
+trim 0.93

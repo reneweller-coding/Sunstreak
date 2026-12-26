@@ -33,4 +33,4 @@ perc BrushTick 0.25 0.35 "7..........44..."
 
 reverb 0.3
 echo 0.18 3
-trim 1.56
+trim 1.61

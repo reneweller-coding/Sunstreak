@@ -1,20 +1,20 @@
 # Karakoram Rubab: a slow break with running sixteenths on the pass road. A long sub, the rubab's hard plucked runs
 # and the frame drum.
 station RUBAB | KARAKORAM RUBAB | ASIA
-tempo 108 114
+tempo 118 126
 metre 4 16
 order CLUB
 scale "0 1 3 5 7 8 10"
-chords "0m 1 0m 10m"
+chords "0m 0m 1 10m"
 chords "0m 8 1 0m"
 chords "5m 3 1 0m"
 
-kick BREAK 1.33 "9......9..9....." "9..9......9..9.."
+kick NINE 0.82 "9..9..9.9..9..9." "9.....9.9.....6."
 snare RIM 1.2 "....9.......9..." "....9..4....9.4."
 hat 0.8 "7454745474547454" "7474745.74747455"
 openhat 0.3 "..............6."
 crash 0.93
-bass SUB 0.746 36 "r--.....r-.r-f--" "r-----..o-.f-r.."
+bass SUB 0.75 36 "r-.r-.f.r-.r-.o." "r--.r-.f--.r.o.."
 arp PLUCK 0.45 60 "0.0.3.0.0.2.0.1." "0.3.0.2.0.3.4.3."
 pad SAW 0.65 48
 synth WHISTLE 0.499 72

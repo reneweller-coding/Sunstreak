@@ -6,7 +6,7 @@ tempo 126 136
 metre 4 18
 order BREAKS
 scale "0 2 3 5 7 8 11"
-chords "0m 5m 7 0m"
+chords "5m 0m 8 7"
 chords "0m 0m 5m 7"
 chords "8 7 5m 0m"
 

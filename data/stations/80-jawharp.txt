@@ -25,10 +25,10 @@ lead KHOMUS 60 0.14 0.2 1.0
 motif "x.xx.x.x.xx.x..."
 motif "x--.x--.x.x.x..."
 motif "x.x.xx..x.x.xx.."
-hook "x..x..x.x.x....."
+hook "x.x...x..x.x...."
 comp KHOMUS 48 0.16 0.3 "0.00.0.0.00.0.0." "0..0.0.0.0.0.0.0"
 perc Hoof 0.30 -0.45 "8.468.468.468.46" "8.648.648.648.64"
 
 reverb 0.3
 echo 0.18 3
-trim 0.60
+trim 0.64

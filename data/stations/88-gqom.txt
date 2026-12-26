@@ -34,4 +34,4 @@ perc Sabar 0.15 0.35 "...6.....6..6..."
 
 reverb 0.3
 echo 0.2 3
-trim 1.07
+trim 0.99

@@ -7,9 +7,9 @@ metre 4 16
 swing 0.32
 order CLUB
 scale "0 2 3 5 7 8 11"
-chords "0m 5m 7 0m"
+chords "0m 0m 5m 7"
 chords "0m 8 7 7"
-chords "5m 0m 7 0m"
+chords "8 7 0m 5m"
 
 kick HOUSE 1.0 "9...9...9...9..."
 snare SNAP 0.9 "....9.......9..." "....9.......9.55"
@@ -36,4 +36,4 @@ acousticbass UPRIGHT 0.45 "r...t...F...F..." "r...F...o...F..."
 
 reverb 0.22
 echo 0.10 3
-trim 1.19
+trim 1.15

@@ -41,6 +41,12 @@ animals and vehicles are rounder. It starts sooner and needs less memory.
   marked with flags, and fly home from the pole on a plane with skis.
 - **Life on the ice:** research stations, penguins that never come onto the track, visitors in red parkas coming ashore,
   whiteouts, a wind that pushes sideways and the southern lights; a passport stamp, a souvenir and two awards.
+- **178 radio stations instead of 50:** every station now drives, with an electronic heart in the manner of the Amiga racing
+  games and the instruments, scales and rhythms of its region on top. The older ones are made anew: all parts share one
+  key, tune and arpeggio stand in front of the drums, and tracks build up to a drop. New are 118 regional stations, from
+  eurobeat round Tokyo and gqom in Durban to maracatu in Recife and acid house in Chicago, and ten genres with psytrance, trip
+  hop and hardstyle. All are about equally loud. The list is in docs/RADIO.md; RADIO AREA in the menu jumps from continent
+  to continent, and a new station needs only a text file.
 - **Rounder everything:** people, animals, bicycles, motorcycles, lorries, buses, tractors and the small things by the road
   are built as smoothly as the cars.
 

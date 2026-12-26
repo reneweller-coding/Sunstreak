@@ -21,7 +21,7 @@ arp PULSE 0.45 60 "..0...1...2...1." "..2...1...0...1."
 pad ORGAN 0.5 52
 synth BRASS 0.7 72
 pump 0.3
-drive 0.15
+drive 0.30
 
 lead CLEAN 72 0.6 0.2 2.0
 motif "x.xx.x.xx.x.x---"

@@ -2,21 +2,21 @@
 # through the chords.
 
 station WELSHHARP | HARP VALLEY | EUROPE
-tempo 118 126
+tempo 124 132
 metre 4 16
-order CLUB
+order BREAKS
 scale "0 2 4 5 7 9 11"
 chords "9m7 5M7 0 7"
-chords "0 4m 5M7 7"
+chords "0 7 2m7 5M7"
 chords "5M7 7 9m7 0"
 
-kick HOUSE 0.84 "9...9...9...9..."
-snare CLAP 0.67 "....9.......9..."
+kick BREAK 1.0 "9..9......9.9..." "9.9....9..9....."
+snare BREAK 0.9 "....9..3.3..9..." "....9..3.3..9.4."
 hat 0.8 "4.8.4.8.4.8.4.8." "3.843.843.843.84"
 openhat 0.45 "..6...6...6...6."
 ride 0.3 "7...7...7...7..."
 crash 0.8
-bass OCTAVE 1.0 36 "..r...r...o...r." "..r..rr...r..fo."
+bass OCTAVE 1.0 36 "r..r..o.r..f..o." "r.o..r..r.o..rf."
 pad STRINGS 0.71 48
 stab ORGAN 0.28 60 "...x......x....." "...x..x........."
 synth SQUARE 0.7 72
@@ -32,4 +32,4 @@ comp TRIPLEHARP 64 0.40 -0.4 "0.2.4.6.5.3.4.2." "0.1.2.3.4.5.6.4."
 
 reverb 0.32
 echo 0.18 3
-trim 1.25
+trim 1.19

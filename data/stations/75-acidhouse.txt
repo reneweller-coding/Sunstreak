@@ -29,4 +29,4 @@ hook "x..x..x...x..x.."
 
 reverb 0.22
 echo 0.22 3
-trim 0.91
+trim 0.95

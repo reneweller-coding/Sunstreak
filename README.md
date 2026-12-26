@@ -17,7 +17,7 @@ between continents and to the islands you drive along the sea floor in a glass t
 train under the Channel. In Antarctica there are no roads: there you ride a snowmobile.
 
 **Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. Everything you see and hear is made by
-the program itself: the low-poly world, the sky, the stroke font, the engines and fifty radio stations that
+the program itself: the low-poly world, the sky, the stroke font, the engines and 178 radio stations that
 compose their music as you listen. No textures, no samples, no recordings: the game is one file of 56 MB.
 
 ![Tokyo at night: stage one of a world tour](docs/screenshots/tokyo-night.jpg)
@@ -138,8 +138,8 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 - **Roads with habits of their own.** Level crossings with the barriers and bells of their country, speed bumps, fords,
   lifting bridges, road works, guard rails and petrol stations as they look there; wedding convoys at weekends, stalls
   on market day, snow ploughs in winter and school buses in the morning.
-- **Fifty radio stations,** every track composed from its own seed (koto, bollywood, samba, tango, gamelan,
-  flamenco, bhangra, zydeco, soukous ...), engines of four, eight and twelve cylinders with the Doppler of the traffic, 75 awards, a
+- **178 radio stations,** all of them driving electronic music with the instruments and rhythms of their region, every
+  track composed from its own seed; engines of four, eight and twelve cylinders with the Doppler of the traffic, 75 awards, a
   championship, rallies and journeys, a Track Lab whose codes friends can share, ghosts of your best drives.
 - **Round shapes.** People, animals, bicycles, motorcycles, lorries, buses, tractors and the small things by the road
   are built as smoothly as the cars.
@@ -594,36 +594,32 @@ sea in the Florida Keys and the Maldives.
 
 ## Radio
 
-Fifty generated stations, every track composed from its own seed and named. Genres: Sunset FM (synthwave),
-Turbo House, Amiga Techno (acid bass, tracker arpeggios), Trance Gate, Jungle Pressure (drum and bass), 8-Bit Racer
-(chiptune), Fusion Drive (funk fusion), Big Beat, Route 66 Radio (twang, harmonica, train beat) and Lo-Fi Cruise.
-Regions: City Pop FM, Koto Wave (koto, ney, taiko), Bollywood Express (sitar, tabla, tanpura), Desert Caravan (oud,
-darbuka, Hijaz), Afro Highway (kalimba, marimba, congas), Samba Avenida, Tango Turbo (bandoneon), Andes Wind (pan
-flute, charango), Caribbean Steel, Mariachi Motor, Celtic Coast (whistle, fiddle, bodhran, pipes), Balkan Brass,
-Gamelan Drive, Outback Drone (didgeridoo, clapsticks), Steppe Rider (fiddle, throat drone, gallop), Nordic Night, K-Pop
-Neon (Korea), Fado Noite (Portugal: guitars, hardly any drums), Schlager Express (the German-speaking countries),
-Polka Parade (Poland, Czechia, Slovakia) and Afrobeat Lagos (Nigeria, Ghana, Benin, Togo: horns, organ, a long
-groove). Driving into a new region or country, the station sings its jingle and says where it plays from (LIVE FROM
-BAVARIA, GERMANY).
+178 generated stations, every track composed from its own seed and named. All of them are driving music: an electronic
+heart in the manner of the Amiga racing games (drum machine, synth bass, arpeggios, a hook, the pumping of the club) that
+never stops, and on top of it the instruments, scales and rhythms of the place.
 
-Nineteen more belong to single regions, each with its own metre, scale and instruments: Patio Doce (Andalusia:
-flamenco in twelve, palmas, cajon), Dhol Dhamaka (the Punjab: bhangra with dhol and tumbi), Bayou Squeezebox
-(Louisiana: zydeco and cajun, accordion and rubboard), Ridge Pickers (Appalachia: bluegrass), Alm and Brass (Bavaria,
-Austria: brass and zither in three), Tarantella Sole (southern Italy: mandolins in six eighths), Son y Clave (Cuba:
-son and salsa), Dub Harbour (Jamaica: reggae and dub), Cumbia Costera (Colombia, the coast of Peru), Forro do Sertao
-(north-eastern Brazil), Rai Corniche (Algeria), Anatolian Saz (Turkey: saz and davul), Santur Garden (Iran: santur
-and tombak), Jade Zither (southern China: guzheng and erhu), Addis Groove (Ethiopian jazz), Seben Soukous (the Congos:
-rumba and soukous), Sabar Dakar (Senegal: mbalax), Slack Key Shore (Hawaii) and Taverna Nine (Greece: bouzouki in nine
-and seven). Which places play them in AUTO stands in `data/radio.txt`, by place, region and country.
-A track picks its tempo, key, scale or mode (from major and minor to Hijaz, Bhairav, hirajoshi and pelog), chord
-progression, two melodies, a lead instrument and an arrangement of 32 to 64 bars with fills and risers. In AUTO the
-station follows the place: the countryside plays its region, cities and motorways their genre, and a place
-`data/radio.txt` names plays that station, town or not (motorways excepted). M (gamepad: View)
-switches the station, N skips to the next track; Settings > Radio and the pause menu do the same.
+- **Genres:** Sunset FM (synthwave), Turbo House, Amiga Techno (acid bass, tracker arpeggios), Trance Gate, Jungle
+  Pressure (drum and bass), 8-Bit Racer (chiptune), Fusion Drive (funk fusion), Big Beat and Lo-Fi Cruise; Goa Sunrise
+  (psytrance), trip hop, hardstyle, minimal, two-step, acid house, Balearic, new beat, electro swing and glitch.
+- **Regions:** 159 stations at home somewhere: flamenco with a techno heart in Andalusia, eurobeat round Tokyo, Tsugaru
+  shamisen in Tohoku, kora house in Guinea, gqom in Durban, desert guitars in the Sahara, a launeddas drone
+  in Sardinia, dub techno in Jamaica, baile in Rio, samba-reggae in Bahia, Detroit techno, Miami bass, motorik in Hamburg,
+  rave in Yorkshire with an arpeggio that rings eight church bells in changes ...
 
-The generated stations follow the race: with little time left, or on the last kilometre of a race, a driving layer
-of sixteenth hats and an alarm figure joins in; the pads open with the speed; checkpoint, stage and finish cues
-land on the next beat.
+[docs/RADIO.md](docs/RADIO.md) lists all of them and where they play. In AUTO the station follows the place; where a
+region has several, they change from track to track, its own about half the time, and towns now and then play the old
+genre stations. Driving into a new region or country, the station sings its jingle and says where it plays from (LIVE FROM
+BAVARIA, GERMANY). In Settings > Radio and in the pause menu RADIO steps through the stations and RADIO AREA jumps from
+continent to continent; M (gamepad: View) switches the station, N skips to the next track.
+
+A track picks its tempo (at least 108 beats a minute, but for trip hop and its like), key, scale or mode (from major and
+minor to Hijaz, Bhairav, hirajoshi and pelog), chord progression, tunes, a hook of two bars and an arrangement with a
+breakdown, a rise and a drop. The faster you drive, the further the filters open and the busier the hats become; with
+little time left, or on the last kilometre of a race, a driving layer of sixteenth hats and an alarm figure joins in;
+checkpoint, stage and finish cues land on the next beat.
+
+A new station needs no code: [data/stations/README.txt](data/stations/README.txt) explains the one text file it takes, and
+`data/radio.txt` says by place, region and country where it plays.
 
 Music files (`.ogg`, `.mp3`, `.flac`, `.wav`, `.xm`, `.mod`) in a `music` folder beside the game or in the settings
 folder appear as the station MY MUSIC.
