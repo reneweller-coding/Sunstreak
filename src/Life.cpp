@@ -3203,9 +3203,9 @@ namespace
  */
 void wheelOf( MeshBuilder &m, Vector3 centre, float radius, Color tyre )
 {
-    for ( int i = 0; i < 10; ++i )
+    for ( int i = 0; i < 16; ++i )   // round, as the wheels of the cars are
     {
-        const float a0 = Tau * static_cast<float>( i ) / 10.0f, a1 = Tau * static_cast<float>( i + 1 ) / 10.0f;
+        const float a0 = Tau * static_cast<float>( i ) / 16.0f, a1 = Tau * static_cast<float>( i + 1 ) / 16.0f;
         m.tube( Vector3{ centre.x, centre.y + std::cos( a0 ) * radius, centre.z + std::sin( a0 ) * radius },
                 Vector3{ centre.x, centre.y + std::cos( a1 ) * radius, centre.z + std::sin( a1 ) * radius }, 0.022f, 4, tyre );
     }
