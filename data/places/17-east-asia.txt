@@ -452,6 +452,7 @@ place ZHANGYE | RAINBOW MOUNTAINS | CHINA | DESERT | GANSU
     landmark OW_HEXI_BEACON 40 100
 
 place GUOLIANG | GUOLIANG TUNNEL | CHINA | MORNING | HENAN
+    legend HEWN BY HAND INTO THE CLIFF, WITH WINDOWS OVER THE DROP
     local 郭亮挂壁公路
     land 6A9448 608A40 6A8458
     verge A89A88
@@ -469,6 +470,10 @@ place GUOLIANG | GUOLIANG TUNNEL | CHINA | MORNING | HENAN
     c B02020 3A3A40
     landmark OW_GUOLIANG_CLIFF_ROAD 50 100
     landmark OW_SKY_LADDER 45 90
+    # --- Legends raise
+    landmark LG_GUOLIANG_WINDOWS 4 6
+    once 6
+    scatter LG_GUOLIANG_CORN_RACK 0.03 5 12 1 1
 
 place HUANGSHAN | HUANGSHAN | CHINA | MIST | ANHUI
     local 黄山
@@ -584,6 +589,8 @@ place SEOUL | SEOUL | SOUTH KOREA | DUSK
     landmark OW_SEOUL_OLD_STATION 40 60
 
 place HAKONE | HAKONE TURNPIKE | JAPAN | MORNING | KANTO
+    summit 1015 DAIKANZAN
+    legend UP TO THE DAIKANZAN VIEW, WITH MOUNT FUJI BEYOND
     peak cone 14 16 11 4A5578 F4F6FA 0.64
     local 箱根ターンパイク
     land 5E9446 568A40 5E8450
@@ -602,6 +609,10 @@ place HAKONE | HAKONE TURNPIKE | JAPAN | MORNING | KANTO
     landmark OW_OWAKUDANI 70 130
     once 2
     landmark RH_MICHI_NO_EKI 18 30
+    # --- Legends raise
+    landmark LG_HAKONE_DAIKANZAN 14 24
+    once 2
+    scatter LG_HAKONE_BLACK_EGG 0.015 3 7 1 1
 
 place IROHAZAKA | IROHAZAKA | JAPAN | GOLDEN | KANTO
     local いろは坂
