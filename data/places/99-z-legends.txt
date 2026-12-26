@@ -27,7 +27,6 @@ place SAN_BOLDO | PASSO SAN BOLDO | ITALY | MORNING | VENETO
     hills 50 40 20
     drive 2 0.2 0.96 4
     bends 1.0 1.0 0.95
-    tunnels 0.45
     cliffs left 15 170 limestone B2AC9C 8C877A gap 0.25
     rails
     posts 0

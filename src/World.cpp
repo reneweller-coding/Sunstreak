@@ -3888,10 +3888,15 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const Color concrete = { 196, 194, 186, 255 };
             if ( seg.m_flags & SEG_MEDIAN )
             {
-                const Vector3 a0 = at( A, 0.0f, 0.0f ), b0 = at( B, 0.0f, 0.0f );
-                const Vector3 mid = Vector3Lerp( a0, b0, 0.5f );
-                obox( props, Vector3{ mid.x, mid.y + 0.42f, mid.z }, A.m_right, A.m_forward, 0.28f, 0.42f,
-                      SegmentLength * 0.52f, concrete );
+                // (From one cross-section to the next, so that it follows the road up and down without steps.)
+                const Vector3 a0 = at( A, 0.0f, 0.0f );
+                for ( float side : { -1.0f, 1.0f } )
+                    props.quad( at( A, side * 0.28f, 0.0f ), at( B, side * 0.28f, 0.0f ), at( B, side * 0.28f, 0.84f ),
+                                at( A, side * 0.28f, 0.84f ), scaleColor( concrete, 0.9f ) );
+                props.quad( at( A, -0.28f, 0.84f ), at( B, -0.28f, 0.84f ), at( B, 0.28f, 0.84f ), at( A, 0.28f, 0.84f ),
+                            scaleColor( concrete, 1.05f ) );
+                if ( u < SegmentLength )
+                    props.quad( at( A, -0.28f, 0.0f ), at( A, 0.28f, 0.0f ), at( A, 0.28f, 0.84f ), at( A, -0.28f, 0.84f ), concrete );
                 if ( u < SegmentLength )
                 {
                     const Color   yellow = { 250, 200, 30, 255 }, black = { 24, 24, 26, 255 };
