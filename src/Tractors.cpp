@@ -225,11 +225,12 @@ void buildWheelDisc( MeshBuilder &mb, Vector3 at, float r, float width, Color ri
     const bool   lugged = r >= 0.6f && width >= 0.27f;
     const float  tread = lugged ? r - 0.04f : r, s = std::min( 0.06f, std::min( h * 0.5f, r * 0.14f ) );
     const float  in = r * 0.6f;
-    // The tyre: its flank, a rounded shoulder, the tread, and the same on the other side.
-    const Vector2 profile[6] = { { -h, in }, { -h, tread - s }, { -h + s, tread }, { h - s, tread }, { h, tread - s }, { h, in } };
+    // The tyre: a flank that rounds off into the tread, and the same on the other side. (Few faces: every paint of
+    // every tractor has wheels of its own, and they weigh in the memory.)
+    const Vector2 profile[4] = { { -h, in }, { -h + s * 0.6f, tread }, { h - s * 0.6f, tread }, { h, in } };
     const size_t  first = mb.vertexCount();
     for ( int i = 0; i < n; ++i )
-        for ( int k = 0; k + 1 < 6; ++k )
+        for ( int k = 0; k + 1 < 4; ++k )
         {
             const float a = static_cast<float>( i ), b = static_cast<float>( i + 1 );
             mb.quad( ring( profile[k].x, profile[k].y, a, n ), ring( profile[k + 1].x, profile[k + 1].y, a, n ),
@@ -238,7 +239,7 @@ void buildWheelDisc( MeshBuilder &mb, Vector3 at, float r, float width, Color ri
     mb.smoothNormals( first, 50.0f );
     if ( lugged )
     {   // A ring of blocks, slanted like the lugs of a field tyre.
-        const int m = 18;
+        const int m = 12;
         for ( int i = 0; i < m; ++i )
             for ( int half = 0; half < 2; ++half )
             {
@@ -265,15 +266,13 @@ void buildWheelDisc( MeshBuilder &mb, Vector3 at, float r, float width, Color ri
     };
     const size_t rims = mb.vertexCount();
     band( h, in, h + 0.02f, r * 0.53f, rim );
-    band( h + 0.02f, r * 0.53f, h - 0.03f, r * 0.42f, dish );
-    band( h - 0.03f, r * 0.42f, h + 0.01f, r * 0.2f, rim );
-    band( h + 0.01f, r * 0.2f, h + 0.05f, r * 0.12f, dish );
+    band( h + 0.02f, r * 0.53f, h - 0.02f, r * 0.2f, dish );
     mb.smoothNormals( rims, 40.0f );
     for ( int i = 0; i < n; ++i )
     {
         const float a = static_cast<float>( i ), b = static_cast<float>( i + 1 );
-        mb.tri( Vector3{ at.x + side * ( h + 0.05f ), at.y, at.z }, ring( side * ( h + 0.05f ), r * 0.12f, a, n ),
-                ring( side * ( h + 0.05f ), r * 0.12f, b, n ), rim );
+        mb.tri( Vector3{ at.x + side * ( h + 0.05f ), at.y, at.z }, ring( side * ( h - 0.02f ), r * 0.2f, a, n ),
+                ring( side * ( h - 0.02f ), r * 0.2f, b, n ), rim );   // the hub
         mb.tri( Vector3{ at.x - out, at.y, at.z }, ring( -out, in, a, n ), ring( -out, in, b, n ), Tyre );
     }
 }
