@@ -5,6 +5,7 @@
  */
 #include "Records.h"
 
+#include "Lang.h"
 #include "Clubs.h"
 
 #include "Data.h"
@@ -310,7 +311,7 @@ std::string groupedPoints( int64_t points )
         if ( i > 0 && ( digits.size() - i ) % 3 == 0 ) out += ' ';
         out += digits[i];
     }
-    return out + " POINTS";
+    return out + " " + lang::text( "POINTS" );
 }
 
 }   // namespace
@@ -367,6 +368,19 @@ void Records::load( const std::string &path )
             }
             else if ( key == "cards3" )
                 readNames( val, m_postcards );
+            else if ( key == "leaguecars" )
+                m_leagueCars = val;
+            else if ( key == "leaguebikes" )
+                m_leagueBikes = val;
+            else if ( key == "trophies" || key == "leaguewins" )
+            {
+                std::vector<std::string> &list = key == "trophies" ? m_trophies : m_leagueWins;
+                std::stringstream         ss( val );
+                std::string               entry;
+                list.clear();
+                while ( std::getline( ss, entry, ',' ) )
+                    if ( !entry.empty() ) list.push_back( entry );
+            }
             else if ( key == "stats" )
             {
                 std::stringstream ss( val );
@@ -391,6 +405,15 @@ void Records::load( const std::string &path )
                 m_longestDrift = std::atoi( v[1].c_str() );
                 m_draftPasses = std::atoi( v[2].c_str() );
                 m_closeCalls = std::atoi( v[3].c_str() );
+            }
+            else if ( key == "career" )
+            {
+                std::stringstream ss( val );
+                std::string       v[3];
+                for ( std::string &s : v ) std::getline( ss, s, '|' );
+                m_careerJobs = std::atoi( v[0].c_str() );
+                m_careerRank = std::atoi( v[1].c_str() );
+                m_careerSpecials = std::atoi( v[2].c_str() );
             }
             else if ( key == "stats2" )
             {
@@ -423,6 +446,18 @@ void Records::load( const std::string &path )
                     const auto bar = item.find( '|' );
                     if ( bar != std::string::npos )
                         m_legendBest.emplace_back( item.substr( 0, bar ), std::atof( item.c_str() + bar + 1 ) );
+                }
+            }
+            else if ( key == "planned" )
+            {
+                std::stringstream ss( val );
+                std::string       item;
+                m_planned.clear();
+                while ( std::getline( ss, item, ',' ) )
+                {
+                    const auto bar = item.find( '|' );
+                    if ( bar != std::string::npos )
+                        m_planned.emplace_back( item.substr( 0, bar ), std::atof( item.c_str() + bar + 1 ) );
                 }
             }
             else if ( key == "escaped" || key == "hitchfrom" || key == "achieved" || key == "festivals" ||
@@ -499,6 +534,10 @@ void Records::save( const std::string &path ) const
     out << "daily=" << m_dailyDate << "|" << m_dailyBest << "|" << m_dailyDays << "\n";
     for ( size_t i = 0; i < m_rallyBest.size(); ++i )
         if ( m_rallyBest[i] > 0.0 ) out << "rally15=" << i << "|" << m_rallyBest[i] << "\n";
+    out << "planned=";
+    for ( size_t i = 0; i < m_planned.size(); ++i )
+        out << ( i ? "," : "" ) << m_planned[i].first << "|" << m_planned[i].second;
+    out << "\n";
     out << "seen3=";
     writeNames( out, m_seen );
     if ( !m_tourAt.empty() ) out << "tourat=" << m_tourAt << "\n";
@@ -536,6 +575,16 @@ void Records::save( const std::string &path ) const
         out << "\n";
     }
     if ( !m_dirt.empty() ) out << "dirt=" << m_dirt << "\n";
+    if ( !m_leagueCars.empty() ) out << "leaguecars=" << m_leagueCars << "\n";
+    if ( !m_leagueBikes.empty() ) out << "leaguebikes=" << m_leagueBikes << "\n";
+    for ( const auto &[name, list] : { std::pair{ "trophies", &m_trophies }, std::pair{ "leaguewins", &m_leagueWins } } )
+    {
+        if ( list->empty() ) continue;
+        out << name << "=";
+        for ( size_t i = 0; i < list->size(); ++i ) out << ( i ? "," : "" ) << ( *list )[i];
+        out << "\n";
+    }
+    if ( m_careerJobs > 0 ) out << "career=" << m_careerJobs << "|" << m_careerRank << "|" << m_careerSpecials << "\n";
     for ( const ScoreEntry &e : m_top )
         out << "top=" << e.m_initials << "|" << e.m_score << "|" << e.m_distance << "|" << e.m_code << "\n";
 }
@@ -626,7 +675,7 @@ std::string Records::rimsRequirement( int rims )
 
 std::string Records::decalRequirement( int decal )
 {
-    if ( decal == DecalCount - 1 ) return std::to_string( GlobeCountries ) + " COUNTRIES";
+    if ( decal == DecalCount - 1 ) return std::to_string( GlobeCountries ) + " " + lang::text( "COUNTRIES" );
     const int64_t p = DecalPoints[std::clamp( decal, 0, DecalCount - 1 )];
     return p > 0 ? pointsText( p ) : "";
 }

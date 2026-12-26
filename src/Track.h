@@ -133,6 +133,7 @@ struct TrackParams
     double                m_length = 0.0;            ///< the finish (m), 0 endless
     double                m_startLine = StartLine;   ///< where the start gantry stands
     std::vector<uint16_t> m_stages;   ///< a rally's places, stage by stage (empty: as m_biome says; not in track codes)
+    bool m_chainSeas = false;   ///< m_stages holds the seas' own places: short stages with glass tunnel, ferry or car train
     std::vector<std::string> m_randomDone;   ///< the random tour: countries been to on earlier runs (not in codes)
     int                      m_goal = -1;    ///< a journey's last place: no motorway passes it by (-1: none; not in codes)
     int  m_habits = 0;      ///< roads with habits (RoadHabits.h): 0 none, 1 some stages, 2 wherever a place has them (testing)
@@ -644,6 +645,13 @@ private:
         std::vector<double>    m_start;    ///< per stage: where it begins (as far as known)
     };
     std::shared_ptr<Tour> m_tour;   ///< the world tour's way (null in other modes)
+    std::vector<double> m_chainStart;   ///< a chain with seas (TrackParams::m_chainSeas): where its stages begin, and end
+
+    /**
+     * @brief Whether the road may cross a sea: on the world tour, or on a chain of places that holds the seas.
+     * @return true if it may
+     */
+    bool hasSeas() const { return m_tour || !m_chainStart.empty(); }
 
     /**
      * @brief The route position of a world tour stage (after the detour), following the choices made.

@@ -1021,12 +1021,12 @@ double World::keptBehind( const Track &track, double s )
     return KeepBehind;
 }
 
-void World::update( Track &track, double s, int maxBuilds )
+void World::update( Track &track, double s, int maxBuilds, double lead )
 {
     const auto t0 = std::chrono::steady_clock::now();
     const long firstWanted =
         std::max( 0L, static_cast<long>( std::floor( ( s - keptBehind( track, s ) ) / ChunkLength ) ) );
-    const long lastWanted = static_cast<long>( std::floor( ( s + ViewDistance ) / ChunkLength ) );
+    const long lastWanted = static_cast<long>( std::floor( ( std::max( s, lead ) + ViewDistance ) / ChunkLength ) );
     while ( !m_chunks.empty() && m_chunks.front().m_index < firstWanted )
     {
         unload( m_chunks.front() );
@@ -1093,7 +1093,7 @@ void World::update( Track &track, double s, int maxBuilds )
         for ( int uploaded = 0; uploaded < std::max( 1, maxBuilds ) && next <= lastWanted; ++next, ++uploaded )
         {
             // The car is close to the end of the world: no waiting, for the worker or for the budget.
-            const bool urgent = static_cast<double>( next ) * ChunkLength - s <= 250.0;
+            const bool urgent = static_cast<double>( next ) * ChunkLength - std::max( s, lead ) <= 250.0;
             if ( !m_pending )
             {
                 auto it = m_ready.find( next );

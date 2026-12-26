@@ -16,17 +16,33 @@ namespace sunstreak
 Haptics::~Haptics()
 {
     if ( m_pad ) SDL_GameControllerClose( static_cast<SDL_GameController *>( m_pad ) );
-    if ( m_ok ) SDL_Quit();
+    if ( m_ok && m_which == 0 ) SDL_Quit();   // (the second player's shares the first one's SDL)
 }
 
-bool Haptics::init()
+bool Haptics::init( int which )
 {
+    m_which = which;
     SDL_SetMainReady();
     // Without a window of SDL's own the pads must be read on SDL's thread and while the game is in the background.
     SDL_SetHint( SDL_HINT_JOYSTICK_THREAD, "1" );
     SDL_SetHint( SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1" );
     m_ok = SDL_Init( SDL_INIT_GAMECONTROLLER ) == 0;
     return m_ok;
+}
+
+void Haptics::swapWith( Haptics &other )
+{
+    using std::swap;
+    swap( m_ok, other.m_ok );
+    swap( m_which, other.m_which );
+    swap( m_pad, other.m_pad );
+    swap( m_scan, other.m_scan );
+    swap( m_pulses, other.m_pulses );
+    swap( m_steadyLow, other.m_steadyLow );
+    swap( m_steadyHigh, other.m_steadyHigh );
+    swap( m_sentLow, other.m_sentLow );
+    swap( m_sentHigh, other.m_sentHigh );
+    swap( m_resend, other.m_resend );
 }
 
 void Haptics::pulse( float low, float high, float seconds )
@@ -72,8 +88,8 @@ void Haptics::update( float dt, bool enabled )
     if ( !pad && m_scan <= 0.0f )
     {
         m_scan = 1.0f;
-        for ( int i = 0; i < SDL_NumJoysticks() && !pad; ++i )
-            if ( SDL_IsGameController( i ) ) pad = SDL_GameControllerOpen( i );
+        for ( int i = 0, seen = 0; i < SDL_NumJoysticks() && !pad; ++i )
+            if ( SDL_IsGameController( i ) && seen++ == m_which ) pad = SDL_GameControllerOpen( i );
         m_sentLow = m_sentHigh = -1;
     }
     m_pad = pad;

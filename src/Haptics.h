@@ -21,9 +21,16 @@ public:
 
     /**
      * @brief Starts SDL's game controller subsystem.
+     * @param[in] which  which of the game controllers to rumble (1: the second player's)
      * @return true if it runs
      */
-    bool init();
+    bool init( int which = 0 );
+
+    /**
+     * @brief Trades pads and buzzes with another (the two players of a split screen take turns).
+     * @param[in,out] other  the other
+     */
+    void swapWith( Haptics &other );
 
     /**
      * @brief Adds a pulse that fades out.
@@ -58,6 +65,7 @@ private:
     };
 
     bool  m_ok = false;          ///< SDL runs
+    int   m_which = 0;           ///< which of the controllers
     void *m_pad = nullptr;       ///< the SDL_GameController
     float m_scan = 0.0f;         ///< seconds until the next look for a pad
     Pulse m_pulses[8];           ///< fading pulses

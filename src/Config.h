@@ -65,6 +65,7 @@ struct Settings
     bool         m_guide = true;           ///< the travel guide's sentence on arrival and in the pause menu
     bool         m_colourBlind = false;    ///< the HUD's red and green become orange and blue
     int          m_textSize = 0;           ///< 0 100 %, 1 115 %, 2 130 %
+    std::string  m_language = "auto";      ///< the screen's language: auto, en or a table of data/lang/
     int          m_profile = 0;            ///< 0 custom, 1 battery, 2 balanced, 3 quality
     int          m_car = 0;                ///< the chosen car
     int          m_paint = 0;              ///< its paint
@@ -116,6 +117,9 @@ struct LaunchOptions
     int  m_timeOfDay = -1;   ///< the time of day for this start (Settings::m_timeOfDay; -1: the settings')
     int  m_rally = -1;       ///< start this rally (0-based; -1: none)
     int  m_journey = -1;     ///< start this journey (0-based; -1: none)
+    std::string m_language;   ///< testing (--language CODE): the screen's language for this run (empty: the settings')
+    int  m_menuRow = -1;     ///< testing (--menu-row N): the row a screen opened by --screen starts on
+    std::string m_plan;   ///< testing (--plan FROM,TO[,STYLE[,STAGES]]): drive this planned journey, or show it (--screen plan-...)
     bool m_resume = false;   ///< continue the saved endless run
     bool m_daily = false;    ///< start the daily challenge
     bool m_travel = false;   ///< start travelling (the world tour without a clock)
@@ -125,9 +129,14 @@ struct LaunchOptions
     int         m_camera = -1;            ///< a camera for this run only (-1: the settings')
     std::string m_code;                   ///< start this track code at once
     bool        m_championship = false;   ///< start a championship at once
+    int         m_league = 0;             ///< testing: start this round (1..8) of a league season drawn by --seed (0: none)
+    bool        m_leagueBikes = false;    ///< testing: the league's motorcycle class
+    int         m_leagueDivision = 0;     ///< testing: its division (0..2)
     std::string m_screen;                 ///< open a menu screen at once: lab, records, code (screenshots)
+    std::string m_two;                    ///< testing: two players at once (--two duel|tour[,side,rivals,close,results,bike])
     std::string m_modelSheet;             ///< testing: show a sheet of models (--model-sheet, ModelSheet.h)
     bool        m_ownTraffic = false;     ///< testing: every vehicle is one of the place's own (--own-traffic)
+    std::string m_career;                 ///< testing: open a screen of a made-up courier career (--career)
     std::string m_shape;                  ///< the landmark the viewer opens on (--screen viewer)
     bool        m_stats = false;          ///< testing: start with the F3 performance overlay shown
     int         m_shapeTour =

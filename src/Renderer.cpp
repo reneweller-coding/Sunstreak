@@ -359,18 +359,22 @@ void Renderer::init()
     m_groundMaterial.shader = m_ground.m_shader;
     m_depthMaterial = LoadMaterialDefault();
     m_depthMaterial.shader = m_depth.m_shader;
-    // A depth-only target for the sun's view.
-    m_shadowMap.id = rlLoadFramebuffer();
-    m_shadowMap.texture.width = ShadowSize;
-    m_shadowMap.texture.height = ShadowSize;
-    m_shadowMap.depth.id = rlLoadTextureDepth( ShadowSize, ShadowSize, false );
-    m_shadowMap.depth.width = ShadowSize;
-    m_shadowMap.depth.height = ShadowSize;
-    m_shadowMap.depth.format = 19;
-    m_shadowMap.depth.mipmaps = 1;
-    rlFramebufferAttach( m_shadowMap.id, m_shadowMap.depth.id, RL_ATTACHMENT_DEPTH, RL_ATTACHMENT_TEXTURE2D, 0 );
-    if ( !rlFramebufferComplete( m_shadowMap.id ) ) TraceLog( LOG_WARNING, "shadow map framebuffer incomplete" );
-    rlDisableFramebuffer();
+    // A depth-only target for the sun's view, and half as fine a one for split screens.
+    for ( RenderTexture2D *map : { &m_shadowMap, &m_shadowSmall } )
+    {
+        const int size = map == &m_shadowMap ? ShadowSize : ShadowSize / 2;
+        map->id = rlLoadFramebuffer();
+        map->texture.width = size;
+        map->texture.height = size;
+        map->depth.id = rlLoadTextureDepth( size, size, false );
+        map->depth.width = size;
+        map->depth.height = size;
+        map->depth.format = 19;
+        map->depth.mipmaps = 1;
+        rlFramebufferAttach( map->id, map->depth.id, RL_ATTACHMENT_DEPTH, RL_ATTACHMENT_TEXTURE2D, 0 );
+        if ( !rlFramebufferComplete( map->id ) ) TraceLog( LOG_WARNING, "shadow map framebuffer incomplete" );
+        rlDisableFramebuffer();
+    }
     Rng r( 77 );
     m_drops.resize( DropCount );
     for ( Vector3 &d : m_drops ) d = Vector3{ r.range( -30, 30 ), r.range( -6, 16 ), r.range( -12, 48 ) };
@@ -412,8 +416,11 @@ void Renderer::unload()
     m_material.maps = nullptr;
     MemFree( m_depthMaterial.maps );
     m_depthMaterial.maps = nullptr;
-    rlUnloadTexture( m_shadowMap.depth.id );
-    rlUnloadFramebuffer( m_shadowMap.id );
+    for ( const RenderTexture2D *map : { &m_shadowMap, &m_shadowSmall } )
+    {
+        rlUnloadTexture( map->depth.id );
+        rlUnloadFramebuffer( map->id );
+    }
 }
 
 void Renderer::ensureTargets( int w, int h, float scale )
@@ -441,9 +448,34 @@ void Renderer::blit( const Texture2D &tex, int w, int h )
                     Rectangle{ 0, 0, static_cast<float>( w ), static_cast<float>( h ) }, Vector2{ 0, 0 }, 0.0f, WHITE );
 }
 
-void Renderer::render( const SceneInput &in, const CameraView &cam, float renderScale )
+void Renderer::swapView()
 {
-    ensureTargets( GetScreenWidth(), GetScreenHeight(), renderScale );
+    using std::swap;
+    swap( m_drops, m_secondView.m_drops );
+    swap( m_streaks, m_secondView.m_streaks );
+    swap( m_shafts, m_secondView.m_shafts );
+    swap( m_lastCam, m_secondView.m_lastCam );
+    swap( m_camVel, m_secondView.m_camVel );
+    swap( m_haveLastCam, m_secondView.m_haveLastCam );
+}
+
+void Renderer::render( const SceneInput &in, const CameraView &cam, float renderScale, const Rectangle *into, int seat )
+{
+    m_screenAt = into ? Vector2{ into->x, into->y } : Vector2{ 0.0f, 0.0f };
+    ensureTargets( into ? static_cast<int>( into->width ) : GetScreenWidth(),
+                   into ? static_cast<int>( into->height ) : GetScreenHeight(), renderScale );
+    m_lodCut = in.m_split ? 0.2 * LodDistance : 0.0;
+    m_figureScale = in.m_split ? 1.5 : 1.0;
+    if ( seat == 1 )
+    {
+        if ( m_secondView.m_drops.empty() )
+        {
+            m_secondView.m_drops = m_drops;
+            m_secondView.m_streaks = m_streaks;
+            m_secondView.m_shafts = m_shafts;
+        }
+        swapView();
+    }
     m_gpu.mark( GpuTimer::START );
 
     // Camera motion for the weather, which lives in the camera's neighbourhood.
@@ -546,7 +578,7 @@ void Renderer::render( const SceneInput &in, const CameraView &cam, float render
     const Vec3d origin = cam.m_pos;
     // The wind: one strength for all that it drives (the same weather as the swaying trees), counted in its own time
     // so a gust speeds the turning up without jumping it.
-    m_windTime += std::min( 0.1f, GetFrameTime() ) *
+    m_windTime += ( seat == 0 ? std::min( 0.1f, GetFrameTime() ) : 0.0f ) *
                   ( 1.0f + 0.8f * in.m_env.m_rain + 0.4f * in.m_env.m_lightning + 0.3f * in.m_env.m_snow );
     drawShadows( in, cam, origin );
     m_gpu.mark( GpuTimer::SHADOWS );
@@ -576,6 +608,7 @@ void Renderer::render( const SceneInput &in, const CameraView &cam, float render
     EndTextureMode();
     m_gpu.mark( GpuTimer::SCENE );
     post( in );
+    if ( seat == 1 ) swapView();
 }
 
 void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const Vec3d &origin )
@@ -601,7 +634,8 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
     const Vector3 lightFwd = Vector3Negate( sun );
     const Vector3 lightRight = Vector3Normalize( Vector3CrossProduct( lightFwd, Vector3{ 0, 1, 0 } ) );
     const Vector3 lightUp = Vector3CrossProduct( lightRight, lightFwd );
-    const double  texel = ShadowExtent / ShadowSize;
+    const RenderTexture2D &map = in.m_split ? m_shadowSmall : m_shadowMap;
+    const double           texel = ShadowExtent / map.depth.width;
     const double  wx = origin.m_x + center.x, wy = origin.m_y + center.y, wz = origin.m_z + center.z;
     const double  cr = wx * lightRight.x + wy * lightRight.y + wz * lightRight.z;
     const double  cu = wx * lightUp.x + wy * lightUp.y + wz * lightUp.z;
@@ -616,7 +650,7 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
     light.fovy = ShadowExtent;
     light.projection = CAMERA_ORTHOGRAPHIC;
     rlSetClipPlanes( 1.0, 700.0 );
-    BeginTextureMode( m_shadowMap );
+    BeginTextureMode( map );
     rlClearScreenBuffers();
     BeginMode3D( light );
     m_lightVP = MatrixMultiply( rlGetMatrixModelview(), rlGetMatrixProjection() );
@@ -659,8 +693,11 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
                       poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin ) );
     for ( const CarDraw &c : in.m_cars )
         if ( c.m_alpha >= 1.0f && std::abs( c.m_s - playerS ) < ShadowExtent )
-            DrawMesh( in.m_models->m_playerCarsFar[c.m_car][c.m_paint], m_depthMaterial,
-                      poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin ) );
+        {
+            const Matrix at = poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin );
+            DrawMesh( c.m_mesh ? *c.m_mesh : in.m_models->m_playerCarsFar[c.m_car][c.m_paint], m_depthMaterial,
+                      c.m_lean == 0.0f ? at : MatrixMultiply( MatrixRotateZ( c.m_lean ), at ) );
+        }
     if ( in.m_player && in.m_models->m_bike.m_on )
         drawBike( in.m_models->m_bike, *in.m_player, poseMatrix( in.m_player->pose( track ), origin ), false,
                   in.m_pillion, in.m_greeting, m_depthMaterial );
@@ -668,6 +705,17 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
         DrawMesh( in.m_models->m_liveryFar.vaoId ? in.m_models->m_liveryFar
                                                  : in.m_models->m_playerCarsFar[in.m_car][in.m_paint],
                   m_depthMaterial, poseMatrix( in.m_player->pose( track ), origin ) );
+    if ( in.m_other && std::abs( in.m_other->m_s - playerS ) < ShadowExtent )
+    {
+        const Matrix at = poseMatrix( in.m_other->pose( track ), origin );
+        if ( in.m_otherDress && in.m_otherDress->m_bike.m_on )
+            drawBike( in.m_otherDress->m_bike, *in.m_other, at, false, false, false, m_depthMaterial );
+        else
+            DrawMesh( in.m_otherDress && in.m_otherDress->m_liveryFar.vaoId
+                          ? in.m_otherDress->m_liveryFar
+                          : in.m_models->m_playerCarsFar[in.m_otherCar][in.m_otherPaint],
+                      m_depthMaterial, at );
+    }
     rlEnableBackfaceCulling();
     EndMode3D();
     EndTextureMode();
@@ -675,8 +723,8 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
 
 const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
 {
-    const FigureDetailE detail = std::abs( dist ) > PedestrianFar ? FigureDetailE::FAR
-                                 : std::abs( dist ) > FigureNear  ? FigureDetailE::BAKED
+    const FigureDetailE detail = std::abs( dist ) * m_figureScale > PedestrianFar ? FigureDetailE::FAR
+                                 : std::abs( dist ) * m_figureScale > FigureNear  ? FigureDetailE::BAKED
                                                                   : FigureDetailE::NEAR;
     auto ready = [&]( FigureDetailE how, int as ) -> const Mesh *
     {
@@ -844,7 +892,7 @@ void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Ve
             {   // as drawShadows() picks the meshes: the near one up to 60 m ahead
                 if ( c0 > playerS + 60.0 || c0 + ChunkLength < playerS - 60.0 ) continue;
             }
-            else if ( !upClose( c, playerS ) ||
+            else if ( !upClose( c, playerS - m_lodCut ) ||
                       ( in.m_player && c0 + ChunkLength < in.m_player->m_s - in.m_behind ) )
                 continue;
             const Vector3 o = relativeTo( c.m_origin, origin );
@@ -1012,12 +1060,13 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setV2( s, "cloudOffset", static_cast<float>( std::fmod( origin.m_x + static_cast<double>( in.m_time ) * 7.0, 4096.0 ) ),
                static_cast<float>( std::fmod( origin.m_z + static_cast<double>( in.m_time ) * 3.0, 4096.0 ) ) );
         setF( s, "shadowStrength", m_shadowStrength );
-        setF( s, "shadowTexel", 1.0f / static_cast<float>( ShadowSize ) );
+        const RenderTexture2D &shadowMap = in.m_split ? m_shadowSmall : m_shadowMap;
+        setF( s, "shadowTexel", 1.0f / static_cast<float>( shadowMap.depth.width ) );
         SetShaderValueMatrix( s, uniformAt( s, "lightVP" ), m_lightVP );
         {
             const int slot = ShadowSlot;
             rlActiveTextureSlot( ShadowSlot );
-            rlEnableTexture( m_shadowMap.depth.id );
+            rlEnableTexture( shadowMap.depth.id );
             rlActiveTextureSlot( 0 );
             SetShaderValue( s, uniformAt( s, "shadowMap" ), &slot, SHADER_UNIFORM_INT );
         }
@@ -1085,13 +1134,13 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             if ( c.m_props.vertexCount ) DrawMesh( c.m_props, m_material, MatrixTranslate( o.x, o.y, o.z ) );
             // The scenery from afar beyond LodDistance.
             const Mesh &scenery =
-                upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) ? c.m_scenery : c.m_sceneryFar;
+                upClose( c, ( in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) - m_lodCut ) ? c.m_scenery : c.m_sceneryFar;
             if ( scenery.vertexCount ) DrawMesh( scenery, m_material, MatrixTranslate( o.x, o.y, o.z ) );
             // The people of the street and village scenes, up close, when the street is busy.
-            if ( c.m_life.vertexCount && upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) &&
+            if ( c.m_life.vertexCount && upClose( c, ( in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) - m_lodCut ) &&
                  lifeVisible( c.m_index, in.m_lifePresence ) )
                 DrawMesh( c.m_life, m_material, MatrixTranslate( o.x, o.y, o.z ) );
-            if ( c.m_lifeFair.vertexCount && upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) &&
+            if ( c.m_lifeFair.vertexCount && upClose( c, ( in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) - m_lodCut ) &&
                  lifeVisible( c.m_index, in.m_lifeFair ) )
                 DrawMesh( c.m_lifeFair, m_material, MatrixTranslate( o.x, o.y, o.z ) );
         }
@@ -1108,7 +1157,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         for ( const Chunk &c : in.m_world->chunks() )
         {
             if ( !shown( c ) || !c.m_decals.vertexCount || !seen( c ) ||
-                 !upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) )
+                 !upClose( c, ( in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) - m_lodCut ) )
                 continue;
             const Vector3 o = relativeTo( c.m_origin, origin );
             DrawMesh( c.m_decals, m_material, MatrixTranslate( o.x, o.y, o.z ) );
@@ -1532,7 +1581,9 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         // A rival, a local hero, a thief: its wheels turn as it rolls.
         setF( s, "wheelRoll", static_cast<float>( std::fmod( c.m_s, 4096.0 ) ) + 0.001f );
         const auto &cars = std::abs( c.m_s - playerS ) > CarFar ? models.m_playerCarsFar : models.m_playerCars;
-        DrawMesh( cars[c.m_car][c.m_paint], m_material, poseMatrix( p, origin ) );
+        const Matrix at = poseMatrix( p, origin );
+        DrawMesh( c.m_mesh ? *c.m_mesh : cars[c.m_car][c.m_paint], m_material,
+                  c.m_lean == 0.0f ? at : MatrixMultiply( MatrixRotateZ( c.m_lean ), at ) );
         setF( s, "wheelRoll", 0.0f );
         shadows.push_back( { p, carSpec( c.m_car ).m_width, carSpec( c.m_car ).m_length } );
     }
@@ -1603,6 +1654,24 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             plate.m_pos.m_z -= static_cast<double>( playerPose.m_forward.z * back - playerPose.m_up.z * 0.42f );
             DrawMesh( models.m_playerPlate, m_material, poseMatrix( plate, origin ) );
         }
+    }
+    if ( in.m_other )
+    {
+        const PlayerCar &pc = *in.m_other;
+        const Pose       pose = pc.pose( track );
+        const Matrix     at = poseMatrix( pose, origin );
+        setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, pc.m_s ) );
+        if ( in.m_otherDress && in.m_otherDress->m_bike.m_on )
+            drawBike( in.m_otherDress->m_bike, pc, at, false, false, false, m_material );
+        else
+            DrawMesh( in.m_otherDress && in.m_otherDress->m_livery.vaoId
+                          ? in.m_otherDress->m_livery
+                          : models.m_playerCars[in.m_otherCar][in.m_otherPaint],
+                      m_material, at );
+        const float h = static_cast<float>( pc.m_y - roadPose( track, pc.m_s, pc.m_x, 0.0f ).m_pos.m_y );
+        const float k = 1.0f / ( 1.0f + std::max( 0.0f, h ) * 0.2f );
+        shadows.push_back( { roadPose( track, pc.m_s, pc.m_x, pc.m_yawVisual + pc.m_spin ), pc.m_spec.m_width * k,
+                             pc.m_spec.m_length * k } );
     }
     setF( s, "objectShade", 1.0f );
     if ( in.m_player )
@@ -2112,7 +2181,10 @@ void Renderer::post( const SceneInput &in )
 
     BeginShaderMode( m_fxaa.m_shader );
     setV2( m_fxaa.m_shader, "texel", 1.0f / static_cast<float>( m_targetW ), 1.0f / static_cast<float>( m_targetH ) );
-    blit( m_ldr.texture, m_screenW, m_screenH );
+    DrawTexturePro( m_ldr.texture,
+                    Rectangle{ 0, 0, static_cast<float>( m_ldr.texture.width ), -static_cast<float>( m_ldr.texture.height ) },
+                    Rectangle{ m_screenAt.x, m_screenAt.y, static_cast<float>( m_screenW ), static_cast<float>( m_screenH ) },
+                    Vector2{ 0, 0 }, 0.0f, WHITE );
     EndShaderMode();
     m_gpu.mark( GpuTimer::POST );
 }

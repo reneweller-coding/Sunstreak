@@ -167,6 +167,7 @@ bool loadSettings( Settings &settings )
         countryFromLocale();   // the first time: the computer's region (the file says otherwise later)
     std::ifstream in( settingsPath() );
     if ( !in ) return false;
+    settings.m_language = "en";   // a file from before there were languages: English, as it was
     std::string line;
     int         stations = 26;   // files from before the count was saved had 26
     while ( std::getline( in, line ) )
@@ -243,6 +244,8 @@ bool loadSettings( Settings &settings )
                 settings.m_colourBlind = val == "1";
             else if ( key == "text_size" )
                 settings.m_textSize = std::clamp( std::stoi( val ), 0, 2 );
+            else if ( key == "language" )
+                settings.m_language = val;
             else if ( key == "profile" )
                 settings.m_profile = std::clamp( std::stoi( val ), 0, 3 );
             else if ( key == "car" )
@@ -313,6 +316,7 @@ bool saveSettings( const Settings &settings )
     out << "guide=" << ( settings.m_guide ? 1 : 0 ) << "\n";
     out << "colour_blind=" << ( settings.m_colourBlind ? 1 : 0 ) << "\n";
     out << "text_size=" << settings.m_textSize << "\n";
+    out << "language=" << settings.m_language << "\n";
     out << "profile=" << settings.m_profile << "\n";
     out << "car=" << settings.m_car << "\n";
     out << "paint=" << settings.m_paint << "\n";
@@ -364,6 +368,7 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             const std::string  what = next();
             for ( int k = 0; k < static_cast<int>( std::size( kinds ) ); ++k )
                 if ( what == kinds[k] ) o.m_weather = k;
+            if ( what == "place" ) o.m_weather = -1;   // as it comes (after an earlier --weather)
         }
         else if ( a == "--time" )
         {
@@ -376,6 +381,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_rally = std::atoi( next().c_str() ) - 1;
         else if ( a == "--journey" )
             o.m_journey = std::atoi( next().c_str() ) - 1;
+        else if ( a == "--plan" )
+            o.m_plan = next();
         else if ( a == "--resume" )
             o.m_resume = true;
         else if ( a == "--daily" )
@@ -422,12 +429,26 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_code = next();
         else if ( a == "--championship" )
             o.m_championship = true;
+        else if ( a == "--language" )
+            o.m_language = next();
+        else if ( a == "--menu-row" )
+            o.m_menuRow = std::max( 0, std::atoi( next().c_str() ) );
+        else if ( a == "--league" )
+            o.m_league = std::clamp( std::atoi( next().c_str() ), 1, 8 );
+        else if ( a == "--league-bikes" )
+            o.m_leagueBikes = true;
+        else if ( a == "--league-division" )
+            o.m_leagueDivision = std::clamp( std::atoi( next().c_str() ), 0, 2 );
         else if ( a == "--screen" )
             o.m_screen = next();
+        else if ( a == "--two" )
+            o.m_two = next();
         else if ( a == "--model-sheet" )
             o.m_modelSheet = next();
         else if ( a == "--own-traffic" )
             o.m_ownTraffic = true;
+        else if ( a == "--career" )
+            o.m_career = next();
         else if ( a == "--shape" )
             o.m_shape = next();
         else if ( a == "--stats" )

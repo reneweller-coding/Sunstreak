@@ -150,6 +150,12 @@ const std::vector<Achievement> &achievements()
         { "journeysall", "EVERY JOURNEY", "FINISH EVERY JOURNEY FROM A PLACE TO ANOTHER" },
         { "patch1", "COLOURS", "RIDE WITH A MOTORCYCLE CLUB" },
         { "patch10", "KNOWN ON EVERY ROAD", "THE PATCHES OF TEN CLUBS" },
+        { "leaguewins", "UP THE LADDER", "WIN A LEAGUE RACE IN EACH DIVISION" },
+        { "worldchamp", "CHAMPION OF THE WORLD", "WIN THE WORLD CHAMPIONSHIP" },
+        { "bikechamp", "CHAMPION ON TWO WHEELS", "WIN A LEAGUE SEASON ON A MOTORCYCLE" },
+        { "courier10", "SELF EMPLOYED", "TEN DELIVERIES IN THE CAREER" },
+        { "courierworld", "WORLD COURIER", "REACH THE HIGHEST RANK IN THE CAREER" },
+        { "couriercontracts", "SIGNED AND SEALED", "ALL TWELVE SPECIAL CONTRACTS" },
     };
     return list;
 }
@@ -290,6 +296,19 @@ AchievementProgress achievementProgress( const Records &r, size_t index )
     }
     if ( key == "patch1" ) return upTo( static_cast<int>( r.m_patches.size() ), 1 );
     if ( key == "patch10" ) return upTo( static_cast<int>( r.m_patches.size() ), 10 );
+    if ( key == "leaguewins" ) return upTo( static_cast<int>( r.m_leagueWins.size() ), 3 );
+    if ( key == "worldchamp" || key == "bikechamp" )
+    {
+        // Trophies: class:division:place:year.
+        int have = 0;
+        for ( const std::string &t : r.m_trophies )
+            if ( key == "worldchamp" ? t.size() > 4 && t.substr( 2, 4 ) == "2:1:" : t.rfind( "M:", 0 ) == 0 && t.substr( 3, 3 ) == ":1:" )
+                have = 1;
+        return upTo( have, 1 );
+    }
+    if ( key == "courier10" ) return upTo( r.m_careerJobs, 10 );
+    if ( key == "courierworld" ) return upTo( r.m_careerRank, 6 );
+    if ( key == "couriercontracts" ) return upTo( r.m_careerSpecials, 12 );
     return {};
 }
 

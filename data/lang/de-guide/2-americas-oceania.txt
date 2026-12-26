@@ -1,0 +1,581 @@
+# Der Reiseführer: ein Satz zu jedem Ort in Amerika, den Inselstaaten und Ozeanien (ORT | SATZ, siehe data/README.txt).
+# ANTIGUA UND BARBUDA
+ENGLISH_HARBOUR | Wo einst die Marine ihre Werft hatte, liegen heute Jachten vor georgianischen Speichern aus Backstein.
+ST_JOHNS | Die Zwillingstürme der Kathedrale blicken auf eine Hafenstadt voller bunter Häuser und Marktstände.
+# ARGENTINIEN
+PAMPAS | Die Gauchos teilen sich den Mate aus einer einzigen Kalebasse, die von Hand zu Hand wandert.
+BUENOS_AIRES | Der Tango wuchs in den Hafenvierteln heran, wo Zuwanderer aus vielen Ländern Tür an Tür lebten.
+CATAMARCA | Der Wind hat ein ganzes Feld aus hellem Bimsstein zu Kämmen geformt, die wie erstarrte Wellen wirken.
+CHACO_PROVINCE | So dicht ist der dornige Trockenwald, dass er undurchdringlich heißt; darin wächst der eisenharte Quebracho.
+PATAGONIA | Waliser kamen übers Meer, und in ihren Dörfern gibt es noch heute Tee mit schwerem dunklem Kuchen.
+CORDOBA | Kirche, Schule und Universität der Jesuiten stehen noch als geschlossener Block in der Altstadt.
+CORDOBA_AR | Klare Bäche springen zwischen Granithügeln, und im Sommer baden die Gäste in den Felsbecken.
+CORRIENTES | Wasserschweine und Kaimane teilen sich ein riesiges Sumpfland mit schwimmenden Pflanzeninseln.
+ENTRE_RIOS | Der Name bedeutet zwischen den Flüssen, und am Wasser gedeihen Haine voller Orangen und Mandarinen.
+FORMOSA | Im Feuchtgebiet La Estrella umschlingen Ranken tote Stämme und formen hohe grüne Gestalten.
+HUMAHUACA | Mineralschichten streifen die Hänge rot, ocker und violett über Dörfern aus Lehmziegeln.
+LA_PAMPA | Lichte Wälder aus Caldén, einem fast nur in Zentralargentinien heimischen Baum, sprenkeln die trockene Ebene.
+TALAMPAYA | Hohe Wände aus rotem Sandstein bewahren uralte Felsritzungen und Fossilien früher Reptilien.
+MENDOZA | Schmelzwasser aus den Anden fließt durch Kanäle zu den Rebzeilen mit Malbec.
+MENDOZA_CITY | Offene Rinnen an den Gehsteigen wässern die Bäume, die fast jede Straße beschatten.
+IGUAZU | Segler schießen mitten durch den Wasservorhang, um dahinter am nassen Fels zu nisten.
+NEUQUEN | Ein verschneiter Vulkankegel erhebt sich über Seen und Wäldern aus stacheligen Araukarien.
+RIO_NEGRO | An der Hauptstraße reiht sich Chocolatier an Chocolatier, gleich neben einem tiefen Gletschersee.
+RUTA_40 | Die Schotterpiste führt vorbei an Riesenkakteen und Lehmdörfern hinauf zu sehr hohen Pässen.
+SAN_JUAN_AR | Vom Wind geformte graue Badlands geben Knochen der frühesten bekannten Dinosaurier frei.
+SAN_LUIS_AR | In der Sierra de las Quijadas wölben sich rote Klippen zu einem gewaltigen natürlichen Amphitheater.
+PERITO_MORENO | Blaue Eisblöcke brechen von der Gletscherfront und stürzen donnernd in den See.
+SANTA_FE_AR | Ein hohes Steindenkmal am Paraná zeigt, wo zum ersten Mal die Nationalflagge gehisst wurde.
+SANTIAGO_DEL_ESTERO | Zur Chacarera wird geklatscht und gestampft, und viele Familien sprechen noch Quichua.
+LAPATAIA | An dieser stillen Bucht weit südlich von Buenos Aires endet die Nationalstraße 3.
+TIERRA_DEL_FUEGO | Zwischen steilen Bergen und kaltem Kanal werden die Schiffe für die Antarktis beladen.
+SAN_MIGUEL_DE_TUCUMAN | In einem Saal des weißen Hauses mit den gedrehten Säulen wurde die Unabhängigkeit erklärt.
+TUCUMAN | Zitronenhaine und Zuckerrohr füllen die grüne Ebene unterhalb der nebligen Bergwälder.
+# AUSTRALIEN
+CANBERRA | Die Hauptstadt entstand am Reißbrett, ihre großen Alleen sind rund um einen See angelegt.
+BLUE_MOUNTAINS | Feine Öltröpfchen aus Eukalyptusblättern tragen zum blauen Dunst der fernen Bergrücken bei.
+BROKEN_HILL | Filmteams lieben die alte Bergbaustadt, wo Steinruinen auf nackter roter Erde stehen.
+HUNTER | Berühmt sind die Weingüter für einen trockenen Sémillon, der in der Flasche jahrelang immer besser wird.
+KOSCIUSZKO | Schnee-Eukalypten winden sich im Wind, die Rinde cremeweiß, olivgrün und rot gestreift.
+RIVERINA | Kanäle leiten Flusswasser über die flache Ebene, wo Reis, Trauben und Orangen wachsen.
+SYDNEY | Die segelförmigen Dächer des Opernhauses sind mit hellen Keramikfliesen bedeckt.
+ARNHEM_LAND | Das Didgeridoo stammt aus dem Norden; die Yolngu nennen es hier Yidaki.
+KAKADU | Die Felsmalereien von Ubirr zeigen Fische so genau, dass man sogar ihre Gräten sieht.
+RED_CENTRE | Das Eisen im Sandstein rostet rot, und der Uluru scheint bei Sonnenuntergang die Farbe zu wechseln.
+BRISBANE | Alte Holzhäuser stehen auf Stelzen, damit die Brise sie von unten kühlen kann.
+CANE_COAST | Schmalspurbähnchen bringen das geschnittene Rohr von den Feldern zu den Zuckermühlen.
+CAPE_YORK | Rote Sandpisten führen an turmhohen Termitenhügeln vorbei und durch Furten.
+DAINTREE | Durch einen uralten Regenwald, der bis ans Korallenmeer reicht, streifen Kasuare.
+DARLING_DOWNS | Auf tiefschwarzem Boden wachsen Sonnenblumen, Sorghum und Baumwolle in breiten Streifen.
+SURFERS_PARADISE | Hochhäuser säumen den Sand, während Rettungsschwimmer in Rot und Gelb die Brandung im Blick behalten.
+ADELAIDE | Ein Gürtel aus Parks legt sich rund um das regelmäßige Straßenraster der Innenstadt.
+BAROSSA | Siedler aus Schlesien hinterließen lutherische Kirchtürme, Räucherwurst und alte Shiraz-Reben.
+FLINDERS | Ein Kranz schroffer Gipfel umschließt den Wilpena Pound wie die Wände einer Riesenschüssel.
+NULLARBOR | Der Name ist Latein für kein Baum, und der Kalkstein darunter ist von Höhlen durchlöchert.
+FREYCINET | Gipfel aus rosa Granit ragen über dem weißen Bogen der Wineglass Bay auf.
+TASMANIA | Wombats grasen im Knopfgras unter dem zackigen Doleritkamm des Berges.
+GIPPSLAND | Milchkühe weiden auf sattgrünen Hügeln zwischen hohen Wäldern und einer Kette von Küstenseen.
+GREAT_OCEAN_ROAD | Die Brandung hat aus den Kalkklippen hohe Säulen geformt, die Zwölf Apostel.
+MELBOURNE | Trams rattern vorbei an schmalen Gassen voller kleiner Cafés und bemalter Wände.
+GOLDFIELDS | Eine sehr lange Pipeline bringt noch immer Wasser aus der Nähe von Perth in die Goldstädte.
+KARIJINI | Tiefe Schluchten zerschneiden eisenreiches gebändertes Gestein; unten warten kühle Wasserbecken.
+KIMBERLEY | Boab-Bäume mit bauchigen Stämmen wachsen neben holprigen Furten durch die Flüsse.
+MARGARET_RIVER | Surfstrände, Weingüter und Kalksteinhöhlen liegen nur eine kurze Fahrt auseinander.
+PERTH | Vom Kings Park reicht der Blick über den breiten Swan River bis zu den Türmen der City.
+PILBARA | Zwischen den roten Eisenbergen liegt einiges vom ältesten Gestein der Erdoberfläche offen.
+PINNACLES | Tausende Kalksteinsäulen ragen nahe am Meer aus gelbem Sand.
+WHEATBELT | Endlose Getreidefelder umgeben den Wave Rock, eine Granitwand wie eine brechende Welle.
+# BAHAMAS
+EXUMA | Vor einer kleinen Insel paddeln Schweine im klaren flachen Wasser den Booten entgegen.
+NASSAU | Beim Junkanoo ziehen Tänzer in gefransten Papierkostümen zu Ziegenfelltrommeln und Kuhglocken umher.
+# BARBADOS
+BATHSHEBA | Mächtige Brocken aus Korallenkalk liegen in der Atlantikbrandung, die Wellenreiter anlockt.
+BRIDGETOWN | Fischerboote und Jachten machen am Careenage fest, mitten in der Stadt.
+# BELIZE
+BELMOPAN | In der kleinen Hauptstadt im Landesinneren erinnert das Parlamentsgebäude an einen Maya-Tempel.
+BLUE_HOLE | Draußen im Riff markiert ein fast perfekter dunkler Kreis eine geflutete Kalksteinhöhle.
+COCKSCOMB | Der bewaldete Talkessel ist ein Schutzgebiet für Jaguare, die auf schlammigen Pfaden ihre Spuren lassen.
+# BOLIVIEN
+SUCRE | Weiß getünchte Mauern und rote Ziegeldächer lassen die verfassungsmäßige Hauptstadt hell leuchten.
+COCHABAMBA | Das milde Talklima speist große Märkte und eine stolze Küche mit üppig beladenen Tellern.
+LA_PAZ | Seilbahnen schweben über einen steilen Häuserkessel und verbinden die Stadt mit der Hochebene.
+MADIDI | Von verschneiten Gipfeln bis ins schwüle Tiefland birgt der Park eine erstaunliche Vogelvielfalt.
+YUNGAS | Die alte Klippenstraße stürzt von kalten Pässen hinab in warme Täler voller Koka und Obst.
+ALTIPLANO | Lamas und Alpakas weiden auf windiger Hochebene, wo Bauern Quinoa und Kartoffeln anbauen.
+SALT_FLATS | Nach dem Regen verwandelt ein Wasserfilm das weiße Salz in einen Spiegel des Himmels.
+CHIQUITOS | In den geschnitzten hölzernen Missionskirchen erklingt noch immer jahrhundertealte Barockmusik.
+SANTA_CRUZ_DE_LA_SIERRA | Die warme Tieflandstadt breitet sich in Ringen aus, eine breite Allee im Inneren der nächsten.
+TARIJA | Hoch über dem Meeresspiegel wachsen Reben in einem sonnigen Tal im Süden, wo man es gemächlich angeht.
+# BRASILIEN
+ACRE | Familien sammeln hier Paranüsse und zapfen wilde Kautschukbäume im unversehrten Wald an.
+JUNGLE | Wo Wald gerodet wurde, kommen riesige Kreise und Quadrate zum Vorschein, vor langer Zeit gegraben.
+MACEIO | Segelflöße namens Jangadas bringen Badegäste hinaus zu klaren Becken im Riff.
+MARAGOGI | Bei Ebbe bildet das vorgelagerte Riff flache natürliche Becken voller kleiner Fische.
+AMAPA | Der Äquator verläuft durch die Stadt Macapá, wo ihn eine hohe Sonnenuhr markiert.
+AMAZON_RIVER | Flussschiffe sind hier die Busse, die Fahrgäste schlafen in Hängematten auf offenen Decks.
+MANAUS | Ein rosa Opernhaus mit gekachelter Kuppel erinnert an den Reichtum des Kautschukbooms.
+RECONCAVO | Rund um die große Bucht wachsen Zuckerrohr und Tabak, und Samba wird im Kreis getanzt.
+SALVADOR | An den Straßenecken der Altstadt backen Frauen in Weiß Bohnenbällchen in Palmöl aus.
+FORTALEZA | Direkt vom Stadtstrand aus segeln Fischer auf schmalen Flößen, den Jangadas, aufs Meer.
+JERICOACOARA | In der Abenddämmerung versammelt man sich auf den Dünen, um die Sonne im Meer versinken zu sehen.
+ESPIRITO_SANTO | Ein kahler Granitberg wechselt mit dem Licht die Farbe; an seiner Flanke sitzt ein Fels wie eine Echse.
+VITORIA | Der Fischeintopf schmort hier in schwarzen Tontöpfen, die Frauen der Gegend töpfern.
+BRASILIA | Von oben gesehen breitet die Planhauptstadt ihre Flügel aus wie ein Flugzeug.
+GOIANIA | Zwischen grünen Parks stehen in der Planstadt noch Art-déco-Bauten aus ihren Anfangstagen.
+GOIAS | In diesem Kolonialstädtchen mit Kopfsteinpflaster verdiente die Dichterin Cora Coralina ihr Brot mit Süßem.
+VEADEIROS | Wasserfälle stürzen über uraltes Gestein, das von Quarzkristallen glitzert.
+LENCOIS | Der Regen füllt die Mulden zwischen weißen Dünen mit klaren blauen Lagunen.
+SAO_LUIS | Bemalte portugiesische Kacheln schützen alte Fassaden vor Feuchtigkeit und Hitze.
+CUIABA | Ein Obelisk markiert hier die Stelle, die als genaue Mitte Südamerikas gilt.
+MATO_GROSSO | Schlank fällt der Brautschleier, ein Wasserfall, von roten Sandsteinklippen.
+PANTANAL | Jede Regenzeit flutet die Ebene; läuft das Wasser ab, sammeln sich Jabirus an den schwindenden Tümpeln.
+BELO_HORIZONTE | Am Pampulha-See steht eine geschwungene kleine Kirche, entworfen von Oscar Niemeyer.
+MINAS_COFFEE | Kaffeesträucher streifen die Hügel, und in den Bauernküchen backen kleine Käsebrötchen.
+OURO_PRETO | Steile Pflastergassen führen zu Barockkirchen, errichtet mit dem Reichtum der Goldminen.
+BELEM | Auf dem Markt Ver-o-Peso laden die Boote noch vor Tagesanbruch Körbe voller Açaí-Beeren aus.
+MARAJO | Wasserbüffel waten durch überflutete Felder, und sogar die Polizei reitet auf ihnen Streife.
+TRANSAMAZONICA | Die rote Erdpiste versinkt in der Trockenzeit im Staub und in der Regenzeit im tiefen Schlamm.
+CABO_BRANCO | Nahe dieser hellen Klippe liegt der östlichste Punkt des amerikanischen Festlands.
+JOAO_PESSOA | Grüne Straßen und ein Waldschutzgebiet mitten in der Stadt, und der Strand ist nicht weit.
+LONDRINA | Der Name grüßt London, und auf der tiefroten Erde wuchs einst Kaffee ohne Ende.
+PARANA_PINES | Wie Kandelaber geformte Araukarien werfen große Samen ab, die man im Winter gekocht isst.
+VILA_VELHA | Die Busse halten an gläsernen Röhrenstationen, wo man schon vor dem Einsteigen bezahlt.
+OLINDA | Im Karneval wippen Riesenpuppen die steilen Gassen zwischen bunten Häusern und Kirchen hinab.
+SERTAO | Von Kopf bis Fuß in Leder gekleidet, reiten die Viehhirten durchs Dornengestrüpp.
+CAPIVARA | Unter Felsdächern aus Sandstein prangen uralte rote Malereien von Hirschen und tanzenden Menschen.
+TERESINA | In der sehr heißen Hauptstadt im Landesinneren fließen Parnaíba und Poti zusammen.
+RIO | Eine Seilbahn schwebt hinauf zum Zuckerhut, einer kahlen Granitkuppe am Eingang der Bucht.
+NATAL | Ein Stück die Küste hinab hat sich ein alter Cashewbaum so ausgebreitet, dass er wie ein Wäldchen wirkt.
+NATAL_DUNES | Die Buggyfahrer in den Dünen fragen ihre Gäste: mit Nervenkitzel oder ohne?
+PAMPA_GAUCHO | Reiter in weiten Hosen treiben Rinder und trinken heißen Mate durch ein Metallröhrchen.
+PORTO_ALEGRE | Mit der Thermoskanne für den Mate geht es ans Ufer, um die Sonne über dem Guaíba sinken zu sehen.
+SERRA_GAUCHA | Nachfahren italienischer Siedler keltern Wein und tischen einen Gang Pasta nach dem anderen auf.
+RONDONIA | Rio Madeira heißt Holzfluss, wegen der vielen Stämme, die er bei Hochwasser mitreißt.
+RORAIMA | Auf dem nebligen Gipfel des Tafelbergs mit den senkrechten Wänden wachsen seltsame Pflanzen.
+FLORIANOPOLIS | Ein Großteil der Stadt liegt auf einer Insel, wo Frauen noch immer Spitze klöppeln.
+RIO_DO_RASTRO | Enge Kehren klettern eine grüne Bergwand hinauf zum Aussichtspunkt, wo Nasenbären umherstreifen.
+SANTA_CATARINA | Fachwerkhäuser und Apfelstrudel erzählen von deutschen Siedlern in diesen Tälern.
+CAMPINAS | Eine ringförmige Anlage namens Sirius erzeugt hier brillantes Licht für die Forschung.
+SANTOS | Von diesem Hafen geht seit Langem Brasiliens Kaffee in die Welt; am Strand zieht sich ein langer Garten hin.
+SAO_JOSE_DOS_CAMPOS | Zwischen zwei Gebirgszügen werden in diesem Tal Flugzeuge entworfen und gebaut.
+SAO_PAULO | Rote Laternen säumen das Viertel Liberdade, Herz einer großen japanischen Gemeinde.
+SAO_FRANCISCO_RIVER | Zwischen roten Canyonwänden gleiten Boote übers grüne Wasser, das ein Staudamm tiefer gemacht hat.
+JALAPAO | Aus einem goldglänzenden Gras entsteht Flechtwerk, und in sprudelnden Sandquellen geht niemand unter.
+# KANADA
+BANFF | Von Gletschern fein gemahlenes Gesteinsmehl färbt die Seen milchig türkis.
+CALGARY | Jeden Sommer setzt die Stadt zur Stampede den Cowboyhut auf und feiert Planwagenrennen.
+DRUMHELLER | Gestreifte Hügel und pilzförmige Felsen geben immer wieder Dinosaurierknochen preis.
+EDMONTON | Eine lange Kette von Parks folgt dem Flusstal mitten durch die Stadt.
+ICEFIELDS | Die Straße führt unter Hängegletschern entlang und am Rand des Columbia-Eisfelds vorbei.
+JASPER | Fern vom Lichtermeer der Städte ist der Nachthimmel so dunkel, dass die Milchstraße klar zu sehen ist.
+HAIDA_GWAII | Noch immer richten Haida-Schnitzer auf den nebligen Inseln hohe Pfähle aus Zedernholz auf.
+OKANAGAN | Obstgärten und Reben säumen einen langen See in einer der trockensten und sonnigsten Ecken des Westens.
+SEA_TO_SKY | Die Straße schmiegt sich an einen tiefen Fjord, vorbei an einer riesigen Granitwand, die Kletterer lieben.
+VANCOUVER | Neben den Türmen der Innenstadt umrundet ein Uferweg einen Park voller Baumriesen.
+MANITOBA_LAKES | Nashornpelikane fischen in weiten flachen Seen, die aus der Eiszeit geblieben sind.
+HOPEWELL_ROCKS | Die Flut steigt so hoch, dass man Felsen, unter denen man eben noch ging, Stunden später umpaddelt.
+NEW_BRUNSWICK | Lange überdachte Brücken spannen sich über die Flüsse, und im Frühling gibt es junge Farntriebe.
+GROS_MORNE | In den Tablelands liegt rostbraunes Gestein aus dem tiefen Erdinneren offen zutage.
+LABRADOR | Orangefarbene Moltebeeren, hier bakeapples genannt, reifen in der moorigen Ödnis.
+NEWFOUNDLAND | Fischerdörfer krallen sich an felsige Buchten, und im Frühsommer treiben Eisberge vorbei.
+NORTHWEST_TERRITORIES | Im Winter rollen Lastwagen auf Eisstraßen über zugefrorene Buchten und Flüsse.
+SNOW | Weiße Dall-Schafe suchen sich ihren Weg über steile Hänge hoch über baumlosen Tälern.
+CABOT_TRAIL | Akadische Fiedeln und schottischer Stepptanz begegnen sich an dieser kurvigen Rundstrecke hoch über dem Meer.
+NUNAVUT_TUNDRA | An diesem Ufer warten Eisbären darauf, dass das Meer zufriert und die Robbenjagd beginnt.
+MUSKOKA | Blanker rosa Granit, hohe Kiefern und hölzerne Bootshäuser säumen Hunderte von Seen.
+NIAGARA | So viel Wasser stürzt über die Kante, dass die Gischt wie eine eigene Wolke aufsteigt.
+NIAGARA_WINE | Manche Trauben bleiben am Stock, bis sie gefrieren, und werden dann zu Eiswein gepresst.
+OTTAWA | In kalten Wintern wird der alte Kanal zur langen Eislaufbahn quer durch die Stadt.
+TORONTO | Rote Trams fahren durch Viertel, in denen weit mehr als hundert Sprachen gesprochen werden.
+PEI_SHORE | Eisenoxid färbt Klippen und Strände rot, und Kartoffeln lieben genau diesen Boden.
+CHARLEVOIX | Die sanften Hügel liegen in einem uralten Krater, den ein Meteorit geschlagen hat.
+GASPE | Seevögel bevölkern eine Insel nahe dem großen durchlöcherten Felsen vor Percé.
+MONTREAL | Geschwungene Eisentreppen führen außen an den Backsteinhäusern direkt in die oberen Stockwerke.
+QUEBEC_CITY | Steinerne Wälle umschließen noch immer die Altstadt über einer Engstelle des Sankt-Lorenz-Stroms.
+PRAIRIES | Wie Leuchttürme ragen hohe Getreidespeicher über Felder aus Weizen und gelbem Raps.
+YUKON | Der Highway folgt der Route der Goldsucher, die nordwärts zum Klondike zogen.
+# CHILE
+EASTER_ISLAND | Große Steinfiguren auf Plattformen blicken landeinwärts, den Rücken zum Ozean.
+ATACAMA | Mancherorts fällt kaum je Regen, und der klare Himmel lockt Astronomen aus aller Welt an.
+LAUCA | Vikunjas und Flamingos leben an einem hoch gelegenen See unter einem makellosen Schneevulkan.
+CARRETERA_AUSTRAL | An den Fjorden bricht die Straße ab, und man rollt auf die Fähre, um weiterzukommen.
+ELQUI | Unter einem der klarsten Nachthimmel reifen im Talgrund die Trauben für den Pisco.
+TARAPACA | Vor langer Zeit wurde an einem Wüstenhang eine riesige Menschenfigur gelegt, noch heute gut zu sehen.
+CHILOE | Holzkirchen und Pfahlhäuser stehen am Wasser, und unter Blättern dampft der Curanto.
+TORRES_DEL_PAINE | Drei Granittürme ragen über blauen Seen auf, an denen Guanakos im Wind grasen.
+COLCHAGUA | Carmenere, in Frankreich einst verloren geglaubt, gedeiht prächtig in diesem warmen Tal.
+SANTIAGO_CL | Gleich hinter den Glastürmen der Stadt türmt sich die verschneite Wand der Anden auf.
+CARACOLES | Lastwagen quälen sich eine Treppe enger Haarnadelkurven hinauf Richtung Argentinien.
+VALPARAISO | Alte Standseilbahnen knarren die Hügel voller knallbunter Häuser und Wandbilder hinauf.
+ARAUCANIA | Unter Wäldern und rauchendem Vulkan räuchern Mapuche-Köchinnen Chilis für ihr Gewürz Merkén.
+# KOLUMBIEN
+GUATAPE | Die Hausfassaden tragen bunte Reliefs mit Tieren, Feldfrüchten und Szenen aus dem Alltag.
+MEDELLIN | Seilbahnen und lange Rolltreppen im Freien bringen die Menschen hinauf in die Hangviertel.
+BARRANQUILLA | Im Karneval füllen Cumbia, riesige Masken und vermummte Monocuco-Tänzer die Straßen.
+BOGOTA | Sonntags sind viele Hauptstraßen für Autos gesperrt und gehören den Radfahrern.
+CARTAGENA | Dicke Mauern aus Korallenstein umschließen alte Gassen, wo Bougainvilleen von Balkonen quellen.
+BOYACA | Bauern in wollenen Ruanas ziehen auf kühlem grünem Flickenteppich Kartoffeln und Zwiebeln.
+COLOMBIAN_LLANOS | Viehhirten singen ihre Rinder ruhig, und Harfen treiben den schnellen Joropo an.
+CHOCO | Hier regnet es gewaltig, und Buckelwale kommen zum Kalben dicht an die Küste.
+LA_GUAJIRA | Wo die Wüste aufs Meer trifft, häkeln Wayuu-Frauen leuchtend bunte Umhängetaschen.
+TAYRONA | Riesige runde Felsblöcke rahmen Strände, an denen der Dschungel bis in die Brandung hinabreicht.
+CANO_CRISTALES | Einen Teil des Jahres färbt eine Wasserpflanze das Flussbett leuchtend rot.
+LAS_LAJAS | Tief in einer Flussschlucht steht eine neugotische Kirche auf einer hohen steinernen Brücke.
+CUCUTA | Schattige Bäume kühlen die heiße Grenzstadt, wo Teigtaschen mit Kichererbsen ein beliebter Imbiss sind.
+COCORA_VALLEY | Wachspalmen mit dünnen hellen Stämmen ragen aus grünen Weiden und ziehendem Nebel.
+BUCARAMANGA | In der Stadt der Parks werden große geröstete Ameisen als knusprige Leckerei verkauft.
+SANTANDER | Der Chicamocha hat eine gewaltige trockene Schlucht gegraben, wo Ziegen zwischen Kakteen knabbern.
+CALI | In Salsaschulen und Tanzsälen kommen die Füße bis weit in die warme Nacht nicht zur Ruhe.
+# COSTA RICA
+CLOUD_FOREST | Hängebrücken führen durch den Nebel, vorbei an Ästen, die schwer sind von Moos und Orchideen.
+CORCOVADO | An wilden Stränden kreischen Hellrote Aras, und Tapire dösen im Schlamm.
+SAN_JOSE | Vom Kaffeegeld entstand mitten in der Hauptstadt ein prunkvolles Nationaltheater.
+GUANACASTE | Rinder ruhen unter breiten Guanacaste-Bäumen, deren Samenschoten wie Ohren gekrümmt sind.
+# KUBA
+HAVANA | Liebevoll geflickte Autos aus der Mitte des vorigen Jahrhunderts rollen noch immer die Uferstraße entlang.
+VINALES | Runde Kalkberge ragen aus roten Feldern, wo der Tabak in strohgedeckten Scheunen trocknet.
+ZAPATA | Die Bienenelfe, ein Kolibri kaum größer als eine Biene, lebt rund um diese Sümpfe.
+SIERRA_MAESTRA | An steilen bewaldeten Hängen unter Kubas höchstem Berg wächst Kaffee.
+VALLE_DE_LOS_INGENIOS | Noch immer überragt ein hoher Turm die Felder der alten Zuckergüter.
+# DOMINICA
+BOILING_LAKE | Eine lange Schlammwanderung endet an einem grauen See, den Vulkanhitze brodeln und dampfen lässt.
+ROSEAU | Samstags türmen sich auf dem Markt am Fluss Taro, Limetten und Gewürze aus den Bergen.
+# DOMINIKANISCHE REPUBLIK
+LOS_HAITISES | Grüne Kalkbuckel ragen aus den Mangroven; manche bergen Höhlen mit uralten Felszeichnungen.
+PUNTA_CANA | Kokospalmen neigen sich über hellen Sand, den ein langes Riff vor der Küste schützt.
+SANTO_DOMINGO | Häuser aus Korallenstein aus der frühen Spanierzeit säumen die Gassen der Kolonialstadt.
+SAMANA | Im Winter kommen Buckelwale zur Paarung und Jungenaufzucht in die Bucht.
+CIBAO | Akkordeon, Tambora-Trommel und Schrapper treiben den ländlichen Merengue dieses fruchtbaren Tals an.
+# ECUADOR
+VOLCANO_AVENUE | Zwei Bergketten flankieren die Straße, mittendrin der verschneite Kegel des Cotopaxi.
+GALAPAGOS | Die Meerechsen tauchen ins Meer, um Algen abzuweiden, was sonst keine Echse tut.
+GUAYAQUIL | In einem Park mitten in der Stadt fläzen sich große Grüne Leguane, unbeeindruckt von Passanten.
+LOJA | Die Stadt im Süden nennt sich selbst die Musikhauptstadt Ecuadors.
+ECUADOR_COAST | Rund um Montecristi flechtet man aus feinem Toquillastroh den sogenannten Panamahut.
+ORIENTE | Einbäume gleiten über braune Flüsse, und in kleinen Waldgärten wächst Edelkakao.
+YASUNI | An den Flussufern versammeln sich Papageien, um an der mineralreichen Lehmerde zu knabbern.
+QUITO | Weiße Kirchen aus der Kolonialzeit füllen ein Hochtal an der Flanke des Vulkans Pichincha.
+# EL SALVADOR
+EL_IMPOSIBLE | Der Name erinnert an eine Schlucht, deren Überquerung mit beladenen Maultieren einst lebensgefährlich war.
+RUTA_DE_LAS_FLORES | Kaffeeblüten färben die Hügel weiß, und bunte Dörfer laden am Wochenende zu Essmärkten.
+SAN_SALVADOR | Pupusas, dicke Maisfladen mit Käse- oder Bohnenfüllung, brutzeln hier auf heißen Platten.
+# FIDSCHI
+BOUMA | Auf der Insel Taveuni rauschen Wasserfälle durch einen Wald, den die Dörfer selbst hüten.
+CORAL_COAST | Im Lovo, einem Erdofen voller heißer Steine, bereiten die Dorfleute ihre Festessen zu.
+SUVA | Auf dem Stadtmarkt stapeln sich Bündel getrockneter Kavawurzel, bereit zum Verschenken.
+VANUA_LEVU | Zuckerrohrfelder umgeben Labasa, wo Curry und Roti zum Alltag gehören.
+# FRANZÖSISCH-POLYNESIEN
+BORA_BORA | Der dunkle Stumpf eines alten Vulkans ragt aus einer Lagune, die kleine Inselchen umkränzen.
+PAPEETE | Am Abend gehen am Hafen bei den Imbisswagen die Lichter an, und die Hocker werden aufgestellt.
+# GRENADA
+GRAND_ANSE | Gleich vor der Hauptstadt liegt ein langer Bogen aus hellem Sand an der ruhigen Karibik.
+ST_GEORGES | Rote Dächer klettern rund um den hufeisenförmigen Hafen, und manchmal duftet es nach Muskat.
+# GUATEMALA
+GUATEMALA_CITY | Eine riesige Reliefkarte im Freien zeigt alle Gebirge des Landes auf einen Blick.
+MAYAN_JUNGLE | Die Dachkämme der Maya-Tempel ragen aus einem Blätterdach voll lärmender Brüllaffen.
+SEMUC_CHAMPEY | Türkise Becken ruhen auf einer natürlichen Kalkbrücke, während darunter der Fluss tost.
+LAKE_ATITLAN | Drei Vulkane wachen über Dörfer, von denen jedes seine eigene gewebte Tracht hat.
+# GUYANA
+GEORGETOWN | Zwischen Holzhäusern und alten Entwässerungskanälen steht eine hohe weiße Kathedrale aus Holz.
+KAIETEUR | Teebraun stürzt der Fluss in einem einzigen Satz hinab, und nahebei leben winzige goldene Frösche.
+DEMERARA | Ein langer Deich schützt Ackerland, das tiefer liegt als das Meer bei Flut.
+RUPUNUNI | Rinderfarmen verteilen sich über eine Savanne, durch die noch Große Ameisenbären ziehen.
+# HAITI
+CITADELLE | Eine gewaltige Steinfestung krönt einen Berggipfel, ihre Kanonen stehen noch an ihrem Platz.
+PORT_AU_PRINCE | Knallbunt bemalte Tap-Tap-Busse fahren vorbei an steilen Hängen voller Häuser.
+ARTIBONITE | Der längste Fluss des Landes bewässert in diesem Tal weite grüne Reisfelder.
+# HONDURAS
+COPAN | Eine Steintreppe voller Maya-Glyphen steigt zwischen Ruinen empor, über die Aras fliegen.
+PICO_BONITO | Von einem steilen Waldgipfel stürzen kalte Flüsse hinab in Richtung Karibik.
+SAN_PEDRO_SULA | Baleadas, weiche Weizentortillas, gefaltet über Bohnen und Sahne, liebt man hier jeden Tag.
+TEGUCIGALPA | Die Hauptstadt füllt einen Talkessel, ringsum klettern die Häuser die Hänge hinauf.
+BAY_ISLANDS | Taucher erkunden das Riff, und viele Insulaner sprechen neben Spanisch auch Englisch.
+# JAMAIKA
+JAMAICA | An den Jerk-Ständen am Straßenrand räuchern Schwein und Huhn über Pimentholz.
+JOHN_CROW | Nasse, verschlungene Bergrücken bewahren das Erbe der Maroons und einen riesigen Schwalbenschwanz.
+KINGSTON | Der Reggae wurde in den Hinterhöfen und kleinen Tonstudios dieser Hafenstadt groß.
+COCKPIT_COUNTRY | Der Regen hat den Kalkstein zu einem Irrgarten aus steilen runden Hügeln und tiefen Senken zerfressen.
+# KIRIBATI
+KIRITIMATI | Die Uhren gehen hier so weit voraus, dass Neujahr früher kommt als fast überall sonst.
+TARAWA | Das Dorfleben dreht sich um die Maneaba, ein großes offenes Versammlungshaus mit Blätterdach.
+# MARSHALLINSELN
+JALUIT | Ein schmaler Ring flacher Inselchen umschließt eine Lagune, die viel größer ist als das Land.
+MAJURO | Seefahrer hielten hier einst die Dünung des Ozeans auf Karten aus Stäbchen und Muscheln fest.
+# MEXIKO
+AGUASCALIENTES | Der Name bedeutet heiße Wasser, und jeden Frühling erobert die Feria de San Marcos die Stadt.
+BAJA | Wie riesige, auf den Kopf gestellte Möhren stehen die Boojum-Bäume in der Wüste.
+BAJA_SUR | Ein vom Meer geformter Felsbogen markiert die Spitze, wo der Golf von Kalifornien auf den Pazifik trifft.
+CAMPECHE | Alte Mauern und Bastionen gegen Piraten umschließen Zeilen pastellfarbener Häuser.
+CHIAPAS | Boote fahren zwischen senkrechten Canyonwänden, während sich am Ufer Krokodile sonnen.
+CHIHUAHUA | Mennonitische Bauern machen hier einen milden hellen Käse, den ganz Mexiko liebt.
+COPPER_CANYON | In diesen tiefen Schluchten leben die Rarámuri, berühmt als Langstreckenläufer.
+COAHUILA | Im Becken von Cuatro Ciénegas leben in klaren Wüstentümpeln Tiere, die es sonst nirgends gibt.
+SALTILLO | Die Weber fertigen die bunt gestreiften Sarapes, die den Namen der Stadt tragen.
+TORREON | Flusswasser hat die Wüste ergrünen lassen, nun gedeihen Baumwolle und viele Milchkuhherden.
+COLIMA | Neben dem rastlos dampfenden Kegel steht ein älterer Gipfel, der manchmal Schnee trägt.
+DURANGO | Trockene Hügel und weiter Himmel machen die Gegend zur beliebten Kulisse für Western.
+GUANAJUATO | Unter der Stadt mit ihren kunterbunt gestapelten Häusern taucht der Verkehr durch alte Tunnel.
+LEON | In den Werkstätten hier wird Leder zu einem großen Teil der Schuhe Mexikos verarbeitet.
+GUERRERO | An den Klippen von La Quebrada springen Taucher genau so ab, dass unten eine Welle heranrollt.
+HIDALGO | Wasser rinnt über hohe Wände aus kantigen Basaltsäulen, entstanden aus erkaltender Lava.
+AGAVE_FIELDS | Blaue Agaven wachsen in Reihen, bis ihr Herz reif ist, um für Tequila geröstet zu werden.
+GUADALAJARA | Mariachis spielen auf, und Brötchen mit Schweinefleisch ertrinken in scharfer Tomatensoße.
+MEXICO_CITY | Die Stadt steht auf einem alten Seebett, und manche alte Kirche ist sichtbar schief.
+TEOTIHUACAN | Riesige Pyramiden säumen eine lange Allee, angelegt viele Jahrhunderte, bevor die Azteken sie sahen.
+TOLUCA | In der hoch gelegenen, kühlen Stadt ist man stolz auf die grüne Chorizo.
+MICHOACAN | Die Fischer auf dem See sind berühmt für ihre weiten Netze in Form von Schmetterlingsflügeln.
+MONARCH_FOREST | Jeden Winter hüllen Monarchfalter aus dem hohen Norden die Tannen in Orange.
+MORELIA | Paläste aus rosa Stein und ein langer Aquädukt auf Bögen säumen die Altstadt.
+CUERNAVACA | Ihr mildes Klima hat ihr den Beinamen Stadt des ewigen Frühlings eingebracht.
+MORELOS | Zerklüftete grüne Felswände überragen Tepoztlán, ganz oben thront ein kleiner Tempel.
+NAYARIT | Wixárika-Künstler drücken winzige bunte Perlen in Wachs, bis leuchtende Muster entstehen.
+MONTERREY | Ein sattelförmiger Berg wacht über die Stadt, in der gebratenes Zicklein als Leckerbissen gilt.
+OAXACA | Mineralquellen haben weiße Steinkaskaden geschaffen, die wie gefrorene Wasserfälle aussehen.
+PUEBLA | Eine gelbe Kirche sitzt auf einem Grashügel, der in Wahrheit eine riesige uralte Pyramide ist.
+QUERETARO | Eine lange Reihe hoher Steinbögen schreitet noch immer quer durch die Stadt.
+CANCUN | Hotels reihen sich auf einem schmalen Sandstreifen, auf der einen Seite Lagune, auf der anderen Meer.
+RIVIERA_MAYA | Auf einer niedrigen Klippe über türkisem Meer steht eine ummauerte Maya-Stadt.
+HUASTECA | Türkise Wasserfälle rauschen durch einen Dschungel, der auch einen surrealen Garten aus Beton verbirgt.
+SAN_LUIS_POTOSI | Prächtige Plätze und Kirchen voller Steinmetzkunst erzählen vom Reichtum nahe gelegener Minen.
+CULIACAN | In der warmen Agrarstadt vereinen sich zwei Flüsse zu einem dritten.
+SINALOA | Hier ziehen sich Tomaten- und Chilifelder hin, und auf Festen schmettert die Blasmusik der Banda.
+SONORA | Riesige Saguaro-Kakteen recken die Arme, und die Weizentortillas sind herrlich groß und dünn.
+TABASCO | Im feuchten Schatten wächst Kakao, wo einst die Olmeken riesige Köpfe aus Stein meißelten.
+TAMAULIPAS | Kleine Atlantik-Bastardschildkröten kriechen an diesen Stränden an Land, um Eier zu legen.
+TLAXCALA | Zum Fest von Huamantla schmücken Teppiche aus buntem Sägemehl und Blumen die Straßen.
+VERACRUZ | Am Abend tanzen Paare auf dem Platz beim Hafen den gemächlichen Danzón.
+MERIDA | In den Häusern hängen Hängematten, die in warmen Nächten ein kühles Bett sind.
+YUCATAN | Wo die Kalksteindecke eingebrochen ist, öffnen sich Cenotes, runde Brunnen voll klarem Wasser.
+MEXICAN_HIGHLANDS | Eine Seilbahn schwebt über eine Stadt aus rosa Stein, die durch Silber reich wurde.
+# MIKRONESIEN
+NAN_MADOL | Vor Pohnpei durchziehen Gezeitenkanäle künstliche Inselchen mit Mauern aus langen Basaltsäulen.
+PALIKIR | Die Hauptstadt liegt unter grünen Gipfeln auf Pohnpei, einer der regenreichsten Inseln weit und breit.
+# NAURU
+NAURU | Der Phosphatabbau hat in der Inselmitte ein Feld aus grauen Kalksteinzacken hinterlassen.
+# NEUSEELAND
+AUCKLAND | Die Stadt zwischen zwei Häfen ist gesprenkelt mit kleinen grünen Vulkankegeln.
+ROTORUA | Aus Parks und Gullys steigt Dampf, und die Luft riecht leicht nach Schwefel.
+MARLBOROUGH | Auf sonnigen Flussebenen wächst Sauvignon Blanc mit frischer, grasiger Note.
+CANTERBURY_PLAINS | Verzweigte Flüsse fächern sich in viele Arme quer durch einen Flickenteppich aus Schafweiden und Äckern.
+MACKENZIE_BASIN | An milchig blauen Seen blühen Lupinen, unter einem Himmel, der für Sterngucker dunkel bleibt.
+TONGARIRO | Die Wanderwege führen über dampfenden Vulkanboden, vorbei an leuchtend smaragdgrünen Seen.
+NORTHLAND | Dutzende grüne Inseln liegen verstreut in einer geschützten Bucht, in der Delfine schwimmen.
+CROWN_RANGE | Scharfe Serpentinen klettern über goldene Tussockhänge zwischen Wanaka und Queenstown.
+FIORDLAND | Starker Regen lässt zahllose Wasserfälle die Wände der von Gletschern gegrabenen Fjorde hinabstürzen.
+TARANAKI | Ein fast perfekter Vulkankegel erhebt sich aus einem Ring saftiger Milchweiden.
+ABEL_TASMAN | Kajaks gleiten an goldenen Stränden und an Granitfelsen vorbei, auf denen Robben ruhen.
+HOBBITON | Die runden Türen in den Grashügeln stammen von den Dreharbeiten zu Fantasyfilmen auf einer Schaffarm.
+WELLINGTON | Durch die Meerenge pfeifen die Böen und machen diese Hauptstadt berühmt für ihren Wind.
+# NICARAGUA
+MANAGUA | Die Hauptstadt breitet sich an einem großen See aus, mit kleinen Kraterlagunen mitten im Häusermeer.
+OMETEPE | Zwei Vulkane, verbunden durch eine flache Landenge, formen diese Insel in einem großen See.
+MOSQUITO_COAST | In den kreolischen Küchen kommen Reis, Fisch und Brot mit kräftiger Kokosmilch auf den Herd.
+MATAGALPA | Auf den kühlen grünen Berghängen rund um die Stadt reift Kaffee im Schatten.
+# PALAU
+NGERULMUD | Fast allein steht ein Kuppelbau als Kapitol zwischen den bewaldeten Hügeln von Babeldaob.
+ROCK_ISLANDS | Die Wellen haben die Dschungelinselchen so unterspült, dass sie wie grüne Pilze aussehen.
+# PANAMA
+PANAMA_CANAL | Schleusen heben die Ozeanriesen zu einem Stausee hinauf und senken sie zum anderen Meer wieder ab.
+PANAMA_CITY | Alte Viertel mit Balkonen blicken über die Bucht auf einen Wald aus Glastürmen.
+SOBERANIA | Vogelfreunde spazieren die alte Pipeline Road entlang, auf der Suche nach Tukanen und Trogonen.
+BOQUETE | An kühlen, nebligen Hängen wächst der begehrte Geisha-Kaffee mit blumigem Aroma.
+GUNA_YALA | Guna-Frauen nähen Molas, leuchtende Bilder aus mehreren Lagen zugeschnittenen Stoffs.
+# PAPUA-NEUGUINEA
+NEW_BRITAIN | Über dem Hafen rauchen Vulkane, und bei Nacht tanzen die Baining durchs Feuer.
+PNG_HIGHLANDS | Süßkartoffelgärten bedecken die Täler, und Gesangsgruppen treten mit Federschmuck und Bemalung auf.
+TROBRIAND | Bemalte Yamshäuser zeigen stolz die Ernte, und Cricket wird mit Tanz und Sprechgesang gespielt.
+PORT_MORESBY | Neben dem modernen Hafen steht das Dorf Hanuabada auf Stelzen über dem Wasser.
+FLY_RIVER | Ein gewaltiger Schlammstrom windet sich durch Sümpfe, wo Stärke aus Sagopalmen Grundnahrung ist.
+SEPIK | An den Ufern ragen große Geisterhäuser auf, in ihre Pfosten sind Krokodile und Ahnen geschnitzt.
+# PARAGUAY
+ALTO_PARANA | Der riesige Itaipú-Staudamm macht aus der Kraft des Paraná Strom für zwei Länder.
+ASUNCION | Im Spätwinter erblühen entlang der Straßen die Lapacho-Bäume in leuchtendem Rosa.
+CHACO | Flaschenbäume sprenkeln die dornige Ebene, wo Mennonitenkolonien Milchwirtschaft betreiben.
+CONCEPCION_PARAGUAY | Rund um den alten Flusshafen am breiten Río Paraguay erstreckt sich Rinderland.
+ITAPUA | Zwischen grünen Feldern stehen die Ruinen der Jesuitenreduktionen aus rotem Sandstein.
+# PERU
+KUELAP | Auf einem nebligen Grat umschließen mächtige Mauern die Rundhäuser, erbaut von den Chachapoya.
+HUASCARAN | Unter eisigen Gipfeln treiben riesige Puyas ihre Blütenschäfte hoch über die Hänge.
+AREQUIPA | Große Teile der Altstadt sind aus Sillar erbaut, einem hellen Vulkangestein.
+COLCA | Aus dieser sehr tiefen Schlucht schrauben sich Andenkondore im Morgenaufwind empor.
+AYACUCHO | Kunsthandwerker füllen bemalte Holzkästchen mit winzigen Figuren aus dem Dorfleben und Heiligen.
+CAJAMARCA | Milchkühe grasen in grünen Hochtälern, und die Stadt ist stolz auf ihren Käse.
+CUSCO | Ohne Mörtel gefügte Inkasteine tragen noch heute die Mauern späterer Häuser.
+RAINBOW_MOUNTAIN | In atemberaubender Höhe ziehen sich rote, goldene und grüne Mineralstreifen über einen Grat.
+SACRED_VALLEY | Inkaterrassen steigen die Hänge hinauf, und in Maras glitzern noch immer die Salzbecken.
+HUACACHINA | Zwischen himmelhohen Sanddünen ruht in einer Senke ein Teich mit einem Kranz aus Palmen.
+NAZCA | Die riesigen Tiere und Linien im steinigen Boden sieht man am besten aus der Luft.
+LA_LIBERTAD | Nahe der Lehmstadt Chan Chan reiten Fischer noch auf schmalen Schilfbooten über die Wellen.
+LIMA | Monatelang hängt grauer Seenebel über der Küste, doch richtigen Regen gibt es so gut wie nie.
+PERUVIAN_AMAZON | Die Großstadt Iquitos ist nur per Schiff oder Flugzeug zu erreichen.
+MANU | Riesenotter jagen im Familienverband auf stillen Seen, die der wandernde Fluss zurückgelassen hat.
+PIURA | Im lichten Trockenwald spenden Algarroba-Bäume den Ziegen Schatten; aus den Schoten kocht man Sirup.
+TITICACA | Die Uros leben auf schwimmenden Inseln, die sie aus Totoraschilf bauen und immer wieder erneuern.
+# ST. KITTS UND NEVIS
+BASSETERRE | Mitten auf einem kleinen Kreisverkehr steht ein grüner Uhrturm aus Gusseisen.
+BRIMSTONE_HILL | Die Mauern einer alten Festung aus schwarzem Vulkangestein krönen einen Hügel über dem Meer.
+# ST. LUCIA
+CASTRIES | Der Markt quillt über von Bananen, Gewürzen und scharfer Chilisoße.
+PITONS | Zwei steile grüne Vulkankegel schießen direkt aus dem Meer empor.
+# ST. VINCENT
+KINGSTOWN | Steinerne Arkaden beschatten die Gehsteige der Hafenstadt, eingezwängt zwischen Hügeln und Meer.
+LA_SOUFRIERE | Ein steiler Pfad führt durch den Regenwald hinauf zum Kraterrand eines aktiven Vulkans.
+# SAMOA
+APIA | Sonntags erfüllen Chöre die Kirchen, und die Familien teilen ein Essen, das auf heißen Steinen gart.
+LALOMANU | Durch die offenen Strandhütten, Fales genannt, weht ungehindert die Meeresbrise.
+O_LE_PUPU_PUE | Der Parkname bedeutet von der Küste bis zum Berggipfel, und genauso weit reicht der Park.
+# SALOMONEN
+HONIARA | Auf dem Zentralmarkt türmen sich Waren der Nachbarinseln neben Betelnüssen und Fisch.
+MAROVO | Waldige Inselchen säumen eine riesige Lagune, wo Schnitzer dunkles Holz mit Perlmutt verzieren.
+# SURINAME
+PARAMARIBO | Zwischen weißen Holzhäusern stehen eine Moschee und eine Synagoge Seite an Seite.
+SURINAME_RIVER | Die Maroons aus den Dörfern befahren diesen Fluss in langen, schmalen Einbäumen.
+NICKERIE | Flache Reisfelder und Kanäle prägen diesen Winkel an der Grenze zu Guyana.
+# TONGA
+NUKUALOFA | Ein weißer hölzerner Königspalast mit rotem Dach blickt aufs Meer hinaus.
+TONGA_BLOWHOLES | Die Dünung presst Meerwasser durch Löcher im Korallensockel und lässt hohe Fontänen aufschießen.
+# TRINIDAD UND TOBAGO
+MARACAS_BAY | Nach dem Baden steht man Schlange für frittierten Hai in fluffigem Brot.
+PORT_OF_SPAIN | Hier wurde die Steelpan geboren, aus alten Ölfässern gehämmert, bis die Töne stimmten.
+# TUVALU
+FUNAFUTI | Freies Land ist knapp, also wird zwischen den Flügen auf der Startbahn gespielt.
+# URUGUAY
+CABO_POLONIO | Keine befestigte Straße führt in das Hüttendorf, wo sich Mähnenrobben am Leuchtturm sonnen.
+MONTEVIDEO | Candombe-Trommler ziehen durch die alten Viertel, die Trommelfelle am Feuer gestimmt.
+PUNTA_DEL_ESTE | An einem der Strände ragen die Finger einer riesigen Handskulptur aus dem Sand.
+CARMELO | Weinberge und stille Flussstrände umgeben ein Städtchen mit einer alten Drehbrücke.
+TACUAREMBO | Zum großen Gauchofest treffen sich hier die Reiter: Pferdekunst, Gesang und Fleisch vom Grill.
+# USA
+ROCKET_CITY | Hier wurde an den Mondraketen mitgebaut, und eine davon steht riesig und aufrecht an der Straße.
+DALTON | Im Zickzack begleitet eine aufgeständerte Ölpipeline die Schotterpiste hinauf Richtung Arktis.
+DENALI | Der große weiße Gipfel steckt oft in Wolken, während unten Grizzlys in der Tundra nach Futter suchen.
+KENAI_FJORDS | Von einem weiten Eisfeld fließen Gletscher bis ins Meer, wo Papageitaucher und Wale fressen.
+DESERT | Rostrote Eisenminerale bemalen die Canyonwände, die unter trockenem Himmel backen und verwittern.
+GRAND_CANYON | Jede Gesteinsschicht in den Wänden ist eine ältere Seite der Erdgeschichte.
+MONUMENT_VALLEY | Rote Tafelberge ragen über das Land der Navajo, wo Familien noch immer Schafe weiden.
+PHOENIX | Manche modernen Kanäle folgen dem Lauf der Gräben, die einst die Hohokam zogen.
+ROUTE_66 | In der alten Bergbaustadt Oatman spazieren wilde Esel die Hauptstraße entlang.
+SEDONA | Türme aus rotem Sandstein ragen neben einem Bach auf, gesäumt von grünen Pappeln und Platanen.
+TUCSON | Riesige Saguaros bevölkern die Hügel, ihre roten Früchte erntet man mit langen Stangen.
+OZARKS | Kalte Quellen sprudeln aus Kalksteinsenken, wo alte Fiedelmelodien noch weitergegeben werden.
+BIG_SUR | Wo die Berge ins Meer abfallen, setzt eine schlanke Betonbogenbrücke über einen Bach.
+COAST | Oft zieht kühler Nebel vom Pazifik heran, während Surfer das letzte Licht nutzen.
+DEATH_VALLEY | Die Salzebenen liegen hier unter dem Meeresspiegel, und die Sommerhitze ist mörderisch.
+FRESNO | Zwischen den Rebzeilen liegen Trauben auf Papier und trocknen in der Sonne zu Rosinen.
+HOLLYWOOD | Die riesigen weißen Buchstaben am Hang warben ursprünglich für ein neues Wohngebiet.
+JOSHUA_TREE | Struppige, verdrehte Yuccas wachsen zwischen Haufen rundlicher Granitblöcke.
+LA_FREEWAY | Bänder aus Freeway-Spuren verbinden eine Stadt, die von den Bergen bis ans Meer reicht.
+NAPA | Morgennebel kühlt die Reben, bevor warme Nachmittage die Trauben süß werden lassen.
+REDWOODS | Der Küstennebel tränkt einige der höchsten Bäume der Erde.
+SACRAMENTO | Einst drängten sich am Fluss die Goldsucher, noch heute säumen Holzstege die alten Straßen.
+SAN_DIEGO | Verzierte Türme im spanischen Stil und Gärten füllen einen riesigen Park nahe der Innenstadt.
+SAN_FRANCISCO | Ein umlaufendes Seil unter der Straße zieht die Cable Cars die steilen Hügel hinauf.
+SEQUOIA | Dicke, schwammige Rinde schützt die Baumriesen vor Feuer, und das Feuer hilft ihren Samen beim Keimen.
+STOCKTON | Hochseeschiffe fahren durchs Flussdelta weit ins Land bis zu diesem Agrarhafen.
+YOSEMITE | Gletscher haben das Tal ausgehobelt und senkrechte Granitwände und springende Wasserfälle hinterlassen.
+DENVER | Die Stadt liegt eine Meile über dem Meer, im Westen reihen sich die Rocky Mountains auf.
+MILLION_DOLLAR | Hoch über alten Minenschluchten klammert sich die Straße fast ohne Leitplanke an die Felsen.
+PIKES_PEAK | Eine Zahnradbahn klettert zum Gipfel, dessen Aussicht zu einem berühmten Lied anregte.
+HARTFORD | Mark Twain schrieb hier berühmte Bücher, als er in einem verzierten Backsteinhaus wohnte.
+MYSTIC | Ein hölzerner Walfänger liegt neben einem nachgebauten Seefahrerdorf vor Anker.
+DELAWARE_COAST | Flache Sandstrände und Uferpromenaden aus Holzplanken füllen sich mit Sommergästen.
+WASHINGTON_DC | Eine Höhenbegrenzung für Gebäude sorgt dafür, dass die weißen Monumente sichtbar bleiben.
+CAPE_CORAL | Hunderte Meilen Kanäle erlauben es vielen Bewohnern, ein Boot hinterm Haus zu haben.
+EVERGLADES | Der Sumpf ist eigentlich ein sehr träger, flacher Fluss, der durch Schneidegras strömt.
+FLORIDA_KEYS | Lange Brücken springen über klares grünes Wasser von einer Koralleninsel zur nächsten.
+JACKSONVILLE | Viele Brücken queren den breiten, trägen St. Johns River, der nordwärts zum Meer fließt.
+MIAMI | Art-déco-Fassaden in Pastell und knallbunte Rettungstürme säumen den Strand.
+ORLANDO | Die Stadt ist mit Seen gesprenkelt, viele davon entstanden als Einbruchtrichter im Kalkstein.
+PALM_BAY | Seekühe gleiten durch die warmen Wasserwege, die zur Indian River Lagoon führen.
+SPACE_COAST | Raketen starten neben Sümpfen, in denen Alligatoren und Reiher ihrem Alltag nachgehen.
+TAMPA | In Ybor City werden Zigarren noch von Hand gerollt, und Hähne streunen durch die Backsteinstraßen.
+ATLANTA | Ein dichtes Blätterdach breitet sich zwischen Hochhäusern und Wohnvierteln aus.
+SAVANNAH | Louisianamoos hängt von Virginia-Eichen rund um eine Kette schattiger Plätze.
+HANA | Schmale einspurige Brücken und Wasserfälle gliedern eine Straße mit endlosen Kurven.
+HAWAII_VOLCANOES | Lava vom Kilauea hat am Rand des Meeres neues schwarzes Land geschaffen.
+NORTH_SHORE | Winterdünung aus dem fernen Nordpazifik türmt riesige Wellen für die Surfer auf.
+VOLCANO | Farne und junge Ohia-Bäume gehören zu den ersten Pflanzen, die auf frischer Lava Fuß fassen.
+SAWTOOTH | Zackige Granitgipfel spiegeln sich in kalten Seen, in die noch Lachse zum Laichen hinaufziehen.
+CHICAGO | Um ihr Trinkwasser zu schützen, ließen Ingenieure den Fluss der Stadt rückwärts fließen.
+INDIANAPOLIS | Auf der berühmten ovalen Rennstrecke blieb an der Ziellinie ein Streifen des alten Ziegelpflasters.
+PARKE_COUNTY | Auf stillen Straßen geht es durch rote, überdachte Holzbrücken über die Bäche.
+CORN_BELT | Fruchtbarer Prärieboden, von Gletschern und Wind hinterlassen, trägt Mais bis zum Horizont.
+WHEAT | Goldene Felder wogen im Wind, und zur Ernte rücken die Mähdrescher im Verband an.
+BLUEGRASS | Vollblutfohlen grasen hinter langen Holzzäunen auf kalkreichen Weiden.
+LOUISVILLE | Jeden Mai füllen schicke Hüte und Minzdrinks die Tribünen eines berühmten Pferderennens.
+BAYOU | Sumpfzypressen stehen knietief im stillen Wasser, während Cajun-Köche Flusskrebse kochen.
+FRENCH_QUARTER | Blaskapellen führen tanzende Second-Line-Umzüge an Balkonen aus Eisenfiligran vorbei.
+NEW_ORLEANS | Eine Brücke führt so weit über den See, dass das Ufer außer Sicht gerät.
+ACADIA | Vom Gipfel des Cadillac Mountain sehen Frühaufsteher die Sonne aus dem Ozean steigen.
+MAINE_COAST | Vor felsigen Buchten und Leuchttürmen markieren bemalte Bojen die Hummerfallen.
+CHESAPEAKE | Blaukrabben aus der Bucht werden mit Würzmischung gedämpft und mit Holzhämmern geknackt.
+BOSTON | Eine rote Linie im Pflaster führt zu Fuß vorbei an alten Versammlungshäusern und Friedhöfen.
+CAPE_COD | Im Herbst flutet man die Cranberry-Felder, und die Beeren treiben als purpurne Teppiche obenauf.
+DETROIT | Fließbänder für Autos und Soulmusik haben diese Stadt am Fluss berühmt gemacht.
+MACKINAC | Eine lange Hängebrücke quert die Meerenge, und nahebei kommt eine Insel ganz ohne Autos aus.
+MINNEAPOLIS | Geschlossene Fußgängerbrücken verbinden die Gebäude der City, so entkommt man der Winterkälte.
+NORTH_WOODS | Eistaucher rufen über Seen, die das Eis zurückließ, gesäumt von Birken und Kiefern.
+MS_DELTA | Zwischen Baumwollfeldern auf flachem, dunklem Schwemmland wuchs der Blues heran.
+KANSAS_CITY | Langsam geräuchertes Barbecue mit dicker süßer Soße ist hier eine echte Leidenschaft.
+ST_LOUIS | Ein glänzender Bogen aus Stahl schwingt sich hoch über das Ufer des Mississippi.
+GOING_TO_THE_SUN | Die Straße ist in die Felswände gehauen und muss jeden Sommer aus tiefem Schnee gefräst werden.
+PLATTE_RIVER | Die Trecks nach Westen hielten Ausschau nach dieser schmalen Spitze aus Ton und Sandstein.
+BLACK_CANYON | Eine gewaltige gewölbte Betonmauer staut den Colorado zu einem Wüstensee.
+LAS_VEGAS | Ausgediente Neonschilder ruhen in einem Freilichtmuseum, nur einen Katzensprung vom Strip entfernt.
+WHITE_MOUNTAINS | Der Mount Washington ist berüchtigt für Stürme von unglaublicher Wucht.
+JERSEY_SHORE | An der Strandpromenade gibt es Saltwater-Taffy gleich neben den Karussells.
+SUBURB | Glänzende Diner am Straßenrand mit endlosen Speisekarten sind eine Institution in New Jersey.
+SANTA_FE | An den erdfarbenen Lehmwänden hängen Schnüre mit roten Chilis zum Trocknen.
+WHITE_SANDS | Die Dünen bestehen aus Gips, deshalb bleibt der Sand unter nackten Füßen erstaunlich kühl.
+NEW_YORK | Auf den Dächern überall in der Stadt hocken noch immer hölzerne Wassertanks.
+CHARLOTTE | Rund um die Bankenstadt bauen viele Stockcar-Teams in ihren Werkstätten die Rennwagen.
+GREENSBORO | Die Textilfabriken der Stadt stellten einst Denim meilenweise her.
+OUTER_BANKS | Wildpferde streifen über schmale Düneninseln, bewacht von gestreiften Leuchttürmen.
+RALEIGH | So viele Schattenbäume säumen die Straßen, dass sie Stadt der Eichen genannt wird.
+TAIL_OF_THE_DRAGON | Kurve folgt auf Kurve durch den Wald und lockt Biker von weit her an.
+ENCHANTED_HIGHWAY | Riesige Gänse, Heuschrecken und Fische aus Altmetall stehen als Skulpturen am Straßenrand.
+AMISH_COUNTRY | Pferdekutschen teilen sich die Sträßchen mit den Autos, und Quilts werden von Hand genäht.
+CINCINNATI | Das Chili wird hier mit Zimt gewürzt und über Spaghetti geschöpft.
+CLEVELAND | Am Eriesee beherbergt eine Glaspyramide ein Museum des Rock 'n' Roll.
+COLUMBUS | Backsteinhäuschen und Ziegelpflaster prägen das alte Viertel German Village.
+OKLAHOMA_CITY | Am Kapitol steht ein alter Bohrturm; von dort wurde schräg unter das Gebäude gebohrt.
+OKLAHOMA_PLAINS | Eisenoxid färbt die Erde unter Weizenfeldern und Rinderweiden ziegelrot.
+CRATER_LAKE | Tiefblaues Wasser füllt den Kessel, der beim Einsturz eines Vulkans entstand.
+OREGON_COAST | Felsnadeln ragen aus der Brandung, und die Strände stehen allen offen.
+PORTLAND | Viele Brücken überspannen den Fluss, und auf freien Grundstücken scharen sich Food-Trucks.
+HARRISBURG | Eine grün gekachelte Kuppel krönt das Kapitol am breiten, seichten Susquehanna.
+PHILADELPHIA | Riesige Wandgemälde bedecken in vielen Vierteln die Seiten der Häuser.
+PITTSBURGH | Gelbe Brücken queren die Flüsse, und alte Standseilbahnen ziehen Fahrgäste die Steilhänge hinauf.
+SAN_JUAN | Nach Einbruch der Dunkelheit rufen winzige Coquí-Frösche in den Gärten ihren eigenen Namen.
+NEWPORT | Prunkvolle Sommervillen säumen einen Klippenpfad hoch über dem Atlantik.
+CHARLESTON | Gullah-Flechterinnen wickeln duftendes Süßgras zu Körben, ein Handwerk mit afrikanischen Wurzeln.
+GREENVILLE | Mitten in der Innenstadt schwebt eine geschwungene Fußgängerbrücke neben Wasserfällen.
+BADLANDS | Weiche gestreifte Hügel verwittern rasch und geben Fossilien längst ausgestorbener Tiere frei.
+MOUNT_RUSHMORE | Dunkle Kiefernwälder bedecken die Granitberge, die den Lakota heilig sind.
+MEMPHIS | Aus der Beale Street schallt der Blues, und Schweinerippchen reibt man mit trockenen Gewürzen ein.
+NASHVILLE | In kleinen Clubs testen Songwriter neue Lieder, und das Publikum lauscht mucksmäuschenstill.
+SMOKY_MOUNTAINS | Feuchte und Ausdünstungen des dichten Waldes hüllen die Bergrücken in zartblauen Dunst.
+AUSTIN | An Sommerabenden strömen unter einer Brücke mitten in der Stadt Wolken von Fledermäusen hervor.
+BIG_BEND | Der Rio Grande schwingt sich durch tiefe Canyons rund um Berge in der Wüste.
+DALLAS | Longhorn-Rinder aus Bronze ziehen beim Viehtrieb quer über einen Platz in der Innenstadt.
+EL_PASO | Berge zerschneiden die Stadt, die sich ihr Flusstal mit Ciudad Juárez teilt.
+HILL_COUNTRY | Jeden Frühling legen blaue Lupinen Teppiche an die Straßenränder zwischen den Kalkhügeln.
+HOUSTON | Astronauten im Orbit sprechen mit einem Kontrollzentrum im Süden dieser Stadt.
+MCALLEN | Hier wächst rubinrote Grapefruit, und Vogelfreunde kommen wegen der tropischen Arten.
+SAN_ANTONIO | Eine Etage unter den belebten Straßen folgt ein schattiger Spazierweg dem Fluss.
+WEST_TEXAS | Nickende Ölpumpen und kreisende Windräder teilen sich den flachen Horizont.
+ARCHES | Wind, Frost und Wasser haben aus dünnen Sandsteinrippen steinerne Fenster geschliffen.
+BONNEVILLE | Ein uralter See hinterließ diese harte weiße Kruste, auf der man Tempo-Rekorde jagt.
+BRYCE_CANYON | Nacht für Nacht sprengt der Frost den Fels und formt Scharen orangeroter Spitzen.
+CANYONLANDS | Zwei große Flüsse haben das Plateau in ein Labyrinth aus Tafelbergen und Schluchten zerschnitten.
+MESA_SUNSET | Tafelberge bleiben stehen, wo eine harte Deckschicht das weichere Gestein darunter schützt.
+SALT_LAKE_CITY | Die Hausnummern zählen vom Temple Square nach außen, in einem sehr weiten Straßenraster.
+ZION | Man watet den Fluss hinauf zwischen Sandsteinwänden, die den Himmel zu einem Streifen verengen.
+AUTUMN | Wenn es im Spätwinter taut, wird der Saft der Zuckerahorne zu Sirup eingekocht.
+BLUE_RIDGE | Der Parkway folgt dem Bergkamm, vorbei an Spaltholzzäunen und alten Mühlen.
+RICHMOND | In Sichtweite der Hochhäuser stürzen sich Kajakfahrer in die Stromschnellen des James River.
+VIRGINIA_BEACH | Auf der Promenade grüßt eine mächtige Neptunstatue aus Bronze die Spaziergänger.
+CASCADES | Eine Kette verschneiter Vulkane erhebt sich über dunklem Nadelwald.
+OLYMPIC | Moos behängt die Oregon-Ahorne in einem der seltenen gemäßigten Regenwälder Nordamerikas.
+SEATTLE | Fähren queren den Puget Sound, und auf dem Markt werfen sich die Fischhändler Lachse zu.
+NEW_RIVER_GORGE | Eine lange stählerne Bogenbrücke schwingt sich über einen Fluss, den Wildwasserfahrer lieben.
+DAIRYLAND | Rote Scheunen und schwarzbunte Kühe liefern Käsebruch, der frisch zwischen den Zähnen quietscht.
+MILWAUKEE | Deutsche Brauer haben die Stadt am See geprägt, und freitags gibt es gern gebackenen Fisch.
+BEAR_LODGE | Ein Turm aus zerklüfteten Felssäulen, vielen Stämmen heilig, ragt über der Prärie auf.
+TETONS | Spitze Gipfel schießen ohne jedes Vorgebirge direkt aus dem Talboden empor.
+YELLOWSTONE | Ein gewaltiger verborgener Vulkan heizt Geysire, heiße Quellen und blubbernde Schlammtöpfe.
+# VANUATU
+PORT_VILA | Die ganze Woche herrscht auf dem Markt Betrieb, zwischen Bergen von Yams, Taro und Kava.
+YASUR | Am Kraterrand sieht man zu, wie glühendes Gestein in den Abendhimmel schießt.
+# VENEZUELA
+MARACAY | Eine kurvige Straße führt von der Stadt über Berge voller Nebelwald hinab ans Meer.
+LOS_LLANOS | Auf den überfluteten Grasebenen wimmelt es von Wasserschweinen, Kaimanen und Scharlachsichlern.
+ANGEL_FALLS | Das Wasser fällt so tief, dass viel davon zu Nebel zerstäubt, bevor es unten ankommt.
+GRAN_SABANA | Tafelberge ragen über einer Grassteppe auf, in der ein Bach über roten Jaspis fließt.
+VALENCIA_VENEZUELA | In den nahen Hügeln stehen Steinreihen und Felsen, in die vor langer Zeit Figuren geritzt wurden.
+CARACAS | Eine steile grüne Bergwand trennt die Stadt vom Karibischen Meer.
+FALCON | Am Rand einer alten Kolonialstadt formen die Passatwinde die hohen Sanddünen immer wieder neu.
+BARQUISIMETO | Der Pavillon in Form einer Riesenblume, einst auf der Expo in Hannover zu sehen, steht heute hier.
+VENEZUELAN_ANDES | Eine sehr lange Seilbahn führt von Mérida hinauf in die kalten Höhen der Gipfel.
+PARIA | Wo die Regenwaldberge zum Meer abfallen, wächst Kakao in schattigen Hainen.
+MARACAIBO | In sehr vielen Nächten des Jahres zucken Blitze über dem See.

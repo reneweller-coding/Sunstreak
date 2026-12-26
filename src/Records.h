@@ -69,6 +69,8 @@ struct Records
     int64_t             m_dailyBest = 0;   ///< its best score
     int                 m_dailyDays = 0;   ///< days with a daily challenge driven
     std::vector<double> m_rallyBest;       ///< the best time per rally in seconds (0: not finished)
+    std::vector<std::pair<std::string, double>>
+        m_planned;   ///< the last planned journeys (code, best time; 0: not finished), newest first
     std::vector<std::string> m_journey;    ///< the travel journal: the world tour's places in the order driven (IDs)
     std::string              m_tourAt;     ///< where the endless world tour stopped (an ID; empty: never driven)
     std::vector<std::string> m_album;      ///< the landmarks photographed, in the order they were (names)
@@ -101,6 +103,13 @@ struct Records
     std::vector<std::string> m_stickers;   ///< the countries whose stickers are on the car, oldest first
     std::vector<std::string> m_souvenirs;  ///< the countries whose souvenirs are on the shelf, in the order received
     std::string              m_dirt;       ///< the dirt the travelling car carries (soilText(); empty: none)
+    std::string              m_leagueCars;    ///< the league season in cars (LeagueSeason::text(); empty: none yet)
+    std::string              m_leagueBikes;   ///< and on motorcycles
+    std::vector<std::string> m_trophies;      ///< seasons finished: "class:division:place:year" (class C or M)
+    std::vector<std::string> m_leagueWins;    ///< the divisions (0..2) a league race has been won in
+    int                      m_careerJobs = 0;       ///< deliveries made in the courier career (the most of any)
+    int                      m_careerRank = 0;       ///< the highest rank reached there
+    int                      m_careerSpecials = 0;   ///< special contracts done there
 
     /**
      * @brief Reads the records file.

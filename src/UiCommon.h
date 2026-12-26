@@ -6,6 +6,7 @@
 #pragma once
 
 #include "Biome.h"
+#include "Lang.h"
 #include "Rng.h"
 #include "Track.h"
 #include "VectorFont.h"
@@ -43,16 +44,16 @@ inline void setColourBlind( bool on )
 }
 
 /**
- * @brief printf into a std::string.
- * @param[in] f  the format
+ * @brief printf into a std::string, the format in the screen's language (Lang.h).
+ * @param[in] f  the format, in English
  * @return the text
  */
 inline std::string format( const char *f, ... )
 {
-    char    buf[256];
+    char    buf[384];
     va_list args;
     va_start( args, f );
-    std::vsnprintf( buf, sizeof( buf ), f, args );
+    std::vsnprintf( buf, sizeof( buf ), lang::trFormat( f ), args );
     va_end( args );
     return buf;
 }

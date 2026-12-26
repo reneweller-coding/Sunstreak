@@ -152,6 +152,8 @@ struct TrafficCar
     float   m_length = 4;       ///< metres
     float   m_width = 1.8f;     ///< metres
     bool    m_passed = false;   ///< the player is ahead of it
+    bool    m_passed2 = false;  ///< the second player is ahead of it (two players)
+    bool    m_known2 = false;   ///< m_passed2 has been set
     bool    m_braking = false;  ///< slowing hard (its brake lights)
     int8_t  m_signal = 0;       ///< indicating: -1 to the left, 1 to the right, 0 not
     float   m_signalWait = 0;   ///< seconds it still indicates before it moves over
@@ -346,8 +348,11 @@ public:
      * @param[in,out] player  the player's car (pushed on contact)
      * @param[in]     models  vehicle sizes
      * @param[out]    ev      what happened (accumulated)
+     * @param[in,out] second   the second player's car (two players), or nullptr
+     * @param[in,out] secondEv what happened to it
      */
-    void update( float dt, const Track &track, PlayerCar &player, const Models &models, TrafficEvents &ev );
+    void update( float dt, const Track &track, PlayerCar &player, const Models &models, TrafficEvents &ev,
+                 PlayerCar *second = nullptr, TrafficEvents *secondEv = nullptr );
 
     /**
      * @brief The player flashes the headlights: slower vehicles ahead in the player's lane make way to the slow side
@@ -542,8 +547,9 @@ private:
      * @param[in] dt      the step
      * @param[in] track   the road
      * @param[in] player  the player's car
+     * @param[in] second  the second player's car, or nullptr
      */
-    void ridersStep( float dt, const Track &track, const PlayerCar &player );
+    void ridersStep( float dt, const Track &track, const PlayerCar &player, const PlayerCar *second = nullptr );
 
     /**
      * @brief Notes a collision for what one sees, and lets pieces fly off a hard one.

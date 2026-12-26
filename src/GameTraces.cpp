@@ -128,7 +128,7 @@ void Game::giveSouvenir( const char *country, uint64_t chance, bool sure )
 {
     if ( !country || ( !sure && !m_records.m_souvenirs.empty() && hash64( chance ) % 2 != 0 ) ) return;
     if ( !addSouvenir( m_records.m_souvenirs, country ) ) return;
-    popup( "A SOUVENIR", std::string( "FROM " ) + souvenirCountry( country ) + ": ON THE SHELF IN THE PASSPORT", Gold,
+    popup( "A SOUVENIR", format( "FROM %s: ON THE SHELF IN THE PASSPORT", lang::text( souvenirCountry( country ) ).c_str() ), Gold,
            0.8f, 3.2f, true );
 }
 
