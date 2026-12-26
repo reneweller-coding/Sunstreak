@@ -798,6 +798,8 @@ struct Environment
     float m_planetAzimuth;       ///< its direction (degrees)
     Color m_planetColor;         ///< its colour
     float m_dust;                ///< 0..1 blowing sand (a sandstorm)
+    float m_halo = 0.0f;         ///< 0..1 a ring round the low sun with a sun dog either side
+    float m_drift = 0.0f;        ///< 0..1 snow driven low across the ground
     float m_underwater = 0.0f;   ///< 0..1 in a glass tunnel on the sea floor (light shafts, bubbles)
     float m_leaves = 0.0f;       ///< 0..1 autumn leaves falling
     float m_petals = 0.0f;       ///< 0..1 blossom petals drifting

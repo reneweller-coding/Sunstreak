@@ -613,6 +613,7 @@ uniform float time;
 uniform float flash;
 uniform float horizonDrop;
 uniform float aurora;
+uniform float halo;
 uniform float rainbow;
 uniform float eclipse;
 uniform vec3 planetDir;
@@ -767,6 +768,16 @@ void main()
     }
     vec3 sunCol = sunColor * mix(vec3(1.0), mix(vec3(1.4, 0.35, 0.8), vec3(1.1, 1.25, 0.35), clamp(v * 0.5 + 0.5, 0.0, 1.0)), sunStripes);
     float glow = pow(max(sd, 0.0), 900.0) * 1.5 + pow(max(sd, 0.0), 60.0) * 0.35 + pow(max(sd, 0.0), 6.0) * 0.12;
+
+    // Ice crystals in the air: a ring 22 degrees round the low sun, and a sun dog at its height on either side.
+    if (halo > 0.0 && dir.y > -0.01)
+    {
+        float deg = degrees(ang);
+        float ring = exp(-pow((deg - 22.0) / 0.8, 2.0));
+        float dog = exp(-pow((deg - 23.0) / 1.7, 2.0)) * exp(-pow(degrees(el - sunEl) / 1.7, 2.0));
+        col = mix(col, vec3(1.0, 0.97, 0.93), ring * 0.28 * halo);
+        col += mix(vec3(1.0, 0.62, 0.3), vec3(0.7, 0.85, 1.0), smoothstep(21.5, 25.0, deg)) * dog * 0.8 * halo;
+    }
 
     // Moist and dusty air glows widely round the sun.
     glow += airGlow * (0.3 * pow(max(sd, 0.0), 14.0) + 0.07 * pow(max(sd, 0.0), 3.0));

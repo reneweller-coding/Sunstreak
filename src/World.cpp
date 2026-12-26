@@ -2508,8 +2508,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 wear > 0.0f && hashFloat( seed * 23 + k, static_cast<uint64_t>( j / 4 ) ) < 0.45f * wear;
             const bool lineGone = wear > 0.45f && !cols[k].m_middle &&
                                   hashFloat( seed * 29 + k, static_cast<uint64_t>( j / 3 ) ) < 1.2f * ( wear - 0.45f );
-            if ( ( cols[k].m_kind == StripE::LINE && !lineGone ) ||
-                 ( cols[k].m_kind == StripE::DASH && dashOn && !dashGone ) )
+            if ( !here.m_piste && ( ( cols[k].m_kind == StripE::LINE && !lineGone ) ||
+                                    ( cols[k].m_kind == StripE::DASH && dashOn && !dashGone ) ) )
             {
                 base = cols[k].m_kind == StripE::LINE ? cols[k].m_col : cols[k].m_middle ? centre : dash;
                 glow = sf.m_lineGlow * 0.45f;

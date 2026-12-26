@@ -274,6 +274,8 @@ enum class WeatherE
     SNOW,        ///< a snow shower
     SANDSTORM,   ///< blowing sand
     MONSOON,     ///< a monsoon downpour: flooded stretches of road
+    WHITEOUT,    ///< over a piste: land and sky one pale grey, only the flags lead on
+    KATABATIC,   ///< over a piste: the cold wind off the ice, streamers of snow and a push sideways
 };
 
 /** @brief A message in the middle of the screen. */
@@ -1291,8 +1293,11 @@ private:
     /** @brief After a ferry or a car train: the second car beside the first. */
     void twoLanding();
 
-    /** @brief The weather on the second car's road. */
-    void twoWeather();
+    /**
+     * @brief The weather on the second car's road.
+     * @param[in] dt  the frame's time
+     */
+    void twoWeather( float dt );
 
     /**
      * @brief Whether the window is split now.

@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Season.h"
+#include "Climate.h"
 #include "Game.h"
 #include "Seat.h"
 
@@ -3819,6 +3820,12 @@ void Game::drawHud()
                                 static_cast<int>( std::lround( m_car.m_y * ( feet ? 3.28084 : 1.0 ) / 10.0 ) * 10 ),
                                 feet ? "FT" : "M" );
         }
+        // Over the ice, the air's temperature of the month (data/climate.txt).
+        if ( ground.m_piste )
+            if ( const PlaceClimate *air = placeClimate( biome ) )
+                distance +=
+                           format( "   %d C", static_cast<int>( std::lround(
+                                                  climateTemperature( *air, seasonClock().dateAt( m_car.m_s ) ) ) ) );
         txt( distance, 28.0f * u, row( 74.0f ), 15.0f * u, Ink );
         std::string stageLine = format( "STAGE %d  %s", m_track->stageAt( m_car.m_s ) + 1, placeName( biome ).c_str() );
         if ( m_settings.m_timeOfDay == 1 && m_hour >= 0.0f )
