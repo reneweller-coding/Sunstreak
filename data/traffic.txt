@@ -388,3 +388,6 @@ mix place:GARDEN_ROUTE | - | - | two 3 adventure:60 tourer:40
 mix place:PAMIR_HIGHWAY | - | - | two 4 moto:40 adventure:40 enduro:20
 mix place:KARAKORAM | - | - | two 12 moto:75 adventure:18 enduro:7
 mix place:LADAKH,MANALI | - | - | two 10 moto:70 adventure:30
+# --- Legends sea
+# On the ice no lorries and nothing on two wheels.
+mix place:HIIUMAA_ICE_ROAD | - | - | trucks 0 | two 0

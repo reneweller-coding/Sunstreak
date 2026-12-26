@@ -1,0 +1,3 @@
+# The travel guide: the legendary roads of the sea (PLACE | SENTENCE, see data/README.txt).
+PASSAGE_DU_GOIS | This causeway to the island of Noirmoutier lies under the sea at high tide; masts offer refuge to the late.
+HIIUMAA_ICE_ROAD | In hard winters a road is opened over the frozen Baltic: no seat belts, and never between 25 and 40 km/h.

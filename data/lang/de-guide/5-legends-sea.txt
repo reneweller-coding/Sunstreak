@@ -1,0 +1,3 @@
+# Der Reiseführer: die legendären Straßen am Meer (PLACE_ID | SATZ, siehe data/README.txt).
+PASSAGE_DU_GOIS | Bei Flut liegt dieser Damm nach Noirmoutier unter dem Meer; wer zu spät ist, rettet sich auf einen Mast.
+HIIUMAA_ICE_ROAD | In harten Wintern führt eine Straße über die gefrorene Ostsee: ohne Gurt und nie zwischen 25 und 40 km/h.

@@ -4035,7 +4035,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
             }
             // The poles of the overhead lines beside the country road (data/roadside.txt), every 60 m on the right.
-            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && side > 0 && !tunnel && !bridge && !forkClear &&
+            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && !rule.m_ice && !rule.m_tide && side > 0 && !tunnel && !bridge && !forkClear &&
                  j % std::max( 2L, static_cast<long>( 60.0f / SegmentLength + 0.5f ) ) == 0 )
             {
                 const float l = A.m_hw + RumbleWidth + 5.5f;
@@ -4044,7 +4044,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
             // The wires between the poles: from the insulators of this segment's end to the next one's, sagging between
             // two poles; a pair more on the pole where the data says the line carries six conductors or more.
-            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && side > 0 && !tunnel && !bridge && !forkClear )
+            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && !rule.m_ice && !rule.m_tide && side > 0 && !tunnel && !bridge && !forkClear )
             {
                 const long  span = std::max( 2L, static_cast<long>( 60.0f / SegmentLength + 0.5f ) );
                 const float u0 = static_cast<float>( j % span ) / static_cast<float>( span ),
@@ -5891,7 +5891,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // a town, on a village's plots, under snow; at fresh water and at ponds their own plants.
             {
                 VergeSpot &vs = vergeSpots[static_cast<size_t>( ( j - i0 ) * 2 + ( side > 0.0f ? 1 : 0 ) )];
-                const bool common = rule.m_country && !rule.m_underwater && !tunnel && !bridge && !viaduct && !hasRunway &&
+                const bool common = rule.m_country && !rule.m_underwater && !rule.m_ice && !rule.m_tide && !tunnel && !bridge && !viaduct && !hasRunway &&
                                     !forkLand && seg.m_gallery == 0 && reachHere <= 0.0f;
                 vs.m_land = common && !wet && !railed && !street && !built && A.m_season.m_winter < 0.4f &&
                             landRow( j ).m_snowCover < 0.3f && !floraWhiteGround( rule );

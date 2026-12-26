@@ -4414,7 +4414,9 @@ void Game::emitParticles( float dt )
     if ( ( m_car.m_habit.m_inFord || m_car.m_inTide ) && m_car.m_speed > 4.0f )
     {
         // Through a ford, or the tide over a causeway: a fountain thrown out to both sides.
-        for ( int i = emitCount( std::min( 60.0f, m_car.m_speed ) * 2.6f, dt, r ); i > 0; --i )
+        // (The tide's lasts, so it is thinner and lower: the lanes stay to be seen.)
+        const bool sea = !m_car.m_habit.m_inFord;
+        for ( int i = emitCount( std::min( 60.0f, m_car.m_speed ) * ( sea ? 1.1f : 2.6f ), dt, r ); i > 0; --i )
         {
             const float side = i % 2 ? 1.0f : -1.0f;
             Particle    p;
@@ -4422,10 +4424,10 @@ void Game::emitParticles( float dt )
             p.m_vel = Vector3Add( Vector3Scale( carVel, 0.6f ),
                                   Vector3Add( Vector3Scale( m_track->frameAt( m_car.m_s ).m_right, side * r.range( 3.0f, 8.0f ) ),
                                               Vector3{ 0.0f, r.range( 1.5f, 4.5f ), 0.0f } ) );
-            p.m_maxLife = r.range( 0.4f, 0.75f );
+            p.m_maxLife = sea ? r.range( 0.25f, 0.45f ) : r.range( 0.4f, 0.75f );
             p.m_size = 0.3f;
-            p.m_grow = 2.4f;
-            p.m_color = Color{ 208, 220, 226, 110 };
+            p.m_grow = sea ? 1.2f : 2.4f;
+            p.m_color = Color{ 208, 220, 226, static_cast<unsigned char>( sea ? 75 : 110 ) };
             p.m_drag = 1.5f;
             m_particles.emit( p );
         }

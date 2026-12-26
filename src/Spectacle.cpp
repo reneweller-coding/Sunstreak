@@ -80,7 +80,7 @@ bool stageSpectacle( const Track &track, int stage, SkyE &kind, double &at )
     if ( stage < 0 ) return false;
     const BiomeE    biome = track.stageBiome( stage );
     const BiomeDef &place = biomeDef( biome );
-    if ( place.m_underwater || place.m_crossing != CrossingE::NONE ) return false;
+    if ( place.m_underwater || place.m_ice || place.m_tide || place.m_crossing != CrossingE::NONE ) return false;
     for ( const SkyRule &r : skyRules() )
     {
         if ( !skyAt( r, biome ) ) continue;

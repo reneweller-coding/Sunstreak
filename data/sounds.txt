@@ -691,3 +691,5 @@ seagulls       | place:CARDIFF, place:BELFAST, place:NUUK, place:PAPEETE | town 
 ship_horn      | place:BELFAST, place:NUUK, place:PAPEETE | town | any | 0.08 | 0.45 | 900
 church_bells   | place:NUUK | town | dawn,day,dusk | 0.15 | 0.70 | 500
 market         | place:BELFAST, place:PAPEETE | town | day,dusk | 0.25 | 0.45 | 200
+# --- Legends sea
+seagulls       | place:PASSAGE_DU_GOIS | any | dawn,day,dusk | 0.90 | 0.50 | 300

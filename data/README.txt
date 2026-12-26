@@ -134,3 +134,13 @@ LANGUAGES (data/lang)
 ---------------------
 CODE.txt (ENGLISH | TRANSLATION), CODE-places.txt (PLACE_ID | NAME) and CODE-guide/*.txt (the travel guide). Their
 rules and the glossary: data/lang/README.txt. These files are UTF-8.
+
+ROADS OF THEIR OWN (words of a place block in data/places)
+
+tide                 The stage is a causeway over tidal flats. The sea rises while it is driven (not against the clock:
+                     in rallies, championships and daily challenges it follows the distance or stays low). Once over the
+                     road there is spray and drag, never damage. Testing: SUNSTREAK_TIDE=1.2 holds the clock at that
+                     share of the time a normal drive needs.
+ice                  The road is ice on a frozen sea: winter all year, less grip than snow, the water stands still
+                     with snow drifts and cracks. Winter tyres count as on snow.
+bendtunnels N|ALL    On a serpentine place N hairpins (or all) lie in tunnels inside the rock.

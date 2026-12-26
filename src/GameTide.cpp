@@ -77,7 +77,7 @@ void Game::tideHud()
     const int sec = static_cast<int>( std::ceil( m_tide.m_left ) );
     const std::string line = m_tide.m_over ? std::string( "THE TIDE IS OVER THE ROAD" )
                                            : format( "TIDE OVER THE ROAD IN %d:%02d", sec / 60, sec % 60 );
-    drawTextFx( line, static_cast<float>( GetScreenWidth() ) * 0.5f, 104.0f * unit(), 17.0f * unit(),
+    drawTextFx( line, static_cast<float>( GetScreenWidth() ) * 0.5f, static_cast<float>( GetScreenHeight() ) - 44.0f * unit(), 17.0f * unit(),
                 m_tide.m_over || sec < 30 ? Cyan : Ink, AlignE::CENTER, 0.3f );
 }
 
