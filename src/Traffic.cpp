@@ -14,6 +14,7 @@
 #include "RoadHabits.h"
 
 #include <algorithm>
+#include <cstdlib>
 
 namespace sunstreak
 {
@@ -814,7 +815,7 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
     for ( size_t i = 0; i < models.m_traffic.size() && model < 0; ++i )
     {
         const VehicleModel &vm = models.m_traffic[i];
-        if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday ) continue;
+        if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday || vm.m_ice >= 0 ) continue;
         const bool fits = like == 0   ? vm.m_twoWheeler
                           : like == 2 ? vm.m_truck && vm.m_fleets == 0
                                       : !vm.m_truck && vm.m_fleets == 0 && vm.m_length > 4.3f && vm.m_length < 4.8f;
@@ -1261,6 +1262,22 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     auto vehicle = [&]( Rng &rng, bool city, int &swarm, bool flocks, bool motorway ) -> int
     {
         const bool park = spawnPlace.m_park != ParkE::NONE;
+        // Over the ice only its own machines: snowmobiles mostly, now and then something bigger, the balloon tyres near
+        // the big station on Ross Island.
+        if ( spawnPlace.m_piste )
+        {
+            const bool       ross = static_cast<int>( spawnId ) == biomeId( "ROSS_ISLAND" );
+            const float      share[5] = { 0.56f, 0.2f, 0.14f, 0.1f, ross ? 0.35f : 0.0f };
+            float            sum = 0.0f;
+            std::vector<int> of[5];
+            for ( size_t i = 0; i < models.m_traffic.size(); ++i )
+                if ( const int ice = models.m_traffic[i].m_ice; ice >= 0 ) of[ice].push_back( static_cast<int>( i ) );
+            for ( float s : share ) sum += s;
+            float at = rng.range( 0.0f, sum );
+            int   kind = 0;
+            while ( kind < 4 && at > share[kind] ) at -= share[kind++];
+            return of[kind][static_cast<size_t>( rng.rangeInt( 0, static_cast<int>( of[kind].size() ) - 1 ) )];
+        }
         // A motorway takes only what can keep up, and no town's vehicles.
         city = city && !motorway;
         auto goes = [&]( int m )
@@ -1282,7 +1299,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         {
             const VehicleModel &vm = models.m_traffic[i];
             if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday || vm.m_ridden ||
-                 vm.m_harvest || vm.m_tractor >= 0 || ( motorway && !fitsMotorway( vm ) ) )
+                 vm.m_harvest || vm.m_tractor >= 0 || vm.m_ice >= 0 || ( motorway && !fitsMotorway( vm ) ) )
                 continue;
             if ( vm.m_fleets == 0 )
                 ( vm.m_truck ? trucks : cars ).push_back( static_cast<int>( i ) );
@@ -1345,10 +1362,10 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         return model;
     };
-    while ( m_density > 0.0f && m_spawnS < carLead.m_s + 1050.0 && !spawnPlace.m_piste )
+    while ( m_density > 0.0f && m_spawnS < carLead.m_s + 1050.0 )
     {
         m_spawnS += static_cast<double>( lerpf( 200.0f, 60.0f, std::min( 1.0f, density / 1.8f ) ) *
-                                         m_rng.range( 0.55f, 1.45f ) * m_spawnThin );
+                                         m_rng.range( 0.55f, 1.45f ) * m_spawnThin * ( spawnPlace.m_piste ? 3.0f : 1.0f ) );
         const Segment &seg = track.segment( static_cast<long>( m_spawnS / SegmentLength ) );
         if ( m_spawnS < StartLine + 150.0 ) continue;
         const Crossing xc = track.crossingAt( m_spawnS );
@@ -1435,6 +1452,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             m_cars.push_back( b );
         }
         if ( swarm > 0 ) m_spawnS += 4.0 * swarm;   // the swarm takes its room
+        if ( vm.m_ice == 3 ) m_spawnS += 150.0;    // a long gap behind a tractor train
     }
     // Where much of the traffic rides (Vietnam, Indonesia, India, Benin), riders keep to the kerb besides, slower than the
     // cars: the street is full of them, and the other lanes stay as free as before.
@@ -1499,10 +1517,10 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                                       : m_oncoming == 2 ? 0.75f
                                                         : 1.3f;
                 m_oncomingDue = static_cast<double>( lerpf( 1000.0f, 380.0f, std::min( 1.0f, density / 1.8f ) ) *
-                                                     m_rngOncoming.range( 0.4f, 1.6f ) * spacing );
+                                                     m_rngOncoming.range( 0.4f, 1.6f ) * spacing * ( spawnPlace.m_piste ? 2.2f : 1.0f ) );
                 // One, or a few behind each other.
                 const int lane = m_rngOncoming.rangeInt( first, last );
-                const int count = test ? 3 : m_rngOncoming.chance( 0.3f ) ? m_rngOncoming.rangeInt( 2, 3 ) : 1;
+                const int count = test ? 3 : spawnPlace.m_piste ? 1 : m_rngOncoming.chance( 0.3f ) ? m_rngOncoming.rangeInt( 2, 3 ) : 1;
                 double     s = at;
                 const bool free = laneFree( lane, at + 20.0, nullptr );
                 const bool motorway = motorwayAlong( track, carTrail.m_s - 150.0, at + 80.0 );
@@ -1551,10 +1569,33 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
     }
     if ( !m_gate.m_on ) packSpawn( dt, track, carLead, models );
+    // For the pictures (SUNSTREAK_ICE_SHOW): one of each machine of the ice beside the track, keeping pace.
+    if ( static const bool show = std::getenv( "SUNSTREAK_ICE_SHOW" ) != nullptr; show && spawnPlace.m_piste )
+    {
+        m_cars.clear();
+        int        had = 0;
+        const Segment &seg = track.segment( static_cast<long>( ( carLead.m_s + 30.0 ) / SegmentLength ) );
+        const float     away[5] = { 14.0f, 17.0f, 24.0f, 44.0f, 30.0f };
+        for ( size_t i = 0; i < models.m_traffic.size(); ++i )
+        {
+            const int ice = models.m_traffic[i].m_ice;
+            if ( ice < 0 || ( had & ( 1 << ice ) ) ) continue;
+            had |= 1 << ice;
+            TrafficCar c;
+            c.m_model = static_cast<int>( i );
+            c.m_length = models.m_traffic[i].m_length;
+            c.m_width = models.m_traffic[i].m_width;
+            c.m_s = carLead.m_s + static_cast<double>( away[ice] );
+            c.m_x = ( ice % 2 ? 1.0f : -1.0f ) * ( seg.m_halfWidth + ( ice == 3 ? 8.0f : 1.6f ) );
+            c.m_lane = -1;
+            c.m_speed = c.m_cruise = carLead.m_speed;
+            m_cars.push_back( c );
+        }
+    }
     scanRoadworks( track, carLead.m_s + 900.0 );
 
     // Now and then an ambulance or a fire engine on a run: from behind when the player is slower than it, else ahead.
-    if ( m_density > 0.0f && carLead.m_s > m_sirenS )
+    if ( m_density > 0.0f && carLead.m_s > m_sirenS && !spawnPlace.m_piste )
     {
         m_sirenS = carLead.m_s + static_cast<double>( m_rng.range( 3500.0f, 8000.0f ) );
         const bool fire = m_rng.chance( 0.4f );

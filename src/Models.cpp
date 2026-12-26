@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Models.h"
+#include "PisteFleet.h"
 #include "StartLog.h"
 #include "Animals.h"
 #include "Where.h"
@@ -2265,6 +2266,16 @@ void Models::buildVehicles()
     startMark( "  everyday traffic" );
     addRegional( false );
     addRegional( true );
+    // What drives over the ice (PisteFleet.cpp).
+    for ( const IceSpec &ice : pisteVehicles() )
+    {
+        const VehicleSpec &v = ice.m_spec;
+        MeshBuilder        near, far;
+        v.m_build( near, CarDetailE::NEAR );
+        v.m_build( far, CarDetailE::FAR );
+        addVehicle( near, v.m_length, v.m_width, 0u, 0, v.m_pace, v.m_truck, &far );
+        m_traffic.back().m_ice = static_cast<int8_t>( ice.m_ice );
+    }
     startMark( "  regional vehicles" );
 
     // ---- Animals that cross the road ---------------------------------------------------------------------------

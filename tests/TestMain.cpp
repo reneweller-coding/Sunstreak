@@ -45,6 +45,7 @@
 #include "People.h"
 #include "Phrases.h"
 #include "PlaceSounds.h"
+#include "PisteFleet.h"
 #include "PlateDraw.h"
 #include "Lang.h"
 #include "LangTest.h"
@@ -1306,6 +1307,13 @@ static void pisteTests()
         check( !stageCamera( track, 0, at, limit, mph ) && !stageToll( track, 0, at ), "no camera, no toll on a piste" );
     }
     check( places == 9, "the nine places of Antarctica are pistes" );
+    for ( const IceSpec &ice : pisteVehicles() )
+    {
+        MeshBuilder near;
+        ice.m_spec.m_build( near, CarDetailE::NEAR );
+        check( near.triangleCount() > 200 && near.triangleCount() < 9000, "a vehicle of the ice builds, within its triangles" );
+        check( ice.m_spec.m_width <= 2.75f, "and fits its lane" );
+    }
 }
 
 /**
