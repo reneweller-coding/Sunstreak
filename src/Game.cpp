@@ -4260,7 +4260,7 @@ void Game::emitParticles( float dt )
                 tone = env.m_snow > 0.3f ? Color{ 150, 158, 176, 150 } : Color{ 52, 42, 30, 120 };
             else if ( env.m_snow > 0.3f )
                 tone = Color{ 62, 68, 82, 130 };   // down to the wet asphalt
-            else if ( icy )
+            else if ( under.m_ice )
                 tone = Color{ 236, 244, 252, 90 };   // scratched white into the ice
             else if ( m_car.m_unpaved == 2 )
                 tone = Color{ 244, 226, 188, 110 };   // sand, pressed pale

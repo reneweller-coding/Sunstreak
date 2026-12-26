@@ -3116,3 +3116,9 @@ col belly FAFCFF
 col beak 222228
 col legs 444650
 col mane F4F6FA
+# --- Antarctica C
+# The Adelie: black to the chin, no white patch on the head.
+species adelieross like penguin
+col mark 1C1C24
+col beak 5A3428
+col legs E0A890

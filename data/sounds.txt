@@ -715,3 +715,8 @@ ship_horn      | place:DECEPTION_ISLAND | shape:AN_DI_SHIP | any | 0.10 | 0.40 |
 desert_wind    | place:POLAR_PLATEAU | any | any | 0.50 | 0.45 | 400
 desert_wind    | place:QUEEN_MAUD_LAND, place:EKSTROM_ICE_SHELF | any | any | 0.35 | 0.40 | 400
 ship_horn      | place:EKSTROM_ICE_SHELF | coast | any | 0.06 | 0.45 | 900
+
+# --- Antarctica C
+desert_wind    | place:DRY_VALLEYS | any | any | 0.60 | 0.45 | 350
+desert_wind    | place:SOUTH_POLE | any | any | 0.50 | 0.40 | 350
+desert_wind    | place:ROSS_ISLAND | any | any | 0.30 | 0.35 | 300
